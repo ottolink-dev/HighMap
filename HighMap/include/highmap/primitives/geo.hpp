@@ -548,6 +548,48 @@ Array tectonic_relief(glm::ivec2    shape,
                       const UvRect &uv_rect = UvRect::unit());
 
 /**
+ * @brief Generate a procedural tectonic heightmap using region-growth plates,
+ * super-plate clustering, and physics-biased plate motion.
+ *
+ * Ports the two-level tectonic simulation from planet_heightmap_generation
+ * (plates.js, super-plates.js, plate-physics.js) to a 2D planar coarse-to-fine
+ * grid: farthest-point seeding with top-3 jitter, round-robin weighted
+ * frontier growth, majority-vote smoothing, BFS reconnection, same-type
+ * super-plate Dijkstra clustering, and 5-stage plate-motion biasing
+ * (continental drag, size-velocity scaling, mantle convection, slab pull, and
+ * ridge push).
+ *
+ * @param  shape              Output array shape.
+ * @param  plate_count        Number of fine tectonic plates.
+ * @param  seed               Random seed.
+ * @param  continental_ratio  Probability that each plate is continental.
+ * @param  smoothing_passes   Number of majority-vote boundary smoothing passes.
+ * @param  relief_amp         Amplitude of mountain ranges, trenches, and rifts.
+ * @param  boundary_width     Characteristic plate boundary width in [0, 1].
+ * @param  p_dx               Optional x domain warp array.
+ * @param  p_dy               Optional y domain warp array.
+ * @param  p_continental_mask Optional output mask for continental land (`[0,
+ *                            1]`).
+ * @param  p_ranges           Optional output mask for mountain ranges / arcs.
+ * @param  p_faults           Optional output mask for shear fault ripples.
+ * @param  p_super_plate_id   Optional output array of super-plate IDs.
+ * @return                    Generated tectonic super-plates heightmap.
+ */
+Array tectonic_super_plates(glm::ivec2   shape,
+                            int          plate_count = 32,
+                            uint         seed = 0,
+                            float        continental_ratio = 0.42f,
+                            int          smoothing_passes = 3,
+                            float        relief_amp = 1.0f,
+                            float        boundary_width = 0.06f,
+                            const Array *p_dx = nullptr,
+                            const Array *p_dy = nullptr,
+                            Array       *p_continental_mask = nullptr,
+                            Array       *p_ranges = nullptr,
+                            Array       *p_faults = nullptr,
+                            Array       *p_super_plate_id = nullptr);
+
+/**
  * @brief Generate a procedural natural valley head / valley incision
  * deformation heightmap.
  *
