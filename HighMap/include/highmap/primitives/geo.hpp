@@ -244,7 +244,7 @@ Array crater_field(glm::ivec2                    shape,
  * @return                     Generated crater field heightmap.
  */
 Array crater_field(glm::ivec2    shape,
-                   uint          seed,
+                   std::uint32_t          seed,
                    int           n_craters,
                    float         r_min = 0.02f,
                    float         r_max = 0.2f,
