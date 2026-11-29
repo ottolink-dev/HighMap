@@ -151,7 +151,6 @@ var NAVTREEINDEX12 =
 "namespacehmap.html#a5603216883f8d7787e548ad0d05f9940":[16,0,0,846],
 "namespacehmap.html#a560f2a2bf8998ddee5a2da9a5a900aad":[16,0,0,445],
 "namespacehmap.html#a5635a383951e6438d8baa2cb1150f5e8":[16,0,0,1054],
-"namespacehmap.html#a5651b96e5d6bbbf916c14eaeaed39abc":[16,0,0,848],
 "namespacehmap.html#a565788418282bab28d9d3384622abd9d":[16,0,0,920],
 "namespacehmap.html#a565d90964be3bdc0d95aedb80288ce57":[16,0,0,310],
 "namespacehmap.html#a567410971127d39a9e3c2d7b75364def":[16,0,0,488],
@@ -249,5 +248,6 @@ var NAVTREEINDEX12 =
 "namespacehmap.html#a69b83eb8de92d70ffc446c6aebec9935":[16,0,0,387],
 "namespacehmap.html#a69d71426d1b2c67c6a0edcb61553a5cd":[16,0,0,599],
 "namespacehmap.html#a6a2f30cadb25b5e8b20d73c5447e4c56":[16,0,0,416],
-"namespacehmap.html#a6ade30d7f5f6b02e1640bea9c83d05e3":[16,0,0,943]
+"namespacehmap.html#a6ade30d7f5f6b02e1640bea9c83d05e3":[16,0,0,943],
+"namespacehmap.html#a6b058e4341f421d058c4d0d408d30654":[16,0,0,635]
 };

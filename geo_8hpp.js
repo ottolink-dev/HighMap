@@ -5,7 +5,7 @@ var geo_8hpp =
     [ "hmap::circus", "namespacehmap.html#ad2e085b23ad635104ac5689167047e97", null ],
     [ "hmap::crater", "namespacehmap.html#a5603216883f8d7787e548ad0d05f9940", null ],
     [ "hmap::crater_field", "namespacehmap.html#a3f8ebacc0ac7057fda4b48a77fa5c0b4", null ],
-    [ "hmap::crater_field", "namespacehmap.html#a5651b96e5d6bbbf916c14eaeaed39abc", null ],
+    [ "hmap::crater_field", "namespacehmap.html#a8ded1c6cc50a064fb98b0f28c8b7a240", null ],
     [ "hmap::island_land_mask", "namespacehmap.html#a51ce1ef89239ff316e4be95e30f73589", null ],
     [ "hmap::island_chain_land_mask", "namespacehmap.html#a22034e5888a35f7dcb0331502ef37bde", null ],
     [ "hmap::rift", "namespacehmap.html#a1cf36655b0807f0565385cdd23f4f232", null ],
