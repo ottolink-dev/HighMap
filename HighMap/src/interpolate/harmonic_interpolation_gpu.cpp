@@ -53,25 +53,58 @@ Array harmonic_interpolation(const Array   &array,
                              float          omega,
                              int            sync_interval,
                              const UvTile  &region,
-                             ICommunicator &comm)
+                             ICommunicator &comm,
+                             const Array   *p_rhs)
 {
   if (!validate_non_empty(array)) return Array();
   if (!validate_same_shape(array, mask_fixed_values)) return Array();
+  if (p_rhs && !validate_same_shape(array, *p_rhs)) return Array();
 
   Array u = array;
 
   if (omega <= 0.f) omega = compute_optimal_omega(u.shape, region);
 
-  auto run = clwrapper::Run("harmonic_interpolation_red_black_diff");
+  const int has_rhs = p_rhs ? 1 : 0;
+  Array     dummy_rhs;
+  if (!p_rhs) dummy_rhs = Array({1, 1}, 0.f);
+  const std::vector<float> &rhs_vec = p_rhs ? p_rhs->vector : dummy_rhs.vector;
+
+  int border_mask = 0;
+  if (comm.size() <= 1 || !region.is_valid())
+  {
+    border_mask = 1 | 2 | 4 | 8;
+  }
+  else
+  {
+    if (region.is_left_border()) border_mask |= 1;
+    if (region.is_right_border()) border_mask |= 2;
+    if (region.is_bottom_border()) border_mask |= 4;
+    if (region.is_top_border()) border_mask |= 8;
+  }
+
+  const glm::ivec2 offset = region.is_valid() ? region.global_offset()
+                                              : glm::ivec2{0, 0};
+
+  auto run = clwrapper::Run("harmonic_interpolation_red_black_diff_rhs");
   std::vector<float> max_diff_buf(1, 0.f);
 
   run.bind_buffer<float>("u", u.vector);
   run.bind_buffer<float>("mask_fixed_values", mask_fixed_values.vector);
+  run.bind_buffer<float>("rhs", rhs_vec);
   run.bind_buffer<float>("max_diff", max_diff_buf);
-  run.bind_arguments(u.shape.x, u.shape.y, 0, omega, 0);
+  run.bind_arguments(u.shape.x,
+                     u.shape.y,
+                     0,
+                     omega,
+                     0,
+                     has_rhs,
+                     border_mask,
+                     offset.x,
+                     offset.y);
 
   run.write_buffer("u");
   run.write_buffer("mask_fixed_values");
+  run.write_buffer("rhs");
 
   const int check_interval = 16;
   const int batch_size = compute_batch_size(iterations_max,
@@ -98,14 +131,14 @@ Array harmonic_interpolation(const Array   &array,
         run.write_buffer("max_diff");
       }
 
-      // Pass 0: Red cells ((i + j) % 2 == 0)
-      run.set_argument(5, 0);
-      run.set_argument(7, track_diff);
+      // Pass 0: Red cells ((i + offset.x + j + offset.y) % 2 == 0)
+      run.set_argument(6, 0);
+      run.set_argument(8, track_diff);
       run.execute({u.shape.x, u.shape.y});
 
-      // Pass 1: Black cells ((i + j) % 2 == 1)
-      run.set_argument(5, 1);
-      run.set_argument(7, track_diff);
+      // Pass 1: Black cells ((i + offset.x + j + offset.y) % 2 == 1)
+      run.set_argument(6, 1);
+      run.set_argument(8, track_diff);
       run.execute({u.shape.x, u.shape.y});
 
       if (track_diff)
