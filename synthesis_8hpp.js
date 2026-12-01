@@ -7,5 +7,5 @@ var synthesis_8hpp =
     [ "hmap::quilting_expand", "namespacehmap.html#aad762d7a12d68d42ffd90e07be88fcb3", null ],
     [ "hmap::quilting_shuffle", "namespacehmap.html#adb1405cd7f9a219c82c149bcaa55cafc", null ],
     [ "hmap::terrain_super_resolution", "namespacehmap.html#a580605e460b9b7573340233906b67517", null ],
-    [ "hmap::gpu::fill_masked_holes", "namespacehmap_1_1gpu.html#a4409e52e0bf998c145cecd0f1efdad92", null ]
+    [ "hmap::gpu::fill_masked_holes", "namespacehmap_1_1gpu.html#a35d134d918c9dad7afe0da8268bce145", null ]
 ];
