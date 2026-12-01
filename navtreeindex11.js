@@ -1,5 +1,6 @@
 var NAVTREEINDEX11 =
 {
+"namespacehmap.html#a1119c8b4d29343f927c3ff5f0f67863e":[16,0,0,842],
 "namespacehmap.html#a11c1600c2d67387c1b037fadcca9a069":[16,0,0,534],
 "namespacehmap.html#a11d438a3f643427c957d160b7c1a04de":[16,0,0,533],
 "namespacehmap.html#a11ddd5ab1aa625db9419d9b65c0eaa64":[16,0,0,776],
@@ -248,6 +249,5 @@ var NAVTREEINDEX11 =
 "namespacehmap.html#a3beb0c80491a827b346e9e69cadf4228":[16,0,0,457],
 "namespacehmap.html#a3bf018295d3d90631e606c005059af3e":[16,0,0,772],
 "namespacehmap.html#a3c5dc6759079cece03fad3d2c40813b8":[16,0,0,422],
-"namespacehmap.html#a3ce44e59b5eeb5c47a597f893f53eadb":[16,0,0,922],
-"namespacehmap.html#a3ce5cf9668610d03ae978255d9e08e65":[16,0,0,468]
+"namespacehmap.html#a3ce44e59b5eeb5c47a597f893f53eadb":[16,0,0,922]
 };

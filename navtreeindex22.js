@@ -1,5 +1,8 @@
 var NAVTREEINDEX22 =
 {
+"structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0263976fe02450aa64b248927d359582":[17,0,0,0,0,0,11],
+"structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a06dd77debc3c3a49b2a5d5a414660e3f":[16,0,0,0,1,0,6],
+"structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a06dd77debc3c3a49b2a5d5a414660e3f":[17,0,0,0,0,0,6],
 "structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0bb1f5db548cbbb733e1d49e2c958b89":[16,0,0,0,1,0,14],
 "structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0bb1f5db548cbbb733e1d49e2c958b89":[17,0,0,0,0,0,14],
 "structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a2aff26c3de97c9ef7bbf97ee07c72203":[16,0,0,0,1,0,16],
@@ -66,7 +69,7 @@ var NAVTREEINDEX22 =
 "terrain__blending_8hpp_source.html":[18,0,1,0,0,1,1],
 "terrain__features_8hpp.html":[18,0,1,0,0,5,1],
 "terrain__features_8hpp_source.html":[18,0,1,0,0,5,1],
-"terrain__super__resolution_8cpp.html":[18,0,1,1,38,3],
+"terrain__super__resolution_8cpp.html":[18,0,1,1,38,4],
 "terrain__texture_8cpp.html":[18,0,1,1,6,3],
 "terrain__tri__mesh_8cpp.html":[18,0,1,1,39,2],
 "terrain__tri__mesh_8hpp.html":[18,0,1,0,0,57],
@@ -246,8 +249,5 @@ var NAVTREEINDEX22 =
 "test__connected__components_8cpp.html#a04b88632a1a2ddcf03e40660fe82763a":[18,0,2,0,19,2],
 "test__connected__components_8cpp.html#a66429adbc61fd4358c7d75553989c9d3":[18,0,2,0,19,1],
 "test__connected__components_8cpp.html#a6fa8fc73fece74dc9bfe8db87dcbfb59":[18,0,2,0,19,4],
-"test__connected__components_8cpp.html#a9ffa65302e16acb953e3059e7b9fcf44":[18,0,2,0,19,3],
-"test__connected__components_8cpp.html#ad5263bee605b95b6b01f2e4a73469c0c":[18,0,2,0,19,5],
-"test__connected__components_8cpp.html#afae5dc31f57de99398d19dcc2a87a52e":[18,0,2,0,19,0],
-"test__convolution__scaling_8cpp.html":[18,0,2,0,20]
+"test__connected__components_8cpp.html#a9ffa65302e16acb953e3059e7b9fcf44":[18,0,2,0,19,3]
 };

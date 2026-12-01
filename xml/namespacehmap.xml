@@ -1633,7 +1633,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/interpolate/interpolate2d.hpp" line="40" column="1" bodyfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" bodystart="41" bodyend="48"/>
+        <location file="HighMap/include/highmap/interpolate/interpolate2d.hpp" line="42" column="1" bodyfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" bodystart="43" bodyend="50"/>
       </memberdef>
       <memberdef kind="enum" id="namespacehmap_1aa78bf111867e13c63d8bd2ec005ad6c8" prot="public" static="no" strong="no">
         <type>int</type>
@@ -39210,7 +39210,7 @@ The output path consists of:<itemizedlist>
 </parameterlist>
 <simplesect kind="return"><para>A 2D array containing the computed water depth at each grid cell. Depth values are non-negative where water is present and zero where the mask indicates no water.</para>
 </simplesect>
-<simplesect kind="see"><para><ref refid="namespacehmap_1a87b1dfa4502c41ccc2ffc5a539cb8c9e" kindref="member">harmonic_interpolation</ref></para>
+<simplesect kind="see"><para><ref refid="namespacehmap_1a69555f39cbbaf5cbb9b1d61acf6c7789" kindref="member">harmonic_interpolation</ref></para>
 </simplesect>
 <bold>Example</bold> <programlisting filename="ex_water_depth_from_mask.cpp"><codeline><highlight class="preprocessor">#include<sp/>&quot;<ref refid="highmap_8hpp" kindref="compound">highmap.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
@@ -41032,7 +41032,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/interpolate/interpolate2d.hpp" line="102" column="25" bodyfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" bodystart="102" bodyend="113"/>
+        <location file="HighMap/include/highmap/interpolate/interpolate2d.hpp" line="104" column="25" bodyfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" bodystart="104" bodyend="115"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5acb8e41f754d937559eb89abb87a53d" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -41074,7 +41074,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/interpolate/interpolate2d.hpp" line="122" column="13" bodyfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" bodystart="122" bodyend="129"/>
+        <location file="HighMap/include/highmap/interpolate/interpolate2d.hpp" line="124" column="13" bodyfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" bodystart="124" bodyend="131"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad4d954d9eeef8a212738fe8774bfcb92" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>float</type>
@@ -41097,12 +41097,12 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/interpolate/interpolate2d.hpp" line="131" column="25" bodyfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" bodystart="131" bodyend="138"/>
+        <location file="HighMap/include/highmap/interpolate/interpolate2d.hpp" line="133" column="25" bodyfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" bodystart="133" bodyend="140"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1a87b1dfa4502c41ccc2ffc5a539cb8c9e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1a69555f39cbbaf5cbb9b1d61acf6c7789" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::harmonic_interpolation</definition>
-        <argsstring>(const Array &amp;array, const Array &amp;mask_fixed_values, int iterations_max=500, float tolerance=1e-5f, float omega=0.f)</argsstring>
+        <argsstring>(const Array &amp;array, const Array &amp;mask_fixed_values, int iterations_max=500, float tolerance=1e-5f, float omega=0.f, int sync_interval=0, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
         <name>harmonic_interpolation</name>
         <qualifiedname>hmap::harmonic_interpolation</qualifiedname>
         <param>
@@ -41127,6 +41127,21 @@ The output path consists of:<itemizedlist>
           <type>float</type>
           <declname>omega</declname>
           <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>sync_interval</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> &amp;</type>
+          <declname>region</declname>
+          <defval><ref refid="structhmap_1_1UvTile_1acac98391a9428457ac4d8f3cca886c4e" kindref="member">UvTile::unit</ref>()</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> &amp;</type>
+          <declname>comm</declname>
+          <defval><ref refid="classhmap_1_1SingleArrayComm_1a4cc8e4cdcf75624d4dbf641f4da8435a" kindref="member">SingleArrayComm::instance</ref>()</defval>
         </param>
         <briefdescription>
 <para>Perform harmonic interpolation on a 2D array using the Successive Over-Relaxation (SOR) method. </para>
@@ -41187,12 +41202,12 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/harmonic_interpolation.cpp" line="13" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation.cpp" bodystart="13" bodyend="55" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="173" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/harmonic_interpolation.cpp" line="44" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation.cpp" bodystart="44" bodyend="104" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="175" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1a8571aec4431c93e9e7a0f6e07d6cbb28" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1aaae23a60081c2e2473ad724c1615bb6a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::harmonic_interpolation</definition>
-        <argsstring>(const Array &amp;array, const Array &amp;mask_fixed_values, const Array &amp;dx, const Array &amp;dy, int iterations_max=500, float tolerance=1e-5f, float omega=0.f)</argsstring>
+        <argsstring>(const Array &amp;array, const Array &amp;mask_fixed_values, const Array &amp;dx, const Array &amp;dy, int iterations_max=500, float tolerance=1e-5f, float omega=0.f, int sync_interval=0, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
         <name>harmonic_interpolation</name>
         <qualifiedname>hmap::harmonic_interpolation</qualifiedname>
         <param>
@@ -41225,6 +41240,21 @@ The output path consists of:<itemizedlist>
           <type>float</type>
           <declname>omega</declname>
           <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>sync_interval</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> &amp;</type>
+          <declname>region</declname>
+          <defval><ref refid="structhmap_1_1UvTile_1acac98391a9428457ac4d8f3cca886c4e" kindref="member">UvTile::unit</ref>()</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> &amp;</type>
+          <declname>comm</declname>
+          <defval><ref refid="classhmap_1_1SingleArrayComm_1a4cc8e4cdcf75624d4dbf641f4da8435a" kindref="member">SingleArrayComm::instance</ref>()</defval>
         </param>
         <briefdescription>
 <para>Perform harmonic interpolation on a 2D array with 2D variable diffusion coefficients (Dx, Dy) using the Successive Over-Relaxation (SOR) method. </para>
@@ -41297,7 +41327,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/harmonic_interpolation.cpp" line="57" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation.cpp" bodystart="57" bodyend="116" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="201" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/harmonic_interpolation.cpp" line="106" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation.cpp" bodystart="106" bodyend="183" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="206" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a9350a370f8ae643fddac4cf8e71625c4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41524,7 +41554,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate2d.cpp" line="14" column="7" bodyfile="HighMap/src/interpolate/interpolate2d.cpp" bodystart="14" bodyend="97" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="236" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/interpolate2d.cpp" line="14" column="7" bodyfile="HighMap/src/interpolate/interpolate2d.cpp" bodystart="14" bodyend="97" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="244" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa1c56f8a46239a1794a6f3e47c3a49bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41636,7 +41666,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate2d_delaunay.cpp" line="14" column="7" bodyfile="HighMap/src/interpolate/interpolate2d_delaunay.cpp" bodystart="14" bodyend="54" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="263" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/interpolate2d_delaunay.cpp" line="14" column="7" bodyfile="HighMap/src/interpolate/interpolate2d_delaunay.cpp" bodystart="14" bodyend="54" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="271" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ae2a2673fb1548d9ef497447bbdb0b49c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41692,7 +41722,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate2d_delaunay_gradient.cpp" line="14" column="7" bodyfile="HighMap/src/interpolate/interpolate2d_delaunay_gradient.cpp" bodystart="14" bodyend="59" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="276" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/interpolate2d_delaunay_gradient.cpp" line="14" column="7" bodyfile="HighMap/src/interpolate/interpolate2d_delaunay_gradient.cpp" bodystart="14" bodyend="59" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="284" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a911867aef1179f32a3ae36117a3259b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41748,7 +41778,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate2d_gaussian.cpp" line="17" column="7" bodyfile="HighMap/src/interpolate/interpolate2d_gaussian.cpp" bodystart="17" bodyend="94" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="289" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/interpolate2d_gaussian.cpp" line="17" column="7" bodyfile="HighMap/src/interpolate/interpolate2d_gaussian.cpp" bodystart="17" bodyend="94" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="297" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ac4f7fb38c502739cf5c7571a6c8e42b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41804,7 +41834,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate2d_idw.cpp" line="18" column="7" bodyfile="HighMap/src/interpolate/interpolate2d_idw.cpp" bodystart="18" bodyend="112" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="302" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/interpolate2d_idw.cpp" line="18" column="7" bodyfile="HighMap/src/interpolate/interpolate2d_idw.cpp" bodystart="18" bodyend="112" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="310" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1acf0895c0178929f9e035277b6e1c40bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41911,7 +41941,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate2d_nearest.cpp" line="14" column="7" bodyfile="HighMap/src/interpolate/interpolate2d_nearest.cpp" bodystart="14" bodyend="51" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="329" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/interpolate2d_nearest.cpp" line="14" column="7" bodyfile="HighMap/src/interpolate/interpolate2d_nearest.cpp" bodystart="14" bodyend="51" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="337" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a4609d71ac0694727340add5ec64e5238" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41957,7 +41987,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate2d_nni.cpp" line="16" column="7" bodyfile="HighMap/src/interpolate/interpolate2d_nni.cpp" bodystart="16" bodyend="82" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="340" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/interpolate2d_nni.cpp" line="16" column="7" bodyfile="HighMap/src/interpolate/interpolate2d_nni.cpp" bodystart="16" bodyend="82" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="348" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a9e8b724d238450ef72e9bd083acb9b8a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -71361,7 +71391,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/synthesis/loose_symmetry.cpp" line="39" column="7" bodyfile="HighMap/src/synthesis/loose_symmetry.cpp" bodystart="39" bodyend="81" declfile="HighMap/include/highmap/synthesis.hpp" declline="75" declcolumn="7"/>
+        <location file="HighMap/src/synthesis/loose_symmetry.cpp" line="39" column="7" bodyfile="HighMap/src/synthesis/loose_symmetry.cpp" bodystart="39" bodyend="81" declfile="HighMap/include/highmap/synthesis.hpp" declline="80" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1afd029dcbec994bb60252eb7e126a4fb7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -71499,7 +71529,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/synthesis/non_parameteric_sampling.cpp" line="50" column="7" bodyfile="HighMap/src/synthesis/non_parameteric_sampling.cpp" bodystart="50" bodyend="189" declfile="HighMap/include/highmap/synthesis.hpp" declline="107" declcolumn="7"/>
+        <location file="HighMap/src/synthesis/non_parameteric_sampling.cpp" line="50" column="7" bodyfile="HighMap/src/synthesis/non_parameteric_sampling.cpp" bodystart="50" bodyend="189" declfile="HighMap/include/highmap/synthesis.hpp" declline="112" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ada12bd91a1719f64ff4b652bf1462d2a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -71769,7 +71799,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/synthesis/quilting.cpp" line="23" column="7" bodyfile="HighMap/src/synthesis/quilting.cpp" bodystart="23" bodyend="231" declfile="HighMap/include/highmap/synthesis.hpp" declline="150" declcolumn="7"/>
+        <location file="HighMap/src/synthesis/quilting.cpp" line="23" column="7" bodyfile="HighMap/src/synthesis/quilting.cpp" bodystart="23" bodyend="231" declfile="HighMap/include/highmap/synthesis.hpp" declline="155" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a8407611dc51d0372c4626c6c6fa94acd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -72014,7 +72044,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/synthesis/quilting.cpp" line="233" column="7" bodyfile="HighMap/src/synthesis/quilting.cpp" bodystart="233" bodyend="266" declfile="HighMap/include/highmap/synthesis.hpp" declline="193" declcolumn="7"/>
+        <location file="HighMap/src/synthesis/quilting.cpp" line="233" column="7" bodyfile="HighMap/src/synthesis/quilting.cpp" bodystart="233" bodyend="266" declfile="HighMap/include/highmap/synthesis.hpp" declline="198" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aad762d7a12d68d42ffd90e07be88fcb3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -72289,7 +72319,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/synthesis/quilting.cpp" line="268" column="7" bodyfile="HighMap/src/synthesis/quilting.cpp" bodystart="268" bodyend="373" declfile="HighMap/include/highmap/synthesis.hpp" declline="239" declcolumn="7"/>
+        <location file="HighMap/src/synthesis/quilting.cpp" line="268" column="7" bodyfile="HighMap/src/synthesis/quilting.cpp" bodystart="268" bodyend="373" declfile="HighMap/include/highmap/synthesis.hpp" declline="244" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1adb1405cd7f9a219c82c149bcaa55cafc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -72539,7 +72569,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/synthesis/quilting.cpp" line="375" column="7" bodyfile="HighMap/src/synthesis/quilting.cpp" bodystart="375" bodyend="415" declfile="HighMap/include/highmap/synthesis.hpp" declline="284" declcolumn="7"/>
+        <location file="HighMap/src/synthesis/quilting.cpp" line="375" column="7" bodyfile="HighMap/src/synthesis/quilting.cpp" bodystart="375" bodyend="415" declfile="HighMap/include/highmap/synthesis.hpp" declline="289" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a580605e460b9b7573340233906b67517" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -72700,7 +72730,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/synthesis/terrain_super_resolution.cpp" line="328" column="7" bodyfile="HighMap/src/synthesis/terrain_super_resolution.cpp" bodystart="328" bodyend="517" declfile="HighMap/include/highmap/synthesis.hpp" declline="344" declcolumn="7"/>
+        <location file="HighMap/src/synthesis/terrain_super_resolution.cpp" line="328" column="7" bodyfile="HighMap/src/synthesis/terrain_super_resolution.cpp" bodystart="328" bodyend="517" declfile="HighMap/include/highmap/synthesis.hpp" declline="349" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aad6a39e70bf2ff70f8367e663d3027cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; float &gt;</type>

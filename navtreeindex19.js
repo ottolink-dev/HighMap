@@ -1,5 +1,8 @@
 var NAVTREEINDEX19 =
 {
+"structhmap_1_1GaussianPush.html#a01d24798bc375d4b997689c1a48447f4":[17,0,0,10,0],
+"structhmap_1_1GaussianPush.html#a340fa2affea7c89d8575a66d832ab42b":[16,0,0,12,3],
+"structhmap_1_1GaussianPush.html#a340fa2affea7c89d8575a66d832ab42b":[17,0,0,10,3],
 "structhmap_1_1GaussianPush.html#a46e45b11a25e6e431318577e44f1a2e4":[16,0,0,12,1],
 "structhmap_1_1GaussianPush.html#a46e45b11a25e6e431318577e44f1a2e4":[17,0,0,10,1],
 "structhmap_1_1GaussianPush.html#ab175ce3efeb574ba75f9d7e3f75c7b3a":[16,0,0,12,2],
@@ -246,8 +249,5 @@ var NAVTREEINDEX19 =
 "structhmap_1_1RadixHeap.html#ae1bb7b356c1caba84edd4825835915e3":[17,0,0,77,4],
 "structhmap_1_1RadixHeap.html#aecbd0957ae2041f90db7b73925a9000e":[16,0,0,79,3],
 "structhmap_1_1RadixHeap.html#aecbd0957ae2041f90db7b73925a9000e":[17,0,0,77,3],
-"structhmap_1_1RadixHeap.html#afee660396ecb5819b1274443711de9b0":[16,0,0,79,5],
-"structhmap_1_1RadixHeap.html#afee660396ecb5819b1274443711de9b0":[17,0,0,77,5],
-"structhmap_1_1Recorder.html":[16,0,0,80],
-"structhmap_1_1Recorder.html":[17,0,0,78]
+"structhmap_1_1RadixHeap.html#afee660396ecb5819b1274443711de9b0":[16,0,0,79,5]
 };

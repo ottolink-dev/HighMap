@@ -1,5 +1,8 @@
 var NAVTREEINDEX20 =
 {
+"structhmap_1_1RadixHeap.html#afee660396ecb5819b1274443711de9b0":[17,0,0,77,5],
+"structhmap_1_1Recorder.html":[16,0,0,80],
+"structhmap_1_1Recorder.html":[17,0,0,78],
 "structhmap_1_1Recorder.html#a0ec174294138be0e1d677a7c33011959":[16,0,0,80,6],
 "structhmap_1_1Recorder.html#a0ec174294138be0e1d677a7c33011959":[17,0,0,78,6],
 "structhmap_1_1Recorder.html#a383fac701048b5d6717ed4c007161ba3":[16,0,0,80,4],
@@ -246,8 +249,5 @@ var NAVTREEINDEX20 =
 "structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig.html#aa2e00e48af26fe6bbd9c8513e95c929e":[17,0,0,95,6,1],
 "structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig.html#aa4e659b73d4ea2a70567d9659f1475ee":[16,0,0,97,6,2],
 "structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig.html#aa4e659b73d4ea2a70567d9659f1475ee":[17,0,0,95,6,2],
-"structhmap_1_1TerrainTriMesh_1_1Neighbor.html":[16,0,0,97,3],
-"structhmap_1_1TerrainTriMesh_1_1Neighbor.html":[17,0,0,95,3],
-"structhmap_1_1TerrainTriMesh_1_1Neighbor.html#a0cd8f7fd250b772c4c3445280a37a2b6":[16,0,0,97,3,0],
-"structhmap_1_1TerrainTriMesh_1_1Neighbor.html#a0cd8f7fd250b772c4c3445280a37a2b6":[17,0,0,95,3,0]
+"structhmap_1_1TerrainTriMesh_1_1Neighbor.html":[16,0,0,97,3]
 };

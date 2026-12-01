@@ -1,5 +1,6 @@
 var NAVTREEINDEX10 =
 {
+"interpolate2d_8cpp.html":[18,0,1,1,20,3],
 "interpolate2d_8hpp.html":[18,0,1,0,0,10,1],
 "interpolate2d_8hpp_source.html":[18,0,1,0,0,10,1],
 "interpolate2d__delaunay_8cpp.html":[18,0,1,1,20,4],
@@ -41,7 +42,7 @@ var NAVTREEINDEX10 =
 "local__metrics__wrapper_8cpp.html":[18,0,1,1,22,2],
 "logger_8hpp.html":[18,0,1,0,0,41],
 "logger_8hpp_source.html":[18,0,1,0,0,41],
-"loose__symmetry_8cpp.html":[18,0,1,1,38,0],
+"loose__symmetry_8cpp.html":[18,0,1,1,38,1],
 "main_8cpp.html":[18,0,2,0,0],
 "main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627":[18,0,2,0,0,1],
 "main_8cpp.html#a4a24013b5fd4fa30708c51c72fcc9b56":[18,0,2,0,0,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX10 =
 "namespacehmap.html#a1074c818c371781872a62a556c98b3d3a20e89f35d115c73420875fc4c3159b2c":[16,0,0,162,2],
 "namespacehmap.html#a1074c818c371781872a62a556c98b3d3a4430687d407bf19b6b643880bc6e2fa3":[16,0,0,162,0],
 "namespacehmap.html#a1074c818c371781872a62a556c98b3d3a710d6a87d2fd947015798fd22218ae25":[16,0,0,162,4],
-"namespacehmap.html#a1074c818c371781872a62a556c98b3d3af9bfd62affeb3f64e3352a1b7e34c027":[16,0,0,162,3],
-"namespacehmap.html#a1119c8b4d29343f927c3ff5f0f67863e":[16,0,0,842]
+"namespacehmap.html#a1074c818c371781872a62a556c98b3d3af9bfd62affeb3f64e3352a1b7e34c027":[16,0,0,162,3]
 };

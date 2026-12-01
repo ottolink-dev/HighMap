@@ -31,6 +31,7 @@ var NAVTREEINDEX9 =
 "export__tiled_8cpp.html":[18,0,1,1,12,9],
 "export__usd_8cpp.html":[18,0,1,1,12,10],
 "fbm__functions_8cpp.html":[18,0,1,1,15,0],
+"feature__removal_8cpp.html":[18,0,1,1,38,0],
 "features_8hpp.html":[18,0,1,0,0,32],
 "features_8hpp_source.html":[18,0,1,0,0,32],
 "field__function_8cpp.html":[18,0,1,1,15,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX9 =
 "inpainting__gaussian_8cpp.html":[18,0,1,1,27,2],
 "interpolate1d_8cpp.html":[18,0,1,1,20,2],
 "interpolate1d_8hpp.html":[18,0,1,0,0,10,0],
-"interpolate1d_8hpp_source.html":[18,0,1,0,0,10,0],
-"interpolate2d_8cpp.html":[18,0,1,1,20,3]
+"interpolate1d_8hpp_source.html":[18,0,1,0,0,10,0]
 };

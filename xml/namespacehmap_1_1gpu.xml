@@ -13129,10 +13129,10 @@ This is an overloaded member function, provided for convenience. It differs from
         </inbodydescription>
         <location file="HighMap/src/hydrology/water_depth.cpp" line="413" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="413" bodyend="436" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1513" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1ac6263cc13b02f77fddd917b8fe4f2662" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a2a50c818865d03a9855f2332242d784b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::harmonic_interpolation</definition>
-        <argsstring>(const Array &amp;array, const Array &amp;mask_fixed_values, int iterations_max=500, float tolerance=1e-5f, float omega=0.f)</argsstring>
+        <argsstring>(const Array &amp;array, const Array &amp;mask_fixed_values, int iterations_max=500, float tolerance=1e-5f, float omega=0.f, int sync_interval=0, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
         <name>harmonic_interpolation</name>
         <qualifiedname>hmap::gpu::harmonic_interpolation</qualifiedname>
         <param>
@@ -13157,6 +13157,21 @@ This is an overloaded member function, provided for convenience. It differs from
           <type>float</type>
           <declname>omega</declname>
           <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>sync_interval</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> &amp;</type>
+          <declname>region</declname>
+          <defval><ref refid="structhmap_1_1UvTile_1acac98391a9428457ac4d8f3cca886c4e" kindref="member">UvTile::unit</ref>()</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> &amp;</type>
+          <declname>comm</declname>
+          <defval><ref refid="classhmap_1_1SingleArrayComm_1a4cc8e4cdcf75624d4dbf641f4da8435a" kindref="member">SingleArrayComm::instance</ref>()</defval>
         </param>
         <briefdescription>
 <para>Perform harmonic interpolation on GPU using Red-Black Successive Over-Relaxation (RB-SOR). </para>
@@ -13209,12 +13224,12 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" line="18" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" bodystart="18" bodyend="88" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="369" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" line="49" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" bodystart="49" bodyend="139" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="377" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1aef2c80d16aeb723a7125fb901ea8d6d7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a457ce860f6d06105a7a44857a6173fb3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::harmonic_interpolation</definition>
-        <argsstring>(const Array &amp;array, const Array &amp;mask_fixed_values, const Array &amp;dx, const Array &amp;dy, int iterations_max=500, float tolerance=1e-5f, float omega=0.f)</argsstring>
+        <argsstring>(const Array &amp;array, const Array &amp;mask_fixed_values, const Array &amp;dx, const Array &amp;dy, int iterations_max=500, float tolerance=1e-5f, float omega=0.f, int sync_interval=0, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
         <name>harmonic_interpolation</name>
         <qualifiedname>hmap::gpu::harmonic_interpolation</qualifiedname>
         <param>
@@ -13247,6 +13262,21 @@ This is an overloaded member function, provided for convenience. It differs from
           <type>float</type>
           <declname>omega</declname>
           <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>sync_interval</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> &amp;</type>
+          <declname>region</declname>
+          <defval><ref refid="structhmap_1_1UvTile_1acac98391a9428457ac4d8f3cca886c4e" kindref="member">UvTile::unit</ref>()</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> &amp;</type>
+          <declname>comm</declname>
+          <defval><ref refid="classhmap_1_1SingleArrayComm_1a4cc8e4cdcf75624d4dbf641f4da8435a" kindref="member">SingleArrayComm::instance</ref>()</defval>
         </param>
         <briefdescription>
 <para>Perform harmonic interpolation on GPU with 2D variable diffusion coefficients (Dx, Dy) using Red-Black SOR. </para>
@@ -13315,7 +13345,59 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" line="90" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" bodystart="90" bodyend="164" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="388" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" line="141" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" bodystart="141" bodyend="239" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="399" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1af3409805d4113a4540c1549e91762c02" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::gpu::biharmonic_interpolation</definition>
+        <argsstring>(const Array &amp;array, const Array &amp;mask_fixed_values, int iterations_max=1000, float tolerance=1e-5f, float omega=0.5f, int sync_interval=0, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
+        <name>biharmonic_interpolation</name>
+        <qualifiedname>hmap::gpu::biharmonic_interpolation</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>array</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>mask_fixed_values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>iterations_max</declname>
+          <defval>1000</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>tolerance</declname>
+          <defval>1e-5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>omega</declname>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>sync_interval</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> &amp;</type>
+          <declname>region</declname>
+          <defval><ref refid="structhmap_1_1UvTile_1acac98391a9428457ac4d8f3cca886c4e" kindref="member">UvTile::unit</ref>()</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> &amp;</type>
+          <declname>comm</declname>
+          <defval><ref refid="classhmap_1_1SingleArrayComm_1a4cc8e4cdcf75624d4dbf641f4da8435a" kindref="member">SingleArrayComm::instance</ref>()</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" line="241" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" bodystart="241" bodyend="328" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="410" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a7fca2b47602e86cf0c65908230bdee55" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -24280,6 +24362,126 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         <inbodydescription>
         </inbodydescription>
         <location file="HighMap/src/selector/selector_gpu.cpp" line="63" column="7" bodyfile="HighMap/src/selector/selector_gpu.cpp" bodystart="63" bodyend="80" declfile="HighMap/include/highmap/selector.hpp" declline="674" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a4409e52e0bf998c145cecd0f1efdad92" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::gpu::fill_masked_holes</definition>
+        <argsstring>(Array &amp;z, const Array &amp;mask, int iterations_max=500, float tolerance=1e-5f, float omega=0.f, int sync_interval=16, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
+        <name>fill_masked_holes</name>
+        <qualifiedname>hmap::gpu::fill_masked_holes</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>mask</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>iterations_max</declname>
+          <defval>500</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>tolerance</declname>
+          <defval>1e-5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>omega</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>sync_interval</declname>
+          <defval>16</defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> &amp;</type>
+          <declname>region</declname>
+          <defval><ref refid="structhmap_1_1UvTile_1acac98391a9428457ac4d8f3cca886c4e" kindref="member">UvTile::unit</ref>()</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> &amp;</type>
+          <declname>comm</declname>
+          <defval><ref refid="classhmap_1_1SingleArrayComm_1a4cc8e4cdcf75624d4dbf641f4da8435a" kindref="member">SingleArrayComm::instance</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>Fill masked holes in a heightmap by reconstructing the masked regions from the surrounding terrain using GPU biharmonic interpolation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Uses tileable GPU biharmonic interpolation to smoothly reconstruct the masked holes with $C^1$ continuity while preserving the original terrain outside the mask.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Heightmap to modify in-place. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Hole mask in <computeroutput>[0, 1]</computeroutput> (<computeroutput>&gt; 0</computeroutput> = holes to fill, <computeroutput>&lt;= 0</computeroutput> = preserved terrain). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>iterations_max</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Maximum number of iterations. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>tolerance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Convergence tolerance for biharmonic interpolation. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>omega</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Relaxation factor (0 = auto-computed default 0.5). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sync_interval</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Halo synchronization interval for tiled execution. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>region</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Tile descriptor for tiled execution. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>comm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Communicator for tiled execution. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/synthesis/feature_removal.cpp" line="15" column="6" bodyfile="HighMap/src/synthesis/feature_removal.cpp" bodystart="15" bodyend="56" declfile="HighMap/include/highmap/synthesis.hpp" declline="380" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a646bc97523a9d9d93712405e77c0c14b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>

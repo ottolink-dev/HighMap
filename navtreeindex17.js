@@ -1,5 +1,8 @@
 var NAVTREEINDEX17 =
 {
+"namespacehmap_1_1neighborhood.html#a15866a380d109861d405904760c17264":[16,0,0,2,6],
+"namespacehmap_1_1neighborhood.html#a185f583368e9047630b2a788d2bcb02c":[16,0,0,2,5],
+"namespacehmap_1_1neighborhood.html#a3b2652490f6e51df8fa1de6215d86b20":[16,0,0,2,3],
 "namespacehmap_1_1neighborhood.html#a6b1a4665bde6beaf3b96d40d027083a7":[16,0,0,2,4],
 "namespacehmap_1_1neighborhood.html#aaf79b79d8bf33769e641a751c317a3e0":[16,0,0,2,2],
 "namespacehmap_1_1va.html":[16,0,0,1],
@@ -90,7 +93,7 @@ var NAVTREEINDEX17 =
 "natural__neighbor__interpolator_8cpp.html":[18,0,1,1,20,14],
 "noise_8cpp.html":[18,0,1,1,28,0,4],
 "noise__functions_8cpp.html":[18,0,1,1,15,3],
-"non__parameteric__sampling_8cpp.html":[18,0,1,1,38,1],
+"non__parameteric__sampling_8cpp.html":[18,0,1,1,38,2],
 "normal__map_8cpp.html":[18,0,1,1,17,2],
 "normalize_8cpp.html":[18,0,1,1,37,2],
 "opencv_8hpp.html":[18,0,1,0,0,0,0],
@@ -150,7 +153,7 @@ var NAVTREEINDEX17 =
 "profiles_8hpp_source.html":[18,0,1,0,0,11,6],
 "profiling_8hpp.html":[18,0,1,0,0,47],
 "profiling_8hpp_source.html":[18,0,1,0,0,47],
-"quilting_8cpp.html":[18,0,1,1,38,2],
+"quilting_8cpp.html":[18,0,1,1,38,3],
 "radial__profile__function_8cpp.html":[18,0,1,1,23,5],
 "radix__heap_8hpp.html":[18,0,1,0,0,9,1],
 "radix__heap_8hpp_source.html":[18,0,1,0,0,9,1],
@@ -246,8 +249,5 @@ var NAVTREEINDEX17 =
 "string__utils_8hpp_source.html":[18,0,1,0,0,9,2],
 "structTileAccess.html":[17,0,3],
 "structTileAccess.html#a85ef50f062ccd9e180e515540cca15e0":[17,0,3,0],
-"structTileAccess.html#ab63f94ef811cf598818980a84c2cd39d":[17,0,3,2],
-"structTileAccess.html#ae6fe4c80de5359b04f183ec826c7bb2e":[17,0,3,1],
-"structhmap_1_1AABB2D.html":[16,0,0,65],
-"structhmap_1_1AABB2D.html":[17,0,0,63]
+"structTileAccess.html#ab63f94ef811cf598818980a84c2cd39d":[17,0,3,2]
 };
