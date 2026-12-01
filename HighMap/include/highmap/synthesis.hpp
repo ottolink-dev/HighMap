@@ -34,10 +34,15 @@
 #pragma once
 
 #include "highmap/array.hpp"
+#include "highmap/core/communicator_interface.hpp"
+#include "highmap/spatial/uv_tile.hpp"
 #include "highmap/transform.hpp"
 
 namespace hmap
 {
+
+struct ComputeMode;
+struct VirtualArray;
 
 /**
  * @brief Synthesize a heightmap with natural, approximate symmetry using
@@ -350,3 +355,35 @@ Array terrain_super_resolution(const Array &array,
                                int          sparsity = 1);
 
 } // namespace hmap
+
+namespace hmap::gpu
+{
+
+/**
+ * @brief Fill masked holes in a heightmap by reconstructing the masked regions
+ * from the surrounding terrain using GPU biharmonic interpolation.
+ *
+ * Uses tileable GPU biharmonic interpolation to smoothly reconstruct the
+ * masked holes with $C^1$ continuity while preserving the original terrain
+ * outside the mask.
+ *
+ * @param  z              Heightmap to modify in-place.
+ * @param  mask           Hole mask in `[0, 1]` (`> 0` = holes to fill,
+ *                        `<= 0` = preserved terrain).
+ * @param  iterations_max Maximum number of iterations.
+ * @param  tolerance      Convergence tolerance for biharmonic interpolation.
+ * @param  omega          Relaxation factor (0 = auto-computed default 0.5).
+ * @param  sync_interval  Halo synchronization interval for tiled execution.
+ * @param  region         Tile descriptor for tiled execution.
+ * @param  comm           Communicator for tiled execution.
+ */
+void fill_masked_holes(Array         &z,
+                       const Array   &mask,
+                       int            iterations_max = 500,
+                       float          tolerance = 1e-5f,
+                       float          omega = 0.f,
+                       int            sync_interval = 16,
+                       const UvTile  &region = UvTile::unit(),
+                       ICommunicator &comm = SingleArrayComm::instance());
+
+} // namespace hmap::gpu
