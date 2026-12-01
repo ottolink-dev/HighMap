@@ -1,0 +1,60 @@
+#include "highmap.hpp"
+
+int main(void)
+{
+  hmap::gpu::init_opencl();
+
+  const glm::ivec2 shape = {256, 256};
+  const glm::vec2  kw = {4.f, 4.f};
+  const int        seed = 1;
+
+  // Base terrain + unwanted localized feature (gaussian pulse)
+  hmap::Array z_base = hmap::noise_fbm(hmap::NoiseType::PERLIN,
+                                       shape,
+                                       kw,
+                                       seed);
+  hmap::Array feature = 0.8f * hmap::gaussian_pulse(shape, 0.1f);
+  hmap::Array z = z_base + feature;
+
+  // Removal mask covering the unwanted feature
+  hmap::Array mask = hmap::gaussian_pulse(shape, 0.14f);
+  hmap::make_binary(mask, 0.15f);
+
+  // 1. Harmonic interpolation reconstruction (monolithic)
+  hmap::Array z_harmonic = z;
+  hmap::gpu::fill_masked_holes(z_harmonic, mask);
+
+  // 2. Tiled VirtualArray execution
+  hmap::VirtualArray va_z(shape, {128, 128}, 8, hmap::StorageMode::VA_RAM);
+  hmap::VirtualArray va_mask(shape, {128, 128}, 8, hmap::StorageMode::VA_RAM);
+  hmap::ComputeMode  cm{.mode = hmap::ForEachMode::VA_DISTRIBUTED};
+
+  va_z.from_array(z, cm);
+  va_mask.from_array(mask, cm);
+  hmap::for_each_tile(
+      {&va_mask},
+      {&va_z},
+      [](const std::vector<const hmap::Array *> &inputs,
+         const std::vector<hmap::Array *>       &outputs,
+         const hmap::UvTile                     &region,
+         hmap::ICommunicator                    &comm)
+      {
+        hmap::gpu::fill_masked_holes(*outputs[0],
+                                   *inputs[0],
+                                   500,
+                                   1e-5f,
+                                   0.f,
+                                   16,
+                                   region,
+                                   comm);
+      },
+      cm);
+  hmap::Array z_tiled = va_z.to_array(cm);
+
+  hmap::export_banner_png("ex_feature_removal.png",
+                          {z, mask, z_harmonic, z_tiled},
+                          hmap::Cmap::TERRAIN,
+                          true);
+
+  return 0;
+}
