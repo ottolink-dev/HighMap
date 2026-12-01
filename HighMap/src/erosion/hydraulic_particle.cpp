@@ -11,6 +11,7 @@
 #include "highmap/array.hpp"
 #include "highmap/boundary.hpp"
 #include "highmap/erosion/hydraulic_erosion.hpp"
+#include "highmap/internal/upscale_delta.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/interpolate/interpolate_array.hpp"
 #include "highmap/opencl/gpu_opencl.hpp"
@@ -377,6 +378,220 @@ void hydraulic_particle_multiscale(Array                  &z,
                                                        mix,
                                                        warp);
                   });
+}
+
+void hydraulic_particle_upscaled(Array        &z,
+                                 int           nparticles,
+                                 std::uint32_t seed,
+                                 int           upscale_levels,
+                                 float         sharpness,
+                                 const Array  *p_mask,
+                                 const Array  *p_bedrock,
+                                 const Array  *p_erodibility,
+                                 const Array  *p_moisture_map,
+                                 const Array  *p_elevation_shift,
+                                 Array        *p_erosion_map,
+                                 Array        *p_deposition_map,
+                                 float         c_capacity,
+                                 float         c_erosion,
+                                 float         c_deposition,
+                                 float         c_inertia,
+                                 float         c_gravity,
+                                 float         drag_rate,
+                                 float         evap_rate,
+                                 float         talus_slope,
+                                 float         collapse_rate,
+                                 int           iterations,
+                                 float         warp)
+{
+  if (!validate_non_empty(z)) return;
+  if (p_mask && !validate_same_shape(z, *p_mask)) return;
+  if (p_bedrock && !validate_same_shape(z, *p_bedrock)) return;
+  if (p_erodibility && !validate_same_shape(z, *p_erodibility)) return;
+  if (p_moisture_map && !validate_same_shape(z, *p_moisture_map)) return;
+  if (p_elevation_shift && !validate_same_shape(z, *p_elevation_shift)) return;
+
+  if (upscale_levels <= 0)
+  {
+    gpu::hydraulic_particle(z,
+                            p_mask,
+                            nparticles,
+                            seed,
+                            p_bedrock,
+                            p_erodibility,
+                            p_moisture_map,
+                            p_elevation_shift,
+                            p_erosion_map,
+                            p_deposition_map,
+                            c_capacity,
+                            c_erosion,
+                            c_deposition,
+                            c_inertia,
+                            c_gravity,
+                            drag_rate,
+                            evap_rate,
+                            talus_slope,
+                            collapse_rate,
+                            iterations);
+    return;
+  }
+
+  // --- Super-octave geometric ladder beyond z.shape
+
+  const int        levels_clamped = std::clamp(upscale_levels, 1, 3);
+  const glm::ivec2 base_shape = z.shape;
+  const glm::ivec2 fine_shape = {base_shape.x << levels_clamped,
+                                 base_shape.y << levels_clamped};
+  const float      sharp_clamped = std::clamp(sharpness, 0.f, 1.f);
+
+  const Array z0 = z;
+  const Array z_fine_0 = z.resample_to_shape_bicubic(fine_shape);
+  Array       z_fine = z_fine_0;
+
+  // normalize geometric work shares across super-octaves
+  const float        share_decay = 0.6f;
+  std::vector<float> shares(levels_clamped);
+  float              share_sum = 0.f;
+
+  for (int k = 0; k < levels_clamped; ++k)
+  {
+    shares[k] = std::pow(share_decay, static_cast<float>(k));
+    share_sum += shares[k];
+  }
+
+  for (float &s : shares)
+    s /= share_sum;
+
+  // --- Coarse-to-fine super-octave cascade
+
+  for (int k = 1; k <= levels_clamped; ++k)
+  {
+    const glm::ivec2 lvl_shape = {base_shape.x << k, base_shape.y << k};
+    const float      scale_f = static_cast<float>(1 << k);
+    const float      inv_f = 1.f / scale_f;
+    const float      share_k = shares[k - 1];
+
+    // continuum-consistent scaling for finer grid spacing dx / scale_f
+    const int lvl_particles = std::max(
+        1,
+        static_cast<int>(
+            std::lround(share_k * static_cast<float>(nparticles) * scale_f *
+                        scale_f)));
+    const float lvl_capacity = c_capacity * scale_f;
+    const float lvl_evap = 1.f -
+                           std::pow(1.f - std::clamp(evap_rate, 0.f, 0.999f),
+                                    inv_f);
+    const float lvl_drag = 1.f -
+                           std::pow(1.f - std::clamp(drag_rate, 0.f, 0.999f),
+                                    inv_f);
+    const float lvl_inertia =
+        (c_inertia > 0.f) ? std::pow(std::clamp(c_inertia, 0.f, 1.f), inv_f)
+                          : 0.f;
+    const int           lvl_iters = std::max(1, iterations);
+    const std::uint32_t lvl_seed = seed + static_cast<std::uint32_t>(k * 1009);
+
+    Array lvl_bedrock;
+    Array lvl_erodibility;
+    Array lvl_moisture;
+    Array lvl_shift;
+
+    if (p_bedrock) lvl_bedrock = p_bedrock->resample_to_shape_bicubic(lvl_shape);
+    if (p_erodibility)
+      lvl_erodibility = p_erodibility->resample_to_shape(lvl_shape);
+    if (p_moisture_map)
+      lvl_moisture = p_moisture_map->resample_to_shape(lvl_shape);
+    if (p_elevation_shift)
+      lvl_shift = p_elevation_shift->resample_to_shape(lvl_shape);
+
+    if (k < levels_clamped)
+    {
+      Array z_lvl = z_fine.resample_to_shape(lvl_shape);
+      Array z_lvl_before = z_lvl;
+
+      gpu::hydraulic_particle(z_lvl,
+                              lvl_particles,
+                              lvl_seed,
+                              p_bedrock ? &lvl_bedrock : nullptr,
+                              p_erodibility ? &lvl_erodibility : nullptr,
+                              p_moisture_map ? &lvl_moisture : nullptr,
+                              p_elevation_shift ? &lvl_shift : nullptr,
+                              nullptr,
+                              nullptr,
+                              lvl_capacity,
+                              c_erosion,
+                              c_deposition,
+                              lvl_inertia,
+                              c_gravity,
+                              lvl_drag,
+                              lvl_evap,
+                              talus_slope,
+                              collapse_rate,
+                              lvl_iters);
+
+      Array dz_lvl = z_lvl - z_lvl_before;
+      Array dz_up = resample_bicubic_warp(
+          dz_lvl,
+          fine_shape,
+          warp,
+          seed + static_cast<std::uint32_t>(k * 37));
+
+      z_fine += dz_up;
+      if (p_bedrock)
+      {
+        Array bed_fine = p_bedrock->resample_to_shape_bicubic(fine_shape);
+        z_fine = maximum(bed_fine, z_fine);
+      }
+    }
+    else
+    {
+      gpu::hydraulic_particle(z_fine,
+                              lvl_particles,
+                              lvl_seed,
+                              p_bedrock ? &lvl_bedrock : nullptr,
+                              p_erodibility ? &lvl_erodibility : nullptr,
+                              p_moisture_map ? &lvl_moisture : nullptr,
+                              p_elevation_shift ? &lvl_shift : nullptr,
+                              nullptr,
+                              nullptr,
+                              lvl_capacity,
+                              c_erosion,
+                              c_deposition,
+                              lvl_inertia,
+                              c_gravity,
+                              lvl_drag,
+                              lvl_evap,
+                              talus_slope,
+                              collapse_rate,
+                              lvl_iters);
+    }
+  }
+
+  // --- Delta-only channel-preserving downprojection
+
+  Array dz_fine = z_fine - z_fine_0;
+  Array dz = downsample_erosion_delta(dz_fine, base_shape, sharp_clamped);
+  Array z_eroded = z0 + dz;
+
+  if (p_bedrock) z_eroded = maximum(*p_bedrock, z_eroded);
+
+  if (p_mask)
+    z = lerp(z0, z_eroded, *p_mask);
+  else
+    z = z_eroded;
+
+  // --- Optional output maps
+
+  if (p_erosion_map)
+  {
+    *p_erosion_map = z0 - z;
+    clamp_min(*p_erosion_map, 0.f);
+  }
+
+  if (p_deposition_map)
+  {
+    *p_deposition_map = z - z0;
+    clamp_min(*p_deposition_map, 0.f);
+  }
 }
 
 } // namespace hmap::gpu

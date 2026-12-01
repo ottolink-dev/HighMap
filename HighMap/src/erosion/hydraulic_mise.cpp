@@ -20,6 +20,7 @@
 #include "highmap/erosion/hydraulic_erosion.hpp"
 #include "highmap/hydrology/hydrology.hpp"
 #include "highmap/internal/radix_heap.hpp"
+#include "highmap/internal/upscale_delta.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/interpolate/interpolate2d.hpp"
 #include "highmap/interpolate/interpolate_array.hpp"
@@ -672,6 +673,122 @@ void hydraulic_mise(Array            &z,
     if (p_sediment) *p_sediment *= (*p_mask);
     if (p_erosion_map) *p_erosion_map *= (*p_mask);
     if (p_deposition_map) *p_deposition_map *= (*p_mask);
+  }
+}
+
+void hydraulic_mise_upscaled(Array            &z,
+                             const MiseParams &params,
+                             int               upscale_levels,
+                             float             sharpness,
+                             const Array      *p_mask,
+                             const Array      *p_bedrock,
+                             const Array      *p_erodibility,
+                             const Array      *p_moisture_map,
+                             const Array      *p_outlet,
+                             Array            *p_sediment,
+                             Array            *p_flow,
+                             Array            *p_erosion_map,
+                             Array            *p_deposition_map)
+{
+  if (!validate_non_empty(z)) return;
+  if (!validate_finite(z)) return;
+  if (p_mask && !validate_same_shape(z, *p_mask)) return;
+  if (p_bedrock && !validate_same_shape(z, *p_bedrock)) return;
+  if (p_erodibility && !validate_same_shape(z, *p_erodibility)) return;
+  if (p_moisture_map && !validate_same_shape(z, *p_moisture_map)) return;
+  if (p_outlet && !validate_same_shape(z, *p_outlet)) return;
+
+  if (upscale_levels <= 0)
+  {
+    hydraulic_mise(z,
+                   p_mask,
+                   params,
+                   p_bedrock,
+                   p_erodibility,
+                   p_moisture_map,
+                   p_outlet,
+                   p_sediment,
+                   p_flow,
+                   p_erosion_map,
+                   p_deposition_map);
+    return;
+  }
+
+  // --- Super-octave pyramid resolution
+
+  const int        levels_clamped = std::clamp(upscale_levels, 1, 4);
+  const glm::ivec2 base_shape = z.shape;
+  const glm::ivec2 fine_shape = {base_shape.x << levels_clamped,
+                                 base_shape.y << levels_clamped};
+  const float      sharp_clamped = std::clamp(sharpness, 0.f, 1.f);
+
+  const Array z0 = z;
+  const Array z_fine_0 = z.resample_to_shape_bicubic(fine_shape);
+  Array       z_fine = z_fine_0;
+
+  Array bedrock_fine;
+  Array erod_fine;
+  Array moist_fine;
+  Array outlet_fine;
+
+  if (p_bedrock) bedrock_fine = p_bedrock->resample_to_shape_bicubic(fine_shape);
+  if (p_erodibility) erod_fine = p_erodibility->resample_to_shape(fine_shape);
+  if (p_moisture_map) moist_fine = p_moisture_map->resample_to_shape(fine_shape);
+  if (p_outlet) outlet_fine = p_outlet->resample_to_shape_nearest(fine_shape);
+
+  Array sed_fine;
+  Array flow_fine;
+
+  // pursue MISE multiscale cascade through fine_shape
+  hydraulic_mise(z_fine,
+                 params,
+                 p_bedrock ? &bedrock_fine : nullptr,
+                 p_erodibility ? &erod_fine : nullptr,
+                 p_moisture_map ? &moist_fine : nullptr,
+                 p_outlet ? &outlet_fine : nullptr,
+                 p_sediment ? &sed_fine : nullptr,
+                 p_flow ? &flow_fine : nullptr,
+                 nullptr,
+                 nullptr);
+
+  // --- Delta-only channel-preserving downprojection
+
+  Array dz_fine = z_fine - z_fine_0;
+  Array dz = downsample_erosion_delta(dz_fine, base_shape, sharp_clamped);
+  Array z_eroded = z0 + dz;
+
+  if (p_bedrock) clamp_min(z_eroded, minimum(z0, *p_bedrock));
+
+  if (p_mask)
+    z = lerp(z0, z_eroded, *p_mask);
+  else
+    z = z_eroded;
+
+  // --- Optional output maps
+
+  if (p_sediment)
+  {
+    *p_sediment = downsample_erosion_delta(sed_fine, base_shape, sharp_clamped);
+    clamp_min(*p_sediment, 0.f);
+    if (p_mask) *p_sediment *= (*p_mask);
+  }
+
+  if (p_flow)
+  {
+    *p_flow = downsample_erosion_delta(flow_fine, base_shape, sharp_clamped);
+    clamp_min(*p_flow, 0.f);
+  }
+
+  if (p_erosion_map)
+  {
+    *p_erosion_map = z0 - z;
+    clamp_min(*p_erosion_map, 0.f);
+  }
+
+  if (p_deposition_map)
+  {
+    *p_deposition_map = z - z0;
+    clamp_min(*p_deposition_map, 0.f);
   }
 }
 

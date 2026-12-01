@@ -1,0 +1,2 @@
+add_executable(ex_hydraulic_particle_upscaled ex_hydraulic_particle_upscaled.cpp)
+target_link_libraries(ex_hydraulic_particle_upscaled highmap)

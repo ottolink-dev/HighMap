@@ -92,6 +92,44 @@ void hydraulic_mise(Array            &z,
                     Array            *p_erosion_map = nullptr,
                     Array            *p_deposition_map = nullptr);
 
+/**
+ * @brief Simulates multiscale implicit stream-power hydraulic erosion (MISE)
+ * extended with finer super-octave levels beyond the input array resolution.
+ *
+ * Pursues the MISE coarse-to-fine pyramid `upscale_levels` octaves beyond
+ * `z.shape` (e.g., 1 -> 2x, 2 -> 4x) and projects the fine-scale erosion delta
+ * back onto `z` using sub-pixel-bounded Nyquist sharpening so untouched ridges
+ * remain unblurred while fine rills and V-valleys imprint crisply.
+ *
+ * @param z                Heightmap array to be eroded in-place.
+ * @param params           Solver parameters.
+ * @param upscale_levels   Number of extra fine octaves beyond `z.shape` (>= 1).
+ * @param sharpness        Channel-preserving downprojection sharpness in [0, 1].
+ * @param p_mask           Optional intensity mask in [0, 1].
+ * @param p_bedrock        Optional bedrock array bounding maximum erosion depth.
+ * @param p_erodibility    Optional spatial erodibility multiplier array.
+ * @param p_moisture_map   Optional precipitation / moisture weight map.
+ * @param p_outlet         Optional outlet mask (>0 flags fixed base-level
+ *                         cells).
+ * @param p_sediment       Optional output loose sediment thickness.
+ * @param p_flow           Optional output normalized drainage flow area.
+ * @param p_erosion_map    Optional output erosion delta.
+ * @param p_deposition_map Optional output deposition delta.
+ */
+void hydraulic_mise_upscaled(Array            &z,
+                             const MiseParams &params = MiseParams(),
+                             int               upscale_levels = 1,
+                             float             sharpness = 0.75f,
+                             const Array      *p_mask = nullptr,
+                             const Array      *p_bedrock = nullptr,
+                             const Array      *p_erodibility = nullptr,
+                             const Array      *p_moisture_map = nullptr,
+                             const Array      *p_outlet = nullptr,
+                             Array            *p_sediment = nullptr,
+                             Array            *p_flow = nullptr,
+                             Array            *p_erosion_map = nullptr,
+                             Array            *p_deposition_map = nullptr);
+
 } // namespace hmap
 
 namespace hmap::gpu
@@ -268,6 +306,59 @@ void hydraulic_particle_multiscale(
     float                   collapse_rate = 0.1f,
     float                   mix = 1.f,
     float                   warp = 0.35f);
+
+/**
+ * @brief Simulates super-octave particle-based hydraulic erosion at finer
+ * resolutions beyond `z.shape` with continuum-consistent parameter scaling and
+ * delta-only downprojection.
+ *
+ * @param z                 Heightmap array to modify in-place.
+ * @param nparticles        Base particle count at `z.shape` (scaled per octave).
+ * @param seed              Random seed.
+ * @param upscale_levels    Number of finer octaves beyond `z.shape` (>= 1).
+ * @param sharpness         Channel-preserving downprojection sharpness [0, 1].
+ * @param p_mask            Optional intensity mask in [0, 1].
+ * @param p_bedrock         Optional bedrock array.
+ * @param p_erodibility     Optional spatial erodibility multiplier array.
+ * @param p_moisture_map    Optional moisture map.
+ * @param p_elevation_shift Optional elevation shift map.
+ * @param p_erosion_map     Optional output erosion delta.
+ * @param p_deposition_map  Optional output deposition delta.
+ * @param c_capacity        Base sediment capacity factor.
+ * @param c_erosion         Erosion rate coefficient.
+ * @param c_deposition      Deposition rate coefficient.
+ * @param c_inertia         Base particle inertia factor.
+ * @param c_gravity         Gravity factor.
+ * @param drag_rate         Base velocity damping per step.
+ * @param evap_rate         Base evaporation rate per step.
+ * @param talus_slope       Domain-normalized talus slope threshold.
+ * @param collapse_rate     Bank collapse rate.
+ * @param iterations        Sequential sub-passes per super-octave.
+ * @param warp              Domain warp amplitude between super-octaves.
+ */
+void hydraulic_particle_upscaled(Array        &z,
+                                 int           nparticles,
+                                 std::uint32_t seed,
+                                 int           upscale_levels = 1,
+                                 float         sharpness = 0.75f,
+                                 const Array  *p_mask = nullptr,
+                                 const Array  *p_bedrock = nullptr,
+                                 const Array  *p_erodibility = nullptr,
+                                 const Array  *p_moisture_map = nullptr,
+                                 const Array  *p_elevation_shift = nullptr,
+                                 Array        *p_erosion_map = nullptr,
+                                 Array        *p_deposition_map = nullptr,
+                                 float         c_capacity = 10.f,
+                                 float         c_erosion = 0.05f,
+                                 float         c_deposition = 0.05f,
+                                 float         c_inertia = 0.01f,
+                                 float         c_gravity = 1.f,
+                                 float         drag_rate = 0.001f,
+                                 float         evap_rate = 0.001f,
+                                 float         talus_slope = 2.f,
+                                 float         collapse_rate = 0.1f,
+                                 int           iterations = 2,
+                                 float         warp = 0.25f);
 
 /**
  * @brief Particle-based hydraulic erosion with flow-field coupling (McDonald's
