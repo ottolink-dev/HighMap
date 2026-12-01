@@ -24,27 +24,82 @@ void fill_masked_holes(Array         &z,
   if (!validate_non_empty(z)) return;
   if (!validate_same_shape(z, mask)) return;
 
+  const int   nx = z.shape.x;
+  const int   ny = z.shape.y;
   const Array z_orig = z;
 
   // Build fixed-value mask: 1 where terrain is preserved, 0 where removed
   Array mask_fixed(z.shape);
-  for (int j = 0; j < z.shape.y; ++j)
-    for (int i = 0; i < z.shape.x; ++i)
-      mask_fixed(i, j) = (mask(i, j) > 0.f) ? 0.f : 1.f;
+  Array z_init(z.shape, 0.f);
 
-  Array z_reconstructed = gpu::biharmonic_interpolation(z_orig,
-                                                        mask_fixed,
-                                                        iterations_max,
-                                                        tolerance,
-                                                        omega,
-                                                        sync_interval,
-                                                        region,
-                                                        comm);
+  for (int j = 0; j < ny; ++j)
+    for (int i = 0; i < nx; ++i)
+    {
+      const bool fixed = (mask(i, j) <= 0.f);
+      mask_fixed(i, j) = fixed ? 1.f : 0.f;
+      if (fixed) z_init(i, j) = z_orig(i, j);
+    }
+
+  // Extract exterior gradients only where the 4-neighborhood is outside the
+  // hole, ensuring zero data leakage from inside the masked region
+  Array mask_grad_fixed(z.shape, 0.f);
+  Array gx(z.shape, 0.f);
+  Array gy(z.shape, 0.f);
+
+  for (int j = 1; j < ny - 1; ++j)
+    for (int i = 1; i < nx - 1; ++i)
+    {
+      if (mask(i, j) <= 0.f && mask(i - 1, j) <= 0.f && mask(i + 1, j) <= 0.f &&
+          mask(i, j - 1) <= 0.f && mask(i, j + 1) <= 0.f)
+      {
+        mask_grad_fixed(i, j) = 1.f;
+        gx(i, j) = 0.5f * (z_orig(i + 1, j) - z_orig(i - 1, j));
+        gy(i, j) = 0.5f * (z_orig(i, j + 1) - z_orig(i, j - 1));
+      }
+    }
+
+  // 1. Harmonically interpolate gradients across the hole
+  Array gx_interp = gpu::harmonic_interpolation(gx,
+                                                mask_grad_fixed,
+                                                iterations_max,
+                                                tolerance,
+                                                omega,
+                                                sync_interval,
+                                                region,
+                                                comm);
+
+  Array gy_interp = gpu::harmonic_interpolation(gy,
+                                                mask_grad_fixed,
+                                                iterations_max,
+                                                tolerance,
+                                                omega,
+                                                sync_interval,
+                                                region,
+                                                comm);
+
+  // 2. Compute divergence rhs = div(g) and solve harmonic equation with rhs
+  Array rhs(z.shape, 0.f);
+  for (int j = 1; j < ny - 1; ++j)
+    for (int i = 1; i < nx - 1; ++i)
+    {
+      rhs(i, j) = 0.5f * (gx_interp(i + 1, j) - gx_interp(i - 1, j)) +
+                  0.5f * (gy_interp(i, j + 1) - gy_interp(i, j - 1));
+    }
+
+  Array z_reconstructed = gpu::harmonic_interpolation(z_init,
+                                                      mask_fixed,
+                                                      iterations_max,
+                                                      tolerance,
+                                                      omega,
+                                                      sync_interval,
+                                                      region,
+                                                      comm,
+                                                      &rhs);
 
   // Blend reconstructed region with original terrain, strictly preserving
   // cells where mask <= 0
-  for (int j = 0; j < z.shape.y; ++j)
-    for (int i = 0; i < z.shape.x; ++i)
+  for (int j = 0; j < ny; ++j)
+    for (int i = 0; i < nx; ++i)
     {
       const float w = std::clamp(mask(i, j), 0.f, 1.f);
       if (w > 0.f)

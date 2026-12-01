@@ -179,7 +179,8 @@ Array harmonic_interpolation(const Array   &array,
                              float          omega = 0.f,
                              int            sync_interval = 0,
                              const UvTile  &region = UvTile::unit(),
-                             ICommunicator &comm = SingleArrayComm::instance());
+                             ICommunicator &comm = SingleArrayComm::instance(),
+                             const Array   *p_rhs = nullptr);
 
 /**
  * @brief Perform harmonic interpolation on a 2D array with 2D variable
@@ -381,7 +382,8 @@ Array harmonic_interpolation(const Array   &array,
                              float          omega = 0.f,
                              int            sync_interval = 0,
                              const UvTile  &region = UvTile::unit(),
-                             ICommunicator &comm = SingleArrayComm::instance());
+                             ICommunicator &comm = SingleArrayComm::instance(),
+                             const Array   *p_rhs = nullptr);
 
 /*! @brief Perform harmonic interpolation on GPU with 2D variable diffusion
    coefficients (Dx, Dy) using Red-Black SOR.

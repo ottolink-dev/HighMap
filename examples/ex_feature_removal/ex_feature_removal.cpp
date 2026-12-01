@@ -20,6 +20,11 @@ int main(void)
   hmap::Array mask = hmap::gaussian_pulse(shape, 0.14f);
   hmap::make_binary(mask, 0.15f);
 
+  // Zero out the masked region so reconstruction uses no data from inside
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      if (mask(i, j) > 0.f) z(i, j) = 0.f;
+
   // 1. Harmonic interpolation reconstruction (monolithic)
   hmap::Array z_harmonic = z;
   hmap::gpu::fill_masked_holes(z_harmonic, mask);
@@ -40,13 +45,13 @@ int main(void)
          hmap::ICommunicator                    &comm)
       {
         hmap::gpu::fill_masked_holes(*outputs[0],
-                                   *inputs[0],
-                                   500,
-                                   1e-5f,
-                                   0.f,
-                                   16,
-                                   region,
-                                   comm);
+                                     *inputs[0],
+                                     500,
+                                     1e-5f,
+                                     0.f,
+                                     1,
+                                     region,
+                                     comm);
       },
       cm);
   hmap::Array z_tiled = va_z.to_array(cm);
