@@ -1,6 +1,5 @@
 var NAVTREEINDEX24 =
 {
-"test__graph_8cpp.html#acae7b4a868c7ef61b6affc5623dc5814":[18,0,2,0,42,4],
 "test__graph_8cpp.html#ad253afab5caaa309f1909b17d9ecb755":[18,0,2,0,42,7],
 "test__graph_8cpp.html#ae69fecdc6cfd307f79d95bbe703db1db":[18,0,2,0,42,1],
 "test__grids_8cpp.html":[18,0,2,0,43],
@@ -249,5 +248,6 @@ var NAVTREEINDEX24 =
 "test__point_8cpp.html#a9c83453ff646e216edecd028ad49965d":[18,0,2,0,67,23],
 "test__point_8cpp.html#aa191917728614c210eb51b166798c3a4":[18,0,2,0,67,1],
 "test__point_8cpp.html#aac87d74f53731d0c42f7d1d7a5d405a1":[18,0,2,0,67,5],
-"test__point_8cpp.html#abfd452f0dd09fdb2efc3174a39786c6a":[18,0,2,0,67,0]
+"test__point_8cpp.html#abfd452f0dd09fdb2efc3174a39786c6a":[18,0,2,0,67,0],
+"test__point_8cpp.html#ac3e45516111c90d86efc4404e2e734c0":[18,0,2,0,67,3]
 };

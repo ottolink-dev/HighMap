@@ -1,6 +1,5 @@
 var NAVTREEINDEX17 =
 {
-"namespacehmap_1_1neighborhood.html":[16,0,0,2],
 "namespacehmap_1_1neighborhood.html#a15866a380d109861d405904760c17264":[16,0,0,2,6],
 "namespacehmap_1_1neighborhood.html#a185f583368e9047630b2a788d2bcb02c":[16,0,0,2,5],
 "namespacehmap_1_1neighborhood.html#a3b2652490f6e51df8fa1de6215d86b20":[16,0,0,2,3],
@@ -249,5 +248,6 @@ var NAVTREEINDEX17 =
 "string__utils_8hpp.html":[18,0,1,0,0,9,2],
 "string__utils_8hpp_source.html":[18,0,1,0,0,9,2],
 "structTileAccess.html":[17,0,3],
-"structTileAccess.html#a85ef50f062ccd9e180e515540cca15e0":[17,0,3,0]
+"structTileAccess.html#a85ef50f062ccd9e180e515540cca15e0":[17,0,3,0],
+"structTileAccess.html#ab63f94ef811cf598818980a84c2cd39d":[17,0,3,2]
 };

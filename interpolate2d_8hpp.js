@@ -12,7 +12,7 @@ var interpolate2d_8hpp =
     [ "hmap::bilinear_interp", "namespacehmap.html#a32a6621a3e1bc6fff747e47efcc8497f", null ],
     [ "hmap::bspline_weights", "namespacehmap.html#a5acb8e41f754d937559eb89abb87a53d", null ],
     [ "hmap::cubic_interpolate", "namespacehmap.html#ad4d954d9eeef8a212738fe8774bfcb92", null ],
-    [ "hmap::harmonic_interpolation", "namespacehmap.html#a37d869cec69519a5e80f490b145082a0", null ],
+    [ "hmap::harmonic_interpolation", "namespacehmap.html#a69555f39cbbaf5cbb9b1d61acf6c7789", null ],
     [ "hmap::harmonic_interpolation", "namespacehmap.html#aaae23a60081c2e2473ad724c1615bb6a", null ],
     [ "hmap::interpolate2d", "namespacehmap.html#a9350a370f8ae643fddac4cf8e71625c4", null ],
     [ "hmap::interpolate2d_delaunay", "namespacehmap.html#aa1c56f8a46239a1794a6f3e47c3a49bf", null ],

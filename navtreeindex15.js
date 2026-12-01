@@ -1,6 +1,5 @@
 var NAVTREEINDEX15 =
 {
-"namespacehmap.html#ad78d0f991f4f0eee67929b00469aea39":[16,0,0,688],
 "namespacehmap.html#ad81052648d6008d2b7b4a5a36a2d7830":[16,0,0,474],
 "namespacehmap.html#ad8482d5a5c0650c20ffe1dc86b5f8a61":[16,0,0,1056],
 "namespacehmap.html#ad880e48991b3beda92660d62c2bb0294":[16,0,0,295],
@@ -86,7 +85,7 @@ var NAVTREEINDEX15 =
 "namespacehmap.html#ae80026143790cc7a8f0dd1f4c7bc8e24":[16,0,0,287],
 "namespacehmap.html#ae8bdfc965780305d1d26ff8b84e1dced":[16,0,0,225],
 "namespacehmap.html#ae9761a6d8d3b32eda18f767d10489e73":[16,0,0,397],
-"namespacehmap.html#ae9fdad0f3b47dbb21de79fb0d4ab46d5":[16,0,0,1080],
+"namespacehmap.html#ae9fdad0f3b47dbb21de79fb0d4ab46d5":[16,0,0,1079],
 "namespacehmap.html#ae9fece3e5896d3a5fe4a89d76d6b9dba":[16,0,0,417],
 "namespacehmap.html#aeb27a88fc257ddfb11aa587eb7a796df":[16,0,0,680],
 "namespacehmap.html#aeb287bebf689e973b6b5ed1020968d8f":[16,0,0,679],
@@ -95,7 +94,7 @@ var NAVTREEINDEX15 =
 "namespacehmap.html#aec2b0c4bc7a299e0506e3568715c38a8":[16,0,0,1053],
 "namespacehmap.html#aec6ff7b54fb5d02804aa8de94bcd4caa":[16,0,0,957],
 "namespacehmap.html#aec795a9ab2b98eb95af8e13688175fce":[16,0,0,246],
-"namespacehmap.html#aed9491c87a175e07ff614dfa3ad8b4f4":[16,0,0,1072],
+"namespacehmap.html#aed9491c87a175e07ff614dfa3ad8b4f4":[16,0,0,1071],
 "namespacehmap.html#aedd4a3e6f5dcabc77e7e3cb10b934a9c":[16,0,0,855],
 "namespacehmap.html#aef1dc5b3a25a153ec393f440909854b7":[16,0,0,630],
 "namespacehmap.html#aefc8cbe645337bb5b663436c0324f9e2":[16,0,0,239],
@@ -131,12 +130,12 @@ var NAVTREEINDEX15 =
 "namespacehmap.html#af7e727801d6eb9ecc33881d8f2b95489":[16,0,0,831],
 "namespacehmap.html#af80bcff234bf1482cf26896b9d21d270":[16,0,0,749],
 "namespacehmap.html#af8950d06447258f6e3fc9daf98e01737":[16,0,0,176],
-"namespacehmap.html#af89c2c8a7e01a24b8f822f655646d1c0":[16,0,0,1081],
+"namespacehmap.html#af89c2c8a7e01a24b8f822f655646d1c0":[16,0,0,1080],
 "namespacehmap.html#af8dc7ce1ae44750316d846345854c408":[16,0,0,1015],
 "namespacehmap.html#af8f580c9d50a07585257569bd1160891":[16,0,0,560],
 "namespacehmap.html#af91a60a9fcbed7e38f53df57631a5298":[16,0,0,191],
 "namespacehmap.html#af91e2b8638aab2c4357ce37812b8a99c":[16,0,0,286],
-"namespacehmap.html#af988efebdf30c6135f68af79aaa83605":[16,0,0,1067],
+"namespacehmap.html#af988efebdf30c6135f68af79aaa83605":[16,0,0,1066],
 "namespacehmap.html#af9b55527f8d0f1c01d110b3144ee7d91":[16,0,0,460],
 "namespacehmap.html#af9c177ab17b1ed4411ad9d5b2d49b5d8":[16,0,0,509],
 "namespacehmap.html#af9d19d427c72cbb730e2a8b8605a21d5":[16,0,0,285],
@@ -249,5 +248,6 @@ var NAVTREEINDEX15 =
 "namespacehmap_1_1gpu.html#a44a762380f00cd1edc09f98468095215":[16,0,0,0,19],
 "namespacehmap_1_1gpu.html#a457ce860f6d06105a7a44857a6173fb3":[16,0,0,0,150],
 "namespacehmap_1_1gpu.html#a4744808e10a1dfaf752cd68366824ee9":[16,0,0,0,114],
-"namespacehmap_1_1gpu.html#a47c2e99ee276a5b249e6ba593b1db505":[16,0,0,0,263]
+"namespacehmap_1_1gpu.html#a47c2e99ee276a5b249e6ba593b1db505":[16,0,0,0,263],
+"namespacehmap_1_1gpu.html#a48ff1f934e26f7cf4e4a456c15421a3a":[16,0,0,0,265]
 };
