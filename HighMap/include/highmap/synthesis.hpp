@@ -382,7 +382,7 @@ void fill_masked_holes(Array         &z,
                        int            iterations_max = 500,
                        float          tolerance = 1e-5f,
                        float          omega = 0.f,
-                       int            sync_interval = 16,
+                       int            sync_interval = 1,
                        const UvTile  &region = UvTile::unit(),
                        ICommunicator &comm = SingleArrayComm::instance());
 
