@@ -409,13 +409,14 @@ Array harmonic_interpolation(const Array   &array,
                              const UvTile  &region = UvTile::unit(),
                              ICommunicator &comm = SingleArrayComm::instance());
 
-Array biharmonic_interpolation(const Array   &array,
-                               const Array   &mask_fixed_values,
-                               int            iterations_max = 1000,
-                               float          tolerance = 1e-5f,
-                               float          omega = 0.5f,
-                               int            sync_interval = 0,
-                               const UvTile  &region = UvTile::unit(),
-                               ICommunicator &comm = SingleArrayComm::instance());
+Array biharmonic_interpolation(
+    const Array   &array,
+    const Array   &mask_fixed_values,
+    int            iterations_max = 1000,
+    float          tolerance = 1e-5f,
+    float          omega = 0.5f,
+    int            sync_interval = 0,
+    const UvTile  &region = UvTile::unit(),
+    ICommunicator &comm = SingleArrayComm::instance());
 
 } // namespace hmap::gpu
