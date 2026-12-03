@@ -376,7 +376,8 @@ namespace hmap::gpu
  * @param  detail_amplitude Amplitude of gradient-patch detail injected inside
  *                          the hole (`0.f` = pure smooth harmonic fill).
  * @param  patch_size       Side length of gradient patches harvested from the
- *                          unmasked terrain.
+ *                          unmasked terrain (if `< 4`, detail transfer is
+ *                          skipped).
  * @param  seed             Random seed for deterministic patch selection.
  * @param  sync_interval    Halo synchronization interval for tiled execution.
  * @param  region           Tile descriptor for tiled execution.
