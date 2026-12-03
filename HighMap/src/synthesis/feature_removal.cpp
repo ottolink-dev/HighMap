@@ -539,7 +539,10 @@ void fill_masked_holes(Array         &z,
   if (z_ptp > 0.f)
   {
     const float k_smooth = 0.05f * z_ptp;
-    clamp_smooth(z_reconstructed, z_min - k_smooth, z_max + k_smooth, k_smooth);
+    clamp_smooth(z_reconstructed,
+                 z_min - k_smooth,
+                 z_max + 0.5f * z_ptp,
+                 k_smooth);
   }
   else
   {
