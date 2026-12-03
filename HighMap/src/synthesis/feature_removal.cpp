@@ -393,7 +393,7 @@ void fill_masked_holes(Array         &z,
                                 gx_detail,
                                 gy_detail);
 
-    const float taper_radius = 4.f;
+    const float taper_radius = 10.f;
 
     for (int j = 0; j < ny; ++j)
       for (int i = 0; i < nx; ++i)
