@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <random>
 #include <vector>
 
@@ -269,17 +270,22 @@ void fill_masked_holes(Array         &z,
   const int   ny = z.shape.y;
   const Array z_orig = z;
 
-  // --- Compute mean of preserved terrain for initial guess
+  // --- Compute statistics of preserved terrain
 
   double sum_preserved = 0.0;
   double count_preserved = 0.0;
+  float  z_min = std::numeric_limits<float>::max();
+  float  z_max = std::numeric_limits<float>::lowest();
 
   for (int j = 0; j < ny; ++j)
     for (int i = 0; i < nx; ++i)
       if (mask(i, j) <= 0.f)
       {
-        sum_preserved += static_cast<double>(z_orig(i, j));
+        const float val = z_orig(i, j);
+        sum_preserved += static_cast<double>(val);
         count_preserved += 1.0;
+        z_min = std::min(z_min, val);
+        z_max = std::max(z_max, val);
       }
 
   if (comm.size() > 1)
@@ -288,6 +294,14 @@ void fill_masked_holes(Array         &z,
         comm.all_reduce(static_cast<float>(sum_preserved), ReduceOp::Sum));
     count_preserved = static_cast<double>(
         comm.all_reduce(static_cast<float>(count_preserved), ReduceOp::Sum));
+    z_min = comm.all_reduce(z_min, ReduceOp::Min);
+    z_max = comm.all_reduce(z_max, ReduceOp::Max);
+  }
+
+  if (count_preserved <= 0.0)
+  {
+    z_min = 0.f;
+    z_max = 0.f;
   }
 
   const float z_mean = (count_preserved > 0.0)
@@ -359,6 +373,8 @@ void fill_masked_holes(Array         &z,
                                                 nullptr,
                                                 false);
 
+  Array dist = distance_transform(mask_fixed, false, region, comm);
+
   // --- 2. Optional tileable gradient-patch detail injection
 
   if (detail_amplitude > 0.f && patch_size >= 4)
@@ -377,39 +393,43 @@ void fill_masked_holes(Array         &z,
                                 gx_detail,
                                 gy_detail);
 
-    Array       dist = distance_transform(mask_fixed, false, region, comm);
     const float taper_radius = 4.f;
 
     for (int j = 0; j < ny; ++j)
       for (int i = 0; i < nx; ++i)
         if (mask(i, j) > 0.f)
         {
-          const float t = std::clamp(dist(i, j) / taper_radius, 0.f, 1.f);
+          // start detail beyond the 1-cell boundary ring to preserve C1 match
+          const float d_shifted = std::max(0.f, dist(i, j) - 1.f);
+          const float t = std::clamp(d_shifted / taper_radius, 0.f, 1.f);
           const float w_d = detail_amplitude * smoothstep3(t);
           gx_interp(i, j) += w_d * gx_detail(i, j);
           gy_interp(i, j) += w_d * gy_detail(i, j);
         }
   }
 
-  // --- 3. Compute divergence rhs = div(g) and solve harmonic equation with rhs
+  // --- 3. Compute finite-volume divergence rhs = div(g) with Neumann boundary
+  // fluxes and solve Poisson equation
 
   Array rhs(z.shape, 0.f);
 
   for (int j = 0; j < ny; ++j)
     for (int i = 0; i < nx; ++i)
     {
-      const int im = std::max(0, i - 1);
-      const int ip = std::min(nx - 1, i + 1);
-      const int jm = std::max(0, j - 1);
-      const int jp = std::min(ny - 1, j + 1);
+      const float flux_xp = (i + 1 < nx)
+                                ? 0.5f * (gx_interp(i, j) + gx_interp(i + 1, j))
+                                : 0.f;
+      const float flux_xm = (i > 0)
+                                ? 0.5f * (gx_interp(i - 1, j) + gx_interp(i, j))
+                                : 0.f;
+      const float flux_yp = (j + 1 < ny)
+                                ? 0.5f * (gy_interp(i, j) + gy_interp(i, j + 1))
+                                : 0.f;
+      const float flux_ym = (j > 0)
+                                ? 0.5f * (gy_interp(i, j - 1) + gy_interp(i, j))
+                                : 0.f;
 
-      const float dgx = (ip > im) ? (gx_interp(ip, j) - gx_interp(im, j)) /
-                                        static_cast<float>(ip - im)
-                                  : 0.f;
-      const float dgy = (jp > jm) ? (gy_interp(i, jp) - gy_interp(i, jm)) /
-                                        static_cast<float>(jp - jm)
-                                  : 0.f;
-      rhs(i, j) = dgx + dgy;
+      rhs(i, j) = (flux_xp - flux_xm) + (flux_yp - flux_ym);
     }
 
   Array z_reconstructed = gpu::harmonic_interpolation(z_init,
@@ -423,23 +443,110 @@ void fill_masked_holes(Array         &z,
                                                       &rhs,
                                                       false);
 
-  // Smooth clamp reconstructed field by the input min/max to avoid overshoot
-  float z_min = z_orig.min();
-  float z_max = z_orig.max();
+  // --- 4. Enforce C1 slope continuity across the mask boundary
 
-  if (comm.size() > 1)
+  if (count_preserved > 0.0)
   {
-    z_min = comm.all_reduce(z_min, ReduceOp::Min);
-    z_max = comm.all_reduce(z_max, ReduceOp::Max);
+    const float corr_radius = 16.f;
+    const float phi_min = 0.1f * corr_radius *
+                          (1.f - std::exp(-1.f / corr_radius));
+
+    Array slope_err_ring(z.shape, 0.f);
+    Array mask_ring(z.shape, 0.f);
+    float ring_count = 0.f;
+
+    const int dirs[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+    for (int j = 0; j < ny; ++j)
+      for (int i = 0; i < nx; ++i)
+        if (mask(i, j) > 0.f)
+        {
+          float sum_target = 0.f;
+          int   n_target = 0;
+
+          for (const auto &d : dirs)
+          {
+            const int pi = i + d[0];
+            const int pj = j + d[1];
+
+            if (pi >= 0 && pi < nx && pj >= 0 && pj < ny && mask(pi, pj) <= 0.f)
+            {
+              const int p2i = i + 2 * d[0];
+              const int p2j = j + 2 * d[1];
+
+              if (p2i >= 0 && p2i < nx && p2j >= 0 && p2j < ny &&
+                  mask(p2i, p2j) <= 0.f)
+              {
+                sum_target += 2.f * z_orig(pi, pj) - z_orig(p2i, p2j);
+              }
+              else
+              {
+                const float grad_step = -static_cast<float>(d[0]) *
+                                            gx_interp(pi, pj) -
+                                        static_cast<float>(d[1]) *
+                                            gy_interp(pi, pj);
+                sum_target += z_orig(pi, pj) + grad_step;
+              }
+
+              n_target++;
+            }
+          }
+
+          if (n_target > 0 && dist(i, j) > 0.f)
+          {
+            const float z_target = sum_target / static_cast<float>(n_target);
+            const float phi_d = corr_radius *
+                                (1.f - std::exp(-dist(i, j) / corr_radius));
+
+            slope_err_ring(i, j) = (z_target - z_reconstructed(i, j)) /
+                                   std::max(phi_d, phi_min);
+            mask_ring(i, j) = 1.f;
+            ring_count += 1.f;
+          }
+        }
+
+    if (comm.size() > 1)
+      ring_count = comm.all_reduce(ring_count, ReduceOp::Sum);
+
+    if (ring_count > 0.f)
+    {
+      Array slope_err_interp = gpu::harmonic_interpolation(slope_err_ring,
+                                                           mask_ring,
+                                                           iterations_max,
+                                                           tolerance,
+                                                           omega,
+                                                           sync_interval,
+                                                           region,
+                                                           comm,
+                                                           nullptr,
+                                                           false);
+
+      for (int j = 0; j < ny; ++j)
+        for (int i = 0; i < nx; ++i)
+          if (mask(i, j) > 0.f)
+          {
+            const float phi_d = corr_radius *
+                                (1.f - std::exp(-dist(i, j) / corr_radius));
+            z_reconstructed(i, j) += slope_err_interp(i, j) * phi_d;
+          }
+    }
   }
+
+  // --- 5. Smoothly limit overshoot outside preserved [z_min, z_max] without
+  // distorting interior values
 
   const float z_ptp = z_max - z_min;
   if (z_ptp > 0.f)
-    clamp_smooth(z_reconstructed, z_min, z_max, 1.f / z_ptp);
+  {
+    const float k_smooth = 0.05f * z_ptp;
+    clamp_smooth(z_reconstructed, z_min - k_smooth, z_max + k_smooth, k_smooth);
+  }
   else
+  {
     clamp(z_reconstructed, z_min, z_max);
+  }
 
-  // Blend reconstructed region with original terrain, strictly preserving
+  // blend reconstructed region with original terrain, strictly preserving
   // cells where mask <= 0
   for (int j = 0; j < ny; ++j)
     for (int i = 0; i < nx; ++i)

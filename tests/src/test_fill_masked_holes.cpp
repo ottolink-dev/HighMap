@@ -2,6 +2,7 @@
 #include "highmap/math/array.hpp"
 #include "highmap/opencl/gpu_opencl.hpp"
 #include "highmap/primitives.hpp"
+#include "highmap/range.hpp"
 #include "highmap/synthesis.hpp"
 #include "highmap/virtual_array/virtual_array.hpp"
 
@@ -138,4 +139,69 @@ TEST(FillMaskedHoles, GradientPatchesAddDetailInsideHole)
       diff_sum += std::abs(z_detailed(i, j) - z_smooth(i, j));
 
   EXPECT_GT(diff_sum / (28.0 * 28.0), 1e-3);
+}
+
+TEST(FillMaskedHoles, CenterRectangleBorderC0AndC1Continuity)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape{128, 128};
+  Array            z_true = noise_fbm(NoiseType::PERLIN, shape, {4.f, 4.f}, 1) +
+                 0.8f * gaussian_pulse(shape, 0.1f);
+  remap(z_true);
+
+  Array mask(shape, 1.f);
+  for (int j = shape.y / 4; j < 3 * shape.y / 4; ++j)
+    for (int i = shape.x / 4; i < 3 * shape.x / 4; ++i)
+      mask(i, j) = 0.f;
+
+  float z_min_preserved = 1e9f;
+  float z_max_preserved = -1e9f;
+  Array z_in = z_true;
+
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+    {
+      if (mask(i, j) <= 0.f)
+      {
+        z_min_preserved = std::min(z_min_preserved, z_true(i, j));
+        z_max_preserved = std::max(z_max_preserved, z_true(i, j));
+      }
+      else
+      {
+        // large sentinel inside masked region must not pollute clamping bounds
+        z_in(i, j) = -50.f;
+      }
+    }
+
+  Array z_out = z_in;
+  gpu::fill_masked_holes(z_out, mask, 500, 1e-5f, 0.f, 0.f);
+
+  float max_c0_step = 0.f;
+  float max_c1_kink = 0.f;
+
+  const int dirs[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+  for (int j = 2; j < shape.y - 2; ++j)
+    for (int i = 2; i < shape.x - 2; ++i)
+      if (mask(i, j) <= 0.f)
+        for (const auto &d : dirs)
+        {
+          if (mask(i + d[0], j + d[1]) > 0.f && mask(i - d[0], j - d[1]) <= 0.f)
+          {
+            const float step = std::abs(z_out(i + d[0], j + d[1]) -
+                                        z_out(i, j));
+            const float kink = std::abs(z_out(i + d[0], j + d[1]) -
+                                        2.f * z_out(i, j) +
+                                        z_out(i - d[0], j - d[1]));
+            max_c0_step = std::max(max_c0_step, step);
+            max_c1_kink = std::max(max_c1_kink, kink);
+          }
+        }
+
+  const float ptp = z_max_preserved - z_min_preserved;
+  EXPECT_GE(z_out.min(), z_min_preserved - 0.06f * ptp);
+  EXPECT_LE(z_out.max(), z_max_preserved + 0.06f * ptp);
+  EXPECT_LT(max_c0_step, 0.05f);
+  EXPECT_LT(max_c1_kink, 1e-3f);
 }
