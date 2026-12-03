@@ -28,9 +28,35 @@ void fill_masked_holes(Array         &z,
   const int   ny = z.shape.y;
   const Array z_orig = z;
 
-  // Build fixed-value mask: 1 where terrain is preserved, 0 where removed
+  // --- Compute mean of preserved terrain for initial guess
+
+  double sum_preserved = 0.0;
+  double count_preserved = 0.0;
+
+  for (int j = 0; j < ny; ++j)
+    for (int i = 0; i < nx; ++i)
+      if (mask(i, j) <= 0.f)
+      {
+        sum_preserved += static_cast<double>(z_orig(i, j));
+        count_preserved += 1.0;
+      }
+
+  if (comm.size() > 1)
+  {
+    sum_preserved = static_cast<double>(
+        comm.all_reduce(static_cast<float>(sum_preserved), ReduceOp::Sum));
+    count_preserved = static_cast<double>(
+        comm.all_reduce(static_cast<float>(count_preserved), ReduceOp::Sum));
+  }
+
+  const float z_mean = (count_preserved > 0.0)
+                           ? static_cast<float>(sum_preserved / count_preserved)
+                           : 0.f;
+
+  // --- Build fixed-value mask: 1 where terrain is preserved, 0 where removed
+
   Array mask_fixed(z.shape);
-  Array z_init(z.shape, 0.f);
+  Array z_init(z.shape, z_mean);
 
   for (int j = 0; j < ny; ++j)
     for (int i = 0; i < nx; ++i)
@@ -40,25 +66,36 @@ void fill_masked_holes(Array         &z,
       if (fixed) z_init(i, j) = z_orig(i, j);
     }
 
-  // Extract exterior gradients only where the 4-neighborhood is outside the
-  // hole, ensuring zero data leakage from inside the masked region
+  // --- Extract exterior gradients where the clamped 4-neighborhood is outside
+  // the hole, ensuring zero data leakage from inside the masked region
+
   Array mask_grad_fixed(z.shape, 0.f);
   Array gx(z.shape, 0.f);
   Array gy(z.shape, 0.f);
 
-  for (int j = 1; j < ny - 1; ++j)
-    for (int i = 1; i < nx - 1; ++i)
+  for (int j = 0; j < ny; ++j)
+    for (int i = 0; i < nx; ++i)
     {
-      if (mask(i, j) <= 0.f && mask(i - 1, j) <= 0.f && mask(i + 1, j) <= 0.f &&
-          mask(i, j - 1) <= 0.f && mask(i, j + 1) <= 0.f)
+      const int im = std::max(0, i - 1);
+      const int ip = std::min(nx - 1, i + 1);
+      const int jm = std::max(0, j - 1);
+      const int jp = std::min(ny - 1, j + 1);
+
+      if (mask(i, j) <= 0.f && mask(im, j) <= 0.f && mask(ip, j) <= 0.f &&
+          mask(i, jm) <= 0.f && mask(i, jp) <= 0.f)
       {
         mask_grad_fixed(i, j) = 1.f;
-        gx(i, j) = 0.5f * (z_orig(i + 1, j) - z_orig(i - 1, j));
-        gy(i, j) = 0.5f * (z_orig(i, j + 1) - z_orig(i, j - 1));
+        gx(i, j) = (ip > im) ? (z_orig(ip, j) - z_orig(im, j)) /
+                                   static_cast<float>(ip - im)
+                             : 0.f;
+        gy(i, j) = (jp > jm) ? (z_orig(i, jp) - z_orig(i, jm)) /
+                                   static_cast<float>(jp - jm)
+                             : 0.f;
       }
     }
 
-  // 1. Harmonically interpolate gradients across the hole
+  // --- 1. Harmonically interpolate gradients across the hole (Neumann borders)
+
   Array gx_interp = gpu::harmonic_interpolation(gx,
                                                 mask_grad_fixed,
                                                 iterations_max,
@@ -66,7 +103,9 @@ void fill_masked_holes(Array         &z,
                                                 omega,
                                                 sync_interval,
                                                 region,
-                                                comm);
+                                                comm,
+                                                nullptr,
+                                                false);
 
   Array gy_interp = gpu::harmonic_interpolation(gy,
                                                 mask_grad_fixed,
@@ -75,15 +114,29 @@ void fill_masked_holes(Array         &z,
                                                 omega,
                                                 sync_interval,
                                                 region,
-                                                comm);
+                                                comm,
+                                                nullptr,
+                                                false);
 
-  // 2. Compute divergence rhs = div(g) and solve harmonic equation with rhs
+  // --- 2. Compute divergence rhs = div(g) and solve harmonic equation with rhs
+
   Array rhs(z.shape, 0.f);
-  for (int j = 1; j < ny - 1; ++j)
-    for (int i = 1; i < nx - 1; ++i)
+
+  for (int j = 0; j < ny; ++j)
+    for (int i = 0; i < nx; ++i)
     {
-      rhs(i, j) = 0.5f * (gx_interp(i + 1, j) - gx_interp(i - 1, j)) +
-                  0.5f * (gy_interp(i, j + 1) - gy_interp(i, j - 1));
+      const int im = std::max(0, i - 1);
+      const int ip = std::min(nx - 1, i + 1);
+      const int jm = std::max(0, j - 1);
+      const int jp = std::min(ny - 1, j + 1);
+
+      const float dgx = (ip > im) ? (gx_interp(ip, j) - gx_interp(im, j)) /
+                                        static_cast<float>(ip - im)
+                                  : 0.f;
+      const float dgy = (jp > jm) ? (gy_interp(i, jp) - gy_interp(i, jm)) /
+                                        static_cast<float>(jp - jm)
+                                  : 0.f;
+      rhs(i, j) = dgx + dgy;
     }
 
   Array z_reconstructed = gpu::harmonic_interpolation(z_init,
@@ -94,7 +147,8 @@ void fill_masked_holes(Array         &z,
                                                       sync_interval,
                                                       region,
                                                       comm,
-                                                      &rhs);
+                                                      &rhs,
+                                                      false);
 
   // Blend reconstructed region with original terrain, strictly preserving
   // cells where mask <= 0

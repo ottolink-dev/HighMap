@@ -16,8 +16,17 @@ int main(void)
   hmap::Array feature = 0.8f * hmap::gaussian_pulse(shape, 0.1f);
   hmap::Array z = z_base + feature;
 
-  // Removal mask covering the unwanted feature
+  // Removal mask covering the unwanted feature + a region extending to the
+  // domain borders
   hmap::Array mask = hmap::gaussian_pulse(shape, 0.14f);
+
+  hmap::Array border_mask = hmap::gaussian_pulse(shape,
+                                                 0.14f,
+                                                 nullptr,
+                                                 nullptr,
+                                                 nullptr,
+                                                 {0.92f, 0.5f});
+  mask = hmap::maximum(mask, border_mask);
   hmap::make_binary(mask, 0.15f);
 
   // Zero out the masked region so reconstruction uses no data from inside

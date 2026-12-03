@@ -1,0 +1,107 @@
+#include "highmap/internal/assert.hpp"
+#include "highmap/math/array.hpp"
+#include "highmap/opencl/gpu_opencl.hpp"
+#include "highmap/primitives.hpp"
+#include "highmap/synthesis.hpp"
+#include "highmap/virtual_array/virtual_array.hpp"
+
+#include <gtest/gtest.h>
+
+using namespace hmap;
+
+TEST(FillMaskedHoles, PreservesExteriorAndNoBorderZeroing)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape{64, 64};
+
+  // Elevated terrain far from 0.f so any border-zeroing bug is immediately
+  // caught
+  Array z_orig = 10.f + noise_fbm(NoiseType::PERLIN, shape, {2.f, 2.f}, 1);
+  Array z = z_orig;
+
+  // Mask extending to the right and bottom domain borders
+  Array mask(shape, 0.f);
+  for (int j = 0; j < 20; ++j)
+    for (int i = 44; i < shape.x; ++i)
+      mask(i, j) = 1.f;
+
+  // Zero out masked region
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      if (mask(i, j) > 0.f) z(i, j) = 0.f;
+
+  gpu::fill_masked_holes(z, mask, 500, 1e-5f);
+
+  // 1. Exterior terrain is strictly preserved
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      if (mask(i, j) <= 0.f)
+      {
+        EXPECT_FLOAT_EQ(z(i, j), z_orig(i, j));
+      }
+
+  // 2. Border cells inside the hole must not be pinned to 0.f
+  EXPECT_GT(z(shape.x - 1, 0), 5.f);
+  EXPECT_GT(z(shape.x - 1, 10), 5.f);
+  EXPECT_GT(z(50, 0), 5.f);
+}
+
+TEST(FillMaskedHoles, TiledMatchesMonolithicWithBorderMask)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape{64, 64};
+  const glm::ivec2 tile_shape{32, 32};
+  const int        halo = 8;
+
+  Array z_orig = 5.f + noise_fbm(NoiseType::PERLIN, shape, {3.f, 3.f}, 7);
+  Array mask(shape, 0.f);
+
+  // Mask touching both tile seams (i=32, j=32) and domain border (i=63)
+  for (int j = 20; j < 44; ++j)
+    for (int i = 24; i < shape.x; ++i)
+      mask(i, j) = 1.f;
+
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      if (mask(i, j) > 0.f) z_orig(i, j) = 0.f;
+
+  Array z_mono = z_orig;
+  gpu::fill_masked_holes(z_mono, mask, 500, 1e-5f);
+
+  for (auto mode : {ForEachMode::VA_DISTRIBUTED})
+  {
+    VirtualArray va_z(shape, tile_shape, halo, StorageMode::VA_RAM);
+    VirtualArray va_mask(shape, tile_shape, halo, StorageMode::VA_RAM);
+    ComputeMode  cm{.mode = mode};
+
+    va_z.from_array(z_orig, cm);
+    va_mask.from_array(mask, cm);
+
+    for_each_tile(
+        {&va_mask},
+        {&va_z},
+        [](const std::vector<const Array *> &inputs,
+           const std::vector<Array *>       &outputs,
+           const UvTile                     &region,
+           ICommunicator                    &comm)
+        {
+          gpu::fill_masked_holes(*outputs[0],
+                                 *inputs[0],
+                                 500,
+                                 1e-5f,
+                                 0.f,
+                                 1,
+                                 region,
+                                 comm);
+        },
+        cm);
+
+    Array z_tiled = va_z.to_array(cm);
+    Array diff = abs(z_tiled - z_mono);
+
+    EXPECT_GT(z_tiled(shape.x - 1, 32), 2.5f);
+    EXPECT_LT(diff.mean(), 0.25f);
+  }
+}
