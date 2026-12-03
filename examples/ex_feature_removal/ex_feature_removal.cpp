@@ -16,8 +16,17 @@ int main(void)
   hmap::Array feature = 0.8f * hmap::gaussian_pulse(shape, 0.1f);
   hmap::Array z = z_base + feature;
 
-  // Removal mask covering the unwanted feature
+  // Removal mask covering the unwanted feature + a region extending to the
+  // domain borders
   hmap::Array mask = hmap::gaussian_pulse(shape, 0.14f);
+
+  hmap::Array border_mask = hmap::gaussian_pulse(shape,
+                                                 0.14f,
+                                                 nullptr,
+                                                 nullptr,
+                                                 nullptr,
+                                                 {0.92f, 0.5f});
+  mask = hmap::maximum(mask, border_mask);
   hmap::make_binary(mask, 0.15f);
 
   // Zero out the masked region so reconstruction uses no data from inside
@@ -25,9 +34,13 @@ int main(void)
     for (int i = 0; i < shape.x; ++i)
       if (mask(i, j) > 0.f) z(i, j) = 0.f;
 
-  // 1. Harmonic interpolation reconstruction (monolithic)
-  hmap::Array z_harmonic = z;
-  hmap::gpu::fill_masked_holes(z_harmonic, mask);
+  // 1. Smooth harmonic reconstruction (detail_amplitude = 0)
+  hmap::Array z_smooth = z;
+  hmap::gpu::fill_masked_holes(z_smooth, mask, 500, 1e-5f, 0.f, 0.f);
+
+  // 2. Harmonic + gradient-patch detail reconstruction (monolithic)
+  hmap::Array z_detailed = z;
+  hmap::gpu::fill_masked_holes(z_detailed, mask, 500, 1e-5f, 0.f, 1.f, 32, 0);
 
   // 2. Tiled VirtualArray execution
   hmap::VirtualArray va_z(shape, {128, 128}, 8, hmap::StorageMode::VA_RAM);
@@ -36,6 +49,7 @@ int main(void)
 
   va_z.from_array(z, cm);
   va_mask.from_array(mask, cm);
+
   hmap::for_each_tile(
       {&va_mask},
       {&va_z},
@@ -49,6 +63,9 @@ int main(void)
                                      500,
                                      1e-5f,
                                      0.f,
+                                     1.f,
+                                     32,
+                                     0,
                                      1,
                                      region,
                                      comm);
@@ -57,7 +74,7 @@ int main(void)
   hmap::Array z_tiled = va_z.to_array(cm);
 
   hmap::export_banner_png("ex_feature_removal.png",
-                          {z, mask, z_harmonic, z_tiled},
+                          {z, mask, z_smooth, z_detailed, z_tiled},
                           hmap::Cmap::TERRAIN,
                           true);
 

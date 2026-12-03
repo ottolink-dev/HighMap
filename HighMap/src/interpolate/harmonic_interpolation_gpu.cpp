@@ -54,7 +54,8 @@ Array harmonic_interpolation(const Array   &array,
                              int            sync_interval,
                              const UvTile  &region,
                              ICommunicator &comm,
-                             const Array   *p_rhs)
+                             const Array   *p_rhs,
+                             bool           fix_domain_borders)
 {
   if (!validate_non_empty(array)) return Array();
   if (!validate_same_shape(array, mask_fixed_values)) return Array();
@@ -70,16 +71,19 @@ Array harmonic_interpolation(const Array   &array,
   const std::vector<float> &rhs_vec = p_rhs ? p_rhs->vector : dummy_rhs.vector;
 
   int border_mask = 0;
-  if (comm.size() <= 1 || !region.is_valid())
+  if (fix_domain_borders)
   {
-    border_mask = 1 | 2 | 4 | 8;
-  }
-  else
-  {
-    if (region.is_left_border()) border_mask |= 1;
-    if (region.is_right_border()) border_mask |= 2;
-    if (region.is_bottom_border()) border_mask |= 4;
-    if (region.is_top_border()) border_mask |= 8;
+    if (comm.size() <= 1 || !region.is_valid())
+    {
+      border_mask = 1 | 2 | 4 | 8;
+    }
+    else
+    {
+      if (region.is_left_border()) border_mask |= 1;
+      if (region.is_right_border()) border_mask |= 2;
+      if (region.is_bottom_border()) border_mask |= 4;
+      if (region.is_top_border()) border_mask |= 8;
+    }
   }
 
   const glm::ivec2 offset = region.is_valid() ? region.global_offset()
