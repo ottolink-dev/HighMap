@@ -13129,10 +13129,10 @@ This is an overloaded member function, provided for convenience. It differs from
         </inbodydescription>
         <location file="HighMap/src/hydrology/water_depth.cpp" line="413" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="413" bodyend="436" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1513" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a32b1e880b966e356f62f4e09aa36895a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1ad486628ecdc31d11dcca5d3b7baf97f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::harmonic_interpolation</definition>
-        <argsstring>(const Array &amp;array, const Array &amp;mask_fixed_values, int iterations_max=500, float tolerance=1e-5f, float omega=0.f, int sync_interval=0, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance(), const Array *p_rhs=nullptr)</argsstring>
+        <argsstring>(const Array &amp;array, const Array &amp;mask_fixed_values, int iterations_max=500, float tolerance=1e-5f, float omega=0.f, int sync_interval=0, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance(), const Array *p_rhs=nullptr, bool fix_domain_borders=true)</argsstring>
         <name>harmonic_interpolation</name>
         <qualifiedname>hmap::gpu::harmonic_interpolation</qualifiedname>
         <param>
@@ -13177,6 +13177,11 @@ This is an overloaded member function, provided for convenience. It differs from
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
           <declname>p_rhs</declname>
           <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>fix_domain_borders</declname>
+          <defval>true</defval>
         </param>
         <briefdescription>
 <para>Perform harmonic interpolation on GPU using Red-Black Successive Over-Relaxation (RB-SOR). </para>
@@ -13229,7 +13234,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" line="49" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" bodystart="49" bodyend="172" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="377" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" line="49" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" bodystart="49" bodyend="176" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="377" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a457ce860f6d06105a7a44857a6173fb3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -13350,7 +13355,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" line="174" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" bodystart="174" bodyend="272" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="400" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" line="178" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" bodystart="178" bodyend="276" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="401" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1af3409805d4113a4540c1549e91762c02" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -13402,7 +13407,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" line="274" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" bodystart="274" bodyend="361" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="411" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" line="278" column="7" bodyfile="HighMap/src/interpolate/harmonic_interpolation_gpu.cpp" bodystart="278" bodyend="365" declfile="HighMap/include/highmap/interpolate/interpolate2d.hpp" declline="412" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a7fca2b47602e86cf0c65908230bdee55" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -24368,10 +24373,10 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </inbodydescription>
         <location file="HighMap/src/selector/selector_gpu.cpp" line="63" column="7" bodyfile="HighMap/src/selector/selector_gpu.cpp" bodystart="63" bodyend="80" declfile="HighMap/include/highmap/selector.hpp" declline="674" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a35d134d918c9dad7afe0da8268bce145" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a8f5dee1c6785b205d214f6ab1942661c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::gpu::fill_masked_holes</definition>
-        <argsstring>(Array &amp;z, const Array &amp;mask, int iterations_max=500, float tolerance=1e-5f, float omega=0.f, int sync_interval=1, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
+        <argsstring>(Array &amp;z, const Array &amp;mask, int iterations_max=500, float tolerance=1e-5f, float omega=0.f, float detail_amplitude=1.f, int patch_size=16, std::uint32_t seed=0, int sync_interval=1, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
         <name>fill_masked_holes</name>
         <qualifiedname>hmap::gpu::fill_masked_holes</qualifiedname>
         <param>
@@ -24396,6 +24401,21 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
           <type>float</type>
           <declname>omega</declname>
           <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>detail_amplitude</declname>
+          <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>patch_size</declname>
+          <defval>16</defval>
+        </param>
+        <param>
+          <type>std::uint32_t</type>
+          <declname>seed</declname>
+          <defval>0</defval>
         </param>
         <param>
           <type>int</type>
@@ -24459,6 +24479,30 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
 </parameteritem>
 <parameteritem>
 <parameternamelist>
+<parametername>detail_amplitude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Amplitude of gradient-patch detail injected inside the hole (<computeroutput>0.f</computeroutput> = pure smooth harmonic fill). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>patch_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Side length of gradient patches harvested from the unmasked terrain (if <computeroutput>&lt; 4</computeroutput>, detail transfer is skipped). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Random seed for deterministic patch selection. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>sync_interval</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -24486,7 +24530,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/synthesis/feature_removal.cpp" line="15" column="6" bodyfile="HighMap/src/synthesis/feature_removal.cpp" bodystart="15" bodyend="111" declfile="HighMap/include/highmap/synthesis.hpp" declline="380" declcolumn="6"/>
+        <location file="HighMap/src/synthesis/feature_removal.cpp" line="252" column="6" bodyfile="HighMap/src/synthesis/feature_removal.cpp" bodystart="252" bodyend="437" declfile="HighMap/include/highmap/synthesis.hpp" declline="386" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a646bc97523a9d9d93712405e77c0c14b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>

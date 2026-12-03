@@ -226,8 +226,6 @@ var NAVTREEINDEX15 =
 "namespacehmap_1_1gpu.html#a3070705e0a58ac06120981a963e17e0d":[16,0,0,0,184],
 "namespacehmap_1_1gpu.html#a30f04fcf8db8fc9f598512e2565b2097":[16,0,0,0,234],
 "namespacehmap_1_1gpu.html#a3105733d4bd72c9d6236f8c0284a312b":[16,0,0,0,245],
-"namespacehmap_1_1gpu.html#a32b1e880b966e356f62f4e09aa36895a":[16,0,0,0,149],
-"namespacehmap_1_1gpu.html#a35d134d918c9dad7afe0da8268bce145":[16,0,0,0,256],
 "namespacehmap_1_1gpu.html#a3638798808a7e69482de679ffbe86c95":[16,0,0,0,78],
 "namespacehmap_1_1gpu.html#a36a2eba6d158e44d0ef917d9582987fe":[16,0,0,0,53],
 "namespacehmap_1_1gpu.html#a36a5f96566c4074dd1032c63bf95ee5e":[16,0,0,0,167],
@@ -249,5 +247,7 @@ var NAVTREEINDEX15 =
 "namespacehmap_1_1gpu.html#a457ce860f6d06105a7a44857a6173fb3":[16,0,0,0,150],
 "namespacehmap_1_1gpu.html#a4744808e10a1dfaf752cd68366824ee9":[16,0,0,0,114],
 "namespacehmap_1_1gpu.html#a47c2e99ee276a5b249e6ba593b1db505":[16,0,0,0,263],
-"namespacehmap_1_1gpu.html#a48ff1f934e26f7cf4e4a456c15421a3a":[16,0,0,0,265]
+"namespacehmap_1_1gpu.html#a48ff1f934e26f7cf4e4a456c15421a3a":[16,0,0,0,265],
+"namespacehmap_1_1gpu.html#a49422b1299f66951c4e80e6076d929b9":[16,0,0,0,219],
+"namespacehmap_1_1gpu.html#a4a29a21e5ac10606f3c627634e05239e":[16,0,0,0,21]
 };
