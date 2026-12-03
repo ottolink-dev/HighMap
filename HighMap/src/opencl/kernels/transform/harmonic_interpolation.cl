@@ -64,9 +64,9 @@ harmonic_interpolation_red_black_diff(global float          *u,
 }
 
 void kernel
-harmonic_interpolation_red_black_diff_rhs(global float          *u,
-                                          const global float    *mask_fixed_values,
-                                          const global float    *rhs,
+harmonic_interpolation_red_black_diff_rhs(global float       *u,
+                                          const global float *mask_fixed_values,
+                                          const global float *rhs,
                                           volatile global float *g_max_diff,
                                           const int              nx,
                                           const int              ny,
@@ -99,10 +99,10 @@ harmonic_interpolation_red_black_diff_rhs(global float          *u,
 
   float u_old = u[idx];
   float rhs_val = (has_rhs > 0) ? rhs[idx] : 0.f;
-  float u_avg = 0.25f * (u[linear_index(xm, g.y, nx)] +
-                         u[linear_index(xp, g.y, nx)] +
-                         u[linear_index(g.x, ym, nx)] +
-                         u[linear_index(g.x, yp, nx)] - rhs_val);
+  float u_avg = 0.25f *
+                (u[linear_index(xm, g.y, nx)] + u[linear_index(xp, g.y, nx)] +
+                 u[linear_index(g.x, ym, nx)] + u[linear_index(g.x, yp, nx)] -
+                 rhs_val);
 
   float diff = omega * (u_avg - u_old);
   u[idx] = u_old + diff;
@@ -164,15 +164,14 @@ void kernel harmonic_interpolation_red_black_diff_aniso(
   }
 }
 
-void kernel
-biharmonic_interpolation_step(const global float    *u_in,
-                              global float          *u_out,
-                              const global float    *mask_fixed_values,
-                              volatile global float *g_max_diff,
-                              const int              nx,
-                              const int              ny,
-                              const float            omega,
-                              const int              track_diff)
+void kernel biharmonic_interpolation_step(const global float *u_in,
+                                          global float       *u_out,
+                                          const global float *mask_fixed_values,
+                                          volatile global float *g_max_diff,
+                                          const int              nx,
+                                          const int              ny,
+                                          const float            omega,
+                                          const int              track_diff)
 {
   int2 g = {get_global_id(0), get_global_id(1)};
 
