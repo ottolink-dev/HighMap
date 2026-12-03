@@ -92,6 +92,9 @@ TEST(FillMaskedHoles, TiledMatchesMonolithicWithBorderMask)
                                  500,
                                  1e-5f,
                                  0.f,
+                                 1.f,
+                                 16,
+                                 0,
                                  1,
                                  region,
                                  comm);
@@ -104,4 +107,35 @@ TEST(FillMaskedHoles, TiledMatchesMonolithicWithBorderMask)
     EXPECT_GT(z_tiled(shape.x - 1, 32), 2.5f);
     EXPECT_LT(diff.mean(), 0.25f);
   }
+}
+
+TEST(FillMaskedHoles, GradientPatchesAddDetailInsideHole)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape{128, 128};
+  Array            z_orig = noise_fbm(NoiseType::PERLIN, shape, {8.f, 8.f}, 42);
+  Array            mask(shape, 0.f);
+
+  for (int j = 44; j < 84; ++j)
+    for (int i = 44; i < 84; ++i)
+      mask(i, j) = 1.f;
+
+  Array z = z_orig;
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      if (mask(i, j) > 0.f) z(i, j) = 0.f;
+
+  Array z_smooth = z;
+  gpu::fill_masked_holes(z_smooth, mask, 500, 1e-5f, 0.f, 0.f);
+
+  Array z_detailed = z;
+  gpu::fill_masked_holes(z_detailed, mask, 500, 1e-5f, 0.f, 1.f, 16, 1);
+
+  double diff_sum = 0.0;
+  for (int j = 50; j < 78; ++j)
+    for (int i = 50; i < 78; ++i)
+      diff_sum += std::abs(z_detailed(i, j) - z_smooth(i, j));
+
+  EXPECT_GT(diff_sum / (28.0 * 28.0), 1e-3);
 }

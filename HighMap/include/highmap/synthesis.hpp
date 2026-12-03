@@ -373,15 +373,23 @@ namespace hmap::gpu
  * @param  iterations_max Maximum number of iterations.
  * @param  tolerance      Convergence tolerance for biharmonic interpolation.
  * @param  omega          Relaxation factor (0 = auto-computed default 0.5).
- * @param  sync_interval  Halo synchronization interval for tiled execution.
- * @param  region         Tile descriptor for tiled execution.
- * @param  comm           Communicator for tiled execution.
+ * @param  detail_amplitude Amplitude of gradient-patch detail injected inside
+ *                          the hole (`0.f` = pure smooth harmonic fill).
+ * @param  patch_size       Side length of gradient patches harvested from the
+ *                          unmasked terrain.
+ * @param  seed             Random seed for deterministic patch selection.
+ * @param  sync_interval    Halo synchronization interval for tiled execution.
+ * @param  region           Tile descriptor for tiled execution.
+ * @param  comm             Communicator for tiled execution.
  */
 void fill_masked_holes(Array         &z,
                        const Array   &mask,
                        int            iterations_max = 500,
                        float          tolerance = 1e-5f,
                        float          omega = 0.f,
+                       float          detail_amplitude = 1.f,
+                       int            patch_size = 16,
+                       std::uint32_t  seed = 0,
                        int            sync_interval = 1,
                        const UvTile  &region = UvTile::unit(),
                        ICommunicator &comm = SingleArrayComm::instance());
