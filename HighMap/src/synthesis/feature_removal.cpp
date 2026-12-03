@@ -12,6 +12,7 @@
 #include "highmap/interpolate.hpp"
 #include "highmap/math/core.hpp"
 #include "highmap/morphology.hpp"
+#include "highmap/range.hpp"
 #include "highmap/synthesis.hpp"
 #include "highmap/virtual_array/virtual_array.hpp"
 
@@ -421,6 +422,22 @@ void fill_masked_holes(Array         &z,
                                                       comm,
                                                       &rhs,
                                                       false);
+
+  // Smooth clamp reconstructed field by the input min/max to avoid overshoot
+  float z_min = z_orig.min();
+  float z_max = z_orig.max();
+
+  if (comm.size() > 1)
+  {
+    z_min = comm.all_reduce(z_min, ReduceOp::Min);
+    z_max = comm.all_reduce(z_max, ReduceOp::Max);
+  }
+
+  const float z_ptp = z_max - z_min;
+  if (z_ptp > 0.f)
+    clamp_smooth(z_reconstructed, z_min, z_max, 1.f / z_ptp);
+  else
+    clamp(z_reconstructed, z_min, z_max);
 
   // Blend reconstructed region with original terrain, strictly preserving
   // cells where mask <= 0
