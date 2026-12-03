@@ -28,6 +28,7 @@ int main(void)
                                                  {0.92f, 0.5f});
   mask = hmap::maximum(mask, border_mask);
   hmap::make_binary(mask, 0.15f);
+  mask = 1.f - mask;
 
   // Zero out the masked region so reconstruction uses no data from inside
   for (int j = 0; j < shape.y; ++j)
@@ -75,6 +76,66 @@ int main(void)
 
   hmap::export_banner_png("ex_feature_removal.png",
                           {z, mask, z_smooth, z_detailed, z_tiled},
+                          hmap::Cmap::TERRAIN,
+                          true);
+
+  // --- Inverted mask (preserved islands, mask touching all borders)
+
+  hmap::Array mask_inv = 1.f - mask;
+  hmap::Array z_inv = z_base + feature;
+
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      if (mask_inv(i, j) > 0.f) z_inv(i, j) = 0.f;
+
+  hmap::Array z_inv_smooth = z_inv;
+  hmap::gpu::fill_masked_holes(z_inv_smooth, mask_inv, 500, 1e-5f, 0.f, 0.f);
+
+  hmap::Array z_inv_detailed = z_inv;
+  hmap::gpu::fill_masked_holes(z_inv_detailed,
+                               mask_inv,
+                               500,
+                               1e-5f,
+                               0.f,
+                               1.f,
+                               32,
+                               0);
+
+  hmap::export_banner_png("ex_feature_removal_inverse.png",
+                          {z_inv, mask_inv, z_inv_smooth, z_inv_detailed},
+                          hmap::Cmap::TERRAIN,
+                          true);
+
+  // --- Center rectangle useful domain, outer mask touching all borders
+
+  hmap::Array mask_rect(shape, 1.f);
+
+  for (int j = shape.y / 4; j < 3 * shape.y / 4; ++j)
+    for (int i = shape.x / 4; i < 3 * shape.x / 4; ++i)
+      mask_rect(i, j) = 0.f;
+
+  hmap::Array z_rect = z_base + feature;
+  hmap::remap(z_rect);
+
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      if (mask_rect(i, j) > 0.f) z_rect(i, j) = 0.f;
+
+  hmap::Array z_rect_smooth = z_rect;
+  hmap::gpu::fill_masked_holes(z_rect_smooth, mask_rect, 500, 1e-5f, 0.f, 0.f);
+
+  hmap::Array z_rect_detailed = z_rect;
+  hmap::gpu::fill_masked_holes(z_rect_detailed,
+                               mask_rect,
+                               500,
+                               1e-5f,
+                               0.f,
+                               1.f,
+                               32,
+                               0);
+
+  hmap::export_banner_png("ex_feature_removal_center.png",
+                          {z_rect, mask_rect, z_rect_smooth, z_rect_detailed},
                           hmap::Cmap::TERRAIN,
                           true);
 
