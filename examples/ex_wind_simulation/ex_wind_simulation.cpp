@@ -12,25 +12,35 @@ int main(void)
   // z = hmap::bulkify(z, hmap::PrimitiveType::PRIM_CUBIC_PULSE, 1.f);
   hmap::remap(z);
 
-  hmap::gpu::WindParams params;
-  params.angle = 25.f;
-  params.speed = 1.f;
-  params.layer_depth = 0.25f;
-  params.lid_following = 0.3f;
-  params.enable_lee_separation = true;
-  params.separation_angle = 12.f;
-  params.wake_decay = 0.06f;
-
   hmap::Array u;
   hmap::Array v;
   hmap::Array shelter;
 
-  hmap::Array speed = hmap::gpu::wind_simulation(z,
-                                                 params,
-                                                 nullptr,
-                                                 &u,
-                                                 &v,
-                                                 &shelter);
+  hmap::Array speed = hmap::gpu::wind_simulation(
+      z,
+      25.f,           // angle
+      1.f,            // speed
+      0.25f,          // layer_depth
+      0.05f,          // min_depth_ratio
+      0.f,            // lid_following
+      16,             // lid_smoothing_ir
+      true,           // enable_lee_separation
+      0.5f / shape.x, // separation_talus
+      64.f,           // max_separation_dist
+      32,             // separation_smooth_ir
+      0.1f,           // wake_decay
+      0.9f,           // slope_deflection
+      1.f / shape.x,  // slope_deflection_talus
+      0.5f / shape.x, // thermal_slope_wind
+      3,              // v_cycles
+      nullptr,
+      &u,
+      &v,
+      &shelter);
+
+  // Colorize 2D wind velocity field (u, v)
+  hmap::Texture wind_tex = hmap::colorize_vec2(u, v);
+  wind_tex.to_png("ex_wind_simulation_vec2.png");
 
   // Line Integral Convolution (LIC) visualization of wind streamlines & speed
   hmap::Texture wind_lic = hmap::colorize_lic(u,
@@ -38,7 +48,11 @@ int main(void)
                                               16.f,
                                               0.5f,
                                               0.65f,
-                                              hmap::Cmap::NIPY_SPECTRAL);
+                                              hmap::Cmap::JET,
+                                              false,
+                                              1,
+                                              nullptr,
+                                              &z);
   wind_lic.to_png("ex_wind_simulation_lic.png");
 
   // Flow accumulation along wind velocity field (log scale for visualization)

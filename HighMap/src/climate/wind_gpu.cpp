@@ -19,12 +19,26 @@
 namespace hmap::gpu
 {
 
-Array wind_simulation(const Array      &z,
-                      const WindParams &params,
-                      const Array      *p_roughness,
-                      Array            *p_u,
-                      Array            *p_v,
-                      Array            *p_shelter)
+Array wind_simulation(const Array &z,
+                      float        angle,
+                      float        speed,
+                      float        layer_depth,
+                      float        min_depth_ratio,
+                      float        lid_following,
+                      int          lid_smoothing_ir,
+                      bool         enable_lee_separation,
+                      float        separation_talus,
+                      float        max_separation_dist,
+                      int          separation_smooth_ir,
+                      float        wake_decay,
+                      float        talus_deflection,
+                      float        talus_deflection_ref,
+                      float        thermal_slope_wind,
+                      int          v_cycles,
+                      const Array *p_roughness,
+                      Array       *p_u,
+                      Array       *p_v,
+                      Array       *p_shelter)
 {
   if (!validate_non_empty(z)) return Array();
   if (p_roughness && !validate_same_shape(z, *p_roughness)) return Array();
@@ -32,15 +46,14 @@ Array wind_simulation(const Array      &z,
   const int nx = z.shape.x;
   const int ny = z.shape.y;
 
-  const float rad = params.angle * static_cast<float>(M_PI) / 180.f;
+  const float rad = angle * static_cast<float>(M_PI) / 180.f;
   const float dir_x = std::cos(rad);
   const float dir_y = std::sin(rad);
 
-  const float base_u = params.speed * dir_x;
-  const float base_v = params.speed * dir_y;
+  const float base_u = speed * dir_x;
+  const float base_v = speed * dir_y;
 
   // Spatial scaling on domain [0, 1] x [0, ny / nx]
-  const float cell_size = 1.f / static_cast<float>(nx);
   const float inv_dx = static_cast<float>(nx);
   const float inv_dy = static_cast<float>(nx);
 
@@ -51,39 +64,29 @@ Array wind_simulation(const Array      &z,
 
   Array z_eff = z;
 
-  const bool use_separation = params.enable_lee_separation &&
-                              params.max_separation_dist > 0.f &&
-                              std::abs(params.speed) > 1e-7f;
+  const bool use_separation = enable_lee_separation &&
+                              max_separation_dist > 0.f &&
+                              std::abs(speed) > 1e-7f;
 
   if (use_separation)
   {
-    const float clamped_angle = std::clamp(params.separation_angle, 0.5f, 80.f);
-    const float tan_sep = std::tan(clamped_angle * static_cast<float>(M_PI) /
-                                   180.f);
-    const float max_dist_cells = std::max(1.f,
-                                          params.max_separation_dist *
-                                              res_scale);
+    const float talus_sep = std::max(1e-6f, separation_talus);
+    const float max_dist_cells = std::max(1.f, max_separation_dist * res_scale);
 
     auto run_sep = clwrapper::Run("wind_separation_envelope");
     run_sep.bind_buffer<float>("z", z.vector);
     run_sep.bind_buffer<float>("z_eff", z_eff.vector);
-    run_sep.bind_arguments(nx,
-                           ny,
-                           dir_x,
-                           dir_y,
-                           cell_size,
-                           tan_sep,
-                           max_dist_cells);
+    run_sep.bind_arguments(nx, ny, dir_x, dir_y, talus_sep, max_dist_cells);
 
     run_sep.write_buffer("z");
     run_sep.execute({nx, ny});
     run_sep.read_buffer("z_eff");
 
-    if (params.separation_smooth_ir > 0)
+    if (separation_smooth_ir > 0)
     {
-      int eff_ir = std::max(1,
-                            static_cast<int>(std::round(
-                                params.separation_smooth_ir * res_scale)));
+      int eff_ir = std::max(
+          1,
+          static_cast<int>(std::round(separation_smooth_ir * res_scale)));
       gpu::smooth_cpulse(z_eff, eff_ir);
 
       // Keep z_eff strictly at or above terrain z after smoothing
@@ -97,19 +100,19 @@ Array wind_simulation(const Array      &z,
 
   // --- 2. Atmospheric boundary layer lid & initial wind field u0
 
-  const float lid_following = std::clamp(params.lid_following, 0.f, 1.f);
-  const float layer_depth = std::max(1e-4f, params.layer_depth);
+  const float lid_following_clamped = std::clamp(lid_following, 0.f, 1.f);
+  const float layer_depth_clamped = std::max(1e-4f, layer_depth);
   const float h_min = std::max(1e-5f,
-                               std::clamp(params.min_depth_ratio, 1e-3f, 1.f) *
-                                   layer_depth);
+                               std::clamp(min_depth_ratio, 1e-3f, 1.f) *
+                                   layer_depth_clamped);
 
   Array z_lid_smooth = z_eff;
 
-  if (lid_following > 0.f && params.lid_smoothing_ir > 0)
+  if (lid_following_clamped > 0.f && lid_smoothing_ir > 0)
   {
     int lid_ir = std::max(
         1,
-        static_cast<int>(std::round(params.lid_smoothing_ir * res_scale)));
+        static_cast<int>(std::round(lid_smoothing_ir * res_scale)));
     gpu::smooth_cpulse(z_lid_smooth, lid_ir);
   }
 
@@ -137,10 +140,12 @@ Array wind_simulation(const Array      &z,
                             base_u,
                             base_v,
                             z_max,
-                            layer_depth,
+                            layer_depth_clamped,
                             h_min,
-                            lid_following,
-                            params.thermal_slope_wind,
+                            lid_following_clamped,
+                            talus_deflection,
+                            talus_deflection_ref,
+                            thermal_slope_wind,
                             inv_dx,
                             inv_dy,
                             p_roughness ? 1 : 0);
@@ -159,9 +164,9 @@ Array wind_simulation(const Array      &z,
     run_rhs.bind_arguments(nx,
                            ny,
                            z_max,
-                           layer_depth,
+                           layer_depth_clamped,
                            h_min,
-                           lid_following,
+                           lid_following_clamped,
                            inv_dx,
                            inv_dy);
 
@@ -177,7 +182,7 @@ Array wind_simulation(const Array      &z,
   // --- 3. Solve div(H * grad(phi)) = div(H * u0) with GPU Multigrid
 
   Array phi(z.shape, 0.f);
-  solve_poisson_variable(rhs, layer_h, phi, params.v_cycles, 2, 2, 1.2f);
+  solve_poisson_variable(rhs, layer_h, phi, v_cycles, 2, 2, 1.2f);
 
   // --- 4. Velocity projection u = u0 - grad(phi) & wake shelter attenuation
 
@@ -203,7 +208,7 @@ Array wind_simulation(const Array      &z,
                             ny,
                             inv_dx,
                             inv_dy,
-                            params.wake_decay,
+                            wake_decay,
                             use_separation ? 1 : 0,
                             p_roughness ? 1 : 0);
 

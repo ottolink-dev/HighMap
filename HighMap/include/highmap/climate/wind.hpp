@@ -17,51 +17,6 @@ namespace hmap::gpu
 {
 
 /**
- * @brief Parameters controlling the 2D terrain-aware wind simulation.
- */
-struct WindParams
-{
-  // --- Ambient synoptic wind
-
-  float angle = 0.f; ///< Prevailing wind direction in degrees.
-  float speed = 1.f; ///< Reference ambient wind speed.
-
-  // --- Atmospheric boundary layer & vertical stability
-
-  float layer_depth = 0.25f;     ///< Characteristic atmospheric layer depth
-                                 ///< H_0 above reference lid (in elevation
-                                 ///< units).
-  float min_depth_ratio = 0.05f; ///< Minimum clamped layer thickness fraction
-                                 ///< (H_min = min_depth_ratio * layer_depth).
-  float lid_following = 0.5f;    ///< Lid behavior in [0, 1]: 0 = rigid lid
-                                 ///< (strong lateral splitting / Venturi),
-                                 ///< 1 = terrain-following smoothed lid.
-  int lid_smoothing_ir = 64;     ///< Smoothing radius (in pixels, scaled at
-                                 ///< ref 256) for terrain-following lid.
-
-  // --- Leeward flow separation & wake shelter
-
-  bool  enable_lee_separation = true; ///< Enable upwind separation envelope
-                                      ///< and leeward wake attenuation.
-  float separation_angle = 12.f;      ///< Detachment slope angle in degrees on
-                                      ///< steep leeward faces.
-  float max_separation_dist = 64.f;   ///< Maximum upwind raymarch distance (in
-                                      ///< cells at reference grid 256).
-  int separation_smooth_ir = 3;       ///< Smoothing radius (in pixels) applied
-                                      ///< to separation envelope z_eff.
-  float wake_decay = 0.05f;           ///< Exponential attenuation depth scale
-                                      ///< for near-surface wind in wakes.
-
-  // --- Thermal slope forcing & Multigrid solver
-
-  float thermal_slope_wind = 0.f; ///< Slope forcing added to initial wind
-                                  ///< (> 0 anabatic upslope, < 0 katabatic
-                                  ///< downslope drainage).
-  int v_cycles = 3;               ///< Number of Multigrid V-cycles after FMG
-                                  ///< initialization.
-};
-
-/**
  * @brief Simulate a 2D mass-consistent, terrain-aware surface wind field on
  * GPU.
  *
@@ -80,25 +35,69 @@ struct WindParams
  * \f$z_{\text{eff}} \ge z\f$ before projection so outer flow glides across
  * steep leeward drops while surface wind decelerates inside sheltered wakes.
  *
- * @param  z           Input terrain elevation array.
- * @param  params      Simulation parameters (wind angle, layer depth, lid
- *                     stability, separation wake, solver cycles).
- * @param  p_roughness Optional surface/canopy drag mask in [0, 1] attenuating
- *                     initial wind prior to mass-conserving deflection.
- * @param  p_u         [out] Optional output x-component of surface velocity.
- * @param  p_v         [out] Optional output y-component of surface velocity.
- * @param  p_shelter   [out] Optional output leeward wake shelter factor in
- *                     [0, 1] (0 = exposed, 1 = fully sheltered).
- * @return             Array Surface wind speed magnitude \f$\|\mathbf{u}\|\f$.
+ * @param  z                     Input terrain elevation array.
+ * @param  angle                 Prevailing wind direction in degrees.
+ * @param  speed                 Reference ambient wind speed.
+ * @param  layer_depth           Characteristic atmospheric layer depth
+ *                               \f$H_0\f$ above reference lid.
+ * @param  min_depth_ratio       Minimum clamped layer thickness fraction
+ *                               (\f$H_{\min} = \text{min\_depth\_ratio} \cdot
+ *                               H_0\f$).
+ * @param  lid_following         Lid behavior in [0, 1]: 0 = rigid lid, 1 =
+ *                               terrain-following smoothed lid.
+ * @param  lid_smoothing_ir      Smoothing radius (in pixels, scaled at ref 256)
+ *                               for terrain-following lid.
+ * @param  enable_lee_separation Enable upwind separation envelope and leeward
+ *                               wake attenuation.
+ * @param  separation_talus      Detachment talus (elevation drop per cell) on
+ *                               steep leeward faces.
+ * @param  max_separation_dist   Maximum upwind raymarch distance (in cells at
+ *                               reference grid 256).
+ * @param  separation_smooth_ir  Smoothing radius (in pixels) applied to
+ *                               separation envelope \f$z_{\text{eff}}\f$.
+ * @param  wake_decay            Exponential attenuation depth scale for
+ *                               near-surface wind in wakes.
+ * @param  talus_deflection      Orographic contour channeling strength in [0,
+ *                               1] (0 = off).
+ * @param  talus_deflection_ref  Reference talus (elevation difference between 2
+ *                               adjacent cells) for full contour deflection.
+ * @param  thermal_slope_wind    Slope forcing added to initial wind (> 0
+ *                               anabatic upslope, < 0 katabatic downslope).
+ * @param  v_cycles              Number of Multigrid V-cycles after FMG
+ *                               initialization.
+ * @param  p_roughness           Optional surface/canopy drag mask in [0, 1]
+ *                               attenuating initial wind prior to projection.
+ * @param  p_u                   [out] Optional output x-component of surface
+ *                               velocity.
+ * @param  p_v                   [out] Optional output y-component of surface
+ *                               velocity.
+ * @param  p_shelter             [out] Optional output leeward wake shelter
+ *                               factor in [0, 1].
+ * @return                       Array Surface wind speed magnitude
+ *                               \f$\|\mathbf{u}\|\f$.
  *
  * **Example**
  * @include ex_wind_simulation.cpp
  */
-Array wind_simulation(const Array      &z,
-                      const WindParams &params = WindParams{},
-                      const Array      *p_roughness = nullptr,
-                      Array            *p_u = nullptr,
-                      Array            *p_v = nullptr,
-                      Array            *p_shelter = nullptr);
+Array wind_simulation(const Array &z,
+                      float        angle = 0.f,
+                      float        speed = 1.f,
+                      float        layer_depth = 0.25f,
+                      float        min_depth_ratio = 0.05f,
+                      float        lid_following = 0.5f,
+                      int          lid_smoothing_ir = 64,
+                      bool         enable_lee_separation = true,
+                      float        separation_talus = 0.005f,
+                      float        max_separation_dist = 64.f,
+                      int          separation_smooth_ir = 3,
+                      float        wake_decay = 0.05f,
+                      float        talus_deflection = 0.5f,
+                      float        talus_deflection_ref = 0.01f,
+                      float        thermal_slope_wind = 0.f,
+                      int          v_cycles = 3,
+                      const Array *p_roughness = nullptr,
+                      Array       *p_u = nullptr,
+                      Array       *p_v = nullptr,
+                      Array       *p_shelter = nullptr);
 
 } // namespace hmap::gpu
