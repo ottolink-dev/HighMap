@@ -517,3 +517,67 @@ TEST(TextureBlending, BlendPoissonBf)
                 .num_channels(),
             0);
 }
+
+TEST(TextureColorize, ColorizeLic)
+{
+  const glm::ivec2 shape = {64, 64};
+
+  // Pure horizontal flow (+x): streaks should have low variance along X and
+  // high variance across Y rows
+  Array u(shape, 1.f);
+  Array v(shape, 0.f);
+
+  Texture lic_gray = colorize_lic(u, v, 16.f, 0.5f, 1.f, Cmap::GRAY, false, 42);
+  EXPECT_EQ(lic_gray.shape, shape);
+  EXPECT_EQ(lic_gray.num_channels(), 3);
+  EXPECT_GE(lic_gray.min(), 0.f);
+  EXPECT_LE(lic_gray.max(), 1.f);
+
+  double dx_sq = 0.0;
+  double dy_sq = 0.0;
+
+  for (int j = 8; j < shape.y - 8; ++j)
+  {
+    for (int i = 8; i < shape.x - 8; ++i)
+    {
+      float gx = lic_gray(i + 1, j, 0) - lic_gray(i, j, 0);
+      float gy = lic_gray(i, j + 1, 0) - lic_gray(i, j, 0);
+
+      dx_sq += static_cast<double>(gx) * static_cast<double>(gx);
+      dy_sq += static_cast<double>(gy) * static_cast<double>(gy);
+    }
+  }
+
+  // Streamline smoothing makes variation along flow (dx) much smaller than
+  // variation perpendicular to flow (dy)
+  EXPECT_LT(dx_sq, 0.1 * dy_sq);
+
+  // Colormapped rotational vortex field
+  Array vx(shape);
+  Array vy(shape);
+
+  for (int j = 0; j < shape.y; ++j)
+  {
+    for (int i = 0; i < shape.x; ++i)
+    {
+      vx(i, j) = -(static_cast<float>(j) - 31.5f);
+      vy(i, j) = (static_cast<float>(i) - 31.5f);
+    }
+  }
+
+  Texture lic_col = colorize_lic(vx, vy, 12.f, 0.5f, 0.65f, Cmap::VIRIDIS);
+  EXPECT_EQ(lic_col.shape, shape);
+  EXPECT_EQ(lic_col.num_channels(), 3);
+  EXPECT_GE(lic_col.min(), 0.f);
+  EXPECT_LE(lic_col.max(), 1.f);
+
+  // Validation checks
+  Array empty_arr;
+  Array bad_shape({16, 16}, 1.f);
+
+  EXPECT_TRUE(colorize_lic(empty_arr, v).is_empty());
+  EXPECT_TRUE(colorize_lic(u, bad_shape).is_empty());
+  EXPECT_TRUE(
+      colorize_lic(u, v, 10.f, 0.5f, 0.5f, Cmap::JET, false, 1, &bad_shape)
+          .is_empty());
+}

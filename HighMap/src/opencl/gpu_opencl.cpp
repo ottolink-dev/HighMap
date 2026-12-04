@@ -218,6 +218,9 @@ bool init_opencl()
 #include "kernels/filters/plateau.cl"
   );
   add(
+#include "kernels/filters/poisson_variable.cl"
+  );
+  add(
 #include "kernels/filters/smooth_cpulse.cl"
   );
   add(
@@ -227,8 +230,11 @@ bool init_opencl()
 #include "kernels/filters/water_depth_filter.cl"
   );
 
-  // --- Flow and hydrology
+  // --- Flow, hydrology, and climate
 
+  add(
+#include "kernels/climate/wind.cl"
+  );
   add(
 #include "kernels/flow/coastal_fetch.cl"
   );

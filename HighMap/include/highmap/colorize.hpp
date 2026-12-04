@@ -336,6 +336,41 @@ Texture colorize_grayscale(const Array &array);
 Texture colorize_histogram(const Array &array);
 
 /**
+ * @brief Visualize a 2D vector field using Line Integral Convolution (LIC).
+ *
+ * Integrates streamlines forward and backward from each pixel using 2nd-order
+ * Runge-Kutta stepping over a white-noise texture (or optional @p p_noise),
+ * weighted by a Hann window along arc length, and maps the resulting vector
+ * magnitude to @p cmap modulated by the LIC streak contrast.
+ *
+ * @param  u                X-component of the 2D vector field.
+ * @param  v                Y-component of the 2D vector field.
+ * @param  kernel_length    Half-length of streamline integration (in pixels).
+ * @param  step_size        Integration step size (in pixels).
+ * @param  contrast         Strength of LIC streak modulation in [0, 1].
+ * @param  cmap             Colormap applied to vector magnitude (default:
+ *                          Cmap::JET, i.e., 4; use Cmap::GRAY for grayscale).
+ * @param  reverse          Reverse colormap mapping if true.
+ * @param  seed             Random seed for internal white-noise generation.
+ * @param  p_noise          Optional custom input noise array (same shape as
+ *                          @p u).
+ * @return                  3-channel RGB Texture visualizing streamlines and
+ *                          speed.
+ *
+ * **Example**
+ * @include ex_wind_simulation.cpp
+ */
+Texture colorize_lic(const Array  &u,
+                     const Array  &v,
+                     float         kernel_length = 16.f,
+                     float         step_size = 0.5f,
+                     float         contrast = 0.65f,
+                     int           cmap = 4,
+                     bool          reverse = false,
+                     std::uint32_t seed = 1,
+                     const Array  *p_noise = nullptr);
+
+/**
  * @brief Colorizes a slope height heatmap based on the gradient norms of a
  * given array.
  *
