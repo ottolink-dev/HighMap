@@ -1,0 +1,2 @@
+add_executable(ex_wind_simulation ex_wind_simulation.cpp)
+target_link_libraries(ex_wind_simulation highmap)

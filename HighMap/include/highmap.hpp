@@ -18,6 +18,7 @@
 #include "highmap/blending.hpp"
 #include "highmap/boundary.hpp"
 #include "highmap/carving.hpp"
+#include "highmap/climate.hpp"
 #include "highmap/colorize.hpp"
 #include "highmap/colormaps.hpp"
 #include "highmap/coord_frame.hpp"
