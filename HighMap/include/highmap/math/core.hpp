@@ -10,6 +10,7 @@
 #pragma once
 #include <cmath>
 #include <cstdint>
+#include <vector>
 
 namespace hmap
 {
@@ -260,6 +261,16 @@ float smoothstep5_upper(float x);
  * @param x Input value.
  */
 float smoothstep7(float x);
+
+/**
+ * @brief Softmax function.
+ *
+ * @param  values      Input values.
+ * @param  temperature Temperature scaling parameter (must be > 0).
+ * @return             Normalized probabilities summing to 1.
+ */
+std::vector<float> softmax(const std::vector<float> &values,
+                           float                     temperature = 1.f);
 
 /**
  * @brief Linear threshold.
