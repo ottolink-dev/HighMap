@@ -83,20 +83,38 @@ TEST(WindSimulation, FlatTerrainPreservesUniformWind)
   const glm::ivec2 shape = {64, 64};
   Array            z(shape, 0.f);
 
-  gpu::WindParams params;
-  params.angle = 30.f;
-  params.speed = 2.5f;
+  const float angle = 30.f;
+  const float ref_speed = 2.5f;
 
   Array u;
   Array v;
   Array shelter;
 
-  Array speed = gpu::wind_simulation(z, params, nullptr, &u, &v, &shelter);
+  Array speed = gpu::wind_simulation(z,
+                                     angle,
+                                     ref_speed,
+                                     0.25f,
+                                     0.05f,
+                                     0.5f,
+                                     64,
+                                     true,
+                                     12.f,
+                                     64.f,
+                                     3,
+                                     0.05f,
+                                     0.5f,
+                                     1.5f,
+                                     0.f,
+                                     3,
+                                     nullptr,
+                                     &u,
+                                     &v,
+                                     &shelter);
 
-  const float expected_u = params.speed * std::cos(30.f * float(M_PI) / 180.f);
-  const float expected_v = params.speed * std::sin(30.f * float(M_PI) / 180.f);
+  const float expected_u = ref_speed * std::cos(30.f * float(M_PI) / 180.f);
+  const float expected_v = ref_speed * std::sin(30.f * float(M_PI) / 180.f);
 
-  EXPECT_NEAR(speed.mean(), params.speed, 1e-3f);
+  EXPECT_NEAR(speed.mean(), ref_speed, 1e-3f);
   EXPECT_NEAR(speed.max() - speed.min(), 0.f, 1e-3f);
   EXPECT_NEAR(u.mean(), expected_u, 1e-3f);
   EXPECT_NEAR(v.mean(), expected_v, 1e-3f);
@@ -113,17 +131,24 @@ TEST(WindSimulation, IsolatedPeakDeflectsAndAcceleratesWithLeeWake)
 
   // 1. Pure potential flow (no lee separation): symmetric windward/leeward
   // speed
-  gpu::WindParams params_pot;
-  params_pot.angle = 0.f; // West -> East (+x)
-  params_pot.speed = 1.f;
-  params_pot.layer_depth = 0.3f;
-  params_pot.lid_following = 0.f; // Rigid lid
-  params_pot.enable_lee_separation = false;
-
   Array u_pot;
   Array v_pot;
   Array speed_pot = gpu::wind_simulation(z,
-                                         params_pot,
+                                         0.f,
+                                         1.f,
+                                         0.3f,
+                                         0.05f,
+                                         0.f,
+                                         64,
+                                         false,
+                                         12.f,
+                                         64.f,
+                                         3,
+                                         0.05f,
+                                         0.f,
+                                         1.5f,
+                                         0.f,
+                                         3,
                                          nullptr,
                                          &u_pot,
                                          &v_pot);
@@ -143,14 +168,23 @@ TEST(WindSimulation, IsolatedPeakDeflectsAndAcceleratesWithLeeWake)
   EXPECT_NEAR(windward_pot, leeward_pot, 0.05f);
 
   // 2. With lee separation enabled: strong leeward shelter wake
-  gpu::WindParams params_sep = params_pot;
-  params_sep.enable_lee_separation = true;
-  params_sep.separation_angle = 10.f;
-  params_sep.wake_decay = 0.08f;
-
   Array shelter;
   Array speed_sep = gpu::wind_simulation(z,
-                                         params_sep,
+                                         0.f,
+                                         1.f,
+                                         0.3f,
+                                         0.05f,
+                                         0.f,
+                                         64,
+                                         true,
+                                         0.002f,
+                                         64.f,
+                                         3,
+                                         0.08f,
+                                         0.f,
+                                         1.5f,
+                                         0.f,
+                                         3,
                                          nullptr,
                                          nullptr,
                                          nullptr,
@@ -184,14 +218,14 @@ TEST(WindSimulation, MountainPassVenturiFunneling)
       z(i, j) = wall * gap;
     }
 
-  gpu::WindParams params;
-  params.angle = 0.f;
-  params.speed = 1.f;
-  params.layer_depth = 0.15f;
-  params.lid_following = 0.f; // Rigid lid forces flow through the pass
-  params.enable_lee_separation = false;
-
-  Array speed = gpu::wind_simulation(z, params);
+  Array speed = gpu::wind_simulation(z,
+                                     0.f,
+                                     1.f,
+                                     0.15f,
+                                     0.05f,
+                                     0.f, // Rigid lid forces flow through pass
+                                     64,
+                                     false);
 
   // Speed inside the low-elevation gap should exceed upstream ambient wind
   float speed_pass = speed(64, 64);
@@ -209,12 +243,26 @@ TEST(WindSimulation, RoughnessPatchDeflectsWind)
   Array            roughness = gaussian_pulse(shape, 0.15f);
   remap(roughness, 0.f, 0.85f);
 
-  gpu::WindParams params;
-  params.angle = 0.f;
-  params.speed = 1.f;
-
   Array v;
-  Array speed = gpu::wind_simulation(z, params, &roughness, nullptr, &v);
+  Array speed = gpu::wind_simulation(z,
+                                     0.f,
+                                     1.f,
+                                     0.25f,
+                                     0.05f,
+                                     0.5f,
+                                     64,
+                                     true,
+                                     12.f,
+                                     64.f,
+                                     3,
+                                     0.05f,
+                                     0.5f,
+                                     1.5f,
+                                     0.f,
+                                     3,
+                                     &roughness,
+                                     nullptr,
+                                     &v);
 
   // Speed drops inside dense canopy patch and deflects laterally around it
   EXPECT_LT(speed(32, 32), 0.5f);
@@ -230,17 +278,31 @@ TEST(WindSimulation, NonPowerOfTwoShapeAndMassConservation)
   Array            z = noise_fbm(NoiseType::PERLIN, shape, {3.f, 2.f}, 99);
   remap(z, 0.f, 0.8f);
 
-  gpu::WindParams params;
-  params.angle = 35.f;
-  params.speed = 1.5f;
-  params.layer_depth = 0.25f;
-  params.lid_following = 0.f;
-  params.enable_lee_separation = false;
-  params.v_cycles = 4;
+  const float angle = 35.f;
+  const float ref_speed = 1.5f;
+  const float layer_depth = 0.25f;
 
   Array u;
   Array v;
-  Array speed = gpu::wind_simulation(z, params, nullptr, &u, &v);
+  Array speed = gpu::wind_simulation(z,
+                                     angle,
+                                     ref_speed,
+                                     layer_depth,
+                                     0.05f,
+                                     0.f,
+                                     64,
+                                     false,
+                                     12.f,
+                                     64.f,
+                                     3,
+                                     0.05f,
+                                     0.f,
+                                     1.5f,
+                                     0.f,
+                                     4,
+                                     nullptr,
+                                     &u,
+                                     &v);
 
   EXPECT_EQ(speed.shape, shape);
   EXPECT_EQ(u.shape, shape);
@@ -249,10 +311,10 @@ TEST(WindSimulation, NonPowerOfTwoShapeAndMassConservation)
 
   // Check depth-integrated divergence div(H * u) in interior vs initial div(H *
   // u0)
-  const float z_top = z.max() + params.layer_depth;
-  const float rad = params.angle * float(M_PI) / 180.f;
-  const float u0 = params.speed * std::cos(rad);
-  const float v0 = params.speed * std::sin(rad);
+  const float z_top = z.max() + layer_depth;
+  const float rad = angle * float(M_PI) / 180.f;
+  const float u0 = ref_speed * std::cos(rad);
+  const float v0 = ref_speed * std::sin(rad);
 
   double div_init_sq = 0.0;
   double div_proj_sq = 0.0;
@@ -302,4 +364,65 @@ TEST(WindSimulation, FlowAccumulationFromVelocityFieldCflStable)
 
   // Downwind corner accumulates more than upwind corner
   EXPECT_GT(facc(60, 60), facc(4, 4));
+}
+
+TEST(WindSimulation, SlopeDeflectionChannelsAlongRidge)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape = {64, 64};
+
+  // Diagonal ramp rising toward (+x, +y): contour tangent points along (-1, +1)
+  Array z(shape);
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      z(i, j) = (static_cast<float>(i) + static_cast<float>(j)) / 64.f;
+
+  Array u_no_def;
+  Array v_no_def;
+  gpu::wind_simulation(z,
+                       0.f,
+                       1.f,
+                       0.25f,
+                       0.05f,
+                       1.f,
+                       4,
+                       false,
+                       12.f,
+                       64.f,
+                       3,
+                       0.05f,
+                       0.f,
+                       1.5f,
+                       0.f,
+                       3,
+                       nullptr,
+                       &u_no_def,
+                       &v_no_def);
+
+  Array u_def;
+  Array v_def;
+  gpu::wind_simulation(z,
+                       0.f,
+                       1.f,
+                       0.25f,
+                       0.05f,
+                       1.f,
+                       4,
+                       false,
+                       12.f,
+                       64.f,
+                       3,
+                       0.05f,
+                       0.9f,
+                       0.01f,
+                       0.f,
+                       3,
+                       nullptr,
+                       &u_def,
+                       &v_def);
+
+  // With slope_deflection, wind channels along the diagonal contour (+x, -y),
+  // producing a stronger -y component than without deflection
+  EXPECT_LT(v_def(32, 32), v_no_def(32, 32) - 0.1f);
 }

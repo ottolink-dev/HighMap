@@ -343,19 +343,21 @@ Texture colorize_histogram(const Array &array);
  * weighted by a Hann window along arc length, and maps the resulting vector
  * magnitude to @p cmap modulated by the LIC streak contrast.
  *
- * @param  u                X-component of the 2D vector field.
- * @param  v                Y-component of the 2D vector field.
- * @param  kernel_length    Half-length of streamline integration (in pixels).
- * @param  step_size        Integration step size (in pixels).
- * @param  contrast         Strength of LIC streak modulation in [0, 1].
- * @param  cmap             Colormap applied to vector magnitude (default:
- *                          Cmap::JET, i.e., 4; use Cmap::GRAY for grayscale).
- * @param  reverse          Reverse colormap mapping if true.
- * @param  seed             Random seed for internal white-noise generation.
- * @param  p_noise          Optional custom input noise array (same shape as
+ * @param  u             X-component of the 2D vector field.
+ * @param  v             Y-component of the 2D vector field.
+ * @param  kernel_length Half-length of streamline integration (in pixels).
+ * @param  step_size     Integration step size (in pixels).
+ * @param  contrast      Strength of LIC streak modulation in [0, 1].
+ * @param  cmap          Colormap applied to vector magnitude (default:
+ *                       Cmap::JET, i.e., 4; use Cmap::GRAY for grayscale).
+ * @param  reverse       Reverse colormap mapping if true.
+ * @param  seed          Random seed for internal white-noise generation.
+ * @param  p_noise       Optional custom input noise array (same shape as
  *                          @p u).
- * @return                  3-channel RGB Texture visualizing streamlines and
- *                          speed.
+ * @param  p_color_field Optional scalar field used for colormap lookup instead
+ *                       of vector magnitude (same shape as @p u).
+ * @return               3-channel RGB Texture visualizing streamlines and speed
+ *                       (or @p p_color_field).
  *
  * **Example**
  * @include ex_wind_simulation.cpp
@@ -368,7 +370,8 @@ Texture colorize_lic(const Array  &u,
                      int           cmap = 4,
                      bool          reverse = false,
                      std::uint32_t seed = 1,
-                     const Array  *p_noise = nullptr);
+                     const Array  *p_noise = nullptr,
+                     const Array  *p_color_field = nullptr);
 
 /**
  * @brief Colorizes a slope height heatmap based on the gradient norms of a

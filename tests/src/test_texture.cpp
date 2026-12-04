@@ -571,6 +571,21 @@ TEST(TextureColorize, ColorizeLic)
   EXPECT_GE(lic_col.min(), 0.f);
   EXPECT_LE(lic_col.max(), 1.f);
 
+  // Custom color field
+  Array   color_field(shape, 0.f);
+  Texture lic_custom = colorize_lic(vx,
+                                    vy,
+                                    12.f,
+                                    0.5f,
+                                    0.65f,
+                                    Cmap::VIRIDIS,
+                                    false,
+                                    1,
+                                    nullptr,
+                                    &color_field);
+  EXPECT_EQ(lic_custom.shape, shape);
+  EXPECT_EQ(lic_custom.num_channels(), 3);
+
   // Validation checks
   Array empty_arr;
   Array bad_shape({16, 16}, 1.f);
@@ -580,4 +595,15 @@ TEST(TextureColorize, ColorizeLic)
   EXPECT_TRUE(
       colorize_lic(u, v, 10.f, 0.5f, 0.5f, Cmap::JET, false, 1, &bad_shape)
           .is_empty());
+  EXPECT_TRUE(colorize_lic(u,
+                           v,
+                           10.f,
+                           0.5f,
+                           0.5f,
+                           Cmap::JET,
+                           false,
+                           1,
+                           nullptr,
+                           &bad_shape)
+                  .is_empty());
 }

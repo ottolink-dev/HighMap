@@ -565,8 +565,8 @@ Array phase_field_angle(const Array     &angle, // rads
  *
  * Uses a cell-centered finite-volume discretization on the unit domain
  * \f$[0, 1] \times [0, (n_y / n_x)]\f$ with harmonic face conductivities
- * \f$w_{i+1/2, j} = \frac{2 w_{i,j} w_{i+1,j}}{w_{i,j} + w_{i+1,j}}\f$.
- * The right-hand side mean is removed internally to satisfy the pure-Neumann
+ * \f$w_{i+1/2, j} = \frac{2 w_{i,j} w_{i+1,j}}{w_{i,j} + w_{i+1,j}}\f$. The
+ * right-hand side mean is removed internally to satisfy the pure-Neumann
  * compatibility condition, and the output potential @p phi is shifted to zero
  * mean.
  *

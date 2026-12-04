@@ -468,10 +468,13 @@ Texture colorize_lic(const Array  &u,
                      int           cmap,
                      bool          reverse,
                      std::uint32_t seed,
-                     const Array  *p_noise)
+                     const Array  *p_noise,
+                     const Array  *p_color_field)
 {
   if (!validate_non_empty(u) || !validate_same_shape(u, v)) return Texture();
   if (p_noise && !validate_same_shape(u, *p_noise)) return Texture();
+  if (p_color_field && !validate_same_shape(u, *p_color_field))
+    return Texture();
 
   const int nx = u.shape.x;
   const int ny = u.shape.y;
@@ -628,18 +631,20 @@ Texture colorize_lic(const Array  &u,
     }
   }
 
-  // --- Apply colormap to speed (or pure grayscale streaks for Cmap::GRAY)
+  // --- Apply colormap to p_color_field (or speed)
+
+  const Array &color_src = p_color_field ? *p_color_field : speed;
 
   if (cmap == Cmap::GRAY)
   {
     Array gray(u.shape);
-    float s_min = speed.min();
-    float s_max = speed.max();
+    float s_min = color_src.min();
+    float s_max = color_src.max();
     float s_span = s_max - s_min;
 
     for (int k = 0; k < n_cells; ++k)
     {
-      float s_norm = (s_span > 1e-8f) ? (speed.vector[k] - s_min) / s_span
+      float s_norm = (s_span > 1e-8f) ? (color_src.vector[k] - s_min) / s_span
                                       : 1.f;
       if (reverse) s_norm = 1.f - s_norm;
 
@@ -653,9 +658,9 @@ Texture colorize_lic(const Array  &u,
     return Texture(gray, gray, gray);
   }
 
-  Texture out = colorize(speed,
-                         speed.min(),
-                         speed.max(),
+  Texture out = colorize(color_src,
+                         color_src.min(),
+                         color_src.max(),
                          cmap,
                          false,
                          reverse);
