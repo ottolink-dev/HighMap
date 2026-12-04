@@ -613,6 +613,62 @@ Array smoothstep7(const Array &array)
   return array_out;
 }
 
+std::vector<Array> softmax(const std::vector<const Array *> &arrays,
+                           float                             temperature,
+                           ICommunicator                    &comm)
+{
+  if (arrays.empty()) return {};
+
+  const glm::ivec2 shape = arrays[0]->shape;
+
+  if (arrays.size() == 1) return {Array(shape, 1.f)};
+
+  float max_val = arrays[0]->max(comm);
+
+  for (size_t k = 1; k < arrays.size(); ++k)
+    max_val = std::max(max_val, arrays[k]->max(comm));
+
+  const float        inv_temp = 1.f / std::max(temperature, 1e-6f);
+  std::vector<Array> out(arrays.size(), Array(shape));
+  Array              sum_arr(shape);
+
+  for (size_t k = 0; k < arrays.size(); ++k)
+  {
+    for (size_t i = 0; i < out[k].vector.size(); ++i)
+    {
+      float val = std::exp((arrays[k]->vector[i] - max_val) * inv_temp);
+      out[k].vector[i] = val;
+      sum_arr.vector[i] += val;
+    }
+  }
+
+  for (size_t k = 0; k < arrays.size(); ++k)
+  {
+    for (size_t i = 0; i < out[k].vector.size(); ++i)
+    {
+      if (sum_arr.vector[i] > 0.f)
+        out[k].vector[i] /= sum_arr.vector[i];
+      else
+        out[k].vector[i] = 1.f / static_cast<float>(arrays.size());
+    }
+  }
+
+  return out;
+}
+
+std::vector<Array> softmax(const std::vector<Array> &arrays,
+                           float                     temperature,
+                           ICommunicator            &comm)
+{
+  std::vector<const Array *> ptrs;
+  ptrs.reserve(arrays.size());
+
+  for (const auto &arr : arrays)
+    ptrs.push_back(&arr);
+
+  return softmax(ptrs, temperature, comm);
+}
+
 Array sqrt(const Array &array)
 {
   if (!validate_non_empty(array)) return Array();
