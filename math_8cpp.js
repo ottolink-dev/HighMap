@@ -34,6 +34,8 @@ var math_8cpp =
     [ "hmap::smoothstep5_lower", "namespacehmap.html#a9a1737227fa77975c69a2e5bea897cc1", null ],
     [ "hmap::smoothstep5_upper", "namespacehmap.html#a24e678431e227720e4acab6ee0edcddf", null ],
     [ "hmap::smoothstep7", "namespacehmap.html#a1862b04695ee11f6b35f131f7e7e2e1d", null ],
+    [ "hmap::softmax", "namespacehmap.html#abdfd9a9c8b5aaaad7a166a7c1dd97763", null ],
+    [ "hmap::softmax", "namespacehmap.html#a308af3655cd4e407942836a23c2f4a36", null ],
     [ "hmap::sqrt", "namespacehmap.html#a6b608e2826c1f9ba54a0e8922d5faa6b", null ],
     [ "hmap::sqrt_safe", "namespacehmap.html#a30e6961ce99edeb86af6f4ce61651bd0", null ],
     [ "hmap::threshold", "namespacehmap.html#a30b11da38799224ac6d138dce87278b9", null ],

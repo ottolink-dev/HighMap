@@ -21,6 +21,7 @@ var core_8cpp =
     [ "hmap::smoothstep5_lower", "namespacehmap.html#ac3a402abb2905ac02f1756c0b36e971c", null ],
     [ "hmap::smoothstep5_upper", "namespacehmap.html#aae372587e98d5acb969a89a5f0661019", null ],
     [ "hmap::smoothstep7", "namespacehmap.html#ae7d9d43c2cd453af7a6395cbcb2ac3b2", null ],
+    [ "hmap::softmax", "namespacehmap.html#a7b21fd49b06f741521d6f3c4f0cb0fc6", null ],
     [ "hmap::threshold", "namespacehmap.html#a2752dc48a6d7bac9d3798033d1e7b3dd", null ],
     [ "hmap::threshold_smooth", "namespacehmap.html#ab565b6dd40d712a5ebc3170e13a1cceb", null ],
     [ "hmap::trapeze", "namespacehmap.html#a5eaeb43a259dcdf4b0fb4632a559a1d4", null ],

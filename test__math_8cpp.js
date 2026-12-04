@@ -15,6 +15,8 @@ var test__math_8cpp =
     [ "TEST", "test__math_8cpp.html#a616a24b95350c446d697783dc2460fed", null ],
     [ "TEST", "test__math_8cpp.html#aee56917134f4d3eedc45e35a894c3b05", null ],
     [ "TEST", "test__math_8cpp.html#a84e12a829c17f7e4ccb0c0d28dd3b90a", null ],
+    [ "TEST", "test__math_8cpp.html#a9fc620259a1c8b36546aa3513b316e31", null ],
+    [ "TEST", "test__math_8cpp.html#a21f2860dbdb84ad5b74695ce9fadfe47", null ],
     [ "TEST", "test__math_8cpp.html#a77801489cacf9c14da556509c6cba35a", null ],
     [ "TEST", "test__math_8cpp.html#a61c098525976819b98cf60d93850c917", null ],
     [ "TEST", "test__math_8cpp.html#a6ab76b3a1a9b99079b43e1239195cc9d", null ],

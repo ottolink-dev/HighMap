@@ -1751,6 +1751,10 @@ std\+::vector$<$ float $>$ \mbox{\hyperlink{namespacehmap_a0b3237f9cc015299bf3e4
 \begin{DoxyCompactList}\small\item\em Quintic smoothstep (zero derivative at 1 only). \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a1862b04695ee11f6b35f131f7e7e2e1d}{smoothstep7}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array)
 \begin{DoxyCompactList}\small\item\em Seventh-\/order smoothstep. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \mbox{\hyperlink{namespacehmap_abdfd9a9c8b5aaaad7a166a7c1dd97763}{softmax}} (const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&arrays, float temperature=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}())
+\begin{DoxyCompactList}\small\item\em Softmax function across a list of arrays. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \mbox{\hyperlink{namespacehmap_a308af3655cd4e407942836a23c2f4a36}{softmax}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&arrays, float temperature=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}())
+\begin{DoxyCompactList}\small\item\em This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a6b608e2826c1f9ba54a0e8922d5faa6b}{sqrt}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array)
 \begin{DoxyCompactList}\small\item\em Square root. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a30e6961ce99edeb86af6f4ce61651bd0}{sqrt\+\_\+safe}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array)
@@ -1819,6 +1823,8 @@ float \mbox{\hyperlink{namespacehmap_aae372587e98d5acb969a89a5f0661019}{smoothst
 \begin{DoxyCompactList}\small\item\em Quintic smoothstep (zero derivative at 1 only). \end{DoxyCompactList}\item 
 float \mbox{\hyperlink{namespacehmap_ae7d9d43c2cd453af7a6395cbcb2ac3b2}{smoothstep7}} (float x)
 \begin{DoxyCompactList}\small\item\em Seventh-\/order smoothstep function. \end{DoxyCompactList}\item 
+std\+::vector$<$ float $>$ \mbox{\hyperlink{namespacehmap_a7b21fd49b06f741521d6f3c4f0cb0fc6}{softmax}} (const std\+::vector$<$ float $>$ \&values, float temperature=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
+\begin{DoxyCompactList}\small\item\em Softmax function. \end{DoxyCompactList}\item 
 float \mbox{\hyperlink{namespacehmap_a2752dc48a6d7bac9d3798033d1e7b3dd}{threshold}} (float x, float x0, float x1)
 \begin{DoxyCompactList}\small\item\em Linear threshold. \end{DoxyCompactList}\item 
 float \mbox{\hyperlink{namespacehmap_ab565b6dd40d712a5ebc3170e13a1cceb}{threshold\+\_\+smooth}} (float x, float x0, float x1)
@@ -24656,6 +24662,38 @@ Seventh-\/order smoothstep.
 \begin{DoxyReturn}{Returns}
 Output array. 
 \end{DoxyReturn}
+\Hypertarget{namespacehmap_abdfd9a9c8b5aaaad7a166a7c1dd97763}\index{hmap@{hmap}!softmax@{softmax}}
+\index{softmax@{softmax}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{softmax()}{softmax()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{namespacehmap_abdfd9a9c8b5aaaad7a166a7c1dd97763} 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ hmap\+::softmax (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&}]{arrays}{, }\item[{float}]{temperature}{ = {\ttfamily 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{\mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&}]{comm}{ = {\ttfamily \mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}()}}\end{DoxyParamCaption})}
+
+
+
+Softmax function across a list of arrays. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em arrays} & Input arrays (must have identical shapes). \\
+\hline
+{\em temperature} & Temperature scaling parameter (must be \texorpdfstring{$>$}{>} 0). \\
+\hline
+{\em comm} & Communicator for distributed max reduction. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Normalized probability arrays summing to 1 at each pixel. 
+\end{DoxyReturn}
+\Hypertarget{namespacehmap_a308af3655cd4e407942836a23c2f4a36}\index{hmap@{hmap}!softmax@{softmax}}
+\index{softmax@{softmax}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{softmax()}{softmax()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{namespacehmap_a308af3655cd4e407942836a23c2f4a36} 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ hmap\+::softmax (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&}]{arrays}{, }\item[{float}]{temperature}{ = {\ttfamily 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{\mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&}]{comm}{ = {\ttfamily \mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}()}}\end{DoxyParamCaption})}
+
+
+
+This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. 
+
 \Hypertarget{namespacehmap_a6b608e2826c1f9ba54a0e8922d5faa6b}\index{hmap@{hmap}!sqrt@{sqrt}}
 \index{sqrt@{sqrt}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{sqrt()}{sqrt()}}
@@ -25474,6 +25512,26 @@ Seventh-\/order smoothstep function.
 {\em x} & Input value. \\
 \hline
 \end{DoxyParams}
+\Hypertarget{namespacehmap_a7b21fd49b06f741521d6f3c4f0cb0fc6}\index{hmap@{hmap}!softmax@{softmax}}
+\index{softmax@{softmax}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{softmax()}{softmax()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{namespacehmap_a7b21fd49b06f741521d6f3c4f0cb0fc6} 
+std\+::vector$<$ float $>$ hmap\+::softmax (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ float $>$ \&}]{values}{, }\item[{float}]{temperature}{ = {\ttfamily 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption})}
+
+
+
+Softmax function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em values} & Input values. \\
+\hline
+{\em temperature} & Temperature scaling parameter (must be \texorpdfstring{$>$}{>} 0). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Normalized probabilities summing to 1. 
+\end{DoxyReturn}
 \Hypertarget{namespacehmap_a2752dc48a6d7bac9d3798033d1e7b3dd}\index{hmap@{hmap}!threshold@{threshold}}
 \index{threshold@{threshold}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{threshold()}{threshold()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}

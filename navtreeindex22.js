@@ -1,5 +1,8 @@
 var NAVTREEINDEX22 =
 {
+"structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0128c4de587176f93a84e79ba0846319":[16,0,0,0,1,0,5],
+"structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0128c4de587176f93a84e79ba0846319":[17,0,0,0,0,0,5],
+"structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0263976fe02450aa64b248927d359582":[16,0,0,0,1,0,11],
 "structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0263976fe02450aa64b248927d359582":[17,0,0,0,0,0,11],
 "structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a06dd77debc3c3a49b2a5d5a414660e3f":[16,0,0,0,1,0,6],
 "structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a06dd77debc3c3a49b2a5d5a414660e3f":[17,0,0,0,0,0,6],
@@ -246,8 +249,5 @@ var NAVTREEINDEX22 =
 "test__compute__mode__matrix_8cpp.html#ad614b793f8c93449ee70a8867a75260f":[18,0,2,0,18,2],
 "test__compute__mode__matrix_8cpp.html#aebe05e930ed1082616dbd820d3d9f249":[18,0,2,0,18,4],
 "test__connected__components_8cpp.html":[18,0,2,0,19],
-"test__connected__components_8cpp.html#a04b88632a1a2ddcf03e40660fe82763a":[18,0,2,0,19,2],
-"test__connected__components_8cpp.html#a66429adbc61fd4358c7d75553989c9d3":[18,0,2,0,19,1],
-"test__connected__components_8cpp.html#a6fa8fc73fece74dc9bfe8db87dcbfb59":[18,0,2,0,19,4],
-"test__connected__components_8cpp.html#a9ffa65302e16acb953e3059e7b9fcf44":[18,0,2,0,19,3]
+"test__connected__components_8cpp.html#a04b88632a1a2ddcf03e40660fe82763a":[18,0,2,0,19,2]
 };
