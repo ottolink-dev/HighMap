@@ -26,7 +26,7 @@ namespace hmap
 struct BiomeLUTEntry
 {
   Biome              biome;
-  std::vector<float> centroid; ///< Normalized coordinates in [0, 1]^dim.
+  std::vector<float> centroid;      ///< Normalized coordinates in [0, 1]^dim.
   float              weight = 1.0f; ///< Influence weight (> 0, distorts nearest search).
 };
 
@@ -86,12 +86,18 @@ public:
   /**
    * @brief Returns the number of input dimensions.
    */
-  size_t dim() const { return this->dim_; }
+  size_t dim() const
+  {
+    return this->dim_;
+  }
 
   /**
    * @brief Returns the registered biome entries.
    */
-  const std::vector<BiomeLUTEntry> &entries() const { return this->entries_; }
+  const std::vector<BiomeLUTEntry> &entries() const
+  {
+    return this->entries_;
+  }
 
   /**
    * @brief Evaluates the nearest biome ID for each cell of the input fields.
@@ -112,8 +118,8 @@ public:
    * @brief Evaluates softmax biome weights for each cell of the input fields.
    * @param  fields      Input arrays (size must match dim(), all same shape).
    * @param  temperature Softmax temperature (> 0, smaller = sharper).
-   * @return             One weight Array per biome in entries(), or empty if
-   *                     no biomes are registered.
+   * @return             One weight Array per biome in entries(), or empty if no
+   *                     biomes are registered.
    */
   std::vector<Array> eval_weights(const std::vector<const Array *> &fields,
                                   float temperature = 0.1f) const;
@@ -123,8 +129,8 @@ public:
    * @param  field_x     First normalized input field.
    * @param  field_y     Second normalized input field.
    * @param  temperature Softmax temperature (> 0, smaller = sharper).
-   * @return             One weight Array per biome in entries(), or empty if
-   *                     no biomes are registered.
+   * @return             One weight Array per biome in entries(), or empty if no
+   *                     biomes are registered.
    */
   std::vector<Array> eval_weights(const Array &field_x,
                                   const Array &field_y,
@@ -152,7 +158,7 @@ public:
    * @return             Normalized weight for each biome in entries().
    */
   std::vector<float> weights(const std::vector<float> &coords,
-                             float                     temperature = 0.1f) const;
+                             float temperature = 0.1f) const;
 
   /**
    * @brief Convenience overload for computing softmax biome weights at a 2D

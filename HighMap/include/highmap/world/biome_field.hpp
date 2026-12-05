@@ -10,10 +10,11 @@
 #pragma once
 
 #include <string>
-#include <unordered_map>
 
 #include "highmap/array.hpp"
 #include "highmap/texture.hpp"
+
+#include <unordered_map>
 
 namespace hmap
 {
@@ -25,8 +26,8 @@ namespace hmap
  */
 struct BiomeField
 {
-  std::unordered_map<std::string, Texture> colors;  ///< Named 3-channel RGB maps.
-  std::unordered_map<std::string, Array>   scalars; ///< Named scalar maps.
+  std::unordered_map<std::string, Texture> colors; ///< Named 3-channel RGB maps.
+  std::unordered_map<std::string, Array> scalars;  ///< Named scalar maps.
 };
 
 } // namespace hmap
