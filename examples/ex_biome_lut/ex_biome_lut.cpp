@@ -49,5 +49,32 @@ int main(void)
 
   tex.to_png("ex_biome_lut.png");
 
+  // --- Soft biome blending using softmax weights and Texture mixing
+
+  std::vector<hmap::Array>   weights = lut.eval_weights(fx, fy, 0.08f);
+  std::vector<hmap::Texture> biome_texs;
+  biome_texs.reserve(entries.size());
+
+  for (size_t k = 0; k < entries.size(); ++k)
+  {
+    const glm::vec3 col = entries[k].biome.get_color();
+    hmap::Texture   t(shape, 4);
+
+    for (int j = 0; j < shape.y; ++j)
+      for (int i = 0; i < shape.x; ++i)
+        t.set_pixel(i, j, {col.r, col.g, col.b, weights[k](i, j)});
+
+    biome_texs.push_back(std::move(t));
+  }
+
+  std::vector<const hmap::Texture *> tex_ptrs;
+  tex_ptrs.reserve(biome_texs.size());
+
+  for (const auto &t : biome_texs)
+    tex_ptrs.push_back(&t);
+
+  hmap::Texture tex_soft = hmap::mix(tex_ptrs);
+  tex_soft.to_png("ex_biome_lut_soft.png");
+
   return 0;
 }

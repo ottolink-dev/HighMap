@@ -3,6 +3,7 @@
    this software. */
 
 #include <algorithm>
+#include <cmath>
 #include <limits>
 #include <stdexcept>
 
@@ -43,6 +44,46 @@ int find_nearest_entry(const std::vector<BiomeLUTEntry> &entries,
   }
 
   return best_id;
+}
+
+void compute_softmax_weights(const std::vector<BiomeLUTEntry> &entries,
+                             const std::vector<float>         &clamped_coords,
+                             float                             inv_temp,
+                             std::vector<float>               &out_weights)
+{
+  const size_t n = entries.size();
+  out_weights.resize(n);
+
+  float max_logit = -std::numeric_limits<float>::max();
+
+  for (size_t k = 0; k < n; ++k)
+  {
+    float dist_sq = 0.0f;
+
+    for (size_t d = 0; d < clamped_coords.size(); ++d)
+    {
+      float diff = clamped_coords[d] - entries[k].centroid[d];
+      dist_sq += diff * diff;
+    }
+
+    const float w = std::max(entries[k].weight, 1e-6f);
+    const float logit = -(std::sqrt(dist_sq) / w) * inv_temp;
+    out_weights[k] = logit;
+    max_logit = std::max(max_logit, logit);
+  }
+
+  float sum_exp = 0.0f;
+
+  for (size_t k = 0; k < n; ++k)
+  {
+    out_weights[k] = std::exp(out_weights[k] - max_logit);
+    sum_exp += out_weights[k];
+  }
+
+  const float inv_sum = 1.0f / std::max(sum_exp, 1e-12f);
+
+  for (size_t k = 0; k < n; ++k)
+    out_weights[k] *= inv_sum;
 }
 
 } // namespace
@@ -124,6 +165,64 @@ Array BiomeLUT::eval(const Array &field_x, const Array &field_y) const
   return this->eval({&field_x, &field_y});
 }
 
+std::vector<Array> BiomeLUT::eval_weights(
+    const std::vector<const Array *> &fields,
+    float                             temperature) const
+{
+  if (fields.size() != this->dim_)
+    throw std::invalid_argument("BiomeLUT::eval_weights: number of fields does "
+                                "not match LUT dimension.");
+
+  for (const Array *f : fields)
+  {
+    if (!f)
+      throw std::invalid_argument(
+          "BiomeLUT::eval_weights: null field pointer.");
+  }
+
+  const glm::ivec2 shape = fields[0]->shape;
+
+  for (size_t d = 1; d < this->dim_; ++d)
+  {
+    if (fields[d]->shape != shape)
+      throw std::invalid_argument(
+          "BiomeLUT::eval_weights: all input fields must have the same shape.");
+  }
+
+  if (this->entries_.empty()) return {};
+
+  const size_t       n_biomes = this->entries_.size();
+  const float        inv_temp = 1.0f / std::max(temperature, 1e-6f);
+  std::vector<Array> out(n_biomes, Array(shape, 0.0f));
+
+#pragma omp parallel for
+  for (int j = 0; j < shape.y; ++j)
+  {
+    std::vector<float> coords(this->dim_);
+    std::vector<float> w_buf(n_biomes);
+
+    for (int i = 0; i < shape.x; ++i)
+    {
+      for (size_t d = 0; d < this->dim_; ++d)
+        coords[d] = std::clamp((*fields[d])(i, j), 0.0f, 1.0f);
+
+      compute_softmax_weights(this->entries_, coords, inv_temp, w_buf);
+
+      for (size_t k = 0; k < n_biomes; ++k)
+        out[k](i, j) = w_buf[k];
+    }
+  }
+
+  return out;
+}
+
+std::vector<Array> BiomeLUT::eval_weights(const Array &field_x,
+                                          const Array &field_y,
+                                          float        temperature) const
+{
+  return this->eval_weights({&field_x, &field_y}, temperature);
+}
+
 int BiomeLUT::nearest_id(const std::vector<float> &coords) const
 {
   if (coords.size() != this->dim_)
@@ -141,6 +240,31 @@ int BiomeLUT::nearest_id(const std::vector<float> &coords) const
 int BiomeLUT::nearest_id(float x, float y) const
 {
   return this->nearest_id(std::vector<float>{x, y});
+}
+
+std::vector<float> BiomeLUT::weights(const std::vector<float> &coords,
+                                     float temperature) const
+{
+  if (coords.size() != this->dim_)
+    throw std::invalid_argument(
+        "BiomeLUT::weights: coords size does not match LUT dimension.");
+
+  if (this->entries_.empty()) return {};
+
+  std::vector<float> clamped(this->dim_);
+
+  for (size_t d = 0; d < this->dim_; ++d)
+    clamped[d] = std::clamp(coords[d], 0.0f, 1.0f);
+
+  std::vector<float> out;
+  const float        inv_temp = 1.0f / std::max(temperature, 1e-6f);
+  compute_softmax_weights(this->entries_, clamped, inv_temp, out);
+  return out;
+}
+
+std::vector<float> BiomeLUT::weights(float x, float y, float temperature) const
+{
+  return this->weights(std::vector<float>{x, y}, temperature);
 }
 
 } // namespace hmap
