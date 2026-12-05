@@ -371,16 +371,14 @@ Array smoothstep7(const Array &array);
  * @param  comm        Communicator for distributed max reduction.
  * @return             Normalized probability arrays summing to 1 at each pixel.
  */
-std::vector<Array> softmax(
-    const std::vector<const Array *> &arrays,
-    float                             temperature = 1.f,
-    ICommunicator                    &comm = SingleArrayComm::instance());
+std::vector<Array> softmax(const std::vector<const Array *> &arrays,
+                           float                             temperature = 1.f,
+                           ICommunicator &comm = SingleArrayComm::instance());
 
 /// @overload
-std::vector<Array> softmax(
-    const std::vector<Array> &arrays,
-    float                     temperature = 1.f,
-    ICommunicator            &comm = SingleArrayComm::instance());
+std::vector<Array> softmax(const std::vector<Array> &arrays,
+                           float                     temperature = 1.f,
+                           ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief Square root.

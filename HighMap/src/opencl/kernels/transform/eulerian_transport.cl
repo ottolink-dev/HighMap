@@ -10,75 +10,41 @@ void kernel eulerian_transport(read_only image2d_t  u,
                                const int            ny,
                                const float          dt)
 {
-  int2 g = {get_global_id(0), get_global_id(1)};
-  int  idx = linear_index(g.x, g.y, nx);
+  int i = get_global_id(0);
+  int j = get_global_id(1);
 
-  if (g.x >= nx || g.y >= ny) return;
+  if (i >= nx || j >= ny) return;
 
   const sampler_t sampler = CLK_NORMALIZED_COORDS_FALSE |
                             CLK_ADDRESS_CLAMP_TO_EDGE | CLK_FILTER_NEAREST;
-  const int i = g.x;
-  const int j = g.y;
 
-  float A = TGET(field_in, i, j);
-  float u0 = TGET(u, i, j);
-  float v0 = TGET(v, i, j);
+  float a_c = TGET(field_in, i, j);
+  float u_c = TGET(u, i, j);
+  float v_c = TGET(v, i, j);
 
-  // neighbor values
-  float AL = TGET(field_in, i - 1, j);
-  float AR = TGET(field_in, i + 1, j);
-  float AD = TGET(field_in, i, j - 1);
-  float AU = TGET(field_in, i, j + 1);
+  // Staggered face velocities
+  float u_e = 0.5f * (u_c + TGET(u, i + 1, j));
+  float u_w = 0.5f * (TGET(u, i - 1, j) + u_c);
+  float v_n = 0.5f * (v_c + TGET(v, i, j + 1));
+  float v_s = 0.5f * (TGET(v, i, j - 1) + v_c);
 
-  float uL = TGET(u, i - 1, j);
-  float uR = TGET(u, i + 1, j);
-  float vD = TGET(v, i, j - 1);
-  float vU = TGET(v, i, j + 1);
+  // Conservative upwind face fluxes (with zero inflow from outside domain
+  // and free outflow through domain boundaries)
+  float a_e = (i < nx - 1) ? TGET(field_in, i + 1, j) : 0.f;
+  float a_w = (i > 0) ? TGET(field_in, i - 1, j) : 0.f;
+  float a_n = (j < ny - 1) ? TGET(field_in, i, j + 1) : 0.f;
+  float a_s = (j > 0) ? TGET(field_in, i, j - 1) : 0.f;
 
-  // fluxes
-  float FxL = AL * uL;
-  float FxR = AR * uR;
-  float FyD = AD * vD;
-  float FyU = AU * vU;
+  float flux_e = (u_e >= 0.f) ? (u_e * a_c) : (u_e * a_e);
+  float flux_w = (u_w >= 0.f) ? (u_w * a_w) : (u_w * a_c);
+  float flux_n = (v_n >= 0.f) ? (v_n * a_c) : (v_n * a_n);
+  float flux_s = (v_s >= 0.f) ? (v_s * a_s) : (v_s * a_c);
 
-  // divergence of flux
-  float div = (FxR - FxL + FyU - FyD) * 0.5f; // central difference
+  float div_flux = (flux_e - flux_w) + (flux_n - flux_s);
+  float src = hypot(u_c, v_c);
 
-  // upwind scheme for stabilization
-  float inflow = 0.f;
-  float outflow = 0.f;
+  float a_new = max(0.f, a_c + dt * (src - div_flux));
 
-  if (u0 > 0)
-  {
-    inflow += TGET(field_in, i - 1, j) * u0;
-    outflow += A * u0;
-  }
-  else
-  {
-    inflow += TGET(field_in, i + 1, j) * (-u0);
-    outflow += A * (-u0);
-  }
-
-  if (v0 > 0)
-  {
-    inflow += TGET(field_in, i, j - 1) * v0;
-    outflow += A * v0;
-  }
-  else
-  {
-    inflow += TGET(field_in, i, j + 1) * (-v0);
-    outflow += A * (-v0);
-  }
-
-  float src = hypot(u0, v0);
-  float A_new = A + dt * (src + inflow - outflow);
-
-  /* // source term (velocity-only field_inumulation) */
-  /* float src = hypot(u0, v0); */
-
-  /* // update */
-  /* float A_new = A - dt * div + dt * src; */
-
-  TSET(field_out, i, j, A_new);
+  TSET(field_out, i, j, a_new);
 }
 )""
