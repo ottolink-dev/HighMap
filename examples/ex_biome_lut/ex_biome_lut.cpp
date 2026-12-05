@@ -1,0 +1,53 @@
+#include "highmap.hpp"
+
+int main(void)
+{
+  const glm::ivec2 shape = {512, 512};
+
+  // --- Define Biome LUT (e.g., temperature x moisture)
+
+  hmap::BiomeLUT lut(2);
+  lut.add(hmap::Biome("Desert"), 0.85f, 0.10f);
+  lut.add(hmap::Biome("Savanna"), 0.80f, 0.40f);
+  lut.add(hmap::Biome("Rainforest"), 0.85f, 0.85f);
+  lut.add(hmap::Biome("Grassland"), 0.50f, 0.35f);
+  lut.add(hmap::Biome("Temperate Forest"), 0.50f, 0.70f);
+  lut.add(hmap::Biome("Tundra"), 0.15f, 0.25f);
+  lut.add(hmap::Biome("Boreal Forest"), 0.20f, 0.65f);
+
+  // --- Generate 2D LUT view using normalized coordinate arrays
+
+  hmap::Array fx(shape);
+  hmap::Array fy(shape);
+
+  for (int j = 0; j < shape.y; ++j)
+  {
+    const float y = static_cast<float>(j) / static_cast<float>(shape.y - 1);
+
+    for (int i = 0; i < shape.x; ++i)
+    {
+      const float x = static_cast<float>(i) / static_cast<float>(shape.x - 1);
+      fx(i, j) = x;
+      fy(i, j) = y;
+    }
+  }
+
+  hmap::Array biome_ids = lut.eval(fx, fy);
+
+  // --- Colorize using each biome's deterministic color
+
+  hmap::Texture tex(shape, 3);
+  const auto   &entries = lut.entries();
+
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+    {
+      const int       id = static_cast<int>(biome_ids(i, j));
+      const glm::vec3 col = entries[id].biome.get_color();
+      tex.set_pixel(i, j, {col.r, col.g, col.b});
+    }
+
+  tex.to_png("ex_biome_lut.png");
+
+  return 0;
+}

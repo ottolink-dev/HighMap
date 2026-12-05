@@ -1,0 +1,110 @@
+/* Copyright (c) 2026 Otto Link. Distributed under the terms of the GNU General
+   Public License. The full license is in the file LICENSE, distributed with
+   this software. */
+
+/**
+ * @file biome_lut.hpp
+ * @brief N-dimensional lookup table mapping normalized input fields to biomes.
+ * @copyright Copyright (c) 2026 Otto Link.
+ */
+#pragma once
+
+#include <cstddef>
+#include <vector>
+
+#include "highmap/array.hpp"
+#include "highmap/world/biome.hpp"
+
+namespace hmap
+{
+
+/**
+ * @struct BiomeLUTEntry
+ * @brief Associates a Biome with a normalized centroid in the LUT space.
+ */
+struct BiomeLUTEntry
+{
+  Biome              biome;
+  std::vector<float> centroid; ///< Normalized coordinates in [0, 1]^dim.
+  float              weight = 1.0f; ///< Influence weight (> 0, distorts nearest search).
+};
+
+/**
+ * @class BiomeLUT
+ * @brief Lookup table mapping normalized input coordinates/fields to the
+ * nearest biome ID.
+ */
+class BiomeLUT
+{
+public:
+  /**
+   * @brief Constructs a BiomeLUT with the given input dimensionality.
+   * @param dim Number of input dimensions (default 2).
+   */
+  explicit BiomeLUT(size_t dim = 2);
+
+  /**
+   * @brief Adds a biome with an N-dimensional centroid (clamped to [0, 1]).
+   * @param biome    Biome descriptor.
+   * @param centroid Centroid coordinates (size must match dim()).
+   * @param weight   Optional influence weight (> 0, default 1.0f).
+   */
+  void add(const Biome              &biome,
+           const std::vector<float> &centroid,
+           float                     weight = 1.0f);
+
+  /**
+   * @brief Convenience overload for adding a biome in a 2D LUT.
+   * @param biome  Biome descriptor.
+   * @param x      First normalized coordinate (clamped to [0, 1]).
+   * @param y      Second normalized coordinate (clamped to [0, 1]).
+   * @param weight Optional influence weight (> 0, default 1.0f).
+   */
+  void add(const Biome &biome, float x, float y, float weight = 1.0f);
+
+  /**
+   * @brief Returns the number of input dimensions.
+   */
+  size_t dim() const { return this->dim_; }
+
+  /**
+   * @brief Returns the registered biome entries.
+   */
+  const std::vector<BiomeLUTEntry> &entries() const { return this->entries_; }
+
+  /**
+   * @brief Evaluates the nearest biome ID for each cell of the input fields.
+   * @param  fields Input arrays (size must match dim(), all same shape).
+   * @return        Array of nearest biome IDs (as floats), or -1 if empty.
+   */
+  Array eval(const std::vector<const Array *> &fields) const;
+
+  /**
+   * @brief Convenience overload for evaluating a 2D LUT.
+   * @param  field_x First normalized input field.
+   * @param  field_y Second normalized input field.
+   * @return         Array of nearest biome IDs (as floats), or -1 if empty.
+   */
+  Array eval(const Array &field_x, const Array &field_y) const;
+
+  /**
+   * @brief Returns the nearest biome ID for a single N-dimensional point.
+   * @param  coords Input coordinates (clamped to [0, 1]).
+   * @return        Index of the nearest biome in entries(), or -1 if empty.
+   */
+  int nearest_id(const std::vector<float> &coords) const;
+
+  /**
+   * @brief Convenience overload for querying a single 2D point.
+   * @param  x First normalized coordinate (clamped to [0, 1]).
+   * @param  y Second normalized coordinate (clamped to [0, 1]).
+   * @return   Index of the nearest biome in entries(), or -1 if empty.
+   */
+  int nearest_id(float x, float y) const;
+
+private:
+  size_t                     dim_;
+  std::vector<BiomeLUTEntry> entries_;
+};
+
+} // namespace hmap
