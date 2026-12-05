@@ -10,6 +10,7 @@
 #pragma once
 
 #include <string>
+#include <vector>
 
 #include <glm/vec3.hpp>
 
@@ -35,5 +36,17 @@ struct Biome
    */
   glm::vec3 get_color() const;
 };
+
+/**
+ * @brief Mixes a list of biomes using the given weights.
+ *
+ * Uses the label of the dominant biome (highest weight). Future scalar and
+ * color properties will be blended by weighted barycenter / linear mix.
+ *
+ * @param  biomes  Input biomes.
+ * @param  weights Corresponding weights in [0, 1] (normalized internally).
+ * @return         Mixed Biome, or default Biome if empty / zero total weight.
+ */
+Biome mix(const std::vector<Biome> &biomes, const std::vector<float> &weights);
 
 } // namespace hmap

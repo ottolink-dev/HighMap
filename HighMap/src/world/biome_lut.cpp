@@ -5,8 +5,8 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
-#include <stdexcept>
 
+#include "highmap/internal/validation.hpp"
 #include "highmap/world/biome_lut.hpp"
 
 namespace hmap
@@ -91,7 +91,10 @@ void compute_softmax_weights(const std::vector<BiomeLUTEntry> &entries,
 BiomeLUT::BiomeLUT(size_t dim) : dim_(dim)
 {
   if (dim == 0)
-    throw std::invalid_argument("BiomeLUT: dimension must be >= 1.");
+  {
+    hmap::log::error("BiomeLUT: dimension must be >= 1, defaulting to 1");
+    this->dim_ = 1;
+  }
 }
 
 void BiomeLUT::add(const Biome              &biome,
@@ -99,11 +102,20 @@ void BiomeLUT::add(const Biome              &biome,
                    float                     weight)
 {
   if (centroid.size() != this->dim_)
-    throw std::invalid_argument(
-        "BiomeLUT::add: centroid size does not match LUT dimension.");
+  {
+    hmap::log::error(
+        "BiomeLUT::add: centroid size ({}) does not match LUT dimension ({})",
+        centroid.size(),
+        this->dim_);
+    return;
+  }
 
   if (weight <= 0.0f)
-    throw std::invalid_argument("BiomeLUT::add: weight must be > 0.");
+  {
+    hmap::log::warn("BiomeLUT::add: weight ({}) must be > 0, clamping to 1e-6",
+                    weight);
+    weight = 1e-6f;
+  }
 
   std::vector<float> clamped(this->dim_);
 
@@ -121,12 +133,21 @@ void BiomeLUT::add(const Biome &biome, float x, float y, float weight)
 Array BiomeLUT::eval(const std::vector<const Array *> &fields) const
 {
   if (fields.size() != this->dim_)
-    throw std::invalid_argument(
-        "BiomeLUT::eval: number of fields does not match LUT dimension.");
+  {
+    hmap::log::error("BiomeLUT::eval: number of fields ({}) does not match LUT "
+                     "dimension ({})",
+                     fields.size(),
+                     this->dim_);
+    return Array();
+  }
 
   for (const Array *f : fields)
   {
-    if (!f) throw std::invalid_argument("BiomeLUT::eval: null field pointer.");
+    if (!f)
+    {
+      hmap::log::error("BiomeLUT::eval: null field pointer");
+      return Array();
+    }
   }
 
   const glm::ivec2 shape = fields[0]->shape;
@@ -134,8 +155,11 @@ Array BiomeLUT::eval(const std::vector<const Array *> &fields) const
   for (size_t d = 1; d < this->dim_; ++d)
   {
     if (fields[d]->shape != shape)
-      throw std::invalid_argument(
-          "BiomeLUT::eval: all input fields must have the same shape.");
+    {
+      hmap::log::error(
+          "BiomeLUT::eval: all input fields must have the same shape");
+      return Array();
+    }
   }
 
   Array out(shape, -1.0f);
@@ -170,14 +194,22 @@ std::vector<Array> BiomeLUT::eval_weights(
     float                             temperature) const
 {
   if (fields.size() != this->dim_)
-    throw std::invalid_argument("BiomeLUT::eval_weights: number of fields does "
-                                "not match LUT dimension.");
+  {
+    hmap::log::error(
+        "BiomeLUT::eval_weights: number of fields ({}) does not match LUT "
+        "dimension ({})",
+        fields.size(),
+        this->dim_);
+    return {};
+  }
 
   for (const Array *f : fields)
   {
     if (!f)
-      throw std::invalid_argument(
-          "BiomeLUT::eval_weights: null field pointer.");
+    {
+      hmap::log::error("BiomeLUT::eval_weights: null field pointer");
+      return {};
+    }
   }
 
   const glm::ivec2 shape = fields[0]->shape;
@@ -185,8 +217,11 @@ std::vector<Array> BiomeLUT::eval_weights(
   for (size_t d = 1; d < this->dim_; ++d)
   {
     if (fields[d]->shape != shape)
-      throw std::invalid_argument(
-          "BiomeLUT::eval_weights: all input fields must have the same shape.");
+    {
+      hmap::log::error(
+          "BiomeLUT::eval_weights: all input fields must have the same shape");
+      return {};
+    }
   }
 
   if (this->entries_.empty()) return {};
@@ -226,8 +261,13 @@ std::vector<Array> BiomeLUT::eval_weights(const Array &field_x,
 int BiomeLUT::nearest_id(const std::vector<float> &coords) const
 {
   if (coords.size() != this->dim_)
-    throw std::invalid_argument(
-        "BiomeLUT::nearest_id: coords size does not match LUT dimension.");
+  {
+    hmap::log::error("BiomeLUT::nearest_id: coords size ({}) does not match "
+                     "LUT dimension ({})",
+                     coords.size(),
+                     this->dim_);
+    return -1;
+  }
 
   std::vector<float> clamped(this->dim_);
 
@@ -246,8 +286,13 @@ std::vector<float> BiomeLUT::weights(const std::vector<float> &coords,
                                      float temperature) const
 {
   if (coords.size() != this->dim_)
-    throw std::invalid_argument(
-        "BiomeLUT::weights: coords size does not match LUT dimension.");
+  {
+    hmap::log::error(
+        "BiomeLUT::weights: coords size ({}) does not match LUT dimension ({})",
+        coords.size(),
+        this->dim_);
+    return {};
+  }
 
   if (this->entries_.empty()) return {};
 

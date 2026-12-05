@@ -74,6 +74,11 @@ int main(void)
     tex_ptrs.push_back(&t);
 
   hmap::Texture tex_soft = hmap::mix(tex_ptrs);
+
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      tex_soft.channels[3](i, j) = 1.0f;
+
   tex_soft.to_png("ex_biome_lut_soft.png");
 
   return 0;
