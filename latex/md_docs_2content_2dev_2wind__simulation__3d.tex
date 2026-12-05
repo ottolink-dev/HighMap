@@ -1,0 +1,25 @@
+\chapter{Few-\/\+Layer 3D Wind Simulation ({\ttfamily wind\+\_\+simulation\+\_\+3d}) }
+\hypertarget{md_docs_2content_2dev_2wind__simulation__3d}{}\label{md_docs_2content_2dev_2wind__simulation__3d}\index{Few-\/Layer 3D Wind Simulation ($<$tt$>$wind\_simulation\_3d$<$/tt$>$)@{Few-\/Layer 3D Wind Simulation ($<$tt$>$wind\_simulation\_3d$<$/tt$>$)}}
+\label{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md125}%
+\Hypertarget{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md125}%
+
+
+High\+Map\textquotesingle{}s diagnostic wind model ({\ttfamily \doxylink{namespacehmap_1_1gpu_a9e47e03e32565eb0bc1110693ff7cc37}{hmap\+::gpu\+::wind\+\_\+simulation\+\_\+3d}}, declared in {\ttfamily \doxylink{wind_8hpp}{highmap/climate/wind.\+hpp}}) computes a terrain-\/aware surface wind field \$(u, v)\$ and vertical uplift \$w\$ on GPU using a {\bfseries{thin 3D}} (\$\+N\+\_\+z = 4\textbackslash{}text\{--\}8\$ vertical layers) mass-\/consistent solver.\hypertarget{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md126}{}\doxysection{\texorpdfstring{Why 3D Instead of 2D?}{Why 3D Instead of 2D?}}\label{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md126}
+A pure 2D depth-\/integrated Poisson model (\$\textbackslash{}nabla\+\_\+\{xy\} \textbackslash{}cdot (H \textbackslash{}mathbf\{u\}) = 0\$) was prototyped and removed because of fundamental physical limitations\+:
+
+
+\begin{DoxyEnumerate}
+\item {\bfseries{Hilltop speedup instead of peak avoidance\+:}} In 2D, conserving \$H \textbackslash{}mathbf\{u\}\$ over a thinner column \$\+H\$ over a peak forces \$\textbackslash{}mathbf\{u\}\$ to {\itshape accelerate} over summits rather than deflecting around them, unless artificial blockage hacks are added.
+\item {\bfseries{No true vertical motion (\$w\$)\+:}} 2D flow cannot push air upward into upper layers, so it misses real orographic uplift (\$w \texorpdfstring{$>$}{>} 0\$ on windward slopes, \$w \texorpdfstring{$<$}{<} 0\$ on leeward slopes) needed for downstream climate effects such as orographic precipitation.
+\item {\bfseries{3D solves both naturally\+:}} With just a few vertical layers, an atmospheric stability parameter \$\textbackslash{}alpha\$ ({\ttfamily stability}) and dividing-\/streamline {\ttfamily blocking} smoothly trade off {\bfseries{lateral splitting around peaks}} (low \$\textbackslash{}alpha\$, high {\ttfamily blocking}) against {\bfseries{ridge crossing and vertical uplift}} (high \$\textbackslash{}alpha\$).
+\end{DoxyEnumerate}\hypertarget{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md127}{}\doxysection{\texorpdfstring{Model \& GPU Solver Overview}{Model \& GPU Solver Overview}}\label{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md127}
+
+\begin{DoxyItemize}
+\item {\bfseries{Grid \& Initial Profile\+:}} \$\+N\+\_\+z\$ stretched terrain-\/following layers (\$\+N\+\_\+z \textbackslash{}in \mbox{[}2, 16\mbox{]}\$, default {\ttfamily 6}) with a logarithmic-\/like vertical wind profile \$\textbackslash{}mathbf\{u\}\+\_\+0(k)\$, attenuated in lower layers by {\ttfamily p\+\_\+roughness} and dividing-\/streamline {\ttfamily blocking}.
+\item {\bfseries{3D Mass-\/\+Consistent Projection\+:}} Minimizes kinetic energy subject to \$\textbackslash{}nabla\+\_\+\{xy\} \textbackslash{}cdot \textbackslash{}mathbf\{u\} + \textbackslash{}partial\+\_\+z w = 0\$\+: \$\$ \textbackslash{}frac\{\textbackslash{}partial\texorpdfstring{$^\wedge$}{\string^}2 \textbackslash{}phi\}\{\textbackslash{}partial x\texorpdfstring{$^\wedge$}{\string^}2\} + \textbackslash{}frac\{\textbackslash{}partial\texorpdfstring{$^\wedge$}{\string^}2 \textbackslash{}phi\}\{\textbackslash{}partial y\texorpdfstring{$^\wedge$}{\string^}2\} + \textbackslash{}alpha\texorpdfstring{$^\wedge$}{\string^}2 \textbackslash{}frac\{\textbackslash{}partial\texorpdfstring{$^\wedge$}{\string^}2 \textbackslash{}phi\}\{\textbackslash{}partial z\texorpdfstring{$^\wedge$}{\string^}2\} = \textbackslash{}nabla\+\_\+\{xy\} \textbackslash{}cdot \textbackslash{}mathbf\{u\}\+\_\+0 + \textbackslash{}frac\{\textbackslash{}partial w\+\_\+0\}\{\textbackslash{}partial z\} \$\$ where the bottom boundary (\$k = 0\$) injects terrain-\/normal flux \$\textbackslash{}mathbf\{u\}\+\_\+0 \textbackslash{}cdot \textbackslash{}nabla z\$.
+\item {\bfseries{XY Semi-\/\+Coarsened Multigrid + Vertical Line Solver\+:}}
+\begin{DoxyItemize}
+\item Coarsens only in \$(x, y)\$ down to \$8 \textbackslash{}times 8\$ while keeping \$\+N\+\_\+z\$ fixed.
+\item Each Open\+CL work-\/item \$(i, j)\$ solves its \$\+N\+\_\+z \textbackslash{}times N\+\_\+z\$ vertical tridiagonal system {\bfseries{exactly}} in registers (Thomas algorithm) inside a Red-\/\+Black \$(x, y)\$ smoother, avoiding aspect-\/ratio stiffness (\$\textbackslash{}\+Delta z \textbackslash{}ll \textbackslash{}\+Delta x\$) and converging in \texorpdfstring{$\sim$}{\string~}3 V-\/cycles. 
+\end{DoxyItemize}
+\end{DoxyItemize}

@@ -573,6 +573,7 @@ var namespacehmap =
     [ "colorize_bivariate", "namespacehmap.html#a0681ba921814f774569408374886c66c", null ],
     [ "colorize_grayscale", "namespacehmap.html#aaea87a967078703a07be55bcc8a0e506", null ],
     [ "colorize_histogram", "namespacehmap.html#aec795a9ab2b98eb95af8e13688175fce", null ],
+    [ "colorize_lic", "namespacehmap.html#a9acc22005e144b0e2355a58dfcc55a49", null ],
     [ "colorize_slope_height_heatmap", "namespacehmap.html#add71495a25c10df4ab696a6662e741ce", null ],
     [ "colorize_vec2", "namespacehmap.html#a5fb3aceed8d4fd9bb613218bd224159b", null ],
     [ "luminance", "namespacehmap.html#af57ba0aebe498d0b79b91159d7e600b5", null ],

@@ -389,6 +389,236 @@
         </inbodydescription>
         <location file="HighMap/src/blending/blending_gpu.cpp" line="123" column="7" bodyfile="HighMap/src/blending/blending_gpu.cpp" bodystart="123" bodyend="149" declfile="HighMap/include/highmap/blending/array_blending.hpp" declline="280" declcolumn="7"/>
       </memberdef>
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a9e47e03e32565eb0bc1110693ff7cc37" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::gpu::wind_simulation_3d</definition>
+        <argsstring>(const Array &amp;z, float angle=0.f, float speed=1.f, int nz=6, float layer_depth=0.5f, float stability=0.3f, float blocking=0.5f, int v_cycles=3, const Array *p_roughness=nullptr, Array *p_u=nullptr, Array *p_v=nullptr, Array *p_w=nullptr)</argsstring>
+        <name>wind_simulation_3d</name>
+        <qualifiedname>hmap::gpu::wind_simulation_3d</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>angle</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>speed</declname>
+          <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nz</declname>
+          <defval>6</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>layer_depth</declname>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>stability</declname>
+          <defval>0.3<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>blocking</declname>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>v_cycles</declname>
+          <defval>3</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_roughness</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_u</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_v</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_w</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Simulate a fast, few-layer 3D terrain-following wind field on GPU. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Uses <computeroutput>nz</computeroutput> terrain-following layers and an XY semi-coarsened Multigrid solver with exact per-column vertical tridiagonal (Thomas) line relaxation to enforce 3D mass conservation <formula id="5">$\nabla_{xy} \cdot \mathbf{u} + \partial_z w = 0$</formula> with stability parameter <formula id="1">$\alpha$</formula> (<computeroutput>stability</computeroutput>). Low stability forces lateral splitting around peaks; high stability allows air to climb ridges and produces vertical uplift <computeroutput>p_w</computeroutput>.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input terrain elevation array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>angle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Prevailing wind direction in degrees. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>speed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reference ambient wind speed. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>nz</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of vertical layers (clamped to [2, 16]). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>layer_depth</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Atmospheric boundary layer depth <formula id="6">$H$</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stability</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Vertical-to-horizontal coupling <formula id="1">$\alpha$</formula> (low = split around peaks, high = climb ridges). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>blocking</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Dividing-streamline peak blocking in [0, 1] (0 = wind rides over terrain, 1 = low-level air splits around peaks). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>v_cycles</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of Multigrid V-cycles. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_roughness</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional surface/canopy drag mask in [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>[out] Optional surface (k = 0) x-velocity. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_v</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>[out] Optional surface (k = 0) y-velocity. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_w</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>[out] Optional near-surface vertical uplift velocity. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> Surface wind speed magnitude <formula id="7">$\|\mathbf{u}\|$</formula>.</para>
+</simplesect>
+<bold>Example</bold> <programlisting filename="ex_wind_simulation_3d.cpp"><codeline><highlight class="preprocessor">#include<sp/>&quot;<ref refid="highmap_8hpp" kindref="compound">highmap.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="main_8cpp_1a3c04138a5bfe5d72780bb7e82a18e627" kindref="member">main</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal">{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1adb8336ed4d83c15500872185dee45d50" kindref="member">hmap::gpu::init_opencl</ref>();</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>glm::ivec2<sp/>shape<sp/>=<sp/>{256,<sp/>256};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>glm::vec2<sp/><sp/>kw<sp/>=<sp/>{4.f,<sp/>4.f};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed<sp/>=<sp/>2;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1a041b03657bcd71d20dcf2b95cd1618dd" kindref="member">hmap::noise_fbm</ref>(<ref refid="namespacehmap_1ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581" kindref="member">hmap::NoiseType::PERLIN</ref>,<sp/>shape,<sp/>kw,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1a2f79d48265d4af608c9cb9ff078e7e01" kindref="member">hmap::bulkify</ref>(z,<sp/><ref refid="namespacehmap_1a55542a66f890ef9ecf5f82af2c23a0cfae1780174f7412d5a5593b324ea0db7cb" kindref="member">hmap::PrimitiveType::PRIM_CUBIC_PULSE</ref>,<sp/>1.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>u;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>v;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>w;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>speed<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a9e47e03e32565eb0bc1110693ff7cc37" kindref="member">hmap::gpu::wind_simulation_3d</ref>(z,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.f,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>angle</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>1.f,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>speed</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>6,<sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>nz<sp/>layers</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.25f,<sp/></highlight><highlight class="comment">//<sp/>layer_depth</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.05f,<sp/></highlight><highlight class="comment">//<sp/>stability</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.f,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>blocking</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>3,<sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>v_cycles</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;u,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;v,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;w);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Line<sp/>Integral<sp/>Convolution<sp/>(LIC)<sp/>visualization<sp/>of<sp/>surface<sp/>wind<sp/>streamlines</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Texture" kindref="compound">hmap::Texture</ref><sp/>wind_lic<sp/>=<sp/><ref refid="namespacehmap_1a9acc22005e144b0e2355a58dfcc55a49" kindref="member">hmap::colorize_lic</ref>(u,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>v,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>16.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.5f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.65f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced" kindref="member">hmap::Cmap::JET</ref>);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>wind_lic.<ref refid="classhmap_1_1Texture_1a8459decef6432076cc6f307d8719f012" kindref="member">to_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_wind_simulation_3d_lic.png&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>speed_vis<sp/>=<sp/>speed;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(speed_vis);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>uplift_vis<sp/>=<sp/>w;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(uplift_vis);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ac2452e568959bc21c9b7b09202e5977a" kindref="member">hmap::export_banner_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_wind_simulation_3d.png&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{z,<sp/>speed_vis,<sp/>uplift_vis},</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced" kindref="member">hmap::Cmap::JET</ref>);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>z.<ref refid="classhmap_1_1Array_1a35ce8d4088ce4ae21003df18c204b7c6" kindref="member">to_numpy</ref>(</highlight><highlight class="stringliteral">&quot;z.npy&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>u.<ref refid="classhmap_1_1Array_1a35ce8d4088ce4ae21003df18c204b7c6" kindref="member">to_numpy</ref>(</highlight><highlight class="stringliteral">&quot;u.npy&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>v.<ref refid="classhmap_1_1Array_1a35ce8d4088ce4ae21003df18c204b7c6" kindref="member">to_numpy</ref>(</highlight><highlight class="stringliteral">&quot;v.npy&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>w.<ref refid="classhmap_1_1Array_1a35ce8d4088ce4ae21003df18c204b7c6" kindref="member">to_numpy</ref>(</highlight><highlight class="stringliteral">&quot;w.npy&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/climate/wind_3d_gpu.cpp" line="41" column="7" bodyfile="HighMap/src/climate/wind_3d_gpu.cpp" bodystart="41" bodyend="318" declfile="HighMap/include/highmap/climate/wind.hpp" declline="50" declcolumn="7"/>
+      </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a125118b55d309727ff0b46d686fd3829" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::level_set_curvature</definition>
@@ -7607,8 +7837,8 @@ This is an overloaded member function, provided for convenience. It differs from
 <para>Apply a Voronoi-based jagged bubble dome filter to an array. </para>
         </briefdescription>
         <detaileddescription>
-<para>For each Voronoi cell, computes a smooth dome profile vanishing at cell boundaries and peaking at the cell center, added to the input elevation:   <formula id="8">\[\tau = \frac{d_{\text{edge}}}{d_{\text{center}} + d_{\text{edge}}}
-\]</formula>   <formula id="9">\[Z_{\text{out}}(x) = Z(x) + \text{amp} \cdot \left( \sin\left(\frac{\pi}{2}
+<para>For each Voronoi cell, computes a smooth dome profile vanishing at cell boundaries and peaking at the cell center, added to the input elevation:   <formula id="11">\[\tau = \frac{d_{\text{edge}}}{d_{\text{center}} + d_{\text{edge}}}
+\]</formula>   <formula id="12">\[Z_{\text{out}}(x) = Z(x) + \text{amp} \cdot \left( \sin\left(\frac{\pi}{2}
 \tau\right) \right)^\gamma \]</formula></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -11473,6 +11703,112 @@ This is an overloaded member function, provided for convenience. It differs from
         </inbodydescription>
         <location file="HighMap/src/gradient/phase_field.cpp" line="165" column="7" bodyfile="HighMap/src/gradient/phase_field.cpp" bodystart="165" bodyend="228" declfile="HighMap/include/highmap/gradient.hpp" declline="548" declcolumn="7"/>
       </memberdef>
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a8774fef98dc59b60c6f4ec54eade948c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::gpu::solve_poisson_variable</definition>
+        <argsstring>(const Array &amp;rhs, const Array &amp;weight, Array &amp;phi, int v_cycles=4, int pre_sweeps=2, int post_sweeps=2, float omega=1.2f)</argsstring>
+        <name>solve_poisson_variable</name>
+        <qualifiedname>hmap::gpu::solve_poisson_variable</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>weight</declname>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>phi</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>v_cycles</declname>
+          <defval>4</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>pre_sweeps</declname>
+          <defval>2</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>post_sweeps</declname>
+          <defval>2</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>omega</declname>
+          <defval>1.2<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <briefdescription>
+<para>Solve the variable-coefficient elliptic Poisson equation <formula id="24">$\nabla \cdot (w \nabla \phi) = \text{rhs}$</formula> on GPU using a Full-Multigrid V-cycle solver with homogeneous Neumann boundary conditions. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Uses a cell-centered finite-volume discretization on the unit domain <formula id="25">$[0, 1] \times [0, (n_y / n_x)]$</formula> with harmonic face conductivities <formula id="26">$w_{i+1/2, j} = \frac{2 w_{i,j} w_{i+1,j}}{w_{i,j} + w_{i+1,j}}$</formula>. The right-hand side mean is removed internally to satisfy the pure-Neumann compatibility condition, and the output potential <computeroutput>phi</computeroutput> is shifted to zero mean.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right-hand side field. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>weight</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Positive conductivity / thickness field <formula id="27">$w(x, y) &gt; 0$</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>phi</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Potential field to solve (resized if shape differs). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>v_cycles</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of Multigrid V-cycles after FMG initialization. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pre_sweeps</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of Red-Black relaxation sweeps before restriction. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>post_sweeps</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of Red-Black relaxation sweeps after prolongation. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>omega</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Relaxation factor (1.0 = Gauss-Seidel, ~1.2 = damped SOR). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/gradient/solve_poisson_variable_gpu.cpp" line="41" column="6" bodyfile="HighMap/src/gradient/solve_poisson_variable_gpu.cpp" bodystart="41" bodyend="392" declfile="HighMap/include/highmap/gradient.hpp" declline="581" declcolumn="6"/>
+      </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a731ad5f4c97f6c8d9987c9b8c2881d55" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::coastal_fetch</definition>
@@ -11610,7 +11946,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <para>Computes directional coastal fetch weighted by alignment with a prevailing wind or wave direction. </para>
         </briefdescription>
         <detaileddescription>
-<para>Each ray&apos;s fetch contribution is weighted by <formula id="21">$ \max(0,\, \cos(\theta - \alpha))^e $</formula>, where <formula id="22">$\theta$</formula> is the ray azimuth, <formula id="1">$\alpha$</formula> is <computeroutput>angle</computeroutput>, and <formula id="23">$e$</formula> is <computeroutput>directional_exp</computeroutput>. Rays in the back hemisphere are discarded. Increasing <computeroutput>directional_exp</computeroutput> narrows the effective lobe around the prevailing direction.</para>
+<para>Each ray&apos;s fetch contribution is weighted by <formula id="28">$ \max(0,\, \cos(\theta - \alpha))^e $</formula>, where <formula id="29">$\theta$</formula> is the ray azimuth, <formula id="1">$\alpha$</formula> is <computeroutput>angle</computeroutput>, and <formula id="30">$e$</formula> is <computeroutput>directional_exp</computeroutput>. Rays in the back hemisphere are discarded. Increasing <computeroutput>directional_exp</computeroutput> narrows the effective lobe around the prevailing direction.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>z</parametername>
@@ -11763,7 +12099,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_from_velocity_field.cpp" line="16" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_from_velocity_field.cpp" bodystart="16" bodyend="46" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1250" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_from_velocity_field.cpp" line="18" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_from_velocity_field.cpp" bodystart="18" bodyend="75" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1250" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ae164e4dd12c68718bb1cc85ee2b2aad1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -15851,7 +16187,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/opencl/gpu_opencl.cpp" line="33" column="6" bodyfile="HighMap/src/opencl/gpu_opencl.cpp" bodystart="33" bodyend="356" declfile="HighMap/include/highmap/opencl/gpu_opencl.hpp" declline="30" declcolumn="6"/>
+        <location file="HighMap/src/opencl/gpu_opencl.cpp" line="33" column="6" bodyfile="HighMap/src/opencl/gpu_opencl.cpp" bodystart="33" bodyend="362" declfile="HighMap/include/highmap/opencl/gpu_opencl.hpp" declline="30" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1adab1429e151a3f74d1b09c8fddee52f0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>

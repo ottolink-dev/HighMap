@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="md_docs_2content_2dev_2wind__simulation__3d" kind="page">
+    <compoundname>md_docs_2content_2dev_2wind__simulation__3d</compoundname>
+    <title>Few-Layer 3D Wind Simulation (&lt;tt&gt;wind_simulation_3d&lt;/tt&gt;)</title>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><anchor id="md_docs_2content_2dev_2wind__simulation__3d_1autotoc_md125"/></para>
+<para>HighMap&apos;s diagnostic wind model (<computeroutput><ref refid="namespacehmap_1_1gpu_1a9e47e03e32565eb0bc1110693ff7cc37" kindref="member">hmap::gpu::wind_simulation_3d</ref></computeroutput>, declared in <computeroutput><ref refid="wind_8hpp" kindref="compound">highmap/climate/wind.hpp</ref></computeroutput>) computes a terrain-aware surface wind field $(u, v)$ and vertical uplift $w$ on GPU using a <bold>thin 3D</bold> ($N_z = 4\text{<ndash/>}8$ vertical layers) mass-consistent solver.</para>
+<sect1 id="md_docs_2content_2dev_2wind__simulation__3d_1autotoc_md126">
+<title>Why 3D Instead of 2D?</title><para>A pure 2D depth-integrated Poisson model ($\nabla_{xy} \cdot (H \mathbf{u}) = 0$) was prototyped and removed because of fundamental physical limitations:</para>
+<para><orderedlist>
+<listitem><para><bold>Hilltop speedup instead of peak avoidance:</bold> In 2D, conserving $H \mathbf{u}$ over a thinner column $H$ over a peak forces $\mathbf{u}$ to <emphasis>accelerate</emphasis> over summits rather than deflecting around them, unless artificial blockage hacks are added.</para>
+</listitem><listitem><para><bold>No true vertical motion ($w$):</bold> 2D flow cannot push air upward into upper layers, so it misses real orographic uplift ($w &gt; 0$ on windward slopes, $w &lt; 0$ on leeward slopes) needed for downstream climate effects such as orographic precipitation.</para>
+</listitem><listitem><para><bold>3D solves both naturally:</bold> With just a few vertical layers, an atmospheric stability parameter $\alpha$ (<computeroutput>stability</computeroutput>) and dividing-streamline <computeroutput>blocking</computeroutput> smoothly trade off <bold>lateral splitting around peaks</bold> (low $\alpha$, high <computeroutput>blocking</computeroutput>) against <bold>ridge crossing and vertical uplift</bold> (high $\alpha$).</para>
+</listitem></orderedlist>
+</para>
+</sect1>
+<sect1 id="md_docs_2content_2dev_2wind__simulation__3d_1autotoc_md127">
+<title>Model &amp; GPU Solver Overview</title><para><itemizedlist>
+<listitem><para><bold>Grid &amp; Initial Profile:</bold> $N_z$ stretched terrain-following layers ($N_z \in [2, 16]$, default <computeroutput>6</computeroutput>) with a logarithmic-like vertical wind profile $\mathbf{u}_0(k)$, attenuated in lower layers by <computeroutput>p_roughness</computeroutput> and dividing-streamline <computeroutput>blocking</computeroutput>.</para>
+</listitem><listitem><para><bold>3D Mass-Consistent Projection:</bold> Minimizes kinetic energy subject to $\nabla_{xy} \cdot \mathbf{u} + \partial_z w = 0$: $$ \frac{\partial^2 \phi}{\partial x^2} + \frac{\partial^2 \phi}{\partial y^2} + \alpha^2 \frac{\partial^2 \phi}{\partial z^2} = \nabla_{xy} \cdot \mathbf{u}_0 + \frac{\partial w_0}{\partial z} $$ where the bottom boundary ($k = 0$) injects terrain-normal flux $\mathbf{u}_0 \cdot \nabla z$.</para>
+</listitem><listitem><para><bold>XY Semi-Coarsened Multigrid + Vertical Line Solver:</bold><itemizedlist>
+<listitem><para>Coarsens only in $(x, y)$ down to $8 \times 8$ while keeping $N_z$ fixed.</para>
+</listitem><listitem><para>Each OpenCL work-item $(i, j)$ solves its $N_z \times N_z$ vertical tridiagonal system <bold>exactly</bold> in registers (Thomas algorithm) inside a Red-Black $(x, y)$ smoother, avoiding aspect-ratio stiffness ($\Delta z \ll \Delta x$) and converging in ~3 V-cycles. </para>
+</listitem></itemizedlist>
+</para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+    </detaileddescription>
+    <location file="docs/content/dev/wind_simulation_3d.md"/>
+  </compounddef>
+</doxygen>

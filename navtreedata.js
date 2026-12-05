@@ -151,36 +151,40 @@ var NAVTREE =
         [ "Runtime Shape Validation", "md_docs_2content_2dev_2tiled__communication.html#autotoc_md124", null ]
       ] ]
     ] ],
+    [ "Few-Layer 3D Wind Simulation (<span class=\"tt\">wind_simulation_3d</span>)", "md_docs_2content_2dev_2wind__simulation__3d.html", [
+      [ "Why 3D Instead of 2D?", "md_docs_2content_2dev_2wind__simulation__3d.html#autotoc_md126", null ],
+      [ "Model &amp; GPU Solver Overview", "md_docs_2content_2dev_2wind__simulation__3d.html#autotoc_md127", null ]
+    ] ],
     [ "Core Concepts", "md_docs_2content_2getting__started_2core__concepts.html", [
-      [ "1. Elevation Representations", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md126", [
-        [ "Array", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md127", null ]
+      [ "1. Elevation Representations", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md129", [
+        [ "Array", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md130", null ]
       ] ],
-      [ "2. Bivariate Functions", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md128", null ],
-      [ "3. Geometric Primitives", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md129", null ],
-      [ "4. Talus vs. Slope", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md130", [
-        [ "Talus (Grid-Space Elevation Difference)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md131", null ],
-        [ "Slope (Metric Surface Gradient)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md132", null ],
-        [ "Relationship: talus = slope / nx", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md133", null ]
+      [ "2. Bivariate Functions", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md131", null ],
+      [ "3. Geometric Primitives", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md132", null ],
+      [ "4. Talus vs. Slope", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md133", [
+        [ "Talus (Grid-Space Elevation Difference)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md134", null ],
+        [ "Slope (Metric Surface Gradient)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md135", null ],
+        [ "Relationship: talus = slope / nx", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md136", null ]
       ] ],
-      [ "5. Scattering", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md134", null ],
-      [ "6. Spatial Coordinates: UV, BBox, and CoordFrame", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md135", [
-        [ "UV (<span class=\"tt\">[0, 1]^2</span> Normalized Domain)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md136", null ],
-        [ "BBox (<span class=\"tt\">BBox2D</span> Axis-Aligned Bounding Box)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md137", null ],
-        [ "CoordFrame (<span class=\"tt\">CoordFrame</span> Oriented Local Frame)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md138", null ]
+      [ "5. Scattering", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md137", null ],
+      [ "6. Spatial Coordinates: UV, BBox, and CoordFrame", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md138", [
+        [ "UV (<span class=\"tt\">[0, 1]^2</span> Normalized Domain)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md139", null ],
+        [ "BBox (<span class=\"tt\">BBox2D</span> Axis-Aligned Bounding Box)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md140", null ],
+        [ "CoordFrame (<span class=\"tt\">CoordFrame</span> Oriented Local Frame)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md141", null ]
       ] ]
     ] ],
     [ "Quickstart", "md_docs_2content_2getting__started_2quickstart.html", [
-      [ "1. Example", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md140", null ],
-      [ "2. CMake Integration", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md141", null ],
-      [ "3. Basic Operations", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md142", null ],
-      [ "4. Next Steps", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md143", null ]
+      [ "1. Example", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md143", null ],
+      [ "2. CMake Integration", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md144", null ],
+      [ "3. Basic Operations", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md145", null ],
+      [ "4. Next Steps", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md146", null ]
     ] ],
     [ "HighMap Documentation", "md_docs_2index.html", [
-      [ "Documentation", "md_docs_2index.html#autotoc_md145", [
-        [ "Getting Started", "md_docs_2index.html#autotoc_md146", null ],
-        [ "Developer Documentation", "md_docs_2index.html#autotoc_md147", null ]
+      [ "Documentation", "md_docs_2index.html#autotoc_md148", [
+        [ "Getting Started", "md_docs_2index.html#autotoc_md149", null ],
+        [ "Developer Documentation", "md_docs_2index.html#autotoc_md150", null ]
       ] ],
-      [ "Installation", "md_docs_2index.html#autotoc_md148", null ]
+      [ "Installation", "md_docs_2index.html#autotoc_md151", null ]
     ] ],
     [ "Optional Tracy CPU profiling", "md_docs_2profiling.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
@@ -231,24 +235,24 @@ var NAVTREEINDEX =
 "classhmap_1_1ScatterField.html#aa5cc94dd2526613f4d8f1a7db128e3c0",
 "classhmap_1_1TerrainTriMesh.html#adab683cb7235023ccd24630f401f6755",
 "classhmap_1_1WaveDuneFunction.html#ae329aa6a15d2bc57ee3a9dd54c9f1387",
-"distance__transform_8cpp.html#a345246095a5b2601fa9cd2dacf851cbc",
-"interpolate2d_8cpp.html",
-"namespacehmap.html#a1119c8b4d29343f927c3ff5f0f67863e",
-"namespacehmap.html#a3ce44e59b5eeb5c47a597f893f53eadb",
-"namespacehmap.html#a6a2f30cadb25b5e8b20d73c5447e4c56",
-"namespacehmap.html#aafb76d7961d1655fdc07422982357588",
-"namespacehmap.html#ad6fc7fb24960fa6a45bc657ae2d89f80",
-"namespacehmap_1_1gpu.html#a48ff1f934e26f7cf4e4a456c15421a3a",
-"namespacehmap_1_1log_1_1detail.html#af3c0cdbd7ebc57f0a2d879d475f55cb9add4ec0ac4e58f7c32a01244ae91150b1",
-"structTileAccess.html",
-"structhmap_1_1GaussianPush.html",
-"structhmap_1_1RadixHeap.html#aecbd0957ae2041f90db7b73925a9000e",
-"structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig.html#aa4e659b73d4ea2a70567d9659f1475ee",
-"structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0128c4de587176f93a84e79ba0846319",
-"test__connected__components_8cpp.html#a66429adbc61fd4358c7d75553989c9d3",
-"test__graph_8cpp.html",
-"test__point_8cpp.html#a796a9cf53cbc0f5ac8c828b257ba19d0",
-"test__terrain__tri__mesh_8cpp.html#adcf8714d1378952213b3151088a57be6"
+"distance__functions_8hpp.html",
+"inpainting__gaussian_8cpp.html",
+"namespacehmap.html#a105e497c433e14b4235534ae6d2b87b9",
+"namespacehmap.html#a3af768293b6ac4b1c084a3271264e73b",
+"namespacehmap.html#a67eae4546cbed6a804eaddcde9350e1c",
+"namespacehmap.html#aad6a39e70bf2ff70f8367e663d3027cf",
+"namespacehmap.html#ad4d5e191ca7dd12e389c842188bde88aad171888e3143edfa1d5916611c9a9f7f",
+"namespacehmap_1_1gpu.html#a3faa3e769849fbcc7784d130c05f99a2",
+"namespacehmap_1_1log.html#aee4cc0c85345f25728f30b8bde71f90e",
+"statistics_8cpp.html",
+"structhmap_1_1ForestScaleSampler.html#aeb6d11068365974b8ef3fcf2623a7def",
+"structhmap_1_1RadixHeap.html#a408c680acfa418c64dc5318d53d1d949",
+"structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig.html#a273ae8b085bc1309827cb47afdc2ea9aaa0127f42b58ed1e4feff9b17a290ded7",
+"structhmap_1_1gpu_1_1McDonaldParams.html#a26d29e62a57c78296be778046fbd4a79",
+"test__color__match__mask_8cpp.html#a9f745d5e904c085ee758a133e16653ea",
+"test__gradient_8cpp.html#a20ea8c3252331571d45ccda6f3308653",
+"test__point_8cpp.html#a24c1a14b7f26749320d80c4cd6ebb78d",
+"test__terrain__super__resolution_8cpp.html#a18866f9929250b1e1be8aed857c6fc97"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

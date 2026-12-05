@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="wind__simulation__3d_8md" kind="file" language="Markdown">
+    <compoundname>wind_simulation_3d.md</compoundname>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline><highlight class="normal">#<sp/>Few-Layer<sp/>3D<sp/>Wind<sp/>Simulation<sp/>(`wind_simulation_3d`)</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">HighMap&apos;s<sp/>diagnostic<sp/>wind<sp/>model<sp/>(`hmap::gpu::wind_simulation_3d`,<sp/>declared<sp/>in<sp/>`highmap/climate/wind.hpp`)<sp/>computes<sp/>a<sp/>terrain-aware<sp/>surface<sp/>wind<sp/>field<sp/>$(u,<sp/>v)$<sp/>and<sp/>vertical<sp/>uplift<sp/>$w$<sp/>on<sp/>GPU<sp/>using<sp/>a<sp/>**thin<sp/>3D**<sp/>($N_z<sp/>=<sp/>4\text{--}8$<sp/>vertical<sp/>layers)<sp/>mass-consistent<sp/>solver.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">##<sp/>Why<sp/>3D<sp/>Instead<sp/>of<sp/>2D?</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">A<sp/>pure<sp/>2D<sp/>depth-integrated<sp/>Poisson<sp/>model<sp/>($\nabla_{xy}<sp/>\cdot<sp/>(H<sp/>\mathbf{u})<sp/>=<sp/>0$)<sp/>was<sp/>prototyped<sp/>and<sp/>removed<sp/>because<sp/>of<sp/>fundamental<sp/>physical<sp/>limitations:</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">1.<sp/>**Hilltop<sp/>speedup<sp/>instead<sp/>of<sp/>peak<sp/>avoidance:**<sp/>In<sp/>2D,<sp/>conserving<sp/>$H<sp/>\mathbf{u}$<sp/>over<sp/>a<sp/>thinner<sp/>column<sp/>$H$<sp/>over<sp/>a<sp/>peak<sp/>forces<sp/>$\mathbf{u}$<sp/>to<sp/>*accelerate*<sp/>over<sp/>summits<sp/>rather<sp/>than<sp/>deflecting<sp/>around<sp/>them,<sp/>unless<sp/>artificial<sp/>blockage<sp/>hacks<sp/>are<sp/>added.</highlight></codeline>
+<codeline><highlight class="normal">2.<sp/>**No<sp/>true<sp/>vertical<sp/>motion<sp/>($w$):**<sp/>2D<sp/>flow<sp/>cannot<sp/>push<sp/>air<sp/>upward<sp/>into<sp/>upper<sp/>layers,<sp/>so<sp/>it<sp/>misses<sp/>real<sp/>orographic<sp/>uplift<sp/>($w<sp/>&gt;<sp/>0$<sp/>on<sp/>windward<sp/>slopes,<sp/>$w<sp/>&lt;<sp/>0$<sp/>on<sp/>leeward<sp/>slopes)<sp/>needed<sp/>for<sp/>downstream<sp/>climate<sp/>effects<sp/>such<sp/>as<sp/>orographic<sp/>precipitation.</highlight></codeline>
+<codeline><highlight class="normal">3.<sp/>**3D<sp/>solves<sp/>both<sp/>naturally:**<sp/>With<sp/>just<sp/>a<sp/>few<sp/>vertical<sp/>layers,<sp/>an<sp/>atmospheric<sp/>stability<sp/>parameter<sp/>$\alpha$<sp/>(`stability`)<sp/>and<sp/>dividing-streamline<sp/>`blocking`<sp/>smoothly<sp/>trade<sp/>off<sp/>**lateral<sp/>splitting<sp/>around<sp/>peaks**<sp/>(low<sp/>$\alpha$,<sp/>high<sp/>`blocking`)<sp/>against<sp/>**ridge<sp/>crossing<sp/>and<sp/>vertical<sp/>uplift**<sp/>(high<sp/>$\alpha$).</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">##<sp/>Model<sp/>&amp;<sp/>GPU<sp/>Solver<sp/>Overview</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">-<sp/>**Grid<sp/>&amp;<sp/>Initial<sp/>Profile:**<sp/>$N_z$<sp/>stretched<sp/>terrain-following<sp/>layers<sp/>($N_z<sp/>\in<sp/>[2,<sp/>16]$,<sp/>default<sp/>`6`)<sp/>with<sp/>a<sp/>logarithmic-like<sp/>vertical<sp/>wind<sp/>profile<sp/>$\mathbf{u}_0(k)$,<sp/>attenuated<sp/>in<sp/>lower<sp/>layers<sp/>by<sp/>`p_roughness`<sp/>and<sp/>dividing-streamline<sp/>`blocking`.</highlight></codeline>
+<codeline><highlight class="normal">-<sp/>**3D<sp/>Mass-Consistent<sp/>Projection:**<sp/>Minimizes<sp/>kinetic<sp/>energy<sp/>subject<sp/>to<sp/>$\nabla_{xy}<sp/>\cdot<sp/>\mathbf{u}<sp/>+<sp/>\partial_z<sp/>w<sp/>=<sp/>0$:</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>$$</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>\frac{\partial^2<sp/>\phi}{\partial<sp/>x^2}<sp/>+<sp/>\frac{\partial^2<sp/>\phi}{\partial<sp/>y^2}<sp/>+<sp/>\alpha^2<sp/>\frac{\partial^2<sp/>\phi}{\partial<sp/>z^2}<sp/>=<sp/>\nabla_{xy}<sp/>\cdot<sp/>\mathbf{u}_0<sp/>+<sp/>\frac{\partial<sp/>w_0}{\partial<sp/>z}</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>$$</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>where<sp/>the<sp/>bottom<sp/>boundary<sp/>($k<sp/>=<sp/>0$)<sp/>injects<sp/>terrain-normal<sp/>flux<sp/>$\mathbf{u}_0<sp/>\cdot<sp/>\nabla<sp/>z$.</highlight></codeline>
+<codeline><highlight class="normal">-<sp/>**XY<sp/>Semi-Coarsened<sp/>Multigrid<sp/>+<sp/>Vertical<sp/>Line<sp/>Solver:**</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>-<sp/>Coarsens<sp/>only<sp/>in<sp/>$(x,<sp/>y)$<sp/>down<sp/>to<sp/>$8<sp/>\times<sp/>8$<sp/>while<sp/>keeping<sp/>$N_z$<sp/>fixed.</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>-<sp/>Each<sp/>OpenCL<sp/>work-item<sp/>$(i,<sp/>j)$<sp/>solves<sp/>its<sp/>$N_z<sp/>\times<sp/>N_z$<sp/>vertical<sp/>tridiagonal<sp/>system<sp/>**exactly**<sp/>in<sp/>registers<sp/>(Thomas<sp/>algorithm)<sp/>inside<sp/>a<sp/>Red-Black<sp/>$(x,<sp/>y)$<sp/>smoother,<sp/>avoiding<sp/>aspect-ratio<sp/>stiffness<sp/>($\Delta<sp/>z<sp/>\ll<sp/>\Delta<sp/>x$)<sp/>and<sp/>converging<sp/>in<sp/>~3<sp/>V-cycles.</highlight></codeline>
+    </programlisting>
+    <location file="docs/content/dev/wind_simulation_3d.md"/>
+  </compounddef>
+</doxygen>

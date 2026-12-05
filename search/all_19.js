@@ -125,7 +125,7 @@ var searchData=
   ['prim_5fcone_5fsmooth_122',['PRIM_CONE_SMOOTH',['../namespacehmap.html#a55542a66f890ef9ecf5f82af2c23a0cfa71a3d57896b6c2d066433962e74e8961',1,'hmap']]],
   ['prim_5fcubic_5fpulse_123',['PRIM_CUBIC_PULSE',['../namespacehmap.html#a55542a66f890ef9ecf5f82af2c23a0cfae1780174f7412d5a5593b324ea0db7cb',1,'hmap']]],
   ['prim_5fsmooth_5fcosine_124',['PRIM_SMOOTH_COSINE',['../namespacehmap.html#a55542a66f890ef9ecf5f82af2c23a0cfad8c75d88dbfd854dbcedfaf3a4b9c65c',1,'hmap']]],
-  ['primitives_125',['3. Geometric Primitives',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md129',1,'']]],
+  ['primitives_125',['3. Geometric Primitives',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md132',1,'']]],
   ['primitives_2ecpp_126',['primitives.cpp',['../primitives_8cpp.html',1,'']]],
   ['primitives_2ehpp_127',['primitives.hpp',['../primitives_8hpp.html',1,'']]],
   ['primitives_5fgpu_2ecpp_128',['primitives_gpu.cpp',['../primitives__gpu_8cpp.html',1,'']]],

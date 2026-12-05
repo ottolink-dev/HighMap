@@ -2,6 +2,7 @@ var dir_06646b66eb831be9a0698496dc1137c9 =
 [
     [ "adapters", "dir_7c439455f094733b360cb9b13ac62996.html", "dir_7c439455f094733b360cb9b13ac62996" ],
     [ "blending", "dir_8ae9ffb3f882205f36616013a4eb6ed5.html", "dir_8ae9ffb3f882205f36616013a4eb6ed5" ],
+    [ "climate", "dir_e139b598125637f7dc09212a0ec62178.html", "dir_e139b598125637f7dc09212a0ec62178" ],
     [ "core", "dir_6c5b50b7a761736c68d0874677396774.html", "dir_6c5b50b7a761736c68d0874677396774" ],
     [ "erosion", "dir_1996643133fe3e10fa0b8aa245e991d6.html", "dir_1996643133fe3e10fa0b8aa245e991d6" ],
     [ "export", "dir_07f2faa4e22ffdd0f0e180fc1afb0d60.html", "dir_07f2faa4e22ffdd0f0e180fc1afb0d60" ],
@@ -26,6 +27,7 @@ var dir_06646b66eb831be9a0698496dc1137c9 =
     [ "blending.hpp", "blending_8hpp.html", null ],
     [ "boundary.hpp", "boundary_8hpp.html", "boundary_8hpp" ],
     [ "carving.hpp", "carving_8hpp.html", "carving_8hpp" ],
+    [ "climate.hpp", "climate_8hpp.html", null ],
     [ "colorize.hpp", "colorize_8hpp.html", "colorize_8hpp" ],
     [ "colormaps.hpp", "colormaps_8hpp.html", "colormaps_8hpp" ],
     [ "coord_frame.hpp", "coord__frame_8hpp.html", "coord__frame_8hpp" ],

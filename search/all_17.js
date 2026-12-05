@@ -17,7 +17,7 @@ var searchData=
   ['neighborweighted_14',['NeighborWeighted',['../structhmap_1_1neighborhood_1_1NeighborWeighted.html',1,'hmap::neighborhood']]],
   ['nested_20multiscale_20pipelines_15',['7. Buffer Shape Invariance and Nested Multiscale Pipelines',['../md_docs_2content_2dev_2tiled__communication.html#autotoc_md122',1,'']]],
   ['nested_20multiscale_20pyramids_16',['Incompatibility with Nested Multiscale Pyramids',['../md_docs_2content_2dev_2tiled__communication.html#autotoc_md123',1,'']]],
-  ['next_20steps_17',['4. Next Steps',['../md_docs_2content_2getting__started_2quickstart.html#autotoc_md143',1,'']]],
+  ['next_20steps_17',['4. Next Steps',['../md_docs_2content_2getting__started_2quickstart.html#autotoc_md146',1,'']]],
   ['next_5ftile_18',['next_tile',['../classhmap_1_1SequentialTileComm.html#a1b02530b831c8af1bab8b9c73cdddc5a',1,'hmap::SequentialTileComm']]],
   ['next_5fup_19',['next_up',['../namespacehmap.html#a6503b05d83425c53c99042301cdc41d2',1,'hmap']]],
   ['nipy_5fspectral_20',['NIPY_SPECTRAL',['../namespacehmap.html#ac70fe3cbb32e0340d5dd3e15cdcf9369ae91cb25d4df330517ac69b5f0f2c3e0c',1,'hmap']]],
@@ -58,7 +58,7 @@ var searchData=
   ['normalize_2ecpp_55',['normalize.cpp',['../normalize_8cpp.html',1,'']]],
   ['normalize_5fand_5fclip_56',['normalize_and_clip',['../namespacehmap.html#ad0b236f6ba6c79e39064dc55cceaa33e',1,'hmap']]],
   ['normalized_57',['normalized',['../namespacehmap.html#a3d6212896d8cd828bd5bd827d24a0344',1,'hmap']]],
-  ['normalized_20domain_58',['UV (&lt;span class=&quot;tt&quot;&gt;[0, 1]^2&lt;/span&gt; Normalized Domain)',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md136',1,'']]],
+  ['normalized_20domain_58',['UV (&lt;span class=&quot;tt&quot;&gt;[0, 1]^2&lt;/span&gt; Normalized Domain)',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md139',1,'']]],
   ['normalized_5fdistance_5fto_5fedges_59',['normalized_distance_to_edges',['../classhmap_1_1CoordFrame.html#af1f76997d4d33cc1cc1e63ffb1ca3ebd',1,'hmap::CoordFrame']]],
   ['normalized_5fshape_5ffactor_60',['normalized_shape_factor',['../classhmap_1_1CoordFrame.html#ab1c8fa8ed0244f4a54759253b629255c',1,'hmap::CoordFrame']]],
   ['normalized_5fshape_5ffactor_5frel_61',['normalized_shape_factor_rel',['../classhmap_1_1CoordFrame.html#a79df20e43ce62599f2cfb86b7adc12ce',1,'hmap::CoordFrame']]],
@@ -66,6 +66,6 @@ var searchData=
   ['num_5fchannels_63',['num_channels',['../classhmap_1_1Texture.html#a3d94e8bea60fdb4d2cd505f67f60e2c4',1,'hmap::Texture']]],
   ['num_5fedges_64',['num_edges',['../classhmap_1_1Graph.html#a99a6f2b1940db4c49cbf51dcb592a198',1,'hmap::Graph']]],
   ['numerical_20stability_20and_20parity_20fixes_20on_20gpu_65',['Numerical Stability and Parity Fixes on GPU',['../md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md76',1,'']]],
-  ['nx_66',['nx',['../structhmap_1_1FlowGraph.html#adf81c4ba5945da940cfccafd3c1a9896',1,'hmap::FlowGraph::nx'],['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md133',1,'Relationship: talus = slope / nx']]],
+  ['nx_66',['nx',['../structhmap_1_1FlowGraph.html#adf81c4ba5945da940cfccafd3c1a9896',1,'hmap::FlowGraph::nx'],['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md136',1,'Relationship: talus = slope / nx']]],
   ['ny_67',['ny',['../structhmap_1_1FlowGraph.html#a193c9bdb7a7072815ab67d463550773a',1,'hmap::FlowGraph']]]
 ];

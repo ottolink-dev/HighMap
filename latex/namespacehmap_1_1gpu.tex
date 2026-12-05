@@ -48,6 +48,8 @@ enum \mbox{\hyperlink{namespacehmap_1_1gpu_ab0737b29664736928a86f0755493895f}{Lo
 \begin{DoxyCompactList}\small\item\em Blends two textures using Poisson blending with a brute-\/force solver. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_1_1gpu_acff6d6d559781cdeba565ed795bb81d8}{transfer}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&source, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&target, int ir, float amplitude, bool target\+\_\+prefiltering=false)
 \begin{DoxyCompactList}\small\item\em See \doxylink{namespacehmap_a6786fe2ccf9bd2ceb294927c88bd898d}{hmap\+::transfer}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_1_1gpu_a9e47e03e32565eb0bc1110693ff7cc37}{wind\+\_\+simulation\+\_\+3d}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, float \mbox{\hyperlink{namespacehmap_aac71bb6c14edc17967957f7918acdbdd}{angle}}=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float speed=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int nz=6, float layer\+\_\+depth=0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float stability=0.\+3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float blocking=0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int v\+\_\+cycles=3, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+roughness=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+u=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+v=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+w=nullptr)
+\begin{DoxyCompactList}\small\item\em Simulate a fast, few-\/layer 3D terrain-\/following wind field on GPU. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_1_1gpu_a125118b55d309727ff0b46d686fd3829}{level\+\_\+set\+\_\+curvature}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, int prefilter\+\_\+ir)
 \begin{DoxyCompactList}\small\item\em See \doxylink{namespacehmap_aa1f2e119a09d246fe0cf27e859ddb2e6}{hmap\+::level\+\_\+set\+\_\+curvature}. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_1_1gpu_a7bfb7fecab3f34a73a57d7907c3ace7d}{curvature\+\_\+quadric}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, int ir, \mbox{\hyperlink{namespacehmap_ad4d5e191ca7dd12e389c842188bde88a}{Curvature\+Type}} curvature\+\_\+type, bool approx\+\_\+algo=false)
@@ -306,6 +308,8 @@ void \mbox{\hyperlink{namespacehmap_1_1gpu_a8a89eb3b3dcbdd39e57abc1770420bf1}{ph
 \begin{DoxyCompactList}\small\item\em Compute a phase field using a global isotropic kp value. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_1_1gpu_a0a3bd0f05f710648c39bc7a8cae1adc0}{phase\+\_\+field\+\_\+angle}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&\mbox{\hyperlink{namespacehmap_aac71bb6c14edc17967957f7918acdbdd}{angle}}, const glm\+::vec2 \&kw, std\+::uint32\+\_\+t seed, float kp, float normalization=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const glm\+::vec2 \&jitter=\{0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+ctrl\+\_\+param=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise\+\_\+x=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise\+\_\+y=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+modulus=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+angle\+\_\+jump\+\_\+mask=nullptr, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}())
 \item 
+void \mbox{\hyperlink{namespacehmap_1_1gpu_a8774fef98dc59b60c6f4ec54eade948c}{solve\+\_\+poisson\+\_\+variable}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&rhs, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&weight, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&phi, int v\+\_\+cycles=4, int pre\+\_\+sweeps=2, int post\+\_\+sweeps=2, float omega=1.\+2\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
+\begin{DoxyCompactList}\small\item\em Solve the variable-\/coefficient elliptic Poisson equation $\nabla \cdot (w \nabla \phi) = \text{rhs}$ on GPU using a Full-\/\+Multigrid V-\/cycle solver with homogeneous Neumann boundary conditions. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_1_1gpu_a731ad5f4c97f6c8d9987c9b8c2881d55}{coastal\+\_\+fetch}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, int ndirections, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+compute\+\_\+mask=nullptr)
 \begin{DoxyCompactList}\small\item\em Computes the omnidirectional coastal fetch for each cell. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_1_1gpu_ad20345f6e15426e0b6a150a1fd9e4bfa}{coastal\+\_\+fetch\+\_\+directional}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, float \mbox{\hyperlink{namespacehmap_aac71bb6c14edc17967957f7918acdbdd}{angle}}, float directional\+\_\+exp, int ndirections, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+compute\+\_\+mask=nullptr)
@@ -789,7 +793,108 @@ The blended texture resulting from the Poisson blending operation.
 
 See \doxylink{namespacehmap_a6786fe2ccf9bd2ceb294927c88bd898d}{hmap\+::transfer}. 
 
-\Hypertarget{namespacehmap_1_1gpu_a125118b55d309727ff0b46d686fd3829}\index{hmap::gpu@{hmap::gpu}!level\_set\_curvature@{level\_set\_curvature}}
+\Hypertarget{namespacehmap_1_1gpu_a9e47e03e32565eb0bc1110693ff7cc37}\index{hmap::gpu@{hmap::gpu}!wind\_simulation\_3d@{wind\_simulation\_3d}}
+\index{wind\_simulation\_3d@{wind\_simulation\_3d}!hmap::gpu@{hmap::gpu}}
+\doxysubsubsection{\texorpdfstring{wind\_simulation\_3d()}{wind\_simulation\_3d()}}
+{\footnotesize\ttfamily \label{namespacehmap_1_1gpu_a9e47e03e32565eb0bc1110693ff7cc37} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::gpu\+::wind\+\_\+simulation\+\_\+3d (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z}{, }\item[{float}]{angle}{ = {\ttfamily 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{speed}{ = {\ttfamily 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{int}]{nz}{ = {\ttfamily 6}, }\item[{float}]{layer\+\_\+depth}{ = {\ttfamily 0.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{stability}{ = {\ttfamily 0.3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{blocking}{ = {\ttfamily 0.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{int}]{v\+\_\+cycles}{ = {\ttfamily 3}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+roughness}{ = {\ttfamily nullptr}, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+u}{ = {\ttfamily nullptr}, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+v}{ = {\ttfamily nullptr}, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+w}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Simulate a fast, few-\/layer 3D terrain-\/following wind field on GPU. 
+
+Uses {\ttfamily nz} terrain-\/following layers and an XY semi-\/coarsened Multigrid solver with exact per-\/column vertical tridiagonal (Thomas) line relaxation to enforce 3D mass conservation $\nabla_{xy} \cdot \mathbf{u} + \partial_z w = 0$ with stability parameter $\alpha$ ({\ttfamily stability}). Low stability forces lateral splitting around peaks; high stability allows air to climb ridges and produces vertical uplift {\ttfamily p\+\_\+w}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em z} & Input terrain elevation array. \\
+\hline
+{\em angle} & Prevailing wind direction in degrees. \\
+\hline
+{\em speed} & Reference ambient wind speed. \\
+\hline
+{\em nz} & Number of vertical layers (clamped to \mbox{[}2, 16\mbox{]}). \\
+\hline
+{\em layer\+\_\+depth} & Atmospheric boundary layer depth $H$. \\
+\hline
+{\em stability} & Vertical-\/to-\/horizontal coupling $\alpha$ (low = split around peaks, high = climb ridges). \\
+\hline
+{\em blocking} & Dividing-\/streamline peak blocking in \mbox{[}0, 1\mbox{]} (0 = wind rides over terrain, 1 = low-\/level air splits around peaks). \\
+\hline
+{\em v\+\_\+cycles} & Number of Multigrid V-\/cycles. \\
+\hline
+{\em p\+\_\+roughness} & Optional surface/canopy drag mask in \mbox{[}0, 1\mbox{]}. \\
+\hline
+{\em p\+\_\+u} & \mbox{[}out\mbox{]} Optional surface (k = 0) x-\/velocity. \\
+\hline
+{\em p\+\_\+v} & \mbox{[}out\mbox{]} Optional surface (k = 0) y-\/velocity. \\
+\hline
+{\em p\+\_\+w} & \mbox{[}out\mbox{]} Optional near-\/surface vertical uplift velocity. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{classhmap_1_1Array}{Array} Surface wind speed magnitude $\|\mathbf{u}\|$.
+\end{DoxyReturn}
+{\bfseries{Example}} 
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{highmap_8hpp}{highmap.hpp}}"{}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ \mbox{\hyperlink{main_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}{main}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_adb8336ed4d83c15500872185dee45d50}{hmap::gpu::init\_opencl}}();}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ glm::ivec2\ shape\ =\ \{256,\ 256\};}
+\DoxyCodeLine{\ \ glm::vec2\ \ kw\ =\ \{4.f,\ 4.f\};}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ seed\ =\ 2;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ z\ =\ \mbox{\hyperlink{namespacehmap_a041b03657bcd71d20dcf2b95cd1618dd}{hmap::noise\_fbm}}(\mbox{\hyperlink{namespacehmap_ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581}{hmap::NoiseType::PERLIN}},\ shape,\ kw,\ seed);}
+\DoxyCodeLine{\ \ z\ =\ \mbox{\hyperlink{namespacehmap_a2f79d48265d4af608c9cb9ff078e7e01}{hmap::bulkify}}(z,\ \mbox{\hyperlink{namespacehmap_a55542a66f890ef9ecf5f82af2c23a0cfae1780174f7412d5a5593b324ea0db7cb}{hmap::PrimitiveType::PRIM\_CUBIC\_PULSE}},\ 1.f);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a262e6495cb2d02598f36a2b46114b2b4}{hmap::remap}}(z);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ u;}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ v;}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ w;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ speed\ =\ \mbox{\hyperlink{namespacehmap_1_1gpu_a9e47e03e32565eb0bc1110693ff7cc37}{hmap::gpu::wind\_simulation\_3d}}(z,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.f,\ \ \ \textcolor{comment}{//\ angle}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1.f,\ \ \ \textcolor{comment}{//\ speed}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 6,\ \ \ \ \ \textcolor{comment}{//\ nz\ layers}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.25f,\ \textcolor{comment}{//\ layer\_depth}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.05f,\ \textcolor{comment}{//\ stability}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.f,\ \ \ \textcolor{comment}{//\ blocking}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3,\ \ \ \ \ \textcolor{comment}{//\ v\_cycles}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{nullptr},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&u,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&v,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&w);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ Line\ Integral\ Convolution\ (LIC)\ visualization\ of\ surface\ wind\ streamlines}}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Texture}{hmap::Texture}}\ wind\_lic\ =\ \mbox{\hyperlink{namespacehmap_a9acc22005e144b0e2355a58dfcc55a49}{hmap::colorize\_lic}}(u,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 16.f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.5f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.65f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced}{hmap::Cmap::JET}});}
+\DoxyCodeLine{\ \ wind\_lic.\mbox{\hyperlink{classhmap_1_1Texture_a8459decef6432076cc6f307d8719f012}{to\_png}}(\textcolor{stringliteral}{"{}ex\_wind\_simulation\_3d\_lic.png"{}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ speed\_vis\ =\ speed;}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a262e6495cb2d02598f36a2b46114b2b4}{hmap::remap}}(speed\_vis);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ uplift\_vis\ =\ w;}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a262e6495cb2d02598f36a2b46114b2b4}{hmap::remap}}(uplift\_vis);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_ac2452e568959bc21c9b7b09202e5977a}{hmap::export\_banner\_png}}(\textcolor{stringliteral}{"{}ex\_wind\_simulation\_3d.png"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{z,\ speed\_vis,\ uplift\_vis\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced}{hmap::Cmap::JET}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ z.\mbox{\hyperlink{classhmap_1_1Array_a35ce8d4088ce4ae21003df18c204b7c6}{to\_numpy}}(\textcolor{stringliteral}{"{}z.npy"{}});}
+\DoxyCodeLine{\ \ u.\mbox{\hyperlink{classhmap_1_1Array_a35ce8d4088ce4ae21003df18c204b7c6}{to\_numpy}}(\textcolor{stringliteral}{"{}u.npy"{}});}
+\DoxyCodeLine{\ \ v.\mbox{\hyperlink{classhmap_1_1Array_a35ce8d4088ce4ae21003df18c204b7c6}{to\_numpy}}(\textcolor{stringliteral}{"{}v.npy"{}});}
+\DoxyCodeLine{\ \ w.\mbox{\hyperlink{classhmap_1_1Array_a35ce8d4088ce4ae21003df18c204b7c6}{to\_numpy}}(\textcolor{stringliteral}{"{}w.npy"{}});}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+ \Hypertarget{namespacehmap_1_1gpu_a125118b55d309727ff0b46d686fd3829}\index{hmap::gpu@{hmap::gpu}!level\_set\_curvature@{level\_set\_curvature}}
 \index{level\_set\_curvature@{level\_set\_curvature}!hmap::gpu@{hmap::gpu}}
 \doxysubsubsection{\texorpdfstring{level\_set\_curvature()}{level\_set\_curvature()}}
 {\footnotesize\ttfamily \label{namespacehmap_1_1gpu_a125118b55d309727ff0b46d686fd3829} 
@@ -4413,6 +4518,35 @@ Computed phase field.
 {\footnotesize\ttfamily \label{namespacehmap_1_1gpu_a0a3bd0f05f710648c39bc7a8cae1adc0} 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::gpu\+::phase\+\_\+field\+\_\+angle (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{angle}{, }\item[{const glm\+::vec2 \&}]{kw}{, }\item[{std\+::uint32\+\_\+t}]{seed}{, }\item[{float}]{kp}{, }\item[{float}]{normalization}{ = {\ttfamily 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{const glm\+::vec2 \&}]{jitter}{ = {\ttfamily \{0.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+ctrl\+\_\+param}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+noise\+\_\+x}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+noise\+\_\+y}{ = {\ttfamily nullptr}, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+modulus}{ = {\ttfamily nullptr}, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+angle\+\_\+jump\+\_\+mask}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}()}}\end{DoxyParamCaption})}
 
+\Hypertarget{namespacehmap_1_1gpu_a8774fef98dc59b60c6f4ec54eade948c}\index{hmap::gpu@{hmap::gpu}!solve\_poisson\_variable@{solve\_poisson\_variable}}
+\index{solve\_poisson\_variable@{solve\_poisson\_variable}!hmap::gpu@{hmap::gpu}}
+\doxysubsubsection{\texorpdfstring{solve\_poisson\_variable()}{solve\_poisson\_variable()}}
+{\footnotesize\ttfamily \label{namespacehmap_1_1gpu_a8774fef98dc59b60c6f4ec54eade948c} 
+void hmap\+::gpu\+::solve\+\_\+poisson\+\_\+variable (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{rhs}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{weight}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{phi}{, }\item[{int}]{v\+\_\+cycles}{ = {\ttfamily 4}, }\item[{int}]{pre\+\_\+sweeps}{ = {\ttfamily 2}, }\item[{int}]{post\+\_\+sweeps}{ = {\ttfamily 2}, }\item[{float}]{omega}{ = {\ttfamily 1.2\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption})}
+
+
+
+Solve the variable-\/coefficient elliptic Poisson equation $\nabla \cdot (w \nabla \phi) = \text{rhs}$ on GPU using a Full-\/\+Multigrid V-\/cycle solver with homogeneous Neumann boundary conditions. 
+
+Uses a cell-\/centered finite-\/volume discretization on the unit domain $[0, 1] \times [0, (n_y / n_x)]$ with harmonic face conductivities $w_{i+1/2, j} = \frac{2 w_{i,j} w_{i+1,j}}{w_{i,j} + w_{i+1,j}}$. The right-\/hand side mean is removed internally to satisfy the pure-\/\+Neumann compatibility condition, and the output potential {\ttfamily phi} is shifted to zero mean.
+
+
+\begin{DoxyParams}{Parameters}
+{\em rhs} & Right-\/hand side field. \\
+\hline
+{\em weight} & Positive conductivity / thickness field $w(x, y) > 0$. \\
+\hline
+{\em phi} & Potential field to solve (resized if shape differs). \\
+\hline
+{\em v\+\_\+cycles} & Number of Multigrid V-\/cycles after FMG initialization. \\
+\hline
+{\em pre\+\_\+sweeps} & Number of Red-\/\+Black relaxation sweeps before restriction. \\
+\hline
+{\em post\+\_\+sweeps} & Number of Red-\/\+Black relaxation sweeps after prolongation. \\
+\hline
+{\em omega} & Relaxation factor (1.\+0 = Gauss-\/\+Seidel, \texorpdfstring{$\sim$}{\string~}1.2 = damped SOR). \\
+\hline
+\end{DoxyParams}
 \Hypertarget{namespacehmap_1_1gpu_a731ad5f4c97f6c8d9987c9b8c2881d55}\index{hmap::gpu@{hmap::gpu}!coastal\_fetch@{coastal\_fetch}}
 \index{coastal\_fetch@{coastal\_fetch}!hmap::gpu@{hmap::gpu}}
 \doxysubsubsection{\texorpdfstring{coastal\_fetch()}{coastal\_fetch()}}

@@ -98,9 +98,9 @@ $(function(){initNavTree('md_docs_2content_2getting__started_2core__concepts.htm
   <div class="headertitle"><div class="title">Core Concepts </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md125"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md128"></a></p>
 <p>This page describes the primary data structures and representations used in HighMap.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
 1. Elevation Representations</h1>
 <p>HighMap provides three main structures for 2D height data:</p>
 <table class="markdownTable">
@@ -113,14 +113,14 @@ $(function(){initNavTree('md_docs_2content_2getting__started_2core__concepts.htm
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"><span class="tt">VirtualArray</span>  </td><td class="markdownTableBodyLeft"><span class="tt"><a class="el" href="structhmap_1_1VirtualArray.html">hmap::VirtualArray</a></span>  </td><td class="markdownTableBodyLeft">Tiled structure supporting disk and RAM storage for large grids.  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
 Array</h2>
 <p><span class="tt">Array</span> is the basic container for 2D elevation fields. Data is stored in row-major order. It supports arithmetic operators, statistical queries, slicing, and filtering.</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z({512, 512});</div>
 <div class="line">z = 1.0f;</div>
 <div class="line"><span class="keywordtype">float</span> val = z(i, j);</div>
 <div class="ttc" id="aclasshmap_1_1Array_html"><div class="ttname"><a href="classhmap_1_1Array.html">hmap::Array</a></div><div class="ttdoc">Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.</div><div class="ttdef"><b>Definition</b> array.hpp:31</div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md128"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
 2. Bivariate Functions</h1>
 <p>Continuous functions deriving from <span class="tt">hmap::Function</span> represent mathematical surfaces $f(x, y)$ independently of resolution:</p>
 <ul>
@@ -128,7 +128,7 @@ Array</h2>
 <li><span class="tt"><a class="el" href="classhmap_1_1FbmFunction.html" title="Fractional Brownian Motion (FBM) function class.">hmap::FbmFunction</a></span>: Multi-octave fractal noise.</li>
 <li><span class="tt"><a class="el" href="classhmap_1_1FieldFunction.html" title="Field function class.">hmap::FieldFunction</a></span>: Distance fields and geometric functions.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
 3. Geometric Primitives</h1>
 <p>Geometric entities represent vector features and integrate with height arrays:</p>
 <ul>
@@ -136,10 +136,10 @@ Array</h2>
 <li><span class="tt"><a class="el" href="structhmap_1_1Edge.html" title="Graph edge connecting two node indices with an associated weight.">hmap::Edge</a></span> / <span class="tt"><a class="el" href="classhmap_1_1Path.html" title="Represents an ordered set of points in 2D, forming a polyline (open or closed).">hmap::Path</a></span>: Segments and ordered sequences of points.</li>
 <li><span class="tt"><a class="el" href="classhmap_1_1Graph.html" title="Graph class, to manipulate graphs in 2D.">hmap::Graph</a></span>: Node and edge graphs used for networks such as rivers and roads.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
 4. Talus vs. Slope</h1>
 <p>When simulating erosion or analyzing terrain gradients, HighMap distinguishes between <b>talus</b> and <b>slope</b>:</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md134"></a>
 Talus (Grid-Space Elevation Difference)</h2>
 <p>In HighMap, the <b>talus</b> is defined as the direct elevation difference between neighboring grid cells (or the critical vertical threshold per grid step):</p>
 <p>$$\text{talus} = \Delta z = z_{i+1, j} - z_{i, j}$$</p>
@@ -147,7 +147,7 @@ Talus (Grid-Space Elevation Difference)</h2>
 <li><b>Resolution dependent</b>: For a given physical terrain gradient, increasing the grid resolution $N_x \times N_y$ places adjacent cell centers closer together, decreasing the elevation step $\Delta z$ between neighbors. Consequently, threshold talus parameters scale inversely with grid resolution (e.g., $\text{talus} \propto 1 / N_x$).</li>
 <li><b>Domain size independent</b>: Talus operates entirely in discrete grid space ($i, j$) and does not depend on the physical world-space dimensions of the terrain domain.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
 Slope (Metric Surface Gradient)</h2>
 <p>The <b>slope</b> is the metric rate of change of elevation with respect to physical horizontal distance in the terrain domain:</p>
 <p>$$\text{slope} = \frac{\Delta z}{\Delta x} = \frac{z(\mathbf{x}_2) - z(\mathbf{x}_1)}{|\mathbf{x}_2 - \mathbf{x}_1|}$$</p>
@@ -156,7 +156,7 @@ Slope (Metric Surface Gradient)</h2>
 <li><b>Domain size dependent</b>: Slope depends on physical metric units (such as meters or kilometers) and the overall domain extent $L_x \times L_y$.</li>
 <li><b>Resolution independent</b>: As grid resolution increases ($N_x \to \infty$), the ratio $\Delta z / \Delta x$ converges toward the continuous spatial derivative $|\nabla z|$, maintaining an invariant physical slope regardless of raster resolution.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
 Relationship: talus = slope / nx</h2>
 <p>In unit-box normalized domains ($L_x = 1$), the physical cell spacing is $\Delta x = 1 / N_x$. Substituting $\Delta x$ into the slope definition yields:</p>
 <p>$$\text{slope} = \frac{\Delta z}{\Delta x} = \frac{\text{talus}}{1 / N_x} = \text{talus} \cdot N_x$$</p>
@@ -172,7 +172,7 @@ Relationship: talus = slope / nx</h2>
 <div class="line"> </div>
 <div class="line">Talus:  Δz = slope / Nx      (height drop per grid cell; depends on resolution)</div>
 <div class="line">Slope:  Δz / Δx              (physical grade; depends on domain extent L_x)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md134"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
 5. Scattering</h1>
 <p>The scattering system handles the distribution of discrete objects over a terrain:</p>
 <ul>
@@ -181,7 +181,7 @@ Relationship: talus = slope / nx</h2>
 <li><span class="tt"><a class="el" href="classhmap_1_1Forest.html" title="Container class representing a collection of Tree instances.">hmap::Forest</a></span>: Scattering container for vegetation and growth models.</li>
 <li><span class="tt"><a class="el" href="classhmap_1_1RockField.html" title="Container class representing a field of rocks/boulders (scree, talus, or boulder field).">hmap::RockField</a></span>: Scattering container for rock and debris placement.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
 6. Spatial Coordinates: UV, BBox, and CoordFrame</h1>
 <p>HighMap distinguishes three complementary 2D spatial representations depending on whether coordinates are normalized, axis-aligned in world space, or oriented:</p>
 <table class="markdownTable">
@@ -194,15 +194,15 @@ Relationship: talus = slope / nx</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"><b>CoordFrame</b>  </td><td class="markdownTableBodyLeft"><span class="tt"><a class="el" href="classhmap_1_1CoordFrame.html">hmap::CoordFrame</a></span>  </td><td class="markdownTableBodyLeft">World + local $[0, 1]^2$  </td><td class="markdownTableBodyLeft">Yes  </td><td class="markdownTableBodyLeft">Oriented regions, stamps, and local-to-global transforms  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
 UV (<span class="tt">[0, 1]^2</span> Normalized Domain)</h2>
 <p>UV coordinates $(u, v) \in [0, 1]^2$ represent a normalized, resolution-independent unit square. <span class="tt">VirtualArray</span> and <span class="tt">VirtualTexture</span> canonically span $[0, 1]^2$ in UV space, and each tile carries its own <span class="tt">UvRect</span> slice.</p>
 <p><img src="../../images/spatial_uv.svg" alt="UV Space [0, 1]^2" style="pointer-events: none;" class="inline"/></p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md140"></a>
 BBox (<span class="tt">BBox2D</span> Axis-Aligned Bounding Box)</h2>
 <p>A bounding box defines an axis-aligned rectangular region in world or domain coordinates using <span class="tt">(xmin, xmax, ymin, ymax)</span>. It is used for spatial extents of geometric primitives (<span class="tt">Cloud</span>, <span class="tt">Path</span>, <span class="tt">Graph</span>), evaluation domains, and fast overlap checks.</p>
 <p><img src="../../images/spatial_bbox.svg" alt="BBox2D Axis-Aligned Bounding Box" style="pointer-events: none;" class="inline"/></p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md141"></a>
 CoordFrame (<span class="tt">CoordFrame</span> Oriented Local Frame)</h2>
 <p><span class="tt"><a class="el" href="classhmap_1_1CoordFrame.html">hmap::CoordFrame</a></span> defines an oriented 2D coordinate frame with an <span class="tt">origin</span>, <span class="tt">size</span>, and <span class="tt">rotation_angle</span>. It maps between local unit coordinates $(r_x, r_y) \in [0, 1]^2$ (<span class="tt">map_to_global_coords</span>) and global world coordinates $(g_x, g_y)$ (<span class="tt">map_to_relative_coords</span>), and can compute its enclosing axis-aligned bounding box via <span class="tt">compute_bounding_box()</span>.</p>
 <p><img src="../../images/spatial_coordframe.svg" alt="CoordFrame Oriented Local Frame" style="pointer-events: none;" class="inline"/> </p>

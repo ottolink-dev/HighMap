@@ -19,7 +19,7 @@ var searchData=
   ['power_20incision_16',['Fluvial Stream-Power Incision',['..//home/runner/work/HighMap/HighMap/docs/content/dev/hydraulic_mise.md#autotoc_md25',1,'']]],
   ['preservation_17',['Ridge and Peak Preservation',['../md_docs_2content_2dev_2hydraulic__stream__log.html#autotoc_md54',1,'']]],
   ['preserving_20thermal_20erosion_20thermal_5fconserve_18',['2. Mass-Preserving Thermal Erosion (&lt;span class=&quot;tt&quot;&gt;thermal_conserve&lt;/span&gt;)',['..//home/runner/work/HighMap/HighMap/docs/content/dev/thermal_erosion.md#autotoc_md101',1,'']]],
-  ['primitives_19',['3. Geometric Primitives',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md129',1,'']]],
+  ['primitives_19',['3. Geometric Primitives',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md132',1,'']]],
   ['principles_20',['Principles',['../md_docs_2content_2dev_2scatter__field.html#autotoc_md86',1,'2. Design Principles'],['../md_docs_2content_2dev_2architecture.html#autotoc_md9',1,'3. Design Principles']]],
   ['processes_20and_20debris_20flow_21',['Hillslope Processes and Debris Flow',['..//home/runner/work/HighMap/HighMap/docs/content/dev/hydraulic_mise.md#autotoc_md26',1,'']]],
   ['processing_22',['Array Processing',['../md_docs_2content_2dev_2architecture.html#autotoc_md6',1,'']]],

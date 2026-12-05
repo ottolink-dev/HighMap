@@ -8,13 +8,13 @@ var searchData=
   ['algorithm_20steps_5',['Multiscale Algorithm Steps',['../md_docs_2content_2dev_2hydraulic__stream__log.html#autotoc_md58',1,'']]],
   ['algorithmic_20approach_6',['2. Algorithmic Approach',['../md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md62',1,'']]],
   ['algorithms_7',['Algorithms',['../md_docs_2content_2dev_2tiled__communication.html#autotoc_md119',1,'5. Iteration Batching in Domain Algorithms'],['../md_docs_2content_2dev_2thermal__erosion.html',1,'Thermal Weathering and Talus Erosion Algorithms']]],
-  ['aligned_20bounding_20box_8',['BBox (&lt;span class=&quot;tt&quot;&gt;BBox2D&lt;/span&gt; Axis-Aligned Bounding Box)',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md137',1,'']]],
+  ['aligned_20bounding_20box_8',['BBox (&lt;span class=&quot;tt&quot;&gt;BBox2D&lt;/span&gt; Axis-Aligned Bounding Box)',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md140',1,'']]],
   ['analysis_9',['Root Cause Analysis',['../md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md71',1,'']]],
   ['analysis_3a_20gpu_20brute_20force_20vs_20cpu_20bvh2d_10',['Performance Analysis: GPU Brute Force vs CPU BVH2D',['../md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md74',1,'']]],
   ['and_20algorithm_11',['Separation of Storage and Algorithm',['../md_docs_2content_2dev_2architecture.html#autotoc_md11',1,'']]],
   ['and_20benchmarks_12',['5. Investigations and Benchmarks',['../md_docs_2content_2dev_2architecture.html#autotoc_md15',1,'']]],
   ['and_20bound_20distance_20query_13',['Branch-and-Bound Distance Query',['../md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md64',1,'']]],
-  ['and_20coordframe_14',['6. Spatial Coordinates: UV, BBox, and CoordFrame',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md135',1,'']]],
+  ['and_20coordframe_14',['6. Spatial Coordinates: UV, BBox, and CoordFrame',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md138',1,'']]],
   ['and_20debris_20flow_15',['Hillslope Processes and Debris Flow',['..//home/runner/work/HighMap/HighMap/docs/content/dev/hydraulic_mise.md#autotoc_md26',1,'']]],
   ['and_20dependency_20diagram_16',['1. Class and Dependency Diagram',['../md_docs_2content_2dev_2scatter__field.html#autotoc_md85',1,'']]],
   ['and_20deposition_17',['3. Sediment Transport and Deposition',['..//home/runner/work/HighMap/HighMap/docs/content/dev/hydraulic_mise.md#autotoc_md27',1,'']]],
@@ -55,9 +55,9 @@ var searchData=
   ['architecture_20overview_52',['Architecture Overview',['../md_docs_2content_2dev_2architecture.html',1,'']]],
   ['architecture_3a_20scatterfield_20forest_20and_20rockfield_53',['Scatter Architecture: ScatterField, Forest, and RockField',['../md_docs_2content_2dev_2scatter__field.html',1,'']]],
   ['architectures_54',['5. Multi-Pass and Multi-Scale Architectures',['../md_docs_2content_2dev_2hydraulic__particle.html#autotoc_md44',1,'']]],
-  ['array_55',['Array',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md127',1,'']]],
+  ['array_55',['Array',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md130',1,'']]],
   ['array_20mode_20singlearraycomm_56',['Single-Array Mode (&lt;span class=&quot;tt&quot;&gt;SingleArrayComm&lt;/span&gt;)',['../md_docs_2content_2dev_2tiled__communication.html#autotoc_md115',1,'']]],
   ['array_20processing_57',['Array Processing',['../md_docs_2content_2dev_2architecture.html#autotoc_md6',1,'']]],
   ['assessment_20and_20validation_58',['6. GPU (OpenCL) Assessment and Validation',['../md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md73',1,'']]],
-  ['axis_20aligned_20bounding_20box_59',['BBox (&lt;span class=&quot;tt&quot;&gt;BBox2D&lt;/span&gt; Axis-Aligned Bounding Box)',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md137',1,'']]]
+  ['axis_20aligned_20bounding_20box_59',['BBox (&lt;span class=&quot;tt&quot;&gt;BBox2D&lt;/span&gt; Axis-Aligned Bounding Box)',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md140',1,'']]]
 ];

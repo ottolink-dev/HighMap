@@ -7,5 +7,6 @@ var test__texture_8cpp =
     [ "TEST", "test__texture_8cpp.html#aecda839fbd91f7f022353e8c37572284", null ],
     [ "TEST", "test__texture_8cpp.html#a7d76b8171ae3cbe5f9c7f9169ac6da74", null ],
     [ "TEST", "test__texture_8cpp.html#a13d31192b2f2ad7bcbf6609fa1f9c898", null ],
-    [ "TEST", "test__texture_8cpp.html#a5d64660ed7dcca6f7846c42a97593004", null ]
+    [ "TEST", "test__texture_8cpp.html#a5d64660ed7dcca6f7846c42a97593004", null ],
+    [ "TEST", "test__texture_8cpp.html#ad55c35b73b9a827ec835c26700ae8c34", null ]
 ];
