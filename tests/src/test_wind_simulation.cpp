@@ -1,6 +1,7 @@
+#include <cmath>
+
 #include "highmap.hpp"
 
-#include <cmath>
 #include <gtest/gtest.h>
 
 using namespace hmap;

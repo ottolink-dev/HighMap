@@ -19,13 +19,13 @@ namespace hmap::gpu
 /**
  * @brief Simulate a fast, few-layer 3D terrain-following wind field on GPU.
  *
- * Uses @p nz terrain-following layers and an XY semi-coarsened Multigrid
- * solver with exact per-column vertical tridiagonal (Thomas) line relaxation
- * to enforce 3D mass conservation
+ * Uses @p nz terrain-following layers and an XY semi-coarsened Multigrid solver
+ * with exact per-column vertical tridiagonal (Thomas) line relaxation to
+ * enforce 3D mass conservation
  * \f$\nabla_{xy} \cdot \mathbf{u} + \partial_z w = 0\f$ with stability
- * parameter \f$\alpha\f$ (@p stability). Low stability forces lateral
- * splitting around peaks; high stability allows air to climb ridges and
- * produces vertical uplift @p p_w.
+ * parameter \f$\alpha\f$ (@p stability). Low stability forces lateral splitting
+ * around peaks; high stability allows air to climb ridges and produces vertical
+ * uplift @p p_w.
  *
  * @param  z           Input terrain elevation array.
  * @param  angle       Prevailing wind direction in degrees.
