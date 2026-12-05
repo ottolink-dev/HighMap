@@ -635,6 +635,28 @@ Texture terrain_texture(
     const Array                *p_noise = nullptr,
     ICommunicator              &comm = SingleArrayComm::instance());
 
+/**
+ * @brief Overload of terrain_texture accepting optional per-pixel base color
+ * Textures.
+ *
+ * Any non-null Texture overrides the corresponding uniform color in @p params.
+ */
+Texture terrain_texture(
+    const Array                &z,
+    const Texture              *grass,
+    const Texture              *dry = nullptr,
+    const Texture              *soil = nullptr,
+    const Texture              *sediment = nullptr,
+    const Texture              *rock = nullptr,
+    const Texture              *ridge = nullptr,
+    const Texture              *snow = nullptr,
+    const Array                *p_deposition = nullptr,
+    const Array                *p_snow_depth = nullptr,
+    const TerrainTextureParams &params = TerrainTextureParams(),
+    const BBox2D               &bbox = BBox2D::unit(),
+    const Array                *p_noise = nullptr,
+    ICommunicator              &comm = SingleArrayComm::instance());
+
 } // namespace hmap
 
 #include "highmap/virtual_array/virtual_texture.hpp"
