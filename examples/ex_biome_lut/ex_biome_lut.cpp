@@ -81,5 +81,19 @@ int main(void)
 
   tex_soft.to_png("ex_biome_lut_soft.png");
 
+  // --- Spatially propagated biome map via Delaunay seeding
+
+  hmap::BiomeLUT lut_baked(2);
+  for (const auto &entry : entries)
+  {
+    hmap::Biome b = entry.biome;
+    b.colors["albedo"] = b.get_color();
+    lut_baked.add(b, entry.centroid, entry.weight);
+  }
+
+  hmap::BiomeField bf = lut_baked.bake_delaunay(fx, fy, 10000, 42u, 0.01f);
+
+  bf.colors.at("albedo").to_png("ex_biome_lut_delaunay.png");
+
   return 0;
 }
