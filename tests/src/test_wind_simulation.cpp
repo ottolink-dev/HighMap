@@ -441,6 +441,7 @@ TEST(WindSimulation, Wind3D_FlatTerrainUniform)
                                         6,
                                         0.5f,
                                         0.3f,
+                                        0.5f,
                                         3,
                                         nullptr,
                                         &u,
@@ -469,6 +470,7 @@ TEST(WindSimulation, Wind3D_PeakSplittingAndUplift)
                           6,
                           0.5f,
                           0.1f, // low stability -> strong lateral splitting
+                          0.5f, // blocking
                           3,
                           nullptr,
                           &u_low,
