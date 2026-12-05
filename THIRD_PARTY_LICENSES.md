@@ -420,3 +420,21 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
+
+## Project: https://github.com/raguilar011095/planet_heightmap_generation
+- URL: https://github.com/raguilar011095/planet_heightmap_generation
+- License: GNU General Public License v3.0
+- Copyright: Copyright (C) raguilar011095
+
+### License Text
+```
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+Everyone is permitted to copy and distribute verbatim copies
+of this license document, but changing it is not allowed.
+
+See https://github.com/raguilar011095/planet_heightmap_generation/blob/main/LICENSE
+for the full license text.
+```

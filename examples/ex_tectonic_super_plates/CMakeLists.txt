@@ -1,0 +1,2 @@
+add_executable(ex_tectonic_super_plates ex_tectonic_super_plates.cpp)
+target_link_libraries(ex_tectonic_super_plates highmap)
