@@ -100,4 +100,41 @@ Array wind_simulation(const Array &z,
                       Array       *p_v = nullptr,
                       Array       *p_shelter = nullptr);
 
+/**
+ * @brief Simulate a fast, few-layer 3D terrain-following wind field on GPU.
+ *
+ * Uses @p nz terrain-following layers and an XY semi-coarsened Multigrid
+ * solver with exact per-column vertical tridiagonal (Thomas) line relaxation
+ * to enforce 3D mass conservation
+ * \f$\nabla_{xy} \cdot \mathbf{u} + \partial_z w = 0\f$ with stability
+ * parameter \f$\alpha\f$ (@p stability). Low stability forces lateral
+ * splitting around peaks; high stability allows air to climb ridges and
+ * produces vertical uplift @p p_w.
+ *
+ * @param  z           Input terrain elevation array.
+ * @param  angle       Prevailing wind direction in degrees.
+ * @param  speed       Reference ambient wind speed.
+ * @param  nz          Number of vertical layers (clamped to [2, 16]).
+ * @param  layer_depth Atmospheric boundary layer depth \f$H\f$.
+ * @param  stability   Vertical-to-horizontal coupling \f$\alpha\f$ (low =
+ *                     split around peaks, high = climb ridges).
+ * @param  v_cycles    Number of Multigrid V-cycles.
+ * @param  p_roughness Optional surface/canopy drag mask in [0, 1].
+ * @param  p_u         [out] Optional surface (k = 0) x-velocity.
+ * @param  p_v         [out] Optional surface (k = 0) y-velocity.
+ * @param  p_w         [out] Optional near-surface vertical uplift velocity.
+ * @return             Array Surface wind speed magnitude \f$\|\mathbf{u}\|\f$.
+ */
+Array wind_simulation_3d(const Array &z,
+                         float        angle = 0.f,
+                         float        speed = 1.f,
+                         int          nz = 6,
+                         float        layer_depth = 0.5f,
+                         float        stability = 0.3f,
+                         int          v_cycles = 3,
+                         const Array *p_roughness = nullptr,
+                         Array       *p_u = nullptr,
+                         Array       *p_v = nullptr,
+                         Array       *p_w = nullptr);
+
 } // namespace hmap::gpu
