@@ -60,7 +60,29 @@ Biome mix(const std::vector<Biome> &biomes, const std::vector<float> &weights)
 
   if (sum_w <= 0.0f) return Biome{};
 
-  return Biome(biomes[best_idx].label);
+  Biome       out(biomes[best_idx].label);
+  const float inv_sum = 1.0f / sum_w;
+
+  for (size_t k = 0; k < biomes.size(); ++k)
+  {
+    const float w = std::max(weights[k], 0.0f) * inv_sum;
+
+    if (w <= 0.0f) continue;
+
+    for (const auto &[name, col] : biomes[k].colors)
+    {
+      auto it = out.colors.find(name);
+      if (it == out.colors.end())
+        out.colors[name] = w * col;
+      else
+        it->second += w * col;
+    }
+
+    for (const auto &[name, val] : biomes[k].scalars)
+      out.scalars[name] += w * val;
+  }
+
+  return out;
 }
 
 } // namespace hmap

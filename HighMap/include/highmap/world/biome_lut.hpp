@@ -14,6 +14,7 @@
 
 #include "highmap/array.hpp"
 #include "highmap/world/biome.hpp"
+#include "highmap/world/biome_field.hpp"
 
 namespace hmap
 {
@@ -61,6 +62,26 @@ public:
    * @param weight Optional influence weight (> 0, default 1.0f).
    */
   void add(const Biome &biome, float x, float y, float weight = 1.0f);
+
+  /**
+   * @brief Bakes all named biome colors and scalars into a BiomeField.
+   * @param  fields      Input arrays (size must match dim(), all same shape).
+   * @param  temperature Softmax temperature (> 0, smaller = sharper).
+   * @return             Baked BiomeField with blended Textures and Arrays.
+   */
+  BiomeField bake(const std::vector<const Array *> &fields,
+                  float                             temperature = 0.1f) const;
+
+  /**
+   * @brief Convenience overload for baking a 2D BiomeLUT into a BiomeField.
+   * @param  field_x     First normalized input field.
+   * @param  field_y     Second normalized input field.
+   * @param  temperature Softmax temperature (> 0, smaller = sharper).
+   * @return             Baked BiomeField with blended Textures and Arrays.
+   */
+  BiomeField bake(const Array &field_x,
+                  const Array &field_y,
+                  float        temperature = 0.1f) const;
 
   /**
    * @brief Returns the number of input dimensions.
