@@ -21,7 +21,8 @@ int main(void)
                                                     1.f,   // speed
                                                     6,     // nz layers
                                                     0.25f, // layer_depth
-                                                    0.2f,  // stability
+                                                    0.05f, // stability
+                                                    0.f,   // blocking
                                                     3,     // v_cycles
                                                     nullptr,
                                                     &u,

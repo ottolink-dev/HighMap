@@ -44,6 +44,7 @@ Array wind_simulation_3d(const Array &z,
                          int          nz,
                          float        layer_depth,
                          float        stability,
+                         float        blocking,
                          int          v_cycles,
                          const Array *p_roughness,
                          Array       *p_u,
@@ -143,6 +144,10 @@ Array wind_simulation_3d(const Array &z,
   Array z_smooth = z;
   gpu::smooth_cpulse(z_smooth, 2);
 
+  const float z_min = z.min();
+  const float z_max = z.max();
+  const float blocking_clamped = std::clamp(blocking, 0.f, 1.f);
+
   auto run_prep = clwrapper::Run("wind_3d_prepare", queue);
   run_prep.bind_buffer<float>("z", z_smooth.vector);
   helper_bind_optional_buffer(run_prep, "roughness", p_roughness);
@@ -157,6 +162,9 @@ Array wind_simulation_3d(const Array &z,
                           inv_dx,
                           inv_dy,
                           1.f / dz,
+                          z_min,
+                          z_max,
+                          blocking_clamped,
                           p_roughness ? 1 : 0);
 
   run_prep.write_buffer("z");
@@ -270,6 +278,8 @@ Array wind_simulation_3d(const Array &z,
 
     relax(l, 3, 1.0f);
   };
+
+  zero_buf(levels[0].buf_phi, nx0 * ny0 * nz);
 
   for (int c = 0; c < v_cycles; ++c)
     v_cycle(v_cycle, 0);

@@ -118,6 +118,9 @@ Array wind_simulation(const Array &z,
  * @param  layer_depth Atmospheric boundary layer depth \f$H\f$.
  * @param  stability   Vertical-to-horizontal coupling \f$\alpha\f$ (low =
  *                     split around peaks, high = climb ridges).
+ * @param  blocking    Dividing-streamline peak blocking in [0, 1] (0 = wind
+ *                     rides over terrain, 1 = low-level air splits around
+ *                     peaks).
  * @param  v_cycles    Number of Multigrid V-cycles.
  * @param  p_roughness Optional surface/canopy drag mask in [0, 1].
  * @param  p_u         [out] Optional surface (k = 0) x-velocity.
@@ -131,6 +134,7 @@ Array wind_simulation_3d(const Array &z,
                          int          nz = 6,
                          float        layer_depth = 0.5f,
                          float        stability = 0.3f,
+                         float        blocking = 0.5f,
                          int          v_cycles = 3,
                          const Array *p_roughness = nullptr,
                          Array       *p_u = nullptr,

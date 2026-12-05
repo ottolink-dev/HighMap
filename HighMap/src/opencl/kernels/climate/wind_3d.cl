@@ -36,6 +36,9 @@ void kernel wind_3d_prepare(const global float *z,
                             const float         inv_dx,
                             const float         inv_dy,
                             const float         inv_dz,
+                            const float         z_min,
+                            const float         z_max,
+                            const float         blocking,
                             const int           has_roughness)
 {
   int i = get_global_id(0);
@@ -63,17 +66,31 @@ void kernel wind_3d_prepare(const global float *z,
     drag = clamp(1.f - roughness[linear_index(i, j, nx)], 0.05f, 1.f);
   }
 
-  // Logarithmic-like vertical wind profile across nz stretched layers
+  float z_span = z_max - z_min;
+  float z_norm = (z_span > 1e-6f)
+                     ? clamp((z[linear_index(i, j, nx)] - z_min) / z_span,
+                             0.f,
+                             1.f)
+                     : 0.f;
+
+  // Logarithmic-like vertical wind profile across nz stretched layers,
+  // attenuated in lower layers on high terrain by dividing-streamline blocking
   for (int k = 0; k < nz; ++k)
   {
     float s = ((float)k + 0.5f) / (float)nz;
     float profile = mix(0.45f, 1.0f, sqrt(s));
     float layer_drag = (k == 0) ? drag : mix(drag, 1.f, s);
+    float block = clamp(blocking * z_norm * (1.f - s), 0.f, 0.95f);
+    float clearance = 1.f - block;
 
     int idx = wind3d_idx(i, j, k, nx, ny);
-    u0[idx] = base_u * profile * layer_drag;
-    v0[idx] = base_v * profile * layer_drag;
+    u0[idx] = base_u * profile * layer_drag * clearance;
+    v0[idx] = base_v * profile * layer_drag * clearance;
   }
+
+  // Bottom layer (k = 0) receives terrain-induced vertical flux (u . grad z),
+  // reduced when blocking forces air around rather than over obstacles
+  float w_scale = 1.f - 0.85f * clamp(blocking, 0.f, 1.f);
 
   // Bottom layer (k = 0) receives terrain-induced vertical flux (u . grad z)
   // Upper layers have zero initial divergence for uniform ambient wind
@@ -98,7 +115,9 @@ void kernel wind_3d_prepare(const global float *z,
                 inv_dy;
     }
 
-    float w_bot = (k == 0) ? (u0[idx] * dz_dx + v0[idx] * dz_dy) * inv_dz : 0.f;
+    float w_bot = (k == 0) ? (u0[idx] * dz_dx + v0[idx] * dz_dy) * inv_dz *
+                               w_scale
+                         : 0.f;
     rhs[idx] = div_xy - w_bot;
   }
 }
