@@ -315,6 +315,33 @@ Texture colorize_bivariate(const Array                  &a1,
                            const Array                  *p_noise2 = nullptr);
 
 /**
+ * @brief Colorizes two scalar fields using a 2D Texture colormap.
+ *
+ * Each scalar field is independently normalized using its corresponding range
+ * and clamped to [0, 1]. The normalized values of `a1` and `a2` are used as
+ * `(u, v)` coordinates to sample the input `colormap` texture via bilinear
+ * interpolation.
+ *
+ * @param  a1       First input scalar field (defines `u` coordinate).
+ * @param  a2       Second input scalar field (defines `v` coordinate).
+ * @param  range1   Lower and upper bounds for normalization of the first field.
+ * @param  range2   Lower and upper bounds for normalization of the second field.
+ * @param  colormap 2D Texture used as a bivariate colormap.
+ * @param  p_noise1 Optional noise added to the first scalar field before
+ *                  normalization.
+ * @param  p_noise2 Optional noise added to the second scalar field before
+ *                  normalization.
+ * @return          Colorized Texture sampled from `colormap`.
+ */
+Texture colorize_bivariate(const Array    &a1,
+                           const Array    &a2,
+                           const glm::vec2 range1,
+                           const glm::vec2 range2,
+                           const Texture  &colormap,
+                           const Array    *p_noise1 = nullptr,
+                           const Array    *p_noise2 = nullptr);
+
+/**
  * @brief Convert an array to a grayscale image.
  *
  * This function converts the input array to an 8-bit grayscale Texture image.
