@@ -2,9 +2,11 @@
    Public License. The full license is in the file LICENSE, distributed with
    this software. */
 
+#include <algorithm>
 #include <cstdint>
 
 #include "highmap/colorize.hpp"
+#include "highmap/internal/validation.hpp"
 #include "highmap/random.hpp"
 #include "highmap/world/biome.hpp"
 
@@ -25,6 +27,40 @@ glm::vec3 Biome::get_color() const
               0.20f * (static_cast<float>((h_val >> 24) & 0xFFu) / 255.0f);
 
   return hsv_to_rgb(hue, sat, val);
+}
+
+Biome mix(const std::vector<Biome> &biomes, const std::vector<float> &weights)
+{
+  if (biomes.size() != weights.size())
+  {
+    hmap::log::error("hmap::mix(Biome): biomes and weights must have the same "
+                     "size ({} vs {})",
+                     biomes.size(),
+                     weights.size());
+    return Biome{};
+  }
+
+  if (biomes.empty()) return Biome{};
+
+  float  sum_w = 0.0f;
+  size_t best_idx = 0;
+  float  best_w = -1.0f;
+
+  for (size_t k = 0; k < weights.size(); ++k)
+  {
+    const float w = std::max(weights[k], 0.0f);
+    sum_w += w;
+
+    if (w > best_w)
+    {
+      best_w = w;
+      best_idx = k;
+    }
+  }
+
+  if (sum_w <= 0.0f) return Biome{};
+
+  return Biome(biomes[best_idx].label);
 }
 
 } // namespace hmap
