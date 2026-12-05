@@ -23,9 +23,6 @@ namespace hmap
  * unit wide), slopes as rise over run in that same unit (the "talus"
  * convention used elsewhere in the library) and elevations of the snowline as
  * a fraction of the elevation range of the input.
- *
- * Adapted from the snowpack solver by Leonhard
- * (https://github.com/Leonhardmaster2).
  */
 struct SnowpackParams
 {
