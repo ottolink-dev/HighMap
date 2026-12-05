@@ -115,9 +115,9 @@ void kernel wind_3d_prepare(const global float *z,
                 inv_dy;
     }
 
-    float w_bot = (k == 0) ? (u0[idx] * dz_dx + v0[idx] * dz_dy) * inv_dz *
-                               w_scale
-                         : 0.f;
+    float w_bot = (k == 0)
+                      ? (u0[idx] * dz_dx + v0[idx] * dz_dy) * inv_dz * w_scale
+                      : 0.f;
     rhs[idx] = div_xy - w_bot;
   }
 }
