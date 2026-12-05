@@ -415,6 +415,56 @@ Texture colorize_bivariate(const Array                  &a1,
   return color3;
 }
 
+Texture colorize_bivariate(const Array    &a1,
+                           const Array    &a2,
+                           const glm::vec2 range1,
+                           const glm::vec2 range2,
+                           const Texture  &colormap,
+                           const Array    *p_noise1,
+                           const Array    *p_noise2)
+{
+  if (!validate_non_empty(a1) || !validate_same_shape(a1, a2)) return Texture();
+  if (p_noise1 && !validate_same_shape(a1, *p_noise1)) return Texture();
+  if (p_noise2 && !validate_same_shape(a1, *p_noise2)) return Texture();
+  if (colormap.is_empty())
+  {
+    hmap::log::warn("Colormap texture is empty");
+    return Texture();
+  }
+
+  const glm::ivec2 shape = a1.shape;
+  const int        n_channels = colormap.num_channels();
+  Texture          out(shape, n_channels);
+
+  const float denom1 = range1.y - range1.x;
+  const float denom2 = range2.y - range2.x;
+
+  for (int j = 0; j < shape.y; ++j)
+  {
+    for (int i = 0; i < shape.x; ++i)
+    {
+      float v1 = a1(i, j);
+      float v2 = a2(i, j);
+
+      if (p_noise1) v1 += (*p_noise1)(i, j);
+      if (p_noise2) v2 += (*p_noise2)(i, j);
+
+      v1 = (denom1 != 0.f) ? (v1 - range1.x) / denom1 : 0.f;
+      v2 = (denom2 != 0.f) ? (v2 - range2.x) / denom2 : 0.f;
+
+      v1 = std::clamp(v1, 0.f, 1.f);
+      v2 = std::clamp(v2, 0.f, 1.f);
+
+      for (int c = 0; c < n_channels; ++c)
+      {
+        out(i, j, c) = colormap.channels[c].get_value_bilinear(v1, v2);
+      }
+    }
+  }
+
+  return out;
+}
+
 Texture colorize_grayscale(const Array &array)
 {
   if (!validate_non_empty(array)) return Texture();
