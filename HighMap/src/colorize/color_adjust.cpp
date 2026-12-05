@@ -182,4 +182,49 @@ void shade_topographic_residual(Texture     &tex,
   shade_color(tex, factor);
 }
 
+glm::vec3 hsv_to_rgb(float h, float s, float v)
+{
+  float c = v * s;
+  float h_prime = std::fmod(h * 6.0f, 6.0f);
+  float x = c * (1.0f - std::abs(std::fmod(h_prime, 2.0f) - 1.0f));
+  float m = v - c;
+
+  float r = 0.0f;
+  float g = 0.0f;
+  float b = 0.0f;
+
+  if (h_prime < 1.0f)
+  {
+    r = c;
+    g = x;
+  }
+  else if (h_prime < 2.0f)
+  {
+    r = x;
+    g = c;
+  }
+  else if (h_prime < 3.0f)
+  {
+    g = c;
+    b = x;
+  }
+  else if (h_prime < 4.0f)
+  {
+    g = x;
+    b = c;
+  }
+  else if (h_prime < 5.0f)
+  {
+    r = x;
+    b = c;
+  }
+  else
+  {
+    r = c;
+    b = x;
+  }
+
+  return {r + m, g + m, b + m};
+}
+
 } // namespace hmap

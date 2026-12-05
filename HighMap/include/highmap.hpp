@@ -55,6 +55,7 @@
 #include "highmap/transform.hpp"
 #include "highmap/vectors.hpp"
 #include "highmap/virtual_array.hpp"
+#include "highmap/world/biome.hpp"
 #include "highmap/world/flora.hpp"
 #include "highmap/world/roads.hpp"
 #include "highmap/world/rocks.hpp"
