@@ -1,0 +1,2 @@
+add_executable(ex_biome_lut ex_biome_lut.cpp)
+target_link_libraries(ex_biome_lut highmap)

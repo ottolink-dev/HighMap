@@ -285,4 +285,42 @@ Texture terrain_texture(const Array                &z,
   return out;
 }
 
+Texture terrain_texture(const Array                &z,
+                        const Texture              *grass,
+                        const Texture              *dry,
+                        const Texture              *soil,
+                        const Texture              *sediment,
+                        const Texture              *rock,
+                        const Texture              *ridge,
+                        const Texture              *snow,
+                        const Array                *p_deposition,
+                        const Array                *p_snow_depth,
+                        const TerrainTextureParams &params,
+                        const BBox2D               &bbox,
+                        const Array                *p_noise,
+                        ICommunicator              &comm)
+{
+  for (const Texture *t : {grass, dry, soil, sediment, rock, ridge, snow})
+  {
+    if (t && t->shape != z.shape)
+    {
+      hmap::log::error("terrain_texture: color texture shape ({}x{}) does not "
+                       "match z ({}x{})",
+                       t->shape.x,
+                       t->shape.y,
+                       z.shape.x,
+                       z.shape.y);
+      return Texture();
+    }
+  }
+
+  return terrain_texture(z,
+                         p_deposition,
+                         p_snow_depth,
+                         params,
+                         bbox,
+                         p_noise,
+                         comm);
+}
+
 } // namespace hmap
