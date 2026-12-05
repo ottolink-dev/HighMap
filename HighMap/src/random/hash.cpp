@@ -34,6 +34,19 @@ uint32_t hash32(uint32_t x)
   return x;
 }
 
+uint32_t hash_fnv1a_32(const std::string &str)
+{
+  uint32_t hash = 2166136261u;
+
+  for (unsigned char c : str)
+  {
+    hash ^= static_cast<uint32_t>(c);
+    hash *= 16777619u;
+  }
+
+  return hash;
+}
+
 uint64_t splitmix64(uint64_t x)
 {
   x += 0x9e3779b97f4a7c15ULL;

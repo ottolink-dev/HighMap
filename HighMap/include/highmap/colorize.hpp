@@ -434,6 +434,16 @@ Texture colorize_slope_height_heatmap(const Array &array, int cmap);
 Texture colorize_vec2(const Array &array1, const Array &array2);
 
 /**
+ * @brief Converts an HSV color to RGB.
+ *
+ * @param  h Hue in [0, 1).
+ * @param  s Saturation in [0, 1].
+ * @param  v Value in [0, 1].
+ * @return   RGB color in [0, 1]^3.
+ */
+glm::vec3 hsv_to_rgb(float h, float s, float v);
+
+/**
  * @brief Compute luminance from a Texture.
  *
  * Computes a grayscale luminance array from the RGB channels of a texture.
