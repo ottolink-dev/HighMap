@@ -236,6 +236,9 @@ bool init_opencl()
 #include "kernels/climate/wind.cl"
   );
   add(
+#include "kernels/climate/wind_3d.cl"
+  );
+  add(
 #include "kernels/flow/coastal_fetch.cl"
   );
   add(

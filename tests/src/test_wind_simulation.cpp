@@ -426,3 +426,63 @@ TEST(WindSimulation, SlopeDeflectionChannelsAlongRidge)
   // producing a stronger -y component than without deflection
   EXPECT_LT(v_def(32, 32), v_no_def(32, 32) - 0.1f);
 }
+
+TEST(WindSimulation, Wind3D_FlatTerrainUniform)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape = {64, 64};
+  Array            z(shape, 0.f);
+
+  Array u, v, w;
+  Array speed = gpu::wind_simulation_3d(z,
+                                        30.f,
+                                        2.f,
+                                        6,
+                                        0.5f,
+                                        0.3f,
+                                        3,
+                                        nullptr,
+                                        &u,
+                                        &v,
+                                        &w);
+
+  EXPECT_EQ(speed.shape, shape);
+  EXPECT_GT(speed.mean(), 0.f);
+  EXPECT_NEAR(speed.max() - speed.min(), 0.f, 1e-4f);
+  EXPECT_NEAR(w.max(), 0.f, 1e-4f);
+  EXPECT_NEAR(w.min(), 0.f, 1e-4f);
+}
+
+TEST(WindSimulation, Wind3D_PeakSplittingAndUplift)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape = {64, 64};
+  Array            z = gaussian_pulse(shape, 0.14f);
+  remap(z, 0.f, 1.f);
+
+  Array u_low, v_low, w_low;
+  gpu::wind_simulation_3d(z,
+                          0.f,
+                          1.f,
+                          6,
+                          0.5f,
+                          0.1f, // low stability -> strong lateral splitting
+                          3,
+                          nullptr,
+                          &u_low,
+                          &v_low,
+                          &w_low);
+
+  // Upstream flanks deflect laterally around the peak
+  int ic = shape.x / 2;
+  int jc = shape.y / 2;
+  EXPECT_GT(v_low(ic - 8, jc + 8), 0.01f);
+  EXPECT_LT(v_low(ic - 8, jc - 8), -0.01f);
+
+  // Windward slope produces positive vertical uplift w > 0
+  EXPECT_GT(w_low(ic - 8, jc), 0.05f);
+  // Leeward slope produces negative subsidence w < 0
+  EXPECT_LT(w_low(ic + 8, jc), -0.05f);
+}
