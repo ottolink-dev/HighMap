@@ -233,9 +233,6 @@ bool init_opencl()
   // --- Flow, hydrology, and climate
 
   add(
-#include "kernels/climate/wind.cl"
-  );
-  add(
 #include "kernels/climate/wind_3d.cl"
   );
   add(
