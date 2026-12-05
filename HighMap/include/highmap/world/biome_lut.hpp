@@ -88,6 +88,28 @@ public:
   Array eval(const Array &field_x, const Array &field_y) const;
 
   /**
+   * @brief Evaluates softmax biome weights for each cell of the input fields.
+   * @param  fields      Input arrays (size must match dim(), all same shape).
+   * @param  temperature Softmax temperature (> 0, smaller = sharper).
+   * @return             One weight Array per biome in entries(), or empty if
+   *                     no biomes are registered.
+   */
+  std::vector<Array> eval_weights(const std::vector<const Array *> &fields,
+                                  float temperature = 0.1f) const;
+
+  /**
+   * @brief Convenience overload for evaluating 2D softmax biome weights.
+   * @param  field_x     First normalized input field.
+   * @param  field_y     Second normalized input field.
+   * @param  temperature Softmax temperature (> 0, smaller = sharper).
+   * @return             One weight Array per biome in entries(), or empty if
+   *                     no biomes are registered.
+   */
+  std::vector<Array> eval_weights(const Array &field_x,
+                                  const Array &field_y,
+                                  float        temperature = 0.1f) const;
+
+  /**
    * @brief Returns the nearest biome ID for a single N-dimensional point.
    * @param  coords Input coordinates (clamped to [0, 1]).
    * @return        Index of the nearest biome in entries(), or -1 if empty.
@@ -101,6 +123,25 @@ public:
    * @return   Index of the nearest biome in entries(), or -1 if empty.
    */
   int nearest_id(float x, float y) const;
+
+  /**
+   * @brief Computes softmax biome weights for a single N-dimensional point.
+   * @param  coords      Input coordinates (clamped to [0, 1]).
+   * @param  temperature Softmax temperature (> 0, smaller = sharper).
+   * @return             Normalized weight for each biome in entries().
+   */
+  std::vector<float> weights(const std::vector<float> &coords,
+                             float                     temperature = 0.1f) const;
+
+  /**
+   * @brief Convenience overload for computing softmax biome weights at a 2D
+   * point.
+   * @param  x           First normalized coordinate (clamped to [0, 1]).
+   * @param  y           Second normalized coordinate (clamped to [0, 1]).
+   * @param  temperature Softmax temperature (> 0, smaller = sharper).
+   * @return             Normalized weight for each biome in entries().
+   */
+  std::vector<float> weights(float x, float y, float temperature = 0.1f) const;
 
 private:
   size_t                     dim_;
