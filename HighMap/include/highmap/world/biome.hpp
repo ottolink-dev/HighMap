@@ -10,10 +10,11 @@
 #pragma once
 
 #include <string>
-#include <unordered_map>
 #include <vector>
 
 #include <glm/vec3.hpp>
+
+#include <unordered_map>
 
 namespace hmap
 {
@@ -24,13 +25,15 @@ namespace hmap
  */
 struct Biome
 {
-  std::string label = ""; ///< Human-readable biome name.
-  std::unordered_map<std::string, glm::vec3> colors;  ///< Named RGB colors.
-  std::unordered_map<std::string, float>     scalars; ///< Named scalar params.
+  std::string label = "";                            ///< Human-readable biome name.
+  std::unordered_map<std::string, glm::vec3> colors; ///< Named RGB colors.
+  std::unordered_map<std::string, float> scalars;    ///< Named scalar params.
 
   Biome() = default;
 
-  Biome(const std::string &label) : label(label) {}
+  Biome(const std::string &label) : label(label)
+  {
+  }
 
   /**
    * @brief Returns a deterministic RGB color in [0, 1]^3 derived from the
