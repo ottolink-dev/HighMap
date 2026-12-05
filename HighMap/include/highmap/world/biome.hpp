@@ -10,6 +10,7 @@
 #pragma once
 
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include <glm/vec3.hpp>
@@ -24,6 +25,8 @@ namespace hmap
 struct Biome
 {
   std::string label = ""; ///< Human-readable biome name.
+  std::unordered_map<std::string, glm::vec3> colors;  ///< Named RGB colors.
+  std::unordered_map<std::string, float>     scalars; ///< Named scalar params.
 
   Biome() = default;
 

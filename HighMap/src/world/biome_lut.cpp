@@ -130,6 +130,77 @@ void BiomeLUT::add(const Biome &biome, float x, float y, float weight)
   this->add(biome, std::vector<float>{x, y}, weight);
 }
 
+BiomeField BiomeLUT::bake(const std::vector<const Array *> &fields,
+                          float                             temperature) const
+{
+  BiomeField               out;
+  const std::vector<Array> w_maps = this->eval_weights(fields, temperature);
+
+  if (w_maps.empty()) return out;
+
+  const glm::ivec2 shape = w_maps[0].shape;
+  const size_t     n_biomes = this->entries_.size();
+
+  // collect all unique color and scalar keys
+  for (size_t k = 0; k < n_biomes; ++k)
+  {
+    for (const auto &[name, _] : this->entries_[k].biome.colors)
+      if (out.colors.find(name) == out.colors.end())
+        out.colors.emplace(name, Texture(shape, 3));
+
+    for (const auto &[name, _] : this->entries_[k].biome.scalars)
+      if (out.scalars.find(name) == out.scalars.end())
+        out.scalars.emplace(name, Array(shape, 0.0f));
+  }
+
+  for (auto &[name, tex] : out.colors)
+  {
+#pragma omp parallel for
+    for (int j = 0; j < shape.y; ++j)
+      for (int i = 0; i < shape.x; ++i)
+      {
+        glm::vec3 col(0.0f);
+
+        for (size_t k = 0; k < n_biomes; ++k)
+        {
+          auto it = this->entries_[k].biome.colors.find(name);
+          if (it != this->entries_[k].biome.colors.end())
+            col += w_maps[k](i, j) * it->second;
+        }
+
+        tex.set_pixel(i, j, {col.r, col.g, col.b});
+      }
+  }
+
+  for (auto &[name, arr] : out.scalars)
+  {
+#pragma omp parallel for
+    for (int j = 0; j < shape.y; ++j)
+      for (int i = 0; i < shape.x; ++i)
+      {
+        float val = 0.0f;
+
+        for (size_t k = 0; k < n_biomes; ++k)
+        {
+          auto it = this->entries_[k].biome.scalars.find(name);
+          if (it != this->entries_[k].biome.scalars.end())
+            val += w_maps[k](i, j) * it->second;
+        }
+
+        arr(i, j) = val;
+      }
+  }
+
+  return out;
+}
+
+BiomeField BiomeLUT::bake(const Array &field_x,
+                          const Array &field_y,
+                          float        temperature) const
+{
+  return this->bake({&field_x, &field_y}, temperature);
+}
+
 Array BiomeLUT::eval(const std::vector<const Array *> &fields) const
 {
   if (fields.size() != this->dim_)
