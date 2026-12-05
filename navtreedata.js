@@ -238,21 +238,21 @@ var NAVTREEINDEX =
 "distance__functions_8hpp.html",
 "inpainting__gaussian_8cpp.html",
 "namespacehmap.html#a105e497c433e14b4235534ae6d2b87b9",
-"namespacehmap.html#a3af768293b6ac4b1c084a3271264e73b",
-"namespacehmap.html#a67eae4546cbed6a804eaddcde9350e1c",
-"namespacehmap.html#aad6a39e70bf2ff70f8367e663d3027cf",
-"namespacehmap.html#ad4d5e191ca7dd12e389c842188bde88aad171888e3143edfa1d5916611c9a9f7f",
-"namespacehmap_1_1gpu.html#a3faa3e769849fbcc7784d130c05f99a2",
-"namespacehmap_1_1log.html#aee4cc0c85345f25728f30b8bde71f90e",
-"statistics_8cpp.html",
+"namespacehmap.html#a3af2421e6a2d6c2f83cd7a89fd6d76e0ad448d932fc47a9789fbd80f8fa23221e",
+"namespacehmap.html#a67d6620c147710ebb09b64f0f738241aafeda57dc66f5efb1d5f0fcc48ddb5319",
+"namespacehmap.html#aad00066161ccf5ba4d6f93ab48c10876",
+"namespacehmap.html#ad4d5e191ca7dd12e389c842188bde88aac4f3d851c4c1680752dea7ea24fe02ed",
+"namespacehmap_1_1gpu.html#a3ce50c0ae884fda9291545ca40ab36c1",
+"namespacehmap_1_1log.html#ade28c3e96ca40d92596c8109f7240b92",
+"stamping_8cpp.html",
 "structhmap_1_1ForestScaleSampler.html#aeb6d11068365974b8ef3fcf2623a7def",
 "structhmap_1_1RadixHeap.html#a408c680acfa418c64dc5318d53d1d949",
 "structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig.html#a273ae8b085bc1309827cb47afdc2ea9aaa0127f42b58ed1e4feff9b17a290ded7",
 "structhmap_1_1gpu_1_1McDonaldParams.html#a26d29e62a57c78296be778046fbd4a79",
-"test__color__match__mask_8cpp.html#a9f745d5e904c085ee758a133e16653ea",
-"test__gradient_8cpp.html#a20ea8c3252331571d45ccda6f3308653",
-"test__point_8cpp.html#a24c1a14b7f26749320d80c4cd6ebb78d",
-"test__terrain__super__resolution_8cpp.html#a18866f9929250b1e1be8aed857c6fc97"
+"test__color__match__mask_8cpp.html#a9eabcd3b52c85209d99a51d8ecff1087",
+"test__gradient_8cpp.html#a181143c157346a644cacce4bbabc5a8b",
+"test__point_8cpp.html#a1897145540705f2ed8891169448f12f8",
+"test__terrain__super__resolution_8cpp.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

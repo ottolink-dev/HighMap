@@ -1,5 +1,6 @@
 var NAVTREEINDEX23 =
 {
+"test__color__match__mask_8cpp.html#a9eabcd3b52c85209d99a51d8ecff1087":[19,0,2,0,17,2],
 "test__color__match__mask_8cpp.html#a9f745d5e904c085ee758a133e16653ea":[19,0,2,0,17,3],
 "test__color__match__mask_8cpp.html#a9f74774378747f1f9030f75d555fd1b1":[19,0,2,0,17,0],
 "test__compute__mode__matrix_8cpp.html":[19,0,2,0,18],
@@ -248,6 +249,5 @@ var NAVTREEINDEX23 =
 "test__gpu__cpu_8cpp.html#aeb7c6d5a947cdca7495b44b3af2ff5df":[19,0,2,0,41,8],
 "test__gpu__cpu_8cpp.html#afcc19e2cd5708d3686cc1643568c4bd0":[19,0,2,0,41,0],
 "test__gradient_8cpp.html":[19,0,2,0,42],
-"test__gradient_8cpp.html#a15394ac9c4dd69eda29482464f8d131f":[19,0,2,0,42,5],
-"test__gradient_8cpp.html#a181143c157346a644cacce4bbabc5a8b":[19,0,2,0,42,3]
+"test__gradient_8cpp.html#a15394ac9c4dd69eda29482464f8d131f":[19,0,2,0,42,5]
 };

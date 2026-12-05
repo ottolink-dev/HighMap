@@ -10543,6 +10543,112 @@
         </inbodydescription>
         <location file="HighMap/src/colorize/colorize.cpp" line="256" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="256" bodyend="416" declfile="HighMap/include/highmap/colorize.hpp" declline="303" declcolumn="9"/>
       </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a39ce8d207e91257de7e98f80acab544f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
+        <definition>Texture hmap::colorize_bivariate</definition>
+        <argsstring>(const Array &amp;a1, const Array &amp;a2, const glm::vec2 range1, const glm::vec2 range2, const Texture &amp;colormap, const Array *p_noise1=nullptr, const Array *p_noise2=nullptr)</argsstring>
+        <name>colorize_bivariate</name>
+        <qualifiedname>hmap::colorize_bivariate</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>a1</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>a2</declname>
+        </param>
+        <param>
+          <type>const glm::vec2</type>
+          <declname>range1</declname>
+        </param>
+        <param>
+          <type>const glm::vec2</type>
+          <declname>range2</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref> &amp;</type>
+          <declname>colormap</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_noise1</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_noise2</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Colorizes two scalar fields using a 2D <ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref> colormap. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Each scalar field is independently normalized using its corresponding range and clamped to [0, 1]. The normalized values of <computeroutput>a1</computeroutput> and <computeroutput>a2</computeroutput> are used as <computeroutput>(u, v)</computeroutput> coordinates to sample the input <computeroutput>colormap</computeroutput> texture via bilinear interpolation.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>a1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>First input scalar field (defines <computeroutput>u</computeroutput> coordinate). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>a2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Second input scalar field (defines <computeroutput>v</computeroutput> coordinate). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>range1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Lower and upper bounds for normalization of the first field. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>range2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Lower and upper bounds for normalization of the second field. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>colormap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>2D <ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref> used as a bivariate colormap. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_noise1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional noise added to the first scalar field before normalization. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_noise2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional noise added to the second scalar field before normalization. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Colorized <ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref> sampled from <computeroutput>colormap</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/colorize/colorize.cpp" line="418" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="418" bodyend="466" declfile="HighMap/include/highmap/colorize.hpp" declline="336" declcolumn="9"/>
+      </memberdef>
       <memberdef kind="function" id="namespacehmap_1aaea87a967078703a07be55bcc8a0e506" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
         <definition>Texture hmap::colorize_grayscale</definition>
@@ -10573,7 +10679,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="418" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="418" bodyend="424" declfile="HighMap/include/highmap/colorize.hpp" declline="325" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="468" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="468" bodyend="474" declfile="HighMap/include/highmap/colorize.hpp" declline="352" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aec795a9ab2b98eb95af8e13688175fce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -10605,7 +10711,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="426" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="426" bodyend="461" declfile="HighMap/include/highmap/colorize.hpp" declline="336" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="476" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="476" bodyend="511" declfile="HighMap/include/highmap/colorize.hpp" declline="363" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a9acc22005e144b0e2355a58dfcc55a49" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -10753,7 +10859,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="463" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="463" bodyend="684" declfile="HighMap/include/highmap/colorize.hpp" declline="365" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="513" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="513" bodyend="734" declfile="HighMap/include/highmap/colorize.hpp" declline="392" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1add71495a25c10df4ab696a6662e741ce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -10822,7 +10928,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="686" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="686" bodyend="731" declfile="HighMap/include/highmap/colorize.hpp" declline="415" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="736" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="736" bodyend="781" declfile="HighMap/include/highmap/colorize.hpp" declline="442" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5fb3aceed8d4fd9bb613218bd224159b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -10880,7 +10986,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="733" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="733" bodyend="778" declfile="HighMap/include/highmap/colorize.hpp" declline="434" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="783" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="783" bodyend="828" declfile="HighMap/include/highmap/colorize.hpp" declline="461" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1af57ba0aebe498d0b79b91159d7e600b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -11023,7 +11129,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="780" column="7" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="780" bodyend="784" declfile="HighMap/include/highmap/colorize.hpp" declline="457" declcolumn="7"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="830" column="7" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="830" bodyend="834" declfile="HighMap/include/highmap/colorize.hpp" declline="484" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad5894053c042e2076fbbc7003bf69451" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11190,7 +11296,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="786" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="786" bodyend="848" declfile="HighMap/include/highmap/colorize.hpp" declline="479" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="836" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="836" bodyend="898" declfile="HighMap/include/highmap/colorize.hpp" declline="506" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aba3c0883b647456926804368b2a0728e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11272,7 +11378,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="850" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="850" bodyend="922" declfile="HighMap/include/highmap/colorize.hpp" declline="497" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="900" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="900" bodyend="972" declfile="HighMap/include/highmap/colorize.hpp" declline="524" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a31a770d3f3a00d8cf4dd8478b5a50a17" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11316,7 +11422,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="924" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="924" bodyend="948" declfile="HighMap/include/highmap/colorize.hpp" declline="509" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="974" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="974" bodyend="998" declfile="HighMap/include/highmap/colorize.hpp" declline="536" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5421f279cef2873c17b26c610a7fd87a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11386,7 +11492,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="950" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="950" bodyend="1041" declfile="HighMap/include/highmap/colorize.hpp" declline="527" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="1000" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="1000" bodyend="1091" declfile="HighMap/include/highmap/colorize.hpp" declline="554" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a54eb8ce4196d73517024dbe2af5af81b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>glm::vec3</type>
@@ -11430,7 +11536,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/color_adjust.cpp" line="34" column="11" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="34" bodyend="41" declfile="HighMap/include/highmap/colorize.hpp" declline="542" declcolumn="11"/>
+        <location file="HighMap/src/colorize/color_adjust.cpp" line="34" column="11" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="34" bodyend="41" declfile="HighMap/include/highmap/colorize.hpp" declline="569" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a473177c74de27a056808d861d35eb1f3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -11472,7 +11578,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/color_adjust.cpp" line="138" column="6" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="138" bodyend="159" declfile="HighMap/include/highmap/colorize.hpp" declline="554" declcolumn="6"/>
+        <location file="HighMap/src/colorize/color_adjust.cpp" line="138" column="6" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="138" bodyend="159" declfile="HighMap/include/highmap/colorize.hpp" declline="581" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa26e98751bbe16f0223c8c117a35ec6e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -11539,7 +11645,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/color_adjust.cpp" line="161" column="6" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="161" bodyend="183" declfile="HighMap/include/highmap/colorize.hpp" declline="570" declcolumn="6"/>
+        <location file="HighMap/src/colorize/color_adjust.cpp" line="161" column="6" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="161" bodyend="183" declfile="HighMap/include/highmap/colorize.hpp" declline="597" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a266ebf5aec193f5859cd1d2d12b3d8de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11649,7 +11755,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/terrain_texture.cpp" line="25" column="9" bodyfile="HighMap/src/colorize/terrain_texture.cpp" bodystart="25" bodyend="286" declfile="HighMap/include/highmap/colorize.hpp" declline="592" declcolumn="9"/>
+        <location file="HighMap/src/colorize/terrain_texture.cpp" line="25" column="9" bodyfile="HighMap/src/colorize/terrain_texture.cpp" bodystart="25" bodyend="286" declfile="HighMap/include/highmap/colorize.hpp" declline="619" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2f2ca726f4e41128135e6c77120c66d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; glm::vec3 &gt;</type>

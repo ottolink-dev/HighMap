@@ -21,6 +21,7 @@ var colorize_8hpp =
     [ "hmap::colorize", "namespacehmap.html#a829cc9b8788f9387bcfd7be724b86f14", null ],
     [ "hmap::colorize", "namespacehmap.html#ab80bd03a4b6659ec5f69873e0964edcf", null ],
     [ "hmap::colorize_bivariate", "namespacehmap.html#a0681ba921814f774569408374886c66c", null ],
+    [ "hmap::colorize_bivariate", "namespacehmap.html#a39ce8d207e91257de7e98f80acab544f", null ],
     [ "hmap::colorize_grayscale", "namespacehmap.html#aaea87a967078703a07be55bcc8a0e506", null ],
     [ "hmap::colorize_histogram", "namespacehmap.html#aec795a9ab2b98eb95af8e13688175fce", null ],
     [ "hmap::colorize_lic", "namespacehmap.html#a9acc22005e144b0e2355a58dfcc55a49", null ],

@@ -1,5 +1,6 @@
 var NAVTREEINDEX17 =
 {
+"namespacehmap_1_1log.html#ade28c3e96ca40d92596c8109f7240b92":[17,0,0,3,10],
 "namespacehmap_1_1log.html#aee4cc0c85345f25728f30b8bde71f90e":[17,0,0,3,12],
 "namespacehmap_1_1log.html#aee68e9f2996b30906a35591ba67b512e":[17,0,0,3,14],
 "namespacehmap_1_1log_1_1detail.html":[17,0,0,3,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX17 =
 "sparse__max__convolution_8cpp.html":[19,0,1,1,9,2],
 "species_8hpp.html":[19,0,1,0,0,20,0,3],
 "species_8hpp_source.html":[19,0,1,0,0,20,0,3],
-"spectral__equalizer_8cpp.html":[19,0,1,1,15,16],
-"stamping_8cpp.html":[19,0,1,1,2,7]
+"spectral__equalizer_8cpp.html":[19,0,1,1,15,16]
 };

@@ -903,6 +903,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ab80bd03a4b6659ec5f69873e0964edcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Colorize a scalar field into a <a class="el" href="classhmap_1_1Texture.html" title="A class to represent a multi-channel texture using planar hmap::Array storage.">Texture</a> using a custom colormap.  <br /></td></tr>
 <tr class="memitem:a0681ba921814f774569408374886c66c" id="r_a0681ba921814f774569408374886c66c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Texture.html">Texture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0681ba921814f774569408374886c66c">colorize_bivariate</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;a1, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;a2, const glm::vec2 range1, const glm::vec2 range2, const std::vector&lt; float &gt; &amp;positions1, const std::vector&lt; float &gt; &amp;positions2, const std::vector&lt; glm::vec3 &gt; &amp;colormap_colors1, const std::vector&lt; glm::vec3 &gt; &amp;colormap_colors2, <a class="el" href="#ad3b2ee0d951dd1116cc489ab96600c0f">MixMethod</a> method=<a class="el" href="#ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9">MM_SQRT_AVG</a>, bool reverse1=false, bool reverse2=false, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_noise1=nullptr, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_noise2=nullptr)</td></tr>
 <tr class="memdesc:a0681ba921814f774569408374886c66c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Colorize two scalar fields into a <a class="el" href="classhmap_1_1Texture.html" title="A class to represent a multi-channel texture using planar hmap::Array storage.">Texture</a> using two custom colormaps and a color mixing method.  <br /></td></tr>
+<tr class="memitem:a39ce8d207e91257de7e98f80acab544f" id="r_a39ce8d207e91257de7e98f80acab544f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Texture.html">Texture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39ce8d207e91257de7e98f80acab544f">colorize_bivariate</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;a1, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;a2, const glm::vec2 range1, const glm::vec2 range2, const <a class="el" href="classhmap_1_1Texture.html">Texture</a> &amp;colormap, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_noise1=nullptr, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_noise2=nullptr)</td></tr>
+<tr class="memdesc:a39ce8d207e91257de7e98f80acab544f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Colorizes two scalar fields using a 2D <a class="el" href="classhmap_1_1Texture.html" title="A class to represent a multi-channel texture using planar hmap::Array storage.">Texture</a> colormap.  <br /></td></tr>
 <tr class="memitem:aaea87a967078703a07be55bcc8a0e506" id="r_aaea87a967078703a07be55bcc8a0e506"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Texture.html">Texture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaea87a967078703a07be55bcc8a0e506">colorize_grayscale</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array)</td></tr>
 <tr class="memdesc:aaea87a967078703a07be55bcc8a0e506"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert an array to a grayscale image.  <br /></td></tr>
 <tr class="memitem:aec795a9ab2b98eb95af8e13688175fce" id="r_aec795a9ab2b98eb95af8e13688175fce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Texture.html">Texture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec795a9ab2b98eb95af8e13688175fce">colorize_histogram</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array)</td></tr>
@@ -9347,14 +9349,14 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="ttc" id="aclasshmap_1_1Array_html_a6059ab180f26a5580f6b271b78836ce4"><div class="ttname"><a href="classhmap_1_1Array.html#a6059ab180f26a5580f6b271b78836ce4">hmap::Array::to_png_grayscale</a></div><div class="ttdeci">void to_png_grayscale(const std::string &amp;fname, int depth=0, float vmin=0.f, float vmax=0.f) const</div><div class="ttdoc">Export the array as a grayscale PNG image file with specified bit depth.</div><div class="ttdef"><b>Definition</b> io.cpp:146</div></div>
 <div class="ttc" id="aclasshmap_1_1Texture_html_a8459decef6432076cc6f307d8719f012"><div class="ttname"><a href="classhmap_1_1Texture.html#a8459decef6432076cc6f307d8719f012">hmap::Texture::to_png</a></div><div class="ttdeci">void to_png(const std::string &amp;fname, int depth=CV_8U) const</div><div class="ttdoc">Saves the Texture as an image file (e.g. PNG).</div><div class="ttdef"><b>Definition</b> texture.cpp:256</div></div>
 <div class="ttc" id="anamespacehmap_html_ad3b2ee0d951dd1116cc489ab96600c0fadb442265791dc4c41e19aa2d350bd15d"><div class="ttname"><a href="#ad3b2ee0d951dd1116cc489ab96600c0fadb442265791dc4c41e19aa2d350bd15d">hmap::MM_LINEAR</a></div><div class="ttdeci">@ MM_LINEAR</div><div class="ttdoc">Linear RGB mixing.</div><div class="ttdef"><b>Definition</b> colorize.hpp:45</div></div>
-<div class="ttc" id="anamespacehmap_html_ad5894053c042e2076fbbc7003bf69451"><div class="ttname"><a href="#ad5894053c042e2076fbbc7003bf69451">hmap::mix</a></div><div class="ttdeci">Texture mix(const Texture &amp;tex1, const Texture &amp;tex2, MixMethod method=MM_SQRT_AVG)</div><div class="ttdoc">Mix two textures into an output texture.</div><div class="ttdef"><b>Definition</b> colorize.cpp:786</div></div>
-<div class="ttc" id="anamespacehmap_html_af57ba0aebe498d0b79b91159d7e600b5"><div class="ttname"><a href="#af57ba0aebe498d0b79b91159d7e600b5">hmap::luminance</a></div><div class="ttdeci">Array luminance(const Texture &amp;tex)</div><div class="ttdoc">Compute luminance from a Texture.</div><div class="ttdef"><b>Definition</b> colorize.cpp:780</div></div>
+<div class="ttc" id="anamespacehmap_html_ad5894053c042e2076fbbc7003bf69451"><div class="ttname"><a href="#ad5894053c042e2076fbbc7003bf69451">hmap::mix</a></div><div class="ttdeci">Texture mix(const Texture &amp;tex1, const Texture &amp;tex2, MixMethod method=MM_SQRT_AVG)</div><div class="ttdoc">Mix two textures into an output texture.</div><div class="ttdef"><b>Definition</b> colorize.cpp:836</div></div>
+<div class="ttc" id="anamespacehmap_html_af57ba0aebe498d0b79b91159d7e600b5"><div class="ttname"><a href="#af57ba0aebe498d0b79b91159d7e600b5">hmap::luminance</a></div><div class="ttdeci">Array luminance(const Texture &amp;tex)</div><div class="ttdoc">Compute luminance from a Texture.</div><div class="ttdef"><b>Definition</b> colorize.cpp:830</div></div>
 </div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="test__texture_8cpp.html">tests/src/test_texture.cpp</a> (TextureColorize.CustomColormapAndOperations) </dd></dl>
 
 </div>
 </div>
 <a id="a0681ba921814f774569408374886c66c" name="a0681ba921814f774569408374886c66c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0681ba921814f774569408374886c66c">&#9670;&#160;</a></span>colorize_bivariate()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0681ba921814f774569408374886c66c">&#9670;&#160;</a></span>colorize_bivariate() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -9455,6 +9457,68 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <img src="ex_colorize_bivariate1.png" alt=""/>
 </div>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="test__texture_8cpp.html">tests/src/test_texture.cpp</a> </dd></dl>
+
+</div>
+</div>
+<a id="a39ce8d207e91257de7e98f80acab544f" name="a39ce8d207e91257de7e98f80acab544f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39ce8d207e91257de7e98f80acab544f">&#9670;&#160;</a></span>colorize_bivariate() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Texture.html">Texture</a> hmap::colorize_bivariate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>a1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>a2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec2</td>          <td class="paramname"><span class="paramname"><em>range1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec2</td>          <td class="paramname"><span class="paramname"><em>range2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Texture.html">Texture</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>colormap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_noise1</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_noise2</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Colorizes two scalar fields using a 2D <a class="el" href="classhmap_1_1Texture.html" title="A class to represent a multi-channel texture using planar hmap::Array storage.">Texture</a> colormap. </p>
+<p>Each scalar field is independently normalized using its corresponding range and clamped to [0, 1]. The normalized values of <span class="tt">a1</span> and <span class="tt">a2</span> are used as <span class="tt">(u, v)</span> coordinates to sample the input <span class="tt">colormap</span> texture via bilinear interpolation.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a1</td><td>First input scalar field (defines <span class="tt">u</span> coordinate). </td></tr>
+    <tr><td class="paramname">a2</td><td>Second input scalar field (defines <span class="tt">v</span> coordinate). </td></tr>
+    <tr><td class="paramname">range1</td><td>Lower and upper bounds for normalization of the first field. </td></tr>
+    <tr><td class="paramname">range2</td><td>Lower and upper bounds for normalization of the second field. </td></tr>
+    <tr><td class="paramname">colormap</td><td>2D <a class="el" href="classhmap_1_1Texture.html" title="A class to represent a multi-channel texture using planar hmap::Array storage.">Texture</a> used as a bivariate colormap. </td></tr>
+    <tr><td class="paramname">p_noise1</td><td>Optional noise added to the first scalar field before normalization. </td></tr>
+    <tr><td class="paramname">p_noise2</td><td>Optional noise added to the second scalar field before normalization. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Colorized <a class="el" href="classhmap_1_1Texture.html" title="A class to represent a multi-channel texture using planar hmap::Array storage.">Texture</a> sampled from <span class="tt">colormap</span>. </dd></dl>
 
 </div>
 </div>
@@ -9641,7 +9705,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">  <a class="code hl_class" href="classhmap_1_1Texture.html">hmap::Texture</a> col3 = <a class="code hl_function" href="#add71495a25c10df4ab696a6662e741ce">hmap::colorize_slope_height_heatmap</a>(z, <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced">hmap::Cmap::JET</a>);</div>
 <div class="line">  col3.<a class="code hl_function" href="classhmap_1_1Texture.html#a8459decef6432076cc6f307d8719f012">to_png</a>(<span class="stringliteral">&quot;ex_colorize_slope_height_heatmap.png&quot;</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_add71495a25c10df4ab696a6662e741ce"><div class="ttname"><a href="#add71495a25c10df4ab696a6662e741ce">hmap::colorize_slope_height_heatmap</a></div><div class="ttdeci">Texture colorize_slope_height_heatmap(const Array &amp;array, int cmap)</div><div class="ttdoc">Colorizes a slope height heatmap based on the gradient norms of a given array.</div><div class="ttdef"><b>Definition</b> colorize.cpp:686</div></div>
+<div class="ttc" id="anamespacehmap_html_add71495a25c10df4ab696a6662e741ce"><div class="ttname"><a href="#add71495a25c10df4ab696a6662e741ce">hmap::colorize_slope_height_heatmap</a></div><div class="ttdeci">Texture colorize_slope_height_heatmap(const Array &amp;array, int cmap)</div><div class="ttdoc">Colorizes a slope height heatmap based on the gradient norms of a given array.</div><div class="ttdef"><b>Definition</b> colorize.cpp:736</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_colorize_slope_height_heatmap.png" alt=""/>
 </div>
@@ -9689,7 +9753,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">  <a class="code hl_class" href="classhmap_1_1Texture.html">hmap::Texture</a> col3 = <a class="code hl_function" href="#a5fb3aceed8d4fd9bb613218bd224159b">hmap::colorize_vec2</a>(x, y);</div>
 <div class="line">  col3.<a class="code hl_function" href="classhmap_1_1Texture.html#a8459decef6432076cc6f307d8719f012">to_png</a>(<span class="stringliteral">&quot;ex_colorize_vec2.png&quot;</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a5fb3aceed8d4fd9bb613218bd224159b"><div class="ttname"><a href="#a5fb3aceed8d4fd9bb613218bd224159b">hmap::colorize_vec2</a></div><div class="ttdeci">Texture colorize_vec2(const Array &amp;array1, const Array &amp;array2)</div><div class="ttdoc">Combine two arrays into a colored image.</div><div class="ttdef"><b>Definition</b> colorize.cpp:733</div></div>
+<div class="ttc" id="anamespacehmap_html_a5fb3aceed8d4fd9bb613218bd224159b"><div class="ttname"><a href="#a5fb3aceed8d4fd9bb613218bd224159b">hmap::colorize_vec2</a></div><div class="ttdeci">Texture colorize_vec2(const Array &amp;array1, const Array &amp;array2)</div><div class="ttdoc">Combine two arrays into a colored image.</div><div class="ttdef"><b>Definition</b> colorize.cpp:783</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_colorize_vec2.png" alt=""/>
 </div>

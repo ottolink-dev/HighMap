@@ -1,5 +1,6 @@
 var NAVTREEINDEX19 =
 {
+"structhmap_1_1ForestScaleSampler.html#aeb6d11068365974b8ef3fcf2623a7def":[17,0,0,114,0],
 "structhmap_1_1ForestScaleSampler.html#aeb6d11068365974b8ef3fcf2623a7def":[18,0,0,112,0],
 "structhmap_1_1ForestSeedingOptions.html":[17,0,0,116],
 "structhmap_1_1ForestSeedingOptions.html":[18,0,0,114],
@@ -248,6 +249,5 @@ var NAVTREEINDEX19 =
 "structhmap_1_1RadixHeap.html":[17,0,0,79],
 "structhmap_1_1RadixHeap.html":[18,0,0,77],
 "structhmap_1_1RadixHeap.html#a2a48e1c5aa4fbbf9a37952a54610e3b4":[17,0,0,79,8],
-"structhmap_1_1RadixHeap.html#a2a48e1c5aa4fbbf9a37952a54610e3b4":[18,0,0,77,8],
-"structhmap_1_1RadixHeap.html#a408c680acfa418c64dc5318d53d1d949":[17,0,0,79,0]
+"structhmap_1_1RadixHeap.html#a2a48e1c5aa4fbbf9a37952a54610e3b4":[18,0,0,77,8]
 };

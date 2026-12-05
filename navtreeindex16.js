@@ -1,5 +1,6 @@
 var NAVTREEINDEX16 =
 {
+"namespacehmap_1_1gpu.html#a3ce50c0ae884fda9291545ca40ab36c1":[17,0,0,0,36],
 "namespacehmap_1_1gpu.html#a3faa3e769849fbcc7784d130c05f99a2":[17,0,0,0,33],
 "namespacehmap_1_1gpu.html#a4078e5f2ad3a01d6aa282011662a3b5d":[17,0,0,0,80],
 "namespacehmap_1_1gpu.html#a435a38880a6bcabfb8991d5834a0f786":[17,0,0,0,66],
@@ -248,6 +249,5 @@ var NAVTREEINDEX16 =
 "namespacehmap_1_1log.html#abb9cea51f3d394b99164dcde64377d5a":[17,0,0,3,17],
 "namespacehmap_1_1log.html#ac1f788088d44cb9a96d647f3f2ff1d7b":[17,0,0,3,9],
 "namespacehmap_1_1log.html#ac29d830f735240af262dff98a4821bdb":[17,0,0,3,15],
-"namespacehmap_1_1log.html#ad7b9788c1dd51443be90a32e894b24b7":[17,0,0,3,8],
-"namespacehmap_1_1log.html#ade28c3e96ca40d92596c8109f7240b92":[17,0,0,3,10]
+"namespacehmap_1_1log.html#ad7b9788c1dd51443be90a32e894b24b7":[17,0,0,3,8]
 };

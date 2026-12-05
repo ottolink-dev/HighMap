@@ -1,5 +1,6 @@
 var NAVTREEINDEX18 =
 {
+"stamping_8cpp.html":[19,0,1,1,2,7],
 "statistics_8cpp.html":[19,0,1,1,38,3],
 "statistics_8hpp.html":[19,0,1,0,0,57],
 "statistics_8hpp_source.html":[19,0,1,0,0,57],
@@ -248,6 +249,5 @@ var NAVTREEINDEX18 =
 "structhmap_1_1ForestScaleSampler.html#ad4f8dd5bb78fd7cd1013c61a13cc8f04":[17,0,0,114,2],
 "structhmap_1_1ForestScaleSampler.html#ad4f8dd5bb78fd7cd1013c61a13cc8f04":[18,0,0,112,2],
 "structhmap_1_1ForestScaleSampler.html#ae74f404036eca9f6613ab9b148a4661a":[17,0,0,114,1],
-"structhmap_1_1ForestScaleSampler.html#ae74f404036eca9f6613ab9b148a4661a":[18,0,0,112,1],
-"structhmap_1_1ForestScaleSampler.html#aeb6d11068365974b8ef3fcf2623a7def":[17,0,0,114,0]
+"structhmap_1_1ForestScaleSampler.html#ae74f404036eca9f6613ab9b148a4661a":[18,0,0,112,1]
 };
