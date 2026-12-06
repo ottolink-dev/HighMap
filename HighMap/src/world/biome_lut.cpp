@@ -319,6 +319,191 @@ BiomeField BiomeLUT::bake_delaunay(const std::vector<const Array *> &fields,
     }
   }
 
+  // --- Triangulate, seed ~10%, and propagate soft weights on rank 0
+
+  const size_t                    n_biomes = this->entries_.size();
+  std::vector<std::vector<float>> vertex_weights(
+      n_pts,
+      std::vector<float>(n_biomes, 0.0f));
+
+  if (comm.rank() == 0)
+  {
+    std::vector<bool> assigned(n_pts, false);
+
+    std::vector<glm::vec3> xyz(n_pts);
+    for (size_t i = 0; i < n_pts; ++i)
+      xyz[i] = {pts[i].x, pts[i].y, 0.0f};
+
+    TerrainTriMesh mesh(xyz);
+    mesh.compute_neighbors();
+    const auto &adj = mesh.get_neighbors().adjacency;
+
+    // select seed control points deterministically
+    const float  clamped_ratio = std::clamp(seed_ratio, 0.0f, 1.0f);
+    const float  clamped_seed_proba = std::clamp(seed_random_proba, 0.0f, 1.0f);
+    const float  clamped_prop_proba = std::clamp(propagate_random_proba,
+                                                0.0f,
+                                                1.0f);
+    const size_t n_seed = std::max<size_t>(
+        1,
+        static_cast<size_t>(std::round(clamped_ratio * n_pts)));
+
+    std::vector<size_t> indices(n_pts);
+    std::iota(indices.begin(), indices.end(), 0);
+    std::mt19937                          rng(seed);
+    std::uniform_real_distribution<float> dist_unit(0.0f, 1.0f);
+    std::shuffle(indices.begin(), indices.end(), rng);
+
+    auto pick_biased_biome = [&](size_t vertex_idx) -> int
+    {
+      const std::vector<float> w = this->weights(point_features[vertex_idx],
+                                                 temperature);
+      std::discrete_distribution<size_t> dist_biome(w.begin(), w.end());
+      return static_cast<int>(dist_biome(rng));
+    };
+
+    for (size_t s = 0; s < n_seed; ++s)
+    {
+      const size_t idx = indices[s];
+      if (dist_unit(rng) < clamped_seed_proba)
+      {
+        const int b = pick_biased_biome(idx);
+        vertex_weights[idx][b] = 1.0f;
+      }
+      else
+      {
+        vertex_weights[idx] = this->weights(point_features[idx], temperature);
+      }
+      assigned[idx] = true;
+    }
+
+    // iterative synchronous propagation of soft weights along Delaunay edges
+    int iter = 0;
+
+    while (max_iterations <= 0 || iter < max_iterations)
+    {
+      std::vector<std::vector<float>> next_weights = vertex_weights;
+      std::vector<bool>               next_assigned = assigned;
+      bool                            changed = false;
+
+      for (size_t v = 0; v < n_pts; ++v)
+      {
+        if (assigned[v]) continue;
+
+        std::vector<float> w_accum(n_biomes, 0.0f);
+        float              inv_dist_sum = 0.0f;
+        bool               has_assigned_neighbor = false;
+
+        for (const auto &nb : adj[v])
+        {
+          if (assigned[nb.index])
+          {
+            has_assigned_neighbor = true;
+            const float inv_d = 1.0f / std::max(nb.distance2d, 1e-6f);
+            inv_dist_sum += inv_d;
+
+            for (size_t b = 0; b < n_biomes; ++b)
+              w_accum[b] += inv_d * vertex_weights[nb.index][b];
+          }
+        }
+
+        if (has_assigned_neighbor)
+        {
+          if (inv_dist_sum > 0.0f)
+          {
+            for (size_t b = 0; b < n_biomes; ++b)
+              w_accum[b] /= inv_dist_sum;
+          }
+
+          int   best_biome = 0;
+          float best_score = -1.0f;
+          for (size_t b = 0; b < n_biomes; ++b)
+          {
+            if (w_accum[b] > best_score)
+            {
+              best_score = w_accum[b];
+              best_biome = static_cast<int>(b);
+            }
+          }
+
+          // scale random picking probability by normalized distance to the
+          // best-fit biome centroid (less randomness when close to centroid)
+          float       dist_sq = 0.0f;
+          const auto &centroid = this->entries_[best_biome].centroid;
+
+          for (size_t d = 0; d < this->dim_; ++d)
+          {
+            const float c = std::clamp(point_features[v][d], 0.0f, 1.0f);
+            const float diff = c - centroid[d];
+            dist_sq += diff * diff;
+          }
+
+          const float norm_dist = std::sqrt(dist_sq /
+                                            static_cast<float>(this->dim_));
+          const float scaled_proba = clamped_prop_proba * norm_dist;
+
+          if (dist_unit(rng) < scaled_proba)
+          {
+            const int b = pick_biased_biome(v);
+            std::fill(next_weights[v].begin(), next_weights[v].end(), 0.0f);
+            next_weights[v][b] = 1.0f;
+          }
+          else
+          {
+            next_weights[v] = std::move(w_accum);
+          }
+
+          next_assigned[v] = true;
+          changed = true;
+        }
+      }
+
+      vertex_weights.swap(next_weights);
+      assigned.swap(next_assigned);
+      if (!changed) break;
+      ++iter;
+    }
+
+    // Laplacian smoothing of soft weights on the Delaunay mesh
+    const int   smooth_iters = 2;
+    const float smooth_alpha = 0.5f;
+
+    for (int s = 0; s < smooth_iters; ++s)
+    {
+      std::vector<std::vector<float>> next_weights = vertex_weights;
+
+      for (size_t v = 0; v < n_pts; ++v)
+      {
+        if (adj[v].empty()) continue;
+
+        std::vector<float> avg(n_biomes, 0.0f);
+        for (const auto &nb : adj[v])
+          for (size_t b = 0; b < n_biomes; ++b)
+            avg[b] += vertex_weights[nb.index][b];
+
+        const float inv_deg = 1.0f / static_cast<float>(adj[v].size());
+        for (size_t b = 0; b < n_biomes; ++b)
+          next_weights[v][b] = (1.0f - smooth_alpha) * vertex_weights[v][b] +
+                               smooth_alpha * (avg[b] * inv_deg);
+      }
+
+      vertex_weights.swap(next_weights);
+    }
+  }
+
+  // broadcast vertex_weights from rank 0
+  if (!is_single)
+  {
+    for (size_t i = 0; i < n_pts; ++i)
+      for (size_t b = 0; b < n_biomes; ++b)
+      {
+        const float local_w = (comm.rank() == 0) ? vertex_weights[i][b] : 0.0f;
+        vertex_weights[i][b] = comm.all_reduce(local_w, ReduceOp::Sum);
+      }
+  }
+
+  // --- Rasterize propagated soft weights onto this tile BiomeField
+
   // --- Triangulate, seed ~10%, and propagate on rank 0
 
   std::vector<int> vertex_biomes(n_pts, 0);
@@ -451,8 +636,6 @@ BiomeField BiomeLUT::bake_delaunay(const std::vector<const Array *> &fields,
   // --- Rasterize propagated biomes onto this tile's BiomeField using KDTree
   //     and softmax weights
 
-  const size_t n_biomes = this->entries_.size();
-
   for (size_t k = 0; k < n_biomes; ++k)
   {
     for (const auto &[name, _] : this->entries_[k].biome.colors)
@@ -464,54 +647,20 @@ BiomeField BiomeLUT::bake_delaunay(const std::vector<const Array *> &fields,
         out.scalars.emplace(name, Array(shape, 0.0f));
   }
 
-  KDTree       tree(cloud);
-  const size_t k_neighbors = std::min<size_t>(8, n_pts);
-  const float  inv_temp = std::sqrt(static_cast<float>(n_pts)) /
-                         std::max(temperature, 1e-6f);
-  std::vector<Array> w_maps(n_biomes, Array(shape, 0.0f));
+  std::vector<glm::vec3> raster_xyz(n_pts);
+  for (size_t i = 0; i < n_pts; ++i)
+    raster_xyz[i] = {pts[i].x, pts[i].y, 0.0f};
 
-#pragma omp parallel for
-  for (int j = 0; j < shape.y; ++j)
+  TerrainTriMesh     raster_mesh(raster_xyz);
+  std::vector<Array> w_maps(n_biomes);
+
+  for (size_t b = 0; b < n_biomes; ++b)
   {
-    const float v = tile_bbox.min.y + (static_cast<float>(j) + 0.5f) /
-                                          static_cast<float>(shape.y) *
-                                          (tile_bbox.max.y - tile_bbox.min.y);
+    std::vector<float> vals(n_pts);
+    for (size_t i = 0; i < n_pts; ++i)
+      vals[i] = vertex_weights[i][b];
 
-    std::vector<size_t> nb_indices;
-    std::vector<float>  nb_dists;
-    std::vector<float>  local_w(k_neighbors, 0.0f);
-
-    for (int i = 0; i < shape.x; ++i)
-    {
-      const float u = tile_bbox.min.x + (static_cast<float>(i) + 0.5f) /
-                                            static_cast<float>(shape.x) *
-                                            (tile_bbox.max.x - tile_bbox.min.x);
-
-      tree.neighbor_search(u, v, k_neighbors, nb_indices, nb_dists);
-
-      float min_d = std::numeric_limits<float>::max();
-      for (size_t n = 0; n < nb_dists.size(); ++n)
-      {
-        nb_dists[n] = std::sqrt(nb_dists[n]);
-        min_d = std::min(min_d, nb_dists[n]);
-      }
-
-      float w_sum = 0.0f;
-      for (size_t n = 0; n < nb_dists.size(); ++n)
-      {
-        local_w[n] = std::exp(-(nb_dists[n] - min_d) * inv_temp);
-        w_sum += local_w[n];
-      }
-
-      const float inv_sum = (w_sum > 0.0f) ? (1.0f / w_sum) : 0.0f;
-
-      for (size_t n = 0; n < nb_indices.size(); ++n)
-      {
-        const int b = vertex_biomes[nb_indices[n]];
-        if (b >= 0 && static_cast<size_t>(b) < n_biomes)
-          w_maps[b](i, j) += local_w[n] * inv_sum;
-      }
-    }
+    w_maps[b] = raster_mesh.to_array(shape, vals, tile_bbox);
   }
 
   for (auto &[name, tex] : out.colors)
