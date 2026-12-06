@@ -90,34 +90,36 @@ public:
   /**
    * @brief Bakes all named biome colors and scalars into a BiomeField using
    * Delaunay triangulation, partial seeding, and neighbor propagation.
-   * @param  fields               Input arrays (size must match dim(), all same
-   *                              shape).
-   * @param  control_points_count Number of Delaunay control points.
-   * @param  seed                 Random seed for control points and seeding.
-   * @param  seed_ratio           Fraction of control points initially seeded
-   *                              (default 0.1f).
-   * @param  max_iterations       Maximum propagation iterations (0 = until
-   *                              convergence).
-   * @param  seed_random_proba    Probability in [0, 1] of picking a random
-   *                              biome during seeding (default 0.0f).
+   * @param  fields                 Input arrays (size must match dim(), all
+   *                                same shape).
+   * @param  control_points_count   Number of Delaunay control points.
+   * @param  seed                   Random seed for control points and seeding.
+   * @param  seed_ratio             Fraction of control points initially seeded
+   *                                (default 0.1f).
+   * @param  max_iterations         Maximum propagation iterations (0 = until
+   *                                convergence).
+   * @param  seed_random_proba      Probability in [0, 1] of picking a random
+   *                                biome during seeding (default 0.0f).
    * @param  propagate_random_proba Probability in [0, 1] of picking a random
    *                                biome during neighbor propagation (default
    *                                0.0f).
-   * @param  region               UV tile region for tiled/distributed execution.
-   * @param  p_comm               Optional communicator for distributed execution.
-   * @return                      Baked BiomeField with spatially propagated
-   *                              Textures and Arrays.
+   * @param  region                 UV tile region for tiled/distributed
+   *                                execution.
+   * @param  p_comm                 Optional communicator for distributed
+   *                                execution.
+   * @return                        Baked BiomeField with spatially propagated
+   *                                Textures and Arrays.
    */
   BiomeField bake_delaunay(const std::vector<const Array *> &fields,
-                           int                               control_points_count,
-                           std::uint32_t                     seed,
-                           float                             seed_ratio = 0.1f,
-                           int                               max_iterations = 0,
-                           float                             seed_random_proba = 0.0f,
-                           float                             propagate_random_proba = 0.0f,
-                           float                             temperature = 0.1f,
-                           const UvTile                     &region = UvTile::unit(),
-                           ICommunicator                    *p_comm = nullptr) const;
+                           int            control_points_count,
+                           std::uint32_t  seed,
+                           float          seed_ratio = 0.1f,
+                           int            max_iterations = 0,
+                           float          seed_random_proba = 0.0f,
+                           float          propagate_random_proba = 0.0f,
+                           float          temperature = 0.1f,
+                           const UvTile  &region = UvTile::unit(),
+                           ICommunicator *p_comm = nullptr) const;
 
   /**
    * @brief Convenience overload for baking a 2D BiomeLUT with Delaunay seeding
