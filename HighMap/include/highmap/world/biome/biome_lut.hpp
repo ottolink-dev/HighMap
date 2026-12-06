@@ -15,8 +15,8 @@
 
 #include "highmap/array.hpp"
 #include "highmap/spatial/uv_tile.hpp"
-#include "highmap/world/biome.hpp"
-#include "highmap/world/biome_field.hpp"
+#include "highmap/world/biome/biome.hpp"
+#include "highmap/world/biome/biome_field.hpp"
 
 namespace hmap
 {
