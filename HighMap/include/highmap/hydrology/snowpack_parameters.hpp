@@ -4,10 +4,7 @@
 
 /**
  * @file snowpack_parameters.hpp
- * @brief Parameters of the multiresolution snowpack solver.
- *
- * This header is dependency-free on purpose: it is shared by the public API
- * (hmap::snowpack) and by the solver core.
+ * @brief Parameters of the multiresolution snowpack solver (hmap::snowpack).
  */
 #pragma once
 
