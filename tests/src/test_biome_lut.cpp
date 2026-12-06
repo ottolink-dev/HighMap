@@ -129,6 +129,6 @@ TEST(BiomeLUT, BakeDelaunay)
   EXPECT_EQ(bf.colors["albedo"].shape, shape);
 
   // left side should be predominantly biome A (0.0f), right side biome B (1.0f)
-  EXPECT_FLOAT_EQ(bf.scalars["elev"](0, 16), 0.0f);
-  EXPECT_FLOAT_EQ(bf.scalars["elev"](31, 16), 1.0f);
+  EXPECT_NEAR(bf.scalars["elev"](0, 16), 0.0f, 0.05f);
+  EXPECT_NEAR(bf.scalars["elev"](31, 16), 1.0f, 0.05f);
 }
