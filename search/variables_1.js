@@ -1,7 +1,7 @@
 var searchData=
 [
   ['b_0',['b',['../structhmap_1_1TerrainTriMesh_1_1Triangle.html#ae9aad7a87fbe77a3736ca6f891443bb3',1,'hmap::TerrainTriMesh::Triangle']]],
-  ['base_1',['base',['../classhmap_1_1GenericFractalFunction.html#a35d80bb49712ecbc404a03d6595b695b',1,'hmap::GenericFractalFunction']]],
+  ['base_1',['base',['../structhmap_1_1TerrainTextureParams.html#a1e03202bc2116c1e4263c217063c691f',1,'hmap::TerrainTextureParams::base'],['../classhmap_1_1GenericFractalFunction.html#a35d80bb49712ecbc404a03d6595b695b',1,'hmap::GenericFractalFunction::base'],['../structhmap_1_1BiomeColors.html#a36d5e6e13f7c2c9c8a644a774a9334a4',1,'hmap::BiomeColors::base'],['../structhmap_1_1BiomeFieldColors.html#a140583e033d35ddba08220036d9a0287',1,'hmap::BiomeFieldColors::base']]],
   ['base_5fres_2',['base_res',['../structhmap_1_1MiseParams.html#a7999062c11a53ef1d5471784aac00801',1,'hmap::MiseParams']]],
   ['bbox_3',['bbox',['../structhmap_1_1PoiGenerationOptions.html#a8707c8878629d5b15773374a76ced6c1',1,'hmap::PoiGenerationOptions::bbox'],['../classhmap_1_1QuadSurfaceFunction.html#af157f1a6f5654242a780c1876b133298',1,'hmap::QuadSurfaceFunction::bbox'],['../structhmap_1_1BVH2D_1_1Node.html#ad990be469f8e6654bdf8e175e2e479a0',1,'hmap::BVH2D::Node::bbox'],['../structhmap_1_1ScatterSeedingOptions.html#af01f5113d6c658e21a0a3a5978c2e329',1,'hmap::ScatterSeedingOptions::bbox'],['../structhmap_1_1ForestScaleSampler.html#a380e42bbc9c1cde916ee1a8cc5b9ecbb',1,'hmap::ForestScaleSampler::bbox'],['../structhmap_1_1ForestSeedingOptions.html#abf1652f1c022ef02d031c72d75098206',1,'hmap::ForestSeedingOptions::bbox'],['../structhmap_1_1RockSeedingOptions.html#a6c9979a463481e58a87d526fab3c6ce9',1,'hmap::RockSeedingOptions::bbox'],['../structhmap_1_1RockSimulationOptions.html#a2df131fbec54ec2c80ec2e6be6b582e0',1,'hmap::RockSimulationOptions::bbox']]],
   ['bbox_5fdx_4',['bbox_dx',['../structhmap_1_1ForestScaleSampler.html#a5b52199da1105ede4c35127216826394',1,'hmap::ForestScaleSampler']]],
@@ -12,9 +12,10 @@ var searchData=
   ['bias_5fcos_9',['bias_cos',['../classhmap_1_1FbmSlopeFunction.html#a1cda80f0872df861eed67d8e129308cd',1,'hmap::FbmSlopeFunction']]],
   ['bias_5fsin_10',['bias_sin',['../classhmap_1_1FbmSlopeFunction.html#aafa73fd45e67f66facaa42c3fe5b66f4',1,'hmap::FbmSlopeFunction']]],
   ['bias_5fstrength_11',['bias_strength',['../classhmap_1_1FbmSlopeFunction.html#a7834179863d11ed69457ec12264eacef',1,'hmap::FbmSlopeFunction']]],
-  ['bnext_12',['bnext',['../structhmap_1_1FlowGraph.html#ad4fd881bf1fea60b8e56e3184d58a5b7',1,'hmap::FlowGraph']]],
-  ['border_5fmargin_13',['border_margin',['../structhmap_1_1PoiGenerationOptions.html#a020d35a64ca1d7e39a196a75d9ed7a63',1,'hmap::PoiGenerationOptions']]],
-  ['bucket_14',['bucket',['../structhmap_1_1RadixHeap.html#a4623a51ca639b9b65a58060522d27e55',1,'hmap::RadixHeap']]],
-  ['bx_15',['bx',['../structhmap_1_1AffineTransform2D.html#a4fd538c2ae9fdff12a0090197210d4ca',1,'hmap::AffineTransform2D']]],
-  ['by_16',['by',['../structhmap_1_1AffineTransform2D.html#aec52985aaf0423c3b2b0224ad7f6b210',1,'hmap::AffineTransform2D']]]
+  ['biome_12',['biome',['../structhmap_1_1BiomeLUTEntry.html#a7b95178bf2b24a64a44877e25d2ec35c',1,'hmap::BiomeLUTEntry']]],
+  ['bnext_13',['bnext',['../structhmap_1_1FlowGraph.html#ad4fd881bf1fea60b8e56e3184d58a5b7',1,'hmap::FlowGraph']]],
+  ['border_5fmargin_14',['border_margin',['../structhmap_1_1PoiGenerationOptions.html#a020d35a64ca1d7e39a196a75d9ed7a63',1,'hmap::PoiGenerationOptions']]],
+  ['bucket_15',['bucket',['../structhmap_1_1RadixHeap.html#a4623a51ca639b9b65a58060522d27e55',1,'hmap::RadixHeap']]],
+  ['bx_16',['bx',['../structhmap_1_1AffineTransform2D.html#a4fd538c2ae9fdff12a0090197210d4ca',1,'hmap::AffineTransform2D']]],
+  ['by_17',['by',['../structhmap_1_1AffineTransform2D.html#aec52985aaf0423c3b2b0224ad7f6b210',1,'hmap::AffineTransform2D']]]
 ];

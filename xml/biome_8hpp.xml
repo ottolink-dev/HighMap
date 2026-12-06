@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="biome_8hpp" kind="file" language="C++">
+    <compoundname>biome.hpp</compoundname>
+    <innerclass refid="structhmap_1_1BiomeColors" prot="public">hmap::BiomeColors</innerclass>
+    <innerclass refid="structhmap_1_1Biome" prot="public">hmap::Biome</innerclass>
+    <innernamespace refid="namespacehmap">hmap</innernamespace>
+    <briefdescription>
+<para>Biome data structure for describing terrain biome properties. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="copyright"><para>Copyright (c) 2026 Otto Link. </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*<sp/>Copyright<sp/>(c)<sp/>2026<sp/>Otto<sp/>Link.<sp/>Distributed<sp/>under<sp/>the<sp/>terms<sp/>of<sp/>the<sp/>GNU<sp/>General</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/><sp/><sp/>Public<sp/>License.<sp/>The<sp/>full<sp/>license<sp/>is<sp/>in<sp/>the<sp/>file<sp/>LICENSE,<sp/>distributed<sp/>with</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/><sp/><sp/>this<sp/>software.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;glm/vec3.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;unordered_map&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacehmap" kindref="compound">hmap</ref></highlight></codeline>
+<codeline lineno="20"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="structhmap_1_1BiomeColors" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structhmap_1_1BiomeColors" kindref="compound">BiomeColors</ref></highlight></codeline>
+<codeline lineno="27"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="28" refid="structhmap_1_1BiomeColors_1a36d5e6e13f7c2c9c8a644a774a9334a4" refkind="member"><highlight class="normal"><sp/><sp/>glm::vec3<sp/><ref refid="structhmap_1_1BiomeColors_1a36d5e6e13f7c2c9c8a644a774a9334a4" kindref="member">base</ref><sp/>=<sp/>{0.25f,<sp/>0.45f,<sp/>0.15f};</highlight></codeline>
+<codeline lineno="29" refid="structhmap_1_1BiomeColors_1a981d9c355c14dbc639b0ca2d03058ce6" refkind="member"><highlight class="normal"><sp/><sp/>glm::vec3<sp/><ref refid="structhmap_1_1BiomeColors_1a981d9c355c14dbc639b0ca2d03058ce6" kindref="member">dry</ref><sp/>=<sp/>{0.55f,<sp/>0.50f,<sp/>0.25f};</highlight></codeline>
+<codeline lineno="30" refid="structhmap_1_1BiomeColors_1a7075d89f7612c82227eeb69415175e93" refkind="member"><highlight class="normal"><sp/><sp/>glm::vec3<sp/><ref refid="structhmap_1_1BiomeColors_1a7075d89f7612c82227eeb69415175e93" kindref="member">subsoil</ref><sp/>=<sp/>{0.35f,<sp/>0.25f,<sp/>0.15f};</highlight></codeline>
+<codeline lineno="31" refid="structhmap_1_1BiomeColors_1a5537d0e10c061b8a27ab84bafa1ddb7d" refkind="member"><highlight class="normal"><sp/><sp/>glm::vec3<sp/><ref refid="structhmap_1_1BiomeColors_1a5537d0e10c061b8a27ab84bafa1ddb7d" kindref="member">sediment</ref><sp/>=<sp/>{0.65f,<sp/>0.60f,<sp/>0.45f};</highlight></codeline>
+<codeline lineno="32" refid="structhmap_1_1BiomeColors_1ace1c8c1b56cd6b185a1ae07ac0fe527c" refkind="member"><highlight class="normal"><sp/><sp/>glm::vec3<sp/><ref refid="structhmap_1_1BiomeColors_1ace1c8c1b56cd6b185a1ae07ac0fe527c" kindref="member">cliff</ref><sp/>=<sp/>{0.45f,<sp/>0.45f,<sp/>0.45f};</highlight></codeline>
+<codeline lineno="33" refid="structhmap_1_1BiomeColors_1a4bb1a4fad6e5be0ba79beb55fffe42b8" refkind="member"><highlight class="normal"><sp/><sp/>glm::vec3<sp/><ref refid="structhmap_1_1BiomeColors_1a4bb1a4fad6e5be0ba79beb55fffe42b8" kindref="member">ridge</ref><sp/>=<sp/>{0.55f,<sp/>0.55f,<sp/>0.55f};</highlight></codeline>
+<codeline lineno="34" refid="structhmap_1_1BiomeColors_1a563e1ffec63f3eca7c329f38784fa107" refkind="member"><highlight class="normal"><sp/><sp/>glm::vec3<sp/><ref refid="structhmap_1_1BiomeColors_1a563e1ffec63f3eca7c329f38784fa107" kindref="member">cover</ref><sp/>=<sp/>{0.95f,<sp/>0.95f,<sp/>0.98f};</highlight></codeline>
+<codeline lineno="35"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41" refid="structhmap_1_1Biome" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structhmap_1_1Biome_1a32b6f18f3440bf76442cc5280efc2954" kindref="member">Biome</ref></highlight></codeline>
+<codeline lineno="42"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="43" refid="structhmap_1_1Biome_1ab4d6e4885d2d992e03afcca38b6e240a" refkind="member"><highlight class="normal"><sp/><sp/>std::string<sp/><ref refid="structhmap_1_1Biome_1ab4d6e4885d2d992e03afcca38b6e240a" kindref="member">label</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="44" refid="structhmap_1_1Biome_1a41383e0fcd0cfb166176fa4fe3fb6799" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1BiomeColors" kindref="compound">BiomeColors</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1Biome_1a41383e0fcd0cfb166176fa4fe3fb6799" kindref="member">colors</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="45" refid="structhmap_1_1Biome_1acbc42f34243fd47cc708a78427f466ad" refkind="member"><highlight class="normal"><sp/><sp/>std::unordered_map&lt;std::string,<sp/>float&gt;<sp/><ref refid="structhmap_1_1Biome_1acbc42f34243fd47cc708a78427f466ad" kindref="member">scalars</ref>;<sp/></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="structhmap_1_1Biome_1a32b6f18f3440bf76442cc5280efc2954" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1Biome_1a32b6f18f3440bf76442cc5280efc2954" kindref="member">Biome</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49" refid="structhmap_1_1Biome_1a0d526a99902b09edd549e4b6e28d2b84" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1Biome_1a0d526a99902b09edd549e4b6e28d2b84" kindref="member">Biome</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string<sp/>&amp;<ref refid="structhmap_1_1Biome_1ab4d6e4885d2d992e03afcca38b6e240a" kindref="member">label</ref>)<sp/>:<sp/><ref refid="structhmap_1_1Biome_1ab4d6e4885d2d992e03afcca38b6e240a" kindref="member">label</ref>(<ref refid="structhmap_1_1Biome_1ab4d6e4885d2d992e03afcca38b6e240a" kindref="member">label</ref>)</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/>glm::vec3<sp/><ref refid="structhmap_1_1Biome_1a11a68b369e9633fa2406083002705f40" kindref="member">get_color</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="59"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal">Biome<sp/><ref refid="namespacehmap_1ad5894053c042e2076fbbc7003bf69451" kindref="member">mix</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;Biome&gt;<sp/>&amp;biomes,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;float&gt;<sp/>&amp;weights);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>hmap</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="HighMap/include/highmap/world/biome/biome.hpp"/>
+  </compounddef>
+</doxygen>

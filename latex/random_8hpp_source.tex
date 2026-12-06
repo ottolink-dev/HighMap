@@ -9,42 +9,45 @@
 \DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <cstddef>}}
 \DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <cstdint>}}
 \DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <random>}}
-\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <vector>}}
-\DoxyCodeLine{00009\ }
-\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
-\DoxyCodeLine{00011\ \{}
-\DoxyCodeLine{00012\ }
-\DoxyCodeLine{00022\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_a1dddbe034996fa79873ee62b3a3152fe}{fast\_hash32\_to\_unit\_float}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ seed,\ \textcolor{keywordtype}{size\_t}\ k);}
-\DoxyCodeLine{00023\ }
-\DoxyCodeLine{00032\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_aaa59c49ff09267625f6c671c50862b28}{hash01}}(uint32\_t\ a,\ uint32\_t\ b);}
-\DoxyCodeLine{00033\ }
-\DoxyCodeLine{00040\ uint32\_t\ \mbox{\hyperlink{namespacehmap_a14676278eb3fb09febc338e982100af8}{hash32}}(uint32\_t\ x);}
-\DoxyCodeLine{00041\ }
-\DoxyCodeLine{00052\ uint64\_t\ \mbox{\hyperlink{namespacehmap_a03dbcfc2248c5e343c88b07aa90b2374}{splitmix64}}(uint64\_t\ x);}
-\DoxyCodeLine{00053\ }
-\DoxyCodeLine{00067\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_a1727bd2e6f80a1762f65db5583067fa8}{splitmix64\_to\_unit\_float}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ seed,\ \textcolor{keywordtype}{size\_t}\ k);}
-\DoxyCodeLine{00068\ }
-\DoxyCodeLine{00081\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_ab776cf6d2ca581c9f2525df15b2eef45}{uniform01}}(uint64\_t\ h);}
-\DoxyCodeLine{00082\ }
-\DoxyCodeLine{00091\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_ae76bfd961f1c6f8bcf79ea6a988f1236}{vnoise}}(\textcolor{keywordtype}{float}\ x,\ \textcolor{keywordtype}{float}\ y,\ uint32\_t\ seed\ =\ 0);}
-\DoxyCodeLine{00092\ }
-\DoxyCodeLine{00093\ \textcolor{comment}{//\ ===\ PdfSampler\ class\ ===}}
-\DoxyCodeLine{00094\ }
-\DoxyCodeLine{00098\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1PdfSampler_a40f51dbae7f9dd271e1e56576c505ec0}{PdfSampler}}}
-\DoxyCodeLine{00099\ \{}
-\DoxyCodeLine{00100\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00106\ \ \ \mbox{\hyperlink{classhmap_1_1PdfSampler_a40f51dbae7f9dd271e1e56576c505ec0}{PdfSampler}}(\textcolor{keyword}{const}\ std::vector<float>\ \&pdf,\ uint32\_t\ seed);}
-\DoxyCodeLine{00107\ }
-\DoxyCodeLine{00112\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classhmap_1_1PdfSampler_a01aa50faf879bea4bd8291a16ffb9d47}{sample}}();}
-\DoxyCodeLine{00113\ }
-\DoxyCodeLine{00119\ \ \ std::vector<float>\ \mbox{\hyperlink{classhmap_1_1PdfSampler_a01aa50faf879bea4bd8291a16ffb9d47}{sample}}(\textcolor{keywordtype}{size\_t}\ nb\_samples);}
-\DoxyCodeLine{00120\ }
-\DoxyCodeLine{00121\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00122\ \ \ std::vector<float>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cdf;}
-\DoxyCodeLine{00123\ \ \ std::mt19937\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ generator;}
-\DoxyCodeLine{00124\ \ \ std::uniform\_real\_distribution<float>\ distribution\{0.f,\ 1.f\};}
-\DoxyCodeLine{00125\ \};}
-\DoxyCodeLine{00126\ }
-\DoxyCodeLine{00127\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
+\DoxyCodeLine{00012\ \{}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00023\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_a1dddbe034996fa79873ee62b3a3152fe}{fast\_hash32\_to\_unit\_float}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ seed,\ \textcolor{keywordtype}{size\_t}\ k);}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00033\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_aaa59c49ff09267625f6c671c50862b28}{hash01}}(uint32\_t\ a,\ uint32\_t\ b);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00041\ uint32\_t\ \mbox{\hyperlink{namespacehmap_a14676278eb3fb09febc338e982100af8}{hash32}}(uint32\_t\ x);}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00049\ uint32\_t\ \mbox{\hyperlink{namespacehmap_ad640ae59b0a77dabfffc1a4a6aaa0b07}{hash\_fnv1a\_32}}(\textcolor{keyword}{const}\ std::string\ \&str);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00061\ uint64\_t\ \mbox{\hyperlink{namespacehmap_a03dbcfc2248c5e343c88b07aa90b2374}{splitmix64}}(uint64\_t\ x);}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00076\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_a1727bd2e6f80a1762f65db5583067fa8}{splitmix64\_to\_unit\_float}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ seed,\ \textcolor{keywordtype}{size\_t}\ k);}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00090\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_ab776cf6d2ca581c9f2525df15b2eef45}{uniform01}}(uint64\_t\ h);}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00100\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_ae76bfd961f1c6f8bcf79ea6a988f1236}{vnoise}}(\textcolor{keywordtype}{float}\ x,\ \textcolor{keywordtype}{float}\ y,\ uint32\_t\ seed\ =\ 0);}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \textcolor{comment}{//\ ===\ PdfSampler\ class\ ===}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00107\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1PdfSampler_a40f51dbae7f9dd271e1e56576c505ec0}{PdfSampler}}}
+\DoxyCodeLine{00108\ \{}
+\DoxyCodeLine{00109\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00115\ \ \ \mbox{\hyperlink{classhmap_1_1PdfSampler_a40f51dbae7f9dd271e1e56576c505ec0}{PdfSampler}}(\textcolor{keyword}{const}\ std::vector<float>\ \&pdf,\ uint32\_t\ seed);}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00121\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classhmap_1_1PdfSampler_a01aa50faf879bea4bd8291a16ffb9d47}{sample}}();}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00128\ \ \ std::vector<float>\ \mbox{\hyperlink{classhmap_1_1PdfSampler_a01aa50faf879bea4bd8291a16ffb9d47}{sample}}(\textcolor{keywordtype}{size\_t}\ nb\_samples);}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00131\ \ \ std::vector<float>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cdf;}
+\DoxyCodeLine{00132\ \ \ std::mt19937\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ generator;}
+\DoxyCodeLine{00133\ \ \ std::uniform\_real\_distribution<float>\ distribution\{0.f,\ 1.f\};}
+\DoxyCodeLine{00134\ \};}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
 
 \end{DoxyCode}

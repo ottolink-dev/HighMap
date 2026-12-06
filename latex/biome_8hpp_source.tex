@@ -1,0 +1,51 @@
+\doxysection{biome.\+hpp}
+\hypertarget{biome_8hpp_source}{}\label{biome_8hpp_source}\index{HighMap/include/highmap/world/biome/biome.hpp@{HighMap/include/highmap/world/biome/biome.hpp}}
+\mbox{\hyperlink{biome_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2026\ Otto\ Link.\ Distributed\ under\ the\ terms\ of\ the\ GNU\ General}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Public\ License.\ The\ full\ license\ is\ in\ the\ file\ LICENSE,\ distributed\ with}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ this\ software.\ */}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <glm/vec3.hpp>}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
+\DoxyCodeLine{00020\ \{}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1BiomeColors}{BiomeColors}}}
+\DoxyCodeLine{00027\ \{}
+\DoxyCodeLine{00028\ \ \ glm::vec3\ \mbox{\hyperlink{structhmap_1_1BiomeColors_a36d5e6e13f7c2c9c8a644a774a9334a4}{base}}\ =\ \{0.25f,\ 0.45f,\ 0.15f\};}
+\DoxyCodeLine{00029\ \ \ glm::vec3\ \mbox{\hyperlink{structhmap_1_1BiomeColors_a981d9c355c14dbc639b0ca2d03058ce6}{dry}}\ =\ \{0.55f,\ 0.50f,\ 0.25f\};}
+\DoxyCodeLine{00030\ \ \ glm::vec3\ \mbox{\hyperlink{structhmap_1_1BiomeColors_a7075d89f7612c82227eeb69415175e93}{subsoil}}\ =\ \{0.35f,\ 0.25f,\ 0.15f\};}
+\DoxyCodeLine{00031\ \ \ glm::vec3\ \mbox{\hyperlink{structhmap_1_1BiomeColors_a5537d0e10c061b8a27ab84bafa1ddb7d}{sediment}}\ =\ \{0.65f,\ 0.60f,\ 0.45f\};}
+\DoxyCodeLine{00032\ \ \ glm::vec3\ \mbox{\hyperlink{structhmap_1_1BiomeColors_ace1c8c1b56cd6b185a1ae07ac0fe527c}{cliff}}\ =\ \{0.45f,\ 0.45f,\ 0.45f\};}
+\DoxyCodeLine{00033\ \ \ glm::vec3\ \mbox{\hyperlink{structhmap_1_1BiomeColors_a4bb1a4fad6e5be0ba79beb55fffe42b8}{ridge}}\ =\ \{0.55f,\ 0.55f,\ 0.55f\};}
+\DoxyCodeLine{00034\ \ \ glm::vec3\ \mbox{\hyperlink{structhmap_1_1BiomeColors_a563e1ffec63f3eca7c329f38784fa107}{cover}}\ =\ \{0.95f,\ 0.95f,\ 0.98f\};}
+\DoxyCodeLine{00035\ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1Biome_a32b6f18f3440bf76442cc5280efc2954}{Biome}}}
+\DoxyCodeLine{00042\ \{}
+\DoxyCodeLine{00043\ \ \ std::string\ \mbox{\hyperlink{structhmap_1_1Biome_ab4d6e4885d2d992e03afcca38b6e240a}{label}}\ =\ \textcolor{stringliteral}{"{}"{}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00044\ \ \ \mbox{\hyperlink{structhmap_1_1BiomeColors}{BiomeColors}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1Biome_a41383e0fcd0cfb166176fa4fe3fb6799}{colors}};\ \ }
+\DoxyCodeLine{00045\ \ \ std::unordered\_map<std::string,\ float>\ \mbox{\hyperlink{structhmap_1_1Biome_acbc42f34243fd47cc708a78427f466ad}{scalars}};\ }
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \mbox{\hyperlink{structhmap_1_1Biome_a32b6f18f3440bf76442cc5280efc2954}{Biome}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \mbox{\hyperlink{structhmap_1_1Biome_a0d526a99902b09edd549e4b6e28d2b84}{Biome}}(\textcolor{keyword}{const}\ std::string\ \&\mbox{\hyperlink{structhmap_1_1Biome_ab4d6e4885d2d992e03afcca38b6e240a}{label}})\ :\ \mbox{\hyperlink{structhmap_1_1Biome_ab4d6e4885d2d992e03afcca38b6e240a}{label}}(\mbox{\hyperlink{structhmap_1_1Biome_ab4d6e4885d2d992e03afcca38b6e240a}{label}})}
+\DoxyCodeLine{00050\ \ \ \{}
+\DoxyCodeLine{00051\ \ \ \}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00058\ \ \ glm::vec3\ \mbox{\hyperlink{structhmap_1_1Biome_a11a68b369e9633fa2406083002705f40}{get\_color}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00059\ \};}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00071\ Biome\ \mbox{\hyperlink{namespacehmap_ad5894053c042e2076fbbc7003bf69451}{mix}}(\textcolor{keyword}{const}\ std::vector<Biome>\ \&biomes,\ \textcolor{keyword}{const}\ std::vector<float>\ \&weights);}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
+
+\end{DoxyCode}

@@ -1,0 +1,388 @@
+\doxysection{hmap\+::Biome\+LUT Class Reference}
+\hypertarget{classhmap_1_1BiomeLUT}{}\label{classhmap_1_1BiomeLUT}\index{hmap::BiomeLUT@{hmap::BiomeLUT}}
+
+
+Lookup table mapping normalized input coordinates/fields to the nearest biome ID.  
+
+
+
+
+{\ttfamily \#include $<$biome\+\_\+lut.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classhmap_1_1BiomeLUT_aab55fecfbd3f1007368d1032061f5fb5}{Biome\+LUT}} (size\+\_\+t \mbox{\hyperlink{classhmap_1_1BiomeLUT_af8a24db562be47f25b0e9b39cf887503}{dim}}=2)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classhmap_1_1BiomeLUT}{Biome\+LUT} with the given input dimensionality. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classhmap_1_1BiomeLUT_a3f35b055ee77fbf3ae223d811c21ab87}{add}} (const \mbox{\hyperlink{structhmap_1_1Biome}{Biome}} \&biome, const std\+::vector$<$ float $>$ \&centroid, float weight=1.\+0f)
+\begin{DoxyCompactList}\small\item\em Adds a biome with an N-\/dimensional centroid (clamped to \mbox{[}0, 1\mbox{]}). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classhmap_1_1BiomeLUT_ab345850623948da6d2a2a25b100cf411}{add}} (const \mbox{\hyperlink{structhmap_1_1Biome}{Biome}} \&biome, float x, float y, float weight=1.\+0f)
+\begin{DoxyCompactList}\small\item\em Convenience overload for adding a biome in a 2D LUT. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structhmap_1_1BiomeField}{Biome\+Field}} \mbox{\hyperlink{classhmap_1_1BiomeLUT_a00c168b21c001aeee7bb4a99f652b543}{bake}} (const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&fields, float \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}) const
+\begin{DoxyCompactList}\small\item\em Bakes all named biome colors and scalars into a \doxylink{structhmap_1_1BiomeField}{Biome\+Field}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structhmap_1_1BiomeField}{Biome\+Field}} \mbox{\hyperlink{classhmap_1_1BiomeLUT_a94ba4e587ceb288e457275dbdd1f510f}{bake}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&field\+\_\+x, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&field\+\_\+y, float \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}) const
+\begin{DoxyCompactList}\small\item\em Convenience overload for baking a 2D \doxylink{classhmap_1_1BiomeLUT}{Biome\+LUT} into a \doxylink{structhmap_1_1BiomeField}{Biome\+Field}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structhmap_1_1BiomeField}{Biome\+Field}} \mbox{\hyperlink{classhmap_1_1BiomeLUT_a8c650f8283086976a8c1deeb49001532}{bake\+\_\+delaunay}} (const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&fields, int control\+\_\+points\+\_\+count, std\+::uint32\+\_\+t seed, float seed\+\_\+ratio=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int max\+\_\+iterations=0, float seed\+\_\+random\+\_\+proba=0.\+0f, float propagate\+\_\+random\+\_\+proba=0.\+0f, float \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region=\mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{Uv\+Tile\+::unit}}(), \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \texorpdfstring{$\ast$}{*}p\+\_\+comm=nullptr) const
+\begin{DoxyCompactList}\small\item\em Bakes all named biome colors and scalars into a \doxylink{structhmap_1_1BiomeField}{Biome\+Field} using Delaunay triangulation, partial seeding, and neighbor propagation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structhmap_1_1BiomeField}{Biome\+Field}} \mbox{\hyperlink{classhmap_1_1BiomeLUT_aeacad54b5712d76ffd4360477e482c07}{bake\+\_\+delaunay}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&field\+\_\+x, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&field\+\_\+y, int control\+\_\+points\+\_\+count, std\+::uint32\+\_\+t seed, float seed\+\_\+ratio=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int max\+\_\+iterations=0, float seed\+\_\+random\+\_\+proba=0.\+0f, float propagate\+\_\+random\+\_\+proba=0.\+0f, float \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region=\mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{Uv\+Tile\+::unit}}(), \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \texorpdfstring{$\ast$}{*}p\+\_\+comm=nullptr) const
+\begin{DoxyCompactList}\small\item\em Convenience overload for baking a 2D \doxylink{classhmap_1_1BiomeLUT}{Biome\+LUT} with Delaunay seeding and propagation. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{classhmap_1_1BiomeLUT_af8a24db562be47f25b0e9b39cf887503}{dim}} () const
+\begin{DoxyCompactList}\small\item\em Returns the number of input dimensions. \end{DoxyCompactList}\item 
+const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1BiomeLUTEntry}{Biome\+LUTEntry}} $>$ \& \mbox{\hyperlink{classhmap_1_1BiomeLUT_a7b2027e36040ac69db5a466a214de65a}{entries}} () const
+\begin{DoxyCompactList}\small\item\em Returns the registered biome entries. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{classhmap_1_1BiomeLUT_a5c34ecd4671459cbe59d8b31e02bb436}{eval}} (const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&fields) const
+\begin{DoxyCompactList}\small\item\em Evaluates the nearest biome ID for each cell of the input fields. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{classhmap_1_1BiomeLUT_a2b548323a839aa36a66064d8fe05b55b}{eval}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&field\+\_\+x, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&field\+\_\+y) const
+\begin{DoxyCompactList}\small\item\em Convenience overload for evaluating a 2D LUT. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \mbox{\hyperlink{classhmap_1_1BiomeLUT_a8052ae92a4be000d45d942257656b49b}{eval\+\_\+weights}} (const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&fields, float \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}) const
+\begin{DoxyCompactList}\small\item\em Evaluates softmax biome weights for each cell of the input fields. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \mbox{\hyperlink{classhmap_1_1BiomeLUT_ae945e432e462cfa4aaeb74f238480c1d}{eval\+\_\+weights}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&field\+\_\+x, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&field\+\_\+y, float \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}) const
+\begin{DoxyCompactList}\small\item\em Convenience overload for evaluating 2D softmax biome weights. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classhmap_1_1BiomeLUT_a57bfe7d78a224982801d5874528db70f}{nearest\+\_\+id}} (const std\+::vector$<$ float $>$ \&coords) const
+\begin{DoxyCompactList}\small\item\em Returns the nearest biome ID for a single N-\/dimensional point. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classhmap_1_1BiomeLUT_afd6e78960072f6e171b58aa91950a7d9}{nearest\+\_\+id}} (float x, float y) const
+\begin{DoxyCompactList}\small\item\em Convenience overload for querying a single 2D point. \end{DoxyCompactList}\item 
+std\+::vector$<$ float $>$ \mbox{\hyperlink{classhmap_1_1BiomeLUT_a5b734f065c8901d137379584f2156faa}{weights}} (const std\+::vector$<$ float $>$ \&coords, float \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}) const
+\begin{DoxyCompactList}\small\item\em Computes softmax biome weights for a single N-\/dimensional point. \end{DoxyCompactList}\item 
+std\+::vector$<$ float $>$ \mbox{\hyperlink{classhmap_1_1BiomeLUT_ada6ff08c6dd767c55d296ceee65fb557}{weights}} (float x, float y, float \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}) const
+\begin{DoxyCompactList}\small\item\em Convenience overload for computing softmax biome weights at a 2D point. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Lookup table mapping normalized input coordinates/fields to the nearest biome ID. 
+
+\label{doc-constructors}
+\Hypertarget{classhmap_1_1BiomeLUT_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classhmap_1_1BiomeLUT_aab55fecfbd3f1007368d1032061f5fb5}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!BiomeLUT@{BiomeLUT}}
+\index{BiomeLUT@{BiomeLUT}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{BiomeLUT()}{BiomeLUT()}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_aab55fecfbd3f1007368d1032061f5fb5} 
+hmap\+::\+Biome\+LUT\+::\+Biome\+LUT (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{dim}{ = {\ttfamily 2}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructs a \doxylink{classhmap_1_1BiomeLUT}{Biome\+LUT} with the given input dimensionality. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em dim} & Number of input dimensions (default 2). \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classhmap_1_1BiomeLUT_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classhmap_1_1BiomeLUT_a3f35b055ee77fbf3ae223d811c21ab87}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!add@{add}}
+\index{add@{add}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{add()}{add()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_a3f35b055ee77fbf3ae223d811c21ab87} 
+void hmap\+::\+Biome\+LUT\+::add (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1Biome}{Biome}} \&}]{biome}{, }\item[{const std\+::vector$<$ float $>$ \&}]{centroid}{, }\item[{float}]{weight}{ = {\ttfamily 1.0f}}\end{DoxyParamCaption})}
+
+
+
+Adds a biome with an N-\/dimensional centroid (clamped to \mbox{[}0, 1\mbox{]}). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em biome} & \doxylink{structhmap_1_1Biome}{Biome} descriptor. \\
+\hline
+{\em centroid} & Centroid coordinates (size must match \doxylink{classhmap_1_1BiomeLUT_af8a24db562be47f25b0e9b39cf887503}{dim()}). \\
+\hline
+{\em weight} & Optional influence weight (\texorpdfstring{$>$}{>} 0, default 1.\+0f). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classhmap_1_1BiomeLUT_ab345850623948da6d2a2a25b100cf411}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!add@{add}}
+\index{add@{add}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{add()}{add()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_ab345850623948da6d2a2a25b100cf411} 
+void hmap\+::\+Biome\+LUT\+::add (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1Biome}{Biome}} \&}]{biome}{, }\item[{float}]{x}{, }\item[{float}]{y}{, }\item[{float}]{weight}{ = {\ttfamily 1.0f}}\end{DoxyParamCaption})}
+
+
+
+Convenience overload for adding a biome in a 2D LUT. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em biome} & \doxylink{structhmap_1_1Biome}{Biome} descriptor. \\
+\hline
+{\em x} & First normalized coordinate (clamped to \mbox{[}0, 1\mbox{]}). \\
+\hline
+{\em y} & Second normalized coordinate (clamped to \mbox{[}0, 1\mbox{]}). \\
+\hline
+{\em weight} & Optional influence weight (\texorpdfstring{$>$}{>} 0, default 1.\+0f). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classhmap_1_1BiomeLUT_a00c168b21c001aeee7bb4a99f652b543}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!bake@{bake}}
+\index{bake@{bake}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{bake()}{bake()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_a00c168b21c001aeee7bb4a99f652b543} 
+\mbox{\hyperlink{structhmap_1_1BiomeField}{Biome\+Field}} hmap\+::\+Biome\+LUT\+::bake (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&}]{fields}{, }\item[{float}]{temperature}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption}) const}
+
+
+
+Bakes all named biome colors and scalars into a \doxylink{structhmap_1_1BiomeField}{Biome\+Field}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fields} & Input arrays (size must match \doxylink{classhmap_1_1BiomeLUT_af8a24db562be47f25b0e9b39cf887503}{dim()}, all same shape). \\
+\hline
+{\em temperature} & Softmax temperature (\texorpdfstring{$>$}{>} 0, smaller = sharper). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Baked \doxylink{structhmap_1_1BiomeField}{Biome\+Field} with blended Textures and Arrays. 
+\end{DoxyReturn}
+\Hypertarget{classhmap_1_1BiomeLUT_a94ba4e587ceb288e457275dbdd1f510f}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!bake@{bake}}
+\index{bake@{bake}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{bake()}{bake()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_a94ba4e587ceb288e457275dbdd1f510f} 
+\mbox{\hyperlink{structhmap_1_1BiomeField}{Biome\+Field}} hmap\+::\+Biome\+LUT\+::bake (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{field\+\_\+x}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{field\+\_\+y}{, }\item[{float}]{temperature}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption}) const}
+
+
+
+Convenience overload for baking a 2D \doxylink{classhmap_1_1BiomeLUT}{Biome\+LUT} into a \doxylink{structhmap_1_1BiomeField}{Biome\+Field}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em field\+\_\+x} & First normalized input field. \\
+\hline
+{\em field\+\_\+y} & Second normalized input field. \\
+\hline
+{\em temperature} & Softmax temperature (\texorpdfstring{$>$}{>} 0, smaller = sharper). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Baked \doxylink{structhmap_1_1BiomeField}{Biome\+Field} with blended Textures and Arrays. 
+\end{DoxyReturn}
+\Hypertarget{classhmap_1_1BiomeLUT_a8c650f8283086976a8c1deeb49001532}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!bake\_delaunay@{bake\_delaunay}}
+\index{bake\_delaunay@{bake\_delaunay}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{bake\_delaunay()}{bake\_delaunay()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_a8c650f8283086976a8c1deeb49001532} 
+\mbox{\hyperlink{structhmap_1_1BiomeField}{Biome\+Field}} hmap\+::\+Biome\+LUT\+::bake\+\_\+delaunay (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&}]{fields}{, }\item[{int}]{control\+\_\+points\+\_\+count}{, }\item[{std\+::uint32\+\_\+t}]{seed}{, }\item[{float}]{seed\+\_\+ratio}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{int}]{max\+\_\+iterations}{ = {\ttfamily 0}, }\item[{float}]{seed\+\_\+random\+\_\+proba}{ = {\ttfamily 0.0f}, }\item[{float}]{propagate\+\_\+random\+\_\+proba}{ = {\ttfamily 0.0f}, }\item[{float}]{temperature}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{Uv\+Tile\+::unit}}()}, }\item[{\mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+comm}{ = {\ttfamily nullptr}}\end{DoxyParamCaption}) const}
+
+
+
+Bakes all named biome colors and scalars into a \doxylink{structhmap_1_1BiomeField}{Biome\+Field} using Delaunay triangulation, partial seeding, and neighbor propagation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fields} & Input arrays (size must match \doxylink{classhmap_1_1BiomeLUT_af8a24db562be47f25b0e9b39cf887503}{dim()}, all same shape). \\
+\hline
+{\em control\+\_\+points\+\_\+count} & Number of Delaunay control points. \\
+\hline
+{\em seed} & Random seed for control points and seeding. \\
+\hline
+{\em seed\+\_\+ratio} & Fraction of control points initially seeded (default 0.\+1f). \\
+\hline
+{\em max\+\_\+iterations} & Maximum propagation iterations (0 = until convergence). \\
+\hline
+{\em seed\+\_\+random\+\_\+proba} & Probability in \mbox{[}0, 1\mbox{]} of picking a random biome during seeding (default 0.\+0f). \\
+\hline
+{\em propagate\+\_\+random\+\_\+proba} & Probability in \mbox{[}0, 1\mbox{]} of picking a random biome during neighbor propagation (default 0.\+0f). \\
+\hline
+{\em region} & UV tile region for tiled/distributed execution. \\
+\hline
+{\em p\+\_\+comm} & Optional communicator for distributed execution. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Baked \doxylink{structhmap_1_1BiomeField}{Biome\+Field} with spatially propagated Textures and Arrays. 
+\end{DoxyReturn}
+\Hypertarget{classhmap_1_1BiomeLUT_aeacad54b5712d76ffd4360477e482c07}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!bake\_delaunay@{bake\_delaunay}}
+\index{bake\_delaunay@{bake\_delaunay}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{bake\_delaunay()}{bake\_delaunay()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_aeacad54b5712d76ffd4360477e482c07} 
+\mbox{\hyperlink{structhmap_1_1BiomeField}{Biome\+Field}} hmap\+::\+Biome\+LUT\+::bake\+\_\+delaunay (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{field\+\_\+x}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{field\+\_\+y}{, }\item[{int}]{control\+\_\+points\+\_\+count}{, }\item[{std\+::uint32\+\_\+t}]{seed}{, }\item[{float}]{seed\+\_\+ratio}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{int}]{max\+\_\+iterations}{ = {\ttfamily 0}, }\item[{float}]{seed\+\_\+random\+\_\+proba}{ = {\ttfamily 0.0f}, }\item[{float}]{propagate\+\_\+random\+\_\+proba}{ = {\ttfamily 0.0f}, }\item[{float}]{temperature}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{Uv\+Tile\+::unit}}()}, }\item[{\mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+comm}{ = {\ttfamily nullptr}}\end{DoxyParamCaption}) const}
+
+
+
+Convenience overload for baking a 2D \doxylink{classhmap_1_1BiomeLUT}{Biome\+LUT} with Delaunay seeding and propagation. 
+
+\Hypertarget{classhmap_1_1BiomeLUT_af8a24db562be47f25b0e9b39cf887503}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!dim@{dim}}
+\index{dim@{dim}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{dim()}{dim()}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_af8a24db562be47f25b0e9b39cf887503} 
+size\+\_\+t hmap\+::\+Biome\+LUT\+::dim (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the number of input dimensions. 
+
+\Hypertarget{classhmap_1_1BiomeLUT_a7b2027e36040ac69db5a466a214de65a}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!entries@{entries}}
+\index{entries@{entries}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{entries()}{entries()}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_a7b2027e36040ac69db5a466a214de65a} 
+const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1BiomeLUTEntry}{Biome\+LUTEntry}} $>$ \& hmap\+::\+Biome\+LUT\+::entries (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the registered biome entries. 
+
+\Hypertarget{classhmap_1_1BiomeLUT_a5c34ecd4671459cbe59d8b31e02bb436}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!eval@{eval}}
+\index{eval@{eval}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_a5c34ecd4671459cbe59d8b31e02bb436} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::\+Biome\+LUT\+::eval (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&}]{fields}{}\end{DoxyParamCaption}) const}
+
+
+
+Evaluates the nearest biome ID for each cell of the input fields. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fields} & Input arrays (size must match \doxylink{classhmap_1_1BiomeLUT_af8a24db562be47f25b0e9b39cf887503}{dim()}, all same shape). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{classhmap_1_1Array}{Array} of nearest biome IDs (as floats), or -\/1 if empty. 
+\end{DoxyReturn}
+\Hypertarget{classhmap_1_1BiomeLUT_a2b548323a839aa36a66064d8fe05b55b}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!eval@{eval}}
+\index{eval@{eval}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_a2b548323a839aa36a66064d8fe05b55b} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::\+Biome\+LUT\+::eval (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{field\+\_\+x}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{field\+\_\+y}{}\end{DoxyParamCaption}) const}
+
+
+
+Convenience overload for evaluating a 2D LUT. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em field\+\_\+x} & First normalized input field. \\
+\hline
+{\em field\+\_\+y} & Second normalized input field. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{classhmap_1_1Array}{Array} of nearest biome IDs (as floats), or -\/1 if empty. 
+\end{DoxyReturn}
+\Hypertarget{classhmap_1_1BiomeLUT_a8052ae92a4be000d45d942257656b49b}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!eval\_weights@{eval\_weights}}
+\index{eval\_weights@{eval\_weights}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{eval\_weights()}{eval\_weights()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_a8052ae92a4be000d45d942257656b49b} 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ hmap\+::\+Biome\+LUT\+::eval\+\_\+weights (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&}]{fields}{, }\item[{float}]{temperature}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption}) const}
+
+
+
+Evaluates softmax biome weights for each cell of the input fields. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fields} & Input arrays (size must match \doxylink{classhmap_1_1BiomeLUT_af8a24db562be47f25b0e9b39cf887503}{dim()}, all same shape). \\
+\hline
+{\em temperature} & Softmax temperature (\texorpdfstring{$>$}{>} 0, smaller = sharper). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+One weight \doxylink{classhmap_1_1Array}{Array} per biome in \doxylink{classhmap_1_1BiomeLUT_a7b2027e36040ac69db5a466a214de65a}{entries()}, or empty if no biomes are registered. 
+\end{DoxyReturn}
+\Hypertarget{classhmap_1_1BiomeLUT_ae945e432e462cfa4aaeb74f238480c1d}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!eval\_weights@{eval\_weights}}
+\index{eval\_weights@{eval\_weights}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{eval\_weights()}{eval\_weights()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_ae945e432e462cfa4aaeb74f238480c1d} 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ hmap\+::\+Biome\+LUT\+::eval\+\_\+weights (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{field\+\_\+x}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{field\+\_\+y}{, }\item[{float}]{temperature}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption}) const}
+
+
+
+Convenience overload for evaluating 2D softmax biome weights. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em field\+\_\+x} & First normalized input field. \\
+\hline
+{\em field\+\_\+y} & Second normalized input field. \\
+\hline
+{\em temperature} & Softmax temperature (\texorpdfstring{$>$}{>} 0, smaller = sharper). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+One weight \doxylink{classhmap_1_1Array}{Array} per biome in \doxylink{classhmap_1_1BiomeLUT_a7b2027e36040ac69db5a466a214de65a}{entries()}, or empty if no biomes are registered. 
+\end{DoxyReturn}
+\Hypertarget{classhmap_1_1BiomeLUT_a57bfe7d78a224982801d5874528db70f}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!nearest\_id@{nearest\_id}}
+\index{nearest\_id@{nearest\_id}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{nearest\_id()}{nearest\_id()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_a57bfe7d78a224982801d5874528db70f} 
+int hmap\+::\+Biome\+LUT\+::nearest\+\_\+id (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ float $>$ \&}]{coords}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the nearest biome ID for a single N-\/dimensional point. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em coords} & Input coordinates (clamped to \mbox{[}0, 1\mbox{]}). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Index of the nearest biome in \doxylink{classhmap_1_1BiomeLUT_a7b2027e36040ac69db5a466a214de65a}{entries()}, or -\/1 if empty. 
+\end{DoxyReturn}
+\Hypertarget{classhmap_1_1BiomeLUT_afd6e78960072f6e171b58aa91950a7d9}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!nearest\_id@{nearest\_id}}
+\index{nearest\_id@{nearest\_id}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{nearest\_id()}{nearest\_id()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_afd6e78960072f6e171b58aa91950a7d9} 
+int hmap\+::\+Biome\+LUT\+::nearest\+\_\+id (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{}\end{DoxyParamCaption}) const}
+
+
+
+Convenience overload for querying a single 2D point. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & First normalized coordinate (clamped to \mbox{[}0, 1\mbox{]}). \\
+\hline
+{\em y} & Second normalized coordinate (clamped to \mbox{[}0, 1\mbox{]}). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Index of the nearest biome in \doxylink{classhmap_1_1BiomeLUT_a7b2027e36040ac69db5a466a214de65a}{entries()}, or -\/1 if empty. 
+\end{DoxyReturn}
+\Hypertarget{classhmap_1_1BiomeLUT_a5b734f065c8901d137379584f2156faa}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!weights@{weights}}
+\index{weights@{weights}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{weights()}{weights()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_a5b734f065c8901d137379584f2156faa} 
+std\+::vector$<$ float $>$ hmap\+::\+Biome\+LUT\+::weights (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ float $>$ \&}]{coords}{, }\item[{float}]{temperature}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption}) const}
+
+
+
+Computes softmax biome weights for a single N-\/dimensional point. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em coords} & Input coordinates (clamped to \mbox{[}0, 1\mbox{]}). \\
+\hline
+{\em temperature} & Softmax temperature (\texorpdfstring{$>$}{>} 0, smaller = sharper). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Normalized weight for each biome in \doxylink{classhmap_1_1BiomeLUT_a7b2027e36040ac69db5a466a214de65a}{entries()}. 
+\end{DoxyReturn}
+\Hypertarget{classhmap_1_1BiomeLUT_ada6ff08c6dd767c55d296ceee65fb557}\index{hmap::BiomeLUT@{hmap::BiomeLUT}!weights@{weights}}
+\index{weights@{weights}!hmap::BiomeLUT@{hmap::BiomeLUT}}
+\doxysubsubsection{\texorpdfstring{weights()}{weights()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1BiomeLUT_ada6ff08c6dd767c55d296ceee65fb557} 
+std\+::vector$<$ float $>$ hmap\+::\+Biome\+LUT\+::weights (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{, }\item[{float}]{temperature}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption}) const}
+
+
+
+Convenience overload for computing softmax biome weights at a 2D point. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & First normalized coordinate (clamped to \mbox{[}0, 1\mbox{]}). \\
+\hline
+{\em y} & Second normalized coordinate (clamped to \mbox{[}0, 1\mbox{]}). \\
+\hline
+{\em temperature} & Softmax temperature (\texorpdfstring{$>$}{>} 0, smaller = sharper). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Normalized weight for each biome in \doxylink{classhmap_1_1BiomeLUT_a7b2027e36040ac69db5a466a214de65a}{entries()}. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+High\+Map/include/highmap/world/biome/\mbox{\hyperlink{biome__lut_8hpp}{biome\+\_\+lut.\+hpp}}\item 
+High\+Map/src/world/biome/\mbox{\hyperlink{biome__lut_8cpp}{biome\+\_\+lut.\+cpp}}\end{DoxyCompactItemize}

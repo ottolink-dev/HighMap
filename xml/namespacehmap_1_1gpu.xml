@@ -389,6 +389,179 @@
         </inbodydescription>
         <location file="HighMap/src/blending/blending_gpu.cpp" line="123" column="7" bodyfile="HighMap/src/blending/blending_gpu.cpp" bodystart="123" bodyend="149" declfile="HighMap/include/highmap/blending/array_blending.hpp" declline="280" declcolumn="7"/>
       </memberdef>
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a4479d38287c2ac71b963a64b20a6bf3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::gpu::moisture</definition>
+        <argsstring>(const Array &amp;z, const Array &amp;t, float angle=0.f, float speed=1.f, float sat_scale=2.f, float evap_rate=0.25f, float precip_rate=0.5f, int n_iter=64, float dt=1.f, const Array *p_water_mask=nullptr, float uplift_scale=1.f, Array *p_precip=nullptr)</argsstring>
+        <name>moisture</name>
+        <qualifiedname>hmap::gpu::moisture</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>t</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>angle</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>speed</declname>
+          <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>sat_scale</declname>
+          <defval>2.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>evap_rate</declname>
+          <defval>0.25<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>precip_rate</declname>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>n_iter</declname>
+          <defval>64</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>dt</declname>
+          <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_water_mask</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>uplift_scale</declname>
+          <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_precip</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Compute atmospheric moisture in [0, 1] directly from terrain elevation and temperature by running 3D GPU wind simulation internally. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input terrain elevation array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Surface temperature array in [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>angle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Prevailing wind direction in degrees. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>speed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reference ambient wind speed. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sat_scale</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Exponential saturation parameter <formula id="8">$k \ge 0$</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>evap_rate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Evaporation rate in [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>precip_rate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Condensation/precipitation rate in [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>n_iter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of advection-condensation iterations. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>dt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Advection time step (in grid cells per unit wind). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_water_mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional ocean/water mask (&gt; 0 acts as moisture source). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>uplift_scale</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Strength of orographic uplift cooling from wind uplift. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_precip</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>[out] Optional accumulated precipitation. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> Moisture in [0, 1]. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/climate/moisture.cpp" line="131" column="7" bodyfile="HighMap/src/climate/moisture.cpp" bodystart="131" bodyend="173" declfile="HighMap/include/highmap/climate/moisture.hpp" declline="83" declcolumn="7"/>
+      </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a9e47e03e32565eb0bc1110693ff7cc37" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::wind_simulation_3d</definition>
@@ -458,7 +631,7 @@
 <para>Simulate a fast, few-layer 3D terrain-following wind field on GPU. </para>
         </briefdescription>
         <detaileddescription>
-<para>Uses <computeroutput>nz</computeroutput> terrain-following layers and an XY semi-coarsened Multigrid solver with exact per-column vertical tridiagonal (Thomas) line relaxation to enforce 3D mass conservation <formula id="5">$\nabla_{xy} \cdot \mathbf{u} + \partial_z w = 0$</formula> with stability parameter <formula id="1">$\alpha$</formula> (<computeroutput>stability</computeroutput>). Low stability forces lateral splitting around peaks; high stability allows air to climb ridges and produces vertical uplift <computeroutput>p_w</computeroutput>.</para>
+<para>Uses <computeroutput>nz</computeroutput> terrain-following layers and an XY semi-coarsened Multigrid solver with exact per-column vertical tridiagonal (Thomas) line relaxation to enforce 3D mass conservation <formula id="10">$\nabla_{xy} \cdot \mathbf{u} + \partial_z w = 0$</formula> with stability parameter <formula id="1">$\alpha$</formula> (<computeroutput>stability</computeroutput>). Low stability forces lateral splitting around peaks; high stability allows air to climb ridges and produces vertical uplift <computeroutput>p_w</computeroutput>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>z</parametername>
@@ -496,7 +669,7 @@
 <parametername>layer_depth</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Atmospheric boundary layer depth <formula id="6">$H$</formula>. </para>
+<para>Atmospheric boundary layer depth <formula id="11">$H$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -556,7 +729,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> Surface wind speed magnitude <formula id="7">$\|\mathbf{u}\|$</formula>.</para>
+<simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> Surface wind speed magnitude <formula id="12">$\|\mathbf{u}\|$</formula>.</para>
 </simplesect>
 <bold>Example</bold> <programlisting filename="ex_wind_simulation_3d.cpp"><codeline><highlight class="preprocessor">#include<sp/>&quot;<ref refid="highmap_8hpp" kindref="compound">highmap.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
@@ -7837,8 +8010,8 @@ This is an overloaded member function, provided for convenience. It differs from
 <para>Apply a Voronoi-based jagged bubble dome filter to an array. </para>
         </briefdescription>
         <detaileddescription>
-<para>For each Voronoi cell, computes a smooth dome profile vanishing at cell boundaries and peaking at the cell center, added to the input elevation:   <formula id="11">\[\tau = \frac{d_{\text{edge}}}{d_{\text{center}} + d_{\text{edge}}}
-\]</formula>   <formula id="12">\[Z_{\text{out}}(x) = Z(x) + \text{amp} \cdot \left( \sin\left(\frac{\pi}{2}
+<para>For each Voronoi cell, computes a smooth dome profile vanishing at cell boundaries and peaking at the cell center, added to the input elevation:   <formula id="16">\[\tau = \frac{d_{\text{edge}}}{d_{\text{center}} + d_{\text{edge}}}
+\]</formula>   <formula id="17">\[Z_{\text{out}}(x) = Z(x) + \text{amp} \cdot \left( \sin\left(\frac{\pi}{2}
 \tau\right) \right)^\gamma \]</formula></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -11742,10 +11915,10 @@ This is an overloaded member function, provided for convenience. It differs from
           <defval>1.2<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <briefdescription>
-<para>Solve the variable-coefficient elliptic Poisson equation <formula id="24">$\nabla \cdot (w \nabla \phi) = \text{rhs}$</formula> on GPU using a Full-Multigrid V-cycle solver with homogeneous Neumann boundary conditions. </para>
+<para>Solve the variable-coefficient elliptic Poisson equation <formula id="29">$\nabla \cdot (w \nabla \phi) = \text{rhs}$</formula> on GPU using a Full-Multigrid V-cycle solver with homogeneous Neumann boundary conditions. </para>
         </briefdescription>
         <detaileddescription>
-<para>Uses a cell-centered finite-volume discretization on the unit domain <formula id="25">$[0, 1] \times [0, (n_y / n_x)]$</formula> with harmonic face conductivities <formula id="26">$w_{i+1/2, j} = \frac{2 w_{i,j} w_{i+1,j}}{w_{i,j} + w_{i+1,j}}$</formula>. The right-hand side mean is removed internally to satisfy the pure-Neumann compatibility condition, and the output potential <computeroutput>phi</computeroutput> is shifted to zero mean.</para>
+<para>Uses a cell-centered finite-volume discretization on the unit domain <formula id="30">$[0, 1] \times [0, (n_y / n_x)]$</formula> with harmonic face conductivities <formula id="31">$w_{i+1/2, j} = \frac{2 w_{i,j} w_{i+1,j}}{w_{i,j} + w_{i+1,j}}$</formula>. The right-hand side mean is removed internally to satisfy the pure-Neumann compatibility condition, and the output potential <computeroutput>phi</computeroutput> is shifted to zero mean.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>rhs</parametername>
@@ -11759,7 +11932,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <parametername>weight</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Positive conductivity / thickness field <formula id="27">$w(x, y) &gt; 0$</formula>. </para>
+<para>Positive conductivity / thickness field <formula id="32">$w(x, y) &gt; 0$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -11946,7 +12119,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <para>Computes directional coastal fetch weighted by alignment with a prevailing wind or wave direction. </para>
         </briefdescription>
         <detaileddescription>
-<para>Each ray&apos;s fetch contribution is weighted by <formula id="28">$ \max(0,\, \cos(\theta - \alpha))^e $</formula>, where <formula id="29">$\theta$</formula> is the ray azimuth, <formula id="1">$\alpha$</formula> is <computeroutput>angle</computeroutput>, and <formula id="30">$e$</formula> is <computeroutput>directional_exp</computeroutput>. Rays in the back hemisphere are discarded. Increasing <computeroutput>directional_exp</computeroutput> narrows the effective lobe around the prevailing direction.</para>
+<para>Each ray&apos;s fetch contribution is weighted by <formula id="33">$ \max(0,\, \cos(\theta - \alpha))^e $</formula>, where <formula id="34">$\theta$</formula> is the ray azimuth, <formula id="1">$\alpha$</formula> is <computeroutput>angle</computeroutput>, and <formula id="35">$e$</formula> is <computeroutput>directional_exp</computeroutput>. Rays in the back hemisphere are discarded. Increasing <computeroutput>directional_exp</computeroutput> narrows the effective lobe around the prevailing direction.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>z</parametername>

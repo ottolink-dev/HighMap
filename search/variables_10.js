@@ -14,12 +14,11 @@ var searchData=
   ['remap_5fmin_11',['remap_min',['../structhmap_1_1ImageWriterConfig.html#af0c7c17bdff85662e0a448d9162dc1f8',1,'hmap::ImageWriterConfig']]],
   ['respawn_5fout_5fof_5fbounds_12',['respawn_out_of_bounds',['../structhmap_1_1RockSimulationOptions.html#a78f0777ea563f1e4da954608278fb544',1,'hmap::RockSimulationOptions']]],
   ['ret_13',['ret',['../structhmap_1_1AssertResults.html#a8999b609fb640f3c04ee1c54d2195ef5',1,'hmap::AssertResults']]],
-  ['ridge_14',['ridge',['../structhmap_1_1TerrainTextureParams.html#afd4d1c04553909a31b2dfbb164ecb7c6',1,'hmap::TerrainTextureParams']]],
+  ['ridge_14',['ridge',['../structhmap_1_1TerrainTextureParams.html#afd4d1c04553909a31b2dfbb164ecb7c6',1,'hmap::TerrainTextureParams::ridge'],['../structhmap_1_1BiomeColors.html#a4bb1a4fad6e5be0ba79beb55fffe42b8',1,'hmap::BiomeColors::ridge'],['../structhmap_1_1BiomeFieldColors.html#a7a4ce17a52096e64f1dab00bfd282469',1,'hmap::BiomeFieldColors::ridge']]],
   ['right_15',['right',['../structhmap_1_1BVH2D_1_1Node.html#a5ae3aa3b4b06823e6c7d208523d6114e',1,'hmap::BVH2D::Node']]],
-  ['rock_16',['rock',['../structhmap_1_1TerrainTextureParams.html#a8fe287ffa2141604cd4cbc6fada163eb',1,'hmap::TerrainTextureParams']]],
-  ['rock_5fedge_17',['rock_edge',['../structhmap_1_1TerrainTextureParams.html#a14538dd1a36c1018ffd330dd1d9da19a',1,'hmap::TerrainTextureParams']]],
-  ['rock_5ftalus_18',['rock_talus',['../structhmap_1_1TerrainTextureParams.html#aee3761b5126695abf6719969fef1b1a4',1,'hmap::TerrainTextureParams']]],
-  ['rolling_5fresistance_19',['rolling_resistance',['../structhmap_1_1RockSimulationOptions.html#a60d030d641551fccabed148ab4bb8b17',1,'hmap::RockSimulationOptions']]],
-  ['rx_20',['rx',['../classhmap_1_1RectangleFunction.html#a4cb4e1ecf55533045db6f660d410de2f',1,'hmap::RectangleFunction']]],
-  ['ry_21',['ry',['../classhmap_1_1RectangleFunction.html#a522e126417d6f1b6b8069ee05cf523a7',1,'hmap::RectangleFunction']]]
+  ['rock_5fedge_16',['rock_edge',['../structhmap_1_1TerrainTextureParams.html#a14538dd1a36c1018ffd330dd1d9da19a',1,'hmap::TerrainTextureParams']]],
+  ['rock_5ftalus_17',['rock_talus',['../structhmap_1_1TerrainTextureParams.html#aee3761b5126695abf6719969fef1b1a4',1,'hmap::TerrainTextureParams']]],
+  ['rolling_5fresistance_18',['rolling_resistance',['../structhmap_1_1RockSimulationOptions.html#a60d030d641551fccabed148ab4bb8b17',1,'hmap::RockSimulationOptions']]],
+  ['rx_19',['rx',['../classhmap_1_1RectangleFunction.html#a4cb4e1ecf55533045db6f660d410de2f',1,'hmap::RectangleFunction']]],
+  ['ry_20',['ry',['../classhmap_1_1RectangleFunction.html#a522e126417d6f1b6b8069ee05cf523a7',1,'hmap::RectangleFunction']]]
 ];

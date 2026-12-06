@@ -230,6 +230,18 @@ class \mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}}
 \item 
 struct \mbox{\hyperlink{structhmap_1_1VirtualTextureStorage}{Virtual\+Texture\+Storage}}
 \begin{DoxyCompactList}\small\item\em Storage manager for \doxylink{classhmap_1_1VirtualTexture}{Virtual\+Texture}. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1BiomeColors}{Biome\+Colors}}
+\begin{DoxyCompactList}\small\item\em Strongly-\/typed surface role RGB colors for a biome. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1Biome}{Biome}}
+\begin{DoxyCompactList}\small\item\em Generic data structure describing terrain biome properties. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1BiomeFieldColors}{Biome\+Field\+Colors}}
+\begin{DoxyCompactList}\small\item\em Spatially varying 3-\/channel RGB Textures for each surface role. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1BiomeField}{Biome\+Field}}
+\begin{DoxyCompactList}\small\item\em Generic baked biome partition containing spatially varying color Textures and scalar Arrays. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1BiomeLUTEntry}{Biome\+LUTEntry}}
+\begin{DoxyCompactList}\small\item\em Associates a \doxylink{structhmap_1_1Biome}{Biome} with a normalized centroid in the LUT space. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classhmap_1_1BiomeLUT}{Biome\+LUT}}
+\begin{DoxyCompactList}\small\item\em Lookup table mapping normalized input coordinates/fields to the nearest biome ID. \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{classhmap_1_1Forest}{Forest}}
 \begin{DoxyCompactList}\small\item\em Container class representing a collection of \doxylink{namespacehmap_a527656b2ec2ff9bbc343a996ea62070e}{Tree} instances. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structhmap_1_1InteractionMatrix}{Interaction\+Matrix}}
@@ -815,6 +827,10 @@ void \mbox{\hyperlink{namespacehmap_ad1fcb1d3241665a0ebcdfff043fcee01}{trench}} 
 \begin{DoxyCompactList}\small\item\em Carves river channels for an entire flow network represented by a \doxylink{classhmap_1_1Graph}{Graph} with per-\/node relative widths. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a421330fcfa5474c78d5e302d1bf42946}{trench}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{classhmap_1_1Graph}{Graph}} \&graph, float width, float width\+\_\+exponent=1.\+0f, bool enable\+\_\+width\+\_\+depth\+\_\+scaling=true, \mbox{\hyperlink{namespacehmap_a2affc745bc33b7555352665745741f90}{Radial\+Profile}} radial\+\_\+profile=\mbox{\hyperlink{namespacehmap_a2affc745bc33b7555352665745741f90acedc11502bd1441e893fdc5a699b6d59}{Radial\+Profile\+::\+RP\+\_\+\+SMOOTHSTEP\+\_\+\+UPPER}}, float radial\+\_\+profile\+\_\+parameter=2.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{namespacehmap_a22e54d4ecd4b37d658c1d9ac9531377d}{Elevation\+Longitudinal\+Profile}} longitudinal\+\_\+profile=\mbox{\hyperlink{namespacehmap_a22e54d4ecd4b37d658c1d9ac9531377daf9b3bb1e76572464d8a6a413d9f12cef}{Elevation\+Longitudinal\+Profile\+::\+ELP\+\_\+\+DECREASING}}, float elevation\+\_\+shift=-\/0.\+05\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float min\+\_\+slope=0.\+001\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise\+\_\+r=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+bending\+\_\+mask=nullptr, int tile\+\_\+size=32, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}())
 \begin{DoxyCompactList}\small\item\em Carves river channels for an entire flow network represented by a \doxylink{classhmap_1_1Graph}{Graph}, computing relative widths from distance to outlet. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a25e8418e995d987e2022bbc58bed9170}{moisture}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&t, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&u, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&v, float sat\+\_\+scale=2.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float evap\+\_\+rate=0.\+05\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float precip\+\_\+rate=0.\+2\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int n\+\_\+iter=64, float dt=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+water\+\_\+mask=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+w=nullptr, float uplift\+\_\+scale=0.\+3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+precip=nullptr)
+\begin{DoxyCompactList}\small\item\em Simulate atmospheric moisture transport in \mbox{[}0, 1\mbox{]} using a semi-\/\+Lagrangian advection-\/condensation model. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region=\mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{Uv\+Tile\+::unit}}(), \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}())
+\begin{DoxyCompactList}\small\item\em Compute surface temperature in \mbox{[}0, 1\mbox{]} from normalized elevation. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a76b37b88acf83d6a5b21f1be1b50697e}{apply\+\_\+hillshade}} (\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&img, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, float vmin=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float vmax=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float exponent=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
 \begin{DoxyCompactList}\small\item\em Apply hillshading to a Tensor image. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_aefc8cbe645337bb5b663436c0324f9e2}{apply\+\_\+hillshade}} (std\+::vector$<$ uint8\+\_\+t $>$ \&img, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, float vmin=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float vmax=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float exponent=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, bool is\+\_\+img\+\_\+rgba=false)
@@ -841,6 +857,8 @@ void \mbox{\hyperlink{namespacehmap_a7634a1bb2505ae11370c431b0b1fd9ea}{color\+\_
 \begin{DoxyCompactList}\small\item\em Colorizes a slope height heatmap based on the gradient norms of a given array. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_a5fb3aceed8d4fd9bb613218bd224159b}{colorize\+\_\+vec2}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array1, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array2)
 \begin{DoxyCompactList}\small\item\em Combine two arrays into a colored image. \end{DoxyCompactList}\item 
+glm\+::vec3 \mbox{\hyperlink{namespacehmap_afb1704d090092eb82be2db22fe74dd29}{hsv\+\_\+to\+\_\+rgb}} (float h, float s, float v)
+\begin{DoxyCompactList}\small\item\em Converts an HSV color to RGB. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_af57ba0aebe498d0b79b91159d7e600b5}{luminance}} (const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&tex)
 \begin{DoxyCompactList}\small\item\em Compute luminance from a \doxylink{classhmap_1_1Texture}{Texture}. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_ad5894053c042e2076fbbc7003bf69451}{mix}} (const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&tex1, const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&tex2, \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}} method=\mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}})
@@ -859,6 +877,10 @@ void \mbox{\hyperlink{namespacehmap_aa26e98751bbe16f0223c8c117a35ec6e}{shade\+\_
 \begin{DoxyCompactList}\small\item\em Apply shade\+\_\+color to a \doxylink{classhmap_1_1Texture}{Texture} based on topographic residuals of an elevation array. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_a266ebf5aec193f5859cd1d2d12b3d8de}{terrain\+\_\+texture}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+deposition=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+snow\+\_\+depth=nullptr, const \mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}} \&params=\mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}}(), const \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}} \&bbox=\mbox{\hyperlink{structhmap_1_1BBox2D_a774922e6b45626ab401057f33b8fbeda}{BBox2\+D\+::unit}}(), const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise=nullptr, \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}())
 \begin{DoxyCompactList}\small\item\em Generate a procedural terrain texture from elevation and surface analysis. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_ab61b72b288f58b8924c221acc1b1e98f}{terrain\+\_\+texture}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}base, const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}dry=nullptr, const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}subsoil=nullptr, const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}sediment=nullptr, const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}cliff=nullptr, const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}ridge=nullptr, const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}cover=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+deposition=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+cover\+\_\+depth=nullptr, const \mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}} \&params=\mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}}(), const \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}} \&bbox=\mbox{\hyperlink{structhmap_1_1BBox2D_a774922e6b45626ab401057f33b8fbeda}{BBox2\+D\+::unit}}(), const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise=nullptr, \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}())
+\begin{DoxyCompactList}\small\item\em Overload of terrain\+\_\+texture accepting optional per-\/pixel base color Textures. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_a1bedb5e4abe2c723f881c6eab44ce4f5}{terrain\+\_\+texture}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{structhmap_1_1BiomeField}{Biome\+Field}} \&bf, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+deposition=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+cover\+\_\+depth=nullptr, const \mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}} \&params=\mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}}(), const \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}} \&bbox=\mbox{\hyperlink{structhmap_1_1BBox2D_a774922e6b45626ab401057f33b8fbeda}{BBox2\+D\+::unit}}(), const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise=nullptr, \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}())
+\begin{DoxyCompactList}\small\item\em Overload of terrain\+\_\+texture driven by a \doxylink{structhmap_1_1BiomeField}{Biome\+Field} using abstract surface roles ("{}base"{}, "{}dry"{}, "{}subsoil"{}, "{}sediment"{}, "{}cliff"{}, "{}ridge"{}, "{}cover"{}). \end{DoxyCompactList}\item 
 std\+::vector$<$ glm\+::vec3 $>$ \mbox{\hyperlink{namespacehmap_a2f2ca726f4e41128135e6c77120c66d8}{get\+\_\+colormap\+\_\+data}} (int cmap)
 \item 
 std\+::string \mbox{\hyperlink{namespacehmap_af51191620f4e1671658a1d677e9291de}{to\+\_\+string}} (\mbox{\hyperlink{namespacehmap_a53ddf39f16d1bda499b7fce512478e9f}{Reduce\+Op}} op)
@@ -1755,9 +1777,9 @@ std\+::vector$<$ float $>$ \mbox{\hyperlink{namespacehmap_a0b3237f9cc015299bf3e4
 \begin{DoxyCompactList}\small\item\em Quintic smoothstep (zero derivative at 1 only). \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a1862b04695ee11f6b35f131f7e7e2e1d}{smoothstep7}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array)
 \begin{DoxyCompactList}\small\item\em Seventh-\/order smoothstep. \end{DoxyCompactList}\item 
-std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \mbox{\hyperlink{namespacehmap_abdfd9a9c8b5aaaad7a166a7c1dd97763}{softmax}} (const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&arrays, float temperature=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}())
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \mbox{\hyperlink{namespacehmap_abdfd9a9c8b5aaaad7a166a7c1dd97763}{softmax}} (const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&arrays, float \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}())
 \begin{DoxyCompactList}\small\item\em Softmax function across a list of arrays. \end{DoxyCompactList}\item 
-std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \mbox{\hyperlink{namespacehmap_a308af3655cd4e407942836a23c2f4a36}{softmax}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&arrays, float temperature=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}())
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \mbox{\hyperlink{namespacehmap_a308af3655cd4e407942836a23c2f4a36}{softmax}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&arrays, float \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}())
 \begin{DoxyCompactList}\small\item\em This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a6b608e2826c1f9ba54a0e8922d5faa6b}{sqrt}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array)
 \begin{DoxyCompactList}\small\item\em Square root. \end{DoxyCompactList}\item 
@@ -1827,7 +1849,7 @@ float \mbox{\hyperlink{namespacehmap_aae372587e98d5acb969a89a5f0661019}{smoothst
 \begin{DoxyCompactList}\small\item\em Quintic smoothstep (zero derivative at 1 only). \end{DoxyCompactList}\item 
 float \mbox{\hyperlink{namespacehmap_ae7d9d43c2cd453af7a6395cbcb2ac3b2}{smoothstep7}} (float x)
 \begin{DoxyCompactList}\small\item\em Seventh-\/order smoothstep function. \end{DoxyCompactList}\item 
-std\+::vector$<$ float $>$ \mbox{\hyperlink{namespacehmap_a7b21fd49b06f741521d6f3c4f0cb0fc6}{softmax}} (const std\+::vector$<$ float $>$ \&values, float temperature=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
+std\+::vector$<$ float $>$ \mbox{\hyperlink{namespacehmap_a7b21fd49b06f741521d6f3c4f0cb0fc6}{softmax}} (const std\+::vector$<$ float $>$ \&values, float \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
 \begin{DoxyCompactList}\small\item\em Softmax function. \end{DoxyCompactList}\item 
 float \mbox{\hyperlink{namespacehmap_a2752dc48a6d7bac9d3798033d1e7b3dd}{threshold}} (float x, float x0, float x1)
 \begin{DoxyCompactList}\small\item\em Linear threshold. \end{DoxyCompactList}\item 
@@ -2071,6 +2093,8 @@ float \mbox{\hyperlink{namespacehmap_aaa59c49ff09267625f6c671c50862b28}{hash01}}
 \begin{DoxyCompactList}\small\item\em Computes a pseudo-\/random float in \mbox{[}0, 1) by hashing two 32-\/bit integers. \end{DoxyCompactList}\item 
 uint32\+\_\+t \mbox{\hyperlink{namespacehmap_a14676278eb3fb09febc338e982100af8}{hash32}} (uint32\+\_\+t x)
 \begin{DoxyCompactList}\small\item\em Integer hash function (Murmur3 / finalize style 32-\/bit mixer). \end{DoxyCompactList}\item 
+uint32\+\_\+t \mbox{\hyperlink{namespacehmap_ad640ae59b0a77dabfffc1a4a6aaa0b07}{hash\+\_\+fnv1a\+\_\+32}} (const std\+::string \&str)
+\begin{DoxyCompactList}\small\item\em Computes a deterministic 32-\/bit FNV-\/1a hash of a string. \end{DoxyCompactList}\item 
 uint64\+\_\+t \mbox{\hyperlink{namespacehmap_a03dbcfc2248c5e343c88b07aa90b2374}{splitmix64}} (uint64\+\_\+t x)
 \begin{DoxyCompactList}\small\item\em Computes a deterministic 64-\/bit hash using the Split\+Mix64 algorithm. \end{DoxyCompactList}\item 
 float \mbox{\hyperlink{namespacehmap_a1727bd2e6f80a1762f65db5583067fa8}{splitmix64\+\_\+to\+\_\+unit\+\_\+float}} (unsigned int seed, size\+\_\+t k)
@@ -2399,6 +2423,8 @@ void \mbox{\hyperlink{namespacehmap_a37e8c8ed7997432da123d8989639c8a5}{sum\+\_\+
 \item 
 {\footnotesize template$<$typename Func$>$ }\\void \mbox{\hyperlink{namespacehmap_a6bbca26bba2f2faac320f59df0ae8d8a}{for\+\_\+each\+\_\+pixel}} (\mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \&tex, Func \&\&func, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm)
 \item 
+\mbox{\hyperlink{structhmap_1_1Biome}{Biome}} \mbox{\hyperlink{namespacehmap_a6ebf76bf33ea49a0db0321b5877d9ec0}{mix}} (const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1Biome}{Biome}} $>$ \&biomes, const std\+::vector$<$ float $>$ \&weights)
+\begin{DoxyCompactList}\small\item\em Mixes a list of biomes using the given weights. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Forest}{Forest}} \mbox{\hyperlink{namespacehmap_af3586ede746fd5b974f46bd380be27f7}{grow\+\_\+forest\+\_\+competition\+\_\+nn}} (const \mbox{\hyperlink{classhmap_1_1Forest}{Forest}} \&forest, const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1Species}{Species}} $>$ \&species=\{\}, const \mbox{\hyperlink{structhmap_1_1InteractionMatrix}{Interaction\+Matrix}} \&competition\+\_\+matrix=\{\}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&max\+\_\+radius\+\_\+scale=\{\}, float max\+\_\+radius\+\_\+scale\+\_\+strength=1.\+0f, bool prune\+\_\+unviable=true, const \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}} \&bbox=\mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\{\})
 \begin{DoxyCompactList}\small\item\em Adjusts tree radii based on nearest-\/neighbor distances and species competition constraints. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Forest}{Forest}} \mbox{\hyperlink{namespacehmap_a63d76b7a93cc74693f051008505e85a0}{grow\+\_\+forest\+\_\+competition\+\_\+voronoi}} (const \mbox{\hyperlink{classhmap_1_1Forest}{Forest}} \&forest, const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1Species}{Species}} $>$ \&species=\{\}, const \mbox{\hyperlink{structhmap_1_1InteractionMatrix}{Interaction\+Matrix}} \&competition\+\_\+matrix=\{\}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&max\+\_\+radius\+\_\+scale=\{\}, float max\+\_\+radius\+\_\+scale\+\_\+strength=1.\+0f, bool prune\+\_\+unviable=true, const \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}} \&bbox=\mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\{\})
@@ -6962,6 +6988,126 @@ Carves river channels for an entire flow network represented by a \doxylink{clas
 \mbox{\texttt{in}}  & {\em bbox} & Domain bounding box. \\
 \hline
 \end{DoxyParams}
+\Hypertarget{namespacehmap_a25e8418e995d987e2022bbc58bed9170}\index{hmap@{hmap}!moisture@{moisture}}
+\index{moisture@{moisture}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{moisture()}{moisture()}}
+{\footnotesize\ttfamily \label{namespacehmap_a25e8418e995d987e2022bbc58bed9170} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::moisture (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{t}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{u}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{v}{, }\item[{float}]{sat\+\_\+scale}{ = {\ttfamily 2.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{evap\+\_\+rate}{ = {\ttfamily 0.05\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{precip\+\_\+rate}{ = {\ttfamily 0.2\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{int}]{n\+\_\+iter}{ = {\ttfamily 64}, }\item[{float}]{dt}{ = {\ttfamily 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+water\+\_\+mask}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+w}{ = {\ttfamily nullptr}, }\item[{float}]{uplift\+\_\+scale}{ = {\ttfamily 0.3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+precip}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Simulate atmospheric moisture transport in \mbox{[}0, 1\mbox{]} using a semi-\/\+Lagrangian advection-\/condensation model. 
+
+Saturation capacity varies exponentially with temperature {\ttfamily t} in \mbox{[}0, 1\mbox{]}\+: $q_{\text{sat}}(T) = \exp(k (T - 1))$, where $k$ is {\ttfamily sat\+\_\+scale}. At each step, moisture is advected along the wind field ({\ttfamily u}, {\ttfamily v}), replenished by evaporation (stronger over {\ttfamily p\+\_\+water\+\_\+mask} if provided), and condensed when exceeding $q_{\text{sat}}$.
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Surface temperature array in \mbox{[}0, 1\mbox{]}. \\
+\hline
+{\em u} & Wind x-\/velocity component. \\
+\hline
+{\em v} & Wind y-\/velocity component. \\
+\hline
+{\em sat\+\_\+scale} & Exponential saturation parameter $k \ge 0$. \\
+\hline
+{\em evap\+\_\+rate} & Evaporation rate in \mbox{[}0, 1\mbox{]}. \\
+\hline
+{\em precip\+\_\+rate} & Condensation/precipitation rate in \mbox{[}0, 1\mbox{]}. \\
+\hline
+{\em n\+\_\+iter} & Number of advection-\/condensation iterations. \\
+\hline
+{\em dt} & Advection time step (in grid cells per unit wind). \\
+\hline
+{\em p\+\_\+water\+\_\+mask} & Optional ocean/water mask (\texorpdfstring{$>$}{>} 0 acts as moisture source). \\
+\hline
+{\em p\+\_\+w} & Optional vertical uplift velocity (\texorpdfstring{$>$}{>} 0 enhances orographic condensation). \\
+\hline
+{\em uplift\+\_\+scale} & Strength of orographic uplift cooling when {\ttfamily p\+\_\+w} is provided. \\
+\hline
+{\em p\+\_\+precip} & \mbox{[}out\mbox{]} Optional accumulated precipitation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{classhmap_1_1Array}{Array} Moisture in \mbox{[}0, 1\mbox{]}.
+\end{DoxyReturn}
+{\bfseries{Example}} 
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{highmap_8hpp}{highmap.hpp}}"{}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ \mbox{\hyperlink{main_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}{main}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_adb8336ed4d83c15500872185dee45d50}{hmap::gpu::init\_opencl}}();}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ glm::ivec2\ shape\ =\ \{256,\ 256\};}
+\DoxyCodeLine{\ \ glm::vec2\ \ kw\ =\ \{4.f,\ 4.f\};}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ seed\ =\ 2;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ z\ =\ \mbox{\hyperlink{namespacehmap_a041b03657bcd71d20dcf2b95cd1618dd}{hmap::noise\_fbm}}(\mbox{\hyperlink{namespacehmap_ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581}{hmap::NoiseType::PERLIN}},\ shape,\ kw,\ seed);}
+\DoxyCodeLine{\ \ z\ =\ \mbox{\hyperlink{namespacehmap_a2f79d48265d4af608c9cb9ff078e7e01}{hmap::bulkify}}(z,\ \mbox{\hyperlink{namespacehmap_a55542a66f890ef9ecf5f82af2c23a0cfae1780174f7412d5a5593b324ea0db7cb}{hmap::PrimitiveType::PRIM\_CUBIC\_PULSE}},\ 1.f);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a262e6495cb2d02598f36a2b46114b2b4}{hmap::remap}}(z);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ u;}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ v;}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ w;}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_a9e47e03e32565eb0bc1110693ff7cc37}{hmap::gpu::wind\_simulation\_3d}}(z,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 30.f,\ \ \textcolor{comment}{//\ angle}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1.f,\ \ \ \textcolor{comment}{//\ speed}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 6,\ \ \ \ \ \textcolor{comment}{//\ nz\ layers}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.25f,\ \textcolor{comment}{//\ layer\_depth}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.05f,\ \textcolor{comment}{//\ stability}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.f,\ \ \ \textcolor{comment}{//\ blocking}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3,\ \ \ \ \ \textcolor{comment}{//\ v\_cycles}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{nullptr},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&u,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&v,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&w);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ t\ =\ \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{hmap::temperature}}(z);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ precip;}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ q\ =\ \mbox{\hyperlink{namespacehmap_a25e8418e995d987e2022bbc58bed9170}{hmap::moisture}}(t,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ u,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2.f,\ \ \ \textcolor{comment}{//\ sat\_scale}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.05f,\ \textcolor{comment}{//\ evap\_rate}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.2f,\ \ \textcolor{comment}{//\ precip\_rate}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 64,\ \ \ \ \textcolor{comment}{//\ n\_iter}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1.f,\ \ \ \textcolor{comment}{//\ dt}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{nullptr},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&w,\ \ \ \textcolor{comment}{//\ optional}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.3f,\ \textcolor{comment}{//\ uplift\_scale}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&precip);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a262e6495cb2d02598f36a2b46114b2b4}{hmap::remap}}(precip);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_ac2452e568959bc21c9b7b09202e5977a}{hmap::export\_banner\_png}}(\textcolor{stringliteral}{"{}ex\_moisture.png"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{z,\ t,\ q,\ precip\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced}{hmap::Cmap::JET}});}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+ \Hypertarget{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}\index{hmap@{hmap}!temperature@{temperature}}
+\index{temperature@{temperature}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{temperature()}{temperature()}}
+{\footnotesize\ttfamily \label{namespacehmap_a3fb85b232ac623b181f1cb3560be2206} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::temperature (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z}{, }\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{Uv\+Tile\+::unit}}()}, }\item[{\mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&}]{comm}{ = {\ttfamily \mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}()}}\end{DoxyParamCaption})}
+
+
+
+Compute surface temperature in \mbox{[}0, 1\mbox{]} from normalized elevation. 
+
+Normalizes {\ttfamily z} globally across tiles using {\ttfamily comm} and maps it to $T = 1 - z_{\text{norm}}$ (warmest at lowest elevation, coldest at highest elevation).
+
+
+\begin{DoxyParams}{Parameters}
+{\em z} & Input terrain elevation array. \\
+\hline
+{\em region} & Normalized UV-\/domain tile descriptor. \\
+\hline
+{\em comm} & Communicator for collective min/max normalization. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{classhmap_1_1Array}{Array} Surface temperature in \mbox{[}0, 1\mbox{]}. 
+\end{DoxyReturn}
 \Hypertarget{namespacehmap_a76b37b88acf83d6a5b21f1be1b50697e}\index{hmap@{hmap}!apply\_hillshade@{apply\_hillshade}}
 \index{apply\_hillshade@{apply\_hillshade}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{apply\_hillshade()}{apply\_hillshade()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
@@ -7512,7 +7658,29 @@ This function takes two input arrays and combines them into a single 8-\/bit col
 \end{DoxyCodeInclude}
 
 
-{\bfseries{Result}}  \Hypertarget{namespacehmap_af57ba0aebe498d0b79b91159d7e600b5}\index{hmap@{hmap}!luminance@{luminance}}
+{\bfseries{Result}}  \Hypertarget{namespacehmap_afb1704d090092eb82be2db22fe74dd29}\index{hmap@{hmap}!hsv\_to\_rgb@{hsv\_to\_rgb}}
+\index{hsv\_to\_rgb@{hsv\_to\_rgb}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{hsv\_to\_rgb()}{hsv\_to\_rgb()}}
+{\footnotesize\ttfamily \label{namespacehmap_afb1704d090092eb82be2db22fe74dd29} 
+glm\+::vec3 hmap\+::hsv\+\_\+to\+\_\+rgb (\begin{DoxyParamCaption}\item[{float}]{h}{, }\item[{float}]{s}{, }\item[{float}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Converts an HSV color to RGB. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em h} & Hue in \mbox{[}0, 1). \\
+\hline
+{\em s} & Saturation in \mbox{[}0, 1\mbox{]}. \\
+\hline
+{\em v} & Value in \mbox{[}0, 1\mbox{]}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+RGB color in \mbox{[}0, 1\mbox{]}\texorpdfstring{$^\wedge$}{\string^}3. 
+\end{DoxyReturn}
+\Hypertarget{namespacehmap_af57ba0aebe498d0b79b91159d7e600b5}\index{hmap@{hmap}!luminance@{luminance}}
 \index{luminance@{luminance}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{luminance()}{luminance()}}
 {\footnotesize\ttfamily \label{namespacehmap_af57ba0aebe498d0b79b91159d7e600b5} 
@@ -7654,7 +7822,7 @@ Luminance \doxylink{classhmap_1_1Array}{Array}.
 \end{DoxySeeAlso}
 \Hypertarget{namespacehmap_ad5894053c042e2076fbbc7003bf69451}\index{hmap@{hmap}!mix@{mix}}
 \index{mix@{mix}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
 {\footnotesize\ttfamily \label{namespacehmap_ad5894053c042e2076fbbc7003bf69451} 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::mix (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&}]{tex1}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&}]{tex2}{, }\item[{\mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}}}]{method}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}}}}\end{DoxyParamCaption})}
 
@@ -7799,7 +7967,7 @@ Mixed \doxylink{classhmap_1_1Texture}{Texture}.
 \mbox{\hyperlink{ex_mixbox_8cpp-example}{ex\+\_\+mixbox.\+cpp}}.\end{Desc}
 \Hypertarget{namespacehmap_aba3c0883b647456926804368b2a0728e}\index{hmap@{hmap}!mix@{mix}}
 \index{mix@{mix}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
 {\footnotesize\ttfamily \label{namespacehmap_aba3c0883b647456926804368b2a0728e} 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::mix (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&}]{tex1}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&}]{tex2}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{mask}{, }\item[{\mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}}}]{method}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}}}, }\item[{float}]{gain}{ = {\ttfamily 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption})}
 
@@ -7827,7 +7995,7 @@ Mixed \doxylink{classhmap_1_1Texture}{Texture}.
 \end{DoxyReturn}
 \Hypertarget{namespacehmap_a31a770d3f3a00d8cf4dd8478b5a50a17}\index{hmap@{hmap}!mix@{mix}}
 \index{mix@{mix}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
 {\footnotesize\ttfamily \label{namespacehmap_a31a770d3f3a00d8cf4dd8478b5a50a17} 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::mix (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*} $>$ \&}]{texs}{, }\item[{\mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}}}]{method}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}}}}\end{DoxyParamCaption})}
 
@@ -7940,7 +8108,7 @@ Computes normalized topographic residual on the input elevation array z with smo
 \end{DoxyParams}
 \Hypertarget{namespacehmap_a266ebf5aec193f5859cd1d2d12b3d8de}\index{hmap@{hmap}!terrain\_texture@{terrain\_texture}}
 \index{terrain\_texture@{terrain\_texture}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{terrain\_texture()}{terrain\_texture()}}
+\doxysubsubsection{\texorpdfstring{terrain\_texture()}{terrain\_texture()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
 {\footnotesize\ttfamily \label{namespacehmap_a266ebf5aec193f5859cd1d2d12b3d8de} 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::terrain\+\_\+texture (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+deposition}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+snow\+\_\+depth}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}} \&}]{params}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}}()}, }\item[{const \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}} \&}]{bbox}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1BBox2D_a774922e6b45626ab401057f33b8fbeda}{BBox2\+D\+::unit}}()}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+noise}{ = {\ttfamily nullptr}, }\item[{\mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&}]{comm}{ = {\ttfamily \mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}()}}\end{DoxyParamCaption})}
 
@@ -7970,7 +8138,27 @@ Combines slopes, ridges, flow accumulation, deposition, and noise octaves into a
 \begin{DoxyReturn}{Returns}
 4-\/channel RGBA \doxylink{classhmap_1_1Texture}{Texture}. 
 \end{DoxyReturn}
-\Hypertarget{namespacehmap_a2f2ca726f4e41128135e6c77120c66d8}\index{hmap@{hmap}!get\_colormap\_data@{get\_colormap\_data}}
+\Hypertarget{namespacehmap_ab61b72b288f58b8924c221acc1b1e98f}\index{hmap@{hmap}!terrain\_texture@{terrain\_texture}}
+\index{terrain\_texture@{terrain\_texture}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{terrain\_texture()}{terrain\_texture()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{namespacehmap_ab61b72b288f58b8924c221acc1b1e98f} 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::terrain\+\_\+texture (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}}]{base}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}}]{dry}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}}]{subsoil}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}}]{sediment}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}}]{cliff}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}}]{ridge}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*}}]{cover}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+deposition}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+cover\+\_\+depth}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}} \&}]{params}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}}()}, }\item[{const \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}} \&}]{bbox}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1BBox2D_a774922e6b45626ab401057f33b8fbeda}{BBox2\+D\+::unit}}()}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+noise}{ = {\ttfamily nullptr}, }\item[{\mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&}]{comm}{ = {\ttfamily \mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}()}}\end{DoxyParamCaption})}
+
+
+
+Overload of terrain\+\_\+texture accepting optional per-\/pixel base color Textures. 
+
+Any non-\/null \doxylink{classhmap_1_1Texture}{Texture} overrides the corresponding uniform color in {\ttfamily params}. \Hypertarget{namespacehmap_a1bedb5e4abe2c723f881c6eab44ce4f5}\index{hmap@{hmap}!terrain\_texture@{terrain\_texture}}
+\index{terrain\_texture@{terrain\_texture}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{terrain\_texture()}{terrain\_texture()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{namespacehmap_a1bedb5e4abe2c723f881c6eab44ce4f5} 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::terrain\+\_\+texture (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z}{, }\item[{const \mbox{\hyperlink{structhmap_1_1BiomeField}{Biome\+Field}} \&}]{bf}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+deposition}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+cover\+\_\+depth}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}} \&}]{params}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}}()}, }\item[{const \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}} \&}]{bbox}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1BBox2D_a774922e6b45626ab401057f33b8fbeda}{BBox2\+D\+::unit}}()}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+noise}{ = {\ttfamily nullptr}, }\item[{\mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&}]{comm}{ = {\ttfamily \mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}()}}\end{DoxyParamCaption})}
+
+
+
+Overload of terrain\+\_\+texture driven by a \doxylink{structhmap_1_1BiomeField}{Biome\+Field} using abstract surface roles ("{}base"{}, "{}dry"{}, "{}subsoil"{}, "{}sediment"{}, "{}cliff"{}, "{}ridge"{}, "{}cover"{}). 
+
+Any role present in {\ttfamily bf.\+colors} overrides the corresponding uniform color in {\ttfamily params}. \Hypertarget{namespacehmap_a2f2ca726f4e41128135e6c77120c66d8}\index{hmap@{hmap}!get\_colormap\_data@{get\_colormap\_data}}
 \index{get\_colormap\_data@{get\_colormap\_data}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{get\_colormap\_data()}{get\_colormap\_data()}}
 {\footnotesize\ttfamily \label{namespacehmap_a2f2ca726f4e41128135e6c77120c66d8} 
@@ -32932,6 +33120,24 @@ Integer hash function (Murmur3 / finalize style 32-\/bit mixer).
 \begin{DoxyReturn}{Returns}
 Hashed 32-\/bit value. 
 \end{DoxyReturn}
+\Hypertarget{namespacehmap_ad640ae59b0a77dabfffc1a4a6aaa0b07}\index{hmap@{hmap}!hash\_fnv1a\_32@{hash\_fnv1a\_32}}
+\index{hash\_fnv1a\_32@{hash\_fnv1a\_32}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{hash\_fnv1a\_32()}{hash\_fnv1a\_32()}}
+{\footnotesize\ttfamily \label{namespacehmap_ad640ae59b0a77dabfffc1a4a6aaa0b07} 
+uint32\+\_\+t hmap\+::hash\+\_\+fnv1a\+\_\+32 (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{str}{}\end{DoxyParamCaption})}
+
+
+
+Computes a deterministic 32-\/bit FNV-\/1a hash of a string. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em str} & Input string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+32-\/bit hashed value. 
+\end{DoxyReturn}
 \Hypertarget{namespacehmap_a03dbcfc2248c5e343c88b07aa90b2374}\index{hmap@{hmap}!splitmix64@{splitmix64}}
 \index{splitmix64@{splitmix64}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{splitmix64()}{splitmix64()}}
@@ -38661,6 +38867,28 @@ void hmap\+::for\+\_\+each\+\_\+tile (\begin{DoxyParamCaption}\item[{const \mbox
 template$<$typename Func$>$ \\
 void hmap\+::for\+\_\+each\+\_\+pixel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \&}]{tex}{, }\item[{Func \&\&}]{func}{, }\item[{const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&}]{cm}{}\end{DoxyParamCaption})}
 
+\Hypertarget{namespacehmap_a6ebf76bf33ea49a0db0321b5877d9ec0}\index{hmap@{hmap}!mix@{mix}}
+\index{mix@{mix}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{namespacehmap_a6ebf76bf33ea49a0db0321b5877d9ec0} 
+\mbox{\hyperlink{structhmap_1_1Biome}{Biome}} hmap\+::mix (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1Biome}{Biome}} $>$ \&}]{biomes}{, }\item[{const std\+::vector$<$ float $>$ \&}]{weights}{}\end{DoxyParamCaption})}
+
+
+
+Mixes a list of biomes using the given weights. 
+
+Uses the label of the dominant biome (highest weight). Future scalar and color properties will be blended by weighted barycenter / linear mix.
+
+
+\begin{DoxyParams}{Parameters}
+{\em biomes} & Input biomes. \\
+\hline
+{\em weights} & Corresponding weights in \mbox{[}0, 1\mbox{]} (normalized internally). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Mixed \doxylink{structhmap_1_1Biome}{Biome}, or default \doxylink{structhmap_1_1Biome}{Biome} if empty / zero total weight. 
+\end{DoxyReturn}
 \Hypertarget{namespacehmap_af3586ede746fd5b974f46bd380be27f7}\index{hmap@{hmap}!grow\_forest\_competition\_nn@{grow\_forest\_competition\_nn}}
 \index{grow\_forest\_competition\_nn@{grow\_forest\_competition\_nn}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{grow\_forest\_competition\_nn()}{grow\_forest\_competition\_nn()}}

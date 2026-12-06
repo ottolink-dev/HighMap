@@ -109,6 +109,12 @@
     <innerclass refid="structhmap_1_1VirtualArray" prot="public">hmap::VirtualArray</innerclass>
     <innerclass refid="classhmap_1_1VirtualTexture" prot="public">hmap::VirtualTexture</innerclass>
     <innerclass refid="structhmap_1_1VirtualTextureStorage" prot="public">hmap::VirtualTextureStorage</innerclass>
+    <innerclass refid="structhmap_1_1BiomeColors" prot="public">hmap::BiomeColors</innerclass>
+    <innerclass refid="structhmap_1_1Biome" prot="public">hmap::Biome</innerclass>
+    <innerclass refid="structhmap_1_1BiomeFieldColors" prot="public">hmap::BiomeFieldColors</innerclass>
+    <innerclass refid="structhmap_1_1BiomeField" prot="public">hmap::BiomeField</innerclass>
+    <innerclass refid="structhmap_1_1BiomeLUTEntry" prot="public">hmap::BiomeLUTEntry</innerclass>
+    <innerclass refid="classhmap_1_1BiomeLUT" prot="public">hmap::BiomeLUT</innerclass>
     <innerclass refid="classhmap_1_1Forest" prot="public">hmap::Forest</innerclass>
     <innerclass refid="structhmap_1_1InteractionMatrix" prot="public">hmap::InteractionMatrix</innerclass>
     <innerclass refid="structhmap_1_1ForestScaleSampler" prot="public">hmap::ForestScaleSampler</innerclass>
@@ -9705,6 +9711,287 @@
         </inbodydescription>
         <location file="HighMap/src/carving/trench.cpp" line="837" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="837" bodyend="869" declfile="HighMap/include/highmap/carving.hpp" declline="461" declcolumn="6"/>
       </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a25e8418e995d987e2022bbc58bed9170" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::moisture</definition>
+        <argsstring>(const Array &amp;t, const Array &amp;u, const Array &amp;v, float sat_scale=2.f, float evap_rate=0.05f, float precip_rate=0.2f, int n_iter=64, float dt=1.f, const Array *p_water_mask=nullptr, const Array *p_w=nullptr, float uplift_scale=0.3f, Array *p_precip=nullptr)</argsstring>
+        <name>moisture</name>
+        <qualifiedname>hmap::moisture</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>t</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>v</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>sat_scale</declname>
+          <defval>2.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>evap_rate</declname>
+          <defval>0.05<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>precip_rate</declname>
+          <defval>0.2<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>n_iter</declname>
+          <defval>64</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>dt</declname>
+          <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_water_mask</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_w</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>uplift_scale</declname>
+          <defval>0.3<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_precip</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Simulate atmospheric moisture transport in [0, 1] using a semi-Lagrangian advection-condensation model. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Saturation capacity varies exponentially with temperature <computeroutput>t</computeroutput> in [0, 1]: <formula id="5">$q_{\text{sat}}(T) = \exp(k (T - 1))$</formula>, where <formula id="6">$k$</formula> is <computeroutput>sat_scale</computeroutput>. At each step, moisture is advected along the wind field (<computeroutput>u</computeroutput>, <computeroutput>v</computeroutput>), replenished by evaporation (stronger over <computeroutput>p_water_mask</computeroutput> if provided), and condensed when exceeding <formula id="7">$q_{\text{sat}}$</formula>.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Surface temperature array in [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>u</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Wind x-velocity component. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>v</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Wind y-velocity component. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sat_scale</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Exponential saturation parameter <formula id="8">$k \ge 0$</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>evap_rate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Evaporation rate in [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>precip_rate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Condensation/precipitation rate in [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>n_iter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of advection-condensation iterations. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>dt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Advection time step (in grid cells per unit wind). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_water_mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional ocean/water mask (&gt; 0 acts as moisture source). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_w</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional vertical uplift velocity (&gt; 0 enhances orographic condensation). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>uplift_scale</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Strength of orographic uplift cooling when <computeroutput>p_w</computeroutput> is provided. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_precip</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>[out] Optional accumulated precipitation. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> Moisture in [0, 1].</para>
+</simplesect>
+<bold>Example</bold> <programlisting filename="ex_moisture.cpp"><codeline><highlight class="preprocessor">#include<sp/>&quot;<ref refid="highmap_8hpp" kindref="compound">highmap.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="main_8cpp_1a3c04138a5bfe5d72780bb7e82a18e627" kindref="member">main</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal">{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1adb8336ed4d83c15500872185dee45d50" kindref="member">hmap::gpu::init_opencl</ref>();</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>glm::ivec2<sp/>shape<sp/>=<sp/>{256,<sp/>256};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>glm::vec2<sp/><sp/>kw<sp/>=<sp/>{4.f,<sp/>4.f};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed<sp/>=<sp/>2;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1a041b03657bcd71d20dcf2b95cd1618dd" kindref="member">hmap::noise_fbm</ref>(<ref refid="namespacehmap_1ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581" kindref="member">hmap::NoiseType::PERLIN</ref>,<sp/>shape,<sp/>kw,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1a2f79d48265d4af608c9cb9ff078e7e01" kindref="member">hmap::bulkify</ref>(z,<sp/><ref refid="namespacehmap_1a55542a66f890ef9ecf5f82af2c23a0cfae1780174f7412d5a5593b324ea0db7cb" kindref="member">hmap::PrimitiveType::PRIM_CUBIC_PULSE</ref>,<sp/>1.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>u;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>v;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>w;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a9e47e03e32565eb0bc1110693ff7cc37" kindref="member">hmap::gpu::wind_simulation_3d</ref>(z,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>30.f,<sp/><sp/></highlight><highlight class="comment">//<sp/>angle</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>1.f,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>speed</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>6,<sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>nz<sp/>layers</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.25f,<sp/></highlight><highlight class="comment">//<sp/>layer_depth</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.05f,<sp/></highlight><highlight class="comment">//<sp/>stability</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.f,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>blocking</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>3,<sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>v_cycles</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;u,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;v,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;w);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>t<sp/>=<sp/><ref refid="namespacehmap_1a3fb85b232ac623b181f1cb3560be2206" kindref="member">hmap::temperature</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>precip;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>q<sp/>=<sp/><ref refid="namespacehmap_1a25e8418e995d987e2022bbc58bed9170" kindref="member">hmap::moisture</ref>(t,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>u,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>v,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>2.f,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>sat_scale</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.05f,<sp/></highlight><highlight class="comment">//<sp/>evap_rate</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.2f,<sp/><sp/></highlight><highlight class="comment">//<sp/>precip_rate</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>64,<sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>n_iter</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>1.f,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>dt</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;w,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>optional</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.3f,<sp/></highlight><highlight class="comment">//<sp/>uplift_scale</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;precip);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(precip);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ac2452e568959bc21c9b7b09202e5977a" kindref="member">hmap::export_banner_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_moisture.png&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{z,<sp/>t,<sp/>q,<sp/>precip},</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced" kindref="member">hmap::Cmap::JET</ref>);</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/climate/moisture.cpp" line="43" column="7" bodyfile="HighMap/src/climate/moisture.cpp" bodystart="43" bodyend="124" declfile="HighMap/include/highmap/climate/moisture.hpp" declline="47" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a3fb85b232ac623b181f1cb3560be2206" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::temperature</definition>
+        <argsstring>(const Array &amp;z, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
+        <name>temperature</name>
+        <qualifiedname>hmap::temperature</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> &amp;</type>
+          <declname>region</declname>
+          <defval><ref refid="structhmap_1_1UvTile_1acac98391a9428457ac4d8f3cca886c4e" kindref="member">UvTile::unit</ref>()</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> &amp;</type>
+          <declname>comm</declname>
+          <defval><ref refid="classhmap_1_1SingleArrayComm_1a4cc8e4cdcf75624d4dbf641f4da8435a" kindref="member">SingleArrayComm::instance</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>Compute surface temperature in [0, 1] from normalized elevation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Normalizes <computeroutput>z</computeroutput> globally across tiles using <computeroutput>comm</computeroutput> and maps it to <formula id="9">$T = 1 - z_{\text{norm}}$</formula> (warmest at lowest elevation, coldest at highest elevation).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input terrain elevation array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>region</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Normalized UV-domain tile descriptor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>comm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Communicator for collective min/max normalization. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> Surface temperature in [0, 1]. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/climate/temperature.cpp" line="12" column="7" bodyfile="HighMap/src/climate/temperature.cpp" bodystart="12" bodyend="40" declfile="HighMap/include/highmap/climate/temperature.hpp" declline="32" declcolumn="7"/>
+      </memberdef>
       <memberdef kind="function" id="namespacehmap_1a76b37b88acf83d6a5b21f1be1b50697e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::apply_hillshade</definition>
@@ -10988,6 +11275,61 @@
         </inbodydescription>
         <location file="HighMap/src/colorize/colorize.cpp" line="783" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="783" bodyend="828" declfile="HighMap/include/highmap/colorize.hpp" declline="461" declcolumn="9"/>
       </memberdef>
+      <memberdef kind="function" id="namespacehmap_1afb1704d090092eb82be2db22fe74dd29" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>glm::vec3</type>
+        <definition>glm::vec3 hmap::hsv_to_rgb</definition>
+        <argsstring>(float h, float s, float v)</argsstring>
+        <name>hsv_to_rgb</name>
+        <qualifiedname>hmap::hsv_to_rgb</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>h</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>v</declname>
+        </param>
+        <briefdescription>
+<para>Converts an HSV color to RGB. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>h</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Hue in [0, 1). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Saturation in [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>v</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value in [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>RGB color in [0, 1]^3. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/colorize/color_adjust.cpp" line="185" column="11" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="185" bodyend="228" declfile="HighMap/include/highmap/colorize.hpp" declline="471" declcolumn="11"/>
+      </memberdef>
       <memberdef kind="function" id="namespacehmap_1af57ba0aebe498d0b79b91159d7e600b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::luminance</definition>
@@ -11129,7 +11471,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="830" column="7" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="830" bodyend="834" declfile="HighMap/include/highmap/colorize.hpp" declline="484" declcolumn="7"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="830" column="7" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="830" bodyend="834" declfile="HighMap/include/highmap/colorize.hpp" declline="494" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad5894053c042e2076fbbc7003bf69451" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11296,7 +11638,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="836" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="836" bodyend="898" declfile="HighMap/include/highmap/colorize.hpp" declline="506" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="836" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="836" bodyend="898" declfile="HighMap/include/highmap/colorize.hpp" declline="516" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aba3c0883b647456926804368b2a0728e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11378,7 +11720,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="900" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="900" bodyend="972" declfile="HighMap/include/highmap/colorize.hpp" declline="524" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="900" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="900" bodyend="972" declfile="HighMap/include/highmap/colorize.hpp" declline="534" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a31a770d3f3a00d8cf4dd8478b5a50a17" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11422,7 +11764,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="974" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="974" bodyend="998" declfile="HighMap/include/highmap/colorize.hpp" declline="536" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="974" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="974" bodyend="998" declfile="HighMap/include/highmap/colorize.hpp" declline="546" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5421f279cef2873c17b26c610a7fd87a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11492,7 +11834,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="1000" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="1000" bodyend="1091" declfile="HighMap/include/highmap/colorize.hpp" declline="554" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="1000" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="1000" bodyend="1091" declfile="HighMap/include/highmap/colorize.hpp" declline="564" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a54eb8ce4196d73517024dbe2af5af81b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>glm::vec3</type>
@@ -11536,7 +11878,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/color_adjust.cpp" line="34" column="11" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="34" bodyend="41" declfile="HighMap/include/highmap/colorize.hpp" declline="569" declcolumn="11"/>
+        <location file="HighMap/src/colorize/color_adjust.cpp" line="34" column="11" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="34" bodyend="41" declfile="HighMap/include/highmap/colorize.hpp" declline="579" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a473177c74de27a056808d861d35eb1f3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -11578,7 +11920,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/color_adjust.cpp" line="138" column="6" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="138" bodyend="159" declfile="HighMap/include/highmap/colorize.hpp" declline="581" declcolumn="6"/>
+        <location file="HighMap/src/colorize/color_adjust.cpp" line="138" column="6" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="138" bodyend="159" declfile="HighMap/include/highmap/colorize.hpp" declline="591" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa26e98751bbe16f0223c8c117a35ec6e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -11645,7 +11987,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/color_adjust.cpp" line="161" column="6" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="161" bodyend="183" declfile="HighMap/include/highmap/colorize.hpp" declline="597" declcolumn="6"/>
+        <location file="HighMap/src/colorize/color_adjust.cpp" line="161" column="6" bodyfile="HighMap/src/colorize/color_adjust.cpp" bodystart="161" bodyend="183" declfile="HighMap/include/highmap/colorize.hpp" declline="607" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a266ebf5aec193f5859cd1d2d12b3d8de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11755,7 +12097,145 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/terrain_texture.cpp" line="25" column="9" bodyfile="HighMap/src/colorize/terrain_texture.cpp" bodystart="25" bodyend="286" declfile="HighMap/include/highmap/colorize.hpp" declline="619" declcolumn="9"/>
+        <location file="HighMap/src/colorize/terrain_texture.cpp" line="26" column="9" bodyfile="HighMap/src/colorize/terrain_texture.cpp" bodystart="26" bodyend="287" declfile="HighMap/include/highmap/colorize.hpp" declline="629" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1ab61b72b288f58b8924c221acc1b1e98f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
+        <definition>Texture hmap::terrain_texture</definition>
+        <argsstring>(const Array &amp;z, const Texture *base, const Texture *dry=nullptr, const Texture *subsoil=nullptr, const Texture *sediment=nullptr, const Texture *cliff=nullptr, const Texture *ridge=nullptr, const Texture *cover=nullptr, const Array *p_deposition=nullptr, const Array *p_cover_depth=nullptr, const TerrainTextureParams &amp;params=TerrainTextureParams(), const BBox2D &amp;bbox=BBox2D::unit(), const Array *p_noise=nullptr, ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
+        <name>terrain_texture</name>
+        <qualifiedname>hmap::terrain_texture</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref> *</type>
+          <declname>base</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref> *</type>
+          <declname>dry</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref> *</type>
+          <declname>subsoil</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref> *</type>
+          <declname>sediment</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref> *</type>
+          <declname>cliff</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref> *</type>
+          <declname>ridge</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref> *</type>
+          <declname>cover</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_deposition</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_cover_depth</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1TerrainTextureParams" kindref="compound">TerrainTextureParams</ref> &amp;</type>
+          <declname>params</declname>
+          <defval><ref refid="structhmap_1_1TerrainTextureParams" kindref="compound">TerrainTextureParams</ref>()</defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1BBox2D" kindref="compound">BBox2D</ref> &amp;</type>
+          <declname>bbox</declname>
+          <defval><ref refid="structhmap_1_1BBox2D_1a774922e6b45626ab401057f33b8fbeda" kindref="member">BBox2D::unit</ref>()</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_noise</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> &amp;</type>
+          <declname>comm</declname>
+          <defval><ref refid="classhmap_1_1SingleArrayComm_1a4cc8e4cdcf75624d4dbf641f4da8435a" kindref="member">SingleArrayComm::instance</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>Overload of terrain_texture accepting optional per-pixel base color Textures. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Any non-null <ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref> overrides the corresponding uniform color in <computeroutput>params</computeroutput>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/colorize/terrain_texture.cpp" line="289" column="9" bodyfile="HighMap/src/colorize/terrain_texture.cpp" bodystart="289" bodyend="325" declfile="HighMap/include/highmap/colorize.hpp" declline="644" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a1bedb5e4abe2c723f881c6eab44ce4f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
+        <definition>Texture hmap::terrain_texture</definition>
+        <argsstring>(const Array &amp;z, const BiomeField &amp;bf, const Array *p_deposition=nullptr, const Array *p_cover_depth=nullptr, const TerrainTextureParams &amp;params=TerrainTextureParams(), const BBox2D &amp;bbox=BBox2D::unit(), const Array *p_noise=nullptr, ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
+        <name>terrain_texture</name>
+        <qualifiedname>hmap::terrain_texture</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1BiomeField" kindref="compound">BiomeField</ref> &amp;</type>
+          <declname>bf</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_deposition</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_cover_depth</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1TerrainTextureParams" kindref="compound">TerrainTextureParams</ref> &amp;</type>
+          <declname>params</declname>
+          <defval><ref refid="structhmap_1_1TerrainTextureParams" kindref="compound">TerrainTextureParams</ref>()</defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1BBox2D" kindref="compound">BBox2D</ref> &amp;</type>
+          <declname>bbox</declname>
+          <defval><ref refid="structhmap_1_1BBox2D_1a774922e6b45626ab401057f33b8fbeda" kindref="member">BBox2D::unit</ref>()</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_noise</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> &amp;</type>
+          <declname>comm</declname>
+          <defval><ref refid="classhmap_1_1SingleArrayComm_1a4cc8e4cdcf75624d4dbf641f4da8435a" kindref="member">SingleArrayComm::instance</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>Overload of terrain_texture driven by a <ref refid="structhmap_1_1BiomeField" kindref="compound">BiomeField</ref> using abstract surface roles (&quot;base&quot;, &quot;dry&quot;, &quot;subsoil&quot;, &quot;sediment&quot;, &quot;cliff&quot;, &quot;ridge&quot;, &quot;cover&quot;). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Any role present in <computeroutput>bf.colors</computeroutput> overrides the corresponding uniform color in <computeroutput>params</computeroutput>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/colorize/terrain_texture.cpp" line="327" column="9" bodyfile="HighMap/src/colorize/terrain_texture.cpp" bodystart="327" bodyend="350" declfile="HighMap/include/highmap/colorize.hpp" declline="670" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2f2ca726f4e41128135e6c77120c66d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; glm::vec3 &gt;</type>
@@ -21246,7 +21726,7 @@ If no mask is provided:<itemizedlist>
         </briefdescription>
         <detaileddescription>
 <para>This function performs isotropic Laplacian diffusion on a 2D array using an explicit finite-difference scheme. Each cell is updated according to the local Laplacian computed from its 8 surrounding neighbors:</para>
-<para><formula id="8">\[A_{i,j}^{t+1} = A_{i,j}^{t} + \sigma \cdot
+<para><formula id="13">\[A_{i,j}^{t+1} = A_{i,j}^{t} + \sigma \cdot
 \left( \sum_{(p,q)\in N_{8}(i,j)} A_{p,q}^{t} - 8A_{i,j}^{t} \right)
 \]</formula></para>
 <para>where ( N_{8}(i,j) ) denotes the 8 neighboring cells.</para>
@@ -22049,7 +22529,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </briefdescription>
         <detaileddescription>
 <para>This function approximates the effect of a median filter by computing the local minimum, maximum, and mean values within a square neighborhood of radius <computeroutput>ir</computeroutput>, and averaging the results:</para>
-<para><formula id="9">\[\text{pseudo\_median}(x, y) = \frac{\text{min} + \text{max} + \text{mean}}{3}
+<para><formula id="14">\[\text{pseudo\_median}(x, y) = \frac{\text{min} + \text{max} + \text{mean}}{3}
 \]</formula></para>
 <para>This method is computationally cheaper than a true median filter and can approximate its noise-reduction and edge-preserving properties to some extent.</para>
 <para><parameterlist kind="param"><parameteritem>
@@ -22065,7 +22545,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <parametername>ir</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Radius of the square neighborhood (kernel size will be  <formula id="10">$2
+<para>Radius of the square neighborhood (kernel size will be  <formula id="15">$2
               \cdot ir + 1$</formula>). </para>
 </parameterdescription>
 </parameteritem>
@@ -27275,7 +27755,7 @@ This function:<itemizedlist>
 <para>Create a continuous 2D function from a sampled array. </para>
         </briefdescription>
         <detaileddescription>
-<para>This adaptor takes a discrete 2D array (indexed by i, j) defined over a bounding box and returns a continuous function <formula id="13">$f(x, y)$</formula> that interpolates values at arbitrary 2D positions inside the bounding box.</para>
+<para>This adaptor takes a discrete 2D array (indexed by i, j) defined over a bounding box and returns a continuous function <formula id="18">$f(x, y)$</formula> that interpolates values at arbitrary 2D positions inside the bounding box.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>array</parametername>
@@ -29876,7 +30356,7 @@ This function:<itemizedlist>
 <parametername>density_mask</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>2D array defining the spatial density field over the bounding box. Values should lie in <formula id="14">$[0,1]$</formula>. </para>
+<para>2D array defining the spatial density field over the bounding box. Values should lie in <formula id="19">$[0,1]$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -33888,8 +34368,8 @@ See unit tests: <ref refid="test__splines_8cpp" kindref="compound">test_splines.
 <para>Create a continuous 2D function from a sampled array. </para>
         </briefdescription>
         <detaileddescription>
-<para>This adaptor takes a discrete 2D array (indexed by i, j) defined over a bounding box and returns a continuous function <formula id="13">$f(x, y)$</formula> that interpolates values at arbitrary 2D positions inside the bounding box.</para>
-<para>The function maps a point <formula id="15">$p = (x, y)$</formula> in world coordinates to array indices <formula id="16">$(i, j)$</formula> and interpolates the array values.</para>
+<para>This adaptor takes a discrete 2D array (indexed by i, j) defined over a bounding box and returns a continuous function <formula id="18">$f(x, y)$</formula> that interpolates values at arbitrary 2D positions inside the bounding box.</para>
+<para>The function maps a point <formula id="20">$p = (x, y)$</formula> in world coordinates to array indices <formula id="21">$(i, j)$</formula> and interpolates the array values.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>array</parametername>
@@ -34650,18 +35130,18 @@ See unit tests: <ref refid="test__splines_8cpp" kindref="compound">test_splines.
 <para>Compute the divergence of a 2D gradient field. </para>
         </briefdescription>
         <detaileddescription>
-<para>Given two scalar fields representing the horizontal and vertical derivatives of a height map:    <formula id="17">\[    p(x, y) = \frac{\partial h}{\partial x}, \qquad q(x, y) = \frac{\partial
+<para>Given two scalar fields representing the horizontal and vertical derivatives of a height map:    <formula id="22">\[    p(x, y) = \frac{\partial h}{\partial x}, \qquad q(x, y) = \frac{\partial
 h}{\partial y}
-\]</formula> this function returns the divergence:    <formula id="18">\[    f(x, y) = \frac{\partial p}{\partial x}(x, y)
+\]</formula> this function returns the divergence:    <formula id="23">\[    f(x, y) = \frac{\partial p}{\partial x}(x, y)
             + \frac{\partial q}{\partial y}(x, y)
 \]</formula></para>
-<para>The divergence is a key term for solving the Poisson equation <formula id="19">$\nabla^2 h = f$</formula> when reconstructing a height field from gradients or from a normal map.</para>
+<para>The divergence is a key term for solving the Poisson equation <formula id="24">$\nabla^2 h = f$</formula> when reconstructing a height field from gradients or from a normal map.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>dx</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> of horizontal derivatives ( <formula id="20">$\partial h / \partial x$</formula>). Must have the same dimensions as <computeroutput>dy</computeroutput>. </para>
+<para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> of horizontal derivatives ( <formula id="25">$\partial h / \partial x$</formula>). Must have the same dimensions as <computeroutput>dy</computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -34669,11 +35149,11 @@ h}{\partial y}
 <parametername>dy</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> of vertical derivatives ( <formula id="21">$\partial h / \partial y$</formula>). Must have the same dimensions as <computeroutput>dx</computeroutput>.</para>
+<para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> of vertical derivatives ( <formula id="26">$\partial h / \partial y$</formula>). Must have the same dimensions as <computeroutput>dx</computeroutput>.</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>A new <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> containing the divergence <formula id="13">$f(x, y)$</formula> for each pixel. The returned array has the same size as the inputs.</para>
+<simplesect kind="return"><para>A new <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> containing the divergence <formula id="18">$f(x, y)$</formula> for each pixel. The returned array has the same size as the inputs.</para>
 </simplesect>
 See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradient.cpp</ref> </para>
         </detaileddescription>
@@ -35682,7 +36162,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
 <para>Solve the Poisson equation ∇²h = rhs using Gauss–Seidel iteration. </para>
         </briefdescription>
         <detaileddescription>
-<para>This function assumes Dirichlet boundary conditions (height = 0 at the edges). The algorithm updates interior points according to:        <formula id="22">\[ h(x, y) = (1
+<para>This function assumes Dirichlet boundary conditions (height = 0 at the edges). The algorithm updates interior points according to:        <formula id="27">\[ h(x, y) = (1
 - \omega) h(x, y)
           + \omega \cdot 0.25 \big(
               h(x+1, y) + h(x-1, y)
@@ -35743,7 +36223,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
 <para>Unwraps a 2D phase array to correct discontinuities in phase data. </para>
         </briefdescription>
         <detaileddescription>
-<para>This function unwraps phase values in the given array, ensuring that discontinuities exceeding <formula id="23">$ \pi $</formula> are adjusted to provide a continuous phase result.</para>
+<para>This function unwraps phase values in the given array, ensuring that discontinuities exceeding <formula id="28">$ \pi $</formula> are adjusted to provide a continuous phase result.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>alpha</parametername>
@@ -41514,7 +41994,7 @@ The output path consists of:<itemizedlist>
 <para>Perform harmonic interpolation on a 2D array with 2D variable diffusion coefficients (Dx, Dy) using the Successive Over-Relaxation (SOR) method. </para>
         </briefdescription>
         <detaileddescription>
-<para>Solves the steady-state anisotropic diffusion equation:     <formula id="31">\[\nabla \cdot (\mathbf{D} \nabla u) = \frac{\partial}{\partial x}\left(D_x
+<para>Solves the steady-state anisotropic diffusion equation:     <formula id="36">\[\nabla \cdot (\mathbf{D} \nabla u) = \frac{\partial}{\partial x}\left(D_x
 \frac{\partial u}{\partial x}\right) +
 \frac{\partial}{\partial y}\left(D_y \frac{\partial u}{\partial y}\right) = 0
 \]</formula></para>
@@ -45016,8 +45496,8 @@ The output path consists of:<itemizedlist>
 <para>Computes the Topographic Wetness Index (TWI). </para>
         </briefdescription>
         <detaileddescription>
-<para>TWI (compound topographic index) is a steady-state hydrological indicator estimating the tendency of terrain to accumulate water based on its topography:   <formula id="32">\[    \text{TWI} = \ln\left(\frac{a}{\tan(\beta)}\right)
-\]</formula> where <formula id="33">$a$</formula> is the upslope contributing area computed via <formula id="34">$D_\infty$</formula> flow accumulation, and <formula id="35">$\beta$</formula> is the local slope.</para>
+<para>TWI (compound topographic index) is a steady-state hydrological indicator estimating the tendency of terrain to accumulate water based on its topography:   <formula id="37">\[    \text{TWI} = \ln\left(\frac{a}{\tan(\beta)}\right)
+\]</formula> where <formula id="38">$a$</formula> is the upslope contributing area computed via <formula id="39">$D_\infty$</formula> flow accumulation, and <formula id="40">$\beta$</formula> is the local slope.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>z</parametername>
@@ -45039,7 +45519,7 @@ The output path consists of:<itemizedlist>
 <parametername>min_slope</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Minimum slope threshold <formula id="36">$\tan(\beta)$</formula> to prevent division by zero in flat areas (default: 1e-4f). </para>
+<para>Minimum slope threshold <formula id="41">$\tan(\beta)$</formula> to prevent division by zero in flat areas (default: 1e-4f). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -45517,7 +45997,7 @@ The output path consists of:<itemizedlist>
 <para>Combine a list of layers in linear space. </para>
         </briefdescription>
         <detaileddescription>
-<para>Multiplies layer values blended with weights:   <formula id="37">\[\text{result} = \prod_{i=0}^{N-1} \text{lerp}(1, L_i, w_i)
+<para>Multiplies layer values blended with weights:   <formula id="42">\[\text{result} = \prod_{i=0}^{N-1} \text{lerp}(1, L_i, w_i)
 \]</formula></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -45568,7 +46048,7 @@ The output path consists of:<itemizedlist>
 <para>Combine a list of layers in log space. </para>
         </briefdescription>
         <detaileddescription>
-<para>Computes the weighted geometric combination in log space:   <formula id="38">\[\text{result} = \exp\left(\sum_{i=0}^{N-1} w_i \log_{\text{safe}}(L_i,
+<para>Computes the weighted geometric combination in log space:   <formula id="43">\[\text{result} = \exp\left(\sum_{i=0}^{N-1} w_i \log_{\text{safe}}(L_i,
 \epsilon)\right) \]</formula></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -46224,7 +46704,7 @@ The output path consists of:<itemizedlist>
 <para>Sigmoid function. </para>
         </briefdescription>
         <detaileddescription>
-<para>Applies the generalized sigmoid transformation element-wise:    <formula id="39">\[y = v_{\min} + \frac{v_{\max} - v_{\min}}
+<para>Applies the generalized sigmoid transformation element-wise:    <formula id="44">\[y = v_{\min} + \frac{v_{\max} - v_{\min}}
     {1 + \exp\left(-\frac{x - x_0}{\text{width}}\right)}
 \]</formula></para>
 <para><parameterlist kind="param"><parameteritem>
@@ -47895,7 +48375,7 @@ The output path consists of:<itemizedlist>
 <para>Generalized Rvachev R-function for smooth minimum / intersection (exact zero-set). </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="40">\[R_{\min}(f_1, f_2, \alpha) = \frac{f_1 + f_2 - \sqrt{f_1^2 + f_2^2 - 2\alpha
+<para><formula id="45">\[R_{\min}(f_1, f_2, \alpha) = \frac{f_1 + f_2 - \sqrt{f_1^2 + f_2^2 - 2\alpha
 f_1 f_2}}{1 + \alpha} \]</formula></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -47953,7 +48433,7 @@ f_1 f_2}}{1 + \alpha} \]</formula></para>
 <para>Generalized Rvachev R-function for smooth maximum / union (exact zero-set). </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="41">\[R_{\max}(f_1, f_2, \alpha) = \frac{f_1 + f_2 + \sqrt{f_1^2 + f_2^2 - 2\alpha
+<para><formula id="46">\[R_{\max}(f_1, f_2, \alpha) = \frac{f_1 + f_2 + \sqrt{f_1^2 + f_2^2 - 2\alpha
 f_1 f_2}}{1 + \alpha} \]</formula></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -48022,7 +48502,7 @@ f_1 f_2}}{1 + \alpha} \]</formula></para>
 <para>Sigmoid function. </para>
         </briefdescription>
         <detaileddescription>
-<para>Generalized logistic function:    <formula id="39">\[y = v_{\min} + \frac{v_{\max} - v_{\min}}
+<para>Generalized logistic function:    <formula id="44">\[y = v_{\min} + \frac{v_{\max} - v_{\min}}
     {1 + \exp\left(-\frac{x - x_0}{\text{width}}\right)}
 \]</formula></para>
 <para><parameterlist kind="param"><parameteritem>
@@ -63688,7 +64168,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/random/hash.cpp" line="13" column="7" bodyfile="HighMap/src/random/hash.cpp" bodystart="13" bodyend="20" declfile="HighMap/include/highmap/random.hpp" declline="22" declcolumn="7"/>
+        <location file="HighMap/src/random/hash.cpp" line="13" column="7" bodyfile="HighMap/src/random/hash.cpp" bodystart="13" bodyend="20" declfile="HighMap/include/highmap/random.hpp" declline="23" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aaa59c49ff09267625f6c671c50862b28" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
@@ -63731,7 +64211,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/random/hash.cpp" line="22" column="7" bodyfile="HighMap/src/random/hash.cpp" bodystart="22" bodyend="25" declfile="HighMap/include/highmap/random.hpp" declline="32" declcolumn="7"/>
+        <location file="HighMap/src/random/hash.cpp" line="22" column="7" bodyfile="HighMap/src/random/hash.cpp" bodystart="22" bodyend="25" declfile="HighMap/include/highmap/random.hpp" declline="33" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a14676278eb3fb09febc338e982100af8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>uint32_t</type>
@@ -63762,7 +64242,38 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/random/hash.cpp" line="27" column="10" bodyfile="HighMap/src/random/hash.cpp" bodystart="27" bodyend="35" declfile="HighMap/include/highmap/random.hpp" declline="40" declcolumn="10"/>
+        <location file="HighMap/src/random/hash.cpp" line="27" column="10" bodyfile="HighMap/src/random/hash.cpp" bodystart="27" bodyend="35" declfile="HighMap/include/highmap/random.hpp" declline="41" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1ad640ae59b0a77dabfffc1a4a6aaa0b07" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t hmap::hash_fnv1a_32</definition>
+        <argsstring>(const std::string &amp;str)</argsstring>
+        <name>hash_fnv1a_32</name>
+        <qualifiedname>hmap::hash_fnv1a_32</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Computes a deterministic 32-bit FNV-1a hash of a string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input string. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>32-bit hashed value. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/random/hash.cpp" line="37" column="10" bodyfile="HighMap/src/random/hash.cpp" bodystart="37" bodyend="48" declfile="HighMap/include/highmap/random.hpp" declline="49" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a03dbcfc2248c5e343c88b07aa90b2374" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>uint64_t</type>
@@ -63794,7 +64305,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/random/hash.cpp" line="37" column="10" bodyfile="HighMap/src/random/hash.cpp" bodystart="37" bodyend="43" declfile="HighMap/include/highmap/random.hpp" declline="52" declcolumn="10"/>
+        <location file="HighMap/src/random/hash.cpp" line="50" column="10" bodyfile="HighMap/src/random/hash.cpp" bodystart="50" bodyend="56" declfile="HighMap/include/highmap/random.hpp" declline="61" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a1727bd2e6f80a1762f65db5583067fa8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
@@ -63838,7 +64349,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/random/hash.cpp" line="45" column="7" bodyfile="HighMap/src/random/hash.cpp" bodystart="45" bodyend="60" declfile="HighMap/include/highmap/random.hpp" declline="67" declcolumn="7"/>
+        <location file="HighMap/src/random/hash.cpp" line="58" column="7" bodyfile="HighMap/src/random/hash.cpp" bodystart="58" bodyend="73" declfile="HighMap/include/highmap/random.hpp" declline="76" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab776cf6d2ca581c9f2525df15b2eef45" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
@@ -63870,7 +64381,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/random/hash.cpp" line="62" column="7" bodyfile="HighMap/src/random/hash.cpp" bodystart="62" bodyend="65" declfile="HighMap/include/highmap/random.hpp" declline="81" declcolumn="7"/>
+        <location file="HighMap/src/random/hash.cpp" line="75" column="7" bodyfile="HighMap/src/random/hash.cpp" bodystart="75" bodyend="78" declfile="HighMap/include/highmap/random.hpp" declline="90" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ae76bfd961f1c6f8bcf79ea6a988f1236" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
@@ -63926,7 +64437,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/random/hash.cpp" line="67" column="7" bodyfile="HighMap/src/random/hash.cpp" bodystart="67" bodyend="83" declfile="HighMap/include/highmap/random.hpp" declline="91" declcolumn="7"/>
+        <location file="HighMap/src/random/hash.cpp" line="80" column="7" bodyfile="HighMap/src/random/hash.cpp" bodystart="80" bodyend="96" declfile="HighMap/include/highmap/random.hpp" declline="100" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1abc5d54d0d76a86f083db977837c28d69" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -76075,6 +76586,50 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         <inbodydescription>
         </inbodydescription>
         <location file="HighMap/include/highmap/virtual_array/virtual_texture.hpp" line="114" column="6" declfile="HighMap/include/highmap/virtual_array/virtual_texture.hpp" declline="114" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a6ebf76bf33ea49a0db0321b5877d9ec0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1Biome" kindref="compound">Biome</ref></type>
+        <definition>Biome hmap::mix</definition>
+        <argsstring>(const std::vector&lt; Biome &gt; &amp;biomes, const std::vector&lt; float &gt; &amp;weights)</argsstring>
+        <name>mix</name>
+        <qualifiedname>hmap::mix</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="structhmap_1_1Biome" kindref="compound">Biome</ref> &gt; &amp;</type>
+          <declname>biomes</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; float &gt; &amp;</type>
+          <declname>weights</declname>
+        </param>
+        <briefdescription>
+<para>Mixes a list of biomes using the given weights. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Uses the label of the dominant biome (highest weight). Future scalar and color properties will be blended by weighted barycenter / linear mix.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>biomes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input biomes. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>weights</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Corresponding weights in [0, 1] (normalized internally). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Mixed <ref refid="structhmap_1_1Biome" kindref="compound">Biome</ref>, or default <ref refid="structhmap_1_1Biome" kindref="compound">Biome</ref> if empty / zero total weight. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/world/biome/biome.cpp" line="32" column="7" bodyfile="HighMap/src/world/biome/biome.cpp" bodystart="32" bodyend="92" declfile="HighMap/include/highmap/world/biome/biome.hpp" declline="71" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1af3586ede746fd5b974f46bd380be27f7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Forest" kindref="compound">Forest</ref></type>

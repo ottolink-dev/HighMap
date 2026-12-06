@@ -8,6 +8,7 @@ var dir_171063ca2b6d8df6d9147a9ad3041fe6 =
     [ "test_assert.cpp", "test__assert_8cpp.html", "test__assert_8cpp" ],
     [ "test_autocorr_length_scale.cpp", "test__autocorr__length__scale_8cpp.html", "test__autocorr__length__scale_8cpp" ],
     [ "test_band.cpp", "test__band_8cpp.html", "test__band_8cpp" ],
+    [ "test_biome_lut.cpp", "test__biome__lut_8cpp.html", "test__biome__lut_8cpp" ],
     [ "test_blending.cpp", "test__blending_8cpp.html", "test__blending_8cpp" ],
     [ "test_boundary.cpp", "test__boundary_8cpp.html", "test__boundary_8cpp" ],
     [ "test_bvh.cpp", "test__bvh_8cpp.html", "test__bvh_8cpp" ],

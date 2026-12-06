@@ -1,0 +1,898 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classhmap_1_1BiomeLUT" kind="class" language="C++" prot="public">
+    <compoundname>hmap::BiomeLUT</compoundname>
+    <includes refid="biome__lut_8hpp" local="no">biome_lut.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classhmap_1_1BiomeLUT_1ac3e2710953ee93720af529df00d7b575" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t hmap::BiomeLUT::dim_</definition>
+        <argsstring></argsstring>
+        <name>dim_</name>
+        <qualifiedname>hmap::BiomeLUT::dim_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="228" column="30" bodyfile="HighMap/include/highmap/world/biome/biome_lut.hpp" bodystart="228" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classhmap_1_1BiomeLUT_1a8a3f67fdd1e7513da2be57b8d2a976e8" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="structhmap_1_1BiomeLUTEntry" kindref="compound">BiomeLUTEntry</ref> &gt;</type>
+        <definition>std::vector&lt;BiomeLUTEntry&gt; hmap::BiomeLUT::entries_</definition>
+        <argsstring></argsstring>
+        <name>entries_</name>
+        <qualifiedname>hmap::BiomeLUT::entries_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="229" column="15" bodyfile="HighMap/include/highmap/world/biome/biome_lut.hpp" bodystart="229" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1aab55fecfbd3f1007368d1032061f5fb5" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>hmap::BiomeLUT::BiomeLUT</definition>
+        <argsstring>(size_t dim=2)</argsstring>
+        <name>BiomeLUT</name>
+        <qualifiedname>hmap::BiomeLUT::BiomeLUT</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>dim</declname>
+          <defval>2</defval>
+        </param>
+        <briefdescription>
+<para>Constructs a <ref refid="classhmap_1_1BiomeLUT" kindref="compound">BiomeLUT</ref> with the given input dimensionality. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of input dimensions (default 2). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="49" column="12" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="97" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1a3f35b055ee77fbf3ae223d811c21ab87" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::BiomeLUT::add</definition>
+        <argsstring>(const Biome &amp;biome, const std::vector&lt; float &gt; &amp;centroid, float weight=1.0f)</argsstring>
+        <name>add</name>
+        <qualifiedname>hmap::BiomeLUT::add</qualifiedname>
+        <param>
+          <type>const <ref refid="structhmap_1_1Biome" kindref="compound">Biome</ref> &amp;</type>
+          <declname>biome</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; float &gt; &amp;</type>
+          <declname>centroid</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>weight</declname>
+          <defval>1.0f</defval>
+        </param>
+        <briefdescription>
+<para>Adds a biome with an N-dimensional centroid (clamped to [0, 1]). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>biome</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="structhmap_1_1Biome" kindref="compound">Biome</ref> descriptor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>centroid</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Centroid coordinates (size must match <ref refid="classhmap_1_1BiomeLUT_1af8a24db562be47f25b0e9b39cf887503" kindref="member">dim()</ref>). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>weight</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional influence weight (&gt; 0, default 1.0f). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="57" column="8" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="106" bodyend="132"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1ab345850623948da6d2a2a25b100cf411" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::BiomeLUT::add</definition>
+        <argsstring>(const Biome &amp;biome, float x, float y, float weight=1.0f)</argsstring>
+        <name>add</name>
+        <qualifiedname>hmap::BiomeLUT::add</qualifiedname>
+        <param>
+          <type>const <ref refid="structhmap_1_1Biome" kindref="compound">Biome</ref> &amp;</type>
+          <declname>biome</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>weight</declname>
+          <defval>1.0f</defval>
+        </param>
+        <briefdescription>
+<para>Convenience overload for adding a biome in a 2D LUT. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>biome</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="structhmap_1_1Biome" kindref="compound">Biome</ref> descriptor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>First normalized coordinate (clamped to [0, 1]). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Second normalized coordinate (clamped to [0, 1]). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>weight</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional influence weight (&gt; 0, default 1.0f). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="68" column="8" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="134" bodyend="137"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1a00c168b21c001aeee7bb4a99f652b543" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1BiomeField" kindref="compound">BiomeField</ref></type>
+        <definition>BiomeField hmap::BiomeLUT::bake</definition>
+        <argsstring>(const std::vector&lt; const Array * &gt; &amp;fields, float temperature=0.1f) const</argsstring>
+        <name>bake</name>
+        <qualifiedname>hmap::BiomeLUT::bake</qualifiedname>
+        <param>
+          <type>const std::vector&lt; const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> * &gt; &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>temperature</declname>
+          <defval>0.1<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <briefdescription>
+<para>Bakes all named biome colors and scalars into a <ref refid="structhmap_1_1BiomeField" kindref="compound">BiomeField</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fields</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input arrays (size must match <ref refid="classhmap_1_1BiomeLUT_1af8a24db562be47f25b0e9b39cf887503" kindref="member">dim()</ref>, all same shape). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>temperature</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Softmax temperature (&gt; 0, smaller = sharper). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Baked <ref refid="structhmap_1_1BiomeField" kindref="compound">BiomeField</ref> with blended Textures and Arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="76" column="14" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="139" bodyend="206"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1a94ba4e587ceb288e457275dbdd1f510f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1BiomeField" kindref="compound">BiomeField</ref></type>
+        <definition>BiomeField hmap::BiomeLUT::bake</definition>
+        <argsstring>(const Array &amp;field_x, const Array &amp;field_y, float temperature=0.1f) const</argsstring>
+        <name>bake</name>
+        <qualifiedname>hmap::BiomeLUT::bake</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>field_x</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>field_y</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>temperature</declname>
+          <defval>0.1<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <briefdescription>
+<para>Convenience overload for baking a 2D <ref refid="classhmap_1_1BiomeLUT" kindref="compound">BiomeLUT</ref> into a <ref refid="structhmap_1_1BiomeField" kindref="compound">BiomeField</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>field_x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>First normalized input field. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>field_y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Second normalized input field. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>temperature</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Softmax temperature (&gt; 0, smaller = sharper). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Baked <ref refid="structhmap_1_1BiomeField" kindref="compound">BiomeField</ref> with blended Textures and Arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="86" column="14" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="208" bodyend="213"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1a8c650f8283086976a8c1deeb49001532" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1BiomeField" kindref="compound">BiomeField</ref></type>
+        <definition>BiomeField hmap::BiomeLUT::bake_delaunay</definition>
+        <argsstring>(const std::vector&lt; const Array * &gt; &amp;fields, int control_points_count, std::uint32_t seed, float seed_ratio=0.1f, int max_iterations=0, float seed_random_proba=0.0f, float propagate_random_proba=0.0f, float temperature=0.1f, const UvTile &amp;region=UvTile::unit(), ICommunicator *p_comm=nullptr) const</argsstring>
+        <name>bake_delaunay</name>
+        <qualifiedname>hmap::BiomeLUT::bake_delaunay</qualifiedname>
+        <param>
+          <type>const std::vector&lt; const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> * &gt; &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>control_points_count</declname>
+        </param>
+        <param>
+          <type>std::uint32_t</type>
+          <declname>seed</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>seed_ratio</declname>
+          <defval>0.1<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>max_iterations</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>seed_random_proba</declname>
+          <defval>0.0f</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>propagate_random_proba</declname>
+          <defval>0.0f</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>temperature</declname>
+          <defval>0.1<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> &amp;</type>
+          <declname>region</declname>
+          <defval><ref refid="structhmap_1_1UvTile_1acac98391a9428457ac4d8f3cca886c4e" kindref="member">UvTile::unit</ref>()</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> *</type>
+          <declname>p_comm</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Bakes all named biome colors and scalars into a <ref refid="structhmap_1_1BiomeField" kindref="compound">BiomeField</ref> using Delaunay triangulation, partial seeding, and neighbor propagation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fields</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input arrays (size must match <ref refid="classhmap_1_1BiomeLUT_1af8a24db562be47f25b0e9b39cf887503" kindref="member">dim()</ref>, all same shape). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>control_points_count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of Delaunay control points. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Random seed for control points and seeding. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>seed_ratio</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Fraction of control points initially seeded (default 0.1f). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_iterations</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Maximum propagation iterations (0 = until convergence). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>seed_random_proba</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Probability in [0, 1] of picking a random biome during seeding (default 0.0f). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>propagate_random_proba</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Probability in [0, 1] of picking a random biome during neighbor propagation (default 0.0f). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>region</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UV tile region for tiled/distributed execution. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_comm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional communicator for distributed execution. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Baked <ref refid="structhmap_1_1BiomeField" kindref="compound">BiomeField</ref> with spatially propagated Textures and Arrays. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="113" column="14" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="215" bodyend="716"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1aeacad54b5712d76ffd4360477e482c07" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1BiomeField" kindref="compound">BiomeField</ref></type>
+        <definition>BiomeField hmap::BiomeLUT::bake_delaunay</definition>
+        <argsstring>(const Array &amp;field_x, const Array &amp;field_y, int control_points_count, std::uint32_t seed, float seed_ratio=0.1f, int max_iterations=0, float seed_random_proba=0.0f, float propagate_random_proba=0.0f, float temperature=0.1f, const UvTile &amp;region=UvTile::unit(), ICommunicator *p_comm=nullptr) const</argsstring>
+        <name>bake_delaunay</name>
+        <qualifiedname>hmap::BiomeLUT::bake_delaunay</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>field_x</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>field_y</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>control_points_count</declname>
+        </param>
+        <param>
+          <type>std::uint32_t</type>
+          <declname>seed</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>seed_ratio</declname>
+          <defval>0.1<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>max_iterations</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>seed_random_proba</declname>
+          <defval>0.0f</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>propagate_random_proba</declname>
+          <defval>0.0f</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>temperature</declname>
+          <defval>0.1<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> &amp;</type>
+          <declname>region</declname>
+          <defval><ref refid="structhmap_1_1UvTile_1acac98391a9428457ac4d8f3cca886c4e" kindref="member">UvTile::unit</ref>()</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> *</type>
+          <declname>p_comm</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Convenience overload for baking a 2D <ref refid="classhmap_1_1BiomeLUT" kindref="compound">BiomeLUT</ref> with Delaunay seeding and propagation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="128" column="14" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="718" bodyend="740"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1af8a24db562be47f25b0e9b39cf887503" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t hmap::BiomeLUT::dim</definition>
+        <argsstring>() const</argsstring>
+        <name>dim</name>
+        <qualifiedname>hmap::BiomeLUT::dim</qualifiedname>
+        <briefdescription>
+<para>Returns the number of input dimensions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="143" column="10" bodyfile="HighMap/include/highmap/world/biome/biome_lut.hpp" bodystart="143" bodyend="146"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1a7b2027e36040ac69db5a466a214de65a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::vector&lt; <ref refid="structhmap_1_1BiomeLUTEntry" kindref="compound">BiomeLUTEntry</ref> &gt; &amp;</type>
+        <definition>const std::vector&lt; BiomeLUTEntry &gt; &amp; hmap::BiomeLUT::entries</definition>
+        <argsstring>() const</argsstring>
+        <name>entries</name>
+        <qualifiedname>hmap::BiomeLUT::entries</qualifiedname>
+        <briefdescription>
+<para>Returns the registered biome entries. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="151" column="21" bodyfile="HighMap/include/highmap/world/biome/biome_lut.hpp" bodystart="151" bodyend="154"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1a5c34ecd4671459cbe59d8b31e02bb436" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::BiomeLUT::eval</definition>
+        <argsstring>(const std::vector&lt; const Array * &gt; &amp;fields) const</argsstring>
+        <name>eval</name>
+        <qualifiedname>hmap::BiomeLUT::eval</qualifiedname>
+        <param>
+          <type>const std::vector&lt; const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> * &gt; &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <briefdescription>
+<para>Evaluates the nearest biome ID for each cell of the input fields. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fields</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input arrays (size must match <ref refid="classhmap_1_1BiomeLUT_1af8a24db562be47f25b0e9b39cf887503" kindref="member">dim()</ref>, all same shape). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> of nearest biome IDs (as floats), or -1 if empty. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="161" column="9" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="742" bodyend="794"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1a2b548323a839aa36a66064d8fe05b55b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::BiomeLUT::eval</definition>
+        <argsstring>(const Array &amp;field_x, const Array &amp;field_y) const</argsstring>
+        <name>eval</name>
+        <qualifiedname>hmap::BiomeLUT::eval</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>field_x</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>field_y</declname>
+        </param>
+        <briefdescription>
+<para>Convenience overload for evaluating a 2D LUT. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>field_x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>First normalized input field. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>field_y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Second normalized input field. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> of nearest biome IDs (as floats), or -1 if empty. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="169" column="9" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="796" bodyend="799"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1a8052ae92a4be000d45d942257656b49b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt;</type>
+        <definition>std::vector&lt; Array &gt; hmap::BiomeLUT::eval_weights</definition>
+        <argsstring>(const std::vector&lt; const Array * &gt; &amp;fields, float temperature=0.1f) const</argsstring>
+        <name>eval_weights</name>
+        <qualifiedname>hmap::BiomeLUT::eval_weights</qualifiedname>
+        <param>
+          <type>const std::vector&lt; const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> * &gt; &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>temperature</declname>
+          <defval>0.1<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <briefdescription>
+<para>Evaluates softmax biome weights for each cell of the input fields. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fields</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input arrays (size must match <ref refid="classhmap_1_1BiomeLUT_1af8a24db562be47f25b0e9b39cf887503" kindref="member">dim()</ref>, all same shape). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>temperature</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Softmax temperature (&gt; 0, smaller = sharper). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>One weight <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> per biome in <ref refid="classhmap_1_1BiomeLUT_1a7b2027e36040ac69db5a466a214de65a" kindref="member">entries()</ref>, or empty if no biomes are registered. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="178" column="15" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="801" bodyend="861"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1ae945e432e462cfa4aaeb74f238480c1d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt;</type>
+        <definition>std::vector&lt; Array &gt; hmap::BiomeLUT::eval_weights</definition>
+        <argsstring>(const Array &amp;field_x, const Array &amp;field_y, float temperature=0.1f) const</argsstring>
+        <name>eval_weights</name>
+        <qualifiedname>hmap::BiomeLUT::eval_weights</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>field_x</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>field_y</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>temperature</declname>
+          <defval>0.1<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <briefdescription>
+<para>Convenience overload for evaluating 2D softmax biome weights. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>field_x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>First normalized input field. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>field_y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Second normalized input field. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>temperature</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Softmax temperature (&gt; 0, smaller = sharper). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>One weight <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> per biome in <ref refid="classhmap_1_1BiomeLUT_1a7b2027e36040ac69db5a466a214de65a" kindref="member">entries()</ref>, or empty if no biomes are registered. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="189" column="15" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="863" bodyend="868"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1a57bfe7d78a224982801d5874528db70f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int hmap::BiomeLUT::nearest_id</definition>
+        <argsstring>(const std::vector&lt; float &gt; &amp;coords) const</argsstring>
+        <name>nearest_id</name>
+        <qualifiedname>hmap::BiomeLUT::nearest_id</qualifiedname>
+        <param>
+          <type>const std::vector&lt; float &gt; &amp;</type>
+          <declname>coords</declname>
+        </param>
+        <briefdescription>
+<para>Returns the nearest biome ID for a single N-dimensional point. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>coords</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input coordinates (clamped to [0, 1]). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Index of the nearest biome in <ref refid="classhmap_1_1BiomeLUT_1a7b2027e36040ac69db5a466a214de65a" kindref="member">entries()</ref>, or -1 if empty. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="198" column="7" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="870" bodyend="887"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1afd6e78960072f6e171b58aa91950a7d9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int hmap::BiomeLUT::nearest_id</definition>
+        <argsstring>(float x, float y) const</argsstring>
+        <name>nearest_id</name>
+        <qualifiedname>hmap::BiomeLUT::nearest_id</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>y</declname>
+        </param>
+        <briefdescription>
+<para>Convenience overload for querying a single 2D point. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>First normalized coordinate (clamped to [0, 1]). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Second normalized coordinate (clamped to [0, 1]). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Index of the nearest biome in <ref refid="classhmap_1_1BiomeLUT_1a7b2027e36040ac69db5a466a214de65a" kindref="member">entries()</ref>, or -1 if empty. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="206" column="7" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="889" bodyend="892"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1a5b734f065c8901d137379584f2156faa" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; float &gt;</type>
+        <definition>std::vector&lt; float &gt; hmap::BiomeLUT::weights</definition>
+        <argsstring>(const std::vector&lt; float &gt; &amp;coords, float temperature=0.1f) const</argsstring>
+        <name>weights</name>
+        <qualifiedname>hmap::BiomeLUT::weights</qualifiedname>
+        <param>
+          <type>const std::vector&lt; float &gt; &amp;</type>
+          <declname>coords</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>temperature</declname>
+          <defval>0.1<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <briefdescription>
+<para>Computes softmax biome weights for a single N-dimensional point. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>coords</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input coordinates (clamped to [0, 1]). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>temperature</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Softmax temperature (&gt; 0, smaller = sharper). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Normalized weight for each biome in <ref refid="classhmap_1_1BiomeLUT_1a7b2027e36040ac69db5a466a214de65a" kindref="member">entries()</ref>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="214" column="15" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="894" bodyend="917"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1BiomeLUT_1ada6ff08c6dd767c55d296ceee65fb557" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; float &gt;</type>
+        <definition>std::vector&lt; float &gt; hmap::BiomeLUT::weights</definition>
+        <argsstring>(float x, float y, float temperature=0.1f) const</argsstring>
+        <name>weights</name>
+        <qualifiedname>hmap::BiomeLUT::weights</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>temperature</declname>
+          <defval>0.1<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <briefdescription>
+<para>Convenience overload for computing softmax biome weights at a 2D point. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>First normalized coordinate (clamped to [0, 1]). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Second normalized coordinate (clamped to [0, 1]). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>temperature</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Softmax temperature (&gt; 0, smaller = sharper). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Normalized weight for each biome in <ref refid="classhmap_1_1BiomeLUT_1a7b2027e36040ac69db5a466a214de65a" kindref="member">entries()</ref>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="225" column="15" bodyfile="HighMap/src/world/biome/biome_lut.cpp" bodystart="919" bodyend="922"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Lookup table mapping normalized input coordinates/fields to the nearest biome ID. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="HighMap/include/highmap/world/biome/biome_lut.hpp" line="42" column="1" bodyfile="HighMap/include/highmap/world/biome/biome_lut.hpp" bodystart="43" bodyend="230"/>
+    <listofallmembers>
+      <member refid="classhmap_1_1BiomeLUT_1a3f35b055ee77fbf3ae223d811c21ab87" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>add</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1ab345850623948da6d2a2a25b100cf411" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>add</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1a00c168b21c001aeee7bb4a99f652b543" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>bake</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1a94ba4e587ceb288e457275dbdd1f510f" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>bake</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1a8c650f8283086976a8c1deeb49001532" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>bake_delaunay</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1aeacad54b5712d76ffd4360477e482c07" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>bake_delaunay</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1aab55fecfbd3f1007368d1032061f5fb5" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>BiomeLUT</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1af8a24db562be47f25b0e9b39cf887503" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>dim</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1ac3e2710953ee93720af529df00d7b575" prot="private" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>dim_</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1a7b2027e36040ac69db5a466a214de65a" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>entries</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1a8a3f67fdd1e7513da2be57b8d2a976e8" prot="private" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>entries_</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1a5c34ecd4671459cbe59d8b31e02bb436" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>eval</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1a2b548323a839aa36a66064d8fe05b55b" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>eval</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1a8052ae92a4be000d45d942257656b49b" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>eval_weights</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1ae945e432e462cfa4aaeb74f238480c1d" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>eval_weights</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1a57bfe7d78a224982801d5874528db70f" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>nearest_id</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1afd6e78960072f6e171b58aa91950a7d9" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>nearest_id</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1a5b734f065c8901d137379584f2156faa" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>weights</name></member>
+      <member refid="classhmap_1_1BiomeLUT_1ada6ff08c6dd767c55d296ceee65fb557" prot="public" virt="non-virtual"><scope>hmap::BiomeLUT</scope><name>weights</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

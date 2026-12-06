@@ -25,5 +25,5 @@ var searchData=
   ['dither_5famp_22',['dither_amp',['../structhmap_1_1ColorAdjust.html#a0d6901dbb470d8b91a91bbd741c95481',1,'hmap::ColorAdjust']]],
   ['domain_5fcenter_5fweight_23',['domain_center_weight',['../structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig.html#a9ac96f45efe81174ad5f2af359b2c9a8',1,'hmap::TerrainTriMesh::MeshPathCostConfig']]],
   ['downcutting_24',['downcutting',['../structhmap_1_1MiseParams.html#a19ff20011be86e498792e137b174297e',1,'hmap::MiseParams']]],
-  ['dry_25',['dry',['../structhmap_1_1TerrainTextureParams.html#a421323eaa561b30577fb93e8e28839df',1,'hmap::TerrainTextureParams']]]
+  ['dry_25',['dry',['../structhmap_1_1TerrainTextureParams.html#a421323eaa561b30577fb93e8e28839df',1,'hmap::TerrainTextureParams::dry'],['../structhmap_1_1BiomeColors.html#a981d9c355c14dbc639b0ca2d03058ce6',1,'hmap::BiomeColors::dry'],['../structhmap_1_1BiomeFieldColors.html#ae513420737334a8a853aac26bb848d18',1,'hmap::BiomeFieldColors::dry']]]
 ];

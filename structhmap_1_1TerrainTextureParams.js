@@ -1,12 +1,12 @@
 var structhmap_1_1TerrainTextureParams =
 [
-    [ "grass", "structhmap_1_1TerrainTextureParams.html#a2687977db13559ef4d7ef338b4e467f1", null ],
+    [ "base", "structhmap_1_1TerrainTextureParams.html#a1e03202bc2116c1e4263c217063c691f", null ],
     [ "dry", "structhmap_1_1TerrainTextureParams.html#a421323eaa561b30577fb93e8e28839df", null ],
-    [ "soil", "structhmap_1_1TerrainTextureParams.html#ad2c7f16f4fd75071b771fb1cd1bfd7ac", null ],
+    [ "subsoil", "structhmap_1_1TerrainTextureParams.html#abd226740b567950ef04828c08ad8fdc4", null ],
     [ "sediment", "structhmap_1_1TerrainTextureParams.html#ac6af8bc36ebc7fc87d5718c287be6c32", null ],
-    [ "rock", "structhmap_1_1TerrainTextureParams.html#a8fe287ffa2141604cd4cbc6fada163eb", null ],
+    [ "cliff", "structhmap_1_1TerrainTextureParams.html#a5c7509c87b7cd94897dc30bfefb32208", null ],
     [ "ridge", "structhmap_1_1TerrainTextureParams.html#afd4d1c04553909a31b2dfbb164ecb7c6", null ],
-    [ "snow", "structhmap_1_1TerrainTextureParams.html#a94e0e934fe0d305dc81b639ce6fb5308", null ],
+    [ "cover", "structhmap_1_1TerrainTextureParams.html#a29c789a4132d34e528c302a56e7c9625", null ],
     [ "rock_talus", "structhmap_1_1TerrainTextureParams.html#aee3761b5126695abf6719969fef1b1a4", null ],
     [ "rock_edge", "structhmap_1_1TerrainTextureParams.html#a14538dd1a36c1018ffd330dd1d9da19a", null ],
     [ "strata", "structhmap_1_1TerrainTextureParams.html#a68387d0b2d9932e4a537080a0fcfc5e6", null ],

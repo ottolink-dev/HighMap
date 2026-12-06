@@ -27,6 +27,7 @@ var colorize_8hpp =
     [ "hmap::colorize_lic", "namespacehmap.html#a9acc22005e144b0e2355a58dfcc55a49", null ],
     [ "hmap::colorize_slope_height_heatmap", "namespacehmap.html#add71495a25c10df4ab696a6662e741ce", null ],
     [ "hmap::colorize_vec2", "namespacehmap.html#a5fb3aceed8d4fd9bb613218bd224159b", null ],
+    [ "hmap::hsv_to_rgb", "namespacehmap.html#afb1704d090092eb82be2db22fe74dd29", null ],
     [ "hmap::luminance", "namespacehmap.html#af57ba0aebe498d0b79b91159d7e600b5", null ],
     [ "hmap::mix", "namespacehmap.html#ad5894053c042e2076fbbc7003bf69451", null ],
     [ "hmap::mix", "namespacehmap.html#aba3c0883b647456926804368b2a0728e", null ],
@@ -35,5 +36,7 @@ var colorize_8hpp =
     [ "hmap::shade_color", "namespacehmap.html#a54eb8ce4196d73517024dbe2af5af81b", null ],
     [ "hmap::shade_color", "namespacehmap.html#a473177c74de27a056808d861d35eb1f3", null ],
     [ "hmap::shade_topographic_residual", "namespacehmap.html#aa26e98751bbe16f0223c8c117a35ec6e", null ],
-    [ "hmap::terrain_texture", "namespacehmap.html#a266ebf5aec193f5859cd1d2d12b3d8de", null ]
+    [ "hmap::terrain_texture", "namespacehmap.html#a266ebf5aec193f5859cd1d2d12b3d8de", null ],
+    [ "hmap::terrain_texture", "namespacehmap.html#ab61b72b288f58b8924c221acc1b1e98f", null ],
+    [ "hmap::terrain_texture", "namespacehmap.html#a1bedb5e4abe2c723f881c6eab44ce4f5", null ]
 ];

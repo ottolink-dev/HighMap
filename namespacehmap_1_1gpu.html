@@ -146,6 +146,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a11510c63a1d13a6107720f6e220f13de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blends two textures using Poisson blending with a brute-force solver.  <br /></td></tr>
 <tr class="memitem:acff6d6d559781cdeba565ed795bb81d8" id="r_acff6d6d559781cdeba565ed795bb81d8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acff6d6d559781cdeba565ed795bb81d8">transfer</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;source, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;target, int ir, float amplitude, bool target_prefiltering=false)</td></tr>
 <tr class="memdesc:acff6d6d559781cdeba565ed795bb81d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <a class="el" href="namespacehmap.html#a6786fe2ccf9bd2ceb294927c88bd898d" title="Transfers spatial details from a source array onto a target array.">hmap::transfer</a>.  <br /></td></tr>
+<tr class="memitem:a4479d38287c2ac71b963a64b20a6bf3f" id="r_a4479d38287c2ac71b963a64b20a6bf3f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4479d38287c2ac71b963a64b20a6bf3f">moisture</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;t, float <a class="el" href="namespacehmap.html#aac71bb6c14edc17967957f7918acdbdd">angle</a>=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float speed=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float sat_scale=2.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float evap_rate=0.25<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float precip_rate=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, int n_iter=64, float dt=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_water_mask=nullptr, float uplift_scale=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_precip=nullptr)</td></tr>
+<tr class="memdesc:a4479d38287c2ac71b963a64b20a6bf3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute atmospheric moisture in [0, 1] directly from terrain elevation and temperature by running 3D GPU wind simulation internally.  <br /></td></tr>
 <tr class="memitem:a9e47e03e32565eb0bc1110693ff7cc37" id="r_a9e47e03e32565eb0bc1110693ff7cc37"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e47e03e32565eb0bc1110693ff7cc37">wind_simulation_3d</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, float <a class="el" href="namespacehmap.html#aac71bb6c14edc17967957f7918acdbdd">angle</a>=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float speed=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, int nz=6, float layer_depth=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float stability=0.3<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float blocking=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, int v_cycles=3, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_roughness=nullptr, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_u=nullptr, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_v=nullptr, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_w=nullptr)</td></tr>
 <tr class="memdesc:a9e47e03e32565eb0bc1110693ff7cc37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulate a fast, few-layer 3D terrain-following wind field on GPU.  <br /></td></tr>
 <tr class="memitem:a125118b55d309727ff0b46d686fd3829" id="r_a125118b55d309727ff0b46d686fd3829"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a125118b55d309727ff0b46d686fd3829">level_set_curvature</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, int prefilter_ir)</td></tr>
@@ -904,6 +906,97 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>See <a class="el" href="namespacehmap.html#a6786fe2ccf9bd2ceb294927c88bd898d" title="Transfers spatial details from a source array onto a target array.">hmap::transfer</a>. </p>
+
+</div>
+</div>
+<a id="a4479d38287c2ac71b963a64b20a6bf3f" name="a4479d38287c2ac71b963a64b20a6bf3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4479d38287c2ac71b963a64b20a6bf3f">&#9670;&#160;</a></span>moisture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::gpu::moisture </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>angle</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>speed</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>sat_scale</em></span><span class="paramdefsep"> = </span><span class="paramdefval">2.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>evap_rate</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.25<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>precip_rate</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n_iter</em></span><span class="paramdefsep"> = </span><span class="paramdefval">64</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>dt</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_water_mask</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>uplift_scale</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_precip</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compute atmospheric moisture in [0, 1] directly from terrain elevation and temperature by running 3D GPU wind simulation internally. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">z</td><td>Input terrain elevation array. </td></tr>
+    <tr><td class="paramname">t</td><td>Surface temperature array in [0, 1]. </td></tr>
+    <tr><td class="paramname">angle</td><td>Prevailing wind direction in degrees. </td></tr>
+    <tr><td class="paramname">speed</td><td>Reference ambient wind speed. </td></tr>
+    <tr><td class="paramname">sat_scale</td><td>Exponential saturation parameter \(k \ge 0\). </td></tr>
+    <tr><td class="paramname">evap_rate</td><td>Evaporation rate in [0, 1]. </td></tr>
+    <tr><td class="paramname">precip_rate</td><td>Condensation/precipitation rate in [0, 1]. </td></tr>
+    <tr><td class="paramname">n_iter</td><td>Number of advection-condensation iterations. </td></tr>
+    <tr><td class="paramname">dt</td><td>Advection time step (in grid cells per unit wind). </td></tr>
+    <tr><td class="paramname">p_water_mask</td><td>Optional ocean/water mask (&gt; 0 acts as moisture source). </td></tr>
+    <tr><td class="paramname">uplift_scale</td><td>Strength of orographic uplift cooling from wind uplift. </td></tr>
+    <tr><td class="paramname">p_precip</td><td>[out] Optional accumulated precipitation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a> Moisture in [0, 1]. </dd></dl>
 
 </div>
 </div>
