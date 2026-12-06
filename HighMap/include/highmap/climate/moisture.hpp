@@ -58,3 +58,39 @@ Array moisture(const Array &t,
                Array       *p_precip = nullptr);
 
 } // namespace hmap
+
+namespace hmap::gpu
+{
+
+/**
+ * @brief Compute atmospheric moisture in [0, 1] directly from terrain
+ * elevation and temperature by running 3D GPU wind simulation internally.
+ *
+ * @param  z            Input terrain elevation array.
+ * @param  t            Surface temperature array in [0, 1].
+ * @param  angle        Prevailing wind direction in degrees.
+ * @param  speed        Reference ambient wind speed.
+ * @param  sat_scale    Exponential saturation parameter \f$k \ge 0\f$.
+ * @param  evap_rate    Evaporation rate in [0, 1].
+ * @param  precip_rate  Condensation/precipitation rate in [0, 1].
+ * @param  n_iter       Number of advection-condensation iterations.
+ * @param  dt           Advection time step (in grid cells per unit wind).
+ * @param  p_water_mask Optional ocean/water mask (> 0 acts as moisture source).
+ * @param  uplift_scale Strength of orographic uplift cooling from wind uplift.
+ * @param  p_precip     [out] Optional accumulated precipitation.
+ * @return              Array Moisture in [0, 1].
+ */
+Array moisture(const Array &z,
+               const Array &t,
+               float        angle = 0.f,
+               float        speed = 1.f,
+               float        sat_scale = 2.f,
+               float        evap_rate = 0.25f,
+               float        precip_rate = 0.5f,
+               int          n_iter = 64,
+               float        dt = 1.f,
+               const Array *p_water_mask = nullptr,
+               float        uplift_scale = 1.f,
+               Array       *p_precip = nullptr);
+
+} // namespace hmap::gpu
