@@ -325,8 +325,7 @@ Texture colorize_bivariate(const Array                  &a1,
  * @param  a1       First input scalar field (defines `u` coordinate).
  * @param  a2       Second input scalar field (defines `v` coordinate).
  * @param  range1   Lower and upper bounds for normalization of the first field.
- * @param  range2   Lower and upper bounds for normalization of the second
- *                  field.
+ * @param  range2   Lower and upper bounds for normalization of the second field.
  * @param  colormap 2D Texture used as a bivariate colormap.
  * @param  p_noise1 Optional noise added to the first scalar field before
  *                  normalization.
