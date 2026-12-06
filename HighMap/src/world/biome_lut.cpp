@@ -147,36 +147,41 @@ BiomeField BiomeLUT::bake(const std::vector<const Array *> &fields,
   const glm::ivec2 shape = w_maps[0].shape;
   const size_t     n_biomes = this->entries_.size();
 
-  // collect all unique color and scalar keys
+  out.colors.base = Texture(shape, 3);
+  out.colors.dry = Texture(shape, 3);
+  out.colors.subsoil = Texture(shape, 3);
+  out.colors.sediment = Texture(shape, 3);
+  out.colors.cliff = Texture(shape, 3);
+  out.colors.ridge = Texture(shape, 3);
+  out.colors.cover = Texture(shape, 3);
+
   for (size_t k = 0; k < n_biomes; ++k)
   {
-    for (const auto &[name, _] : this->entries_[k].biome.colors)
-      if (out.colors.find(name) == out.colors.end())
-        out.colors.emplace(name, Texture(shape, 3));
-
     for (const auto &[name, _] : this->entries_[k].biome.scalars)
       if (out.scalars.find(name) == out.scalars.end())
         out.scalars.emplace(name, Array(shape, 0.0f));
   }
 
-  for (auto &[name, tex] : out.colors)
+  auto blend_color = [&](Texture &tex, auto member_ptr)
   {
 #pragma omp parallel for
     for (int j = 0; j < shape.y; ++j)
       for (int i = 0; i < shape.x; ++i)
       {
         glm::vec3 col(0.0f);
-
         for (size_t k = 0; k < n_biomes; ++k)
-        {
-          auto it = this->entries_[k].biome.colors.find(name);
-          if (it != this->entries_[k].biome.colors.end())
-            col += w_maps[k](i, j) * it->second;
-        }
-
+          col += w_maps[k](i, j) * (this->entries_[k].biome.colors.*member_ptr);
         tex.set_pixel(i, j, {col.r, col.g, col.b});
       }
-  }
+  };
+
+  blend_color(out.colors.base, &BiomeColors::base);
+  blend_color(out.colors.dry, &BiomeColors::dry);
+  blend_color(out.colors.subsoil, &BiomeColors::subsoil);
+  blend_color(out.colors.sediment, &BiomeColors::sediment);
+  blend_color(out.colors.cliff, &BiomeColors::cliff);
+  blend_color(out.colors.ridge, &BiomeColors::ridge);
+  blend_color(out.colors.cover, &BiomeColors::cover);
 
   for (auto &[name, arr] : out.scalars)
   {
@@ -636,12 +641,16 @@ BiomeField BiomeLUT::bake_delaunay(const std::vector<const Array *> &fields,
   // --- Rasterize propagated biomes onto this tile's BiomeField using KDTree
   //     and softmax weights
 
+  out.colors.base = Texture(shape, 3);
+  out.colors.dry = Texture(shape, 3);
+  out.colors.subsoil = Texture(shape, 3);
+  out.colors.sediment = Texture(shape, 3);
+  out.colors.cliff = Texture(shape, 3);
+  out.colors.ridge = Texture(shape, 3);
+  out.colors.cover = Texture(shape, 3);
+
   for (size_t k = 0; k < n_biomes; ++k)
   {
-    for (const auto &[name, _] : this->entries_[k].biome.colors)
-      if (out.colors.find(name) == out.colors.end())
-        out.colors.emplace(name, Texture(shape, 3));
-
     for (const auto &[name, _] : this->entries_[k].biome.scalars)
       if (out.scalars.find(name) == out.scalars.end())
         out.scalars.emplace(name, Array(shape, 0.0f));
@@ -663,24 +672,26 @@ BiomeField BiomeLUT::bake_delaunay(const std::vector<const Array *> &fields,
     w_maps[b] = raster_mesh.to_array(shape, vals, tile_bbox);
   }
 
-  for (auto &[name, tex] : out.colors)
+  auto blend_color = [&](Texture &tex, auto member_ptr)
   {
 #pragma omp parallel for
     for (int j = 0; j < shape.y; ++j)
       for (int i = 0; i < shape.x; ++i)
       {
         glm::vec3 col(0.0f);
-
         for (size_t k = 0; k < n_biomes; ++k)
-        {
-          auto it = this->entries_[k].biome.colors.find(name);
-          if (it != this->entries_[k].biome.colors.end())
-            col += w_maps[k](i, j) * it->second;
-        }
-
+          col += w_maps[k](i, j) * (this->entries_[k].biome.colors.*member_ptr);
         tex.set_pixel(i, j, {col.r, col.g, col.b});
       }
-  }
+  };
+
+  blend_color(out.colors.base, &BiomeColors::base);
+  blend_color(out.colors.dry, &BiomeColors::dry);
+  blend_color(out.colors.subsoil, &BiomeColors::subsoil);
+  blend_color(out.colors.sediment, &BiomeColors::sediment);
+  blend_color(out.colors.cliff, &BiomeColors::cliff);
+  blend_color(out.colors.ridge, &BiomeColors::ridge);
+  blend_color(out.colors.cover, &BiomeColors::cover);
 
   for (auto &[name, arr] : out.scalars)
   {

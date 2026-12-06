@@ -50,13 +50,13 @@ static hmap::TerrainTextureParams preset_alpine()
 {
   hmap::TerrainTextureParams p;
 
-  p.grass = {0.28f, 0.36f, 0.22f};
+  p.base = {0.28f, 0.36f, 0.22f};
   p.dry = {0.52f, 0.49f, 0.36f};
-  p.soil = {0.45f, 0.38f, 0.30f};
+  p.subsoil = {0.45f, 0.38f, 0.30f};
   p.sediment = {0.68f, 0.65f, 0.58f};
-  p.rock = {0.42f, 0.41f, 0.40f};
+  p.cliff = {0.42f, 0.41f, 0.40f};
   p.ridge = {0.62f, 0.62f, 0.62f};
-  p.snow = {0.95f, 0.96f, 0.98f};
+  p.cover = {0.95f, 0.96f, 0.98f};
 
   p.snow_line = 0.70f;
   p.snow_amount = 0.85f;
@@ -72,13 +72,13 @@ static hmap::TerrainTextureParams preset_everest()
 {
   hmap::TerrainTextureParams p;
 
-  p.grass = {0.35f, 0.34f, 0.30f};
+  p.base = {0.35f, 0.34f, 0.30f};
   p.dry = {0.45f, 0.42f, 0.38f};
-  p.soil = {0.36f, 0.33f, 0.29f};
+  p.subsoil = {0.36f, 0.33f, 0.29f};
   p.sediment = {0.60f, 0.58f, 0.55f};
-  p.rock = {0.28f, 0.27f, 0.28f};
+  p.cliff = {0.28f, 0.27f, 0.28f};
   p.ridge = {0.50f, 0.49f, 0.52f};
-  p.snow = {0.96f, 0.97f, 1.00f};
+  p.cover = {0.96f, 0.97f, 1.00f};
 
   p.snow_line = 0.45f;
   p.snow_amount = 1.0f;
@@ -94,13 +94,13 @@ static hmap::TerrainTextureParams preset_grassland()
 {
   hmap::TerrainTextureParams p;
 
-  p.grass = {0.26f, 0.48f, 0.18f};
+  p.base = {0.26f, 0.48f, 0.18f};
   p.dry = {0.58f, 0.60f, 0.28f};
-  p.soil = {0.48f, 0.38f, 0.26f};
+  p.subsoil = {0.48f, 0.38f, 0.26f};
   p.sediment = {0.66f, 0.58f, 0.42f};
-  p.rock = {0.50f, 0.46f, 0.38f};
+  p.cliff = {0.50f, 0.46f, 0.38f};
   p.ridge = {0.65f, 0.60f, 0.50f};
-  p.snow = {0.94f, 0.95f, 0.97f};
+  p.cover = {0.94f, 0.95f, 0.97f};
 
   p.snow_line = 1.20f;
   p.snow_amount = 0.0f;
@@ -116,13 +116,13 @@ static hmap::TerrainTextureParams preset_iceland_black_gray()
 {
   hmap::TerrainTextureParams p;
 
-  p.grass = {0.18f, 0.18f, 0.18f};
+  p.base = {0.18f, 0.18f, 0.18f};
   p.dry = {0.28f, 0.27f, 0.26f};
-  p.soil = {0.14f, 0.13f, 0.13f};
+  p.subsoil = {0.14f, 0.13f, 0.13f};
   p.sediment = {0.35f, 0.34f, 0.33f};
-  p.rock = {0.10f, 0.10f, 0.11f};
+  p.cliff = {0.10f, 0.10f, 0.11f};
   p.ridge = {0.42f, 0.42f, 0.43f};
-  p.snow = {0.92f, 0.94f, 0.97f};
+  p.cover = {0.92f, 0.94f, 0.97f};
 
   p.snow_line = 0.80f;
   p.snow_amount = 0.45f;
@@ -138,13 +138,13 @@ static hmap::TerrainTextureParams preset_iceland_black_green()
 {
   hmap::TerrainTextureParams p;
 
-  p.grass = {0.22f, 0.46f, 0.15f};
+  p.base = {0.22f, 0.46f, 0.15f};
   p.dry = {0.34f, 0.42f, 0.18f};
-  p.soil = {0.15f, 0.15f, 0.14f};
+  p.subsoil = {0.15f, 0.15f, 0.14f};
   p.sediment = {0.24f, 0.24f, 0.22f};
-  p.rock = {0.11f, 0.11f, 0.12f};
+  p.cliff = {0.11f, 0.11f, 0.12f};
   p.ridge = {0.30f, 0.30f, 0.32f};
-  p.snow = {0.93f, 0.95f, 0.98f};
+  p.cover = {0.93f, 0.95f, 0.98f};
 
   p.snow_line = 0.85f;
   p.snow_amount = 0.35f;
@@ -159,13 +159,13 @@ static hmap::TerrainTextureParams preset_atoll_island()
 {
   hmap::TerrainTextureParams p;
 
-  p.grass = {0.12f, 0.52f, 0.22f};
+  p.base = {0.12f, 0.52f, 0.22f};
   p.dry = {0.78f, 0.76f, 0.45f};
-  p.soil = {0.84f, 0.79f, 0.65f};
+  p.subsoil = {0.84f, 0.79f, 0.65f};
   p.sediment = {0.90f, 0.87f, 0.75f};
-  p.rock = {0.62f, 0.58f, 0.52f};
+  p.cliff = {0.62f, 0.58f, 0.52f};
   p.ridge = {0.75f, 0.72f, 0.66f};
-  p.snow = {0.98f, 0.98f, 0.98f};
+  p.cover = {0.98f, 0.98f, 0.98f};
 
   p.snow_line = 1.50f;
   p.snow_amount = 0.0f;
@@ -180,13 +180,13 @@ static hmap::TerrainTextureParams preset_red_canyon()
 {
   hmap::TerrainTextureParams p;
 
-  p.grass = {0.46f, 0.38f, 0.25f};
+  p.base = {0.46f, 0.38f, 0.25f};
   p.dry = {0.68f, 0.45f, 0.28f};
-  p.soil = {0.62f, 0.32f, 0.18f};
+  p.subsoil = {0.62f, 0.32f, 0.18f};
   p.sediment = {0.82f, 0.62f, 0.42f};
-  p.rock = {0.66f, 0.28f, 0.16f};
+  p.cliff = {0.66f, 0.28f, 0.16f};
   p.ridge = {0.85f, 0.52f, 0.30f};
-  p.snow = {0.94f, 0.92f, 0.90f};
+  p.cover = {0.94f, 0.92f, 0.90f};
 
   p.snow_line = 1.50f;
   p.snow_amount = 0.0f;
@@ -202,13 +202,13 @@ static hmap::TerrainTextureParams preset_desert_dunes()
 {
   hmap::TerrainTextureParams p;
 
-  p.grass = {0.74f, 0.62f, 0.42f};
+  p.base = {0.74f, 0.62f, 0.42f};
   p.dry = {0.82f, 0.68f, 0.46f};
-  p.soil = {0.70f, 0.56f, 0.38f};
+  p.subsoil = {0.70f, 0.56f, 0.38f};
   p.sediment = {0.88f, 0.76f, 0.52f};
-  p.rock = {0.65f, 0.52f, 0.36f};
+  p.cliff = {0.65f, 0.52f, 0.36f};
   p.ridge = {0.92f, 0.82f, 0.60f};
-  p.snow = {0.96f, 0.94f, 0.92f};
+  p.cover = {0.96f, 0.94f, 0.92f};
 
   p.snow_line = 1.50f;
   p.snow_amount = 0.0f;
@@ -223,13 +223,13 @@ static hmap::TerrainTextureParams preset_alien_sulfur()
 {
   hmap::TerrainTextureParams p;
 
-  p.grass = {0.72f, 0.68f, 0.14f};
+  p.base = {0.72f, 0.68f, 0.14f};
   p.dry = {0.58f, 0.52f, 0.12f};
-  p.soil = {0.38f, 0.22f, 0.15f};
+  p.subsoil = {0.38f, 0.22f, 0.15f};
   p.sediment = {0.85f, 0.80f, 0.20f};
-  p.rock = {0.26f, 0.20f, 0.24f};
+  p.cliff = {0.26f, 0.20f, 0.24f};
   p.ridge = {0.88f, 0.62f, 0.15f};
-  p.snow = {0.92f, 0.90f, 0.75f};
+  p.cover = {0.92f, 0.90f, 0.75f};
 
   p.snow_line = 1.50f;
   p.snow_amount = 0.0f;

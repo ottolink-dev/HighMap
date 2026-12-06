@@ -60,7 +60,14 @@ Biome mix(const std::vector<Biome> &biomes, const std::vector<float> &weights)
 
   if (sum_w <= 0.0f) return Biome{};
 
-  Biome       out(biomes[best_idx].label);
+  Biome out(biomes[best_idx].label);
+  out.colors = {glm::vec3(0.0f),
+                glm::vec3(0.0f),
+                glm::vec3(0.0f),
+                glm::vec3(0.0f),
+                glm::vec3(0.0f),
+                glm::vec3(0.0f),
+                glm::vec3(0.0f)};
   const float inv_sum = 1.0f / sum_w;
 
   for (size_t k = 0; k < biomes.size(); ++k)
@@ -69,14 +76,13 @@ Biome mix(const std::vector<Biome> &biomes, const std::vector<float> &weights)
 
     if (w <= 0.0f) continue;
 
-    for (const auto &[name, col] : biomes[k].colors)
-    {
-      auto it = out.colors.find(name);
-      if (it == out.colors.end())
-        out.colors[name] = w * col;
-      else
-        it->second += w * col;
-    }
+    out.colors.base += w * biomes[k].colors.base;
+    out.colors.dry += w * biomes[k].colors.dry;
+    out.colors.subsoil += w * biomes[k].colors.subsoil;
+    out.colors.sediment += w * biomes[k].colors.sediment;
+    out.colors.cliff += w * biomes[k].colors.cliff;
+    out.colors.ridge += w * biomes[k].colors.ridge;
+    out.colors.cover += w * biomes[k].colors.cover;
 
     for (const auto &[name, val] : biomes[k].scalars)
       out.scalars[name] += w * val;
