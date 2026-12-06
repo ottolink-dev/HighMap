@@ -216,6 +216,7 @@ void gradient_x(const Array &array, Array &dx)
   if (!validate_non_empty(array)) return;
   if (!validate_same_shape(array, dx)) dx = Array(array.shape);
 
+#pragma omp parallel for schedule(static)
   for (int j = 0; j < array.shape.y; j++)
     for (int i = 1; i < array.shape.x - 1; i++)
       dx(i, j) = 0.5f * (array(i + 1, j) - array(i - 1, j));
@@ -242,6 +243,7 @@ void gradient_y(const Array &array, Array &dy)
   if (!validate_non_empty(array)) return;
   if (!validate_same_shape(array, dy)) dy = Array(array.shape);
 
+#pragma omp parallel for schedule(static)
   for (int j = 1; j < array.shape.y - 1; j++)
     for (int i = 0; i < array.shape.x; i++)
       dy(i, j) = 0.5f * (array(i, j + 1) - array(i, j - 1));

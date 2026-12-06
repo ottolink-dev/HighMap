@@ -177,6 +177,7 @@ void interpolate_array_bilinear(const Array  &source,
     y_ = (y_ - uv_rect_source.v_min) /
          (uv_rect_source.v_max - uv_rect_source.v_min);
 
+#pragma omp parallel for schedule(static)
   for (int j = 0; j < target.shape.y; ++j)
     for (int i = 0; i < target.shape.x; ++i)
     {

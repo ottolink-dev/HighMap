@@ -349,10 +349,11 @@ Array lerp(const Array &array1, const Array &array2, const Array &t)
   if (!validate_same_shape(array1, array2)) return Array();
   if (!validate_same_shape(array1, t)) return Array();
 
-  Array        array_out(array1.shape);
-  const size_t n = array1.vector.size();
+  Array                array_out(array1.shape);
+  const std::ptrdiff_t n = std::ptrdiff_t(array1.vector.size());
 
-  for (size_t i = 0; i < n; ++i)
+#pragma omp parallel for schedule(static)
+  for (std::ptrdiff_t i = 0; i < n; ++i)
   {
     float ti = t.vector[i];
     array_out.vector[i] = array1.vector[i] * (1.f - ti) + array2.vector[i] * ti;

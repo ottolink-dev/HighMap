@@ -124,6 +124,7 @@ Array Array::extract_slice(glm::ivec4 idx) const
 
   Array array_out = Array(glm::ivec2(idx.y - idx.x, idx.w - idx.z));
 
+#pragma omp parallel for schedule(static)
   for (int j = idx.z; j < idx.w; j++)
     for (int i = idx.x; i < idx.y; i++)
       array_out(i - idx.x, j - idx.z) = (*this)(i, j);
