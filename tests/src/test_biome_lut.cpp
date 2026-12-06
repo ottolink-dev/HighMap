@@ -1,4 +1,4 @@
-#include "highmap/world/biome_lut.hpp"
+#include "highmap/world/biome/biome_lut.hpp"
 
 #include <gtest/gtest.h>
 

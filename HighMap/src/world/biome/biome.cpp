@@ -8,7 +8,7 @@
 #include "highmap/colorize.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/random.hpp"
-#include "highmap/world/biome.hpp"
+#include "highmap/world/biome/biome.hpp"
 
 namespace hmap
 {

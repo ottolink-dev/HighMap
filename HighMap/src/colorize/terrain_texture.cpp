@@ -18,7 +18,7 @@
 #include "highmap/primitives.hpp"
 #include "highmap/range.hpp"
 #include "highmap/texture.hpp"
-#include "highmap/world/biome_field.hpp"
+#include "highmap/world/biome/biome_field.hpp"
 
 namespace hmap
 {

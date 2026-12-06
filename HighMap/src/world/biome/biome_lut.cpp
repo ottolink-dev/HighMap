@@ -13,7 +13,7 @@
 #include "highmap/geometry/kd_tree.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/terrain_tri_mesh.hpp"
-#include "highmap/world/biome_lut.hpp"
+#include "highmap/world/biome/biome_lut.hpp"
 
 namespace hmap
 {
