@@ -67,6 +67,27 @@ Array hillshade(const Array &z,
 Array shadow_grid(const Array &z, float shadow_talus);
 
 /**
+ * @brief Compute the shadow intensity using a grid-based technique, for a light
+ * coming from any horizontal direction.
+ *
+ * The shadow line starts at the terrain on the side facing the light and
+ * descends by `shadow_talus` per cell traveled away from it; it is marched
+ * line by line across the grid, the value entering a cell being interpolated
+ * between the two cells of the previous line it comes from. The result is the
+ * elevation of the terrain minus the shadow line: zero where the cell is lit,
+ * negative and as deep as the cell lies below the shadow line otherwise. With
+ * `azimuth = 180` (light coming from the low `i` side) it is the same as
+ * `shadow_grid(z, shadow_talus)`.
+ *
+ * @param  z            Input array representing the heightmap.
+ * @param  shadow_talus Drop of the shadow line per cell traveled.
+ * @param  azimuth      Horizontal direction toward the light, in degrees,
+ *                      counted from the `i` axis toward the `j` axis.
+ * @return              Array Resulting shadow intensity map.
+ */
+Array shadow_grid(const Array &z, float shadow_talus, float azimuth);
+
+/**
  * @brief Compute crude shadows from a heightmap.
  *
  * This function generates crude shadow effects from the input heightmap using
