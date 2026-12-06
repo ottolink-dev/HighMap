@@ -320,7 +320,7 @@ TEST(TextureColorize, TerrainTextureSnowDepth)
                            tex_snow[1](16, 24),
                            tex_snow[2](16, 24));
   EXPECT_GT(sample_snowy.r, sample_no_snow.r);
-  EXPECT_NEAR(sample_snowy.r, params.snow.r, 0.1f);
+  EXPECT_NEAR(sample_snowy.r, params.cover.r, 0.1f);
 
   // 3. Snow amount acts as overall multiplier (snow_amount = 0 eliminates snow)
   params.snow_amount = 0.f;

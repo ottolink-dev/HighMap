@@ -82,13 +82,13 @@ struct ColorAdjust
 
 struct TerrainTextureParams
 {
-  glm::vec3 grass = {0.38f, 0.44f, 0.29f};
+  glm::vec3 base = {0.38f, 0.44f, 0.29f};
   glm::vec3 dry = {0.60f, 0.58f, 0.42f};
-  glm::vec3 soil = {0.64f, 0.55f, 0.43f};
+  glm::vec3 subsoil = {0.64f, 0.55f, 0.43f};
   glm::vec3 sediment = {0.80f, 0.76f, 0.68f};
-  glm::vec3 rock = {0.53f, 0.50f, 0.46f};
+  glm::vec3 cliff = {0.53f, 0.50f, 0.46f};
   glm::vec3 ridge = {0.71f, 0.70f, 0.68f};
-  glm::vec3 snow = {0.94f, 0.95f, 0.97f};
+  glm::vec3 cover = {0.94f, 0.95f, 0.97f};
   float     rock_talus = 0.003f;
   float     rock_edge = 0.15f;
   float     strata = 0.35f;
@@ -461,6 +461,16 @@ Texture colorize_slope_height_heatmap(const Array &array, int cmap);
 Texture colorize_vec2(const Array &array1, const Array &array2);
 
 /**
+ * @brief Converts an HSV color to RGB.
+ *
+ * @param  h Hue in [0, 1).
+ * @param  s Saturation in [0, 1].
+ * @param  v Value in [0, 1].
+ * @return   RGB color in [0, 1]^3.
+ */
+glm::vec3 hsv_to_rgb(float h, float s, float v);
+
+/**
  * @brief Compute luminance from a Texture.
  *
  * Computes a grayscale luminance array from the RGB channels of a texture.
@@ -620,6 +630,48 @@ Texture terrain_texture(
     const Array                &z,
     const Array                *p_deposition = nullptr,
     const Array                *p_snow_depth = nullptr,
+    const TerrainTextureParams &params = TerrainTextureParams(),
+    const BBox2D               &bbox = BBox2D::unit(),
+    const Array                *p_noise = nullptr,
+    ICommunicator              &comm = SingleArrayComm::instance());
+
+/**
+ * @brief Overload of terrain_texture accepting optional per-pixel base color
+ * Textures.
+ *
+ * Any non-null Texture overrides the corresponding uniform color in @p params.
+ */
+Texture terrain_texture(
+    const Array                &z,
+    const Texture              *base,
+    const Texture              *dry = nullptr,
+    const Texture              *subsoil = nullptr,
+    const Texture              *sediment = nullptr,
+    const Texture              *cliff = nullptr,
+    const Texture              *ridge = nullptr,
+    const Texture              *cover = nullptr,
+    const Array                *p_deposition = nullptr,
+    const Array                *p_cover_depth = nullptr,
+    const TerrainTextureParams &params = TerrainTextureParams(),
+    const BBox2D               &bbox = BBox2D::unit(),
+    const Array                *p_noise = nullptr,
+    ICommunicator              &comm = SingleArrayComm::instance());
+
+struct BiomeField;
+
+/**
+ * @brief Overload of terrain_texture driven by a BiomeField using abstract
+ * surface roles ("base", "dry", "subsoil", "sediment", "cliff", "ridge",
+ * "cover").
+ *
+ * Any role present in @p bf.colors overrides the corresponding uniform color in
+ * @p params.
+ */
+Texture terrain_texture(
+    const Array                &z,
+    const BiomeField           &bf,
+    const Array                *p_deposition = nullptr,
+    const Array                *p_cover_depth = nullptr,
     const TerrainTextureParams &params = TerrainTextureParams(),
     const BBox2D               &bbox = BBox2D::unit(),
     const Array                *p_noise = nullptr,

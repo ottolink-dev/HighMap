@@ -9,4 +9,6 @@
  */
 #pragma once
 
+#include "highmap/climate/moisture.hpp"
+#include "highmap/climate/temperature.hpp"
 #include "highmap/climate/wind.hpp"
