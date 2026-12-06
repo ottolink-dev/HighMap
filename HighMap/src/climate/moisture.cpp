@@ -6,6 +6,7 @@
 #include <cmath>
 
 #include "highmap/climate/moisture.hpp"
+#include "highmap/climate/wind.hpp"
 
 namespace hmap
 {
@@ -123,3 +124,52 @@ Array moisture(const Array &t,
 }
 
 } // namespace hmap
+
+namespace hmap::gpu
+{
+
+Array moisture(const Array &z,
+               const Array &t,
+               float        angle,
+               float        speed,
+               float        sat_scale,
+               float        evap_rate,
+               float        precip_rate,
+               int          n_iter,
+               float        dt,
+               const Array *p_water_mask,
+               float        uplift_scale,
+               Array       *p_precip)
+{
+  Array u;
+  Array v;
+  Array w;
+
+  wind_simulation_3d(z,
+                     angle,
+                     speed,
+                     6,     // nz
+                     0.25f, // layer_depth
+                     0.05f, // stability
+                     0.f,   // blocking
+                     3,     // v_cycles
+                     nullptr,
+                     &u,
+                     &v,
+                     &w);
+
+  return hmap::moisture(t,
+                        u,
+                        v,
+                        sat_scale,
+                        evap_rate,
+                        precip_rate,
+                        n_iter,
+                        dt,
+                        p_water_mask,
+                        &w,
+                        uplift_scale,
+                        p_precip);
+}
+
+} // namespace hmap::gpu
