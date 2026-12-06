@@ -20,14 +20,29 @@ namespace hmap
 {
 
 /**
+ * @struct BiomeColors
+ * @brief Strongly-typed surface role RGB colors for a biome.
+ */
+struct BiomeColors
+{
+  glm::vec3 base = {0.25f, 0.45f, 0.15f};
+  glm::vec3 dry = {0.55f, 0.50f, 0.25f};
+  glm::vec3 subsoil = {0.35f, 0.25f, 0.15f};
+  glm::vec3 sediment = {0.65f, 0.60f, 0.45f};
+  glm::vec3 cliff = {0.45f, 0.45f, 0.45f};
+  glm::vec3 ridge = {0.55f, 0.55f, 0.55f};
+  glm::vec3 cover = {0.95f, 0.95f, 0.98f};
+};
+
+/**
  * @struct Biome
  * @brief Generic data structure describing terrain biome properties.
  */
 struct Biome
 {
-  std::string label = "";                            ///< Human-readable biome name.
-  std::unordered_map<std::string, glm::vec3> colors; ///< Named RGB colors.
-  std::unordered_map<std::string, float> scalars;    ///< Named scalar params.
+  std::string label = "";                         ///< Human-readable biome name.
+  BiomeColors                            colors;  ///< Surface role RGB colors.
+  std::unordered_map<std::string, float> scalars; ///< Named scalar params.
 
   Biome() = default;
 

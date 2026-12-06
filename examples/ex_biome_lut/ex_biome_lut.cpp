@@ -87,13 +87,14 @@ int main(void)
   for (const auto &entry : entries)
   {
     hmap::Biome b = entry.biome;
-    b.colors["albedo"] = b.get_color();
+    b.colors.base = b.get_color();
     lut_baked.add(b, entry.centroid, entry.weight);
   }
 
-  hmap::BiomeField bf = lut_baked.bake_delaunay(fx, fy, 10000, 42u, 0.01f);
+  hmap::BiomeField bf =
+      lut_baked.bake_delaunay(fx, fy, 10000, 42u, 0.01f, 0, 0.f, 0.1f, 0.1f);
 
-  bf.colors.at("albedo").to_png("ex_biome_lut_delaunay.png");
+  bf.colors.base.to_png("ex_biome_lut_delaunay.png");
 
   return 0;
 }

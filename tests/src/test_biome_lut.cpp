@@ -104,11 +104,11 @@ TEST(BiomeLUT, BakeDelaunay)
   BiomeLUT lut(2);
   Biome    a("A");
   a.scalars["elev"] = 0.0f;
-  a.colors["albedo"] = {1.0f, 0.0f, 0.0f};
+  a.colors.base = {1.0f, 0.0f, 0.0f};
 
   Biome b("B");
   b.scalars["elev"] = 1.0f;
-  b.colors["albedo"] = {0.0f, 0.0f, 1.0f};
+  b.colors.base = {0.0f, 0.0f, 1.0f};
 
   lut.add(a, 0.0f, 0.5f, 1.0f);
   lut.add(b, 1.0f, 0.5f, 1.0f);
@@ -124,9 +124,8 @@ TEST(BiomeLUT, BakeDelaunay)
   BiomeField bf = lut.bake_delaunay(fx, fy, 64, 42u, 0.1f, 0);
 
   ASSERT_TRUE(bf.scalars.count("elev") > 0);
-  ASSERT_TRUE(bf.colors.count("albedo") > 0);
   EXPECT_EQ(bf.scalars["elev"].shape, shape);
-  EXPECT_EQ(bf.colors["albedo"].shape, shape);
+  EXPECT_EQ(bf.colors.base.shape, shape);
 
   // left side should be predominantly biome A (0.0f), right side biome B (1.0f)
   EXPECT_NEAR(bf.scalars["elev"](0, 16), 0.0f, 0.05f);

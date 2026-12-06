@@ -20,14 +20,29 @@ namespace hmap
 {
 
 /**
+ * @struct BiomeFieldColors
+ * @brief Spatially varying 3-channel RGB Textures for each surface role.
+ */
+struct BiomeFieldColors
+{
+  Texture base;
+  Texture dry;
+  Texture subsoil;
+  Texture sediment;
+  Texture cliff;
+  Texture ridge;
+  Texture cover;
+};
+
+/**
  * @struct BiomeField
  * @brief Generic baked biome partition containing spatially varying color
- * Textures and scalar Arrays keyed by property name.
+ * Textures and scalar Arrays.
  */
 struct BiomeField
 {
-  std::unordered_map<std::string, Texture> colors; ///< Named 3-channel RGB maps.
-  std::unordered_map<std::string, Array> scalars;  ///< Named scalar maps.
+  BiomeFieldColors                       colors;  ///< Surface role RGB maps.
+  std::unordered_map<std::string, Array> scalars; ///< Named scalar maps.
 };
 
 } // namespace hmap
