@@ -28,7 +28,7 @@ var namespacehmap_1_1gpu =
     [ "blend_poisson_bf", "namespacehmap_1_1gpu.html#a11510c63a1d13a6107720f6e220f13de", null ],
     [ "transfer", "namespacehmap_1_1gpu.html#acff6d6d559781cdeba565ed795bb81d8", null ],
     [ "moisture", "namespacehmap_1_1gpu.html#a149f0d17e0f74bff5bae644368900f37", null ],
-    [ "wind_simulation_3d", "namespacehmap_1_1gpu.html#a9e47e03e32565eb0bc1110693ff7cc37", null ],
+    [ "wind_simulation_3d", "namespacehmap_1_1gpu.html#a7071b06437eb74f278769c9c5cfa6ce2", null ],
     [ "level_set_curvature", "namespacehmap_1_1gpu.html#a125118b55d309727ff0b46d686fd3829", null ],
     [ "curvature_quadric", "namespacehmap_1_1gpu.html#a7bfb7fecab3f34a73a57d7907c3ace7d", null ],
     [ "hydraulic_musgrave", "namespacehmap_1_1gpu.html#a4f8838aa7fe59a353b60e3d03e0d5a8f", null ],
