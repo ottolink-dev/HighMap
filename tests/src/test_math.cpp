@@ -175,6 +175,52 @@ TEST(MathTest, SigmoidCenter)
 }
 
 // ------------------------------------------------------------
+// SOFTMAX
+// ------------------------------------------------------------
+
+TEST(MathTest, SoftmaxScalar)
+{
+  EXPECT_TRUE(softmax(std::vector<float>{}).empty());
+
+  auto single = softmax(std::vector<float>{42.f});
+  ASSERT_EQ(single.size(), 1u);
+  EXPECT_FLOAT_EQ(single[0], 1.f);
+
+  // numerical stability with large values
+  auto stable = softmax(std::vector<float>{1000.f, 1001.f, 1002.f});
+  ASSERT_EQ(stable.size(), 3u);
+  float sum = stable[0] + stable[1] + stable[2];
+  EXPECT_NEAR(sum, 1.f, 1e-6f);
+  EXPECT_LT(stable[0], stable[1]);
+  EXPECT_LT(stable[1], stable[2]);
+
+  // temperature scaling: lower temperature -> sharper distribution
+  auto sharp = softmax(std::vector<float>{1.f, 2.f}, 0.5f);
+  auto flat = softmax(std::vector<float>{1.f, 2.f}, 2.f);
+  EXPECT_GT(sharp[1], flat[1]);
+}
+
+TEST(MathTest, SoftmaxArray)
+{
+  EXPECT_TRUE(softmax(std::vector<const Array *>{}).empty());
+
+  Array a = Array({{1000.f, 1001.f}});
+  Array b = Array({{1001.f, 1002.f}});
+  Array c = Array({{1002.f, 1003.f}});
+
+  auto out = softmax(std::vector<Array>{a, b, c});
+  ASSERT_EQ(out.size(), 3u);
+
+  for (int j = 0; j < 2; ++j)
+  {
+    float sum = out[0](0, j) + out[1](0, j) + out[2](0, j);
+    EXPECT_NEAR(sum, 1.f, 1e-6f);
+    EXPECT_LT(out[0](0, j), out[1](0, j));
+    EXPECT_LT(out[1](0, j), out[2](0, j));
+  }
+}
+
+// ------------------------------------------------------------
 // SQRT SAFE
 // ------------------------------------------------------------
 

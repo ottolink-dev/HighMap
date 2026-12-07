@@ -562,8 +562,10 @@ void match_histogram(Array &array, const Array &array_reference)
 
   for (size_t i = 0; i < n; i++)
   {
-    // map rank i in source → fractional rank in reference
-    float  t = static_cast<float>(i) / (n - 1) * (nr - 1);
+    // A singleton has no rank interval. Use the central reference quantile
+    // rather than dividing by zero and converting NaN to an array index.
+    float  t = n == 1 ? 0.5f * (nr - 1)
+                      : static_cast<float>(i) / (n - 1) * (nr - 1);
     size_t j0 = static_cast<size_t>(t);
     size_t j1 = std::min(j0 + 1, nr - 1);
     float  f = t - static_cast<float>(j0);
@@ -1002,6 +1004,10 @@ void smooth_cpulse(Array         &array,
 {
   if (!validate_non_empty(array)) return;
   if (p_mask && !validate_same_shape(array, *p_mask)) return;
+
+  // A zero-width kernel is the identity. Avoid constructing its undefined
+  // exp(-0.5 * (0 / 0)^2) weight, including on the masked/GPU paths.
+  if (ir == 0) return;
 
   // define kernel
   const int          nk = 2 * ir + 1;

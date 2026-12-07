@@ -28,7 +28,7 @@
 #include "highmap/array.hpp"
 #include "highmap/geometry/grids.hpp"
 #include "highmap/geometry/path.hpp"
-#include "highmap/hydrology/drainage_basin_cell_based.hpp"
+#include "highmap/hydrology/flow_graph.hpp"
 #include "highmap/math/profiles.hpp"
 #include "highmap/virtual_array/virtual_array.hpp"
 
@@ -57,9 +57,9 @@ class TerrainTriMesh;
  * **Result**
  * @image html ex_basin_id.png
  */
-Array basin_id(const Array        &z,
-               FlowDirectionMethod fd_method = FlowDirectionMethod::FDM_D8,
-               bool                remove_lakes = true);
+Array basin_id(const Array &z,
+               bool         fast_approx = false,
+               bool         remove_lakes = true);
 
 /**
  * @brief Blends and carves smooth riverbanks around modified riverbed profiles.
@@ -540,18 +540,17 @@ Array flow_fixing(const Array &z,
  *                          Y.
  * @return                  Array with unbroken flow paths.
  */
-Array flow_fixing_drainage_basin(
-    const Array        &z,
-    FlowDirectionMethod fd_method = FlowDirectionMethod::FDM_D8,
-    float               riverbed_talus = 1e-4f,
-    int                 iterations = 3,
-    bool                carve_riverbed = false,
-    float               talus_riverbank = 0.01f,
-    float               merging_distance = 8.f,
-    std::uint32_t       seed = 0,
-    float               noise_strength = 0.f,
-    const Array        *p_noise_x = nullptr,
-    const Array        *p_noise_y = nullptr);
+Array flow_fixing_drainage_basin(const Array  &z,
+                                 bool          fast_approx = false,
+                                 float         riverbed_talus = 1e-4f,
+                                 int           iterations = 3,
+                                 bool          carve_riverbed = false,
+                                 float         talus_riverbank = 0.01f,
+                                 float         merging_distance = 8.f,
+                                 std::uint32_t seed = 0,
+                                 float         noise_strength = 0.f,
+                                 const Array  *p_noise_x = nullptr,
+                                 const Array  *p_noise_y = nullptr);
 
 /**
  * @brief Resolves flow sinks and unwanted upslopes using Dijkstra pathfinding

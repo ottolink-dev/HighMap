@@ -82,13 +82,13 @@ struct ColorAdjust
 
 struct TerrainTextureParams
 {
-  glm::vec3 grass = {0.38f, 0.44f, 0.29f};
+  glm::vec3 base = {0.38f, 0.44f, 0.29f};
   glm::vec3 dry = {0.60f, 0.58f, 0.42f};
-  glm::vec3 soil = {0.64f, 0.55f, 0.43f};
+  glm::vec3 subsoil = {0.64f, 0.55f, 0.43f};
   glm::vec3 sediment = {0.80f, 0.76f, 0.68f};
-  glm::vec3 rock = {0.53f, 0.50f, 0.46f};
+  glm::vec3 cliff = {0.53f, 0.50f, 0.46f};
   glm::vec3 ridge = {0.71f, 0.70f, 0.68f};
-  glm::vec3 snow = {0.94f, 0.95f, 0.97f};
+  glm::vec3 cover = {0.94f, 0.95f, 0.97f};
   float     rock_talus = 0.003f;
   float     rock_edge = 0.15f;
   float     strata = 0.35f;
@@ -315,6 +315,33 @@ Texture colorize_bivariate(const Array                  &a1,
                            const Array                  *p_noise2 = nullptr);
 
 /**
+ * @brief Colorizes two scalar fields using a 2D Texture colormap.
+ *
+ * Each scalar field is independently normalized using its corresponding range
+ * and clamped to [0, 1]. The normalized values of `a1` and `a2` are used as
+ * `(u, v)` coordinates to sample the input `colormap` texture via bilinear
+ * interpolation.
+ *
+ * @param  a1       First input scalar field (defines `u` coordinate).
+ * @param  a2       Second input scalar field (defines `v` coordinate).
+ * @param  range1   Lower and upper bounds for normalization of the first field.
+ * @param  range2   Lower and upper bounds for normalization of the second field.
+ * @param  colormap 2D Texture used as a bivariate colormap.
+ * @param  p_noise1 Optional noise added to the first scalar field before
+ *                  normalization.
+ * @param  p_noise2 Optional noise added to the second scalar field before
+ *                  normalization.
+ * @return          Colorized Texture sampled from `colormap`.
+ */
+Texture colorize_bivariate(const Array    &a1,
+                           const Array    &a2,
+                           const glm::vec2 range1,
+                           const glm::vec2 range2,
+                           const Texture  &colormap,
+                           const Array    *p_noise1 = nullptr,
+                           const Array    *p_noise2 = nullptr);
+
+/**
  * @brief Convert an array to a grayscale image.
  *
  * This function converts the input array to an 8-bit grayscale Texture image.
@@ -334,6 +361,44 @@ Texture colorize_grayscale(const Array &array);
  * @return       Texture Grayscale Texture image with histogram-based contrast.
  */
 Texture colorize_histogram(const Array &array);
+
+/**
+ * @brief Visualize a 2D vector field using Line Integral Convolution (LIC).
+ *
+ * Integrates streamlines forward and backward from each pixel using 2nd-order
+ * Runge-Kutta stepping over a white-noise texture (or optional @p p_noise),
+ * weighted by a Hann window along arc length, and maps the resulting vector
+ * magnitude to @p cmap modulated by the LIC streak contrast.
+ *
+ * @param  u             X-component of the 2D vector field.
+ * @param  v             Y-component of the 2D vector field.
+ * @param  kernel_length Half-length of streamline integration (in pixels).
+ * @param  step_size     Integration step size (in pixels).
+ * @param  contrast      Strength of LIC streak modulation in [0, 1].
+ * @param  cmap          Colormap applied to vector magnitude (default:
+ *                       Cmap::JET, i.e., 4; use Cmap::GRAY for grayscale).
+ * @param  reverse       Reverse colormap mapping if true.
+ * @param  seed          Random seed for internal white-noise generation.
+ * @param  p_noise       Optional custom input noise array (same shape as
+ *                          @p u).
+ * @param  p_color_field Optional scalar field used for colormap lookup instead
+ *                       of vector magnitude (same shape as @p u).
+ * @return               3-channel RGB Texture visualizing streamlines and speed
+ *                       (or @p p_color_field).
+ *
+ * **Example**
+ * @include ex_wind_simulation.cpp
+ */
+Texture colorize_lic(const Array  &u,
+                     const Array  &v,
+                     float         kernel_length = 16.f,
+                     float         step_size = 0.5f,
+                     float         contrast = 0.65f,
+                     int           cmap = 4,
+                     bool          reverse = false,
+                     std::uint32_t seed = 1,
+                     const Array  *p_noise = nullptr,
+                     const Array  *p_color_field = nullptr);
 
 /**
  * @brief Colorizes a slope height heatmap based on the gradient norms of a
@@ -394,6 +459,16 @@ Texture colorize_slope_height_heatmap(const Array &array, int cmap);
  * @image html ex_colorize_vec2.png
  */
 Texture colorize_vec2(const Array &array1, const Array &array2);
+
+/**
+ * @brief Converts an HSV color to RGB.
+ *
+ * @param  h Hue in [0, 1).
+ * @param  s Saturation in [0, 1].
+ * @param  v Value in [0, 1].
+ * @return   RGB color in [0, 1]^3.
+ */
+glm::vec3 hsv_to_rgb(float h, float s, float v);
 
 /**
  * @brief Compute luminance from a Texture.
@@ -555,6 +630,48 @@ Texture terrain_texture(
     const Array                &z,
     const Array                *p_deposition = nullptr,
     const Array                *p_snow_depth = nullptr,
+    const TerrainTextureParams &params = TerrainTextureParams(),
+    const BBox2D               &bbox = BBox2D::unit(),
+    const Array                *p_noise = nullptr,
+    ICommunicator              &comm = SingleArrayComm::instance());
+
+/**
+ * @brief Overload of terrain_texture accepting optional per-pixel base color
+ * Textures.
+ *
+ * Any non-null Texture overrides the corresponding uniform color in @p params.
+ */
+Texture terrain_texture(
+    const Array                &z,
+    const Texture              *base,
+    const Texture              *dry = nullptr,
+    const Texture              *subsoil = nullptr,
+    const Texture              *sediment = nullptr,
+    const Texture              *cliff = nullptr,
+    const Texture              *ridge = nullptr,
+    const Texture              *cover = nullptr,
+    const Array                *p_deposition = nullptr,
+    const Array                *p_cover_depth = nullptr,
+    const TerrainTextureParams &params = TerrainTextureParams(),
+    const BBox2D               &bbox = BBox2D::unit(),
+    const Array                *p_noise = nullptr,
+    ICommunicator              &comm = SingleArrayComm::instance());
+
+struct BiomeField;
+
+/**
+ * @brief Overload of terrain_texture driven by a BiomeField using abstract
+ * surface roles ("base", "dry", "subsoil", "sediment", "cliff", "ridge",
+ * "cover").
+ *
+ * Any role present in @p bf.colors overrides the corresponding uniform color in
+ * @p params.
+ */
+Texture terrain_texture(
+    const Array                &z,
+    const BiomeField           &bf,
+    const Array                *p_deposition = nullptr,
+    const Array                *p_cover_depth = nullptr,
     const TerrainTextureParams &params = TerrainTextureParams(),
     const BBox2D               &bbox = BBox2D::unit(),
     const Array                *p_noise = nullptr,

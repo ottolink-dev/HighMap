@@ -20,6 +20,8 @@
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/core/communicator_interface.hpp"
+#include "highmap/spatial/uv_tile.hpp"
 
 extern "C"
 {
@@ -170,11 +172,14 @@ inline void bspline_weights(float t, float w[4]) noexcept
  *  - A relaxation factor of 1 corresponds to the standard Jacobi/Gauss-Seidel
  * update.
  */
-Array harmonic_interpolation(const Array &array,
-                             const Array &mask_fixed_values,
-                             int          iterations_max = 500,
-                             float        tolerance = 1e-5f,
-                             float        omega = 0.f);
+Array harmonic_interpolation(const Array   &array,
+                             const Array   &mask_fixed_values,
+                             int            iterations_max = 500,
+                             float          tolerance = 1e-5f,
+                             float          omega = 0.f,
+                             int            sync_interval = 0,
+                             const UvTile  &region = UvTile::unit(),
+                             ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief Perform harmonic interpolation on a 2D array with 2D variable
@@ -198,13 +203,16 @@ Array harmonic_interpolation(const Array &array,
  * @param  omega             Relaxation factor (0 = auto-computed optimal).
  * @return                   Interpolated array.
  */
-Array harmonic_interpolation(const Array &array,
-                             const Array &mask_fixed_values,
-                             const Array &dx,
-                             const Array &dy,
-                             int          iterations_max = 500,
-                             float        tolerance = 1e-5f,
-                             float        omega = 0.f);
+Array harmonic_interpolation(const Array   &array,
+                             const Array   &mask_fixed_values,
+                             const Array   &dx,
+                             const Array   &dy,
+                             int            iterations_max = 500,
+                             float          tolerance = 1e-5f,
+                             float          omega = 0.f,
+                             int            sync_interval = 0,
+                             const UvTile  &region = UvTile::unit(),
+                             ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief Generic 2D interpolation function.
@@ -366,11 +374,16 @@ namespace hmap::gpu
  *                           computed.
  * @return                   Interpolated array.
  */
-Array harmonic_interpolation(const Array &array,
-                             const Array &mask_fixed_values,
-                             int          iterations_max = 500,
-                             float        tolerance = 1e-5f,
-                             float        omega = 0.f);
+Array harmonic_interpolation(const Array   &array,
+                             const Array   &mask_fixed_values,
+                             int            iterations_max = 500,
+                             float          tolerance = 1e-5f,
+                             float          omega = 0.f,
+                             int            sync_interval = 0,
+                             const UvTile  &region = UvTile::unit(),
+                             ICommunicator &comm = SingleArrayComm::instance(),
+                             const Array   *p_rhs = nullptr,
+                             bool           fix_domain_borders = true);
 
 /*! @brief Perform harmonic interpolation on GPU with 2D variable diffusion
    coefficients (Dx, Dy) using Red-Black SOR.
@@ -385,12 +398,25 @@ Array harmonic_interpolation(const Array &array,
  * @param  omega             Relaxation factor (0 = auto-computed optimal).
  * @return                   Interpolated array.
  */
-Array harmonic_interpolation(const Array &array,
-                             const Array &mask_fixed_values,
-                             const Array &dx,
-                             const Array &dy,
-                             int          iterations_max = 500,
-                             float        tolerance = 1e-5f,
-                             float        omega = 0.f);
+Array harmonic_interpolation(const Array   &array,
+                             const Array   &mask_fixed_values,
+                             const Array   &dx,
+                             const Array   &dy,
+                             int            iterations_max = 500,
+                             float          tolerance = 1e-5f,
+                             float          omega = 0.f,
+                             int            sync_interval = 0,
+                             const UvTile  &region = UvTile::unit(),
+                             ICommunicator &comm = SingleArrayComm::instance());
+
+Array biharmonic_interpolation(
+    const Array   &array,
+    const Array   &mask_fixed_values,
+    int            iterations_max = 1000,
+    float          tolerance = 1e-5f,
+    float          omega = 0.5f,
+    int            sync_interval = 0,
+    const UvTile  &region = UvTile::unit(),
+    ICommunicator &comm = SingleArrayComm::instance());
 
 } // namespace hmap::gpu

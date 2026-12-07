@@ -234,7 +234,7 @@ Array crater_field(glm::ivec2                    shape,
 }
 
 Array crater_field(glm::ivec2    shape,
-                   uint          seed,
+                   std::uint32_t seed,
                    int           n_craters,
                    float         r_min,
                    float         r_max,

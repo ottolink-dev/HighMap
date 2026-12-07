@@ -34,10 +34,15 @@
 #pragma once
 
 #include "highmap/array.hpp"
+#include "highmap/core/communicator_interface.hpp"
+#include "highmap/spatial/uv_tile.hpp"
 #include "highmap/transform.hpp"
 
 namespace hmap
 {
+
+struct ComputeMode;
+struct VirtualArray;
 
 /**
  * @brief Synthesize a heightmap with natural, approximate symmetry using
@@ -123,6 +128,11 @@ Array non_parametric_sampling(const Array  &array,
  * @param  tiling             Number of patches in each direction (x, y).
  * @param  overlap            Overlap between patches, in the range ]0, 1[.
  * @param  seed               Random seed number for patch placement.
+ * @param  secondary_arrays   Optional channels transformed using the guide's
+ *                            patches and seams. Each must match every guide's
+ *                            shape; otherwise an empty array is returned
+ *                            without modifying the channels. Pointers may
+ *                            repeat or alias a guide.
  * @param  patch_flip         Allow flipping of patches (up-down, left-right).
  * @param  patch_rotate       Allow 90-degree rotation of patches (for square
  *                            patches).
@@ -345,3 +355,44 @@ Array terrain_super_resolution(const Array &array,
                                int          sparsity = 1);
 
 } // namespace hmap
+
+namespace hmap::gpu
+{
+
+/**
+ * @brief Fill masked holes in a heightmap by reconstructing the masked regions
+ * from the surrounding terrain using GPU biharmonic interpolation.
+ *
+ * Uses tileable GPU biharmonic interpolation to smoothly reconstruct the masked
+ * holes with $C^1$ continuity while preserving the original terrain outside the
+ * mask.
+ *
+ * @param z                Heightmap to modify in-place.
+ * @param mask             Hole mask in `[0, 1]` (`> 0` = holes to fill,
+ *                         `<= 0` = preserved terrain).
+ * @param iterations_max   Maximum number of iterations.
+ * @param tolerance        Convergence tolerance for biharmonic interpolation.
+ * @param omega            Relaxation factor (0 = auto-computed default 0.5).
+ * @param detail_amplitude Amplitude of gradient-patch detail injected inside
+ *                         the hole (`0.f` = pure smooth harmonic fill).
+ * @param patch_size       Side length of gradient patches harvested from the
+ *                         unmasked terrain (if `< 4`, detail transfer is
+ *                         skipped).
+ * @param seed             Random seed for deterministic patch selection.
+ * @param sync_interval    Halo synchronization interval for tiled execution.
+ * @param region           Tile descriptor for tiled execution.
+ * @param comm             Communicator for tiled execution.
+ */
+void fill_masked_holes(Array         &z,
+                       const Array   &mask,
+                       int            iterations_max = 500,
+                       float          tolerance = 1e-5f,
+                       float          omega = 0.f,
+                       float          detail_amplitude = 1.f,
+                       int            patch_size = 16,
+                       std::uint32_t  seed = 0,
+                       int            sync_interval = 1,
+                       const UvTile  &region = UvTile::unit(),
+                       ICommunicator &comm = SingleArrayComm::instance());
+
+} // namespace hmap::gpu

@@ -364,6 +364,23 @@ Array smoothstep5_upper(const Array &array);
 Array smoothstep7(const Array &array);
 
 /**
+ * @brief Softmax function across a list of arrays.
+ *
+ * @param  arrays      Input arrays (must have identical shapes).
+ * @param  temperature Temperature scaling parameter (must be > 0).
+ * @param  comm        Communicator for distributed max reduction.
+ * @return             Normalized probability arrays summing to 1 at each pixel.
+ */
+std::vector<Array> softmax(const std::vector<const Array *> &arrays,
+                           float                             temperature = 1.f,
+                           ICommunicator &comm = SingleArrayComm::instance());
+
+/// @overload
+std::vector<Array> softmax(const std::vector<Array> &arrays,
+                           float                     temperature = 1.f,
+                           ICommunicator &comm = SingleArrayComm::instance());
+
+/**
  * @brief Square root.
  *
  * @param  array Input array.

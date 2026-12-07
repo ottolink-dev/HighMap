@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <functional>
@@ -20,6 +21,7 @@
 #include "highmap/interpolate/interpolate1d.hpp"
 #include "highmap/logger.hpp"
 #include "highmap/math/array.hpp"
+#include "highmap/random.hpp"
 #include "highmap/range.hpp"
 #include "highmap/shadows.hpp"
 #include "highmap/texture.hpp"
@@ -413,6 +415,56 @@ Texture colorize_bivariate(const Array                  &a1,
   return color3;
 }
 
+Texture colorize_bivariate(const Array    &a1,
+                           const Array    &a2,
+                           const glm::vec2 range1,
+                           const glm::vec2 range2,
+                           const Texture  &colormap,
+                           const Array    *p_noise1,
+                           const Array    *p_noise2)
+{
+  if (!validate_non_empty(a1) || !validate_same_shape(a1, a2)) return Texture();
+  if (p_noise1 && !validate_same_shape(a1, *p_noise1)) return Texture();
+  if (p_noise2 && !validate_same_shape(a1, *p_noise2)) return Texture();
+  if (colormap.is_empty())
+  {
+    hmap::log::warn("Colormap texture is empty");
+    return Texture();
+  }
+
+  const glm::ivec2 shape = a1.shape;
+  const int        n_channels = colormap.num_channels();
+  Texture          out(shape, n_channels);
+
+  const float denom1 = range1.y - range1.x;
+  const float denom2 = range2.y - range2.x;
+
+  for (int j = 0; j < shape.y; ++j)
+  {
+    for (int i = 0; i < shape.x; ++i)
+    {
+      float v1 = a1(i, j);
+      float v2 = a2(i, j);
+
+      if (p_noise1) v1 += (*p_noise1)(i, j);
+      if (p_noise2) v2 += (*p_noise2)(i, j);
+
+      v1 = (denom1 != 0.f) ? (v1 - range1.x) / denom1 : 0.f;
+      v2 = (denom2 != 0.f) ? (v2 - range2.x) / denom2 : 0.f;
+
+      v1 = std::clamp(v1, 0.f, 1.f);
+      v2 = std::clamp(v2, 0.f, 1.f);
+
+      for (int c = 0; c < n_channels; ++c)
+      {
+        out(i, j, c) = colormap.channels[c].get_value_bilinear(v1, v2);
+      }
+    }
+  }
+
+  return out;
+}
+
 Texture colorize_grayscale(const Array &array)
 {
   if (!validate_non_empty(array)) return Texture();
@@ -456,6 +508,229 @@ Texture colorize_histogram(const Array &array)
       if (j < hist[i]) color1(i, j, 0) = 1.f;
 
   return color1;
+}
+
+Texture colorize_lic(const Array  &u,
+                     const Array  &v,
+                     float         kernel_length,
+                     float         step_size,
+                     float         contrast,
+                     int           cmap,
+                     bool          reverse,
+                     std::uint32_t seed,
+                     const Array  *p_noise,
+                     const Array  *p_color_field)
+{
+  if (!validate_non_empty(u) || !validate_same_shape(u, v)) return Texture();
+  if (p_noise && !validate_same_shape(u, *p_noise)) return Texture();
+  if (p_color_field && !validate_same_shape(u, *p_color_field))
+    return Texture();
+
+  const int nx = u.shape.x;
+  const int ny = u.shape.y;
+  const int n_cells = nx * ny;
+
+  kernel_length = std::max(0.f, kernel_length);
+  step_size = std::max(0.05f, step_size);
+  contrast = std::clamp(contrast, 0.f, 1.f);
+
+  // --- Prepare white noise source array
+
+  Array noise(u.shape);
+
+  if (p_noise)
+  {
+    noise = *p_noise;
+    remap(noise, 0.f, 1.f);
+  }
+  else
+  {
+    for (int k = 0; k < n_cells; ++k)
+    {
+      noise.vector[k] = splitmix64_to_unit_float(seed, static_cast<size_t>(k));
+    }
+  }
+
+  // --- Bilinear sampling helpers
+
+  auto sample_bilinear = [&](const Array &arr, float x, float y) -> float
+  {
+    float cx = std::clamp(x, 0.f, static_cast<float>(nx - 1));
+    float cy = std::clamp(y, 0.f, static_cast<float>(ny - 1));
+
+    int x0 = static_cast<int>(cx);
+    int y0 = static_cast<int>(cy);
+    int x1 = std::min(x0 + 1, nx - 1);
+    int y1 = std::min(y0 + 1, ny - 1);
+
+    float fx = cx - static_cast<float>(x0);
+    float fy = cy - static_cast<float>(y0);
+
+    float v00 = arr(x0, y0);
+    float v10 = arr(x1, y0);
+    float v01 = arr(x0, y1);
+    float v11 = arr(x1, y1);
+
+    float v0 = v00 + fx * (v10 - v00);
+    float v1 = v01 + fx * (v11 - v01);
+
+    return v0 + fy * (v1 - v0);
+  };
+
+  auto sample_unit_dir = [&](float x, float y) -> glm::vec2
+  {
+    float vx = sample_bilinear(u, x, y);
+    float vy = sample_bilinear(v, x, y);
+    float mag = std::hypot(vx, vy);
+
+    if (mag <= 1e-8f) return {0.f, 0.f};
+
+    return {vx / mag, vy / mag};
+  };
+
+  // --- Integrate streamlines forward and backward (RK2 + Hann window)
+
+  const int   n_steps = static_cast<int>(std::ceil(kernel_length / step_size));
+  const float max_arc = std::max(step_size,
+                                 static_cast<float>(n_steps) * step_size);
+  const float pi = static_cast<float>(M_PI);
+
+  Array lic(u.shape);
+  Array speed(u.shape);
+
+#pragma omp parallel for schedule(static)
+  for (int j = 0; j < ny; ++j)
+  {
+    for (int i = 0; i < nx; ++i)
+    {
+      float ux = u(i, j);
+      float uy = v(i, j);
+      speed(i, j) = std::hypot(ux, uy);
+
+      float accum = noise(i, j);
+      float weight_sum = 1.f;
+
+      if (n_steps > 0 && speed(i, j) > 1e-8f)
+      {
+        for (int dir_idx = 0; dir_idx < 2; ++dir_idx)
+        {
+          float sign = (dir_idx == 0) ? 1.f : -1.f;
+          float px = static_cast<float>(i);
+          float py = static_cast<float>(j);
+
+          for (int s = 1; s <= n_steps; ++s)
+          {
+            glm::vec2 d1 = sample_unit_dir(px, py);
+            if (d1.x == 0.f && d1.y == 0.f) break;
+
+            float mid_x = px + 0.5f * sign * step_size * d1.x;
+            float mid_y = py + 0.5f * sign * step_size * d1.y;
+
+            glm::vec2 d2 = sample_unit_dir(mid_x, mid_y);
+            if (d2.x == 0.f && d2.y == 0.f) break;
+
+            px += sign * step_size * d2.x;
+            py += sign * step_size * d2.y;
+
+            if (px < 0.f || px > static_cast<float>(nx - 1) || py < 0.f ||
+                py > static_cast<float>(ny - 1))
+            {
+              break;
+            }
+
+            float arc = static_cast<float>(s) * step_size;
+            float w = 0.5f * (1.f + std::cos(pi * arc / max_arc));
+
+            accum += w * sample_bilinear(noise, px, py);
+            weight_sum += w;
+          }
+        }
+      }
+
+      lic(i, j) = accum / weight_sum;
+    }
+  }
+
+  // --- Normalize LIC streaks using mean/std for crisp uniform contrast
+
+  if (n_steps > 0)
+  {
+    float mean_val = lic.mean();
+    float var_sum = 0.f;
+
+    for (float val : lic.vector)
+    {
+      float diff = val - mean_val;
+      var_sum += diff * diff;
+    }
+
+    float std_val = std::sqrt(var_sum / static_cast<float>(n_cells));
+
+    if (std_val > 1e-6f)
+    {
+      float inv_span = 1.f / (4.f * std_val);
+
+      for (float &val : lic.vector)
+      {
+        val = std::clamp(0.5f + (val - mean_val) * inv_span, 0.f, 1.f);
+      }
+    }
+    else
+    {
+      remap(lic, 0.f, 1.f);
+    }
+  }
+
+  // --- Apply colormap to p_color_field (or speed)
+
+  const Array &color_src = p_color_field ? *p_color_field : speed;
+
+  if (cmap == Cmap::GRAY)
+  {
+    Array gray(u.shape);
+    float s_min = color_src.min();
+    float s_max = color_src.max();
+    float s_span = s_max - s_min;
+
+    for (int k = 0; k < n_cells; ++k)
+    {
+      float s_norm = (s_span > 1e-8f) ? (color_src.vector[k] - s_min) / s_span
+                                      : 1.f;
+      if (reverse) s_norm = 1.f - s_norm;
+
+      float base_lum = 0.35f + 0.65f * s_norm;
+      float streak = (1.f - contrast) + contrast * lic.vector[k];
+      float lum = std::clamp(base_lum * streak, 0.f, 1.f);
+
+      gray.vector[k] = lum;
+    }
+
+    return Texture(gray, gray, gray);
+  }
+
+  Texture out = colorize(color_src,
+                         color_src.min(),
+                         color_src.max(),
+                         cmap,
+                         false,
+                         reverse);
+
+  for (int j = 0; j < ny; ++j)
+  {
+    for (int i = 0; i < nx; ++i)
+    {
+      // Modulate RGB channels with LIC streaks while preserving hue highlights
+      float l = lic(i, j);
+      float shade = (1.f - contrast) + contrast * (0.25f + 0.95f * l);
+
+      for (int c = 0; c < 3; ++c)
+      {
+        out(i, j, c) = std::clamp(out(i, j, c) * shade, 0.f, 1.f);
+      }
+    }
+  }
+
+  return out;
 }
 
 Texture colorize_slope_height_heatmap(const Array &array, int cmap)
