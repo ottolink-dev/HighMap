@@ -145,9 +145,8 @@ Array wind_simulation_3d(const Array   &z,
   run_zero.bind_buffer("buf", levels[0].buf_phi);
   run_zero.bind_arguments(nx0 * ny0 * nz);
 
-  // Lightly smooth terrain for gradient evaluation to avoid singular spikes
+  // Keep terrain unsmoothed to preserve fine-scale gullies and ridges
   Array z_smooth = z;
-  gpu::smooth_cpulse(z_smooth, 2);
 
   const float z_min = z.min();
   const float z_max = z.max();
@@ -243,7 +242,7 @@ Array wind_simulation_3d(const Array   &z,
       return;
     }
 
-    relax(l, 3, 1.0f);
+    relax(l, 4, 1.0f);
 
     const auto &lf = levels[l];
     const auto &lc = levels[l + 1];
@@ -281,7 +280,7 @@ Array wind_simulation_3d(const Array   &z,
     run_prol.set_argument(6, nz);
     run_prol.execute_async({lf.nx, lf.ny});
 
-    relax(l, 3, 1.0f);
+    relax(l, 4, 1.0f);
   };
 
   zero_buf(levels[0].buf_phi, nx0 * ny0 * nz);
