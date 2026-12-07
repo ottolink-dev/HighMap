@@ -3,6 +3,7 @@
  * this software. */
 #include <algorithm>
 #include <cstdint>
+#include <future>
 #include <vector>
 
 #include "highmap/array.hpp"
@@ -16,6 +17,7 @@
 #include "highmap/local_metrics.hpp"
 #include "highmap/math/array.hpp"
 #include "highmap/range.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap::gpu
 {
@@ -46,32 +48,48 @@ void hydraulic_stream_log(Array       &z,
   Array z_bckp = Array();
   if (p_erosion_map || p_deposition_map) z_bckp = z;
 
-  // use flow accumulation to determine erosion intensity
-  Array facc = flow_accumulation_dinf(z, talus_ref);
-  facc = log10(facc);
-  remap(facc);
+  // use flow accumulation to determine erosion intensity. The flow
+  // accumulation runs on the CPU and is mostly sequential: it is computed on
+  // another thread while this one computes the gradient and peak factors,
+  // most of it on the GPU (in a tile worker when needed, on this thread)
+  std::future<Array> facc_future = std::async(
+      in_concurrent_tile_worker() ? std::launch::deferred : std::launch::async,
+      [&z, talus_ref, saturation_ratio]()
+      {
+        Array facc = flow_accumulation_dinf(z, talus_ref);
+        facc = log10(facc);
+        remap(facc);
 
-  if (saturation_ratio < 1.f)
-    saturate(facc, 0.f, saturation_ratio, 0.1f * saturation_ratio);
+        if (saturation_ratio < 1.f)
+          saturate(facc, 0.f, saturation_ratio, 0.1f * saturation_ratio);
+
+        return facc;
+      });
 
   // scale erosion with local gradient
-  Array gn = hmap::gradient_norm(z);
+  Array gradient_factor;
+  Array re;
 
   // TODO next operations in one local pass
   {
+    Array gn = hmap::gradient_norm(z);
     gpu::smooth_cpulse(gn, gradient_prefilter_ir);
     remap(gn);
     gn = pow(gn, gradient_power);
     gn = smoothstep5_lower(gn);
-    facc *= (1.f - gradient_scaling_ratio) + gradient_scaling_ratio * gn;
+    gradient_factor = (1.f - gradient_scaling_ratio) +
+                      gradient_scaling_ratio * gn;
   }
 
   // preserve local peaks
   {
-    Array re = gpu::relative_elevation_square_kernel(z, gradient_prefilter_ir);
+    re = gpu::relative_elevation_square_kernel(z, gradient_prefilter_ir);
     re = smoothstep3(1.f - re);
-    facc *= re;
   }
+
+  Array facc = facc_future.get();
+  facc *= gradient_factor;
+  facc *= re;
 
   Array erosion_delta = c_erosion * facc;
   if (p_moisture_map) erosion_delta *= (*p_moisture_map);
@@ -79,11 +97,15 @@ void hydraulic_stream_log(Array       &z,
 
   z -= erosion_delta;
 
-  // mimic deposition
-  Array zd = z;
-  gpu::smooth_fill_holes(zd, deposition_ir);
-  zd = gpu::blend_gradients(zd, z, deposition_ir);
-  z = lerp(z, zd, deposition_scale_ratio);
+  // mimic deposition (not needed with a ratio of 0, used by the coarse levels
+  // of the multiscale version: the lerp gives z back)
+  if (deposition_scale_ratio != 0.f)
+  {
+    Array zd = z;
+    gpu::smooth_fill_holes(zd, deposition_ir);
+    zd = gpu::blend_gradients(zd, z, deposition_ir);
+    z = lerp(z, zd, deposition_scale_ratio);
+  }
 
   // enforce bedrock
   if (p_bedrock) z = maximum(*p_bedrock, z);
