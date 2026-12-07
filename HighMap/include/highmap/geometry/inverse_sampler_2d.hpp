@@ -183,6 +183,17 @@ private:
   std::mt19937                          rng_{0};
   std::uniform_real_distribution<float> dist_{0.f, 1.f};
 
+  // cumulative weights of the rows of the region of the last call of
+  // sample(restricted_bbox, ...) (rows sub_imin_ to sub_imax_, columns
+  // sub_jmin_ to sub_jmax_, sub_imin_ = -1: none), and the buffer of its
+  // column weights
+  std::vector<float> sub_r_cdf_;
+  std::vector<float> sub_c_cdf_;
+  int                sub_imin_ = -1;
+  int                sub_imax_ = -1;
+  int                sub_jmin_ = -1;
+  int                sub_jmax_ = -1;
+
   void rebuild_cdf();
   void update_row_cdf_from(int jmin);
 };

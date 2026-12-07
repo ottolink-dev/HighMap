@@ -9,12 +9,26 @@
 #include "highmap/boundary.hpp"
 #include "highmap/filters.hpp"
 #include "highmap/gradient.hpp"
+#include "highmap/internal/parallel_transform.hpp"
+#include "highmap/internal/tile_worker.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/math/array.hpp"
 #include "highmap/range.hpp"
 
 namespace hmap
 {
+
+namespace
+{
+
+// rows (or columns) of the gradients below are independent: threads for a
+// whole array, not in the concurrent tile workers
+bool helper_use_threads(const Array &array)
+{
+  return array.size() >= 65536 && !internal::in_concurrent_tile_worker();
+}
+
+} // namespace
 
 // Helper for generic gradient function to compute different types of gradients
 void compute_gradient(const Array &array,
@@ -84,11 +98,11 @@ Array gradient_angle(const Array &array, bool downward)
     dy = -1.f * dy;
   }
 
-  std::transform(dx.vector.begin(),
-                 dx.vector.end(),
-                 dy.vector.begin(),
-                 alpha.vector.begin(),
-                 [](float a, float b) { return std::atan2(b, a); });
+  internal::transform(dx.vector.begin(),
+                      dx.vector.end(),
+                      dy.vector.begin(),
+                      alpha.vector.begin(),
+                      [](float a, float b) { return std::atan2(b, a); });
 
   return alpha;
 }
@@ -216,6 +230,9 @@ void gradient_x(const Array &array, Array &dx)
   if (!validate_non_empty(array)) return;
   if (!validate_same_shape(array, dx)) dx = Array(array.shape);
 
+  const bool use_threads = helper_use_threads(array);
+
+#pragma omp parallel for schedule(static) if (use_threads)
   for (int j = 0; j < array.shape.y; j++)
     for (int i = 1; i < array.shape.x - 1; i++)
       dx(i, j) = 0.5f * (array(i + 1, j) - array(i - 1, j));
@@ -242,6 +259,9 @@ void gradient_y(const Array &array, Array &dy)
   if (!validate_non_empty(array)) return;
   if (!validate_same_shape(array, dy)) dy = Array(array.shape);
 
+  const bool use_threads = helper_use_threads(array);
+
+#pragma omp parallel for schedule(static) if (use_threads)
   for (int j = 1; j < array.shape.y - 1; j++)
     for (int i = 0; i < array.shape.x; i++)
       dy(i, j) = 0.5f * (array(i, j + 1) - array(i, j - 1));
@@ -268,6 +288,10 @@ void gradient_talus(const Array &array, Array &talus)
   if (!validate_non_empty(array)) return;
   if (!validate_same_shape(array, talus)) talus = Array(array.shape);
 
+  const bool use_threads = helper_use_threads(array);
+
+  // the rows are independent
+#pragma omp parallel for schedule(static) if (use_threads)
   for (int j = 0; j < talus.shape.y; j++)
     for (int i = 1; i < talus.shape.x - 1; i += 2)
     {
@@ -277,14 +301,26 @@ void gradient_talus(const Array &array, Array &talus)
       talus(i + 1, j) = d;
     }
 
-  for (int j = 1; j < talus.shape.y - 1; j += 2)
-    for (int i = 0; i < talus.shape.x; i++)
-    {
-      float d = std::abs(array(i, j) - array(i, j + 1));
-      talus(i, j) = std::max(talus(i, j), d);
-      talus(i, j - 1) = std::max(talus(i, j - 1), talus(i, j));
-      talus(i, j + 1) = d;
-    }
+  // the columns are independent (a pair of rows depends on the previous
+  // pair): blocks of columns, each one walking down the rows
+  const int ncol_block = 64;
+  const int nblocks = (talus.shape.x + ncol_block - 1) / ncol_block;
+
+#pragma omp parallel for schedule(static) if (use_threads)
+  for (int b = 0; b < nblocks; b++)
+  {
+    const int ib = b * ncol_block;
+    const int ie = std::min(talus.shape.x, ib + ncol_block);
+
+    for (int j = 1; j < talus.shape.y - 1; j += 2)
+      for (int i = ib; i < ie; i++)
+      {
+        float d = std::abs(array(i, j) - array(i, j + 1));
+        talus(i, j) = std::max(talus(i, j), d);
+        talus(i, j - 1) = std::max(talus(i, j - 1), talus(i, j));
+        talus(i, j + 1) = d;
+      }
+  }
 }
 
 Array laplacian(const Array &array)

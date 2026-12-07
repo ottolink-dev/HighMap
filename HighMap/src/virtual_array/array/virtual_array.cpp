@@ -13,6 +13,7 @@
 
 #include "highmap/array.hpp"
 #include "highmap/internal/validation.hpp"
+#include "highmap/interpolate/interpolate2d.hpp"
 #include "highmap/math/core.hpp"
 #include "highmap/profiling.hpp"
 #include "highmap/spatial/uv_tile.hpp"
@@ -54,7 +55,9 @@ void VirtualArray::copy_from(const VirtualArray &src,
   tile_shape = src.tile_shape;
   halo = src.halo;
 
-  storage = src.storage->clone();
+  // every tile is overwritten by the data copy, no need to clone the tiles of
+  // the source beforehand
+  storage = copy_src_data ? src.storage->clone_empty() : src.storage->clone();
 
   if (copy_src_data) copy_data(src, *this, cm);
 }
@@ -70,8 +73,9 @@ std::unique_ptr<VirtualArray> VirtualArray::clone(const ComputeMode &cm,
       StorageMode::VA_RAM // temporary, replaced below
   );
 
-  // clone storage (empty)
-  va->storage = this->storage->clone();
+  // clone storage (without its tiles when they are copied right below)
+  va->storage = deep_copy ? this->storage->clone_empty()
+                          : this->storage->clone();
 
   // copy data if requested
   if (deep_copy) copy_data(*this, *va, cm);
@@ -104,6 +108,17 @@ void VirtualArray::from_array(const Array &array, const ComputeMode &cm)
 
     glm::ivec2 ij0 = this->tile_region_global_indices(region);
 
+    // same shape: the source pixel of (i, j) is (ij0.x + i, ij0.y + j), the
+    // rows of the tile are plain copies
+    if (array.shape == this->shape && ij0.x >= 0 && ij0.y >= 0 &&
+        ij0.x + region.shape.x <= array.shape.x &&
+        ij0.y + region.shape.y <= array.shape.y)
+    {
+      for (int j = 0; j < region.shape.y; ++j)
+        std::copy_n(&array(ij0.x, ij0.y + j), region.shape.x, &tile(0, j));
+      return;
+    }
+
     for (int j = 0; j < region.shape.y; ++j)
       for (int i = 0; i < region.shape.x; ++i)
       {
@@ -124,6 +139,9 @@ void VirtualArray::from_array(const Array &array, const ComputeMode &cm)
   };
 
   for_each_tile(*this, lambda, cm);
+
+  // a cell shared by two tiles got the same value in both
+  if (this->storage) this->storage->overlaps_synced = true;
 }
 
 void VirtualArray::from_array_bilinear(const Array       &array,
@@ -176,36 +194,60 @@ void VirtualArray::from_array_bicubic(const Array &array, const ComputeMode &cm)
 
   auto lambda = [&array, this](Array &tile, const UvTile &region)
   {
-    const float rx = float(array.shape.x - 1) / float(this->shape.x - 1);
-    const float ry = float(array.shape.y - 1) / float(this->shape.y - 1);
+    const int nx = array.shape.x;
+    const int ny = array.shape.y;
+
+    const float rx = float(nx - 1) / float(this->shape.x - 1);
+    const float ry = float(ny - 1) / float(this->shape.y - 1);
 
     const glm::ivec2 ij0 = this->tile_region_global_indices(region);
 
+    // source column and fractional part of the cells of a row
+    std::vector<int>   ig0(region.shape.x);
+    std::vector<float> u(region.shape.x);
+
+    for (int i = 0; i < region.shape.x; ++i)
+    {
+      const float xs = (float(ij0.x + i) + 0.5f) * rx;
+      const int   ig = int(std::floor(xs));
+
+      u[i] = xs - float(ig);
+      ig0[i] = std::clamp(ig, 0, nx - 1);
+    }
+
+    // same as Array::get_value_bicubic_at, but along a row of the tile the
+    // source rows and v do not change: the source columns are interpolated
+    // in y once per row, each cell then only interpolates them in x
+    const int          cmin = std::max(ig0.front() - 1, 0);
+    const int          cmax = std::min(ig0.back() + 2, nx - 1);
+    std::vector<float> col(nx);
+
     for (int j = 0; j < region.shape.y; ++j)
+    {
+      const float ys = (float(ij0.y + j) + 0.5f) * ry;
+      const int   jg = int(std::floor(ys));
+      const float v = ys - float(jg);
+      const int   jg0 = std::clamp(jg, 0, ny - 1);
+
+      for (int c = cmin; c <= cmax; ++c)
+      {
+        const float p[4] = {array(c, std::max(jg0 - 1, 0)),
+                            array(c, jg0),
+                            array(c, std::min(jg0 + 1, ny - 1)),
+                            array(c, std::min(jg0 + 2, ny - 1))};
+        col[c] = cubic_interpolate(p, v);
+      }
+
       for (int i = 0; i < region.shape.x; ++i)
       {
-        // destination pixel center (global)
-        const float xd = float(ij0.x + i) + 0.5f;
-        const float yd = float(ij0.y + j) + 0.5f;
-
-        // source position in continuous space
-        const float xs = xd * rx;
-        const float ys = yd * ry;
-
-        // integer base index
-        const int ig = int(std::floor(xs));
-        const int jg = int(std::floor(ys));
-
-        // fractional part
-        const float u = xs - float(ig);
-        const float v = ys - float(jg);
-
-        // clamp base index so bilinear neighborhood is valid
-        const int ig0 = std::clamp(ig, 0, array.shape.x - 1);
-        const int jg0 = std::clamp(jg, 0, array.shape.y - 1);
-
-        tile(i, j) = array.get_value_bicubic_at(ig0, jg0, u, v);
+        const int   k = ig0[i];
+        const float p[4] = {col[std::max(k - 1, 0)],
+                            col[k],
+                            col[std::min(k + 1, nx - 1)],
+                            col[std::min(k + 2, nx - 1)]};
+        tile(i, j) = cubic_interpolate(p, u[i]);
       }
+    }
   };
 
   for_each_tile(*this, lambda, cm);
@@ -411,10 +453,13 @@ Array VirtualArray::to_array(const glm::ivec2  &array_shape,
       const glm::ivec2  ij0 = this->tile_region_global_indices(region);
       const glm::ivec4 &b = region.halo;
 
-      // iterate only inner tile cells
+      // copy only the inner tile cells, row by row
+      const int ni = region.shape.x - b.y - b.x;
+
+      if (ni <= 0) return;
+
       for (int j = b.z; j < region.shape.y - b.w; ++j)
-        for (int i = b.x; i < region.shape.x - b.y; ++i)
-          array(ij0.x + i, ij0.y + j) = tile(i, j);
+        std::copy_n(&tile(b.x, j), ni, &array(ij0.x + b.x, ij0.y + j));
     };
 
     for_each_tile(*this, lambda, cm);

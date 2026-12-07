@@ -45,6 +45,8 @@ float InverseSampler2D::get_total_weight() const
 
 void InverseSampler2D::rebuild_cdf()
 {
+  this->sub_imin_ = -1; // the density may have changed
+
   const int ny = this->density_.shape.y;
   const int nx = this->density_.shape.x;
 
@@ -246,20 +248,32 @@ glm::vec2 InverseSampler2D::sample(const BBox2D &restricted_bbox,
   int num_rows = imax - imin + 1;
   int num_cols = jmax - jmin + 1;
 
-  std::vector<float> local_r_cdf(num_rows, 0.f);
-
-  float running_r = 0.f;
-  for (int r = imin; r <= imax; ++r)
+  // the cumulative weights of the rows of the region are kept for the next
+  // call with the same region: the points of a cluster of
+  // seed_scatter_clusters() are all drawn in the region around the cluster,
+  // and these sums are most of the work of a draw
+  if (imin != this->sub_imin_ || imax != this->sub_imax_ ||
+      jmin != this->sub_jmin_ || jmax != this->sub_jmax_)
   {
-    float row_sum = 0.f;
-    for (int c = jmin; c <= jmax; ++c)
+    this->sub_r_cdf_.assign(num_rows, 0.f);
+    float running_r = 0.f;
+    for (int r = imin; r <= imax; ++r)
     {
-      row_sum += std::max(0.f, this->density_(c, r));
+      float row_sum = 0.f;
+      for (int c = jmin; c <= jmax; ++c)
+      {
+        row_sum += std::max(0.f, this->density_(c, r));
+      }
+      int idx = r - imin;
+      running_r += row_sum;
+      this->sub_r_cdf_[idx] = running_r;
     }
-    int idx = r - imin;
-    running_r += row_sum;
-    local_r_cdf[idx] = running_r;
+    this->sub_imin_ = imin;
+    this->sub_imax_ = imax;
+    this->sub_jmin_ = jmin;
+    this->sub_jmax_ = jmax;
   }
+  const std::vector<float> &local_r_cdf = this->sub_r_cdf_;
 
   float total_sub_weight = local_r_cdf.empty() ? 0.f : local_r_cdf.back();
 
@@ -292,8 +306,9 @@ glm::vec2 InverseSampler2D::sample(const BBox2D &restricted_bbox,
   int   r1 = std::min(r0 + 1, ny - 1);
   float t = std::clamp(y0 - static_cast<float>(r0), 0.f, 1.f);
 
-  std::vector<float> c_cdf(num_cols, 0.f);
-  float              acc = 0.f;
+  std::vector<float> &c_cdf = this->sub_c_cdf_;
+  c_cdf.assign(num_cols, 0.f);
+  float acc = 0.f;
   for (int c = jmin; c <= jmax; ++c)
   {
     float v0 = std::max(0.f, this->density_(c, r0));
@@ -412,6 +427,8 @@ void InverseSampler2D::update_region(
 
 void InverseSampler2D::update_row_cdf_from(int jmin)
 {
+  this->sub_imin_ = -1; // the density has changed
+
   const int ny = static_cast<int>(this->r_cdf_.size());
   if (ny == 0) return;
 

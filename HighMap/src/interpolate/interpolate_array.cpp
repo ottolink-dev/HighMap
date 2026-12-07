@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/internal/tile_worker.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/interpolate/interpolate2d.hpp"
 #include "highmap/interpolate/interpolate_array.hpp"
@@ -82,6 +83,11 @@ void interpolate_array_bicubic(const Array  &source,
     y_ = (y_ - uv_rect_source.v_min) /
          (uv_rect_source.v_max - uv_rect_source.v_min);
 
+  // the rows are independent
+  const bool use_threads = target.size() >= 65536 &&
+                           !internal::in_concurrent_tile_worker();
+
+#pragma omp parallel for schedule(static) if (use_threads)
   for (int j = 0; j < target.shape.y; ++j)
     for (int i = 0; i < target.shape.x; ++i)
     {
@@ -177,6 +183,11 @@ void interpolate_array_bilinear(const Array  &source,
     y_ = (y_ - uv_rect_source.v_min) /
          (uv_rect_source.v_max - uv_rect_source.v_min);
 
+  // the rows are independent
+  const bool use_threads = target.size() >= 65536 &&
+                           !internal::in_concurrent_tile_worker();
+
+#pragma omp parallel for schedule(static) if (use_threads)
   for (int j = 0; j < target.shape.y; ++j)
     for (int i = 0; i < target.shape.x; ++i)
     {
@@ -274,7 +285,9 @@ Array resample_bicubic_warp(const Array  &src,
   const float rx = static_cast<float>(sw) / static_cast<float>(dw);
   const float ry = static_cast<float>(sh) / static_cast<float>(dh);
 
-#pragma omp parallel for collapse(2) schedule(static)
+  const bool use_threads = !internal::in_concurrent_tile_worker();
+
+#pragma omp parallel for collapse(2) schedule(static) if (use_threads)
   for (int y = 0; y < dh; ++y)
   {
     for (int x = 0; x < dw; ++x)
