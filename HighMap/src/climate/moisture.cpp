@@ -7,6 +7,7 @@
 
 #include "highmap/climate/moisture.hpp"
 #include "highmap/climate/wind.hpp"
+#include "highmap/range.hpp"
 
 namespace hmap
 {
@@ -51,7 +52,8 @@ Array moisture(const Array &t,
                const Array *p_water_mask,
                const Array *p_w,
                float        uplift_scale,
-               Array       *p_precip)
+               Array       *p_precip,
+               bool         normalize)
 {
   const glm::ivec2 shape = t.shape;
 
@@ -120,6 +122,12 @@ Array moisture(const Array &t,
     std::swap(q, q_next);
   }
 
+  if (normalize)
+  {
+    remap(q, 0.f, 1.f);
+    if (p_precip) remap(*p_precip, 0.f, 1.f);
+  }
+
   return q;
 }
 
@@ -140,12 +148,10 @@ Array moisture(const Array   &z,
                const Array   *p_water_mask,
                float          uplift_scale,
                Array         *p_precip,
+               bool           normalize,
                const UvTile  &region,
                ICommunicator &comm)
 {
-  (void)region;
-  (void)comm;
-
   Array u;
   Array v;
   Array w;
@@ -163,18 +169,32 @@ Array moisture(const Array   &z,
                      &v,
                      &w);
 
-  return hmap::moisture(t,
-                        u,
-                        v,
-                        sat_scale,
-                        evap_rate,
-                        precip_rate,
-                        n_iter,
-                        dt,
-                        p_water_mask,
-                        &w,
-                        uplift_scale,
-                        p_precip);
+  Array q = hmap::moisture(t,
+                           u,
+                           v,
+                           sat_scale,
+                           evap_rate,
+                           precip_rate,
+                           n_iter,
+                           dt,
+                           p_water_mask,
+                           &w,
+                           uplift_scale,
+                           p_precip,
+                           false);
+
+  comm.sync_overlap_buffers(q, region, SyncOperation::SmoothBlend);
+
+  if (p_precip)
+    comm.sync_overlap_buffers(*p_precip, region, SyncOperation::SmoothBlend);
+
+  if (normalize)
+  {
+    remap(q, 0.f, 1.f, comm);
+    if (p_precip) remap(*p_precip, 0.f, 1.f, comm);
+  }
+
+  return q;
 }
 
 } // namespace hmap::gpu

@@ -41,6 +41,7 @@ namespace hmap
  * @param  uplift_scale Strength of orographic uplift cooling when @p p_w is
  *                      provided.
  * @param  p_precip     [out] Optional accumulated precipitation.
+ * @param  normalize    Normalize moisture and precipitation outputs to [0, 1].
  * @return              Array Moisture in [0, 1].
  *
  * **Example**
@@ -57,7 +58,8 @@ Array moisture(const Array &t,
                const Array *p_water_mask = nullptr,
                const Array *p_w = nullptr,
                float        uplift_scale = 0.3f,
-               Array       *p_precip = nullptr);
+               Array       *p_precip = nullptr,
+               bool         normalize = true);
 
 } // namespace hmap
 
@@ -80,6 +82,7 @@ namespace hmap::gpu
  * @param  p_water_mask Optional ocean/water mask (> 0 acts as moisture source).
  * @param  uplift_scale Strength of orographic uplift cooling from wind uplift.
  * @param  p_precip     [out] Optional accumulated precipitation.
+ * @param  normalize    Normalize moisture and precipitation outputs to [0, 1].
  * @param  region       Normalized UV-domain tile descriptor.
  * @param  comm         Communicator for collective tile operations.
  * @return              Array Moisture in [0, 1].
@@ -96,6 +99,7 @@ Array moisture(const Array   &z,
                const Array   *p_water_mask = nullptr,
                float          uplift_scale = 1.f,
                Array         *p_precip = nullptr,
+               bool           normalize = true,
                const UvTile  &region = UvTile::unit(),
                ICommunicator &comm = SingleArrayComm::instance());
 
