@@ -27,7 +27,6 @@ void kernel wind_3d_prepare(const global float *z,
                             const global float *roughness,
                             global float       *u0,
                             global float       *v0,
-                            global float       *rhs,
                             const int           nx,
                             const int           ny,
                             const int           nz,
@@ -35,7 +34,6 @@ void kernel wind_3d_prepare(const global float *z,
                             const float         base_v,
                             const float         inv_dx,
                             const float         inv_dy,
-                            const float         inv_dz,
                             const float         z_min,
                             const float         z_max,
                             const float         blocking,
@@ -81,17 +79,19 @@ void kernel wind_3d_prepare(const global float *z,
 
   if (slope > 1e-5f && base_speed > 1e-6f)
   {
+    float base_dir_u = base_u / base_speed;
+    float base_dir_v = base_v / base_speed;
     float tx = -dz_dy / slope;
     float ty = dz_dx / slope;
-    if (tx * base_u + ty * base_v < 0.f)
-    {
-      tx = -tx;
-      ty = -ty;
-    }
+    float dot_t = tx * base_dir_u + ty * base_dir_v;
+
+    // Smooth orthogonal projection onto contour tangent (no sign-flip jump)
+    float proj_u = tx * dot_t;
+    float proj_v = ty * dot_t;
 
     float channel_w = clamp(slope * 0.25f, 0.f, 0.45f);
-    float dir_u = mix(base_u / base_speed, tx, channel_w);
-    float dir_v = mix(base_v / base_speed, ty, channel_w);
+    float dir_u = mix(base_dir_u, proj_u, channel_w);
+    float dir_v = mix(base_dir_v, proj_v, channel_w);
     float dir_len = max(1e-6f, hypot(dir_u, dir_v));
     steer_u = base_speed * (dir_u / dir_len);
     steer_v = base_speed * (dir_v / dir_len);
@@ -121,13 +121,40 @@ void kernel wind_3d_prepare(const global float *z,
     u0[idx] = steer_u * profile * layer_drag * clearance * layer_boost;
     v0[idx] = steer_v * profile * layer_drag * clearance * layer_boost;
   }
+}
 
-  // Bottom layer (k = 0) receives terrain-induced vertical flux (u . grad z),
-  // reduced when blocking forces air around rather than over obstacles
+void kernel wind_3d_compute_rhs(const global float *z,
+                                const global float *u0,
+                                const global float *v0,
+                                global float       *rhs,
+                                const int           nx,
+                                const int           ny,
+                                const int           nz,
+                                const float         inv_dx,
+                                const float         inv_dy,
+                                const float         inv_dz,
+                                const float         blocking)
+{
+  int i = get_global_id(0);
+  int j = get_global_id(1);
+
+  if (i >= nx || j >= ny) return;
+
+  int im1 = max(0, i - 1);
+  int ip1 = min(nx - 1, i + 1);
+  int jm1 = max(0, j - 1);
+  int jp1 = min(ny - 1, j + 1);
+
+  float scale_x = (ip1 > im1) ? inv_dx / (float)(ip1 - im1) : 0.f;
+  float scale_y = (jp1 > jm1) ? inv_dy / (float)(jp1 - jm1) : 0.f;
+
+  float dz_dx = (z[linear_index(ip1, j, nx)] - z[linear_index(im1, j, nx)]) *
+                scale_x;
+  float dz_dy = (z[linear_index(i, jp1, nx)] - z[linear_index(i, jm1, nx)]) *
+                scale_y;
+
   float w_scale = 1.f - 0.85f * clamp(blocking, 0.f, 1.f);
 
-  // Bottom layer (k = 0) receives terrain-induced vertical flux (u . grad z)
-  // Upper layers have zero initial divergence for uniform ambient wind
   for (int k = 0; k < nz; ++k)
   {
     int   idx = wind3d_idx(i, j, k, nx, ny);
@@ -135,18 +162,24 @@ void kernel wind_3d_prepare(const global float *z,
 
     if (i > 0 && i < nx - 1)
     {
-      div_xy += 0.5f *
-                (u0[wind3d_idx(i + 1, j, k, nx, ny)] -
-                 u0[wind3d_idx(i - 1, j, k, nx, ny)]) *
-                inv_dx;
+      float du = 0.25f * (u0[wind3d_idx(i + 1, jm1, k, nx, ny)] +
+                          2.f * u0[wind3d_idx(i + 1, j, k, nx, ny)] +
+                          u0[wind3d_idx(i + 1, jp1, k, nx, ny)] -
+                          u0[wind3d_idx(i - 1, jm1, k, nx, ny)] -
+                          2.f * u0[wind3d_idx(i - 1, j, k, nx, ny)] -
+                          u0[wind3d_idx(i - 1, jp1, k, nx, ny)]);
+      div_xy += 0.5f * du * inv_dx;
     }
 
     if (j > 0 && j < ny - 1)
     {
-      div_xy += 0.5f *
-                (v0[wind3d_idx(i, j + 1, k, nx, ny)] -
-                 v0[wind3d_idx(i, j - 1, k, nx, ny)]) *
-                inv_dy;
+      float dv = 0.25f * (v0[wind3d_idx(im1, j + 1, k, nx, ny)] +
+                          2.f * v0[wind3d_idx(i, j + 1, k, nx, ny)] +
+                          v0[wind3d_idx(ip1, j + 1, k, nx, ny)] -
+                          v0[wind3d_idx(im1, j - 1, k, nx, ny)] -
+                          2.f * v0[wind3d_idx(i, j - 1, k, nx, ny)] -
+                          v0[wind3d_idx(ip1, j - 1, k, nx, ny)]);
+      div_xy += 0.5f * dv * inv_dy;
     }
 
     float w_bot = (k == 0)
@@ -387,23 +420,34 @@ void kernel wind_3d_project(const global float *z,
   int idx0 = wind3d_idx(i, j, 0, nx, ny);
   int idx2d = linear_index(i, j, nx);
 
+  int im1 = max(0, i - 1);
+  int ip1 = min(nx - 1, i + 1);
+  int jm1 = max(0, j - 1);
+  int jp1 = min(ny - 1, j + 1);
+
   float p_c = phi[idx0];
   float dphi_dx = 0.f;
   float dphi_dy = 0.f;
 
   if (i > 0 && i < nx - 1)
   {
-    dphi_dx = 0.5f *
-              (phi[wind3d_idx(i + 1, j, 0, nx, ny)] -
-               phi[wind3d_idx(i - 1, j, 0, nx, ny)]) *
-              inv_dx;
+    float dp = 0.25f * (phi[wind3d_idx(i + 1, jm1, 0, nx, ny)] +
+                        2.f * phi[wind3d_idx(i + 1, j, 0, nx, ny)] +
+                        phi[wind3d_idx(i + 1, jp1, 0, nx, ny)] -
+                        phi[wind3d_idx(i - 1, jm1, 0, nx, ny)] -
+                        2.f * phi[wind3d_idx(i - 1, j, 0, nx, ny)] -
+                        phi[wind3d_idx(i - 1, jp1, 0, nx, ny)]);
+    dphi_dx = 0.5f * dp * inv_dx;
   }
   if (j > 0 && j < ny - 1)
   {
-    dphi_dy = 0.5f *
-              (phi[wind3d_idx(i, j + 1, 0, nx, ny)] -
-               phi[wind3d_idx(i, j - 1, 0, nx, ny)]) *
-              inv_dy;
+    float dp = 0.25f * (phi[wind3d_idx(im1, j + 1, 0, nx, ny)] +
+                        2.f * phi[wind3d_idx(i, j + 1, 0, nx, ny)] +
+                        phi[wind3d_idx(ip1, j + 1, 0, nx, ny)] -
+                        phi[wind3d_idx(im1, j - 1, 0, nx, ny)] -
+                        2.f * phi[wind3d_idx(i, j - 1, 0, nx, ny)] -
+                        phi[wind3d_idx(ip1, j - 1, 0, nx, ny)]);
+    dphi_dy = 0.5f * dp * inv_dy;
   }
 
   float u = u0[idx0] - dphi_dx;
@@ -415,11 +459,6 @@ void kernel wind_3d_project(const global float *z,
   {
     w = -alpha2_inv_dz * (phi[wind3d_idx(i, j, 1, nx, ny)] - p_c);
   }
-
-  int im1 = max(0, i - 1);
-  int ip1 = min(nx - 1, i + 1);
-  int jm1 = max(0, j - 1);
-  int jp1 = min(ny - 1, j + 1);
 
   float dz_dx = (ip1 > im1) ? (z[linear_index(ip1, j, nx)] -
                                z[linear_index(im1, j, nx)]) *

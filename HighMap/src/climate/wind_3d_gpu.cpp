@@ -157,7 +157,6 @@ Array wind_simulation_3d(const Array   &z,
   helper_bind_optional_buffer(run_prep, "roughness", p_roughness);
   run_prep.bind_buffer<float>("u0", u0_vec);
   run_prep.bind_buffer<float>("v0", v0_vec);
-  run_prep.bind_buffer("rhs", levels[0].buf_rhs);
   run_prep.bind_arguments(nx0,
                           ny0,
                           nz,
@@ -165,7 +164,6 @@ Array wind_simulation_3d(const Array   &z,
                           base_v,
                           inv_dx,
                           inv_dy,
-                          1.f / dz,
                           z_min,
                           z_max,
                           blocking_clamped,
@@ -173,6 +171,15 @@ Array wind_simulation_3d(const Array   &z,
 
   run_prep.write_buffer("z");
   run_prep.execute_async({nx0, ny0});
+
+  auto run_rhs = clwrapper::Run("wind_3d_compute_rhs", queue);
+  run_rhs.bind_buffer("z", run_prep.get_buffer("z"));
+  run_rhs.bind_buffer("u0", run_prep.get_buffer("u0"));
+  run_rhs.bind_buffer("v0", run_prep.get_buffer("v0"));
+  run_rhs.bind_buffer("rhs", levels[0].buf_rhs);
+  run_rhs
+      .bind_arguments(nx0, ny0, nz, inv_dx, inv_dy, 1.f / dz, blocking_clamped);
+  run_rhs.execute_async({nx0, ny0});
 
   // --- 3. Semi-coarsened Multigrid V-cycle with vertical Thomas line solver
 
