@@ -389,10 +389,10 @@
         </inbodydescription>
         <location file="HighMap/src/blending/blending_gpu.cpp" line="123" column="7" bodyfile="HighMap/src/blending/blending_gpu.cpp" bodystart="123" bodyend="149" declfile="HighMap/include/highmap/blending/array_blending.hpp" declline="280" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1aeb5dd50ab6bdef24d24cbcb5b97ed302" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a149f0d17e0f74bff5bae644368900f37" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::moisture</definition>
-        <argsstring>(const Array &amp;z, const Array &amp;t, float angle=0.f, float speed=1.f, float sat_scale=2.f, float evap_rate=0.25f, float precip_rate=0.5f, int n_iter=64, float dt=1.f, const Array *p_water_mask=nullptr, float uplift_scale=1.f, Array *p_precip=nullptr, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
+        <argsstring>(const Array &amp;z, const Array &amp;t, float angle=0.f, float speed=1.f, float sat_scale=2.f, float evap_rate=0.25f, float precip_rate=0.5f, int n_iter=64, float dt=1.f, const Array *p_water_mask=nullptr, float uplift_scale=1.f, Array *p_precip=nullptr, bool normalize=true, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
         <name>moisture</name>
         <qualifiedname>hmap::gpu::moisture</qualifiedname>
         <param>
@@ -452,6 +452,11 @@
           <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
           <declname>p_precip</declname>
           <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>normalize</declname>
+          <defval>true</defval>
         </param>
         <param>
           <type>const <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> &amp;</type>
@@ -565,6 +570,14 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
+<parametername>normalize</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Normalize moisture and precipitation outputs to [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>region</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -586,7 +599,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/climate/moisture.cpp" line="131" column="7" bodyfile="HighMap/src/climate/moisture.cpp" bodystart="131" bodyend="178" declfile="HighMap/include/highmap/climate/moisture.hpp" declline="87" declcolumn="7"/>
+        <location file="HighMap/src/climate/moisture.cpp" line="139" column="7" bodyfile="HighMap/src/climate/moisture.cpp" bodystart="139" bodyend="198" declfile="HighMap/include/highmap/climate/moisture.hpp" declline="90" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a9e47e03e32565eb0bc1110693ff7cc37" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>

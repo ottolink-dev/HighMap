@@ -570,7 +570,7 @@ var namespacehmap =
     [ "trench", "namespacehmap.html#a822dd36258ad5832b039081720cddb20", null ],
     [ "trench", "namespacehmap.html#ad1fcb1d3241665a0ebcdfff043fcee01", null ],
     [ "trench", "namespacehmap.html#a421330fcfa5474c78d5e302d1bf42946", null ],
-    [ "moisture", "namespacehmap.html#a25e8418e995d987e2022bbc58bed9170", null ],
+    [ "moisture", "namespacehmap.html#a179d1982e7d8a31f24e1f995795268ee", null ],
     [ "temperature", "namespacehmap.html#a3fb85b232ac623b181f1cb3560be2206", null ],
     [ "apply_hillshade", "namespacehmap.html#a76b37b88acf83d6a5b21f1be1b50697e", null ],
     [ "apply_hillshade", "namespacehmap.html#aefc8cbe645337bb5b663436c0324f9e2", null ],

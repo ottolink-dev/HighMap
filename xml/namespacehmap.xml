@@ -9711,10 +9711,10 @@
         </inbodydescription>
         <location file="HighMap/src/carving/trench.cpp" line="837" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="837" bodyend="869" declfile="HighMap/include/highmap/carving.hpp" declline="461" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1a25e8418e995d987e2022bbc58bed9170" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1a179d1982e7d8a31f24e1f995795268ee" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::moisture</definition>
-        <argsstring>(const Array &amp;t, const Array &amp;u, const Array &amp;v, float sat_scale=2.f, float evap_rate=0.05f, float precip_rate=0.2f, int n_iter=64, float dt=1.f, const Array *p_water_mask=nullptr, const Array *p_w=nullptr, float uplift_scale=0.3f, Array *p_precip=nullptr)</argsstring>
+        <argsstring>(const Array &amp;t, const Array &amp;u, const Array &amp;v, float sat_scale=2.f, float evap_rate=0.05f, float precip_rate=0.2f, int n_iter=64, float dt=1.f, const Array *p_water_mask=nullptr, const Array *p_w=nullptr, float uplift_scale=0.3f, Array *p_precip=nullptr, bool normalize=true)</argsstring>
         <name>moisture</name>
         <qualifiedname>hmap::moisture</qualifiedname>
         <param>
@@ -9773,6 +9773,11 @@
           <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
           <declname>p_precip</declname>
           <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>normalize</declname>
+          <defval>true</defval>
         </param>
         <briefdescription>
 <para>Simulate atmospheric moisture transport in [0, 1] using a semi-Lagrangian advection-condensation model. </para>
@@ -9875,6 +9880,14 @@
 <para>[out] Optional accumulated precipitation. </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>normalize</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Normalize moisture and precipitation outputs to [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 <simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> Moisture in [0, 1].</para>
 </simplesect>
@@ -9910,7 +9923,7 @@
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>t<sp/>=<sp/><ref refid="namespacehmap_1a3fb85b232ac623b181f1cb3560be2206" kindref="member">hmap::temperature</ref>(z);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>precip;</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>q<sp/>=<sp/><ref refid="namespacehmap_1a25e8418e995d987e2022bbc58bed9170" kindref="member">hmap::moisture</ref>(t,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>q<sp/>=<sp/><ref refid="namespacehmap_1a179d1982e7d8a31f24e1f995795268ee" kindref="member">hmap::moisture</ref>(t,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>u,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>v,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>2.f,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>sat_scale</highlight><highlight class="normal"></highlight></codeline>
@@ -9932,7 +9945,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/climate/moisture.cpp" line="43" column="7" bodyfile="HighMap/src/climate/moisture.cpp" bodystart="43" bodyend="124" declfile="HighMap/include/highmap/climate/moisture.hpp" declline="49" declcolumn="7"/>
+        <location file="HighMap/src/climate/moisture.cpp" line="44" column="7" bodyfile="HighMap/src/climate/moisture.cpp" bodystart="44" bodyend="132" declfile="HighMap/include/highmap/climate/moisture.hpp" declline="50" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a3fb85b232ac623b181f1cb3560be2206" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
