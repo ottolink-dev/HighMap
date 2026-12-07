@@ -28,8 +28,7 @@ namespace detail
 {
 
 // Runs `steps` erosion iterations on the given model state (all arrays same
-// shape). State lives in the host vectors between kernel invocations
-// (CLWrapper Runs own their device buffers).
+// shape).
 void mcdonald_run_steps(Array        &bed,
                         Array        &sed,
                         Array        &dis,
@@ -62,105 +61,94 @@ void mcdonald_run_steps(Array        &bed,
   const float cell_m = world_extent_km * 1e3f / (float)nx;
   const float z_m = z_scale_km * 1e3f;
 
+  // the tracks stay zero on the host, they are uploaded to reset them
   Array tr_d(bed.shape), tr_mx(bed.shape), tr_my(bed.shape);
+
+  // the model state stays on the device for all the steps, the three kernels
+  // sharing their buffers and the queue
+  auto run_solve = clwrapper::Run("mcdonald_solve");
+  run_solve.bind_buffer<float>("bed", bed.vector);
+  run_solve.bind_buffer<float>("sed", sed.vector);
+  run_solve.bind_buffer<float>("dis", dis.vector);
+  run_solve.bind_buffer<float>("mx", mx.vector);
+  run_solve.bind_buffer<float>("my", my.vector);
+  run_solve.bind_buffer<float>("tr_d", tr_d.vector);
+  run_solve.bind_buffer<float>("tr_mx", tr_mx.vector);
+  run_solve.bind_buffer<float>("tr_my", tr_my.vector);
+  helper_bind_optional_buffer(run_solve, "moisture_map", p_moisture_map);
+  run_solve.bind_arguments(nx,
+                           ny,
+                           samples,
+                           seed,
+                           (std::uint32_t)0, // step
+                           cell_m,
+                           z_m,
+                           time_step,
+                           rainfall,
+                           evap_rate,
+                           gravity,
+                           viscosity,
+                           bed_shear,
+                           deposition_rate,
+                           suspension_rate,
+                           exit_slope,
+                           maxage,
+                           p_moisture_map ? 1 : 0);
+
+  // filter (exponential mix of tracks into flow fields)
+  auto run_filter = clwrapper::Run("mcdonald_filter", run_solve.get_queue());
+  run_filter.bind_buffer("dis", run_solve.get_buffer("dis"));
+  run_filter.bind_buffer("mx", run_solve.get_buffer("mx"));
+  run_filter.bind_buffer("my", run_solve.get_buffer("my"));
+  run_filter.bind_buffer("tr_d", run_solve.get_buffer("tr_d"));
+  run_filter.bind_buffer("tr_mx", run_solve.get_buffer("tr_mx"));
+  run_filter.bind_buffer("tr_my", run_solve.get_buffer("tr_my"));
+  run_filter.bind_arguments(nx, ny, lrate);
+
+  // debris flow
+  auto run_debris = clwrapper::Run("mcdonald_debris", run_solve.get_queue());
+  run_debris.bind_buffer("bed", run_solve.get_buffer("bed"));
+  run_debris.bind_buffer("sed", run_solve.get_buffer("sed"));
+  run_debris.bind_arguments(nx,
+                            ny,
+                            samples,
+                            seed,
+                            (std::uint32_t)0, // step
+                            cell_m,
+                            z_m,
+                            time_step,
+                            gravity,
+                            crit_slope,
+                            settle_rate,
+                            thermal_rate);
+
+  run_solve.write_buffer("bed");
+  run_solve.write_buffer("sed");
+  run_solve.write_buffer("dis");
+  run_solve.write_buffer("mx");
+  run_solve.write_buffer("my");
 
   for (int step = 0; step < steps; ++step)
   {
-    // reset (host-side, replaces soillib's reset kernel — algebraically
-    // identical since the tracks are re-uploaded fresh each step)
-    std::fill(tr_d.vector.begin(), tr_d.vector.end(), 0.f);
-    std::fill(tr_mx.vector.begin(), tr_mx.vector.end(), 0.f);
-    std::fill(tr_my.vector.begin(), tr_my.vector.end(), 0.f);
+    // reset (replaces soillib's reset kernel)
+    run_solve.write_buffer("tr_d");
+    run_solve.write_buffer("tr_mx");
+    run_solve.write_buffer("tr_my");
 
-    { // solve
-      auto run = clwrapper::Run("mcdonald_solve");
-      run.bind_buffer<float>("bed", bed.vector);
-      run.bind_buffer<float>("sed", sed.vector);
-      run.bind_buffer<float>("dis", dis.vector);
-      run.bind_buffer<float>("mx", mx.vector);
-      run.bind_buffer<float>("my", my.vector);
-      run.bind_buffer<float>("tr_d", tr_d.vector);
-      run.bind_buffer<float>("tr_mx", tr_mx.vector);
-      run.bind_buffer<float>("tr_my", tr_my.vector);
-      helper_bind_optional_buffer(run, "moisture_map", p_moisture_map);
-      run.bind_arguments(nx,
-                         ny,
-                         samples,
-                         seed,
-                         (std::uint32_t)step,
-                         cell_m,
-                         z_m,
-                         time_step,
-                         rainfall,
-                         evap_rate,
-                         gravity,
-                         viscosity,
-                         bed_shear,
-                         deposition_rate,
-                         suspension_rate,
-                         exit_slope,
-                         maxage,
-                         p_moisture_map ? 1 : 0);
-      run.write_buffer("bed");
-      run.write_buffer("sed");
-      run.write_buffer("dis");
-      run.write_buffer("mx");
-      run.write_buffer("my");
-      run.write_buffer("tr_d");
-      run.write_buffer("tr_mx");
-      run.write_buffer("tr_my");
-      run.execute(samples);
-      run.read_buffer("bed");
-      run.read_buffer("sed");
-      run.read_buffer("tr_d");
-      run.read_buffer("tr_mx");
-      run.read_buffer("tr_my");
-    }
+    run_solve.set_argument(13, (std::uint32_t)step);
+    run_solve.execute_async(samples);
 
-    { // filter (exponential mix of tracks into flow fields)
-      auto run = clwrapper::Run("mcdonald_filter");
-      run.bind_buffer<float>("dis", dis.vector);
-      run.bind_buffer<float>("mx", mx.vector);
-      run.bind_buffer<float>("my", my.vector);
-      run.bind_buffer<float>("tr_d", tr_d.vector);
-      run.bind_buffer<float>("tr_mx", tr_mx.vector);
-      run.bind_buffer<float>("tr_my", tr_my.vector);
-      run.bind_arguments(nx, ny, lrate);
-      run.write_buffer("dis");
-      run.write_buffer("mx");
-      run.write_buffer("my");
-      run.write_buffer("tr_d");
-      run.write_buffer("tr_mx");
-      run.write_buffer("tr_my");
-      run.execute({nx, ny});
-      run.read_buffer("dis");
-      run.read_buffer("mx");
-      run.read_buffer("my");
-    }
+    run_filter.execute_async({nx, ny});
 
-    { // debris flow
-      auto run = clwrapper::Run("mcdonald_debris");
-      run.bind_buffer<float>("bed", bed.vector);
-      run.bind_buffer<float>("sed", sed.vector);
-      run.bind_arguments(nx,
-                         ny,
-                         samples,
-                         seed,
-                         (std::uint32_t)step,
-                         cell_m,
-                         z_m,
-                         time_step,
-                         gravity,
-                         crit_slope,
-                         settle_rate,
-                         thermal_rate);
-      run.write_buffer("bed");
-      run.write_buffer("sed");
-      run.execute(samples);
-      run.read_buffer("bed");
-      run.read_buffer("sed");
-    }
+    run_debris.set_argument(6, (std::uint32_t)step);
+    run_debris.execute_async(samples);
   }
+
+  run_solve.read_buffer("bed");
+  run_solve.read_buffer("sed");
+  run_solve.read_buffer("dis");
+  run_solve.read_buffer("mx");
+  run_solve.read_buffer("my");
 }
 
 } // namespace detail

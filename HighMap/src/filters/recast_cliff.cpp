@@ -101,11 +101,11 @@ void recast_cliff(Array         &array,
       {
         // red cells
         run.set_argument(5, 0);
-        run.execute({nx, ny});
+        run.execute_async({nx, ny});
 
         // black cells
         run.set_argument(5, 1);
-        run.execute({nx, ny});
+        run.execute_async({nx, ny});
       }
 
       run.finish();
@@ -363,11 +363,11 @@ void recast_cliff_directional(Array         &array,
       {
         // red cells
         run.set_argument(5, 0);
-        run.execute({nx, ny});
+        run.execute_async({nx, ny});
 
         // black cells
         run.set_argument(5, 1);
-        run.execute({nx, ny});
+        run.execute_async({nx, ny});
       }
 
       run.finish();

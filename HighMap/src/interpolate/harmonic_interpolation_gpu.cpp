@@ -138,12 +138,12 @@ Array harmonic_interpolation(const Array   &array,
       // Pass 0: Red cells ((i + offset.x + j + offset.y) % 2 == 0)
       run.set_argument(6, 0);
       run.set_argument(8, track_diff);
-      run.execute({u.shape.x, u.shape.y});
+      run.execute_async({u.shape.x, u.shape.y});
 
       // Pass 1: Black cells ((i + offset.x + j + offset.y) % 2 == 1)
       run.set_argument(6, 1);
       run.set_argument(8, track_diff);
-      run.execute({u.shape.x, u.shape.y});
+      run.execute_async({u.shape.x, u.shape.y});
 
       if (track_diff)
       {
@@ -238,12 +238,12 @@ Array harmonic_interpolation(const Array   &array,
       // Pass 0: Red cells ((i + j) % 2 == 0)
       run.set_argument(7, 0);
       run.set_argument(9, track_diff);
-      run.execute({u.shape.x, u.shape.y});
+      run.execute_async({u.shape.x, u.shape.y});
 
       // Pass 1: Black cells ((i + j) % 2 == 1)
       run.set_argument(7, 1);
       run.set_argument(9, track_diff);
-      run.execute({u.shape.x, u.shape.y});
+      run.execute_async({u.shape.x, u.shape.y});
 
       if (track_diff)
       {

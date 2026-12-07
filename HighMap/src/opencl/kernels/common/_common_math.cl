@@ -181,6 +181,15 @@ inline void atomic_max_float(volatile __global float *source, const float value)
 
 inline void atomic_add_float(volatile __global float *source, const float value)
 {
+#ifdef cl_nv_pragma_unroll
+  // NVIDIA: native float reduction instead of the compare-and-swap loop,
+  // which is slow when many work-items hit the same cell (same addition, the
+  // order was not deterministic before either)
+  asm volatile("red.global.add.f32 [%0], %1;"
+               :
+               : "l"(source), "f"(value)
+               : "memory");
+#else
   // https://stackoverflow.com/questions/18950732 (same idiom as
   // atomic_max_float above)
   union
@@ -202,6 +211,7 @@ inline void atomic_add_float(volatile __global float *source, const float value)
   } while (atomic_cmpxchg((volatile __global unsigned int *)source,
                           prev_val.int_val,
                           new_val.int_val) != prev_val.int_val);
+#endif
 }
 
 inline void atomic_smoothmax_float(volatile __global float *source,

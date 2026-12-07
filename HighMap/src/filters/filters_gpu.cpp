@@ -20,6 +20,7 @@
 #include "highmap/range.hpp"
 #include "highmap/spatial/uv_tile.hpp"
 #include "highmap/virtual_array/communicator.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap::gpu
 {
@@ -68,12 +69,16 @@ void expand(Array &array, const Array &kernel, int iterations)
                      kernel.shape.x,
                      kernel.shape.y);
 
+  // each iteration reads the result of the previous one on the device
+  run.write_imagef("z");
+
   for (int it = 0; it < iterations; ++it)
   {
-    run.write_imagef("z");
+    if (it > 0) run.copy_imagef("out", "z");
     run.execute({array.shape.x, array.shape.y});
-    run.read_imagef("out");
   }
+
+  if (iterations > 0) run.read_imagef("out");
 }
 
 void expand(Array       &array,
@@ -104,8 +109,12 @@ void gamma_correction_local(Array       &array,
   gpu::smooth_cpulse(amin, ir);
   gpu::smooth_cpulse(amax, ir);
 
+  // independent cells
+  const bool use_threads = !in_concurrent_tile_worker();
+
   if (k != 0) // with smoothing
   {
+#pragma omp parallel for schedule(static) if (use_threads)
     for (int j = 0; j < array.shape.y; j++)
       for (int i = 0; i < array.shape.x; i++)
       {
@@ -118,6 +127,7 @@ void gamma_correction_local(Array       &array,
   }
   else // without smoothing
   {
+#pragma omp parallel for schedule(static) if (use_threads)
     for (int j = 0; j < array.shape.y; j++)
       for (int i = 0; i < array.shape.x; i++)
       {
@@ -191,16 +201,11 @@ Array mean_shift(const Array &array,
   run.bind_imagef("out", array_next.vector, shape.x, shape.y, true);
   run.bind_arguments(shape.x, shape.y, ir, talus, talus_weighted ? 1 : 0);
 
+  // each iteration reads the result of the previous one on the device
   for (int it = 0; it < iterations; it++)
   {
+    if (it > 0) run.copy_imagef("out", "in");
     run.execute({shape.x, shape.y});
-    run.read_imagef("out");
-
-    if (iterations > 1)
-    {
-      array_prev = array_next;
-      run.write_imagef("in");
-    }
   }
 
   run.read_imagef("out");
@@ -559,8 +564,8 @@ void smooth_cpulse(Array         &array,
     run.set_argument(6, pass_nb);
     run.execute({a.shape.x, a.shape.y});
 
-    run.read_imagef("out");
-    run.write_imagef("in");
+    // the y pass reads the result of the x pass on the device
+    run.copy_imagef("out", "in");
 
     pass_nb = 1; // y
     run.set_argument(6, pass_nb);
