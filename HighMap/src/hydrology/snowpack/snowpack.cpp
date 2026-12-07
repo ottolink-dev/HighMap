@@ -154,7 +154,11 @@ Array snowpack(const Array          &z,
                const SnowpackParams &params,
                const Array          *p_depth_map,
                const Array          *p_melting_map,
-               SnowpackLayers       *p_layers)
+               Array                *p_coverage,
+               Array                *p_wind,
+               Array                *p_avalanche,
+               Array                *p_melt,
+               float                *p_repose_slope)
 {
   if (!validate_non_empty(z)) return Array();
   if (p_depth_map && !validate_same_shape(z, *p_depth_map)) return Array();
@@ -165,14 +169,11 @@ Array snowpack(const Array          &z,
 
   Array snow(shape);
 
-  if (p_layers)
-  {
-    p_layers->coverage = Array(shape);
-    p_layers->wind = Array(shape);
-    p_layers->avalanche = Array(shape);
-    p_layers->melt = Array(shape);
-    p_layers->repose_slope = 0.f;
-  }
+  if (p_coverage) *p_coverage = Array(shape);
+  if (p_wind) *p_wind = Array(shape);
+  if (p_avalanche) *p_avalanche = Array(shape);
+  if (p_melt) *p_melt = Array(shape);
+  if (p_repose_slope) *p_repose_slope = 0.f;
 
   if (shape.x < 8 || shape.y < 8 || !(p.snow_depth > 0.f)) return snow;
 
@@ -229,7 +230,7 @@ Array snowpack(const Array          &z,
   }
 
   mu0 = std::max(mu0, 1e-3f);
-  if (p_layers) p_layers->repose_slope = mu0;
+  if (p_repose_slope) *p_repose_slope = mu0;
 
   // --- Snowfall
 
@@ -290,7 +291,7 @@ Array snowpack(const Array          &z,
     for (int k = 0; k < a.size(); ++k)
     {
       const float v = std::max(a.vector[k] + delta.vector[k], 0.f);
-      if (p_layers) p_layers->wind.vector[k] = v - a.vector[k];
+      if (p_wind) p_wind->vector[k] = v - a.vector[k];
       a.vector[k] = v;
     }
 
@@ -302,13 +303,13 @@ Array snowpack(const Array          &z,
   Array surface;
   snowpack_relax(levels, mu0, p, snow, surface);
 
-  if (p_layers)
+  if (p_avalanche)
   {
     const Array &a = levels[0].a;
 
 #pragma omp parallel for schedule(static)
     for (int k = 0; k < a.size(); ++k)
-      p_layers->avalanche.vector[k] = snow.vector[k] - a.vector[k];
+      p_avalanche->vector[k] = snow.vector[k] - a.vector[k];
   }
 
   // the snow inputs are not needed anymore
@@ -325,8 +326,8 @@ Array snowpack(const Array          &z,
                 p,
                 p_melting_map,
                 snow,
-                p_layers ? &p_layers->coverage : nullptr,
-                p_layers ? &p_layers->melt : nullptr);
+                p_coverage,
+                p_melt);
 
   return snow;
 }

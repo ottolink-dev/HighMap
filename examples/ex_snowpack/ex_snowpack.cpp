@@ -20,12 +20,13 @@ int main(void)
   params.wind_angle = 180.f;
   params.melt_strength = 0.f;
 
-  hmap::SnowpackLayers layers;
-  hmap::Array          snow_depth_wind = hmap::snowpack(z,
+  hmap::Array wind;
+  hmap::Array snow_depth_wind = hmap::snowpack(z,
                                                params,
                                                nullptr, // depth_map
                                                nullptr, // melting_map
-                                               &layers);
+                                               nullptr, // coverage
+                                               &wind);
 
   z.dump("z.png");
   snow_depth.dump("snow_depth.png");
@@ -33,7 +34,7 @@ int main(void)
 
   // each panel normalized: the snow is a few hundredths of the relief
   hmap::export_banner_png("ex_snowpack.png",
-                          {z, snow_depth, snow_depth_wind, layers.wind},
+                          {z, snow_depth, snow_depth_wind, wind},
                           hmap::Cmap::JET,
                           false, // hillshading
                           true); // normalize_arrays

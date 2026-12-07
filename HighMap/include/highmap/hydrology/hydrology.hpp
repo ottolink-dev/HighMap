@@ -951,18 +951,6 @@ Array snow_melting_map(const Array &z,
                        float        slope_strength = 0.f);
 
 /**
- * @brief Diagnostic fields of hmap::snowpack.
- */
-struct SnowpackLayers
-{
-  Array coverage;           ///< Ground cover in [0, 1], patchy where thin.
-  Array wind;               ///< Depth moved by the wind, deposit positive.
-  Array avalanche;          ///< Depth moved by gravity, deposit positive.
-  Array melt;               ///< Depth removed by melt.
-  float repose_slope = 0.f; ///< Repose slope used, rise over run.
-};
-
-/**
  * @brief What hmap::snowpack_colorize shows.
  */
 enum SnowpackColoring : int
@@ -995,8 +983,12 @@ enum SnowpackColoring : int
  * @param  p_depth_map   Optional snowfall multiplier.
  * @param  p_melting_map Optional melt factor in [0, 1] (1 clears everything),
  *                       replacing the altitude and sun based melt.
- * @param  p_layers      Optional diagnostic fields.
- * @return               Snow depth, in the unit of the elevation.
+ * @param  p_coverage     Optional ground cover in [0, 1], patchy where thin.
+ * @param  p_wind         Optional depth moved by the wind, deposit positive.
+ * @param  p_avalanche    Optional depth moved by gravity, deposit positive.
+ * @param  p_melt         Optional depth removed by melt.
+ * @param  p_repose_slope Optional repose slope used, rise over run.
+ * @return                Snow depth, in the unit of the elevation.
  *
  * **Example**
  * @include ex_snowpack.cpp
@@ -1008,26 +1000,38 @@ Array snowpack(const Array          &z,
                const SnowpackParams &params = {},
                const Array          *p_depth_map = nullptr,
                const Array          *p_melting_map = nullptr,
-               SnowpackLayers       *p_layers = nullptr);
+               Array                *p_coverage = nullptr,
+               Array                *p_wind = nullptr,
+               Array                *p_avalanche = nullptr,
+               Array                *p_melt = nullptr,
+               float                *p_repose_slope = nullptr);
 
 /**
  * @brief Color view of a snowpack, meant for inspection.
  *
  * @param  z            Terrain elevation the snowpack was computed on.
  * @param  snow_depth   Snow depth returned by hmap::snowpack.
- * @param  layers       Diagnostic fields returned by hmap::snowpack.
+ * @param  coverage     Ground cover in [0, 1] returned by hmap::snowpack.
  * @param  depth_ref    Snowfall depth, used to scale the color ramps.
+ * @param  repose_slope Repose slope used by the solver, rise over run.
  * @param  coloring     What to show.
+ * @param  p_wind       Optional wind drift layer (for SPC_PROCESSES).
+ * @param  p_avalanche  Optional avalanche layer (for SPC_PROCESSES).
+ * @param  p_melt       Optional melt layer (for SPC_PROCESSES).
  * @param  snow_color   Color of the snow.
  * @param  ground_color Color of the bare ground.
  * @return              Opaque RGBA texture.
  */
-Texture snowpack_colorize(const Array          &z,
-                          const Array          &snow_depth,
-                          const SnowpackLayers &layers,
-                          float                 depth_ref,
-                          SnowpackColoring      coloring = SPC_COVER,
-                          glm::vec3 snow_color = {0.95f, 0.96f, 0.98f},
+Texture snowpack_colorize(const Array     &z,
+                          const Array     &snow_depth,
+                          const Array     &coverage,
+                          float            depth_ref,
+                          float            repose_slope = 1.5f,
+                          SnowpackColoring coloring = SPC_COVER,
+                          const Array     *p_wind = nullptr,
+                          const Array     *p_avalanche = nullptr,
+                          const Array     *p_melt = nullptr,
+                          glm::vec3        snow_color = {0.95f, 0.96f, 0.98f},
                           glm::vec3 ground_color = {0.36f, 0.33f, 0.30f});
 
 /**

@@ -37,24 +37,29 @@ Array clamped(const Array &array, float scale)
 
 } // namespace
 
-Texture snowpack_colorize(const Array          &z,
-                          const Array          &snow_depth,
-                          const SnowpackLayers &layers,
-                          float                 depth_ref,
-                          SnowpackColoring      coloring,
-                          glm::vec3             snow_color,
-                          glm::vec3             ground_color)
+Texture snowpack_colorize(const Array     &z,
+                          const Array     &snow_depth,
+                          const Array     &coverage,
+                          float            depth_ref,
+                          float            repose_slope,
+                          SnowpackColoring coloring,
+                          const Array     *p_wind,
+                          const Array     *p_avalanche,
+                          const Array     *p_melt,
+                          glm::vec3        snow_color,
+                          glm::vec3        ground_color)
 {
   if (!validate_non_empty(z)) return Texture();
   if (!validate_same_shape(z, snow_depth)) return Texture();
-  if (!validate_same_shape(z, layers.coverage)) return Texture();
+  if (!validate_same_shape(z, coverage)) return Texture();
 
   const glm::ivec2 shape = z.shape;
 
   // the process view needs every layer, fall back to the cover otherwise
-  const bool has_layers = layers.wind.shape == shape &&
-                          layers.avalanche.shape == shape &&
-                          layers.melt.shape == shape;
+  const bool has_layers = p_wind && p_avalanche && p_melt &&
+                          p_wind->shape == shape &&
+                          p_avalanche->shape == shape &&
+                          p_melt->shape == shape;
 
   if (coloring == SPC_PROCESSES && !has_layers) coloring = SPC_COVER;
 
@@ -77,7 +82,7 @@ Texture snowpack_colorize(const Array          &z,
   // The ground darkens on the slopes too steep to hold snow, which keeps the
   // relief readable where everything is bare: steepness 0 at the repose slope,
   // 1 at twice of it.
-  const float inv_repose = 1.f / std::max(layers.repose_slope, 1e-3f);
+  const float inv_repose = 1.f / std::max(repose_slope, 1e-3f);
   Array       steep = gradient_norm(z) * (float(shape.x) * inv_repose) - 1.f;
   clamp(steep, 0.f, 1.f);
 
@@ -96,19 +101,19 @@ Texture snowpack_colorize(const Array          &z,
   else if (coloring == SPC_PROCESSES)
   {
     // deposits tint the snow, the stronger of the two wins
-    snow = colorize(layers.wind,
+    snow = colorize(*p_wind,
                     0.f,
                     depth_ref,
                     {0.f, 1.f},
                     {snow_color, drift_color});
     snow = mix(snow,
                uniform_texture(shape, deposit_color),
-               clamped(layers.avalanche, 0.5f * inv_ref),
+               clamped(*p_avalanche, 0.5f * inv_ref),
                MM_LINEAR);
 
     // bare ground tells why it is bare: shed by gravity or melted out
-    const Array shed = clamped(layers.avalanche, -inv_ref);
-    const Array melted = clamped(layers.melt, inv_ref) * (1.f - shed);
+    const Array shed = clamped(*p_avalanche, -inv_ref);
+    const Array melted = clamped(*p_melt, inv_ref) * (1.f - shed);
 
     ground = mix(ground,
                  uniform_texture(shape, melted_color),
@@ -124,7 +129,7 @@ Texture snowpack_colorize(const Array          &z,
     snow = uniform_texture(shape, snow_color);
   }
 
-  Texture tex = mix(ground, snow, layers.coverage, MM_LINEAR);
+  Texture tex = mix(ground, snow, coverage, MM_LINEAR);
 
   // opaque
   tex.channels.push_back(Array(shape, 1.f));
