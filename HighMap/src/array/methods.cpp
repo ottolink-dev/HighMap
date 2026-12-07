@@ -488,6 +488,68 @@ Array Array::resample_to_shape_bilinear(glm::ivec2 new_shape) const
   return array_out;
 }
 
+Array Array::resample_to_shape_mean(glm::ivec2 new_shape) const
+{
+  if (!validate_shape(new_shape)) return Array();
+  if (this->shape == new_shape) return *this;
+
+  // Weights along one axis: the cell k of the result covers the source cells
+  // index[offset[k]] to index[offset[k + 1] - 1], each weighted by the share
+  // of the cell of the result it overlaps.
+  auto box_weights = [](int                 n_src,
+                        int                 n_dst,
+                        std::vector<int>   &offset,
+                        std::vector<int>   &index,
+                        std::vector<float> &weight)
+  {
+    const double r = double(n_src) / double(n_dst);
+
+    offset.assign(1, 0);
+    for (int k = 0; k < n_dst; ++k)
+    {
+      const double x0 = double(k) * r;
+      const double x1 = double(k + 1) * r;
+      const int    s1 = std::min(int(std::ceil(x1)), n_src);
+
+      for (int s = int(x0); s < s1; ++s)
+      {
+        const double w = std::min(x1, double(s + 1)) - std::max(x0, double(s));
+        if (w <= 0.0) continue;
+        index.push_back(s);
+        weight.push_back(float(w / r));
+      }
+      offset.push_back(int(index.size()));
+    }
+  };
+
+  std::vector<int>   offset_i, index_i, offset_j, index_j;
+  std::vector<float> weight_i, weight_j;
+
+  box_weights(this->shape.x, new_shape.x, offset_i, index_i, weight_i);
+  box_weights(this->shape.y, new_shape.y, offset_j, index_j, weight_j);
+
+  Array array_out = Array(new_shape);
+
+#pragma omp parallel for schedule(static)
+  for (int j = 0; j < new_shape.y; ++j)
+    for (int i = 0; i < new_shape.x; ++i)
+    {
+      float sum = 0.f;
+
+      for (int q = offset_j[j]; q < offset_j[j + 1]; ++q)
+      {
+        float row = 0.f;
+        for (int p = offset_i[i]; p < offset_i[i + 1]; ++p)
+          row += weight_i[p] * (*this)(index_i[p], index_j[q]);
+        sum += weight_j[q] * row;
+      }
+
+      array_out(i, j) = sum;
+    }
+
+  return array_out;
+}
+
 Array Array::resample_to_shape_nearest(glm::ivec2 new_shape) const
 {
   if (!validate_shape(new_shape)) return Array();
