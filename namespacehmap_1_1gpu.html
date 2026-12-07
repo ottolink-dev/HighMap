@@ -1126,11 +1126,13 @@ Functions</h2></td></tr>
 <div class="line">  <a class="code hl_function" href="#adb8336ed4d83c15500872185dee45d50">hmap::gpu::init_opencl</a>();</div>
 <div class="line"> </div>
 <div class="line">  glm::ivec2 shape = {256, 256};</div>
-<div class="line">  glm::vec2  kw = {4.f, 4.f};</div>
-<div class="line">  <span class="keywordtype">int</span>        seed = 2;</div>
+<div class="line">  shape = {1024, 1024};</div>
+<div class="line">  glm::vec2 kw = {4.f, 4.f};</div>
+<div class="line">  <span class="keywordtype">int</span>       seed = 2;</div>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z = <a class="code hl_function" href="namespacehmap.html#a041b03657bcd71d20dcf2b95cd1618dd">hmap::noise_fbm</a>(<a class="code hl_enumvalue" href="namespacehmap.html#ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581">hmap::NoiseType::PERLIN</a>, shape, kw, seed);</div>
 <div class="line">  z = <a class="code hl_function" href="namespacehmap.html#a2f79d48265d4af608c9cb9ff078e7e01">hmap::bulkify</a>(z, <a class="code hl_enumvalue" href="namespacehmap.html#a55542a66f890ef9ecf5f82af2c23a0cfae1780174f7412d5a5593b324ea0db7cb">hmap::PrimitiveType::PRIM_CUBIC_PULSE</a>, 1.f);</div>
+<div class="line">  <a class="code hl_function" href="namespacehmap.html#a7b0c1711fe9d99ae8bb573e099ddd5c8">hmap::hydraulic_mise</a>(z);</div>
 <div class="line">  <a class="code hl_function" href="namespacehmap.html#a262e6495cb2d02598f36a2b46114b2b4">hmap::remap</a>(z);</div>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> u;</div>
@@ -1180,6 +1182,7 @@ Functions</h2></td></tr>
 <div class="ttc" id="anamespacehmap_1_1gpu_html_a7071b06437eb74f278769c9c5cfa6ce2"><div class="ttname"><a href="#a7071b06437eb74f278769c9c5cfa6ce2">hmap::gpu::wind_simulation_3d</a></div><div class="ttdeci">Array wind_simulation_3d(const Array &amp;z, float angle=0.f, float speed=1.f, int nz=6, float layer_depth=0.5f, float stability=0.3f, float blocking=0.5f, int v_cycles=3, const Array *p_roughness=nullptr, Array *p_u=nullptr, Array *p_v=nullptr, Array *p_w=nullptr, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</div><div class="ttdoc">Simulate a fast, few-layer 3D terrain-following wind field on GPU.</div><div class="ttdef"><b>Definition</b> wind_3d_gpu.cpp:41</div></div>
 <div class="ttc" id="anamespacehmap_html_a2f79d48265d4af608c9cb9ff078e7e01"><div class="ttname"><a href="namespacehmap.html#a2f79d48265d4af608c9cb9ff078e7e01">hmap::bulkify</a></div><div class="ttdeci">Array bulkify(const Array &amp;z, const PrimitiveType &amp;primitive_type, float amp=1.f, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, glm::vec2 center={0.5f, 0.5f}, const UvRect &amp;uv_rect=UvRect::unit())</div><div class="ttdoc">Applies a primitive-based displacement to an array.</div><div class="ttdef"><b>Definition</b> bulkify.cpp:11</div></div>
 <div class="ttc" id="anamespacehmap_html_a55542a66f890ef9ecf5f82af2c23a0cfae1780174f7412d5a5593b324ea0db7cb"><div class="ttname"><a href="namespacehmap.html#a55542a66f890ef9ecf5f82af2c23a0cfae1780174f7412d5a5593b324ea0db7cb">hmap::PRIM_CUBIC_PULSE</a></div><div class="ttdeci">@ PRIM_CUBIC_PULSE</div><div class="ttdef"><b>Definition</b> functions.hpp:28</div></div>
+<div class="ttc" id="anamespacehmap_html_a7b0c1711fe9d99ae8bb573e099ddd5c8"><div class="ttname"><a href="namespacehmap.html#a7b0c1711fe9d99ae8bb573e099ddd5c8">hmap::hydraulic_mise</a></div><div class="ttdeci">void hydraulic_mise(Array &amp;z, const MiseParams &amp;params=MiseParams(), const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_outlet=nullptr, Array *p_sediment=nullptr, Array *p_flow=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr)</div><div class="ttdoc">Simulates multiscale implicit stream-power hydraulic erosion (MISE).</div><div class="ttdef"><b>Definition</b> hydraulic_mise.cpp:415</div></div>
 <div class="ttc" id="anamespacehmap_html_a9acc22005e144b0e2355a58dfcc55a49"><div class="ttname"><a href="namespacehmap.html#a9acc22005e144b0e2355a58dfcc55a49">hmap::colorize_lic</a></div><div class="ttdeci">Texture colorize_lic(const Array &amp;u, const Array &amp;v, float kernel_length=16.f, float step_size=0.5f, float contrast=0.65f, int cmap=4, bool reverse=false, std::uint32_t seed=1, const Array *p_noise=nullptr, const Array *p_color_field=nullptr)</div><div class="ttdoc">Visualize a 2D vector field using Line Integral Convolution (LIC).</div><div class="ttdef"><b>Definition</b> colorize.cpp:513</div></div>
 </div><!-- fragment --> 
 </div>
