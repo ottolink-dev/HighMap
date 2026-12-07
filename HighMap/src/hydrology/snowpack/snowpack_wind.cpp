@@ -15,7 +15,7 @@
 #include "highmap/array.hpp"
 #include "highmap/filters.hpp"
 #include "highmap/gradient.hpp"
-#include "highmap/internal/snowpack_solver.hpp"
+#include "snowpack_solver.hpp"
 #include "highmap/math/constants.hpp"
 #include "highmap/shadows.hpp"
 

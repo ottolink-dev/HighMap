@@ -40,7 +40,7 @@
 #include "highmap/array.hpp"
 #include "highmap/gradient.hpp"
 #include "highmap/hydrology/hydrology.hpp"
-#include "highmap/internal/snowpack_solver.hpp"
+#include "snowpack_solver.hpp"
 #include "highmap/internal/validation.hpp"
 
 #include <cfloat>

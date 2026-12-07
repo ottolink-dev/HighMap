@@ -41,6 +41,16 @@ class Graph;
 class TerrainTriMesh;
 
 /**
+ * @brief What hmap::snowpack_colorize shows.
+ */
+enum SnowpackColoring : int
+{
+  SPC_COVER,     ///< Snow over the bare ground.
+  SPC_DEPTH,     ///< Snow depth as a color ramp over the bare ground.
+  SPC_PROCESSES, ///< Wind drifts, avalanche deposits and release zones.
+};
+
+/**
  * @brief Label drainage basins using a priority-flood algorithm.
  *
  * Starting from boundary cells, this function floods a 2D scalar field inward
@@ -949,16 +959,6 @@ Array snow_melting_map(const Array &z,
                        float        aspect_strength = 0.f,
                        float        slope_exp = 1.f,
                        float        slope_strength = 0.f);
-
-/**
- * @brief What hmap::snowpack_colorize shows.
- */
-enum SnowpackColoring : int
-{
-  SPC_COVER,     ///< Snow over the bare ground.
-  SPC_DEPTH,     ///< Snow depth as a color ramp over the bare ground.
-  SPC_PROCESSES, ///< Wind drifts, avalanche deposits and release zones.
-};
 
 /**
  * @brief Compute the snowpack resting on a terrain.

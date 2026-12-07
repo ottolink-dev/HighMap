@@ -12,7 +12,7 @@
 
 #include "highmap/array.hpp"
 #include "highmap/gradient.hpp"
-#include "highmap/internal/snowpack_solver.hpp"
+#include "snowpack_solver.hpp"
 #include "highmap/math/constants.hpp"
 #include "highmap/math/core.hpp"
 #include "highmap/shadows.hpp"
