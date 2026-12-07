@@ -45,6 +45,7 @@ Array wind_simulation_3d(const Array   &z,
                          float          layer_depth,
                          float          stability,
                          float          blocking,
+                         float          channeling,
                          int            v_cycles,
                          const Array   *p_roughness,
                          Array         *p_u,
@@ -151,6 +152,7 @@ Array wind_simulation_3d(const Array   &z,
   const float z_min = z.min();
   const float z_max = z.max();
   const float blocking_clamped = std::clamp(blocking, 0.f, 1.f);
+  const float channeling_clamped = std::clamp(channeling, 0.f, 1.f);
 
   auto run_prep = clwrapper::Run("wind_3d_prepare", queue);
   run_prep.bind_buffer<float>("z", z_smooth.vector);
@@ -311,7 +313,13 @@ Array wind_simulation_3d(const Array   &z,
   run_proj.bind_buffer<float>("v_out", v_out.vector);
   run_proj.bind_buffer<float>("w_out", w_out.vector);
   run_proj.bind_buffer<float>("speed_out", speed_out.vector);
-  run_proj.bind_arguments(nx0, ny0, nz, inv_dx, inv_dy, alpha2_inv_dz);
+  run_proj.bind_arguments(nx0,
+                          ny0,
+                          nz,
+                          inv_dx,
+                          inv_dy,
+                          alpha2_inv_dz,
+                          channeling_clamped);
 
   run_proj.execute_async({nx0, ny0});
   run_proj.finish();

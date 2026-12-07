@@ -22,6 +22,7 @@ int main(void)
                                 0.25f, // layer_depth
                                 0.05f, // stability
                                 0.f,   // blocking
+                                0.75f, // channeling
                                 3,     // v_cycles
                                 nullptr,
                                 &u,

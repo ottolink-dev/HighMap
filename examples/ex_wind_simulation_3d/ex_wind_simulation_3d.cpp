@@ -19,12 +19,13 @@ int main(void)
   hmap::Array w;
 
   hmap::Array speed = hmap::gpu::wind_simulation_3d(z,
-                                                    30.f,   // angle
+                                                    30.f,  // angle
                                                     1.f,   // speed
                                                     6,     // nz layers
                                                     0.25f, // layer_depth
                                                     0.05f, // stability
                                                     0.f,   // blocking
+                                                    0.75f, // channeling
                                                     3,     // v_cycles
                                                     nullptr,
                                                     &u,

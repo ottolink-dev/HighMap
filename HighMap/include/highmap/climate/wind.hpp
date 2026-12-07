@@ -44,6 +44,9 @@ namespace hmap::gpu
  * @param  p_u         [out] Optional surface (k = 0) x-velocity.
  * @param  p_v         [out] Optional surface (k = 0) y-velocity.
  * @param  p_w         [out] Optional near-surface vertical uplift velocity.
+ * @param  channeling  Terrain-following contour deflection strength in [0, 1]
+ *                     (0 = no post-projection deflection, 1 = strong
+ *                     small-scale channeling).
  * @param  region      Normalized UV-domain tile descriptor.
  * @param  comm        Communicator for collective tile operations.
  * @return             Array Surface wind speed magnitude \f$\|\mathbf{u}\|\f$.
@@ -58,6 +61,7 @@ Array wind_simulation_3d(const Array   &z,
                          float          layer_depth = 0.5f,
                          float          stability = 0.3f,
                          float          blocking = 0.5f,
+                         float          channeling = 0.75f,
                          int            v_cycles = 3,
                          const Array   *p_roughness = nullptr,
                          Array         *p_u = nullptr,

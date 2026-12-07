@@ -410,7 +410,8 @@ void kernel wind_3d_project(const global float *z,
                             const int           nz,
                             const float         inv_dx,
                             const float         inv_dy,
-                            const float         alpha2_inv_dz)
+                            const float         alpha2_inv_dz,
+                            const float         channeling)
 {
   int i = get_global_id(0);
   int j = get_global_id(1);
@@ -468,6 +469,30 @@ void kernel wind_3d_project(const global float *z,
                                z[linear_index(i, jm1, nx)]) *
                                   inv_dy / (float)(jp1 - jm1)
                             : 0.f;
+
+  // Apply post-projection terrain-following contour deflection so streamlines
+  // hug ridges and gullies without being washed out by the Poisson solve
+  float slope = hypot(dz_dx, dz_dy);
+  float spd = hypot(u, v);
+  if (slope > 1e-5f && spd > 1e-6f)
+  {
+    float dir_u = u / spd;
+    float dir_v = v / spd;
+    float tx = -dz_dy / slope;
+    float ty = dz_dx / slope;
+    float dot_t = tx * dir_u + ty * dir_v;
+
+    float proj_u = tx * dot_t;
+    float proj_v = ty * dot_t;
+
+    float channel_w = clamp(slope * 0.45f, 0.f, 1.f) *
+                      clamp(channeling, 0.f, 1.f);
+    float new_u = mix(dir_u, proj_u, channel_w);
+    float new_v = mix(dir_v, proj_v, channel_w);
+    float new_len = max(1e-6f, hypot(new_u, new_v));
+    u = spd * (new_u / new_len);
+    v = spd * (new_v / new_len);
+  }
 
   w += u * dz_dx + v * dz_dy;
 
