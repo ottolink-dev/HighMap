@@ -205,3 +205,57 @@ TEST(FillMaskedHoles, CenterRectangleBorderC0AndC1Continuity)
   EXPECT_LT(max_c0_step, 0.05f);
   EXPECT_LT(max_c1_kink, 1e-3f);
 }
+
+TEST(FillMaskedHoles, LocalAmplitudeControlPreventsValleyOvershoot)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape{128, 128};
+  Array            z(shape, 0.f);
+
+  // tall distant peak on the left (global z_max ~= 10.f)
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+    {
+      const float dx = static_cast<float>(i - 20) / 8.f;
+      const float dy = static_cast<float>(j - 64) / 8.f;
+      z(i, j) = 10.f * std::exp(-(dx * dx + dy * dy));
+    }
+
+  // low valley on the right with a steep-walled feature to remove
+  Array mask(shape, 0.f);
+  for (int j = 48; j < 80; ++j)
+    for (int i = 80; i < 112; ++i)
+    {
+      const float dx = static_cast<float>(i - 96);
+      const float dy = static_cast<float>(j - 64);
+      const float r = std::sqrt(dx * dx + dy * dy);
+      if (r < 12.f)
+      {
+        mask(i, j) = 1.f;
+        z(i, j) = 5.f; // feature inside mask
+      }
+      else if (r < 15.f)
+      {
+        // steep transition right outside the mask border
+        z(i, j) += 0.2f * std::max(0.f, 15.f - r) / 3.f;
+      }
+    }
+
+  gpu::fill_masked_holes(z, mask, 500, 1e-5f, 0.f, 0.f);
+
+  float hole_max = -1e9f;
+  float hole_min = 1e9f;
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      if (mask(i, j) > 0.f)
+      {
+        hole_max = std::max(hole_max, z(i, j));
+        hole_min = std::min(hole_min, z(i, j));
+      }
+
+  // local valley relief around the hole is ~0.2f; must not overshoot anywhere
+  // near global z_max (10.f)
+  EXPECT_GE(hole_min, -0.05f);
+  EXPECT_LE(hole_max, 0.35f);
+}

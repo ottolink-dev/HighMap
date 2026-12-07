@@ -133,6 +133,21 @@ std::uint32_t hash_patch_coords(std::uint32_t seed, int ip, int jp)
   return h ^ (h >> 16);
 }
 
+float smooth_clamp_scalar(float x, float vmin, float vmax, float k)
+{
+  if (k <= 0.f) return std::clamp(x, vmin, vmax);
+
+  const float inv6k = k / 6.f;
+
+  // smooth min
+  float h = std::max(k - std::abs(x - vmin), 0.f) / k;
+  float lo = std::max(x, vmin) + (h * h * h) * inv6k;
+
+  // smooth max
+  h = std::max(k - std::abs(lo - vmax), 0.f) / k;
+  return std::min(lo, vmax) - (h * h * h) * inv6k;
+}
+
 void synthesize_detail_gradients(const Array   &gx,
                                  const Array   &gy,
                                  const Array   &mask,
@@ -274,18 +289,13 @@ void fill_masked_holes(Array         &z,
 
   double sum_preserved = 0.0;
   double count_preserved = 0.0;
-  float  z_min = std::numeric_limits<float>::max();
-  float  z_max = std::numeric_limits<float>::lowest();
 
   for (int j = 0; j < ny; ++j)
     for (int i = 0; i < nx; ++i)
       if (mask(i, j) <= 0.f)
       {
-        const float val = z_orig(i, j);
-        sum_preserved += static_cast<double>(val);
+        sum_preserved += static_cast<double>(z_orig(i, j));
         count_preserved += 1.0;
-        z_min = std::min(z_min, val);
-        z_max = std::max(z_max, val);
       }
 
   if (comm.size() > 1)
@@ -294,14 +304,6 @@ void fill_masked_holes(Array         &z,
         comm.all_reduce(static_cast<float>(sum_preserved), ReduceOp::Sum));
     count_preserved = static_cast<double>(
         comm.all_reduce(static_cast<float>(count_preserved), ReduceOp::Sum));
-    z_min = comm.all_reduce(z_min, ReduceOp::Min);
-    z_max = comm.all_reduce(z_max, ReduceOp::Max);
-  }
-
-  if (count_preserved <= 0.0)
-  {
-    z_min = 0.f;
-    z_max = 0.f;
   }
 
   const float z_mean = (count_preserved > 0.0)
@@ -448,8 +450,7 @@ void fill_masked_holes(Array         &z,
   if (count_preserved > 0.0)
   {
     const float corr_radius = 16.f;
-    const float phi_min = 0.1f * corr_radius *
-                          (1.f - std::exp(-1.f / corr_radius));
+    const float phi_min = 0.1f;
 
     Array slope_err_ring(z.shape, 0.f);
     Array mask_ring(z.shape, 0.f);
@@ -495,8 +496,8 @@ void fill_masked_holes(Array         &z,
           if (n_target > 0 && dist(i, j) > 0.f)
           {
             const float z_target = sum_target / static_cast<float>(n_target);
-            const float phi_d = corr_radius *
-                                (1.f - std::exp(-dist(i, j) / corr_radius));
+            const float d_val = dist(i, j);
+            const float phi_d = d_val * std::exp(-(d_val - 1.f) / corr_radius);
 
             slope_err_ring(i, j) = (z_target - z_reconstructed(i, j)) /
                                    std::max(phi_d, phi_min);
@@ -525,28 +526,100 @@ void fill_masked_holes(Array         &z,
         for (int i = 0; i < nx; ++i)
           if (mask(i, j) > 0.f)
           {
-            const float phi_d = corr_radius *
-                                (1.f - std::exp(-dist(i, j) / corr_radius));
+            const float d_val = dist(i, j);
+            const float phi_d = d_val * std::exp(-(d_val - 1.f) / corr_radius);
             z_reconstructed(i, j) += slope_err_interp(i, j) * phi_d;
           }
     }
   }
 
-  // --- 5. Smoothly limit overshoot outside preserved [z_min, z_max] without
-  // distorting interior values
+  // --- 5. Smoothly limit overshoot using a local border-anchored harmonic
+  // envelope
 
-  const float z_ptp = z_max - z_min;
-  if (z_ptp > 0.f)
+  if (count_preserved > 0.0)
   {
-    const float k_smooth = 0.05f * z_ptp;
-    clamp_smooth(z_reconstructed,
-                 z_min - k_smooth,
-                 z_max + 0.5f * z_ptp,
-                 k_smooth);
+    const int bound_radius = 2;
+    Array     z_bmin_init(z.shape, z_mean);
+    Array     z_bmax_init(z.shape, z_mean);
+
+    for (int j = 0; j < ny; ++j)
+      for (int i = 0; i < nx; ++i)
+        if (mask(i, j) <= 0.f)
+        {
+          float bmin = z_orig(i, j);
+          float bmax = z_orig(i, j);
+
+          const int j0 = std::max(0, j - bound_radius);
+          const int j1 = std::min(ny - 1, j + bound_radius);
+          const int i0 = std::max(0, i - bound_radius);
+          const int i1 = std::min(nx - 1, i + bound_radius);
+
+          for (int q = j0; q <= j1; ++q)
+            for (int p = i0; p <= i1; ++p)
+              if (mask(p, q) <= 0.f)
+              {
+                const float val = z_orig(p, q);
+                bmin = std::min(bmin, val);
+                bmax = std::max(bmax, val);
+              }
+
+          z_bmin_init(i, j) = bmin;
+          z_bmax_init(i, j) = bmax;
+        }
+
+    Array z_local_min = gpu::harmonic_interpolation(z_bmin_init,
+                                                    mask_fixed,
+                                                    iterations_max,
+                                                    tolerance,
+                                                    omega,
+                                                    sync_interval,
+                                                    region,
+                                                    comm,
+                                                    nullptr,
+                                                    false);
+
+    Array z_local_max = gpu::harmonic_interpolation(z_bmax_init,
+                                                    mask_fixed,
+                                                    iterations_max,
+                                                    tolerance,
+                                                    omega,
+                                                    sync_interval,
+                                                    region,
+                                                    comm,
+                                                    nullptr,
+                                                    false);
+
+    const float clamp_taper = 4.f;
+
+    for (int j = 0; j < ny; ++j)
+      for (int i = 0; i < nx; ++i)
+        if (mask(i, j) > 0.f)
+        {
+          // preserve the 1-cell boundary ring untouched for exact C1 continuity
+          const float d_shifted = std::max(0.f, dist(i, j) - 1.f);
+          const float w_clamp = smoothstep3(
+              std::clamp(d_shifted / clamp_taper, 0.f, 1.f));
+
+          if (w_clamp > 0.f)
+          {
+            const float local_ptp = std::max(0.f,
+                                             z_local_max(i, j) -
+                                                 z_local_min(i, j));
+            const float margin = 0.1f * local_ptp;
+            const float k_smooth = 0.05f * local_ptp;
+            const float z_clamped = smooth_clamp_scalar(
+                z_reconstructed(i, j),
+                z_local_min(i, j) - margin,
+                z_local_max(i, j) + margin,
+                k_smooth);
+            z_reconstructed(i, j) = (1.f - w_clamp) * z_reconstructed(i, j) +
+                                    w_clamp * z_clamped;
+          }
+        }
   }
   else
   {
-    clamp(z_reconstructed, z_min, z_max);
+    clamp(z_reconstructed, 0.f, 0.f);
   }
 
   // blend reconstructed region with original terrain, strictly preserving
