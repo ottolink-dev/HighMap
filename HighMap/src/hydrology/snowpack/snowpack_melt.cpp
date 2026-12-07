@@ -12,10 +12,11 @@
 
 #include "highmap/array.hpp"
 #include "highmap/gradient.hpp"
-#include "snowpack_solver.hpp"
 #include "highmap/math/constants.hpp"
 #include "highmap/math/core.hpp"
 #include "highmap/shadows.hpp"
+
+#include "snowpack_solver.hpp"
 
 namespace hmap
 {
@@ -164,19 +165,24 @@ void snowpack_melt(const std::vector<SnowpackLevel> &levels,
         int(std::log2(float(shape.x) / (8.f * snowline_kw))) + 1,
         1,
         5);
-    line_noise = SnowpackNoise(snowline_kw, octaves, p.seed + 101u)
-                     .sample(levels, l_meso);
+    line_noise = snowpack_noise(levels,
+                                l_meso,
+                                snowline_kw,
+                                octaves,
+                                p.seed + 101u);
   }
 
   // grain of a thin cover, down to two cells; a coarse grid gets a coarser
   // grain rather than one it cannot sample. Only the thin cover needs it.
   const float grain_kw_level = std::min(grain_kw, 0.25f * float(shape.x));
-  const SnowpackNoise grain(
-      grain_kw_level,
+  const FbmFunction<PerlinFunction> grain(
+      PerlinFunction({grain_kw_level, grain_kw_level}, p.seed + 211u),
       std::clamp(int(std::log2(float(shape.x) / (2.f * grain_kw_level))) + 1,
                  1,
                  5),
-      p.seed + 211u);
+      0.f, // weight
+      0.5f,
+      2.f);
   const float h = levels[0].h;
 
   const float inv_range = zrange.y - zrange.x > 1e-9f
@@ -245,7 +251,8 @@ void snowpack_melt(const std::vector<SnowpackLevel> &levels,
 
         if (t > 0.f && t < 4.f)
         {
-          float g = 0.8f * grain((float(i) + 0.5f) * h, (float(j) + 0.5f) * h);
+          float g = 0.8f * 1.4f *
+                    grain((float(i) + 0.5f) * h, (float(j) + 0.5f) * h);
           if (use_relief) g -= 0.5f * std::clamp(relief, -1.f, 1.f);
           t *= std::max(1.f + g, 0.f);
         }

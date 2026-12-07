@@ -40,8 +40,9 @@
 #include "highmap/array.hpp"
 #include "highmap/gradient.hpp"
 #include "highmap/hydrology/hydrology.hpp"
-#include "snowpack_solver.hpp"
 #include "highmap/internal/validation.hpp"
+
+#include "snowpack_solver.hpp"
 
 #include <cfloat>
 
@@ -125,26 +126,25 @@ float snowpack_cohesion_depth(const SnowpackParams &p)
 
 // The fbm of Perlin noise has a standard deviation of about 0.2 with these
 // settings, brought to about 0.3 like the irregularity fields of the model
-SnowpackNoise::SnowpackNoise(float kw, int octaves, uint32_t seed)
-    : fbm(PerlinFunction({kw, kw}, seed),
-          octaves,
-          0.f, // weight
-          0.5f,
-          2.f),
-      scale(1.4f)
+Array snowpack_noise(const std::vector<SnowpackLevel> &levels,
+                     int                               level,
+                     float                             kw,
+                     int                               octaves,
+                     uint32_t                          seed)
 {
-}
-
-Array SnowpackNoise::sample(const std::vector<SnowpackLevel> &levels,
-                            int                               level) const
-{
-  const SnowpackLevel &lv = levels[level];
-  Array                noise(lv.z.shape);
+  const FbmFunction<PerlinFunction> fbm(PerlinFunction({kw, kw}, seed),
+                                        octaves,
+                                        0.f, // weight
+                                        0.5f,
+                                        2.f);
+  const SnowpackLevel              &lv = levels[level];
+  Array                             noise(lv.z.shape);
 
 #pragma omp parallel for schedule(static)
   for (int j = 0; j < noise.shape.y; ++j)
     for (int i = 0; i < noise.shape.x; ++i)
-      noise(i, j) = (*this)((float(i) + 0.5f) * lv.h, (float(j) + 0.5f) * lv.h);
+      noise(i, j) = 1.4f *
+                    fbm((float(i) + 0.5f) * lv.h, (float(j) + 0.5f) * lv.h);
 
   if (level == 0) return noise;
   return snowpack_prolong(noise, levels[0].z.shape, 1 << level);
@@ -245,9 +245,9 @@ Array snowpack(const Array          &z,
 
     // smooth: computed on the meso level and interpolated
     const int   l_noise = snowpack_level_fitting(levels, meso_dim);
-    const Array noise = variability > 0.f ? SnowpackNoise(3.f, 2, p.seed)
-                                                .sample(levels, l_noise)
-                                          : Array();
+    const Array noise = variability > 0.f
+                            ? snowpack_noise(levels, l_noise, 3.f, 2, p.seed)
+                            : Array();
 
 #pragma omp parallel for schedule(static)
     for (int j = 0; j < shape.y; ++j)

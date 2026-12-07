@@ -58,8 +58,7 @@ Texture snowpack_colorize(const Array     &z,
   // the process view needs every layer, fall back to the cover otherwise
   const bool has_layers = p_wind && p_avalanche && p_melt &&
                           p_wind->shape == shape &&
-                          p_avalanche->shape == shape &&
-                          p_melt->shape == shape;
+                          p_avalanche->shape == shape && p_melt->shape == shape;
 
   if (coloring == SPC_PROCESSES && !has_layers) coloring = SPC_COVER;
 

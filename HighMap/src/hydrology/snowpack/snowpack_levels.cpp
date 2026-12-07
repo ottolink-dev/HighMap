@@ -10,8 +10,9 @@
 
 #include "highmap/array.hpp"
 #include "highmap/boundary.hpp"
-#include "snowpack_solver.hpp"
 #include "highmap/interpolate/interpolate_array.hpp"
+
+#include "snowpack_solver.hpp"
 
 namespace hmap
 {

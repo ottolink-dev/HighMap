@@ -24,6 +24,7 @@
 
 #include "highmap/array.hpp"
 #include "highmap/boundary.hpp"
+
 #include "snowpack_solver.hpp"
 
 #include <cfloat>

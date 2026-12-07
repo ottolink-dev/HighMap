@@ -154,26 +154,13 @@ void snowpack_melt(const std::vector<SnowpackLevel> &levels,
 
 /**
  * @brief Smooth irregularity: fractal Perlin noise with `kw` waves across the
- * domain width, roughly in [-1, 1] (standard deviation about 0.3).
+ * domain width, roughly in [-1, 1] (standard deviation about 0.3), computed on
+ * `level` and prolonged to the finest level.
  */
-class SnowpackNoise
-{
-public:
-  SnowpackNoise(float kw, int octaves, uint32_t seed);
-
-  /// Value at the point (x, y) of the domain.
-  float operator()(float x, float y) const
-  {
-    return this->scale * this->fbm(x, y);
-  }
-
-  /// Values at the cell centers of the finest level, computed on the level
-  /// `level` and interpolated (the field is smooth at that scale).
-  Array sample(const std::vector<SnowpackLevel> &levels, int level) const;
-
-private:
-  FbmFunction<PerlinFunction> fbm;
-  float                       scale;
-};
+Array snowpack_noise(const std::vector<SnowpackLevel> &levels,
+                     int                               level,
+                     float                             kw,
+                     int                               octaves,
+                     uint32_t                          seed);
 
 } // namespace hmap
