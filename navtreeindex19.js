@@ -1,6 +1,5 @@
 var NAVTREEINDEX19 =
 {
-"structhmap_1_1ColorAdjust.html#a7c18b47518f06e6651f5905306420c32":[18,0,0,11,8],
 "structhmap_1_1ColorAdjust.html#a9205d4724c56c87eb48852cb104db6c5":[17,0,0,13,10],
 "structhmap_1_1ColorAdjust.html#a9205d4724c56c87eb48852cb104db6c5":[18,0,0,11,10],
 "structhmap_1_1ColorAdjust.html#a9d4b1c3d2a6af81d3d5c61491782a74d":[17,0,0,13,3],
@@ -249,5 +248,6 @@ var NAVTREEINDEX19 =
 "structhmap_1_1MiseParams.html#a098a793816f97280c5ac3983856233ea":[18,0,0,17,12],
 "structhmap_1_1MiseParams.html#a11b5321d38d80d356b36414ceee7251b":[17,0,0,19,22],
 "structhmap_1_1MiseParams.html#a11b5321d38d80d356b36414ceee7251b":[18,0,0,17,22],
-"structhmap_1_1MiseParams.html#a19ff20011be86e498792e137b174297e":[17,0,0,19,2]
+"structhmap_1_1MiseParams.html#a19ff20011be86e498792e137b174297e":[17,0,0,19,2],
+"structhmap_1_1MiseParams.html#a19ff20011be86e498792e137b174297e":[18,0,0,17,2]
 };

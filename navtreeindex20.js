@@ -1,6 +1,5 @@
 var NAVTREEINDEX20 =
 {
-"structhmap_1_1MiseParams.html#a19ff20011be86e498792e137b174297e":[18,0,0,17,2],
 "structhmap_1_1MiseParams.html#a220209b13130586e4acfb2d6cf939e79":[17,0,0,19,9],
 "structhmap_1_1MiseParams.html#a220209b13130586e4acfb2d6cf939e79":[18,0,0,17,9],
 "structhmap_1_1MiseParams.html#a2c66fa300bcdeedf78522809f0655387":[17,0,0,19,7],
@@ -249,5 +248,6 @@ var NAVTREEINDEX20 =
 "structhmap_1_1Segment2D.html#ababb2e508a42f35b4dcf9867bfa5d380":[18,0,0,64,6],
 "structhmap_1_1Segment2D.html#abd5e629e11bf88f09ac7813a06f1a085":[17,0,0,66,8],
 "structhmap_1_1Segment2D.html#abd5e629e11bf88f09ac7813a06f1a085":[18,0,0,64,8],
-"structhmap_1_1Segment2D.html#abf40edf3463c349ff4bbefb4d0b845e2":[17,0,0,66,7]
+"structhmap_1_1Segment2D.html#abf40edf3463c349ff4bbefb4d0b845e2":[17,0,0,66,7],
+"structhmap_1_1Segment2D.html#abf40edf3463c349ff4bbefb4d0b845e2":[18,0,0,64,7]
 };

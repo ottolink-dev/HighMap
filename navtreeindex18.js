@@ -51,8 +51,7 @@ var NAVTREEINDEX18 =
 "shortest__path_8hpp_source.html":[19,0,1,0,0,56],
 "signed__curvature__from__distance_8cpp.html":[19,0,1,1,25,5],
 "sls__deformation_8cpp.html":[19,0,1,1,2,6],
-"snow__mantle_8cpp.html":[19,0,1,1,19,19],
-"snow__simulation_8cpp.html":[19,0,1,1,19,20],
+"snow__simulation_8cpp.html":[19,0,1,1,19,19],
 "solve__poisson__gauss__seidel_8cpp.html":[19,0,1,1,18,4],
 "solve__poisson__variable__gpu_8cpp.html":[19,0,1,1,18,5],
 "sparse__max__convolution_8cpp.html":[19,0,1,1,9,2],
@@ -249,5 +248,6 @@ var NAVTREEINDEX18 =
 "structhmap_1_1ColorAdjust.html#a22890080427433e2c75ad3f15d3fc2b8":[18,0,0,11,4],
 "structhmap_1_1ColorAdjust.html#a4c9f3e46e241abba388ee27b20602fe5":[17,0,0,13,11],
 "structhmap_1_1ColorAdjust.html#a4c9f3e46e241abba388ee27b20602fe5":[18,0,0,11,11],
-"structhmap_1_1ColorAdjust.html#a7c18b47518f06e6651f5905306420c32":[17,0,0,13,8]
+"structhmap_1_1ColorAdjust.html#a7c18b47518f06e6651f5905306420c32":[17,0,0,13,8],
+"structhmap_1_1ColorAdjust.html#a7c18b47518f06e6651f5905306420c32":[18,0,0,11,8]
 };
