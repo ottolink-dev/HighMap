@@ -5,11 +5,13 @@ int main(void)
   hmap::gpu::init_opencl();
 
   glm::ivec2 shape = {256, 256};
-  glm::vec2  kw = {4.f, 4.f};
-  int        seed = 2;
+  shape = {1024, 1024};
+  glm::vec2 kw = {4.f, 4.f};
+  int       seed = 2;
 
   hmap::Array z = hmap::noise_fbm(hmap::NoiseType::PERLIN, shape, kw, seed);
   z = hmap::bulkify(z, hmap::PrimitiveType::PRIM_CUBIC_PULSE, 1.f);
+  hmap::hydraulic_mise(z);
   hmap::remap(z);
 
   hmap::Array u;

@@ -66,12 +66,45 @@ void kernel wind_3d_prepare(const global float *z,
     drag = clamp(1.f - roughness[linear_index(i, j, nx)], 0.05f, 1.f);
   }
 
+  float z_c = z[linear_index(i, j, nx)];
   float z_span = z_max - z_min;
   float z_norm = (z_span > 1e-6f)
-                     ? clamp((z[linear_index(i, j, nx)] - z_min) / z_span,
-                             0.f,
-                             1.f)
+                     ? clamp((z_c - z_min) / z_span, 0.f, 1.f)
                      : 0.f;
+
+  // Terrain-following channeling along slopes/gullies and Venturi speedup in
+  // concave channels (positive Laplacian)
+  float slope = hypot(dz_dx, dz_dy);
+  float base_speed = hypot(base_u, base_v);
+  float steer_u = base_u;
+  float steer_v = base_v;
+
+  if (slope > 1e-5f && base_speed > 1e-6f)
+  {
+    float tx = -dz_dy / slope;
+    float ty = dz_dx / slope;
+    if (tx * base_u + ty * base_v < 0.f)
+    {
+      tx = -tx;
+      ty = -ty;
+    }
+
+    float channel_w = clamp(slope * 0.25f, 0.f, 0.45f);
+    float dir_u = mix(base_u / base_speed, tx, channel_w);
+    float dir_v = mix(base_v / base_speed, ty, channel_w);
+    float dir_len = max(1e-6f, hypot(dir_u, dir_v));
+    steer_u = base_speed * (dir_u / dir_len);
+    steer_v = base_speed * (dir_v / dir_len);
+  }
+
+  float z_xm = z[linear_index(im1, j, nx)];
+  float z_xp = z[linear_index(ip1, j, nx)];
+  float z_ym = z[linear_index(i, jm1, nx)];
+  float z_yp = z[linear_index(i, jp1, nx)];
+  float lap_z = (z_xm + z_xp + z_ym + z_yp - 4.f * z_c);
+  float gully_boost = (z_span > 1e-6f)
+                          ? 1.f + clamp((lap_z / z_span) * 6.f, 0.f, 0.6f)
+                          : 1.f;
 
   // Logarithmic-like vertical wind profile across nz stretched layers,
   // attenuated in lower layers on high terrain by dividing-streamline blocking
@@ -82,10 +115,11 @@ void kernel wind_3d_prepare(const global float *z,
     float layer_drag = (k == 0) ? drag : mix(drag, 1.f, s);
     float block = clamp(blocking * z_norm * (1.f - s), 0.f, 0.95f);
     float clearance = 1.f - block;
+    float layer_boost = mix(gully_boost, 1.f, s);
 
     int idx = wind3d_idx(i, j, k, nx, ny);
-    u0[idx] = base_u * profile * layer_drag * clearance;
-    v0[idx] = base_v * profile * layer_drag * clearance;
+    u0[idx] = steer_u * profile * layer_drag * clearance * layer_boost;
+    v0[idx] = steer_v * profile * layer_drag * clearance * layer_boost;
   }
 
   // Bottom layer (k = 0) receives terrain-induced vertical flux (u . grad z),
@@ -150,8 +184,7 @@ void kernel wind_3d_rb_line(global float       *phi,
   {
     float a_k = (k > 0) ? -az2 : 0.f;
     float c_k = (k < nz - 1) ? -az2 : 0.f;
-    float b_k = w_x + w_y + ((k > 0) ? az2 : 0.f) + ((k < nz - 1) ? az2 : 0.f) +
-                1e-2f;
+    float b_k = w_x + w_y + ((k > 0) ? az2 : 0.f) + ((k < nz - 1) ? az2 : 0.f);
 
     float sum_xy = 0.f;
     if (i > 0) sum_xy += inv_dx2 * phi[wind3d_idx(i - 1, j, k, nx, ny)];
@@ -259,6 +292,15 @@ void kernel wind_3d_restrict_xy(const global float *fine,
   }
 }
 
+inline float wind3d_catmull_rom(float p0, float p1, float p2, float p3, float t)
+{
+  float t2 = t * t;
+  float t3 = t2 * t;
+  return 0.5f * ((2.f * p1) + (-p0 + p2) * t +
+                 (2.f * p0 - 5.f * p1 + 4.f * p2 - p3) * t2 +
+                 (-p0 + 3.f * p1 - 3.f * p2 + p3) * t3);
+}
+
 void kernel wind_3d_prolongate_add_xy(const global float *coarse,
                                       global float       *fine,
                                       const int           nx_c,
@@ -278,25 +320,47 @@ void kernel wind_3d_prolongate_add_xy(const global float *coarse,
   xc = clamp(xc, 0.f, (float)(nx_c - 1));
   yc = clamp(yc, 0.f, (float)(ny_c - 1));
 
-  int i0 = (int)floor(xc);
-  int j0 = (int)floor(yc);
-  int i1 = min(i0 + 1, nx_c - 1);
-  int j1 = min(j0 + 1, ny_c - 1);
+  int i1 = (int)floor(xc);
+  int j1 = (int)floor(yc);
+  int i0 = max(0, i1 - 1);
+  int i2 = min(nx_c - 1, i1 + 1);
+  int i3 = min(nx_c - 1, i1 + 2);
+  int j0 = max(0, j1 - 1);
+  int j2 = min(ny_c - 1, j1 + 1);
+  int j3 = min(ny_c - 1, j1 + 2);
 
-  float fx = xc - (float)i0;
-  float fy = yc - (float)j0;
+  float fx = xc - (float)i1;
+  float fy = yc - (float)j1;
 
   for (int k = 0; k < nz; ++k)
   {
-    float c00 = coarse[wind3d_idx(i0, j0, k, nx_c, ny_c)];
-    float c10 = coarse[wind3d_idx(i1, j0, k, nx_c, ny_c)];
-    float c01 = coarse[wind3d_idx(i0, j1, k, nx_c, ny_c)];
-    float c11 = coarse[wind3d_idx(i1, j1, k, nx_c, ny_c)];
+    float r0 = wind3d_catmull_rom(
+        coarse[wind3d_idx(i0, j0, k, nx_c, ny_c)],
+        coarse[wind3d_idx(i1, j0, k, nx_c, ny_c)],
+        coarse[wind3d_idx(i2, j0, k, nx_c, ny_c)],
+        coarse[wind3d_idx(i3, j0, k, nx_c, ny_c)],
+        fx);
+    float r1 = wind3d_catmull_rom(
+        coarse[wind3d_idx(i0, j1, k, nx_c, ny_c)],
+        coarse[wind3d_idx(i1, j1, k, nx_c, ny_c)],
+        coarse[wind3d_idx(i2, j1, k, nx_c, ny_c)],
+        coarse[wind3d_idx(i3, j1, k, nx_c, ny_c)],
+        fx);
+    float r2 = wind3d_catmull_rom(
+        coarse[wind3d_idx(i0, j2, k, nx_c, ny_c)],
+        coarse[wind3d_idx(i1, j2, k, nx_c, ny_c)],
+        coarse[wind3d_idx(i2, j2, k, nx_c, ny_c)],
+        coarse[wind3d_idx(i3, j2, k, nx_c, ny_c)],
+        fx);
+    float r3 = wind3d_catmull_rom(
+        coarse[wind3d_idx(i0, j3, k, nx_c, ny_c)],
+        coarse[wind3d_idx(i1, j3, k, nx_c, ny_c)],
+        coarse[wind3d_idx(i2, j3, k, nx_c, ny_c)],
+        coarse[wind3d_idx(i3, j3, k, nx_c, ny_c)],
+        fx);
 
-    float c0 = mix(c00, c10, fx);
-    float c1 = mix(c01, c11, fx);
-
-    fine[wind3d_idx(i, j, k, nx_f, ny_f)] += mix(c0, c1, fy);
+    fine[wind3d_idx(i, j, k, nx_f, ny_f)] +=
+        wind3d_catmull_rom(r0, r1, r2, r3, fy);
   }
 }
 
