@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/functions/functions.hpp"
 #include "highmap/gradient.hpp"
 #include "highmap/math/constants.hpp"
 #include "highmap/math/core.hpp"
@@ -36,141 +37,127 @@ constexpr float physical_repose = 0.8f;
 constexpr float snowline_kw = 6.f;
 constexpr float grain_kw = 192.f;
 
-// Sun directions: a few azimuths around the given one, standing for the
-// course of the sun over the day.
-struct Sun
-{
-  static constexpr int n = 3;
-  float                weight[n] = {0.25f, 0.5f, 0.25f};
-  float                azimuth[n]; // degrees
-  float                x[n];       // horizontal direction toward the sun
-  float                y[n];
-  float                cos_z;
-  float                sin_z;
-};
-
-Sun make_sun(const SnowpackParams &p)
-{
-  Sun         sun;
-  const float spread = 35.f;
-  const float zenith = std::clamp(p.sun_zenith, 0.f, 85.f) * cte::deg_to_rad;
-
-  sun.cos_z = std::cos(zenith);
-  sun.sin_z = std::sin(zenith);
-
-  for (int k = 0; k < Sun::n; ++k)
-  {
-    sun.azimuth[k] = p.sun_azimuth + spread * float(k - 1);
-    sun.x[k] = std::cos(sun.azimuth[k] * cte::deg_to_rad);
-    sun.y[k] = std::sin(sun.azimuth[k] * cte::deg_to_rad);
-  }
-
-  return sun;
-}
+// The course of the sun over the day: a few azimuths around the given one,
+// `sun_spread` degrees apart, with these weights.
+constexpr int   n_sun = 3;
+constexpr float sun_weights[n_sun] = {0.25f, 0.5f, 0.25f};
+constexpr float sun_spread = 35.f;
 
 // Lit share of every cell of the meso level, cast shadows of the snow surface
-// with a soft edge, interpolated to the finest level.
-Array lit_share(const std::vector<SnowpackLevel> &levels,
-                int                               l_meso,
-                const Array                      &surface,
-                const Sun                        &sun,
-                float                             v_scale)
+// with a soft edge, interpolated to the finest level. `drop` is the drop of a
+// sun ray per unit of horizontal distance, in heightmap units.
+Array lit_share(const std::vector<Array> &z_pyramid,
+                int                       l_meso,
+                const Array              &surface,
+                float                     sun_azimuth,
+                float                     drop)
 {
-  Array meso_surface = l_meso > 0 ? snowpack_restrict(surface) : surface;
-  for (int l = 1; l < l_meso; ++l)
-    meso_surface = snowpack_restrict(meso_surface);
+  const Array meso_surface = surface.resample_to_shape_mean(
+      z_pyramid[l_meso].shape);
 
-  // drop of a sun ray per cell traveled, in heightmap units, and the depth
-  // below the shadow line at which a cell is fully shaded
-  const float drop = (sun.cos_z / std::max(sun.sin_z, 1e-3f)) / v_scale *
-                     levels[l_meso].h;
-  const float inv_penumbra = 1.f / std::max(4.f * drop, 1e-9f);
+  // drop of a sun ray per cell traveled, and the depth below the shadow line
+  // at which a cell is fully shaded
+  const float drop_cell = drop / float(meso_surface.shape.x);
+  const float inv_penumbra = 1.f / std::max(4.f * drop_cell, 1e-9f);
 
-  std::vector<Array> shadow(Sun::n);
+  std::vector<Array> shadow(n_sun);
 
 #pragma omp parallel for schedule(static, 1)
-  for (int k = 0; k < Sun::n; ++k)
-    shadow[k] = shadow_grid(meso_surface, drop, sun.azimuth[k]);
+  for (int k = 0; k < n_sun; ++k)
+    shadow[k] = shadow_grid(meso_surface,
+                            drop_cell,
+                            sun_azimuth + sun_spread * float(k - 1));
 
   Array lit(meso_surface.shape);
 
 #pragma omp parallel for schedule(static)
   for (int c = 0; c < lit.size(); ++c)
-    for (int k = 0; k < Sun::n; ++k)
-      lit.vector[c] += sun.weight[k] *
+    for (int k = 0; k < n_sun; ++k)
+      lit.vector[c] += sun_weights[k] *
                        (1.f - smoothstep3(-shadow[k].vector[c] * inv_penumbra,
                                           0.f,
                                           1.f));
 
-  return snowpack_prolong_to(lit, levels, l_meso, 0);
+  return snowpack_upsample(lit, z_pyramid, l_meso, 0);
 }
 
-} // namespace
-
-void snowpack_melt(const std::vector<SnowpackLevel> &levels,
-                   int                               l_meso,
-                   const Array                      &surface,
-                   float                             mu0,
-                   glm::vec2                         zrange,
-                   const SnowpackParams             &p,
-                   const Array                      *p_melting_map,
-                   Array                            &snow,
-                   Array                            *p_coverage,
-                   Array                            *p_melt)
+// Insolation of the snow surface relative to open flat ground, per unit of
+// horizontal area like the snow depth itself, in [0, 2]: slopes of the
+// surface facing the sun and cast shadows. `v_scale` turns the slopes of the
+// heightmap into physical ones.
+Array insolation(const std::vector<Array> &z_pyramid,
+                 int                       l_meso,
+                 const Array              &surface,
+                 float                     v_scale,
+                 const SnowpackParams     &p)
 {
-  const Array     &z = levels[0].z;
-  const glm::ivec2 shape = z.shape;
+  const float zenith = std::clamp(p.sun_zenith, 0.f, 85.f) * cte::deg_to_rad;
+  const float cos_z = std::cos(zenith);
+  const float sin_z = std::sin(zenith);
+  float       sun_x[n_sun], sun_y[n_sun]; // horizontal directions to the sun
 
-  const float depth = p.snow_depth;
-  const float melt_strength = std::max(p.melt_strength, 0.f);
-  const float variability = std::clamp(p.variability, 0.f, 1.f);
-  const bool  use_lapse = melt_strength > 0.f && !p_melting_map;
-  const bool  use_sun = use_lapse && p.sun_strength > 0.f;
-
-  // physical slope of a heightmap slope
-  const float v_scale = physical_repose / mu0;
-  const Sun   sun = make_sun(p);
-
-  // insolation: lit share and slopes of the snow surface
-  Array lit, hx, hy;
-
-  if (use_sun)
+  for (int k = 0; k < n_sun; ++k)
   {
-    lit = lit_share(levels, l_meso, surface, sun, v_scale);
-
-    hx = gradient_x(surface);
-    hy = gradient_y(surface);
+    const float azimuth = p.sun_azimuth + sun_spread * float(k - 1);
+    sun_x[k] = std::cos(azimuth * cte::deg_to_rad);
+    sun_y[k] = std::sin(azimuth * cte::deg_to_rad);
   }
 
-  // The snowline is not a contour line: besides the sun, the melt follows the
-  // fine relief (ribs and bumps clear first, the snow lingers in the hollows)
-  // and an irregularity of its own. The fine relief is the terrain minus its
-  // smooth interpolation from a coarse level.
-  const int l_relief = snowpack_level_fitting(levels, relief_dim);
-  Array     smooth_z;
+  const float drop = (cos_z / std::max(sin_z, 1e-3f)) / v_scale;
+  Array       out = lit_share(z_pyramid, l_meso, surface, p.sun_azimuth, drop);
 
-  if (use_lapse && l_relief > 0)
-    smooth_z = snowpack_prolong_to(levels[l_relief].z, levels, l_relief, 0);
+  const Array hx = gradient_x(surface);
+  const Array hy = gradient_y(surface);
+  const float slope_scale = float(surface.shape.x) * v_scale;
+  const float inv_cos_z = 1.f / std::max(cos_z, 0.1f);
 
-  const bool  use_relief = smooth_z.size() > 0;
-  const float inv_relief = 1.f / std::max(0.5f * depth, 1e-9f);
-
-  // irregularity of the snowline, down to a few cells of the input; smooth,
-  // it is computed on the meso level and interpolated
-  Array line_noise;
-
-  if (use_lapse && variability > 0.f)
+#pragma omp parallel for schedule(static)
+  for (int k = 0; k < out.size(); ++k)
   {
-    const int octaves = std::clamp(
-        int(std::log2(float(shape.x) / (8.f * snowline_kw))) + 1,
-        1,
-        5);
-    line_noise = snowpack_noise(levels,
-                                l_meso,
-                                snowline_kw,
-                                octaves,
-                                p.seed + 101u);
+    float direct = 0.f;
+    for (int s = 0; s < n_sun; ++s)
+      direct += sun_weights[s] * std::max(cos_z - sin_z * slope_scale *
+                                                      (hx.vector[k] * sun_x[s] +
+                                                       hy.vector[k] * sun_y[s]),
+                                          0.f);
+
+    out.vector[k] = std::min(out.vector[k] * direct * inv_cos_z, 2.f);
   }
+
+  return out;
+}
+
+// Fine relief: the terrain minus its smooth interpolation from a coarse level,
+// in units of half the snowfall depth (ribs and bumps positive). Empty when
+// the terrain has no coarser level.
+Array fine_relief(const std::vector<Array> &z_pyramid, float depth)
+{
+  const int l_relief = snowpack_level_fitting(z_pyramid, relief_dim);
+  if (l_relief == 0) return Array();
+
+  Array relief = snowpack_upsample(z_pyramid[l_relief], z_pyramid, l_relief, 0);
+  const Array &z = z_pyramid[0];
+  const float  inv_relief = 1.f / std::max(0.5f * depth, 1e-9f);
+
+#pragma omp parallel for schedule(static)
+  for (int k = 0; k < relief.size(); ++k)
+    relief.vector[k] = (z.vector[k] - relief.vector[k]) * inv_relief;
+
+  return relief;
+}
+
+// Ground cover in [0, 1]: a thin snow cover is patchy rather than
+// translucent, it holds in the small hollows first and breaks up at the scale
+// of a few cells. `relief` may be empty.
+void ground_cover(const Array          &snow,
+                  const Array          &relief,
+                  const SnowpackParams &p,
+                  Array                &coverage)
+{
+  const glm::ivec2 shape = snow.shape;
+  const bool       use_relief = relief.size() > 0;
+  const float      inv_cover = 1.f /
+                          std::max(p.coverage_depth * p.snow_depth, 1e-9f);
 
   // grain of a thin cover, down to two cells; a coarse grid gets a coarser
   // grain rather than one it cannot sample. Only the thin cover needs it.
@@ -183,22 +170,85 @@ void snowpack_melt(const std::vector<SnowpackLevel> &levels,
       0.f, // weight
       0.5f,
       2.f);
-  const float h = levels[0].h;
+  const float h = 1.f / float(shape.x);
 
+#pragma omp parallel for schedule(static)
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+    {
+      float t = snow(i, j) * inv_cover;
+
+      if (t > 0.f && t < 4.f)
+      {
+        float g = 0.8f * 1.4f *
+                  grain((float(i) + 0.5f) * h, (float(j) + 0.5f) * h);
+        if (use_relief) g -= 0.5f * std::clamp(relief(i, j), -1.f, 1.f);
+        t *= std::max(1.f + g, 0.f);
+      }
+
+      coverage(i, j) = smoothstep3((t - 0.3f) * 2.5f, 0.f, 1.f);
+    }
+}
+
+} // namespace
+
+void snowpack_melt(const std::vector<Array> &z_pyramid,
+                   int                       l_meso,
+                   const Array              &surface,
+                   float                     mu0,
+                   glm::vec2                 zrange,
+                   const SnowpackParams     &p,
+                   const Array              *p_melting_map,
+                   Array                    &snow,
+                   Array                    *p_coverage,
+                   Array                    *p_melt)
+{
+  const Array     &z = z_pyramid[0];
+  const glm::ivec2 shape = z.shape;
+
+  const float depth = p.snow_depth;
+  const float melt_strength = std::max(p.melt_strength, 0.f);
+  const float variability = std::clamp(p.variability, 0.f, 1.f);
+  const bool  use_lapse = melt_strength > 0.f && !p_melting_map;
+  const bool  use_sun = use_lapse && p.sun_strength > 0.f;
+
+  // The snowline is not a contour line: besides the sun, the melt follows the
+  // fine relief (ribs and bumps clear first, the snow lingers in the hollows)
+  // and an irregularity of its own, down to a few cells of the input (smooth,
+  // it is computed on the meso level and interpolated).
+  const Array insol = use_sun ? insolation(z_pyramid,
+                                           l_meso,
+                                           surface,
+                                           physical_repose / mu0,
+                                           p)
+                              : Array();
+  const Array relief = use_lapse ? fine_relief(z_pyramid, depth) : Array();
+  Array       line_noise;
+
+  if (use_lapse && variability > 0.f)
+  {
+    const int octaves = std::clamp(
+        int(std::log2(float(shape.x) / (8.f * snowline_kw))) + 1,
+        1,
+        5);
+    line_noise = snowpack_noise(z_pyramid,
+                                l_meso,
+                                snowline_kw,
+                                octaves,
+                                p.seed + 101u);
+  }
+
+  const bool  use_relief = relief.size() > 0;
   const float inv_range = zrange.y - zrange.x > 1e-9f
                               ? 1.f / (zrange.y - zrange.x)
                               : 0.f;
   const float inv_width = 1.f / std::max(p.snowline_width, 1e-3f);
-  const float inv_cover = 1.f / std::max(p.coverage_depth * depth, 1e-9f);
-  const float slope_scale = float(shape.x) * v_scale;
 
 #pragma omp parallel for schedule(static)
   for (int j = 0; j < shape.y; ++j)
     for (int i = 0; i < shape.x; ++i)
     {
       const float sv = snow(i, j);
-      const float relief = use_relief ? (z(i, j) - smooth_z(i, j)) * inv_relief
-                                      : 0.f;
       float       melted = 0.f;
 
       if (p_melting_map)
@@ -210,26 +260,8 @@ void snowpack_melt(const std::vector<SnowpackLevel> &levels,
       {
         float shift = 0.f;
 
-        if (use_sun)
-        {
-          // insolation of the snow surface relative to open flat ground, per
-          // unit of horizontal area like the snow depth itself
-          float direct = 0.f;
-          for (int k = 0; k < Sun::n; ++k)
-            direct += sun.weight[k] *
-                      std::max(sun.cos_z - sun.sin_z * slope_scale *
-                                               (hx(i, j) * sun.x[k] +
-                                                hy(i, j) * sun.y[k]),
-                               0.f);
-
-          const float insolation = std::min(lit(i, j) * direct /
-                                                std::max(sun.cos_z, 0.1f),
-                                            2.f);
-          shift += 0.2f * p.sun_strength * (insolation - 1.f);
-        }
-
-        if (use_relief) shift += 0.05f * std::clamp(relief, -1.5f, 1.5f);
-
+        if (use_sun) shift += 0.2f * p.sun_strength * (insol(i, j) - 1.f);
+        if (use_relief) shift += 0.05f * std::clamp(relief(i, j), -1.5f, 1.5f);
         if (variability > 0.f) shift += 0.12f * variability * line_noise(i, j);
 
         const float zn = inv_range > 0.f ? (z(i, j) - zrange.x) * inv_range
@@ -242,24 +274,9 @@ void snowpack_melt(const std::vector<SnowpackLevel> &levels,
 
       snow(i, j) = left;
       if (p_melt) (*p_melt)(i, j) = sv - left;
-
-      if (p_coverage)
-      {
-        // a thin snow cover is patchy rather than translucent: it holds in
-        // the small hollows first and breaks up at the scale of a few cells
-        float t = left * inv_cover;
-
-        if (t > 0.f && t < 4.f)
-        {
-          float g = 0.8f * 1.4f *
-                    grain((float(i) + 0.5f) * h, (float(j) + 0.5f) * h);
-          if (use_relief) g -= 0.5f * std::clamp(relief, -1.f, 1.f);
-          t *= std::max(1.f + g, 0.f);
-        }
-
-        (*p_coverage)(i, j) = smoothstep3((t - 0.3f) * 2.5f, 0.f, 1.f);
-      }
     }
+
+  if (p_coverage) ground_cover(snow, relief, p, *p_coverage);
 }
 
 } // namespace hmap

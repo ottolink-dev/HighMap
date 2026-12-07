@@ -26,80 +26,17 @@ namespace hmap
 namespace
 {
 
-// Marching order over a grid for a quantity transported along a direction:
-// lines are visited from upstream to downstream, the value entering the cell
-// `c` of a line being interpolated between the cells `c` and `c + o` of the
-// previous one.
-struct Sweep
-{
-  int            n_march = 0;
-  int            n_cross = 0;
-  std::ptrdiff_t s_march = 0;
-  std::ptrdiff_t s_cross = 0;
-  std::ptrdiff_t start = 0;
-  int            o = 0;
-  float          a = 0.f;    // weight of the neighbor cell
-  float          b = 1.f;    // weight of the facing cell
-  float          step = 1.f; // path length per line, in cells
-};
-
-Sweep make_sweep(glm::ivec2 shape, float dx, float dy)
-{
-  Sweep sw;
-  float t; // cross displacement per line
-
-  if (std::fabs(dy) >= std::fabs(dx))
-  {
-    sw.n_march = shape.y;
-    sw.n_cross = shape.x;
-    sw.s_cross = 1;
-    sw.s_march = dy >= 0.f ? shape.x : -shape.x;
-    sw.start = dy >= 0.f ? 0 : std::ptrdiff_t(shape.y - 1) * shape.x;
-    t = dx / std::max(std::fabs(dy), 1e-6f);
-  }
-  else
-  {
-    sw.n_march = shape.x;
-    sw.n_cross = shape.y;
-    sw.s_cross = shape.x;
-    sw.s_march = dx >= 0.f ? 1 : -1;
-    sw.start = dx >= 0.f ? 0 : std::ptrdiff_t(shape.x - 1);
-    t = dy / std::max(std::fabs(dx), 1e-6f);
-  }
-
-  sw.o = t >= 0.f ? -1 : 1;
-  sw.a = std::fabs(t);
-  sw.b = 1.f - sw.a;
-  sw.step = std::sqrt(1.f + t * t);
-  return sw;
-}
-
-// Terrain seen by the wind: slopes and a normalized curvature in [-1, 1],
-// positive on convex relief.
-struct WindTerrain
-{
-  Array gx;
-  Array gy;
-  Array cv;
-};
-
-WindTerrain wind_terrain(const Array &z, float h, float mu0)
+// Normalized curvature of the terrain in [-1, 1], positive on convex relief:
+// height above the mean of a ring of eight samples, over the radius of the
+// ring, averaged over two radii. Samples beyond the border repeat the border.
+Array wind_curvature(const Array &z, float mu0)
 {
   const glm::ivec2 shape = z.shape;
-
-  // the wind does not feel the relief the snow buries
-  Array zs = z;
-  smooth_cpulse(zs, 3);
-
-  WindTerrain wt;
-  wt.gx = gradient_x(zs) / h;
-  wt.gy = gradient_y(zs) / h;
-  wt.cv = Array(shape);
+  const float      h = 1.f / float(shape.x);
 
   const int r1 = std::max(2, int(0.006f / h + 0.5f));
   const int r2 = std::max(4, int(0.02f / h + 0.5f));
 
-  // height above the mean of a ring of eight samples, over its radius
   auto ring = [&](int i, int j, int r)
   {
     const int rd = std::max(1, int(0.7071f * float(r) + 0.5f));
@@ -108,49 +45,72 @@ WindTerrain wind_terrain(const Array &z, float h, float mu0)
     const int idl = std::max(i - rd, 0), idr = std::min(i + rd, shape.x - 1);
     const int jdl = std::max(j - rd, 0), jdr = std::min(j + rd, shape.y - 1);
 
-    const float mean = 0.125f * (zs(il, j) + zs(ir, j) + zs(i, jl) + zs(i, jr) +
-                                 zs(idl, jdl) + zs(idr, jdl) + zs(idl, jdr) +
-                                 zs(idr, jdr));
+    const float mean = 0.125f *
+                       (z(il, j) + z(ir, j) + z(i, jl) + z(i, jr) +
+                        z(idl, jdl) + z(idr, jdl) + z(idl, jdr) + z(idr, jdr));
 
-    return (zs(i, j) - mean) / (float(r) * h);
+    return (z(i, j) - mean) / (float(r) * h);
   };
+
+  Array cv(shape);
 
 #pragma omp parallel for schedule(static)
   for (int j = 0; j < shape.y; ++j)
     for (int i = 0; i < shape.x; ++i)
     {
       const float c = 0.5f * (ring(i, j, r1) + ring(i, j, r2));
-      wt.cv(i, j) = std::clamp(c / (0.5f * mu0), -1.f, 1.f);
+      cv(i, j) = std::clamp(c / (0.5f * mu0), -1.f, 1.f);
     }
 
-  return wt;
+  return cv;
 }
 
 // One wind direction: marches the saltation flux and returns the depth change
-// (deposit minus erosion) of every cell.
+// (deposit minus erosion) of every cell. `gx`, `gy` are the slopes of the
+// terrain and `cv` its curvature (wind_curvature).
 Array wind_march(const Array          &z,
                  const Array          &snowfall,
-                 const WindTerrain    &wt,
+                 const Array          &gx,
+                 const Array          &gy,
+                 const Array          &cv,
                  float                 angle,
-                 float                 h,
                  float                 mu0,
                  const SnowpackParams &p)
 {
+  const float h = 1.f / float(z.shape.x);
   const float cx = std::cos(angle);
   const float cy = std::sin(angle);
-  const Sweep sw = make_sweep(z.shape, cx, cy);
-  const int   nc = sw.n_cross;
+
+  // Lines are visited from upwind, along the dominant axis of the wind, as in
+  // shadow_grid: the flux entering the cell c of a line comes from the cells
+  // c and c + o of the previous one, with the weights wf and wn.
+  const bool           along_i = std::fabs(cx) > std::fabs(cy);
+  const int            n_march = along_i ? z.shape.x : z.shape.y;
+  const int            nc = along_i ? z.shape.y : z.shape.x;
+  const float          d_march = along_i ? cx : cy;
+  const float          d_cross = along_i ? cy : cx;
+  const std::ptrdiff_t s_march = along_i ? (cx >= 0.f ? 1 : -1)
+                                         : (cy >= 0.f ? z.shape.x : -z.shape.x);
+  const std::ptrdiff_t s_cross = along_i ? z.shape.x : 1;
+  const std::ptrdiff_t start = s_march > 0
+                                   ? 0
+                                   : std::ptrdiff_t(n_march - 1) * (-s_march);
+
+  const float t = d_cross / std::max(std::fabs(d_march), 1e-6f);
+  const int   o = t >= 0.f ? -1 : 1;
+  const float wn = std::fabs(t);
+  const float wf = 1.f - wn;
 
   const float strength = std::max(p.wind_strength, 0.f);
   const float depth = p.snow_depth;
   const float fetch = std::max(p.drift_length, 2.f * h);
-  const float lh = sw.step * h; // path length across one line
+  const float lh = std::sqrt(1.f + t * t) * h; // path length across a line
 
   // saturated flux over open flat ground, and the relaxation of the flux
   // toward its capacity when loading (slow) and unloading (fast)
   const float q_ref = depth * fetch * strength;
-  const float k_sat = 1.f - std::exp(-lh / fetch);
-  const float k_dep = 1.f - std::exp(-lh / (0.5f * fetch));
+  const float load_rate = 1.f - std::exp(-lh / fetch);
+  const float unload_rate = 1.f - std::exp(-lh / (0.5f * fetch));
 
   // The wind shadow descends from the upwind crests with the slope of a lee
   // drift, cells below it are sheltered. It is the shadow of a light coming
@@ -167,9 +127,9 @@ Array wind_march(const Array          &z,
 
   const float *pa = snowfall.vector.data();
   const float *psh = shadow.vector.data();
-  const float *pgx = wt.gx.vector.data();
-  const float *pgy = wt.gy.vector.data();
-  const float *pcv = wt.cv.vector.data();
+  const float *pgx = gx.vector.data();
+  const float *pgy = gy.vector.data();
+  const float *pcv = cv.vector.data();
 
   Array  out(z.shape);
   float *po = out.vector.data();
@@ -190,21 +150,21 @@ Array wind_march(const Array          &z,
 
   for (int c = 0; c < nc; ++c)
   {
-    const std::ptrdiff_t k = sw.start + c * sw.s_cross;
+    const std::ptrdiff_t k = start + c * s_cross;
     const float          w = exposure(k);
     q0[c] = q_ref * w * w * w * std::min(pa[k] * inv_depth, 1.f);
   }
 
-  for (int m = 1; m < sw.n_march; ++m)
+  for (int m = 1; m < n_march; ++m)
   {
-    const std::ptrdiff_t base = sw.start + m * sw.s_march;
+    const std::ptrdiff_t base = start + m * s_march;
 
     for (int c = 0; c < nc; ++c)
     {
-      const int   cn = std::clamp(c + sw.o, 0, nc - 1);
-      const float q_in = sw.a * q0[cn] + sw.b * q0[c];
+      const int   cn = std::clamp(c + o, 0, nc - 1);
+      const float q_in = wn * q0[cn] + wf * q0[c];
 
-      const std::ptrdiff_t k = base + c * sw.s_cross;
+      const std::ptrdiff_t k = base + c * s_cross;
 
       // the snow that falls buries the relief lower than it is deep before
       // the wind can work on it: only the part of the shadow deeper than the
@@ -216,9 +176,10 @@ Array wind_march(const Array          &z,
       const float w = exposure(k);
       const float capacity = q_ref * w * w * w * (1.f - shelter);
 
-      const float erosion = std::min(std::max(0.f, capacity - q_in) * k_sat,
+      const float erosion = std::min(std::max(0.f, capacity - q_in) * load_rate,
                                      erodible * pa[k]);
-      const float deposit = std::min(std::max(0.f, q_in - capacity) * k_dep,
+      const float deposit = std::min(std::max(0.f, q_in - capacity) *
+                                         unload_rate,
                                      (0.8f * below + open_deposit) * lh);
 
       q1[c] = q_in + erosion - deposit;
@@ -233,11 +194,20 @@ Array wind_march(const Array          &z,
 
 } // namespace
 
-Array snowpack_wind(const SnowpackLevel  &level,
+Array snowpack_wind(const Array          &z,
+                    const Array          &snowfall,
                     float                 mu0,
                     const SnowpackParams &p)
 {
-  const WindTerrain wt = wind_terrain(level.z, level.h, mu0);
+  const float h = 1.f / float(z.shape.x);
+
+  // terrain seen by the wind, which does not feel the relief the snow buries
+  Array zs = z;
+  smooth_cpulse(zs, 3);
+
+  const Array gx = gradient_x(zs) / h;
+  const Array gy = gradient_y(zs) / h;
+  const Array cv = wind_curvature(zs, mu0);
 
   // a few directions around the prevailing one, to avoid streaks
   const int   n_dirs = 3;
@@ -249,11 +219,12 @@ Array snowpack_wind(const SnowpackLevel  &level,
 
 #pragma omp parallel for schedule(static, 1)
   for (int d = 0; d < n_dirs; ++d)
-    parts[d] = wind_march(level.z,
-                          level.a,
-                          wt,
+    parts[d] = wind_march(z,
+                          snowfall,
+                          gx,
+                          gy,
+                          cv,
                           angle + spread * float(d - 1),
-                          level.h,
                           mu0,
                           p);
 
@@ -269,7 +240,7 @@ Array snowpack_wind(const SnowpackLevel  &level,
   // smoothed here over a length that grows with the depth, like settling. The
   // kernel is symmetric and the borders are repeated, which keeps the mass.
   const float settle_len = 2.f * std::max(p.settling, 0.f) / mu0 * p.snow_depth;
-  const float sigma = std::clamp(0.5f * settle_len, 0.002f, 0.02f) / level.h;
+  const float sigma = std::clamp(0.5f * settle_len, 0.002f, 0.02f) / h;
 
   // the cubic pulse kernel has a standard deviation of a third of its radius
   smooth_cpulse(out, int(3.f * sigma + 0.5f));

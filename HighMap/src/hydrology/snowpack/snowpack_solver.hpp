@@ -8,9 +8,11 @@
  * files of src/hydrology/snowpack/.
  *
  * Lengths are in the unit of the heightmap domain, the input being one unit
- * wide. Arrays without a border ring hold one value per cell; the relaxation
- * works on arrays with a one-cell border ring, set with the helpers of
- * boundary.hpp.
+ * wide: the cells of an array of shape `shape` are `1 / shape.x` wide. The
+ * solver works on resolution pyramids, `std::vector<Array>` whose level 0 is
+ * the input and every next level half as fine, all spanning the same domain.
+ * Arrays without a border ring hold one value per cell; the relaxation works
+ * on arrays with a one-cell border ring, set with the helpers of boundary.hpp.
  */
 #pragma once
 #include <algorithm>
@@ -18,73 +20,64 @@
 #include <vector>
 
 #include "highmap/array.hpp"
-#include "highmap/functions/functions.hpp"
 #include "highmap/hydrology/snowpack_parameters.hpp"
 
 namespace hmap
 {
 
-/**
- * @brief One level of the resolution pyramid.
- */
-struct SnowpackLevel
-{
-  Array z;       ///< Terrain elevation.
-  Array a;       ///< Snow input: snowfall after the wind.
-  float h = 0.f; ///< Cell size.
-};
-
-// --- Level transfers (snowpack_levels.cpp)
+// --- Levels (snowpack_levels.cpp)
 
 /**
- * @brief 2x2 mean of an array, the last row and column being repeated when
- * the shape is odd: the coarse level of a pyramid.
+ * @brief Resolution pyramid of `n_levels` levels: `array`, then every level
+ * the mean of the previous one over cells twice as large
+ * (Array::resample_to_shape_mean), which keeps the volume of snow.
  */
-Array snowpack_restrict(const Array &array);
+std::vector<Array> snowpack_pyramid(Array array, int n_levels);
 
 /**
- * @brief Bilinear interpolation of an array at the cell centers of a finer
- * grid of shape `shape`, whose cells are `ratio` times smaller and share its
- * origin.
+ * @brief Index of the first level of a pyramid whose largest dimension fits
+ * in `dim`.
  */
-Array snowpack_prolong(const Array &coarse, glm::ivec2 shape, int ratio = 2);
+int snowpack_level_fitting(const std::vector<Array> &pyramid, int dim);
 
 /**
- * @brief Same as snowpack_prolong, the coarse array being given with a border
- * ring (whose values are not used).
+ * @brief Bilinear interpolation of an array given on the level `from` of a
+ * pyramid up to the finer level `to`, one level at a time: one interpolation
+ * over several levels would show the coarse cells.
  */
-Array snowpack_prolong_ring(const Array &coarse_ring,
-                            glm::ivec2   shape,
-                            int          ratio = 2);
-
-/**
- * @brief Interpolate an array given on the level `from` of the pyramid up to
- * the finer level `to`, one level at a time.
- */
-Array snowpack_prolong_to(const Array                      &array,
-                          const std::vector<SnowpackLevel> &levels,
-                          int                               from,
-                          int                               to);
+Array snowpack_upsample(const Array              &array,
+                        const std::vector<Array> &pyramid,
+                        int                       from,
+                        int                       to);
 
 /**
  * @brief Snow depth and flowing snow of a level from the solution of the
  * coarser one, the snow input being put back where the fine terrain can
- * hold it without making or losing snow. The snow arrays carry a border ring,
- * zero in the output.
+ * hold it without making or losing snow.
+ *
+ * @param z_coarse        Terrain of the coarse level.
+ * @param snowfall_coarse Snow input of the coarse level.
+ * @param z_fine          Terrain of the fine level.
+ * @param snowfall_fine   Snow input of the fine level.
+ * @param s_coarse        Snow depth of the coarse level, with a border ring.
+ * @param r_coarse        Flowing snow of the coarse level, with a border ring.
+ * @param s_fine          Snow depth of the fine level, with a zero border
+ *                        ring.
+ * @param r_fine          Flowing snow of the fine level, with a zero border
+ *                        ring.
+ * @param mu0             Repose slope.
+ * @param c0              Cohesion depth scale.
  */
-void snowpack_prolong_state(const SnowpackLevel &coarse,
-                            const SnowpackLevel &fine,
-                            const Array         &s_coarse,
-                            const Array         &r_coarse,
-                            Array               &s_fine,
-                            Array               &r_fine,
-                            float                mu0,
-                            float                c0);
-
-/**
- * @brief Index of the first level whose largest dimension fits in `dim`.
- */
-int snowpack_level_fitting(const std::vector<SnowpackLevel> &levels, int dim);
+void snowpack_upsample_state(const Array &z_coarse,
+                             const Array &snowfall_coarse,
+                             const Array &z_fine,
+                             const Array &snowfall_fine,
+                             const Array &s_coarse,
+                             const Array &r_coarse,
+                             Array       &s_fine,
+                             Array       &r_fine,
+                             float        mu0,
+                             float        c0);
 
 /**
  * @brief Depth of snow a slope `x` times the repose slope can hold.
@@ -104,10 +97,11 @@ float snowpack_cohesion_depth(const SnowpackParams &p);
 // --- Wind (snowpack_wind.cpp)
 
 /**
- * @brief Depth change of the snowfall under the wind, on the grid of the
- * level.
+ * @brief Depth change of the snowfall `snowfall` under the wind, on the grid
+ * of the terrain `z`.
  */
-Array snowpack_wind(const SnowpackLevel  &level,
+Array snowpack_wind(const Array          &z,
+                    const Array          &snowfall,
                     float                 mu0,
                     const SnowpackParams &p);
 
@@ -115,20 +109,27 @@ Array snowpack_wind(const SnowpackLevel  &level,
 
 /**
  * @brief Solve gravity and settling on every level, from the coarsest one.
- * Returns the snow depth and the snow surface of the finest level.
+ *
+ * @param z_pyramid        Terrain pyramid.
+ * @param snowfall_pyramid Snow input pyramid (snowfall after the wind).
+ * @param mu0              Repose slope.
+ * @param p                Parameters.
+ * @param snow             Snow depth of the finest level.
+ * @param surface          Snow surface of the finest level.
  */
-void snowpack_relax(const std::vector<SnowpackLevel> &levels,
-                    float                             mu0,
-                    const SnowpackParams             &p,
-                    Array                            &snow,
-                    Array                            &surface);
+void snowpack_relax(const std::vector<Array> &z_pyramid,
+                    const std::vector<Array> &snowfall_pyramid,
+                    float                     mu0,
+                    const SnowpackParams     &p,
+                    Array                    &snow,
+                    Array                    &surface);
 
 // --- Melt (snowpack_melt.cpp)
 
 /**
  * @brief Melt the snowpack and compute its ground cover.
  *
- * @param levels        Resolution pyramid (snow inputs not needed).
+ * @param z_pyramid     Terrain pyramid.
  * @param l_meso        Level the cast shadows are computed on.
  * @param surface       Snow surface on the finest level.
  * @param mu0           Repose slope.
@@ -139,28 +140,28 @@ void snowpack_relax(const std::vector<SnowpackLevel> &levels,
  * @param p_coverage    Optional ground cover.
  * @param p_melt        Optional depth removed by melt.
  */
-void snowpack_melt(const std::vector<SnowpackLevel> &levels,
-                   int                               l_meso,
-                   const Array                      &surface,
-                   float                             mu0,
-                   glm::vec2                         zrange,
-                   const SnowpackParams             &p,
-                   const Array                      *p_melting_map,
-                   Array                            &snow,
-                   Array                            *p_coverage,
-                   Array                            *p_melt);
+void snowpack_melt(const std::vector<Array> &z_pyramid,
+                   int                       l_meso,
+                   const Array              &surface,
+                   float                     mu0,
+                   glm::vec2                 zrange,
+                   const SnowpackParams     &p,
+                   const Array              *p_melting_map,
+                   Array                    &snow,
+                   Array                    *p_coverage,
+                   Array                    *p_melt);
 
 // --- Shared helpers (snowpack.cpp)
 
 /**
  * @brief Smooth irregularity: fractal Perlin noise with `kw` waves across the
  * domain width, roughly in [-1, 1] (standard deviation about 0.3), computed on
- * `level` and prolonged to the finest level.
+ * the level `level` of a pyramid and interpolated to its finest level.
  */
-Array snowpack_noise(const std::vector<SnowpackLevel> &levels,
-                     int                               level,
-                     float                             kw,
-                     int                               octaves,
-                     uint32_t                          seed);
+Array snowpack_noise(const std::vector<Array> &pyramid,
+                     int                       level,
+                     float                     kw,
+                     int                       octaves,
+                     uint32_t                  seed);
 
 } // namespace hmap

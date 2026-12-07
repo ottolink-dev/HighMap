@@ -52,16 +52,19 @@ constexpr float creep_limit = 0.15f;
 // level of the border ring of a closed border; its square must stay finite
 constexpr float wall = 1e15f;
 
-struct RelaxParams
+// Flowing snow stops on a surface gentler than the friction slope, which is
+// the slope of the fans it builds; a long runout is a low friction. It starts
+// losing snow on ground somewhat steeper than that. Both are relative to the
+// repose slope.
+float friction_ratio(const SnowpackParams &p)
 {
-  float mu_h; // repose slope times the cell size
-  float inv_mu_h;
-  float c0;       // cohesion depth scale
-  float dep_a;    // cell size over the runout length
-  float inv_stop; // inverse of the relative slope where settling stops
-  float friction; // drop a cell needs for flowing snow to leave it
-  float creep_k;  // settling diffusion number per squared depth
-};
+  return 0.12f + 0.43f * (1.f - std::clamp(p.runout, 0.f, 1.f));
+}
+
+float stop_ratio(const SnowpackParams &p)
+{
+  return std::min(2.8f * friction_ratio(p), 0.9f);
+}
 
 // first interior cell of the row j, j in [-1, ny], of an array with a border
 // ring
@@ -109,10 +112,10 @@ int level_iterations(int dim, int base)
 // to be a plateau: a flux that decreases as the drop grows turns the diffusion
 // backwards, which sharpens the surface into steps locked on the grid instead
 // of smoothing it.
-inline float creep_flux(float drop, float s_up, const RelaxParams &rp)
+inline float creep_flux(float drop, float s_up, float mu_h, float creep_k)
 {
-  const float nu = std::min(creep_max, rp.creep_k * s_up * s_up);
-  return std::clamp(nu * std::clamp(drop, -rp.mu_h, rp.mu_h),
+  const float nu = std::min(creep_max, creep_k * s_up * s_up);
+  return std::clamp(nu * std::clamp(drop, -mu_h, mu_h),
                     -creep_limit * s_up,
                     creep_limit * s_up);
 }
@@ -120,17 +123,28 @@ inline float creep_flux(float drop, float s_up, const RelaxParams &rp)
 // First half of a step. For every cell: release of the unstable resting snow,
 // settling of the flowing snow, creep of the surface; writes the new depth and
 // surface, and the flowing depth leaving the cell divided by the sum of its
-// outflow weights (`q`).
-void relax_release(const Array       &surface,
-                   const Array       &s,
-                   const Array       &r,
-                   Array             &surface_next,
-                   Array             &s_next,
-                   Array             &q,
-                   const RelaxParams &rp)
+// outflow weights (`q`). `h` is the cell size and `creep_k` the settling
+// diffusion number per squared depth.
+void relax_release(const Array          &surface,
+                   const Array          &s,
+                   const Array          &r,
+                   Array                &surface_next,
+                   Array                &s_next,
+                   Array                &q,
+                   const SnowpackParams &p,
+                   float                 h,
+                   float                 mu0,
+                   float                 creep_k)
 {
   const int nx = surface.shape.x - 2;
   const int ny = surface.shape.y - 2;
+
+  const float mu_h = mu0 * h; // repose drop across a cell
+  const float inv_mu_h = 1.f / mu_h;
+  const float c0 = snowpack_cohesion_depth(p);
+  const float dep_a = h / settling_length;
+  const float inv_stop = 1.f / stop_ratio(p);
+  const float friction = friction_ratio(p) * mu_h; // drop flowing snow needs
 
 #pragma omp parallel for schedule(static)
   for (int j = 0; j < ny; ++j)
@@ -170,12 +184,13 @@ void relax_release(const Array       &surface,
       // slope of the snow surface relative to the repose slope
       const float gx = std::max(std::max(de, dw), 0.f);
       const float gy = std::max(std::max(dn, ds), 0.f);
-      const float x = std::sqrt(gx * gx + gy * gy) * rp.inv_mu_h;
+      const float x = std::sqrt(gx * gx + gy * gy) * inv_mu_h;
 
-      const float creep = -(creep_flux(de, de < 0.f ? sc[i + 1] : sv, rp) +
-                            creep_flux(dw, dw < 0.f ? sc[i - 1] : sv, rp) +
-                            creep_flux(dn, dn < 0.f ? sp[i] : sv, rp) +
-                            creep_flux(ds, ds < 0.f ? sm[i] : sv, rp));
+      const float creep = -(
+          creep_flux(de, de < 0.f ? sc[i + 1] : sv, mu_h, creep_k) +
+          creep_flux(dw, dw < 0.f ? sc[i - 1] : sv, mu_h, creep_k) +
+          creep_flux(dn, dn < 0.f ? sp[i] : sv, mu_h, creep_k) +
+          creep_flux(ds, ds < 0.f ? sm[i] : sv, mu_h, creep_k));
 
       // release: the surface is steeper than what this depth can hold. What
       // creeps out of the cell is not there to be released.
@@ -183,10 +198,10 @@ void relax_release(const Array       &surface,
 
       if (x > 1.f)
       {
-        const float crit = 1.f + std::sqrt(rp.c0 / (sv + 1e-9f));
-        const float excess = std::max(x - crit, 0.f) * rp.mu_h;
+        const float crit = 1.f + std::sqrt(c0 / (sv + 1e-9f));
+        const float excess = std::max(x - crit, 0.f) * mu_h;
         const float mobile = std::max(sv + std::min(creep, 0.f) -
-                                          snowpack_holding_depth(x, rp.c0),
+                                          snowpack_holding_depth(x, c0),
                                       0.f);
         release = std::min(mobile, entrain * excess);
       }
@@ -217,13 +232,12 @@ void relax_release(const Array       &surface,
       // cell is not raised above the mean of its neighbors by more than the
       // friction drop: a stream cannot build a ridge under itself, it has to
       // spread.
-      const float a = rp.dep_a * std::max(1.f - x * rp.inv_stop, 0.f);
-      const bool  flat = d_low < rp.friction;
+      const float a = dep_a * std::max(1.f - x * inv_stop, 0.f);
+      const bool  flat = d_low < friction;
       const float want = flat ? moving : rv * a / (1.f + a);
       const float d_mean = 0.125f * (de + dw + dn + ds + dne + dnw + dse + dsw);
-      const float room = std::min(flat ? 0.5f * (rp.friction - d_low)
-                                       : rp.friction,
-                                  std::max(0.25f * rp.friction - d_mean, 0.f));
+      const float room = std::min(flat ? 0.5f * (friction - d_low) : friction,
+                                  std::max(0.25f * friction - d_mean, 0.f));
       const float deposit = std::min(want, room);
 
       moving -= deposit;
@@ -322,12 +336,14 @@ void relax_gather(const Array &surface,
 
 // Runs `n_iter` relaxation steps. `surface`, `s` and `r` carry a border ring,
 // the ring of `surface` is set by the caller.
-void relax_steps(Array             &surface,
-                 Array             &s,
-                 Array             &r,
-                 const RelaxParams &rp,
-                 int                n_iter,
-                 bool               outflow)
+void relax_steps(Array                &surface,
+                 Array                &s,
+                 Array                &r,
+                 const SnowpackParams &p,
+                 float                 h,
+                 float                 mu0,
+                 float                 creep_k,
+                 int                   n_iter)
 {
   Array surface_next(surface.shape);
   Array s_next(surface.shape);
@@ -335,86 +351,53 @@ void relax_steps(Array             &surface,
 
   for (int it = 0; it < n_iter; ++it)
   {
-    relax_release(surface, s, r, surface_next, s_next, q, rp);
+    relax_release(surface, s, r, surface_next, s_next, q, p, h, mu0, creep_k);
     relax_gather(surface, surface_next, q, r);
 
     surface.vector.swap(surface_next.vector);
     s.vector.swap(s_next.vector);
-    set_surface_ring(surface, outflow);
+    set_surface_ring(surface, p.outflow_boundaries);
   }
-}
-
-RelaxParams relax_params(float h, float mu0, float c0, float friction_ratio)
-{
-  RelaxParams rp;
-  rp.mu_h = mu0 * h;
-  rp.inv_mu_h = 1.f / rp.mu_h;
-  rp.c0 = c0;
-  rp.dep_a = h / settling_length;
-  rp.inv_stop = 0.f;
-  rp.friction = friction_ratio * rp.mu_h;
-  rp.creep_k = 0.f;
-  return rp;
 }
 
 // Snow still on the move after the last step has a long way to go on the
 // finest grid. It finishes its run on a coarse one, over the surface just
 // computed, and comes back as a smooth deposit (returned on the finest grid).
-Array runout(const std::vector<SnowpackLevel> &levels,
-             const Array                      &surface,
-             const Array                      &flowing,
-             const RelaxParams                &rp_fine,
-             float                             mu0,
-             float                             friction_ratio,
-             bool                              outflow)
+Array runout(const std::vector<Array> &z_pyramid,
+             const Array              &surface,
+             const Array              &flowing,
+             const SnowpackParams     &p,
+             float                     mu0)
 {
-  const int l_run = snowpack_level_fitting(levels, runout_dim);
+  const int        l_run = snowpack_level_fitting(z_pyramid, runout_dim);
+  const glm::ivec2 shape = z_pyramid[l_run].shape;
 
-  Array base = surface;
-  Array flow = flowing;
+  Array base = with_ring(surface.resample_to_shape_mean(shape));
+  Array flow = with_ring(flowing.resample_to_shape_mean(shape));
+  set_surface_ring(base, p.outflow_boundaries);
 
-  for (int k = 0; k < l_run; ++k)
-  {
-    base = snowpack_restrict(base);
-    flow = snowpack_restrict(flow);
-  }
+  Array     settled(base.shape);
+  const int n_run = 2 * std::max(shape.x, shape.y) + 32;
 
-  base = with_ring(base);
-  flow = with_ring(flow);
-  set_surface_ring(base, outflow);
+  // the flowing snow runs on, the coarse surface does not settle
+  relax_steps(base, settled, flow, p, 1.f / float(shape.x), mu0, 0.f, n_run);
 
-  const SnowpackLevel &lr = levels[l_run];
-  Array                settled(base.shape);
+  const Array deposit = without_ring(settled) + without_ring(flow);
 
-  RelaxParams rp = relax_params(lr.h, mu0, rp_fine.c0, friction_ratio);
-  rp.inv_stop = rp_fine.inv_stop;
-
-  const int n_run = 2 * std::max(lr.z.shape.x, lr.z.shape.y) + 32;
-
-  relax_steps(base, settled, flow, rp, n_run, outflow);
-
-  Array deposit = without_ring(settled) + without_ring(flow);
-
-  return snowpack_prolong_to(deposit, levels, l_run, 0);
+  return snowpack_upsample(deposit, z_pyramid, l_run, 0);
 }
 
 } // namespace
 
-void snowpack_relax(const std::vector<SnowpackLevel> &levels,
-                    float                             mu0,
-                    const SnowpackParams             &p,
-                    Array                            &snow,
-                    Array                            &surface)
+void snowpack_relax(const std::vector<Array> &z_pyramid,
+                    const std::vector<Array> &snowfall_pyramid,
+                    float                     mu0,
+                    const SnowpackParams     &p,
+                    Array                    &snow,
+                    Array                    &surface)
 {
-  const int   n_levels = int(levels.size());
+  const int   n_levels = int(z_pyramid.size());
   const float c0 = snowpack_cohesion_depth(p);
-
-  // Flowing snow stops on a surface gentler than the friction slope, which is
-  // the slope of the fans it builds; a long runout is a low friction. It
-  // starts losing snow on ground somewhat steeper than that.
-  const float friction_ratio = 0.12f +
-                               0.43f * (1.f - std::clamp(p.runout, 0.f, 1.f));
-  const float stop_ratio = std::min(2.8f * friction_ratio, 0.9f);
 
   // Settling spreads the snow surface over a length proportional to the snow
   // depth. A relief is buried when it is lower than the snow is deep, and at
@@ -427,19 +410,29 @@ void snowpack_relax(const std::vector<SnowpackLevel> &levels,
 
   for (int l = n_levels - 1; l >= 0; --l)
   {
-    const SnowpackLevel &lv = levels[l];
-    const glm::ivec2     shape = lv.z.shape;
+    const Array     &z = z_pyramid[l];
+    const glm::ivec2 shape = z.shape;
+    const float      h = 1.f / float(shape.x);
 
     // no snow comes in from outside: the rings stay zero
     if (l == n_levels - 1)
     {
-      sr = with_ring(lv.a);
+      sr = with_ring(snowfall_pyramid[l]);
       rr = Array(shape + 2);
     }
     else
     {
       Array sf, rf;
-      snowpack_prolong_state(levels[l + 1], lv, sr, rr, sf, rf, mu0, c0);
+      snowpack_upsample_state(z_pyramid[l + 1],
+                              snowfall_pyramid[l + 1],
+                              z,
+                              snowfall_pyramid[l],
+                              sr,
+                              rr,
+                              sf,
+                              rf,
+                              mu0,
+                              c0);
       sr = std::move(sf);
       rr = std::move(rf);
     }
@@ -449,33 +442,28 @@ void snowpack_relax(const std::vector<SnowpackLevel> &levels,
 #pragma omp parallel for schedule(static)
     for (int j = 0; j < shape.y; ++j)
       for (int i = 0; i < shape.x; ++i)
-        hr(i + 1, j + 1) = lv.z(i, j) + sr(i + 1, j + 1);
+        hr(i + 1, j + 1) = z(i, j) + sr(i + 1, j + 1);
 
     set_surface_ring(hr, p.outflow_boundaries);
 
     const int n_iter = level_iterations(std::max(shape.x, shape.y),
                                         p.iterations);
 
-    RelaxParams rp = relax_params(lv.h, mu0, c0, friction_ratio);
-    rp.inv_stop = 1.f / stop_ratio;
-
     // the steps of a level spread the surface over `settle` snow depths
-    rp.creep_k = settle * settle / (2.f * lv.h * lv.h * float(n_iter));
+    const float creep_k = settle * settle / (2.f * h * h * float(n_iter));
 
-    relax_steps(hr, sr, rr, rp, n_iter, p.outflow_boundaries);
+    relax_steps(hr, sr, rr, p, h, mu0, creep_k, n_iter);
 
     if (l == 0)
     {
       snow = without_ring(sr);
       surface = without_ring(hr);
 
-      const Array deposit = runout(levels,
+      const Array deposit = runout(z_pyramid,
                                    surface,
                                    without_ring(rr),
-                                   rp,
-                                   mu0,
-                                   friction_ratio,
-                                   p.outflow_boundaries);
+                                   p,
+                                   mu0);
       snow += deposit;
       surface += deposit;
     }

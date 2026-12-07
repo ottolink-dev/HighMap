@@ -2,15 +2,17 @@
  * Public License. The full license is in the file LICENSE, distributed with
  * this software. */
 
-/* Transfers between the levels of the snowpack pyramid. A coarse cell covers
- * 2x2 fine cells, the two grids sharing their origin. */
+/* Levels of the snowpack solver and transfers between them. A level is the
+ * mean of the finer one over cells twice as large (box filter) and goes back
+ * to it by bilinear interpolation, both through the resampling methods of
+ * Array: the cells being pixel-centered on the same domain, the two transfers
+ * keep the volume of snow without shifting it. */
 #include <algorithm>
 #include <cmath>
+#include <utility>
 #include <vector>
 
 #include "highmap/array.hpp"
-#include "highmap/boundary.hpp"
-#include "highmap/interpolate/interpolate_array.hpp"
 
 #include "snowpack_solver.hpp"
 
@@ -20,9 +22,10 @@ namespace hmap
 namespace
 {
 
-// downhill gradient magnitude times the cell size (Rouy-Tourin upwinding):
-// monotone, and it sees the cell-to-cell steps a centered difference misses.
-// Cells beyond the border repeat the border.
+// Downhill gradient magnitude times the cell size (Rouy-Tourin upwinding),
+// the slope measure of the relaxation: monotone, and it sees the cell-to-cell
+// steps a centered difference misses. Cells beyond the border repeat the
+// border.
 float downhill_drop(const Array &z, int i, int j)
 {
   const int im = std::max(i - 1, 0);
@@ -38,98 +41,41 @@ float downhill_drop(const Array &z, int i, int j)
 
 } // namespace
 
-int snowpack_level_fitting(const std::vector<SnowpackLevel> &levels, int dim)
+std::vector<Array> snowpack_pyramid(Array array, int n_levels)
 {
-  const int n = int(levels.size());
+  std::vector<Array> pyramid;
+  pyramid.reserve(std::max(n_levels, 1));
+  pyramid.push_back(std::move(array));
+
+  for (int l = 1; l < n_levels; ++l)
+  {
+    const Array &fine = pyramid.back();
+    pyramid.push_back(fine.resample_to_shape_mean((fine.shape + 1) / 2));
+  }
+
+  return pyramid;
+}
+
+int snowpack_level_fitting(const std::vector<Array> &pyramid, int dim)
+{
+  const int n = int(pyramid.size());
   int       l = 0;
 
-  while (l < n - 1 && std::max(levels[l].z.shape.x, levels[l].z.shape.y) > dim)
+  while (l < n - 1 && std::max(pyramid[l].shape.x, pyramid[l].shape.y) > dim)
     ++l;
 
   return l;
 }
 
-Array snowpack_restrict(const Array &array)
-{
-  const glm::ivec2 sf = array.shape;
-  const glm::ivec2 sc = {(sf.x + 1) / 2, (sf.y + 1) / 2};
-  Array            coarse(sc);
-
-#pragma omp parallel for schedule(static)
-  for (int j = 0; j < sc.y; ++j)
-  {
-    const int j0 = 2 * j;
-    const int j1 = std::min(2 * j + 1, sf.y - 1);
-
-    for (int i = 0; i < sc.x; ++i)
-    {
-      const int i0 = 2 * i;
-      const int i1 = std::min(2 * i + 1, sf.x - 1);
-
-      coarse(i, j) = 0.25f * (array(i0, j0) + array(i1, j0) + array(i0, j1) +
-                              array(i1, j1));
-    }
-  }
-
-  return coarse;
-}
-
-Array snowpack_prolong_ring(const Array &coarse_ring,
-                            glm::ivec2   shape,
-                            int          ratio)
-{
-  // The coarse level with a border ring repeating its border cells, so that
-  // the interpolation never leaves the samples.
-  Array padded = coarse_ring;
-  fill_borders(padded);
-
-  // Sample positions in the unit of the domain along each axis: the fine cell
-  // k is centered on (k + 1/2) / n and the coarse cell m of the padded array
-  // (border ring included) on (m - 1/2) ratio / n. The interpolation places
-  // the k-th sample of an array at u_min + k (u_max - u_min) / n when it is
-  // not pixel-centered.
-  const glm::vec2 nf = glm::vec2(shape);
-  const glm::vec2 np = glm::vec2(padded.shape);
-  const float     r = float(ratio);
-
-  const UvRect uv_coarse = {-0.5f * r / nf.x,
-                            (np.x - 0.5f) * r / nf.x,
-                            -0.5f * r / nf.y,
-                            (np.y - 0.5f) * r / nf.y};
-  const UvRect uv_fine = {0.5f / nf.x,
-                          1.f + 0.5f / nf.x,
-                          0.5f / nf.y,
-                          1.f + 0.5f / nf.y};
-
-  Array fine(shape);
-  interpolate_array_bilinear(padded,
-                             fine,
-                             uv_coarse,
-                             uv_fine,
-                             false, // endpoint
-                             false  // pixel_centered
-  );
-
-  return fine;
-}
-
-Array snowpack_prolong(const Array &coarse, glm::ivec2 shape, int ratio)
-{
-  return snowpack_prolong_ring(
-      generate_buffered_array(coarse, {1, 1, 1, 1}, true),
-      shape,
-      ratio);
-}
-
-Array snowpack_prolong_to(const Array                      &array,
-                          const std::vector<SnowpackLevel> &levels,
-                          int                               from,
-                          int                               to)
+Array snowpack_upsample(const Array              &array,
+                        const std::vector<Array> &pyramid,
+                        int                       from,
+                        int                       to)
 {
   Array out = array;
 
   for (int l = from - 1; l >= to; --l)
-    out = snowpack_prolong(out, levels[l].z.shape);
+    out = out.resample_to_shape_bilinear(pyramid[l].shape);
 
   return out;
 }
@@ -139,49 +85,51 @@ Array snowpack_prolong_to(const Array                      &array,
 // small cliffs: the snow input of the fine level is therefore put back where
 // the fine terrain can hold it, and the coarse solution only contributes what
 // it moved (deposits, thinning near the edges).
-void snowpack_prolong_state(const SnowpackLevel &coarse,
-                            const SnowpackLevel &fine,
-                            const Array         &s_coarse,
-                            const Array         &r_coarse,
-                            Array               &s_fine,
-                            Array               &r_fine,
-                            float                mu0,
-                            float                c0)
+void snowpack_upsample_state(const Array &z_coarse,
+                             const Array &snowfall_coarse,
+                             const Array &z_fine,
+                             const Array &snowfall_fine,
+                             const Array &s_coarse,
+                             const Array &r_coarse,
+                             Array       &s_fine,
+                             Array       &r_fine,
+                             float        mu0,
+                             float        c0)
 {
-  const glm::ivec2 sc = coarse.z.shape;
-  const glm::ivec2 sf = fine.z.shape;
+  const glm::ivec2 sc = z_coarse.shape;
+  const glm::ivec2 sf = z_fine.shape;
 
-  // with a border ring, for the interpolation
-  Array shed(sc + 2);  // loss explained by the steepness of the coarse cell
-  Array moved(sc + 2); // everything else: deposits minus other losses
+  Array shed(sc);  // loss explained by the steepness of the coarse cell
+  Array moved(sc); // everything else: deposits minus other losses
 
   {
-    const float inv_mu_h = 1.f / (mu0 * coarse.h);
+    const float inv_mu_h = float(sc.x) / mu0;
 
 #pragma omp parallel for schedule(static)
     for (int j = 0; j < sc.y; ++j)
       for (int i = 0; i < sc.x; ++i)
       {
-        const float x = downhill_drop(coarse.z, i, j) * inv_mu_h;
-        const float a = coarse.a(i, j);
+        const float x = downhill_drop(z_coarse, i, j) * inv_mu_h;
+        const float a = snowfall_coarse(i, j);
         const float s = s_coarse(i + 1, j + 1);
         const float loss = std::max(a - s, 0.f);
         const float steep = std::max(a - snowpack_holding_depth(x, c0), 0.f);
 
-        shed(i + 1, j + 1) = std::min(loss, steep);
-        moved(i + 1, j + 1) = (s - a) + shed(i + 1, j + 1);
+        shed(i, j) = std::min(loss, steep);
+        moved(i, j) = (s - a) + shed(i, j);
       }
   }
 
-  const Array shed_f = snowpack_prolong_ring(shed, sf);
-  const Array moved_f = snowpack_prolong_ring(moved, sf);
-  const Array r_f = snowpack_prolong_ring(r_coarse, sf);
+  const Array shed_f = shed.resample_to_shape_bilinear(sf);
+  const Array moved_f = moved.resample_to_shape_bilinear(sf);
+  const Array r_f = r_coarse.extract_slice(1, sc.x + 1, 1, sc.y + 1)
+                        .resample_to_shape_bilinear(sf);
 
   s_fine = Array(sf + 2);
   r_fine = Array(sf + 2);
 
-  const float inv_mu_h = 1.f / (mu0 * fine.h);
-  const float ledge_depth = mu0 * fine.h;
+  const float mu_h = mu0 / float(sf.x);
+  const float inv_mu_h = 1.f / mu_h;
 
   // The snow put back on the ledges was carried away by the coarse level and
   // sits in its deposits: these are scaled down by as much, so that the
@@ -199,11 +147,11 @@ void snowpack_prolong_state(const SnowpackLevel &coarse,
     {
       // what the coarse cell kept, plus what a ledge of the size of a fine
       // cell can carry at the repose slope if this cell is one
-      const float x = downhill_drop(fine.z, i, j) * inv_mu_h;
-      const float a = fine.a(i, j);
+      const float x = downhill_drop(z_fine, i, j) * inv_mu_h;
+      const float a = snowfall_fine(i, j);
       const float kept_coarse = a - shed_f(i, j);
       const float ledge = std::min(std::min(a, snowpack_holding_depth(x, c0)),
-                                   kept_coarse + ledge_depth);
+                                   kept_coarse + mu_h);
       const float kept = std::max(ledge, kept_coarse);
 
       s_fine(i + 1, j + 1) = kept;

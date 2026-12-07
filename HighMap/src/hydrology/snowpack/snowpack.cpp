@@ -30,14 +30,21 @@
  *   below the snowline: a linear lapse with altitude, shifted by insolation
  *   and cast shadows.
  *
- * Files: snowpack_levels.cpp (transfers between levels), snowpack_wind.cpp,
- * snowpack_relaxation.cpp (avalanches and settling), snowpack_melt.cpp and
- * snowpack_colorize.cpp (color view). */
+ * The levels are resolution pyramids of Arrays: every level is the mean of
+ * the finer one over cells twice as large and goes back to it by bilinear
+ * interpolation (Array::resample_to_shape_mean, resample_to_shape_bilinear),
+ * which keeps the volume of snow.
+ *
+ * Files: snowpack_levels.cpp (pyramids and transfers between levels),
+ * snowpack_wind.cpp, snowpack_relaxation.cpp (avalanches and settling),
+ * snowpack_melt.cpp and snowpack_colorize.cpp (color view). */
 #include <algorithm>
 #include <cmath>
+#include <utility>
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/functions/functions.hpp"
 #include "highmap/gradient.hpp"
 #include "highmap/hydrology/hydrology.hpp"
 #include "highmap/internal/validation.hpp"
@@ -93,16 +100,16 @@ SnowpackParams apply_density(const SnowpackParams &params)
 // ground that keeps its snow, and the low ground that melts out would only
 // dilute the statistics. Falls back to the whole grid when too few cells
 // qualify.
-float slope_quantile(const SnowpackLevel &level, float quantile, float z_floor)
+float slope_quantile(const Array &z, float quantile, float z_floor)
 {
-  const Array slope = gradient_norm(level.z) / level.h;
+  const Array slope = gradient_norm(z) * float(z.shape.x);
 
   // cells left out are set to zero, which the percentile ignores
   Array  kept(slope.shape);
   size_t n_kept = 0;
 
   for (int k = 0; k < slope.size(); ++k)
-    if (level.z.vector[k] >= z_floor)
+    if (z.vector[k] >= z_floor)
     {
       kept.vector[k] = std::max(slope.vector[k], FLT_MIN);
       ++n_kept;
@@ -116,30 +123,27 @@ float slope_quantile(const SnowpackLevel &level, float quantile, float z_floor)
   return kept.range_percentile(q, q, 4096, true).x;
 }
 
-std::vector<SnowpackLevel> build_terrain_pyramid(const Array &z)
+// Number of levels of the pyramids: halving the shape until its largest
+// dimension fits in `coarsest_dim`, while the smallest stays usable.
+int level_count(glm::ivec2 shape)
 {
-  std::vector<SnowpackLevel> levels(1);
-  levels[0].z = z;
-  levels[0].h = 1.f / float(z.shape.x);
+  int n = 1;
 
-  while (std::max(levels.back().z.shape.x, levels.back().z.shape.y) >
-             coarsest_dim &&
-         std::min(levels.back().z.shape.x, levels.back().z.shape.y) >= 16)
+  while (std::max(shape.x, shape.y) > coarsest_dim &&
+         std::min(shape.x, shape.y) >= 16)
   {
-    SnowpackLevel lc;
-    lc.z = snowpack_restrict(levels.back().z);
-    lc.h = 2.f * levels.back().h;
-    levels.push_back(std::move(lc));
+    shape = (shape + 1) / 2;
+    ++n;
   }
 
-  return levels;
+  return n;
 }
 
-float compute_repose_slope(const std::vector<SnowpackLevel> &levels,
-                           const SnowpackParams             &p,
-                           float                             raw_repose_slope,
-                           glm::vec2                         zrange,
-                           bool                              has_melting_map)
+float compute_repose_slope(const std::vector<Array> &z_pyramid,
+                           const SnowpackParams     &p,
+                           float                     raw_repose_slope,
+                           glm::vec2                 zrange,
+                           bool                      has_melting_map)
 {
   float mu0 = p.repose_slope;
 
@@ -155,7 +159,7 @@ float compute_repose_slope(const std::vector<SnowpackLevel> &levels,
     // lies, and how many times the repose slope a slope must be to hold so
     // little snow that the rock shows
     const float bare_slope = slope_quantile(
-        levels[snowpack_level_fitting(levels, stats_dim)],
+        z_pyramid[snowpack_level_fitting(z_pyramid, stats_dim)],
         1.f - p.rock_exposure,
         z_floor);
     const float x_bare = 1.f + std::sqrt(snowpack_cohesion_depth(p) /
@@ -170,31 +174,25 @@ float compute_repose_slope(const std::vector<SnowpackLevel> &levels,
   return std::max(mu0, 1e-3f);
 }
 
-void restrict_input_pyramid(std::vector<SnowpackLevel> &levels)
+// Snowfall on the finest level, increasing with altitude.
+Array compute_snowfall(const std::vector<Array> &z_pyramid,
+                       const SnowpackParams     &p,
+                       glm::vec2                 zrange,
+                       const Array              *p_depth_map)
 {
-  for (size_t l = 1; l < levels.size(); ++l)
-    levels[l].a = snowpack_restrict(levels[l - 1].a);
-}
-
-void compute_snowfall(std::vector<SnowpackLevel> &levels,
-                      const SnowpackParams       &p,
-                      glm::vec2                   zrange,
-                      const Array                *p_depth_map)
-{
-  const Array     &z = levels[0].z;
+  const Array     &z = z_pyramid[0];
   const glm::ivec2 shape = z.shape;
   const float      inv_range = zrange.y - zrange.x > 1e-9f
                                    ? 1.f / (zrange.y - zrange.x)
                                    : 0.f;
   const float      variability = std::clamp(p.variability, 0.f, 1.f);
 
-  Array &a = levels[0].a;
-  a = Array(shape);
+  Array snowfall(shape);
 
   // smooth: computed on the meso level and interpolated
-  const int   l_noise = snowpack_level_fitting(levels, meso_dim);
+  const int   l_noise = snowpack_level_fitting(z_pyramid, meso_dim);
   const Array noise = variability > 0.f
-                          ? snowpack_noise(levels, l_noise, 3.f, 2, p.seed)
+                          ? snowpack_noise(z_pyramid, l_noise, 3.f, 2, p.seed)
                           : Array();
 
 #pragma omp parallel for schedule(static)
@@ -209,34 +207,37 @@ void compute_snowfall(std::vector<SnowpackLevel> &levels,
       if (variability > 0.f) v *= 1.f + 0.25f * variability * noise(i, j);
       if (p_depth_map) v *= std::max((*p_depth_map)(i, j), 0.f);
 
-      a(i, j) = v;
+      snowfall(i, j) = v;
     }
 
-  restrict_input_pyramid(levels);
+  return snowfall;
 }
 
-void apply_wind_drift(std::vector<SnowpackLevel> &levels,
-                      int                         l_meso,
-                      float                       mu0,
-                      const SnowpackParams       &p,
-                      Array                      *p_wind)
+// Wind drift of the snowfall, solved on the meso level and interpolated.
+void apply_wind_drift(const std::vector<Array> &z_pyramid,
+                      int                       l_meso,
+                      float                     mu0,
+                      const SnowpackParams     &p,
+                      Array                    &snowfall,
+                      Array                    *p_wind)
 {
-  const Array delta = snowpack_prolong_to(snowpack_wind(levels[l_meso], mu0, p),
-                                          levels,
-                                          l_meso,
-                                          0);
-
-  Array &a = levels[0].a;
+  const Array &z_meso = z_pyramid[l_meso];
+  const Array  delta = snowpack_upsample(
+      snowpack_wind(z_meso,
+                    snowfall.resample_to_shape_mean(z_meso.shape),
+                    mu0,
+                    p),
+      z_pyramid,
+      l_meso,
+      0);
 
 #pragma omp parallel for schedule(static)
-  for (int k = 0; k < a.size(); ++k)
+  for (int k = 0; k < snowfall.size(); ++k)
   {
-    const float v = std::max(a.vector[k] + delta.vector[k], 0.f);
-    if (p_wind) p_wind->vector[k] = v - a.vector[k];
-    a.vector[k] = v;
+    const float v = std::max(snowfall.vector[k] + delta.vector[k], 0.f);
+    if (p_wind) p_wind->vector[k] = v - snowfall.vector[k];
+    snowfall.vector[k] = v;
   }
-
-  restrict_input_pyramid(levels);
 }
 
 } // namespace
@@ -249,28 +250,27 @@ float snowpack_cohesion_depth(const SnowpackParams &p)
 
 // The fbm of Perlin noise has a standard deviation of about 0.2 with these
 // settings, brought to about 0.3 like the irregularity fields of the model
-Array snowpack_noise(const std::vector<SnowpackLevel> &levels,
-                     int                               level,
-                     float                             kw,
-                     int                               octaves,
-                     uint32_t                          seed)
+Array snowpack_noise(const std::vector<Array> &pyramid,
+                     int                       level,
+                     float                     kw,
+                     int                       octaves,
+                     uint32_t                  seed)
 {
   const FbmFunction<PerlinFunction> fbm(PerlinFunction({kw, kw}, seed),
                                         octaves,
                                         0.f, // weight
                                         0.5f,
                                         2.f);
-  const SnowpackLevel              &lv = levels[level];
-  Array                             noise(lv.z.shape);
+  const glm::ivec2                  shape = pyramid[level].shape;
+  const float                       h = 1.f / float(shape.x);
+  Array                             noise(shape);
 
 #pragma omp parallel for schedule(static)
-  for (int j = 0; j < noise.shape.y; ++j)
-    for (int i = 0; i < noise.shape.x; ++i)
-      noise(i, j) = 1.4f *
-                    fbm((float(i) + 0.5f) * lv.h, (float(j) + 0.5f) * lv.h);
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      noise(i, j) = 1.4f * fbm((float(i) + 0.5f) * h, (float(j) + 0.5f) * h);
 
-  if (level == 0) return noise;
-  return snowpack_prolong(noise, levels[0].z.shape, 1 << level);
+  return snowpack_upsample(noise, pyramid, level, 0);
 }
 
 Array snowpack(const Array          &z,
@@ -302,15 +302,16 @@ Array snowpack(const Array          &z,
 
   // --- Terrain pyramid and repose slope
 
-  std::vector<SnowpackLevel> levels = build_terrain_pyramid(z);
+  const int                n_levels = level_count(shape);
+  const std::vector<Array> z_pyramid = snowpack_pyramid(z, n_levels);
 
   // The elevation range the snowline refers to is that of a coarse level: the
   // extremes of the input itself hang on single cells, and move with the
   // resolution the terrain is computed at.
-  const glm::vec2 zrange = levels[snowpack_level_fitting(levels, range_dim)]
-                               .z.range();
+  const glm::vec2 zrange =
+      z_pyramid[snowpack_level_fitting(z_pyramid, range_dim)].range();
 
-  const float mu0 = compute_repose_slope(levels,
+  const float mu0 = compute_repose_slope(z_pyramid,
                                          p,
                                          params.repose_slope,
                                          zrange,
@@ -319,33 +320,30 @@ Array snowpack(const Array          &z,
 
   // --- Snowfall and wind
 
-  compute_snowfall(levels, p, zrange, p_depth_map);
+  Array snowfall = compute_snowfall(z_pyramid, p, zrange, p_depth_map);
 
-  const int l_meso = snowpack_level_fitting(levels, meso_dim);
+  const int l_meso = snowpack_level_fitting(z_pyramid, meso_dim);
 
-  if (p.wind_strength > 0.f) apply_wind_drift(levels, l_meso, mu0, p, p_wind);
+  if (p.wind_strength > 0.f)
+    apply_wind_drift(z_pyramid, l_meso, mu0, p, snowfall, p_wind);
 
   // --- Gravity and settling
 
   Array surface;
-  snowpack_relax(levels, mu0, p, snow, surface);
 
-  if (p_avalanche)
   {
-    const Array &a = levels[0].a;
+    const std::vector<Array> snowfall_pyramid = snowpack_pyramid(
+        std::move(snowfall),
+        n_levels);
 
-#pragma omp parallel for schedule(static)
-    for (int k = 0; k < a.size(); ++k)
-      p_avalanche->vector[k] = snow.vector[k] - a.vector[k];
+    snowpack_relax(z_pyramid, snowfall_pyramid, mu0, p, snow, surface);
+
+    if (p_avalanche) *p_avalanche = snow - snowfall_pyramid[0];
   }
-
-  // the snow inputs are not needed anymore
-  for (auto &level : levels)
-    level.a = Array();
 
   // --- Melt
 
-  snowpack_melt(levels,
+  snowpack_melt(z_pyramid,
                 l_meso,
                 surface,
                 mu0,
