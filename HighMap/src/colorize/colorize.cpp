@@ -221,15 +221,22 @@ Texture colorize(const Array                  &array,
     cc_b.push_back(col[2]);
   }
 
-  // checks the colormap here: an exception cannot leave the parallel region
-  // below, where every thread builds its own interpolators (they carry an
-  // accelerator)
+  try
   {
     const Interpolator1D check(cpos, cc_r, hmap::InterpolationMethod1D::LINEAR);
+  }
+  catch (const std::exception &e)
+  {
+    hmap::log::error("colorize: {}", e.what());
+    return Texture();
   }
 
   Texture out(array.shape, 3);
 
+  // Interpolator1D owns a non-copyable gsl_interp_accel that is mutated on
+  // lookup, so each thread must construct its own instances; the try/catch
+  // above validates the colormap before entering the parallel region because
+  // exceptions cannot leave an OpenMP region.
 #pragma omp parallel
   {
     const Interpolator1D itp_r(cpos, cc_r, hmap::InterpolationMethod1D::LINEAR);
@@ -600,6 +607,10 @@ Texture colorize_lic(const Array  &u,
   Array lic(u.shape);
   Array speed(u.shape);
 
+  // Interpolator1D owns a non-copyable gsl_interp_accel that is mutated on
+  // lookup, so each thread must construct its own instances; the try/catch
+  // above validates the colormap before entering the parallel region because
+  // exceptions cannot leave an OpenMP region.
 #pragma omp parallel for schedule(static)
   for (int j = 0; j < ny; ++j)
   {
