@@ -549,8 +549,8 @@
 <codeline lineno="538"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>z_ptp<sp/>=<sp/>z_max<sp/>-<sp/>z_min;</highlight></codeline>
 <codeline lineno="539"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(z_ptp<sp/>&gt;<sp/>0.f)</highlight></codeline>
 <codeline lineno="540"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="541"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>k_smooth<sp/>=<sp/>0.5f<sp/>*<sp/>z_ptp;</highlight></codeline>
-<codeline lineno="542"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1a55574a9d91e2e7e20de954956402ba1b" kindref="member">clamp_smooth</ref>(z_reconstructed,<sp/>z_min,<sp/>z_max,<sp/>k_smooth);</highlight></codeline>
+<codeline lineno="541"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>k_smooth<sp/>=<sp/>0.1f<sp/>*<sp/>z_ptp;</highlight></codeline>
+<codeline lineno="542"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1a55574a9d91e2e7e20de954956402ba1b" kindref="member">clamp_smooth</ref>(z_reconstructed,<sp/>z_min<sp/>-<sp/>k_smooth,<sp/>z_max<sp/>+<sp/>k_smooth,<sp/>k_smooth);</highlight></codeline>
 <codeline lineno="543"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
 <codeline lineno="544"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="545"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
