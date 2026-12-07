@@ -128,19 +128,24 @@ Array moisture(const Array &t,
 namespace hmap::gpu
 {
 
-Array moisture(const Array &z,
-               const Array &t,
-               float        angle,
-               float        speed,
-               float        sat_scale,
-               float        evap_rate,
-               float        precip_rate,
-               int          n_iter,
-               float        dt,
-               const Array *p_water_mask,
-               float        uplift_scale,
-               Array       *p_precip)
+Array moisture(const Array   &z,
+               const Array   &t,
+               float          angle,
+               float          speed,
+               float          sat_scale,
+               float          evap_rate,
+               float          precip_rate,
+               int            n_iter,
+               float          dt,
+               const Array   *p_water_mask,
+               float          uplift_scale,
+               Array         *p_precip,
+               const UvTile  &region,
+               ICommunicator &comm)
 {
+  (void)region;
+  (void)comm;
+
   Array u;
   Array v;
   Array w;
