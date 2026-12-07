@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/array/execution.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/math/core.hpp"
 #include "highmap/operator.hpp"
@@ -19,6 +20,130 @@
 
 namespace hmap
 {
+
+namespace
+{
+
+// A patch of get_random_patch kept as a map to the cells of its source array
+// instead of a copy: the cell (i, j) of the patch is the cell (i0 + ai i + bi
+// j, j0 + aj i + bj j) of the array
+struct PatchMap
+{
+  int i0 = 0, ai = 1, bi = 0;
+  int j0 = 0, aj = 0, bj = 1;
+
+  // the patch P becomes P'(i, j) = P(u0 + ui i + uj j, v0 + vi i + vj j)
+  void compose(int u0, int ui, int uj, int v0, int vi, int vj)
+  {
+    const PatchMap m = *this;
+
+    this->i0 = m.i0 + m.ai * u0 + m.bi * v0;
+    this->ai = m.ai * ui + m.bi * vi;
+    this->bi = m.ai * uj + m.bi * vj;
+    this->j0 = m.j0 + m.aj * u0 + m.bj * v0;
+    this->aj = m.aj * ui + m.bj * vi;
+    this->bj = m.aj * uj + m.bj * vj;
+  }
+
+  float operator()(const Array &array, int i, int j) const
+  {
+    return array(this->i0 + this->ai * i + this->bi * j,
+                 this->j0 + this->aj * i + this->bj * j);
+  }
+};
+
+// get_random_patch without the copies: the same random draws in the same
+// order and the same transformations
+PatchMap draw_random_patch(const Array  &array,
+                           glm::ivec2    patch_shape,
+                           std::mt19937 &gen,
+                           bool          patch_flip,
+                           bool          patch_rotate,
+                           bool          patch_transpose)
+{
+  int pw = std::min(patch_shape.x, array.shape.x);
+  int ph = std::min(patch_shape.y, array.shape.y);
+
+  std::uniform_int_distribution<int> dis_i(0, std::max(0, array.shape.x - pw));
+  std::uniform_int_distribution<int> dis_j(0, std::max(0, array.shape.y - ph));
+  std::uniform_int_distribution<int> dis_rot(0, 3);
+  std::bernoulli_distribution        dis_bool(0.5);
+
+  PatchMap m;
+  m.i0 = dis_i(gen);
+  m.j0 = dis_j(gen);
+
+  bool do_flip = patch_flip && dis_bool(gen);
+  int  rot_steps = patch_rotate ? dis_rot(gen) : 0;
+
+  // drawn but not applied, as in helper_flip_rot_transpose (transpose
+  // returns a new array there)
+  if (patch_transpose) (void)dis_bool(gen);
+
+  // flip_lr, then for a square patch rot90 (transpose then flip_ud), rot180
+  // (flip_lr then flip_ud) or rot270 (transpose then flip_lr)
+  if (do_flip) m.compose(pw - 1, -1, 0, 0, 0, 1);
+
+  if (pw == ph)
+  {
+    if (rot_steps == 1)
+      m.compose(pw - 1, 0, -1, 0, 1, 0);
+    else if (rot_steps == 2)
+      m.compose(pw - 1, -1, 0, pw - 1, 0, -1);
+    else if (rot_steps == 3)
+      m.compose(0, 0, 1, pw - 1, -1, 0);
+  }
+
+  return m;
+}
+
+// patch written to the columns i1 to i1 + patch_shape.x - 1 of the strip, its
+// first columns blended with the strip using the mask when there is one
+void write_patch(Array          &strip,
+                 const Array    &src,
+                 const PatchMap &patch,
+                 int             i1,
+                 glm::ivec2      patch_shape,
+                 const Array    *p_mask)
+{
+  const int  noverlap = p_mask ? p_mask->shape.x : 0;
+  const bool use_threads = transform_use_threads((std::ptrdiff_t)patch_shape.x *
+                                                 patch_shape.y);
+
+#pragma omp parallel for if (use_threads)
+  for (int j = 0; j < patch_shape.y; j++)
+  {
+    for (int i = 0; i < noverlap; i++)
+    {
+      float &v = strip(i1 + i, j);
+      v = lerp(v, patch(src, i, j), (*p_mask)(i, j));
+    }
+
+    for (int i = noverlap; i < patch_shape.x; i++)
+      strip(i1 + i, j) = patch(src, i, j);
+  }
+}
+
+// strip written to the rows j1 to j1 + strip.shape.y - 1 of the output, its
+// first rows blended with the output using the mask when there is one
+void write_strip(Array       &output,
+                 const Array &strip,
+                 int          j1,
+                 const Array *p_row_mask)
+{
+  const int  noverlap = p_row_mask ? p_row_mask->shape.y : 0;
+  const bool use_threads = transform_use_threads(strip.size());
+
+#pragma omp parallel for if (use_threads)
+  for (int j = 0; j < strip.shape.y; j++)
+    for (int i = 0; i < strip.shape.x; i++)
+      output(i, j1 + j) = j < noverlap ? lerp(output(i, j1 + j),
+                                              strip(i, j),
+                                              (*p_row_mask)(i, j))
+                                       : strip(i, j);
+}
+
+} // namespace
 
 Array quilting(const std::vector<const Array *> &p_arrays,
                glm::ivec2                        patch_base_shape,
@@ -106,37 +231,35 @@ Array quilting(const std::vector<const Array *> &p_arrays,
       int array_idx = dis_a(gen);
       if (!secondary_arrays.empty()) patch_generators.push_back(gen);
 
-      Array patch = get_random_patch(*p_arrays[array_idx],
-                                     patch_shape,
-                                     gen,
-                                     patch_flip,
-                                     patch_rotate,
-                                     patch_transpose);
+      const Array   &src = *p_arrays[array_idx];
+      const PatchMap patch = draw_random_patch(src,
+                                               patch_shape,
+                                               gen,
+                                               patch_flip,
+                                               patch_rotate,
+                                               patch_transpose);
 
       if (it > 0 && noverlap.x > 0)
       {
         Array error = Array(glm::ivec2(noverlap.x, patch_shape.y));
         for (int j = 0; j < patch_shape.y; j++)
           for (int i = 0; i < noverlap.x; i++)
-            error(i, j) = std::abs(array_strip(i1 + i, j) - patch(i, j));
+            error(i, j) = std::abs(array_strip(i1 + i, j) - patch(src, i, j));
 
         std::vector<int> cut_path_i;
         find_vertical_cut_path(error, cut_path_i);
         Array mask = generate_mask(error.shape, cut_path_i, ir);
 
-        for (int j = 0; j < patch_shape.y; j++)
-          for (int i = 0; i < noverlap.x; i++)
-            patch(i, j) = lerp(array_strip(i1 + i, j), patch(i, j), mask(i, j));
+        write_patch(array_strip, src, patch, i1, patch_shape, &mask);
 
         if (!secondary_arrays.empty()) patch_masks[it] = std::move(mask);
       }
-
-      for (int j = 0; j < patch_shape.y; j++)
-        for (int i = 0; i < patch_shape.x; i++)
-          array_strip(i1 + i, j) = patch(i, j);
+      else
+        write_patch(array_strip, src, patch, i1, patch_shape, nullptr);
     }
 
-    Array row_mask;
+    Array        row_mask;
+    const Array *p_row_mask = nullptr;
     // patch the horizontal stripes
     if (jt > 0 && noverlap.y > 0)
     {
@@ -155,70 +278,38 @@ Array quilting(const std::vector<const Array *> &p_arrays,
                                      cut_path_i,
                                      (int)(noverlap.y * filter_width_ratio));
         row_mask = transpose(mask_t);
-      }
-
-      // primary array
-      for (int i = 0; i < shape_output.x; i++)
-      {
-        for (int j = 0; j < noverlap.y; j++)
-          array_out(i, j1 + j) = lerp(array_out(i, j1 + j),
-                                      array_strip(i, j),
-                                      row_mask(i, j));
-
-        for (int j = noverlap.y; j < patch_shape.y; j++)
-          array_out(i, j1 + j) = array_strip(i, j);
+        p_row_mask = &row_mask;
       }
     }
-    else
-    {
-      // primary array
-      for (int j = 0; j < patch_shape.y; j++)
-        for (int i = 0; i < array_out.shape.x; i++)
-          array_out(i, j1 + j) = array_strip(i, j);
-    }
+
+    // primary array
+    write_strip(array_out, array_strip, j1, p_row_mask);
 
     for (size_t k = 0; k < secondary_arrays_output.size(); k++)
     {
-      Array strip(array_strip.shape);
+      const Array &src = *secondary_arrays[k];
+      Array        strip(array_strip.shape);
+
       for (int it = 0; it < tiling.x; it++)
       {
-        int          i1 = it * patch_base_shape.x;
-        std::mt19937 patch_gen = patch_generators[it];
-        Array        patch = get_random_patch(*secondary_arrays[k],
-                                       patch_shape,
-                                       patch_gen,
-                                       patch_flip,
-                                       patch_rotate,
-                                       patch_transpose);
-        if (it > 0 && noverlap.x > 0)
-          for (int j = 0; j < patch_shape.y; j++)
-            for (int i = 0; i < noverlap.x; i++)
-              patch(i, j) = lerp(strip(i1 + i, j),
-                                 patch(i, j),
-                                 patch_masks[it](i, j));
+        int            i1 = it * patch_base_shape.x;
+        std::mt19937   patch_gen = patch_generators[it];
+        const PatchMap patch = draw_random_patch(src,
+                                                 patch_shape,
+                                                 patch_gen,
+                                                 patch_flip,
+                                                 patch_rotate,
+                                                 patch_transpose);
 
-        for (int j = 0; j < patch_shape.y; j++)
-          for (int i = 0; i < patch_shape.x; i++)
-            strip(i1 + i, j) = patch(i, j);
+        write_patch(strip,
+                    src,
+                    patch,
+                    i1,
+                    patch_shape,
+                    (it > 0 && noverlap.x > 0) ? &patch_masks[it] : nullptr);
       }
 
-      Array &output = secondary_arrays_output[k];
-      if (jt > 0 && noverlap.y > 0)
-      {
-        for (int i = 0; i < shape_output.x; i++)
-        {
-          for (int j = 0; j < noverlap.y; j++)
-            output(i, j1 + j) = lerp(output(i, j1 + j),
-                                     strip(i, j),
-                                     row_mask(i, j));
-          for (int j = noverlap.y; j < patch_shape.y; j++)
-            output(i, j1 + j) = strip(i, j);
-        }
-      }
-      else
-        for (int j = 0; j < patch_shape.y; j++)
-          for (int i = 0; i < shape_output.x; i++)
-            output(i, j1 + j) = strip(i, j);
+      write_strip(secondary_arrays_output[k], strip, j1, p_row_mask);
     }
   }
 
