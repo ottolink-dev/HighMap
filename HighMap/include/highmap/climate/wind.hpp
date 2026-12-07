@@ -12,6 +12,8 @@
 #pragma once
 
 #include "highmap/array.hpp"
+#include "highmap/spatial/uv_tile.hpp"
+#include "highmap/virtual_array/communicator.hpp"
 
 namespace hmap::gpu
 {
@@ -42,22 +44,26 @@ namespace hmap::gpu
  * @param  p_u         [out] Optional surface (k = 0) x-velocity.
  * @param  p_v         [out] Optional surface (k = 0) y-velocity.
  * @param  p_w         [out] Optional near-surface vertical uplift velocity.
+ * @param  region      Normalized UV-domain tile descriptor.
+ * @param  comm        Communicator for collective tile operations.
  * @return             Array Surface wind speed magnitude \f$\|\mathbf{u}\|\f$.
  *
  * **Example**
  * @include ex_wind_simulation_3d.cpp
  */
-Array wind_simulation_3d(const Array &z,
-                         float        angle = 0.f,
-                         float        speed = 1.f,
-                         int          nz = 6,
-                         float        layer_depth = 0.5f,
-                         float        stability = 0.3f,
-                         float        blocking = 0.5f,
-                         int          v_cycles = 3,
-                         const Array *p_roughness = nullptr,
-                         Array       *p_u = nullptr,
-                         Array       *p_v = nullptr,
-                         Array       *p_w = nullptr);
+Array wind_simulation_3d(const Array   &z,
+                         float          angle = 0.f,
+                         float          speed = 1.f,
+                         int            nz = 6,
+                         float          layer_depth = 0.5f,
+                         float          stability = 0.3f,
+                         float          blocking = 0.5f,
+                         int            v_cycles = 3,
+                         const Array   *p_roughness = nullptr,
+                         Array         *p_u = nullptr,
+                         Array         *p_v = nullptr,
+                         Array         *p_w = nullptr,
+                         const UvTile  &region = UvTile::unit(),
+                         ICommunicator &comm = SingleArrayComm::instance());
 
 } // namespace hmap::gpu

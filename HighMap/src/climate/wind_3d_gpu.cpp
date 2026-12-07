@@ -38,19 +38,24 @@ struct Mg3DLevel
 
 } // namespace
 
-Array wind_simulation_3d(const Array &z,
-                         float        angle,
-                         float        speed,
-                         int          nz,
-                         float        layer_depth,
-                         float        stability,
-                         float        blocking,
-                         int          v_cycles,
-                         const Array *p_roughness,
-                         Array       *p_u,
-                         Array       *p_v,
-                         Array       *p_w)
+Array wind_simulation_3d(const Array   &z,
+                         float          angle,
+                         float          speed,
+                         int            nz,
+                         float          layer_depth,
+                         float          stability,
+                         float          blocking,
+                         int            v_cycles,
+                         const Array   *p_roughness,
+                         Array         *p_u,
+                         Array         *p_v,
+                         Array         *p_w,
+                         const UvTile  &region,
+                         ICommunicator &comm)
 {
+  (void)region;
+  (void)comm;
+
   if (!validate_non_empty(z)) return Array();
   if (p_roughness && !validate_same_shape(z, *p_roughness)) return Array();
 
