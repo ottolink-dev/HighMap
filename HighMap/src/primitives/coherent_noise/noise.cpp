@@ -4,15 +4,50 @@
 #include <cstdint>
 #include <memory>
 #include <utility>
+#include <vector>
 
 #include "highmap/array.hpp"
 #include "highmap/functions.hpp"
+#include "highmap/geometry/grids.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/operator.hpp"
 #include "highmap/primitives/coherent_noise.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
+
+namespace
+{
+
+// fill_array_using_xy_function, with the rows on several threads (the noise
+// functions have no state, each cell gets the same value)
+template <typename Fn>
+void fill_noise_rows(Array        &array,
+                     const UvRect &uv_rect,
+                     const Array  *p_ctrl_param,
+                     const Array  *p_noise_x,
+                     const Array  *p_noise_y,
+                     const Fn     &fct_xy)
+{
+  std::vector<float> x, y;
+  grid_xy_vector(x, y, array.shape, uv_rect, false);
+
+  const bool use_threads = !in_concurrent_tile_worker();
+
+#pragma omp parallel for schedule(static) if (use_threads)
+  for (int j = 0; j < array.shape.y; j++)
+    for (int i = 0; i < array.shape.x; i++)
+    {
+      float xi = p_noise_x ? x[i] + (*p_noise_x)(i, j) : x[i];
+      float yj = p_noise_y ? y[j] + (*p_noise_y)(i, j) : y[j];
+      float ctrl = p_ctrl_param ? (*p_ctrl_param)(i, j) : 1.f;
+
+      array(i, j) = fct_xy(xi, yj, ctrl);
+    }
+}
+
+} // namespace
 
 Array noise(NoiseType     noise_type,
             glm::ivec2    shape,
@@ -37,13 +72,12 @@ Array noise(NoiseType     noise_type,
                       {
                         if (stretch == 1.f)
                         {
-                          fill_array_using_xy_function(array,
-                                                       uv_rect,
-                                                       nullptr,
-                                                       p_noise_x,
-                                                       p_noise_y,
-                                                       nullptr,
-                                                       base_fn);
+                          fill_noise_rows(array,
+                                          uv_rect,
+                                          nullptr,
+                                          p_noise_x,
+                                          p_noise_y,
+                                          base_fn);
                         }
                         else
                         {
@@ -63,13 +97,12 @@ Array noise(NoiseType     noise_type,
                             return base_fn(xs, ys, ctrl);
                           };
 
-                          fill_array_using_xy_function(array,
-                                                       uv_rect,
-                                                       nullptr,
-                                                       p_noise_x,
-                                                       p_noise_y,
-                                                       nullptr,
-                                                       stretched_fn);
+                          fill_noise_rows(array,
+                                          uv_rect,
+                                          nullptr,
+                                          p_noise_x,
+                                          p_noise_y,
+                                          stretched_fn);
                         }
                       });
   return array;
@@ -99,25 +132,20 @@ Array noise_fbm(NoiseType     noise_type,
 
   Array array = Array(shape);
 
-  with_noise_function(noise_type,
-                      kw,
-                      seed,
-                      [&](const auto &base_fn)
-                      {
-                        hmap::FbmFunction f = hmap::FbmFunction(base_fn,
-                                                                octaves,
-                                                                weight,
-                                                                persistence,
-                                                                lacunarity);
-                        f.set_stretch(angle, stretch, stretch_decay);
-                        fill_array_using_xy_function(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     nullptr,
-                                                     f);
-                      });
+  with_noise_function(
+      noise_type,
+      kw,
+      seed,
+      [&](const auto &base_fn)
+      {
+        hmap::FbmFunction f = hmap::FbmFunction(base_fn,
+                                                octaves,
+                                                weight,
+                                                persistence,
+                                                lacunarity);
+        f.set_stretch(angle, stretch, stretch_decay);
+        fill_noise_rows(array, uv_rect, p_ctrl_param, p_noise_x, p_noise_y, f);
+      });
   return array;
 }
 
@@ -146,27 +174,21 @@ Array noise_iq(NoiseType     noise_type,
 
   Array array = Array(shape);
 
-  with_noise_function(noise_type,
-                      kw,
-                      seed,
-                      [&](const auto &base_fn)
-                      {
-                        hmap::FbmIqFunction f = hmap::FbmIqFunction(
-                            base_fn,
-                            octaves,
-                            weight,
-                            persistence,
-                            lacunarity,
-                            gradient_scale);
-                        f.set_stretch(angle, stretch, stretch_decay);
-                        fill_array_using_xy_function(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     nullptr,
-                                                     f);
-                      });
+  with_noise_function(
+      noise_type,
+      kw,
+      seed,
+      [&](const auto &base_fn)
+      {
+        hmap::FbmIqFunction f = hmap::FbmIqFunction(base_fn,
+                                                    octaves,
+                                                    weight,
+                                                    persistence,
+                                                    lacunarity,
+                                                    gradient_scale);
+        f.set_stretch(angle, stretch, stretch_decay);
+        fill_noise_rows(array, uv_rect, p_ctrl_param, p_noise_x, p_noise_y, f);
+      });
   return array;
 }
 
@@ -198,30 +220,24 @@ Array noise_jordan(NoiseType     noise_type,
 
   Array array = Array(shape);
 
-  with_noise_function(noise_type,
-                      kw,
-                      seed,
-                      [&](const auto &base_fn)
-                      {
-                        hmap::FbmJordanFunction f = hmap::FbmJordanFunction(
-                            base_fn,
-                            octaves,
-                            weight,
-                            persistence,
-                            lacunarity,
-                            warp0,
-                            damp0,
-                            warp_scale,
-                            damp_scale);
-                        f.set_stretch(angle, stretch, stretch_decay);
-                        fill_array_using_xy_function(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     nullptr,
-                                                     f);
-                      });
+  with_noise_function(
+      noise_type,
+      kw,
+      seed,
+      [&](const auto &base_fn)
+      {
+        hmap::FbmJordanFunction f = hmap::FbmJordanFunction(base_fn,
+                                                            octaves,
+                                                            weight,
+                                                            persistence,
+                                                            lacunarity,
+                                                            warp0,
+                                                            damp0,
+                                                            warp_scale,
+                                                            damp_scale);
+        f.set_stretch(angle, stretch, stretch_decay);
+        fill_noise_rows(array, uv_rect, p_ctrl_param, p_noise_x, p_noise_y, f);
+      });
   return array;
 }
 
@@ -259,13 +275,7 @@ Array noise_parberry(glm::ivec2    shape,
                                           lacunarity);
   f.set_stretch(angle, stretch, stretch_decay);
 
-  fill_array_using_xy_function(array,
-                               uv_rect,
-                               p_ctrl_param,
-                               p_noise_x,
-                               p_noise_y,
-                               nullptr,
-                               f);
+  fill_noise_rows(array, uv_rect, p_ctrl_param, p_noise_x, p_noise_y, f);
   return array;
 }
 
@@ -293,26 +303,20 @@ Array noise_pingpong(NoiseType     noise_type,
 
   Array array = Array(shape);
 
-  with_noise_function(noise_type,
-                      kw,
-                      seed,
-                      [&](const auto &base_fn)
-                      {
-                        hmap::FbmPingpongFunction f = hmap::FbmPingpongFunction(
-                            base_fn,
-                            octaves,
-                            weight,
-                            persistence,
-                            lacunarity);
-                        f.set_stretch(angle, stretch, stretch_decay);
-                        fill_array_using_xy_function(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     nullptr,
-                                                     f);
-                      });
+  with_noise_function(
+      noise_type,
+      kw,
+      seed,
+      [&](const auto &base_fn)
+      {
+        hmap::FbmPingpongFunction f = hmap::FbmPingpongFunction(base_fn,
+                                                                octaves,
+                                                                weight,
+                                                                persistence,
+                                                                lacunarity);
+        f.set_stretch(angle, stretch, stretch_decay);
+        fill_noise_rows(array, uv_rect, p_ctrl_param, p_noise_x, p_noise_y, f);
+      });
   return array;
 }
 
@@ -341,27 +345,21 @@ Array noise_ridged(NoiseType     noise_type,
 
   Array array = Array(shape);
 
-  with_noise_function(noise_type,
-                      kw,
-                      seed,
-                      [&](const auto &base_fn)
-                      {
-                        hmap::FbmRidgedFunction f = hmap::FbmRidgedFunction(
-                            base_fn,
-                            octaves,
-                            weight,
-                            persistence,
-                            lacunarity,
-                            k_smoothing);
-                        f.set_stretch(angle, stretch, stretch_decay);
-                        fill_array_using_xy_function(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     nullptr,
-                                                     f);
-                      });
+  with_noise_function(
+      noise_type,
+      kw,
+      seed,
+      [&](const auto &base_fn)
+      {
+        hmap::FbmRidgedFunction f = hmap::FbmRidgedFunction(base_fn,
+                                                            octaves,
+                                                            weight,
+                                                            persistence,
+                                                            lacunarity,
+                                                            k_smoothing);
+        f.set_stretch(angle, stretch, stretch_decay);
+        fill_noise_rows(array, uv_rect, p_ctrl_param, p_noise_x, p_noise_y, f);
+      });
   return array;
 }
 
@@ -394,31 +392,25 @@ Array noise_slope(NoiseType     noise_type,
 
   Array array = Array(shape);
 
-  with_noise_function(noise_type,
-                      kw,
-                      seed,
-                      [&](const auto &base_fn)
-                      {
-                        hmap::FbmSlopeFunction f = hmap::FbmSlopeFunction(
-                            base_fn,
-                            octaves,
-                            weight,
-                            persistence,
-                            lacunarity,
-                            gradient_scale,
-                            slope_power,
-                            octave_blend,
-                            bias_angle,
-                            bias_strength);
-                        f.set_stretch(angle, stretch, stretch_decay);
-                        fill_array_using_xy_function(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     nullptr,
-                                                     f);
-                      });
+  with_noise_function(
+      noise_type,
+      kw,
+      seed,
+      [&](const auto &base_fn)
+      {
+        hmap::FbmSlopeFunction f = hmap::FbmSlopeFunction(base_fn,
+                                                          octaves,
+                                                          weight,
+                                                          persistence,
+                                                          lacunarity,
+                                                          gradient_scale,
+                                                          slope_power,
+                                                          octave_blend,
+                                                          bias_angle,
+                                                          bias_strength);
+        f.set_stretch(angle, stretch, stretch_decay);
+        fill_noise_rows(array, uv_rect, p_ctrl_param, p_noise_x, p_noise_y, f);
+      });
   return array;
 }
 
@@ -447,27 +439,21 @@ Array noise_swiss(NoiseType     noise_type,
 
   Array array = Array(shape);
 
-  with_noise_function(noise_type,
-                      kw,
-                      seed,
-                      [&](const auto &base_fn)
-                      {
-                        hmap::FbmSwissFunction f = hmap::FbmSwissFunction(
-                            base_fn,
-                            octaves,
-                            weight,
-                            persistence,
-                            lacunarity,
-                            warp_scale);
-                        f.set_stretch(angle, stretch, stretch_decay);
-                        fill_array_using_xy_function(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     nullptr,
-                                                     f);
-                      });
+  with_noise_function(
+      noise_type,
+      kw,
+      seed,
+      [&](const auto &base_fn)
+      {
+        hmap::FbmSwissFunction f = hmap::FbmSwissFunction(base_fn,
+                                                          octaves,
+                                                          weight,
+                                                          persistence,
+                                                          lacunarity,
+                                                          warp_scale);
+        f.set_stretch(angle, stretch, stretch_decay);
+        fill_noise_rows(array, uv_rect, p_ctrl_param, p_noise_x, p_noise_y, f);
+      });
   return array;
 }
 

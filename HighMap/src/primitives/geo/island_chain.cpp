@@ -15,6 +15,7 @@
 #include "highmap/geometry/path.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/primitives/geo.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
@@ -106,6 +107,10 @@ Array island_chain_land_mask(glm::ivec2    shape,
               0,
               shape.y - 1);
 
+          // cells are independent, the noise function has no state
+          const bool use_threads = !in_concurrent_tile_worker();
+
+#pragma omp parallel for schedule(dynamic, 8) if (use_threads)
           for (int j = j1; j <= j2; j++)
             for (int i = i1; i <= i2; i++)
             {
