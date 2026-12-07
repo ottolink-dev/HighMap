@@ -10,6 +10,7 @@
 #include "highmap/math/array.hpp"
 #include "highmap/spatial/uv_tile.hpp"
 #include "highmap/virtual_array/communicator.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 float f(int i, float gi)
 {
@@ -40,27 +41,46 @@ Array distance_transform(const Array   &array,
   // float32 while remaining larger than any global grid dimension
   float inf = (float)((ni + nj) * std::max(1, comm.size()));
 
+  // the columns (phase 1) and the rows (phase 2) are independent: threads
+  // for a whole array, not in the concurrent tile workers
+  const bool use_threads = ni * nj >= 65536 && !in_concurrent_tile_worker();
+
   // --- Phase 1: 1D vertical distance transform along y
 
-  for (int i = 0; i < ni; i++)
+  // by blocks of columns, each scan going through the rows of its block (the
+  // operations of a column are the same, in the same order, as one column
+  // after the other)
+  const int ncol_block = 64;
+  const int nblocks = (ni + ncol_block - 1) / ncol_block;
+
+#pragma omp parallel for schedule(static) if (use_threads)
+  for (int b = 0; b < nblocks; b++)
   {
+    const int ib = b * ncol_block;
+    const int ie = std::min(ni, ib + ncol_block);
+
     // scan 1
-    if (array(i, 0) > 0.f)
-      g(i, 0) = 0.f;
-    else
-      g(i, 0) = inf;
+    for (int i = ib; i < ie; i++)
+    {
+      if (array(i, 0) > 0.f)
+        g(i, 0) = 0.f;
+      else
+        g(i, 0) = inf;
+    }
 
     for (int j = 1; j < nj; j++)
-    {
-      if (array(i, j) > 0.f)
-        g(i, j) = 0.f;
-      else
-        g(i, j) = 1.f + g(i, j - 1);
-    }
+      for (int i = ib; i < ie; i++)
+      {
+        if (array(i, j) > 0.f)
+          g(i, j) = 0.f;
+        else
+          g(i, j) = 1.f + g(i, j - 1);
+      }
 
     // scan 2
     for (int j = nj - 2; j > -1; j--)
-      if (g(i, j + 1) < g(i, j)) g(i, j) = 1.f + g(i, j + 1);
+      for (int i = ib; i < ie; i++)
+        if (g(i, j + 1) < g(i, j)) g(i, j) = 1.f + g(i, j + 1);
   }
 
   // Synchronize and propagate vertical distances across tile boundaries
@@ -89,14 +109,17 @@ Array distance_transform(const Array   &array,
 
   // --- Phase 2: 1D parabolic lower envelope along x
 
-  std::vector<int> s(std::max(ni, nj));
-  std::vector<int> t(std::max(ni, nj));
-
   auto run_row_envelope = [&](const Array &g_in, Array &dt_out)
   {
+    // a local copy, MSVC OpenMP clauses cannot read a captured variable
+    const bool threads = use_threads;
+
+#pragma omp parallel for schedule(static) if (threads)
     for (int j = 0; j < nj; j++)
     {
-      int q = 0;
+      std::vector<int> s(ni);
+      std::vector<int> t(ni);
+      int              q = 0;
       s[0] = 0;
       t[0] = 0;
 
@@ -140,6 +163,9 @@ Array distance_transform(const Array   &array,
   }
   else
   {
+    std::vector<int> s(std::max(ni, nj));
+    std::vector<int> t(std::max(ni, nj));
+
     // Compute signed horizontal offset dx(i, j) = u - x_seed to nearest
     // parabola center in row j so 2D parabola centers propagate accurately
     // across East/West tile boundaries
@@ -303,55 +329,71 @@ Array distance_transform_with_closest(const Array     &array,
   int   nj = array.shape.y;
   float inf = (float)(ni + nj);
 
-  // closest indices after row pass
-  Mat<int> row_closest_i(array.shape);
+  // The columns (phase 1) and the rows (phase 2) are independent, threads
+  // for a whole array, not in the concurrent tile workers. Phase 1 goes
+  // through the rows of blocks of columns rather than down one column after
+  // the other. The column of the closest cell after phase 1 is the column
+  // itself, it is not stored.
+  const bool use_threads = ni * nj >= 65536 && !in_concurrent_tile_worker();
+
+  // closest row index (j) after the column pass
   Mat<int> row_closest_j(array.shape);
 
   // phase 1
 
-  for (int i = 0; i < ni; i++)
+  const int ncol_block = 64;
+  const int nblocks = (ni + ncol_block - 1) / ncol_block;
+
+#pragma omp parallel for schedule(static) if (use_threads)
+  for (int b = 0; b < nblocks; b++)
   {
-    row_closest_i(i, 0) = i;
-    row_closest_j(i, 0) = 0;
+    const int ib = b * ncol_block;
+    const int ie = std::min(ni, ib + ncol_block);
 
     // scan 1
-    if (array(i, 0) > 0.f)
-      g(i, 0) = 0.f;
-    else
-      g(i, 0) = inf;
+    for (int i = ib; i < ie; i++)
+    {
+      row_closest_j(i, 0) = 0;
+
+      if (array(i, 0) > 0.f)
+        g(i, 0) = 0.f;
+      else
+        g(i, 0) = inf;
+    }
 
     for (int j = 1; j < nj; j++)
-    {
-      if (array(i, j) > 0.f)
+      for (int i = ib; i < ie; i++)
       {
-        g(i, j) = 0.f;
-        row_closest_i(i, j) = i;
-        row_closest_j(i, j) = j;
+        if (array(i, j) > 0.f)
+        {
+          g(i, j) = 0.f;
+          row_closest_j(i, j) = j;
+        }
+        else
+        {
+          g(i, j) = 1.f + g(i, j - 1);
+          row_closest_j(i, j) = row_closest_j(i, j - 1);
+        }
       }
-      else
-      {
-        g(i, j) = 1.f + g(i, j - 1);
-        row_closest_i(i, j) = row_closest_i(i, j - 1);
-        row_closest_j(i, j) = row_closest_j(i, j - 1);
-      }
-    }
 
     // scan 2
     for (int j = nj - 2; j > -1; j--)
-      if (g(i, j + 1) < g(i, j))
-      {
-        g(i, j) = 1.f + g(i, j + 1);
-        row_closest_j(i, j) = row_closest_j(i, j + 1);
-      }
+      for (int i = ib; i < ie; i++)
+        if (g(i, j + 1) < g(i, j))
+        {
+          g(i, j) = 1.f + g(i, j + 1);
+          row_closest_j(i, j) = row_closest_j(i, j + 1);
+        }
   }
 
   // phase 2
-  std::vector<int> s(std::max(ni, nj));
-  std::vector<int> t(std::max(ni, nj));
 
+#pragma omp parallel for schedule(static) if (use_threads)
   for (int j = 0; j < nj; j++)
   {
-    int q = 0;
+    std::vector<int> s(ni);
+    std::vector<int> t(ni);
+    int              q = 0;
     s[0] = 0;
     t[0] = 0;
 
@@ -383,7 +425,7 @@ Array distance_transform_with_closest(const Array     &array,
     for (int u = ni - 1; u > -1; u--)
     {
       dt(u, j) = f(u - s[q], g(s[q], j));
-      closest(u, j) = {row_closest_i(s[q], j), row_closest_j(s[q], j)};
+      closest(u, j) = {s[q], row_closest_j(s[q], j)};
 
       if (u == t[q]) q--;
     }

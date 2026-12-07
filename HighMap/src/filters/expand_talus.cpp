@@ -26,12 +26,12 @@ void expand_talus(Array        &z,
   if (!validate_non_empty(z)) return;
   if (!validate_same_shape(z, mask)) return;
 
-  // heap queue structure
+  // heap queue structure, the cell as its index in the array (a smaller
+  // node for the heap, the order of the cells being unchanged)
   struct HeapNode
   {
-    float h;
-    int   i;
-    int   j;
+    float         h;
+    std::uint32_t k;
 
     bool operator<(const HeapNode &other) const
     {
@@ -54,10 +54,19 @@ void expand_talus(Array        &z,
   for (int j = 0; j < shape.y; ++j)
     for (int i = 0; i < shape.x; ++i)
     {
-      if (mask_copy(i, j) != 0.f) queue.push_back({z(i, j), i, j});
+      if (mask_copy(i, j) != 0.f)
+        queue.push_back({z(i, j), (std::uint32_t)(i + j * shape.x)});
     }
 
   std::make_heap(queue.begin(), queue.end());
+
+  // distances to the neighbors, computed once
+  const int          nw = 2 * ir + 1;
+  std::vector<float> dist(nw * nw);
+
+  for (int s = -ir; s <= ir; ++s)
+    for (int r = -ir; r <= ir; ++r)
+      dist[(s + ir) * nw + r + ir] = (float)std::hypot(r, s);
 
   // fill
   while (!queue.empty())
@@ -66,8 +75,8 @@ void expand_talus(Array        &z,
     HeapNode current = queue.back();
     queue.pop_back();
 
-    const int   i0 = current.i;
-    const int   j0 = current.j;
+    const int   i0 = current.k % shape.x;
+    const int   j0 = current.k / shape.x;
     const float z0 = z(i0, j0);
 
     for (int s = -ir; s <= ir; ++s)
@@ -81,9 +90,9 @@ void expand_talus(Array        &z,
         if (ni < 0 || nj < 0 || ni >= shape.x - 1 || nj >= shape.y - 1)
           continue;
 
-        const float dist = std::hypot(r, s);
         const float rd = 2.f * std::generate_canonical<float, 16>(gen) - 1.f;
-        const float h = z0 + dist * talus * (1.f + noise_ratio * rd);
+        const float h = z0 + dist[(s + ir) * nw + r + ir] * talus *
+                                 (1.f + noise_ratio * rd);
 
         if (mask_copy(ni, nj))
         {
@@ -94,7 +103,7 @@ void expand_talus(Array        &z,
           z(ni, nj) = h;
 
           mask_copy(ni, nj) = 1.f;
-          queue.push_back({z(ni, nj), ni, nj});
+          queue.push_back({h, (std::uint32_t)(ni + nj * shape.x)});
           std::push_heap(queue.begin(), queue.end());
         }
       }

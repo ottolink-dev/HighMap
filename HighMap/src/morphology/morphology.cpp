@@ -43,14 +43,30 @@ Array area_remove(const Array &array,
 
   if (area.empty()) return array;
 
-  // build output
+  // build output (the labels are 0 and the integers 1 to n, the keys of
+  // 'area': looked up in a vector rather than in the map for every cell)
   Array out = array;
+
+  const size_t       nlabels = static_cast<size_t>(area.rbegin()->first) + 1;
+  std::vector<float> area_of(nlabels, 0.f);
+  std::vector<bool>  has_area(nlabels, false);
+
+  for (const auto &[label, a] : area)
+  {
+    area_of[static_cast<size_t>(label)] = a;
+    has_area[static_cast<size_t>(label)] = true;
+  }
 
   for (int j = 0; j < shape.y; j++)
     for (int i = 0; i < shape.x; i++)
     {
-      if (labels(i, j) != 0.f && area[labels(i, j)] < threshold_size)
-        out(i, j) = fill_value;
+      const float lf = labels(i, j);
+      if (lf == 0.f) continue;
+
+      const size_t l = static_cast<size_t>(lf);
+      // (a label without an entry would have been added with an area of 0)
+      const float a = (l < nlabels && has_area[l]) ? area_of[l] : 0.f;
+      if (a < threshold_size) out(i, j) = fill_value;
     }
 
   return out;

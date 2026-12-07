@@ -28,12 +28,12 @@ void fill_talus(Array        &z,
   std::mt19937                          gen(seed);
   std::uniform_real_distribution<float> dis(1.f - noise_ratio,
                                             1.f + noise_ratio);
-  // local node type
+  // local node type, the cell as its index in the array (a smaller node for
+  // the heap, the order of the cells being unchanged)
   struct Node
   {
-    float h;
-    int   i;
-    int   j;
+    float         h;
+    std::uint32_t k;
 
     bool operator<(const Node &other) const
     {
@@ -48,20 +48,20 @@ void fill_talus(Array        &z,
   queue.reserve(nx * ny);
 
   // build initial heap
-  if (p_seed_mask)
-  {
-    for (int j = 0; j < ny; ++j)
-      for (int i = 0; i < nx; ++i)
-        if ((*p_seed_mask)(i, j)) queue.push_back({z(i, j), i, j});
-  }
-  else
-  {
-    for (int j = 0; j < ny; ++j)
-      for (int i = 0; i < nx; ++i)
-        queue.push_back({z(i, j), i, j});
-  }
+  for (int j = 0; j < ny; ++j)
+    for (int i = 0; i < nx; ++i)
+      if (!p_seed_mask || (*p_seed_mask)(i, j))
+        queue.push_back({z(i, j), (std::uint32_t)(i + j * nx)});
 
   std::make_heap(queue.begin(), queue.end());
+
+  // distances to the neighbors, computed once
+  const int          nw = 2 * ir + 1;
+  std::vector<float> dist(nw * nw);
+
+  for (int s = -ir; s <= ir; ++s)
+    for (int r = -ir; r <= ir; ++r)
+      dist[(s + ir) * nw + r + ir] = (float)std::hypot(r, s);
 
   // talus propagation
   while (!queue.empty())
@@ -70,27 +70,28 @@ void fill_talus(Array        &z,
     const Node current = queue.back();
     queue.pop_back();
 
-    const float base = z(current.i, current.j);
-    const float talus_ref = talus(current.i, current.j);
+    const int   ci = current.k % nx;
+    const int   cj = current.k / nx;
+    const float base = z(ci, cj);
+    const float talus_ref = talus(ci, cj);
 
     for (int s = -ir; s <= ir; ++s)
       for (int r = -ir; r <= ir; ++r)
       {
         if (r == 0 && s == 0) continue;
 
-        const int p = current.i + r;
-        const int q = current.j + s;
+        const int p = ci + r;
+        const int q = cj + s;
 
         if (p < 0 || p > nx - 1 || q < 0 || q > ny - 1) continue;
 
-        const float dist = std::hypot(r, s);
         const float rd = dis(gen);
-        const float h = base - dist * talus_ref * rd;
+        const float h = base - dist[(s + ir) * nw + r + ir] * talus_ref * rd;
 
         if (h > z(p, q))
         {
           z(p, q) = h;
-          queue.push_back({h, p, q});
+          queue.push_back({h, (std::uint32_t)(p + q * nx)});
           std::push_heap(queue.begin(), queue.end());
         }
       }
