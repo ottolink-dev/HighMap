@@ -11,6 +11,8 @@
 #pragma once
 
 #include "highmap/array.hpp"
+#include "highmap/spatial/uv_tile.hpp"
+#include "highmap/virtual_array/communicator.hpp"
 
 namespace hmap
 {
@@ -78,19 +80,23 @@ namespace hmap::gpu
  * @param  p_water_mask Optional ocean/water mask (> 0 acts as moisture source).
  * @param  uplift_scale Strength of orographic uplift cooling from wind uplift.
  * @param  p_precip     [out] Optional accumulated precipitation.
+ * @param  region       Normalized UV-domain tile descriptor.
+ * @param  comm         Communicator for collective tile operations.
  * @return              Array Moisture in [0, 1].
  */
-Array moisture(const Array &z,
-               const Array &t,
-               float        angle = 0.f,
-               float        speed = 1.f,
-               float        sat_scale = 2.f,
-               float        evap_rate = 0.25f,
-               float        precip_rate = 0.5f,
-               int          n_iter = 64,
-               float        dt = 1.f,
-               const Array *p_water_mask = nullptr,
-               float        uplift_scale = 1.f,
-               Array       *p_precip = nullptr);
+Array moisture(const Array   &z,
+               const Array   &t,
+               float          angle = 0.f,
+               float          speed = 1.f,
+               float          sat_scale = 2.f,
+               float          evap_rate = 0.25f,
+               float          precip_rate = 0.5f,
+               int            n_iter = 64,
+               float          dt = 1.f,
+               const Array   *p_water_mask = nullptr,
+               float          uplift_scale = 1.f,
+               Array         *p_precip = nullptr,
+               const UvTile  &region = UvTile::unit(),
+               ICommunicator &comm = SingleArrayComm::instance());
 
 } // namespace hmap::gpu
