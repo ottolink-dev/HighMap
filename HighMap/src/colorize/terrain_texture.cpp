@@ -18,6 +18,7 @@
 #include "highmap/primitives.hpp"
 #include "highmap/range.hpp"
 #include "highmap/texture.hpp"
+#include "highmap/world/biome/biome_field.hpp"
 
 namespace hmap
 {
@@ -239,13 +240,13 @@ Texture terrain_texture(const Array                &z,
 
     const float flow_width = 0.8f - 0.5f * p.flow_width;
 
-    cl_float3 col_grass = {{p.grass.r, p.grass.g, p.grass.b, 0.f}};
+    cl_float3 col_grass = {{p.base.r, p.base.g, p.base.b, 0.f}};
     cl_float3 col_dry = {{p.dry.r, p.dry.g, p.dry.b, 0.f}};
-    cl_float3 col_soil = {{p.soil.r, p.soil.g, p.soil.b, 0.f}};
+    cl_float3 col_soil = {{p.subsoil.r, p.subsoil.g, p.subsoil.b, 0.f}};
     cl_float3 col_sediment = {{p.sediment.r, p.sediment.g, p.sediment.b, 0.f}};
-    cl_float3 col_rock = {{p.rock.r, p.rock.g, p.rock.b, 0.f}};
+    cl_float3 col_rock = {{p.cliff.r, p.cliff.g, p.cliff.b, 0.f}};
     cl_float3 col_ridge = {{p.ridge.r, p.ridge.g, p.ridge.b, 0.f}};
-    cl_float3 col_snow = {{p.snow.r, p.snow.g, p.snow.b, 0.f}};
+    cl_float3 col_snow = {{p.cover.r, p.cover.g, p.cover.b, 0.f}};
 
     const int use_snow_depth = has_snow_depth ? 1 : 0;
 
@@ -283,6 +284,69 @@ Texture terrain_texture(const Array                &z,
   }
 
   return out;
+}
+
+Texture terrain_texture(const Array                &z,
+                        const Texture              *grass,
+                        const Texture              *dry,
+                        const Texture              *soil,
+                        const Texture              *sediment,
+                        const Texture              *rock,
+                        const Texture              *ridge,
+                        const Texture              *snow,
+                        const Array                *p_deposition,
+                        const Array                *p_snow_depth,
+                        const TerrainTextureParams &params,
+                        const BBox2D               &bbox,
+                        const Array                *p_noise,
+                        ICommunicator              &comm)
+{
+  for (const Texture *t : {grass, dry, soil, sediment, rock, ridge, snow})
+  {
+    if (t && t->shape != z.shape)
+    {
+      hmap::log::error("terrain_texture: color texture shape ({}x{}) does not "
+                       "match z ({}x{})",
+                       t->shape.x,
+                       t->shape.y,
+                       z.shape.x,
+                       z.shape.y);
+      return Texture();
+    }
+  }
+
+  return terrain_texture(z,
+                         p_deposition,
+                         p_snow_depth,
+                         params,
+                         bbox,
+                         p_noise,
+                         comm);
+}
+
+Texture terrain_texture(const Array                &z,
+                        const BiomeField           &bf,
+                        const Array                *p_deposition,
+                        const Array                *p_cover_depth,
+                        const TerrainTextureParams &params,
+                        const BBox2D               &bbox,
+                        const Array                *p_noise,
+                        ICommunicator              &comm)
+{
+  return terrain_texture(z,
+                         &bf.colors.base,
+                         &bf.colors.dry,
+                         &bf.colors.subsoil,
+                         &bf.colors.sediment,
+                         &bf.colors.cliff,
+                         &bf.colors.ridge,
+                         &bf.colors.cover,
+                         p_deposition,
+                         p_cover_depth,
+                         params,
+                         bbox,
+                         p_noise,
+                         comm);
 }
 
 } // namespace hmap

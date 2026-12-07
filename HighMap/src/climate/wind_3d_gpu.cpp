@@ -38,19 +38,25 @@ struct Mg3DLevel
 
 } // namespace
 
-Array wind_simulation_3d(const Array &z,
-                         float        angle,
-                         float        speed,
-                         int          nz,
-                         float        layer_depth,
-                         float        stability,
-                         float        blocking,
-                         int          v_cycles,
-                         const Array *p_roughness,
-                         Array       *p_u,
-                         Array       *p_v,
-                         Array       *p_w)
+Array wind_simulation_3d(const Array   &z,
+                         float          angle,
+                         float          speed,
+                         int            nz,
+                         float          layer_depth,
+                         float          stability,
+                         float          blocking,
+                         float          channeling,
+                         int            v_cycles,
+                         const Array   *p_roughness,
+                         Array         *p_u,
+                         Array         *p_v,
+                         Array         *p_w,
+                         const UvTile  &region,
+                         ICommunicator &comm)
 {
+  (void)region;
+  (void)comm;
+
   if (!validate_non_empty(z)) return Array();
   if (p_roughness && !validate_same_shape(z, *p_roughness)) return Array();
 
@@ -140,20 +146,19 @@ Array wind_simulation_3d(const Array &z,
   run_zero.bind_buffer("buf", levels[0].buf_phi);
   run_zero.bind_arguments(nx0 * ny0 * nz);
 
-  // Lightly smooth terrain for gradient evaluation to avoid singular spikes
+  // Keep terrain unsmoothed to preserve fine-scale gullies and ridges
   Array z_smooth = z;
-  gpu::smooth_cpulse(z_smooth, 2);
 
   const float z_min = z.min();
   const float z_max = z.max();
   const float blocking_clamped = std::clamp(blocking, 0.f, 1.f);
+  const float channeling_clamped = std::clamp(channeling, 0.f, 1.f);
 
   auto run_prep = clwrapper::Run("wind_3d_prepare", queue);
   run_prep.bind_buffer<float>("z", z_smooth.vector);
   helper_bind_optional_buffer(run_prep, "roughness", p_roughness);
   run_prep.bind_buffer<float>("u0", u0_vec);
   run_prep.bind_buffer<float>("v0", v0_vec);
-  run_prep.bind_buffer("rhs", levels[0].buf_rhs);
   run_prep.bind_arguments(nx0,
                           ny0,
                           nz,
@@ -161,7 +166,6 @@ Array wind_simulation_3d(const Array &z,
                           base_v,
                           inv_dx,
                           inv_dy,
-                          1.f / dz,
                           z_min,
                           z_max,
                           blocking_clamped,
@@ -169,6 +173,15 @@ Array wind_simulation_3d(const Array &z,
 
   run_prep.write_buffer("z");
   run_prep.execute_async({nx0, ny0});
+
+  auto run_rhs = clwrapper::Run("wind_3d_compute_rhs", queue);
+  run_rhs.bind_buffer("z", run_prep.get_buffer("z"));
+  run_rhs.bind_buffer("u0", run_prep.get_buffer("u0"));
+  run_rhs.bind_buffer("v0", run_prep.get_buffer("v0"));
+  run_rhs.bind_buffer("rhs", levels[0].buf_rhs);
+  run_rhs
+      .bind_arguments(nx0, ny0, nz, inv_dx, inv_dy, 1.f / dz, blocking_clamped);
+  run_rhs.execute_async({nx0, ny0});
 
   // --- 3. Semi-coarsened Multigrid V-cycle with vertical Thomas line solver
 
@@ -238,7 +251,7 @@ Array wind_simulation_3d(const Array &z,
       return;
     }
 
-    relax(l, 3, 1.0f);
+    relax(l, 4, 1.0f);
 
     const auto &lf = levels[l];
     const auto &lc = levels[l + 1];
@@ -276,7 +289,7 @@ Array wind_simulation_3d(const Array &z,
     run_prol.set_argument(6, nz);
     run_prol.execute_async({lf.nx, lf.ny});
 
-    relax(l, 3, 1.0f);
+    relax(l, 4, 1.0f);
   };
 
   zero_buf(levels[0].buf_phi, nx0 * ny0 * nz);
@@ -300,7 +313,13 @@ Array wind_simulation_3d(const Array &z,
   run_proj.bind_buffer<float>("v_out", v_out.vector);
   run_proj.bind_buffer<float>("w_out", w_out.vector);
   run_proj.bind_buffer<float>("speed_out", speed_out.vector);
-  run_proj.bind_arguments(nx0, ny0, nz, inv_dx, inv_dy, alpha2_inv_dz);
+  run_proj.bind_arguments(nx0,
+                          ny0,
+                          nz,
+                          inv_dx,
+                          inv_dy,
+                          alpha2_inv_dz,
+                          channeling_clamped);
 
   run_proj.execute_async({nx0, ny0});
   run_proj.finish();
