@@ -389,10 +389,10 @@
         </inbodydescription>
         <location file="HighMap/src/blending/blending_gpu.cpp" line="123" column="7" bodyfile="HighMap/src/blending/blending_gpu.cpp" bodystart="123" bodyend="149" declfile="HighMap/include/highmap/blending/array_blending.hpp" declline="280" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a149f0d17e0f74bff5bae644368900f37" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a48c54132921650e06e8151c080680e0f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::moisture</definition>
-        <argsstring>(const Array &amp;z, const Array &amp;t, float angle=0.f, float speed=1.f, float sat_scale=2.f, float evap_rate=0.25f, float precip_rate=0.5f, int n_iter=64, float dt=1.f, const Array *p_water_mask=nullptr, float uplift_scale=1.f, Array *p_precip=nullptr, bool normalize=true, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
+        <argsstring>(const Array &amp;z, const Array &amp;t, float angle=0.f, float speed=1.f, float sat_scale=2.f, float evap_rate=0.25f, float precip_rate=0.5f, int n_iter=64, float dt=1.f, const Array *p_water_mask=nullptr, float uplift_scale=1.f, Array *p_precip=nullptr, bool normalize=true, float channeling=0.75f, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
         <name>moisture</name>
         <qualifiedname>hmap::gpu::moisture</qualifiedname>
         <param>
@@ -457,6 +457,11 @@
           <type>bool</type>
           <declname>normalize</declname>
           <defval>true</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>channeling</declname>
+          <defval>0.75<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
           <type>const <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> &amp;</type>
@@ -578,6 +583,14 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
+<parametername>channeling</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Terrain-following wind deflection strength in [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>region</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -599,12 +612,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/climate/moisture.cpp" line="139" column="7" bodyfile="HighMap/src/climate/moisture.cpp" bodystart="139" bodyend="198" declfile="HighMap/include/highmap/climate/moisture.hpp" declline="90" declcolumn="7"/>
+        <location file="HighMap/src/climate/moisture.cpp" line="139" column="7" bodyfile="HighMap/src/climate/moisture.cpp" bodystart="139" bodyend="200" declfile="HighMap/include/highmap/climate/moisture.hpp" declline="91" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a7071b06437eb74f278769c9c5cfa6ce2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1aacc269472f6d255aada3b5ab608949b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::wind_simulation_3d</definition>
-        <argsstring>(const Array &amp;z, float angle=0.f, float speed=1.f, int nz=6, float layer_depth=0.5f, float stability=0.3f, float blocking=0.5f, int v_cycles=3, const Array *p_roughness=nullptr, Array *p_u=nullptr, Array *p_v=nullptr, Array *p_w=nullptr, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
+        <argsstring>(const Array &amp;z, float angle=0.f, float speed=1.f, int nz=6, float layer_depth=0.5f, float stability=0.3f, float blocking=0.5f, float channeling=0.75f, int v_cycles=3, const Array *p_roughness=nullptr, Array *p_u=nullptr, Array *p_v=nullptr, Array *p_w=nullptr, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
         <name>wind_simulation_3d</name>
         <qualifiedname>hmap::gpu::wind_simulation_3d</qualifiedname>
         <param>
@@ -640,6 +653,11 @@
           <type>float</type>
           <declname>blocking</declname>
           <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>channeling</declname>
+          <defval>0.75<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
           <type>int</type>
@@ -779,6 +797,14 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
+<parametername>channeling</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Terrain-following contour deflection strength in [0, 1] (0 = no post-projection deflection, 1 = strong small-scale channeling). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>region</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -816,13 +842,14 @@
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>v;</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>w;</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>speed<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a7071b06437eb74f278769c9c5cfa6ce2" kindref="member">hmap::gpu::wind_simulation_3d</ref>(z,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>30.f,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>angle</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>speed<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1aacc269472f6d255aada3b5ab608949b9" kindref="member">hmap::gpu::wind_simulation_3d</ref>(z,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>30.f,<sp/><sp/></highlight><highlight class="comment">//<sp/>angle</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>1.f,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>speed</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>6,<sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>nz<sp/>layers</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.25f,<sp/></highlight><highlight class="comment">//<sp/>layer_depth</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.05f,<sp/></highlight><highlight class="comment">//<sp/>stability</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.f,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>blocking</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.75f,<sp/></highlight><highlight class="comment">//<sp/>channeling</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>3,<sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>v_cycles</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;u,</highlight></codeline>
@@ -857,7 +884,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/climate/wind_3d_gpu.cpp" line="41" column="7" bodyfile="HighMap/src/climate/wind_3d_gpu.cpp" bodystart="41" bodyend="329" declfile="HighMap/include/highmap/climate/wind.hpp" declline="54" declcolumn="7"/>
+        <location file="HighMap/src/climate/wind_3d_gpu.cpp" line="41" column="7" bodyfile="HighMap/src/climate/wind_3d_gpu.cpp" bodystart="41" bodyend="337" declfile="HighMap/include/highmap/climate/wind.hpp" declline="57" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a125118b55d309727ff0b46d686fd3829" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>

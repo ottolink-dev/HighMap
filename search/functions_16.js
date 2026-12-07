@@ -26,7 +26,7 @@ var searchData=
   ['white_5fdensity_5fmap_23',['white_density_map',['../namespacehmap.html#a77473fb1fbaeed58445c10a9cb6fae50',1,'hmap']]],
   ['white_5fsparse_24',['white_sparse',['../namespacehmap.html#aedd4a3e6f5dcabc77e7e3cb10b934a9c',1,'hmap']]],
   ['white_5fsparse_5fbinary_25',['white_sparse_binary',['../namespacehmap.html#a8b38f6f8ff1f2bc5242dd50ef0ec42fa',1,'hmap']]],
-  ['wind_5fsimulation_5f3d_26',['wind_simulation_3d',['../namespacehmap_1_1gpu.html#a7071b06437eb74f278769c9c5cfa6ce2',1,'hmap::gpu']]],
+  ['wind_5fsimulation_5f3d_26',['wind_simulation_3d',['../namespacehmap_1_1gpu.html#aacc269472f6d255aada3b5ab608949b9',1,'hmap::gpu']]],
   ['with_5fnoise_5ffunction_27',['with_noise_function',['../namespacehmap.html#affd2220de085a60e3052a80a376e0c47',1,'hmap']]],
   ['worley_5fdouble_28',['worley_double',['../namespacehmap.html#a592e78d34319944b442f45990d8d7afc',1,'hmap']]],
   ['worleydoublefunction_29',['WorleyDoubleFunction',['../classhmap_1_1WorleyDoubleFunction.html#ac2aebea803cb8d918ebb8a449275d3df',1,'hmap::WorleyDoubleFunction']]],
