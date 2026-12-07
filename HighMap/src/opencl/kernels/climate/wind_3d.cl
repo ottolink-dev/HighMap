@@ -256,7 +256,8 @@ void kernel wind_3d_rb_line(global float       *phi,
     phi[idx] = old_val + omega * (phi_col[k] - old_val);
   }
 }
-
+)""
+R""(
 void kernel wind_3d_residual(const global float *phi,
                              const global float *rhs,
                              global float       *res,
