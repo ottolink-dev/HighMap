@@ -83,6 +83,7 @@ namespace hmap::gpu
  * @param  uplift_scale Strength of orographic uplift cooling from wind uplift.
  * @param  p_precip     [out] Optional accumulated precipitation.
  * @param  normalize    Normalize moisture and precipitation outputs to [0, 1].
+ * @param  channeling   Terrain-following wind deflection strength in [0, 1].
  * @param  region       Normalized UV-domain tile descriptor.
  * @param  comm         Communicator for collective tile operations.
  * @return              Array Moisture in [0, 1].
@@ -100,6 +101,7 @@ Array moisture(const Array   &z,
                float          uplift_scale = 1.f,
                Array         *p_precip = nullptr,
                bool           normalize = true,
+               float          channeling = 0.75f,
                const UvTile  &region = UvTile::unit(),
                ICommunicator &comm = SingleArrayComm::instance());
 

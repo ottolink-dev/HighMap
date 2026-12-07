@@ -36,6 +36,7 @@ TEST(MoistureTest, MonolithicMatchesWindPlusMoisture)
                           0.25f, // layer_depth
                           0.05f, // stability
                           0.f,   // blocking
+                          0.75f, // channeling
                           3,     // v_cycles
                           nullptr,
                           &u,
@@ -127,6 +128,7 @@ TEST(MoistureTest, TiledMoistureIsNormalizedAndContinuous)
                           1.f,
                           &p,
                           true,
+                          0.75f,
                           region,
                           comm);
       },

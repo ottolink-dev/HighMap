@@ -149,6 +149,7 @@ Array moisture(const Array   &z,
                float          uplift_scale,
                Array         *p_precip,
                bool           normalize,
+               float          channeling,
                const UvTile  &region,
                ICommunicator &comm)
 {
@@ -159,11 +160,12 @@ Array moisture(const Array   &z,
   wind_simulation_3d(z,
                      angle,
                      speed,
-                     6,     // nz
-                     0.25f, // layer_depth
-                     0.05f, // stability
-                     0.f,   // blocking
-                     3,     // v_cycles
+                     6,          // nz
+                     0.25f,      // layer_depth
+                     0.05f,      // stability
+                     0.f,        // blocking
+                     channeling, // channeling
+                     3,          // v_cycles
                      nullptr,
                      &u,
                      &v,
