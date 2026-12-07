@@ -344,6 +344,8 @@ void kernel wind_3d_prolongate_add_xy(const global float *coarse,
 {
   int i = get_global_id(0);
   int j = get_global_id(1);
+)""
+R""(
 
   if (i >= nx_f || j >= ny_f) return;
 
