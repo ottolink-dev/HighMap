@@ -1,0 +1,16 @@
+\doxysection{High\+Map/src/hydrology/snowpack/snowpack.cpp File Reference}
+\hypertarget{snowpack_8cpp}{}\label{snowpack_8cpp}\index{HighMap/src/hydrology/snowpack/snowpack.cpp@{HighMap/src/hydrology/snowpack/snowpack.cpp}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacehmap}{hmap}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{namespacehmap_adf49f57057904aa72f86e2331ca93cfa}{hmap\+::snowpack\+\_\+cohesion\+\_\+depth}} (const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&p)
+\begin{DoxyCompactList}\small\item\em Depth scale of the cohesion\+: a slope {\ttfamily x} times the repose slope holds {\ttfamily c0 / (x -\/ 1)\texorpdfstring{$^\wedge$}{\string^}2} of snow. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_afa334b1536273837d615eee472bec2ce}{hmap\+::snowpack\+\_\+noise}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&pyramid, int level, float kw, int octaves, uint32\+\_\+t seed)
+\begin{DoxyCompactList}\small\item\em Smooth irregularity\+: fractal Perlin noise with {\ttfamily kw} waves across the domain width, roughly in \mbox{[}-\/1, 1\mbox{]} (standard deviation about 0.\+3), computed on the level {\ttfamily level} of a pyramid and interpolated to its finest level. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_ae4d7cc3cb0193ba9c9964c21daf4b016}{hmap\+::snowpack}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&params=\{\}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+depth\+\_\+map=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+melting\+\_\+map=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+coverage=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+wind=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+avalanche=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+melt=nullptr, float \texorpdfstring{$\ast$}{*}p\+\_\+repose\+\_\+slope=nullptr)
+\begin{DoxyCompactList}\small\item\em Compute the snowpack resting on a terrain. \end{DoxyCompactList}\end{DoxyCompactItemize}

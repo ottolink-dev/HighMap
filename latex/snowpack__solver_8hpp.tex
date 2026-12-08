@@ -1,0 +1,41 @@
+\doxysection{High\+Map/src/hydrology/snowpack/snowpack\+\_\+solver.hpp File Reference}
+\hypertarget{snowpack__solver_8hpp}{}\label{snowpack__solver_8hpp}\index{HighMap/src/hydrology/snowpack/snowpack\_solver.hpp@{HighMap/src/hydrology/snowpack/snowpack\_solver.hpp}}
+
+
+Steps of the snowpack solver (\doxylink{namespacehmap_ae4d7cc3cb0193ba9c9964c21daf4b016}{hmap\+::snowpack}), shared between the files of src/hydrology/snowpack/.  
+
+
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacehmap}{hmap}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \mbox{\hyperlink{namespacehmap_a501c683a2d2aea075ceabf46aaa51b35}{hmap\+::snowpack\+\_\+pyramid}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} array, int n\+\_\+levels)
+\begin{DoxyCompactList}\small\item\em Resolution pyramid of {\ttfamily n\+\_\+levels} levels\+: {\ttfamily array}, then every level the mean of the previous one over cells twice as large (\doxylink{classhmap_1_1Array_a85edd01eae7a96496ed0bd88b14afba6}{Array\+::resample\+\_\+to\+\_\+shape\+\_\+mean}), which keeps the volume of snow. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{namespacehmap_aeba698b2a8c7a311fb0d5246065b35a6}{hmap\+::snowpack\+\_\+level\+\_\+fitting}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&pyramid, int dim)
+\begin{DoxyCompactList}\small\item\em Index of the first level of a pyramid whose largest dimension fits in {\ttfamily dim}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a822a8ae0878dba3843a30e3466ee7025}{hmap\+::snowpack\+\_\+upsample}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&pyramid, int from, int to)
+\begin{DoxyCompactList}\small\item\em Bilinear interpolation of an array given on the level {\ttfamily from} of a pyramid up to the finer level {\ttfamily to}, one level at a time\+: one interpolation over several levels would show the coarse cells. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacehmap_a7d656cb537e0311dd4bbfaada295a7a2}{hmap\+::snowpack\+\_\+upsample\+\_\+state}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z\+\_\+coarse, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snowfall\+\_\+coarse, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z\+\_\+fine, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snowfall\+\_\+fine, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&s\+\_\+coarse, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&r\+\_\+coarse, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&s\+\_\+fine, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&r\+\_\+fine, float mu0, float c0)
+\begin{DoxyCompactList}\small\item\em Snow depth and flowing snow of a level from the solution of the coarser one, the snow input being put back where the fine terrain can hold it without making or losing snow. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{namespacehmap_a13e17028a41795cc0633d4f433dd6427}{hmap\+::snowpack\+\_\+holding\+\_\+depth}} (float x, float c0)
+\begin{DoxyCompactList}\small\item\em Depth of snow a slope {\ttfamily x} times the repose slope can hold. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{namespacehmap_adf49f57057904aa72f86e2331ca93cfa}{hmap\+::snowpack\+\_\+cohesion\+\_\+depth}} (const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&p)
+\begin{DoxyCompactList}\small\item\em Depth scale of the cohesion\+: a slope {\ttfamily x} times the repose slope holds {\ttfamily c0 / (x -\/ 1)\texorpdfstring{$^\wedge$}{\string^}2} of snow. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a6849d6824f5cd329a87a359a5a8367bb}{hmap\+::snowpack\+\_\+wind}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snowfall, float mu0, const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&p)
+\begin{DoxyCompactList}\small\item\em Depth change of the snowfall {\ttfamily snowfall} under the wind, on the grid of the terrain {\ttfamily z}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacehmap_a51820e5926aa43787da57e9f725e04d9}{hmap\+::snowpack\+\_\+relax}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&z\+\_\+pyramid, const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&snowfall\+\_\+pyramid, float mu0, const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&p, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snow, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&surface)
+\begin{DoxyCompactList}\small\item\em Solve gravity and settling on every level, from the coarsest one. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacehmap_a407cbdc40c37a7608fc67e2fa0e5e8eb}{hmap\+::snowpack\+\_\+melt}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&z\+\_\+pyramid, int l\+\_\+meso, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&surface, float mu0, glm\+::vec2 zrange, const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&p, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+melting\+\_\+map, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snow, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+coverage, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+melt)
+\begin{DoxyCompactList}\small\item\em Melt the snowpack and compute its ground cover. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_afa334b1536273837d615eee472bec2ce}{hmap\+::snowpack\+\_\+noise}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&pyramid, int level, float kw, int octaves, uint32\+\_\+t seed)
+\begin{DoxyCompactList}\small\item\em Smooth irregularity\+: fractal Perlin noise with {\ttfamily kw} waves across the domain width, roughly in \mbox{[}-\/1, 1\mbox{]} (standard deviation about 0.\+3), computed on the level {\ttfamily level} of a pyramid and interpolated to its finest level. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Steps of the snowpack solver (\doxylink{namespacehmap_ae4d7cc3cb0193ba9c9964c21daf4b016}{hmap\+::snowpack}), shared between the files of src/hydrology/snowpack/. 
+
+Lengths are in the unit of the heightmap domain, the input being one unit wide\+: the cells of an array of shape {\ttfamily shape} are {\ttfamily 1 / shape.\+x} wide. The solver works on resolution pyramids, {\ttfamily std\+::vector\texorpdfstring{$<$}{<}Array\texorpdfstring{$>$}{>}} whose level 0 is the input and every next level half as fine, all spanning the same domain. Arrays without a border ring hold one value per cell; the relaxation works on arrays with a one-\/cell border ring, set with the helpers of \doxylink{boundary_8hpp}{boundary.\+hpp}. 

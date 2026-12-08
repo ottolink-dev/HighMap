@@ -127,6 +127,7 @@ var hierarchy =
     [ "hmap::Segment2D", "structhmap_1_1Segment2D.html", null ],
     [ "hmap::TerrainTriMesh::ShortestPathResult", "structhmap_1_1TerrainTriMesh_1_1ShortestPathResult.html", null ],
     [ "hmap::SlopeFunction", "classhmap_1_1SlopeFunction.html", null ],
+    [ "hmap::SnowpackParams", "structhmap_1_1SnowpackParams.html", null ],
     [ "hmap::Species", "structhmap_1_1Species.html", null ],
     [ "hmap::SpeciesLookup", "structhmap_1_1SpeciesLookup.html", null ],
     [ "hmap::StepFunction", "classhmap_1_1StepFunction.html", null ],

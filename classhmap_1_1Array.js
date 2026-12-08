@@ -70,6 +70,7 @@ var classhmap_1_1Array =
     [ "resample_to_shape", "classhmap_1_1Array.html#a065a69e1a3477f6dd9f8ab88c1af554d", null ],
     [ "resample_to_shape_bicubic", "classhmap_1_1Array.html#adbd79d599e39db1836e720048c33452f", null ],
     [ "resample_to_shape_bilinear", "classhmap_1_1Array.html#ab274cf96754e95d4703cf78ec4e39397", null ],
+    [ "resample_to_shape_mean", "classhmap_1_1Array.html#a85edd01eae7a96496ed0bd88b14afba6", null ],
     [ "resample_to_shape_nearest", "classhmap_1_1Array.html#aead9df3c2a79ee8bc479b04ca314743e", null ],
     [ "row_to_vector", "classhmap_1_1Array.html#a82d3cc92545cb9ee442d47b4d672750c", null ],
     [ "set_shape", "classhmap_1_1Array.html#afb1e51a296eee1c7375afa500877b261", null ],

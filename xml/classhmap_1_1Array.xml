@@ -2555,6 +2555,38 @@
         </inbodydescription>
         <location file="HighMap/include/highmap/array.hpp" line="820" column="9" bodyfile="HighMap/src/array/methods.cpp" bodystart="486" bodyend="495"/>
       </memberdef>
+      <memberdef kind="function" id="classhmap_1_1Array_1a85edd01eae7a96496ed0bd88b14afba6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array_1a96b9bd19d1212e61b4ac4eb21931b298" kindref="member">Array</ref></type>
+        <definition>Array hmap::Array::resample_to_shape_mean</definition>
+        <argsstring>(glm::ivec2 new_shape) const</argsstring>
+        <name>resample_to_shape_mean</name>
+        <qualifiedname>hmap::Array::resample_to_shape_mean</qualifiedname>
+        <param>
+          <type>glm::ivec2</type>
+          <declname>new_shape</declname>
+        </param>
+        <briefdescription>
+<para>Return a resampled array of shape <computeroutput>new_shape</computeroutput>, every cell taking the mean of the array over the area it covers (box filter). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Meant for downsampling. Each cell of the array contributes in proportion to the area it shares with the cell of the result, so the mean of the array is preserved and a reduction by an integer factor is the plain mean of the blocks of cells (2 x 2 cells for a factor 2). Both arrays span the same domain with pixel-centered cells, like the other resampling methods. Upsampling with it gives a piecewise constant result.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>new_shape</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The target shape for the resampled array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> The resampled array with the specified <computeroutput>new_shape</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/array.hpp" line="836" column="9" bodyfile="HighMap/src/array/methods.cpp" bodystart="497" bodyend="557"/>
+      </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1aead9df3c2a79ee8bc479b04ca314743e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array_1a96b9bd19d1212e61b4ac4eb21931b298" kindref="member">Array</ref></type>
         <definition>Array hmap::Array::resample_to_shape_nearest</definition>
@@ -2586,7 +2618,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="834" column="9" bodyfile="HighMap/src/array/methods.cpp" bodystart="497" bodyend="506"/>
+        <location file="HighMap/include/highmap/array.hpp" line="850" column="9" bodyfile="HighMap/src/array/methods.cpp" bodystart="559" bodyend="568"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1a82d3cc92545cb9ee442d47b4d672750c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; float &gt;</type>
@@ -2619,7 +2651,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="846" column="15" bodyfile="HighMap/src/array/methods.cpp" bodystart="508" bodyend="514"/>
+        <location file="HighMap/include/highmap/array.hpp" line="862" column="15" bodyfile="HighMap/src/array/methods.cpp" bodystart="570" bodyend="576"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1afb1e51a296eee1c7375afa500877b261" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2648,7 +2680,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="853" column="8" bodyfile="HighMap/src/array/array.cpp" bodystart="91" bodyend="101"/>
+        <location file="HighMap/include/highmap/array.hpp" line="869" column="8" bodyfile="HighMap/src/array/array.cpp" bodystart="91" bodyend="101"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1ae2de60a38ccc6d03828840311fd6b095" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2691,7 +2723,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="867" column="8" bodyfile="HighMap/src/array/methods.cpp" bodystart="516" bodyend="523"/>
+        <location file="HighMap/include/highmap/array.hpp" line="883" column="8" bodyfile="HighMap/src/array/methods.cpp" bodystart="578" bodyend="585"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1a9ec7cf1a94d2ae13669af376e1699edc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2714,7 +2746,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="870" column="8" bodyfile="HighMap/src/array/methods.cpp" bodystart="525" bodyend="532"/>
+        <location file="HighMap/include/highmap/array.hpp" line="886" column="8" bodyfile="HighMap/src/array/methods.cpp" bodystart="587" bodyend="594"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1a16e6671dbf3202dbc86f5eccb0fcb1ad" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -2734,7 +2766,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="881" column="7" bodyfile="HighMap/src/array/methods.cpp" bodystart="534" bodyend="537"/>
+        <location file="HighMap/include/highmap/array.hpp" line="897" column="7" bodyfile="HighMap/src/array/methods.cpp" bodystart="596" bodyend="599"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1a7b4999df76dfa1598fb783f5269bf9f5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
@@ -2779,7 +2811,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="890" column="9" bodyfile="HighMap/src/array/methods.cpp" bodystart="539" bodyend="563"/>
+        <location file="HighMap/include/highmap/array.hpp" line="906" column="9" bodyfile="HighMap/src/array/methods.cpp" bodystart="601" bodyend="625"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1a1ee19380a96cf71e11a076f949ae3f9e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
@@ -2813,7 +2845,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="903" column="9" bodyfile="HighMap/src/array/methods.cpp" bodystart="565" bodyend="573"/>
+        <location file="HighMap/include/highmap/array.hpp" line="919" column="9" bodyfile="HighMap/src/array/methods.cpp" bodystart="627" bodyend="635"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1aa681ff740560464d3830d5f7259282fd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2854,7 +2886,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="917" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="96" bodyend="108"/>
+        <location file="HighMap/include/highmap/array.hpp" line="933" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="96" bodyend="108"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1a6cd8060670649c0934ddab573e378d3f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2885,7 +2917,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="929" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="110" bodyend="120"/>
+        <location file="HighMap/include/highmap/array.hpp" line="945" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="110" bodyend="120"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1a35ce8d4088ce4ae21003df18c204b7c6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2941,7 +2973,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="939" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="122" bodyend="130"/>
+        <location file="HighMap/include/highmap/array.hpp" line="955" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="122" bodyend="130"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1a599c6c808e90fb9147454bb76975f466" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3030,7 +3062,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="960" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="132" bodyend="144"/>
+        <location file="HighMap/include/highmap/array.hpp" line="976" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="132" bodyend="144"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1a6059ab180f26a5580f6b271b78836ce4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3111,7 +3143,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="981" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="146" bodyend="163"/>
+        <location file="HighMap/include/highmap/array.hpp" line="997" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="146" bodyend="163"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1a75da0609f64b9410741d198330dde33b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3152,7 +3184,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="998" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="170" bodyend="182"/>
+        <location file="HighMap/include/highmap/array.hpp" line="1014" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="170" bodyend="182"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1abc72128c4c460e993d877cab54e17454" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3193,7 +3225,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="1013" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="165" bodyend="168"/>
+        <location file="HighMap/include/highmap/array.hpp" line="1029" column="8" bodyfile="HighMap/src/array/io.cpp" bodystart="165" bodyend="168"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1Array_1ab364daf525ff393071ae2a2f38d83c02" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; float &gt;</type>
@@ -3227,7 +3259,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="1025" column="15" bodyfile="HighMap/src/array/methods.cpp" bodystart="575" bodyend="581"/>
+        <location file="HighMap/include/highmap/array.hpp" line="1041" column="15" bodyfile="HighMap/src/array/methods.cpp" bodystart="637" bodyend="643"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
@@ -3421,7 +3453,7 @@
         <label>std::vector&lt; float &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="HighMap/include/highmap/array.hpp" line="30" column="1" bodyfile="HighMap/include/highmap/array.hpp" bodystart="31" bodyend="1027"/>
+    <location file="HighMap/include/highmap/array.hpp" line="30" column="1" bodyfile="HighMap/include/highmap/array.hpp" bodystart="31" bodyend="1043"/>
     <listofallmembers>
       <member refid="classhmap_1_1Array_1a9c70ac5b5ca393c53bcc423407572a2b" prot="public" virt="non-virtual"><scope>hmap::Array</scope><name>argmax</name></member>
       <member refid="classhmap_1_1Array_1a96b9bd19d1212e61b4ac4eb21931b298" prot="public" virt="non-virtual"><scope>hmap::Array</scope><name>Array</name></member>
@@ -3497,6 +3529,7 @@
       <member refid="classhmap_1_1Array_1a065a69e1a3477f6dd9f8ab88c1af554d" prot="public" virt="non-virtual"><scope>hmap::Array</scope><name>resample_to_shape</name></member>
       <member refid="classhmap_1_1Array_1adbd79d599e39db1836e720048c33452f" prot="public" virt="non-virtual"><scope>hmap::Array</scope><name>resample_to_shape_bicubic</name></member>
       <member refid="classhmap_1_1Array_1ab274cf96754e95d4703cf78ec4e39397" prot="public" virt="non-virtual"><scope>hmap::Array</scope><name>resample_to_shape_bilinear</name></member>
+      <member refid="classhmap_1_1Array_1a85edd01eae7a96496ed0bd88b14afba6" prot="public" virt="non-virtual"><scope>hmap::Array</scope><name>resample_to_shape_mean</name></member>
       <member refid="classhmap_1_1Array_1aead9df3c2a79ee8bc479b04ca314743e" prot="public" virt="non-virtual"><scope>hmap::Array</scope><name>resample_to_shape_nearest</name></member>
       <member refid="classhmap_1_1Array_1a82d3cc92545cb9ee442d47b4d672750c" prot="public" virt="non-virtual"><scope>hmap::Array</scope><name>row_to_vector</name></member>
       <member refid="classhmap_1_1Array_1afb1e51a296eee1c7375afa500877b261" prot="public" virt="non-virtual"><scope>hmap::Array</scope><name>set_shape</name></member>

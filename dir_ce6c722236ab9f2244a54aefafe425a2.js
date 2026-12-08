@@ -1,5 +1,6 @@
 var dir_ce6c722236ab9f2244a54aefafe425a2 =
 [
+    [ "snowpack", "dir_5ec50e9e2e2f12decee72010fd90dee0.html", "dir_5ec50e9e2e2f12decee72010fd90dee0" ],
     [ "basin_id.cpp", "basin__id_8cpp.html", "basin__id_8cpp" ],
     [ "carve_riverbed.cpp", "carve__riverbed_8cpp.html", "carve__riverbed_8cpp" ],
     [ "coastal_fetch.cpp", "coastal__fetch_8cpp.html", "coastal__fetch_8cpp" ],

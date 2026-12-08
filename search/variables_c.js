@@ -7,13 +7,14 @@ var searchData=
   ['max_5fsteps_4',['max_steps',['../structhmap_1_1RockSimulationOptions.html#a0368f35abadef946b682e9b0762224c5',1,'hmap::RockSimulationOptions']]],
   ['maxage_5',['maxage',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a4a58f6aa57d4f9bfa0fbaccbec73ed3e',1,'hmap::gpu::McDonaldParams::PhysicalParams']]],
   ['meandering_6',['meandering',['../structhmap_1_1gpu_1_1McDonaldParams.html#a2d0dbf68b65cd73c703153fb2a25fd77',1,'hmap::gpu::McDonaldParams']]],
-  ['metric_7',['metric',['../structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig.html#aa2e00e48af26fe6bbd9c8513e95c929e',1,'hmap::TerrainTriMesh::MeshPathCostConfig']]],
-  ['min_8',['min',['../structhmap_1_1AABB2D.html#a0c9eb176bf87c9ecc735e388d4c7c29d',1,'hmap::AABB2D::min'],['../structhmap_1_1BBox2D.html#a6dd17e2fe5d53c1fd281b0d8c5dcb222',1,'hmap::BBox2D::min']]],
-  ['min_5fdistance_9',['min_distance',['../structhmap_1_1PoiGenerationOptions.html#a73c3febddef10e89b7b64ade41da0643',1,'hmap::PoiGenerationOptions']]],
-  ['min_5fvelocity_10',['min_velocity',['../structhmap_1_1RockSimulationOptions.html#ab9cce4b9b260297d0d4274fbdf4722d4',1,'hmap::RockSimulationOptions']]],
-  ['mode_11',['mode',['../structhmap_1_1ComputeMode.html#a88f263de26dea2af6e22e2d4f5f02cab',1,'hmap::ComputeMode']]],
-  ['moore_5f8_12',['MOORE_8',['../namespacehmap_1_1neighborhood.html#a3b2652490f6e51df8fa1de6215d86b20',1,'hmap::neighborhood']]],
-  ['msg_13',['msg',['../structhmap_1_1AssertResults.html#a6cf92a095426d2effa78d2e3113d5cca',1,'hmap::AssertResults']]],
-  ['mu_14',['mu',['../classhmap_1_1ParberryFunction.html#aa696f9cd712760f68d9aa0a376bcef9d',1,'hmap::ParberryFunction']]],
-  ['mutex_15',['mutex',['../structhmap_1_1BigTiffWriter_1_1Impl.html#a2433e06195ccb0bb72be52a6476815bf',1,'hmap::BigTiffWriter::Impl::mutex'],['../structhmap_1_1OpenCVWriter_1_1Impl.html#a895e9f6e06f28ed04b3f0590ecfca283',1,'hmap::OpenCVWriter::Impl::mutex'],['../structhmap_1_1OpenEXRWriter_1_1Impl.html#a5fb3df28a2336bde9b863271f6cc9308',1,'hmap::OpenEXRWriter::Impl::mutex']]]
+  ['melt_5fstrength_7',['melt_strength',['../structhmap_1_1SnowpackParams.html#a4f8ebecd70551d8bfc4c68187bd10645',1,'hmap::SnowpackParams']]],
+  ['metric_8',['metric',['../structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig.html#aa2e00e48af26fe6bbd9c8513e95c929e',1,'hmap::TerrainTriMesh::MeshPathCostConfig']]],
+  ['min_9',['min',['../structhmap_1_1AABB2D.html#a0c9eb176bf87c9ecc735e388d4c7c29d',1,'hmap::AABB2D::min'],['../structhmap_1_1BBox2D.html#a6dd17e2fe5d53c1fd281b0d8c5dcb222',1,'hmap::BBox2D::min']]],
+  ['min_5fdistance_10',['min_distance',['../structhmap_1_1PoiGenerationOptions.html#a73c3febddef10e89b7b64ade41da0643',1,'hmap::PoiGenerationOptions']]],
+  ['min_5fvelocity_11',['min_velocity',['../structhmap_1_1RockSimulationOptions.html#ab9cce4b9b260297d0d4274fbdf4722d4',1,'hmap::RockSimulationOptions']]],
+  ['mode_12',['mode',['../structhmap_1_1ComputeMode.html#a88f263de26dea2af6e22e2d4f5f02cab',1,'hmap::ComputeMode']]],
+  ['moore_5f8_13',['MOORE_8',['../namespacehmap_1_1neighborhood.html#a3b2652490f6e51df8fa1de6215d86b20',1,'hmap::neighborhood']]],
+  ['msg_14',['msg',['../structhmap_1_1AssertResults.html#a6cf92a095426d2effa78d2e3113d5cca',1,'hmap::AssertResults']]],
+  ['mu_15',['mu',['../classhmap_1_1ParberryFunction.html#aa696f9cd712760f68d9aa0a376bcef9d',1,'hmap::ParberryFunction']]],
+  ['mutex_16',['mutex',['../structhmap_1_1BigTiffWriter_1_1Impl.html#a2433e06195ccb0bb72be52a6476815bf',1,'hmap::BigTiffWriter::Impl::mutex'],['../structhmap_1_1OpenCVWriter_1_1Impl.html#a895e9f6e06f28ed04b3f0590ecfca283',1,'hmap::OpenCVWriter::Impl::mutex'],['../structhmap_1_1OpenEXRWriter_1_1Impl.html#a5fb3df28a2336bde9b863271f6cc9308',1,'hmap::OpenEXRWriter::Impl::mutex']]]
 ];

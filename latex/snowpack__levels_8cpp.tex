@@ -1,0 +1,18 @@
+\doxysection{High\+Map/src/hydrology/snowpack/snowpack\+\_\+levels.cpp File Reference}
+\hypertarget{snowpack__levels_8cpp}{}\label{snowpack__levels_8cpp}\index{HighMap/src/hydrology/snowpack/snowpack\_levels.cpp@{HighMap/src/hydrology/snowpack/snowpack\_levels.cpp}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacehmap}{hmap}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \mbox{\hyperlink{namespacehmap_a501c683a2d2aea075ceabf46aaa51b35}{hmap\+::snowpack\+\_\+pyramid}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} array, int n\+\_\+levels)
+\begin{DoxyCompactList}\small\item\em Resolution pyramid of {\ttfamily n\+\_\+levels} levels\+: {\ttfamily array}, then every level the mean of the previous one over cells twice as large (\doxylink{classhmap_1_1Array_a85edd01eae7a96496ed0bd88b14afba6}{Array\+::resample\+\_\+to\+\_\+shape\+\_\+mean}), which keeps the volume of snow. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{namespacehmap_aeba698b2a8c7a311fb0d5246065b35a6}{hmap\+::snowpack\+\_\+level\+\_\+fitting}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&pyramid, int dim)
+\begin{DoxyCompactList}\small\item\em Index of the first level of a pyramid whose largest dimension fits in {\ttfamily dim}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a822a8ae0878dba3843a30e3466ee7025}{hmap\+::snowpack\+\_\+upsample}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&pyramid, int from, int to)
+\begin{DoxyCompactList}\small\item\em Bilinear interpolation of an array given on the level {\ttfamily from} of a pyramid up to the finer level {\ttfamily to}, one level at a time\+: one interpolation over several levels would show the coarse cells. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacehmap_a7d656cb537e0311dd4bbfaada295a7a2}{hmap\+::snowpack\+\_\+upsample\+\_\+state}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z\+\_\+coarse, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snowfall\+\_\+coarse, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z\+\_\+fine, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snowfall\+\_\+fine, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&s\+\_\+coarse, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&r\+\_\+coarse, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&s\+\_\+fine, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&r\+\_\+fine, float mu0, float c0)
+\begin{DoxyCompactList}\small\item\em Snow depth and flowing snow of a level from the solution of the coarser one, the snow input being put back where the fine terrain can hold it without making or losing snow. \end{DoxyCompactList}\end{DoxyCompactItemize}

@@ -76,6 +76,7 @@
     <innerclass refid="classhmap_1_1Path" prot="public">hmap::Path</innerclass>
     <innerclass refid="classhmap_1_1Point" prot="public">hmap::Point</innerclass>
     <innerclass refid="structhmap_1_1FlowGraph" prot="public">hmap::FlowGraph</innerclass>
+    <innerclass refid="structhmap_1_1SnowpackParams" prot="public">hmap::SnowpackParams</innerclass>
     <innerclass refid="structhmap_1_1AssertResults" prot="public">hmap::AssertResults</innerclass>
     <innerclass refid="structhmap_1_1RadixHeap" prot="public">hmap::RadixHeap</innerclass>
     <innerclass refid="structhmap_1_1Recorder" prot="public">hmap::Recorder</innerclass>
@@ -1510,6 +1511,43 @@
         <inbodydescription>
         </inbodydescription>
         <location file="HighMap/include/highmap/hydrology/flow_graph.hpp" line="21" column="1" bodyfile="HighMap/include/highmap/hydrology/flow_graph.hpp" bodystart="22" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacehmap_1ac9a3c2db7272855f66b36ab4278ea70a" prot="public" static="no" strong="no">
+        <type>int</type>
+        <name>SnowpackColoring</name>
+        <qualifiedname>hmap::SnowpackColoring</qualifiedname>
+        <enumvalue id="namespacehmap_1ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad" prot="public">
+          <name>SPC_COVER</name>
+          <briefdescription>
+<para>Snow over the bare ground. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacehmap_1ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9" prot="public">
+          <name>SPC_DEPTH</name>
+          <briefdescription>
+<para>Snow depth as a color ramp over the bare ground. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacehmap_1ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf" prot="public">
+          <name>SPC_PROCESSES</name>
+          <briefdescription>
+<para>Wind drifts, avalanche deposits and release zones. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>What <ref refid="namespacehmap_1a478e1b0d8cf701b8b786d853c3dcd649" kindref="member">hmap::snowpack_colorize</ref> shows. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/hydrology/hydrology.hpp" line="46" column="1" bodyfile="HighMap/include/highmap/hydrology/hydrology.hpp" bodystart="47" bodyend="51"/>
       </memberdef>
       <memberdef kind="enum" id="namespacehmap_1a46291bb4766800deacc1ce9b45a9ea6b" prot="public" static="no" strong="no">
         <type>int</type>
@@ -3184,7 +3222,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/array/array_functions.cpp" line="12" column="8" bodyfile="HighMap/src/array/array_functions.cpp" bodystart="12" bodyend="18" declfile="HighMap/include/highmap/array.hpp" declline="1038" declcolumn="8"/>
+        <location file="HighMap/src/array/array_functions.cpp" line="12" column="8" bodyfile="HighMap/src/array/array_functions.cpp" bodystart="12" bodyend="18" declfile="HighMap/include/highmap/array.hpp" declline="1054" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1af8950d06447258f6e3fc9daf98e01737" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>size_t</type>
@@ -3215,7 +3253,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/array/array_functions.cpp" line="20" column="8" bodyfile="HighMap/src/array/array_functions.cpp" bodystart="20" bodyend="26" declfile="HighMap/include/highmap/array.hpp" declline="1045" declcolumn="8"/>
+        <location file="HighMap/src/array/array_functions.cpp" line="20" column="8" bodyfile="HighMap/src/array/array_functions.cpp" bodystart="20" bodyend="26" declfile="HighMap/include/highmap/array.hpp" declline="1061" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a05ee0ea53f1a06ac43741f11e25ec2cc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -3243,7 +3281,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="1052" column="25" bodyfile="HighMap/include/highmap/array.hpp" bodystart="1052" bodyend="1060"/>
+        <location file="HighMap/include/highmap/array.hpp" line="1068" column="25" bodyfile="HighMap/include/highmap/array.hpp" bodystart="1068" bodyend="1076"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a8a43091b3356d69271fa6d185f5bdcbe" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -3271,7 +3309,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/array.hpp" line="1063" column="25" bodyfile="HighMap/include/highmap/array.hpp" bodystart="1063" bodyend="1071"/>
+        <location file="HighMap/include/highmap/array.hpp" line="1079" column="25" bodyfile="HighMap/include/highmap/array.hpp" bodystart="1079" bodyend="1087"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a0280c43111ab40a6ce58eecca118a37b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -7105,7 +7143,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/boundary/boundary.cpp" line="185" column="7" bodyfile="HighMap/src/boundary/boundary.cpp" bodystart="185" bodyend="225" declfile="HighMap/include/highmap/boundary.hpp" declline="147" declcolumn="7"/>
+        <location file="HighMap/src/boundary/boundary.cpp" line="185" column="7" bodyfile="HighMap/src/boundary/boundary.cpp" bodystart="185" bodyend="226" declfile="HighMap/include/highmap/boundary.hpp" declline="147" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a3d23e9f95cfe4a8ceeecd6ea01d1d3e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -7186,7 +7224,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/boundary/boundary.cpp" line="227" column="6" bodyfile="HighMap/src/boundary/boundary.cpp" bodystart="227" bodyend="296" declfile="HighMap/include/highmap/boundary.hpp" declline="170" declcolumn="6"/>
+        <location file="HighMap/src/boundary/boundary.cpp" line="228" column="6" bodyfile="HighMap/src/boundary/boundary.cpp" bodystart="228" bodyend="297" declfile="HighMap/include/highmap/boundary.hpp" declline="170" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a0cfa879188da80b9e5bf16e8c325c9ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -7262,7 +7300,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/boundary/boundary.cpp" line="298" column="7" bodyfile="HighMap/src/boundary/boundary.cpp" bodystart="298" bodyend="387" declfile="HighMap/include/highmap/boundary.hpp" declline="200" declcolumn="7"/>
+        <location file="HighMap/src/boundary/boundary.cpp" line="299" column="7" bodyfile="HighMap/src/boundary/boundary.cpp" bodystart="299" bodyend="388" declfile="HighMap/include/highmap/boundary.hpp" declline="200" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1abef85b092005d7c5b1d2962c3ed27ef0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -7339,7 +7377,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/boundary/boundary.cpp" line="389" column="7" bodyfile="HighMap/src/boundary/boundary.cpp" bodystart="389" bodyend="413" declfile="HighMap/include/highmap/boundary.hpp" declline="226" declcolumn="7"/>
+        <location file="HighMap/src/boundary/boundary.cpp" line="390" column="7" bodyfile="HighMap/src/boundary/boundary.cpp" bodystart="390" bodyend="414" declfile="HighMap/include/highmap/boundary.hpp" declline="226" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a7b12baa935f3ffb6a16e1809a85d0a6f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>glm::ivec2</type>
@@ -7777,7 +7815,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/boundary/boundary.cpp" line="415" column="6" bodyfile="HighMap/src/boundary/boundary.cpp" bodystart="415" bodyend="440" declfile="HighMap/include/highmap/boundary.hpp" declline="359" declcolumn="6"/>
+        <location file="HighMap/src/boundary/boundary.cpp" line="416" column="6" bodyfile="HighMap/src/boundary/boundary.cpp" bodystart="416" bodyend="441" declfile="HighMap/include/highmap/boundary.hpp" declline="359" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ae8bdfc965780305d1d26ff8b84e1dced" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -7809,7 +7847,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/boundary/boundary.cpp" line="442" column="6" bodyfile="HighMap/src/boundary/boundary.cpp" bodystart="442" bodyend="460" declfile="HighMap/include/highmap/boundary.hpp" declline="373" declcolumn="6"/>
+        <location file="HighMap/src/boundary/boundary.cpp" line="443" column="6" bodyfile="HighMap/src/boundary/boundary.cpp" bodystart="443" bodyend="461" declfile="HighMap/include/highmap/boundary.hpp" declline="373" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a0d2c5bcec4e544a5865c73e649e56be0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10840,7 +10878,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="183" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="183" bodyend="254" declfile="HighMap/include/highmap/colorize.hpp" declline="259" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="183" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="183" bodyend="263" declfile="HighMap/include/highmap/colorize.hpp" declline="259" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a0681ba921814f774569408374886c66c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11027,7 +11065,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="256" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="256" bodyend="416" declfile="HighMap/include/highmap/colorize.hpp" declline="303" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="265" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="265" bodyend="425" declfile="HighMap/include/highmap/colorize.hpp" declline="303" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a39ce8d207e91257de7e98f80acab544f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11133,7 +11171,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="418" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="418" bodyend="466" declfile="HighMap/include/highmap/colorize.hpp" declline="336" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="427" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="427" bodyend="475" declfile="HighMap/include/highmap/colorize.hpp" declline="336" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aaea87a967078703a07be55bcc8a0e506" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11165,7 +11203,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="468" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="468" bodyend="474" declfile="HighMap/include/highmap/colorize.hpp" declline="352" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="477" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="477" bodyend="483" declfile="HighMap/include/highmap/colorize.hpp" declline="352" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aec795a9ab2b98eb95af8e13688175fce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11197,7 +11235,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="476" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="476" bodyend="511" declfile="HighMap/include/highmap/colorize.hpp" declline="363" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="485" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="485" bodyend="520" declfile="HighMap/include/highmap/colorize.hpp" declline="363" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a9acc22005e144b0e2355a58dfcc55a49" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11345,7 +11383,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="513" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="513" bodyend="734" declfile="HighMap/include/highmap/colorize.hpp" declline="392" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="522" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="522" bodyend="747" declfile="HighMap/include/highmap/colorize.hpp" declline="392" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1add71495a25c10df4ab696a6662e741ce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11414,7 +11452,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="736" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="736" bodyend="781" declfile="HighMap/include/highmap/colorize.hpp" declline="442" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="749" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="749" bodyend="794" declfile="HighMap/include/highmap/colorize.hpp" declline="442" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5fb3aceed8d4fd9bb613218bd224159b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11472,7 +11510,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="783" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="783" bodyend="828" declfile="HighMap/include/highmap/colorize.hpp" declline="461" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="796" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="796" bodyend="841" declfile="HighMap/include/highmap/colorize.hpp" declline="461" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1afb1704d090092eb82be2db22fe74dd29" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>glm::vec3</type>
@@ -11670,7 +11708,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="830" column="7" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="830" bodyend="834" declfile="HighMap/include/highmap/colorize.hpp" declline="494" declcolumn="7"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="843" column="7" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="843" bodyend="847" declfile="HighMap/include/highmap/colorize.hpp" declline="494" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad5894053c042e2076fbbc7003bf69451" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11837,7 +11875,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="836" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="836" bodyend="898" declfile="HighMap/include/highmap/colorize.hpp" declline="516" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="849" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="849" bodyend="911" declfile="HighMap/include/highmap/colorize.hpp" declline="516" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aba3c0883b647456926804368b2a0728e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11919,7 +11957,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="900" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="900" bodyend="972" declfile="HighMap/include/highmap/colorize.hpp" declline="534" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="913" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="913" bodyend="985" declfile="HighMap/include/highmap/colorize.hpp" declline="534" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a31a770d3f3a00d8cf4dd8478b5a50a17" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -11963,7 +12001,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="974" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="974" bodyend="998" declfile="HighMap/include/highmap/colorize.hpp" declline="546" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="987" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="987" bodyend="1011" declfile="HighMap/include/highmap/colorize.hpp" declline="546" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5421f279cef2873c17b26c610a7fd87a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -12033,7 +12071,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/colorize/colorize.cpp" line="1000" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="1000" bodyend="1091" declfile="HighMap/include/highmap/colorize.hpp" declline="564" declcolumn="9"/>
+        <location file="HighMap/src/colorize/colorize.cpp" line="1013" column="9" bodyfile="HighMap/src/colorize/colorize.cpp" bodystart="1013" bodyend="1104" declfile="HighMap/include/highmap/colorize.hpp" declline="564" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a54eb8ce4196d73517024dbe2af5af81b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>glm::vec3</type>
@@ -36698,7 +36736,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/basin_id.cpp" line="14" column="7" bodyfile="HighMap/src/hydrology/basin_id.cpp" bodystart="14" bodyend="43" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="60" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/basin_id.cpp" line="14" column="7" bodyfile="HighMap/src/hydrology/basin_id.cpp" bodystart="14" bodyend="43" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="72" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a70e5aa1009c3de1d301e0a8994dd8b03" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -36833,7 +36871,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/carve_riverbed.cpp" line="18" column="7" bodyfile="HighMap/src/hydrology/carve_riverbed.cpp" bodystart="18" bodyend="57" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="89" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/carve_riverbed.cpp" line="18" column="7" bodyfile="HighMap/src/hydrology/carve_riverbed.cpp" bodystart="18" bodyend="57" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="101" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2e0533063a77bfc047472d1d85f3f63c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -36865,7 +36903,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_d8.cpp" line="26" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_d8.cpp" bodystart="26" bodyend="48" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="114" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_d8.cpp" line="26" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_d8.cpp" bodystart="26" bodyend="48" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="126" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a05b9777b63947937181d7b7406e4b50d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -36919,7 +36957,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="17" column="6" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="17" bodyend="38" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="127" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="17" column="6" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="17" bodyend="38" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="139" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ae42a874864d2d8f1a7b580f428395c01" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -36991,7 +37029,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="40" column="6" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="40" bodyend="68" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="143" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="40" column="6" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="40" bodyend="68" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="155" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1add95813f31b18511fc6eeb672c3a056c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; glm::ivec2 &gt;</type>
@@ -37023,7 +37061,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="70" column="13" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="70" bodyend="96" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="156" declcolumn="13"/>
+        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="70" column="13" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="70" bodyend="96" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="168" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a823804201f4a5d9d2f2ada14120a6c8c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; glm::ivec2 &gt;</type>
@@ -37055,7 +37093,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="98" column="13" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="98" bodyend="139" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="167" declcolumn="13"/>
+        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="98" column="13" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="98" bodyend="139" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="179" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2318944325d02f3969aa7fa58b500278" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -37144,7 +37182,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flooding.cpp" line="24" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="24" bodyend="34" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="185" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flooding.cpp" line="24" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="24" bodyend="34" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="197" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab7163130aa2dda2f4ce7293ec4b28751" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -37311,7 +37349,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flooding.cpp" line="36" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="36" bodyend="392" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="209" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flooding.cpp" line="36" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="36" bodyend="392" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="221" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa9640f5effa9ab2cf639f20d1db2940d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -37435,7 +37473,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flooding.cpp" line="394" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="394" bodyend="543" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="237" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flooding.cpp" line="394" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="394" bodyend="543" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="249" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a78e56ff8ef77c1e2309db3b46e66971e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -37575,7 +37613,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flooding.cpp" line="545" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="545" bodyend="571" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="263" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flooding.cpp" line="545" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="545" bodyend="571" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="275" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2d02a8fce7d4c8fc8b75c7aa9a47d166" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -37667,7 +37705,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flooding.cpp" line="573" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="573" bodyend="609" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="299" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flooding.cpp" line="573" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="573" bodyend="609" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="311" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a27b43e17baebd07ebb43808ca0dceb42" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -37720,7 +37758,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_d8.cpp" line="50" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_d8.cpp" bodystart="50" bodyend="100" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="326" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_d8.cpp" line="50" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_d8.cpp" bodystart="50" bodyend="100" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="338" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa774e7d04ba3c90c4d76dedfd8f76245" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -37868,7 +37906,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_stochastic.cpp" line="43" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_stochastic.cpp" bodystart="43" bodyend="129" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="364" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_stochastic.cpp" line="43" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_stochastic.cpp" bodystart="43" bodyend="129" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="376" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa57d9b915210c8b6f9463693b0252ee1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -37994,7 +38032,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="29" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="29" bodyend="259" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="402" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="29" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="29" bodyend="259" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="414" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a33958e179938b34cae43dfd31dd5b476" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -38183,7 +38221,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="261" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="261" bodyend="302" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="444" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="261" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="261" bodyend="302" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="456" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1af8f580c9d50a07585257569bd1160891" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -38218,7 +38256,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_d8.cpp" line="102" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_d8.cpp" bodystart="102" bodyend="134" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="473" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_d8.cpp" line="102" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_d8.cpp" bodystart="102" bodyend="134" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="485" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a819fc20190d598c4664d442ee824fc96" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt;</type>
@@ -38262,7 +38300,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="304" column="13" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="304" bodyend="347" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="492" declcolumn="13"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="304" column="13" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="304" bodyend="347" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="504" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa84fc9cbd0704c16abf21ef12c9c5fad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; float &gt;</type>
@@ -38284,7 +38322,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="349" column="13" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="349" bodyend="406" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="494" declcolumn="13"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="349" column="13" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="349" bodyend="406" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="506" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad1d77ab375dfcca54183bbb687c82e9d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -38307,7 +38345,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="408" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="408" bodyend="457" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="500" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="408" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="408" bodyend="457" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="512" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab4a40ce8de82f97aeaa1dea7a36f94c6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -38355,7 +38393,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_fixing.cpp" line="28" column="7" bodyfile="HighMap/src/hydrology/flow_fixing.cpp" bodystart="28" bodyend="289" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="502" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_fixing.cpp" line="28" column="7" bodyfile="HighMap/src/hydrology/flow_fixing.cpp" bodystart="28" bodyend="289" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="514" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa2b32e5f722d0196c2384a5e3e418c17" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -38533,7 +38571,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_fixing.cpp" line="291" column="7" bodyfile="HighMap/src/hydrology/flow_fixing.cpp" bodystart="291" bodyend="351" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="543" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_fixing.cpp" line="291" column="7" bodyfile="HighMap/src/hydrology/flow_fixing.cpp" bodystart="291" bodyend="351" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="555" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a20cb460ecf96e4608610b5ab9fe8f1b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -38731,7 +38769,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_fixing_mst.cpp" line="38" column="7" bodyfile="HighMap/src/hydrology/flow_fixing_mst.cpp" bodystart="38" bodyend="618" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="589" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_fixing_mst.cpp" line="38" column="7" bodyfile="HighMap/src/hydrology/flow_fixing_mst.cpp" bodystart="38" bodyend="618" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="601" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a397d5d081862e6eca1551acfe0198624" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classhmap_1_1Path" kindref="compound">Path</ref> &gt;</type>
@@ -38828,7 +38866,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_fixing_mst.cpp" line="620" column="13" bodyfile="HighMap/src/hydrology/flow_fixing_mst.cpp" bodystart="620" bodyend="982" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="627" declcolumn="13"/>
+        <location file="HighMap/src/hydrology/flow_fixing_mst.cpp" line="620" column="13" bodyfile="HighMap/src/hydrology/flow_fixing_mst.cpp" bodystart="620" bodyend="982" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="639" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab0fe57b3afd4499d08c362d8acd5f6f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classhmap_1_1Path" kindref="compound">Path</ref> &gt;</type>
@@ -38951,7 +38989,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_fixing_mst.cpp" line="984" column="13" bodyfile="HighMap/src/hydrology/flow_fixing_mst.cpp" bodystart="984" bodyend="1006" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="653" declcolumn="13"/>
+        <location file="HighMap/src/hydrology/flow_fixing_mst.cpp" line="984" column="13" bodyfile="HighMap/src/hydrology/flow_fixing_mst.cpp" bodystart="984" bodyend="1006" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="665" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5fbbe4a3db33c7783faa794c3051ddb4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -39125,7 +39163,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_fixing_mst.cpp" line="1008" column="7" bodyfile="HighMap/src/hydrology/flow_fixing_mst.cpp" bodystart="1008" bodyend="1058" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="687" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_fixing_mst.cpp" line="1008" column="7" bodyfile="HighMap/src/hydrology/flow_fixing_mst.cpp" bodystart="1008" bodyend="1058" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="699" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a4cbd6dd7622a26e446901e1608cc3a87" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Path" kindref="compound">Path</ref></type>
@@ -39362,7 +39400,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_stream.cpp" line="26" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="26" bodyend="231" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="743" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/flow_stream.cpp" line="26" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="26" bodyend="231" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="755" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a73c8de9d1feb25ccd5400352662c19dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Path" kindref="compound">Path</ref></type>
@@ -39509,7 +39547,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_stream.cpp" line="277" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="277" bodyend="475" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="778" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/flow_stream.cpp" line="277" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="277" bodyend="475" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="790" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a8ec1a8c4669cf56b6f9213102e719d3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Path" kindref="compound">Path</ref></type>
@@ -39656,7 +39694,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_stream.cpp" line="233" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="233" bodyend="275" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="814" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/flow_stream.cpp" line="233" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="233" bodyend="275" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="826" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad520fcdbb47fc012dfea450ed2e7fbe0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -39911,7 +39949,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/generate_riverbed.cpp" line="20" column="7" bodyfile="HighMap/src/hydrology/generate_riverbed.cpp" bodystart="20" bodyend="89" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="871" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/generate_riverbed.cpp" line="20" column="7" bodyfile="HighMap/src/hydrology/generate_riverbed.cpp" bodystart="20" bodyend="89" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="883" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a0cb5cc8e5f2cb010a50bda6c17dfb12d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref></type>
@@ -39956,7 +39994,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/hydrology_paths_to_graph.cpp" line="22" column="7" bodyfile="HighMap/src/hydrology/hydrology_paths_to_graph.cpp" bodystart="22" bodyend="156" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="898" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/hydrology_paths_to_graph.cpp" line="22" column="7" bodyfile="HighMap/src/hydrology/hydrology_paths_to_graph.cpp" bodystart="22" bodyend="156" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="910" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a64fbc0261e13ea842762efd3ac6bcc53" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40013,7 +40051,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="30" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="30" bodyend="45" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="911" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="30" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="30" bodyend="45" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="923" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a78419f7981186b40c4a2d04456e4e63f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40204,7 +40242,348 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/snow_simulation.cpp" line="29" column="7" bodyfile="HighMap/src/hydrology/snow_simulation.cpp" bodystart="29" bodyend="85" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="940" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/snow_simulation.cpp" line="29" column="7" bodyfile="HighMap/src/hydrology/snow_simulation.cpp" bodystart="29" bodyend="85" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="952" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1ae4d7cc3cb0193ba9c9964c21daf4b016" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::snowpack</definition>
+        <argsstring>(const Array &amp;z, const SnowpackParams &amp;params={}, const Array *p_depth_map=nullptr, const Array *p_melting_map=nullptr, Array *p_coverage=nullptr, Array *p_wind=nullptr, Array *p_avalanche=nullptr, Array *p_melt=nullptr, float *p_repose_slope=nullptr)</argsstring>
+        <name>snowpack</name>
+        <qualifiedname>hmap::snowpack</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1SnowpackParams" kindref="compound">SnowpackParams</ref> &amp;</type>
+          <declname>params</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_depth_map</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_melting_map</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_coverage</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_wind</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_avalanche</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_melt</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>float *</type>
+          <declname>p_repose_slope</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Compute the snowpack resting on a terrain. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Snowfall, wind drift, avalanches, settling and melt are solved from a coarse grid up to the resolution of the input, each level starting from the solution of the coarser one. The long range transport is thus paid on small grids and the whole solve costs a few tens of sweeps over the input: about two seconds for a 4096 x 4096 heightmap on a desktop processor.</para>
+<para>The result shows what a snow simulation is expected to show: bowls, gullies and the foot of steep slopes collect deep snow, cliffs keep next to none, windward slopes and crests are scoured while the lee side is loaded, the snow surface buries the relief smaller than the snow is deep, and below the snowline the regular cover is gone while the deep deposits remain.</para>
+<para>The results are consistent across resolutions: the same terrain computed at 1024 and at 4096 carries the same snow, the finer one with more detail.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Terrain elevation. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>params</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Solver parameters. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_depth_map</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional snowfall multiplier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_melting_map</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional melt factor in [0, 1] (1 clears everything), replacing the altitude and sun based melt. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_coverage</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional ground cover in [0, 1], patchy where thin. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_wind</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional depth moved by the wind, deposit positive. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_avalanche</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional depth moved by gravity, deposit positive. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_melt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional depth removed by melt. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_repose_slope</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional repose slope used, rise over run. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Snow depth, in the unit of the elevation.</para>
+</simplesect>
+<bold>Example</bold> <programlisting filename="ex_snowpack.cpp"><codeline><highlight class="preprocessor">#include<sp/>&quot;<ref refid="highmap_8hpp" kindref="compound">highmap.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="main_8cpp_1a3c04138a5bfe5d72780bb7e82a18e627" kindref="member">main</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal">{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::ivec2<sp/>shape<sp/>=<sp/>{256,<sp/>256};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::vec2<sp/><sp/>kw<sp/>=<sp/>{4.f,<sp/>4.f};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed<sp/>=<sp/>2;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1a041b03657bcd71d20dcf2b95cd1618dd" kindref="member">hmap::noise_fbm</ref>(<ref refid="namespacehmap_1ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581" kindref="member">hmap::NoiseType::PERLIN</ref>,<sp/>shape,<sp/>kw,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1a2f79d48265d4af608c9cb9ff078e7e01" kindref="member">hmap::bulkify</ref>(z,<sp/><ref refid="namespacehmap_1a55542a66f890ef9ecf5f82af2c23a0cfae1780174f7412d5a5593b324ea0db7cb" kindref="member">hmap::PrimitiveType::PRIM_CUBIC_PULSE</ref>,<sp/>1.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>default<sp/>parameters</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>snow_depth<sp/>=<sp/><ref refid="namespacehmap_1ae4d7cc3cb0193ba9c9964c21daf4b016" kindref="member">hmap::snowpack</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>light<sp/>powder<sp/>and<sp/>a<sp/>strong<sp/>wind<sp/>blowing<sp/>toward<sp/>the<sp/>west,<sp/>without<sp/>melt</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1SnowpackParams" kindref="compound">hmap::SnowpackParams</ref><sp/>params;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>params.<ref refid="structhmap_1_1SnowpackParams_1a81749c5087bfe8f60ad6638c0a4d3805" kindref="member">density</ref><sp/>=<sp/>0.2f;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>params.<ref refid="structhmap_1_1SnowpackParams_1a41836d042c746197a72dd97958c640ab" kindref="member">wind_strength</ref><sp/>=<sp/>1.f;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>params.<ref refid="structhmap_1_1SnowpackParams_1a51112dc458824e9e9bf028967271a39b" kindref="member">wind_angle</ref><sp/>=<sp/>180.f;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>params.<ref refid="structhmap_1_1SnowpackParams_1a4f8ebecd70551d8bfc4c68187bd10645" kindref="member">melt_strength</ref><sp/>=<sp/>0.f;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>wind;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>snow_depth_wind<sp/>=<sp/><ref refid="namespacehmap_1ae4d7cc3cb0193ba9c9964c21daf4b016" kindref="member">hmap::snowpack</ref>(z,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>params,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/></highlight><highlight class="comment">//<sp/>depth_map</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/></highlight><highlight class="comment">//<sp/>melting_map</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/></highlight><highlight class="comment">//<sp/>coverage</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;wind);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>z.<ref refid="classhmap_1_1Array_1a00b8f7462c1e22b1da8a67ec62d4c8c8" kindref="member">dump</ref>(</highlight><highlight class="stringliteral">&quot;z.png&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>snow_depth.<ref refid="classhmap_1_1Array_1a00b8f7462c1e22b1da8a67ec62d4c8c8" kindref="member">dump</ref>(</highlight><highlight class="stringliteral">&quot;snow_depth.png&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>(z<sp/>+<sp/>snow_depth).dump(</highlight><highlight class="stringliteral">&quot;z_snow.png&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>each<sp/>panel<sp/>normalized:<sp/>the<sp/>snow<sp/>is<sp/>a<sp/>few<sp/>hundredths<sp/>of<sp/>the<sp/>relief</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ac2452e568959bc21c9b7b09202e5977a" kindref="member">hmap::export_banner_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_snowpack.png&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{z,<sp/>snow_depth,<sp/>snow_depth_wind,<sp/>wind},</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced" kindref="member">hmap::Cmap::JET</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">,<sp/></highlight><highlight class="comment">//<sp/>hillshading</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);<sp/></highlight><highlight class="comment">//<sp/>normalize_arrays</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting></para>
+<para><bold>Result</bold> <image type="html" name="ex_snowpack.png"></image>
+ </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/snowpack/snowpack.cpp" line="276" column="7" bodyfile="HighMap/src/hydrology/snowpack/snowpack.cpp" bodystart="276" bodyend="358" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="999" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a478e1b0d8cf701b8b786d853c3dcd649" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
+        <definition>Texture hmap::snowpack_colorize</definition>
+        <argsstring>(const Array &amp;z, const Array &amp;snow_depth, const Array &amp;coverage, float depth_ref, float repose_slope=1.5f, SnowpackColoring coloring=SPC_COVER, const Array *p_wind=nullptr, const Array *p_avalanche=nullptr, const Array *p_melt=nullptr, glm::vec3 snow_color={0.95f, 0.96f, 0.98f}, glm::vec3 ground_color={0.36f, 0.33f, 0.30f})</argsstring>
+        <name>snowpack_colorize</name>
+        <qualifiedname>hmap::snowpack_colorize</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>snow_depth</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>coverage</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>depth_ref</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>repose_slope</declname>
+          <defval>1.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type><ref refid="namespacehmap_1ac9a3c2db7272855f66b36ab4278ea70a" kindref="member">SnowpackColoring</ref></type>
+          <declname>coloring</declname>
+          <defval><ref refid="namespacehmap_1ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad" kindref="member">SPC_COVER</ref></defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_wind</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_avalanche</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_melt</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>glm::vec3</type>
+          <declname>snow_color</declname>
+          <defval>{0.95<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 0.96<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 0.98<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>}</defval>
+        </param>
+        <param>
+          <type>glm::vec3</type>
+          <declname>ground_color</declname>
+          <defval>{0.36<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 0.33<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 0.30f}</defval>
+        </param>
+        <briefdescription>
+<para>Color view of a snowpack, meant for inspection. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Terrain elevation the snowpack was computed on. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>snow_depth</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Snow depth returned by <ref refid="namespacehmap_1ae4d7cc3cb0193ba9c9964c21daf4b016" kindref="member">hmap::snowpack</ref>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>coverage</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Ground cover in [0, 1] returned by <ref refid="namespacehmap_1ae4d7cc3cb0193ba9c9964c21daf4b016" kindref="member">hmap::snowpack</ref>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>depth_ref</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Snowfall depth, used to scale the color ramps. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>repose_slope</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repose slope used by the solver, rise over run. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>coloring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>What to show. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_wind</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional wind drift layer (for SPC_PROCESSES). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_avalanche</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional avalanche layer (for SPC_PROCESSES). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_melt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional melt layer (for SPC_PROCESSES). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>snow_color</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Color of the snow. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ground_color</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Color of the bare ground. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Opaque RGBA texture. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/snowpack/snowpack_colorize.cpp" line="40" column="9" bodyfile="HighMap/src/hydrology/snowpack/snowpack_colorize.cpp" bodystart="40" bodyend="137" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1025" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a3a5454dd7547ce6b9d995be17a2ac410" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40314,7 +40693,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="78" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="78" bodyend="98" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="987" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="78" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="78" bodyend="98" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1073" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a3aebd62906b90ccfde11140e13b0853f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -40413,7 +40792,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="47" column="6" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="47" bodyend="76" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1017" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="47" column="6" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="47" bodyend="76" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1103" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a136f042ce2ad8c14033f4d839f56265d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40504,7 +40883,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="100" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="100" bodyend="242" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1057" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="100" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="100" bodyend="242" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1143" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1afad09b723c82dd7f0a0f7365e74b1edf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40595,7 +40974,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="244" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="244" bodyend="302" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1095" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="244" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="244" bodyend="302" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1181" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab562e00b361d918c52dd5860fc88ae06" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40681,7 +41060,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="304" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="304" bodyend="334" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1121" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="304" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="304" bodyend="334" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1207" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad39c72e2b4c07d3013f7b0143c31137c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40736,7 +41115,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="336" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="336" bodyend="343" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1141" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="336" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="336" bodyend="343" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1227" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1abc5928f49e530927c8fb61a9afea3274" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40815,7 +41194,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="345" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="345" bodyend="362" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1165" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="345" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="345" bodyend="362" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1251" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a7d7c20120bea803d47a9a8394007e383" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -43090,6 +43469,7 @@ The output path consists of:<itemizedlist>
 <para>Resample an array to a target array using bicubic interpolation. </para>
         </briefdescription>
         <detaileddescription>
+<para>With <computeroutput>pixel_centered</computeroutput>, the samples are the cell centers of the target over its rectangle, as in the OpenCL version.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>source</parametername>
@@ -43127,7 +43507,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="30" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="30" bodyend="44" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="26" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="30" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="30" bodyend="44" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="29" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a639a75e6e80e48308ccd0ac88521dd9b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43165,6 +43545,7 @@ The output path consists of:<itemizedlist>
 <para>Resample a source array into a target array using bicubic interpolation between two local axis-aligned bounding boxes. </para>
         </briefdescription>
         <detaileddescription>
+<para>With <computeroutput>pixel_centered</computeroutput>, the samples are the cell centers of the target over its rectangle, as in the OpenCL version.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>source</parametername>
@@ -43218,7 +43599,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="46" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="46" bodyend="127" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="42" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="46" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="46" bodyend="138" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="48" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a28a6744fc26597330ca8eb9bbc4cd68e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43248,6 +43629,7 @@ The output path consists of:<itemizedlist>
 <para>Resample an array to a target array using bilinear interpolation. </para>
         </briefdescription>
         <detaileddescription>
+<para>With <computeroutput>pixel_centered</computeroutput>, the samples are the cell centers of the target over its rectangle. Beyond the outer cell centers of the source, its border values are repeated. Both as in the OpenCL version.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>source</parametername>
@@ -43285,7 +43667,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="129" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="129" bodyend="143" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="57" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="140" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="140" bodyend="154" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="67" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5e1b5a9e986f8a999e5343b42e485941" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43323,6 +43705,7 @@ The output path consists of:<itemizedlist>
 <para>Resample a source array into a target array using bilinear interpolation between two local axis-aligned bounding boxes. </para>
         </briefdescription>
         <detaileddescription>
+<para>With <computeroutput>pixel_centered</computeroutput>, the samples are the cell centers of the target over its rectangle. Beyond the outer cell centers of the source, its border values are repeated. Both as in the OpenCL version.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>source</parametername>
@@ -43376,7 +43759,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="145" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="145" bodyend="216" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="73" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="156" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="156" bodyend="240" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="87" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab55e8132857fc52e7ac7947d82c334e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43430,7 +43813,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="218" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="218" bodyend="230" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="88" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="242" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="242" bodyend="254" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="102" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a088771bf55f15962274d038573818bda" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43508,7 +43891,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="232" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="232" bodyend="265" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="102" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="256" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="256" bodyend="289" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="116" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a1489cc458b4e23a36b8c35faa960d358" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -43577,7 +43960,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="267" column="7" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="267" bodyend="327" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="118" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="291" column="7" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="291" bodyend="351" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="132" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ac933aac4efd0e34ce5189dc31ec8f565" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43655,7 +44038,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="417" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="417" bodyend="456" declfile="HighMap/include/highmap/interpolate/interpolate_terrain.hpp" declline="37" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="441" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="441" bodyend="480" declfile="HighMap/include/highmap/interpolate/interpolate_terrain.hpp" declline="37" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aef1dc5b3a25a153ec393f440909854b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43733,7 +44116,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="458" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="458" bodyend="482" declfile="HighMap/include/highmap/interpolate/interpolate_terrain.hpp" declline="54" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="482" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="482" bodyend="506" declfile="HighMap/include/highmap/interpolate/interpolate_terrain.hpp" declline="54" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aac431d556c43836da36b005458707c62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43837,7 +44220,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="362" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="362" bodyend="415" declfile="HighMap/include/highmap/interpolate/interpolate_terrain.hpp" declline="74" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="386" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="386" bodyend="439" declfile="HighMap/include/highmap/interpolate/interpolate_terrain.hpp" declline="74" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab2ccc1e1c927a48b77dc77df3b37b5c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -69271,7 +69654,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/shadows/shadows.cpp" line="16" column="7" bodyfile="HighMap/src/shadows/shadows.cpp" bodystart="16" bodyend="31" declfile="HighMap/include/highmap/shadows.hpp" declline="51" declcolumn="7"/>
+        <location file="HighMap/src/shadows/shadows.cpp" line="19" column="7" bodyfile="HighMap/src/shadows/shadows.cpp" bodystart="19" bodyend="34" declfile="HighMap/include/highmap/shadows.hpp" declline="51" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a12f76d80fee40f96dc5b6540bb83be80" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -69315,7 +69698,63 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/shadows/shadows.cpp" line="52" column="7" bodyfile="HighMap/src/shadows/shadows.cpp" bodystart="52" bodyend="69" declfile="HighMap/include/highmap/shadows.hpp" declline="67" declcolumn="7"/>
+        <location file="HighMap/src/shadows/shadows.cpp" line="55" column="7" bodyfile="HighMap/src/shadows/shadows.cpp" bodystart="55" bodyend="72" declfile="HighMap/include/highmap/shadows.hpp" declline="67" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1aaaae1b21ff6c02c6e1d6e8499771f96a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::shadow_grid</definition>
+        <argsstring>(const Array &amp;z, float shadow_talus, float azimuth)</argsstring>
+        <name>shadow_grid</name>
+        <qualifiedname>hmap::shadow_grid</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>shadow_talus</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>azimuth</declname>
+        </param>
+        <briefdescription>
+<para>Compute the shadow intensity using a grid-based technique, for a light coming from any horizontal direction. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The shadow line starts at the terrain on the side facing the light and descends by <computeroutput>shadow_talus</computeroutput> per cell traveled away from it; it is marched line by line across the grid, the value entering a cell being interpolated between the two cells of the previous line it comes from. The result is the elevation of the terrain minus the shadow line: zero where the cell is lit, negative and as deep as the cell lies below the shadow line otherwise. With <computeroutput>azimuth = 180</computeroutput> (light coming from the low <computeroutput>i</computeroutput> side) it is the same as <computeroutput>shadow_grid(z, shadow_talus)</computeroutput>.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input array representing the heightmap. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>shadow_talus</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Drop of the shadow line per cell traveled. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>azimuth</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Horizontal direction toward the light, in degrees, counted from the <computeroutput>i</computeroutput> axis toward the <computeroutput>j</computeroutput> axis. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> Resulting shadow intensity map. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/shadows/shadows.cpp" line="74" column="7" bodyfile="HighMap/src/shadows/shadows.cpp" bodystart="74" bodyend="135" declfile="HighMap/include/highmap/shadows.hpp" declline="88" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ac28f43b4f0b1b481dc8eb528f1be0f3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -69386,7 +69825,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/shadows/shadows.cpp" line="71" column="7" bodyfile="HighMap/src/shadows/shadows.cpp" bodystart="71" bodyend="131" declfile="HighMap/include/highmap/shadows.hpp" declline="82" declcolumn="7"/>
+        <location file="HighMap/src/shadows/shadows.cpp" line="137" column="7" bodyfile="HighMap/src/shadows/shadows.cpp" bodystart="137" bodyend="197" declfile="HighMap/include/highmap/shadows.hpp" declline="103" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a03570be180e333d82101d31482e78829" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -69484,7 +69923,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/shadows/shadows.cpp" line="33" column="7" bodyfile="HighMap/src/shadows/shadows.cpp" bodystart="33" bodyend="50" declfile="HighMap/include/highmap/shadows.hpp" declline="111" declcolumn="7"/>
+        <location file="HighMap/src/shadows/shadows.cpp" line="36" column="7" bodyfile="HighMap/src/shadows/shadows.cpp" bodystart="36" bodyend="53" declfile="HighMap/include/highmap/shadows.hpp" declline="132" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a73ba305b4bddf744368a107525bb3c81" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Path" kindref="compound">Path</ref></type>
@@ -79732,6 +80171,554 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         <inbodydescription>
         </inbodydescription>
         <location file="HighMap/src/gradient/gradient.cpp" line="60" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="60" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1adf49f57057904aa72f86e2331ca93cfa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float hmap::snowpack_cohesion_depth</definition>
+        <argsstring>(const SnowpackParams &amp;p)</argsstring>
+        <name>snowpack_cohesion_depth</name>
+        <qualifiedname>hmap::snowpack_cohesion_depth</qualifiedname>
+        <param>
+          <type>const <ref refid="structhmap_1_1SnowpackParams" kindref="compound">SnowpackParams</ref> &amp;</type>
+          <declname>p</declname>
+        </param>
+        <briefdescription>
+<para>Depth scale of the cohesion: a slope <computeroutput>x</computeroutput> times the repose slope holds <computeroutput>c0 / (x - 1)^2</computeroutput> of snow. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/snowpack/snowpack.cpp" line="245" column="7" bodyfile="HighMap/src/hydrology/snowpack/snowpack.cpp" bodystart="245" bodyend="249" declfile="HighMap/src/hydrology/snowpack/snowpack_solver.hpp" declline="95" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1afa334b1536273837d615eee472bec2ce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::snowpack_noise</definition>
+        <argsstring>(const std::vector&lt; Array &gt; &amp;pyramid, int level, float kw, int octaves, uint32_t seed)</argsstring>
+        <name>snowpack_noise</name>
+        <qualifiedname>hmap::snowpack_noise</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt; &amp;</type>
+          <declname>pyramid</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>level</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>kw</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>octaves</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>seed</declname>
+        </param>
+        <briefdescription>
+<para>Smooth irregularity: fractal Perlin noise with <computeroutput>kw</computeroutput> waves across the domain width, roughly in [-1, 1] (standard deviation about 0.3), computed on the level <computeroutput>level</computeroutput> of a pyramid and interpolated to its finest level. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/snowpack/snowpack.cpp" line="253" column="7" bodyfile="HighMap/src/hydrology/snowpack/snowpack.cpp" bodystart="253" bodyend="274" declfile="HighMap/src/hydrology/snowpack/snowpack_solver.hpp" declline="161" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a501c683a2d2aea075ceabf46aaa51b35" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt;</type>
+        <definition>std::vector&lt; Array &gt; hmap::snowpack_pyramid</definition>
+        <argsstring>(Array array, int n_levels)</argsstring>
+        <name>snowpack_pyramid</name>
+        <qualifiedname>hmap::snowpack_pyramid</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+          <declname>array</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>n_levels</declname>
+        </param>
+        <briefdescription>
+<para>Resolution pyramid of <computeroutput>n_levels</computeroutput> levels: <computeroutput>array</computeroutput>, then every level the mean of the previous one over cells twice as large (<ref refid="classhmap_1_1Array_1a85edd01eae7a96496ed0bd88b14afba6" kindref="member">Array::resample_to_shape_mean</ref>), which keeps the volume of snow. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/snowpack/snowpack_levels.cpp" line="44" column="13" bodyfile="HighMap/src/hydrology/snowpack/snowpack_levels.cpp" bodystart="44" bodyend="57" declfile="HighMap/src/hydrology/snowpack/snowpack_solver.hpp" declline="35" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1aeba698b2a8c7a311fb0d5246065b35a6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int hmap::snowpack_level_fitting</definition>
+        <argsstring>(const std::vector&lt; Array &gt; &amp;pyramid, int dim)</argsstring>
+        <name>snowpack_level_fitting</name>
+        <qualifiedname>hmap::snowpack_level_fitting</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt; &amp;</type>
+          <declname>pyramid</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>dim</declname>
+        </param>
+        <briefdescription>
+<para>Index of the first level of a pyramid whose largest dimension fits in <computeroutput>dim</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/snowpack/snowpack_levels.cpp" line="59" column="5" bodyfile="HighMap/src/hydrology/snowpack/snowpack_levels.cpp" bodystart="59" bodyend="68" declfile="HighMap/src/hydrology/snowpack/snowpack_solver.hpp" declline="41" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a822a8ae0878dba3843a30e3466ee7025" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::snowpack_upsample</definition>
+        <argsstring>(const Array &amp;array, const std::vector&lt; Array &gt; &amp;pyramid, int from, int to)</argsstring>
+        <name>snowpack_upsample</name>
+        <qualifiedname>hmap::snowpack_upsample</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>array</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt; &amp;</type>
+          <declname>pyramid</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>to</declname>
+        </param>
+        <briefdescription>
+<para>Bilinear interpolation of an array given on the level <computeroutput>from</computeroutput> of a pyramid up to the finer level <computeroutput>to</computeroutput>, one level at a time: one interpolation over several levels would show the coarse cells. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/snowpack/snowpack_levels.cpp" line="70" column="7" bodyfile="HighMap/src/hydrology/snowpack/snowpack_levels.cpp" bodystart="70" bodyend="81" declfile="HighMap/src/hydrology/snowpack/snowpack_solver.hpp" declline="48" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a7d656cb537e0311dd4bbfaada295a7a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::snowpack_upsample_state</definition>
+        <argsstring>(const Array &amp;z_coarse, const Array &amp;snowfall_coarse, const Array &amp;z_fine, const Array &amp;snowfall_fine, const Array &amp;s_coarse, const Array &amp;r_coarse, Array &amp;s_fine, Array &amp;r_fine, float mu0, float c0)</argsstring>
+        <name>snowpack_upsample_state</name>
+        <qualifiedname>hmap::snowpack_upsample_state</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z_coarse</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>snowfall_coarse</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z_fine</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>snowfall_fine</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>s_coarse</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>r_coarse</declname>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>s_fine</declname>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>r_fine</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>mu0</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>c0</declname>
+        </param>
+        <briefdescription>
+<para>Snow depth and flowing snow of a level from the solution of the coarser one, the snow input being put back where the fine terrain can hold it without making or losing snow. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z_coarse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Terrain of the coarse level. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>snowfall_coarse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Snow input of the coarse level. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>z_fine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Terrain of the fine level. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>snowfall_fine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Snow input of the fine level. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>s_coarse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Snow depth of the coarse level, with a border ring. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>r_coarse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Flowing snow of the coarse level, with a border ring. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>s_fine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Snow depth of the fine level, with a zero border ring. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>r_fine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Flowing snow of the fine level, with a zero border ring. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repose slope. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>c0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Cohesion depth scale. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/snowpack/snowpack_levels.cpp" line="88" column="6" bodyfile="HighMap/src/hydrology/snowpack/snowpack_levels.cpp" bodystart="88" bodyend="190" declfile="HighMap/src/hydrology/snowpack/snowpack_solver.hpp" declline="71" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a407cbdc40c37a7608fc67e2fa0e5e8eb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::snowpack_melt</definition>
+        <argsstring>(const std::vector&lt; Array &gt; &amp;z_pyramid, int l_meso, const Array &amp;surface, float mu0, glm::vec2 zrange, const SnowpackParams &amp;p, const Array *p_melting_map, Array &amp;snow, Array *p_coverage, Array *p_melt)</argsstring>
+        <name>snowpack_melt</name>
+        <qualifiedname>hmap::snowpack_melt</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt; &amp;</type>
+          <declname>z_pyramid</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>l_meso</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>surface</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>mu0</declname>
+        </param>
+        <param>
+          <type>glm::vec2</type>
+          <declname>zrange</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1SnowpackParams" kindref="compound">SnowpackParams</ref> &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_melting_map</declname>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>snow</declname>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_coverage</declname>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_melt</declname>
+        </param>
+        <briefdescription>
+<para>Melt the snowpack and compute its ground cover. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z_pyramid</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Terrain pyramid. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>l_meso</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Level the cast shadows are computed on. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>surface</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Snow surface on the finest level. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repose slope. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>zrange</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Elevation range the snowline refers to. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_melting_map</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional melt factor replacing the melt model. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>snow</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Snow depth, melted in place. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_coverage</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional ground cover. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_melt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional depth removed by melt. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/snowpack/snowpack_melt.cpp" line="195" column="6" bodyfile="HighMap/src/hydrology/snowpack/snowpack_melt.cpp" bodystart="195" bodyend="280" declfile="HighMap/src/hydrology/snowpack/snowpack_solver.hpp" declline="143" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a51820e5926aa43787da57e9f725e04d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::snowpack_relax</definition>
+        <argsstring>(const std::vector&lt; Array &gt; &amp;z_pyramid, const std::vector&lt; Array &gt; &amp;snowfall_pyramid, float mu0, const SnowpackParams &amp;p, Array &amp;snow, Array &amp;surface)</argsstring>
+        <name>snowpack_relax</name>
+        <qualifiedname>hmap::snowpack_relax</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt; &amp;</type>
+          <declname>z_pyramid</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt; &amp;</type>
+          <declname>snowfall_pyramid</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>mu0</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1SnowpackParams" kindref="compound">SnowpackParams</ref> &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>snow</declname>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>surface</declname>
+        </param>
+        <briefdescription>
+<para>Solve gravity and settling on every level, from the coarsest one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z_pyramid</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Terrain pyramid. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>snowfall_pyramid</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Snow input pyramid (snowfall after the wind). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repose slope. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>snow</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Snow depth of the finest level. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>surface</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Snow surface of the finest level. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/snowpack/snowpack_relaxation.cpp" line="392" column="6" bodyfile="HighMap/src/hydrology/snowpack/snowpack_relaxation.cpp" bodystart="392" bodyend="471" declfile="HighMap/src/hydrology/snowpack/snowpack_solver.hpp" declline="120" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a13e17028a41795cc0633d4f433dd6427" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float hmap::snowpack_holding_depth</definition>
+        <argsstring>(float x, float c0)</argsstring>
+        <name>snowpack_holding_depth</name>
+        <qualifiedname>hmap::snowpack_holding_depth</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>c0</declname>
+        </param>
+        <briefdescription>
+<para>Depth of snow a slope <computeroutput>x</computeroutput> times the repose slope can hold. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/snowpack/snowpack_solver.hpp" line="85" column="14" bodyfile="HighMap/src/hydrology/snowpack/snowpack_solver.hpp" bodystart="85" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a6849d6824f5cd329a87a359a5a8367bb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::snowpack_wind</definition>
+        <argsstring>(const Array &amp;z, const Array &amp;snowfall, float mu0, const SnowpackParams &amp;p)</argsstring>
+        <name>snowpack_wind</name>
+        <qualifiedname>hmap::snowpack_wind</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>snowfall</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>mu0</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1SnowpackParams" kindref="compound">SnowpackParams</ref> &amp;</type>
+          <declname>p</declname>
+        </param>
+        <briefdescription>
+<para>Depth change of the snowfall <computeroutput>snowfall</computeroutput> under the wind, on the grid of the terrain <computeroutput>z</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/snowpack/snowpack_wind.cpp" line="197" column="7" bodyfile="HighMap/src/hydrology/snowpack/snowpack_wind.cpp" bodystart="197" bodyend="249" declfile="HighMap/src/hydrology/snowpack/snowpack_solver.hpp" declline="103" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a567abeb8b68a281411d811987a84ee42" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>

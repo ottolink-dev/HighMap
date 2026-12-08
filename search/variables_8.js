@@ -17,8 +17,9 @@ var searchData=
   ['ir_5fregion_14',['ir_region',['../structhmap_1_1TerrainTextureParams.html#aab8e4692d533eb420f32ca14e9f4167a',1,'hmap::TerrainTextureParams']]],
   ['is_5fopen_15',['is_open',['../structhmap_1_1BigTiffWriter_1_1Impl.html#aacf4c1d9e3c003bc403ae356c837576f',1,'hmap::BigTiffWriter::Impl::is_open'],['../structhmap_1_1OpenCVWriter_1_1Impl.html#afba9923621eff69551906737916f0924',1,'hmap::OpenCVWriter::Impl::is_open'],['../structhmap_1_1OpenEXRWriter_1_1Impl.html#a8c7de7055e5343eb5ab2b52e7bc879e8',1,'hmap::OpenEXRWriter::Impl::is_open']]],
   ['items_16',['items',['../classhmap_1_1ScatterField.html#aeb89e13a2a22fc06a08bc02e0fdcaa61',1,'hmap::ScatterField']]],
-  ['iters0_17',['iters0',['../structhmap_1_1MiseParams.html#a9ad49abe9a33315a61f5424e3a4ab52e',1,'hmap::MiseParams']]],
-  ['iters_5fdecay_18',['iters_decay',['../structhmap_1_1MiseParams.html#ae1ba6d69d13230162b42e80d8b23ec11',1,'hmap::MiseParams']]],
-  ['iters_5fmin_19',['iters_min',['../structhmap_1_1MiseParams.html#a4a003fe7c81ee8e9a98403d5d97287f2',1,'hmap::MiseParams']]],
-  ['itp_5ffct_20',['itp_fct',['../classhmap_1_1ValueDelaunayNoiseFunction.html#a9420f8858c60d684a3989b104c1a84ca',1,'hmap::ValueDelaunayNoiseFunction::itp_fct'],['../classhmap_1_1ValueLinearNoiseFunction.html#a22be3aacaf1efb7fc2d7dcb49f56eb49',1,'hmap::ValueLinearNoiseFunction::itp_fct']]]
+  ['iterations_17',['iterations',['../structhmap_1_1SnowpackParams.html#ac7f3265acfbcedcbc2d2f12423facaa5',1,'hmap::SnowpackParams']]],
+  ['iters0_18',['iters0',['../structhmap_1_1MiseParams.html#a9ad49abe9a33315a61f5424e3a4ab52e',1,'hmap::MiseParams']]],
+  ['iters_5fdecay_19',['iters_decay',['../structhmap_1_1MiseParams.html#ae1ba6d69d13230162b42e80d8b23ec11',1,'hmap::MiseParams']]],
+  ['iters_5fmin_20',['iters_min',['../structhmap_1_1MiseParams.html#a4a003fe7c81ee8e9a98403d5d97287f2',1,'hmap::MiseParams']]],
+  ['itp_5ffct_21',['itp_fct',['../classhmap_1_1ValueDelaunayNoiseFunction.html#a9420f8858c60d684a3989b104c1a84ca',1,'hmap::ValueDelaunayNoiseFunction::itp_fct'],['../classhmap_1_1ValueLinearNoiseFunction.html#a22be3aacaf1efb7fc2d7dcb49f56eb49',1,'hmap::ValueLinearNoiseFunction::itp_fct']]]
 ];

@@ -162,6 +162,8 @@ glm\+::vec2 \mbox{\hyperlink{classhmap_1_1Array_a0f24eccb4dde5f52719455df598c5af
 \begin{DoxyCompactList}\small\item\em Return a resampled array of shape {\ttfamily new\+\_\+shape} using bicubic interpolation. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array_a96b9bd19d1212e61b4ac4eb21931b298}{Array}} \mbox{\hyperlink{classhmap_1_1Array_ab274cf96754e95d4703cf78ec4e39397}{resample\+\_\+to\+\_\+shape\+\_\+bilinear}} (glm\+::ivec2 new\+\_\+shape) const
 \item 
+\mbox{\hyperlink{classhmap_1_1Array_a96b9bd19d1212e61b4ac4eb21931b298}{Array}} \mbox{\hyperlink{classhmap_1_1Array_a85edd01eae7a96496ed0bd88b14afba6}{resample\+\_\+to\+\_\+shape\+\_\+mean}} (glm\+::ivec2 new\+\_\+shape) const
+\begin{DoxyCompactList}\small\item\em Return a resampled array of shape {\ttfamily new\+\_\+shape}, every cell taking the mean of the array over the area it covers (box filter). \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array_a96b9bd19d1212e61b4ac4eb21931b298}{Array}} \mbox{\hyperlink{classhmap_1_1Array_aead9df3c2a79ee8bc479b04ca314743e}{resample\+\_\+to\+\_\+shape\+\_\+nearest}} (glm\+::ivec2 new\+\_\+shape) const
 \begin{DoxyCompactList}\small\item\em Return a resampled array of shape {\ttfamily new\+\_\+shape} using nearest neighbor interpolation. \end{DoxyCompactList}\item 
 std\+::vector$<$ float $>$ \mbox{\hyperlink{classhmap_1_1Array_a82d3cc92545cb9ee442d47b4d672750c}{row\+\_\+to\+\_\+vector}} (int i)
@@ -1593,6 +1595,26 @@ Return a resampled array of shape {\ttfamily new\+\_\+shape} using bicubic inter
 {\footnotesize\ttfamily \label{classhmap_1_1Array_ab274cf96754e95d4703cf78ec4e39397} 
 \mbox{\hyperlink{classhmap_1_1Array_a96b9bd19d1212e61b4ac4eb21931b298}{Array}} hmap\+::\+Array\+::resample\+\_\+to\+\_\+shape\+\_\+bilinear (\begin{DoxyParamCaption}\item[{glm\+::ivec2}]{new\+\_\+shape}{}\end{DoxyParamCaption}) const}
 
+\Hypertarget{classhmap_1_1Array_a85edd01eae7a96496ed0bd88b14afba6}\index{hmap::Array@{hmap::Array}!resample\_to\_shape\_mean@{resample\_to\_shape\_mean}}
+\index{resample\_to\_shape\_mean@{resample\_to\_shape\_mean}!hmap::Array@{hmap::Array}}
+\doxysubsubsection{\texorpdfstring{resample\_to\_shape\_mean()}{resample\_to\_shape\_mean()}}
+{\footnotesize\ttfamily \label{classhmap_1_1Array_a85edd01eae7a96496ed0bd88b14afba6} 
+\mbox{\hyperlink{classhmap_1_1Array_a96b9bd19d1212e61b4ac4eb21931b298}{Array}} hmap\+::\+Array\+::resample\+\_\+to\+\_\+shape\+\_\+mean (\begin{DoxyParamCaption}\item[{glm\+::ivec2}]{new\+\_\+shape}{}\end{DoxyParamCaption}) const}
+
+
+
+Return a resampled array of shape {\ttfamily new\+\_\+shape}, every cell taking the mean of the array over the area it covers (box filter). 
+
+Meant for downsampling. Each cell of the array contributes in proportion to the area it shares with the cell of the result, so the mean of the array is preserved and a reduction by an integer factor is the plain mean of the blocks of cells (2 x 2 cells for a factor 2). Both arrays span the same domain with pixel-\/centered cells, like the other resampling methods. Upsampling with it gives a piecewise constant result.
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+\_\+shape} & The target shape for the resampled array. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{classhmap_1_1Array}{Array} The resampled array with the specified {\ttfamily new\+\_\+shape}. 
+\end{DoxyReturn}
 \Hypertarget{classhmap_1_1Array_aead9df3c2a79ee8bc479b04ca314743e}\index{hmap::Array@{hmap::Array}!resample\_to\_shape\_nearest@{resample\_to\_shape\_nearest}}
 \index{resample\_to\_shape\_nearest@{resample\_to\_shape\_nearest}!hmap::Array@{hmap::Array}}
 \doxysubsubsection{\texorpdfstring{resample\_to\_shape\_nearest()}{resample\_to\_shape\_nearest()}}

@@ -252,6 +252,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:adbd79d599e39db1836e720048c33452f" id="r_adbd79d599e39db1836e720048c33452f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a96b9bd19d1212e61b4ac4eb21931b298">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbd79d599e39db1836e720048c33452f">resample_to_shape_bicubic</a> (glm::ivec2 new_shape) const</td></tr>
 <tr class="memdesc:adbd79d599e39db1836e720048c33452f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a resampled array of shape <span class="tt">new_shape</span> using bicubic interpolation.  <br /></td></tr>
 <tr class="memitem:ab274cf96754e95d4703cf78ec4e39397" id="r_ab274cf96754e95d4703cf78ec4e39397"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a96b9bd19d1212e61b4ac4eb21931b298">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab274cf96754e95d4703cf78ec4e39397">resample_to_shape_bilinear</a> (glm::ivec2 new_shape) const</td></tr>
+<tr class="memitem:a85edd01eae7a96496ed0bd88b14afba6" id="r_a85edd01eae7a96496ed0bd88b14afba6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a96b9bd19d1212e61b4ac4eb21931b298">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85edd01eae7a96496ed0bd88b14afba6">resample_to_shape_mean</a> (glm::ivec2 new_shape) const</td></tr>
+<tr class="memdesc:a85edd01eae7a96496ed0bd88b14afba6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a resampled array of shape <span class="tt">new_shape</span>, every cell taking the mean of the array over the area it covers (box filter).  <br /></td></tr>
 <tr class="memitem:aead9df3c2a79ee8bc479b04ca314743e" id="r_aead9df3c2a79ee8bc479b04ca314743e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a96b9bd19d1212e61b4ac4eb21931b298">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aead9df3c2a79ee8bc479b04ca314743e">resample_to_shape_nearest</a> (glm::ivec2 new_shape) const</td></tr>
 <tr class="memdesc:aead9df3c2a79ee8bc479b04ca314743e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a resampled array of shape <span class="tt">new_shape</span> using nearest neighbor interpolation.  <br /></td></tr>
 <tr class="memitem:a82d3cc92545cb9ee442d47b4d672750c" id="r_a82d3cc92545cb9ee442d47b4d672750c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82d3cc92545cb9ee442d47b4d672750c">row_to_vector</a> (int i)</td></tr>
@@ -2439,6 +2441,33 @@ b</span>.</p>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a85edd01eae7a96496ed0bd88b14afba6" name="a85edd01eae7a96496ed0bd88b14afba6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85edd01eae7a96496ed0bd88b14afba6">&#9670;&#160;</a></span>resample_to_shape_mean()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a96b9bd19d1212e61b4ac4eb21931b298">Array</a> hmap::Array::resample_to_shape_mean </td>
+          <td>(</td>
+          <td class="paramtype">glm::ivec2</td>          <td class="paramname"><span class="paramname"><em>new_shape</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return a resampled array of shape <span class="tt">new_shape</span>, every cell taking the mean of the array over the area it covers (box filter). </p>
+<p>Meant for downsampling. Each cell of the array contributes in proportion to the area it shares with the cell of the result, so the mean of the array is preserved and a reduction by an integer factor is the plain mean of the blocks of cells (2 x 2 cells for a factor 2). Both arrays span the same domain with pixel-centered cells, like the other resampling methods. Upsampling with it gives a piecewise constant result.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">new_shape</td><td>The target shape for the resampled array. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a> The resampled array with the specified <span class="tt">new_shape</span>. </dd></dl>
 
 </div>
 </div>

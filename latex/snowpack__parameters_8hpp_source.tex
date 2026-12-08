@@ -1,0 +1,70 @@
+\doxysection{snowpack\+\_\+parameters.\+hpp}
+\hypertarget{snowpack__parameters_8hpp_source}{}\label{snowpack__parameters_8hpp_source}\index{HighMap/include/highmap/hydrology/snowpack\_parameters.hpp@{HighMap/include/highmap/hydrology/snowpack\_parameters.hpp}}
+\mbox{\hyperlink{snowpack__parameters_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2026\ Otto\ Link.\ Distributed\ under\ the\ terms\ of\ the\ GNU\ General}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Public\ License.\ The\ full\ license\ is\ in\ the\ file\ LICENSE,\ distributed\ with}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ this\ software.\ */}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
+\DoxyCodeLine{00014\ \{}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1SnowpackParams}{SnowpackParams}}}
+\DoxyCodeLine{00025\ \{}
+\DoxyCodeLine{00026\ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Snowfall}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a80e1ee2bcd10cd44fcc0d7444215d91e}{snow\_depth}}\ =\ 0.01f;\ \ \ \textcolor{comment}{//\ snowfall\ depth\ on\ open\ flat\ ground}}
+\DoxyCodeLine{00029\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a81749c5087bfe8f60ad6638c0a4d3805}{density}}\ =\ 0.5f;\ \ \ \ \ \ \ \textcolor{comment}{//\ 0:\ light\ powder,\ deep,\ drifts\ and\ slides}}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ easily;\ 1:\ dense\ wet\ snow,\ packs\ thinner,}}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ clings\ to\ steeper\ ground;\ 0.5\ is\ neutral}}
+\DoxyCodeLine{00032\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_ae26ecb7868d257aa11cda65523422118}{altitude\_gain}}\ =\ 0.4f;\ \textcolor{comment}{//\ extra\ snowfall\ with\ altitude\ (0\ =\ uniform)}}
+\DoxyCodeLine{00033\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a359e820b1e9b4a9a69660776443953b1}{variability}}\ =\ 0.5f;\ \ \ \textcolor{comment}{//\ large-\/scale\ irregularity\ of\ snowfall\ /\ melt}}
+\DoxyCodeLine{00034\ \ \ std::uint32\_t\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_ad2a086454dfe163501f6bf0ee4e1867f}{seed}}\ =\ 0;\ \ \ \ \ \textcolor{comment}{//\ seed\ of\ that\ irregularity}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Stability\ and\ avalanches}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \textcolor{keywordtype}{bool}\ \ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a6c12df9f89de224d323b3a4028f23617}{relative\_slope}}\ =\ \textcolor{keyword}{true};\ \textcolor{comment}{//\ repose\ slope\ taken\ from\ the\ terrain\ itself}}
+\DoxyCodeLine{00039\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_aeda12ebd21a680dbdad55aee8f2cb229}{rock\_exposure}}\ =\ 0.25f;\ \textcolor{comment}{//\ share\ of\ the\ ground\ above\ the\ snowline\ left}}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ bare\ because\ it\ is\ too\ steep\ (relative\ mode)}}
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a7ce20e02c2c4b976c4fafad9d558b5c1}{repose\_slope}}\ =\ 1.5f;\ \ \ \textcolor{comment}{//\ repose\ slope,\ rise\ over\ run\ (absolute\ mode)}}
+\DoxyCodeLine{00042\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_ae9d437d566bc9485f015a12546d92e5d}{stickiness}}\ =\ 0.5f;\ \ \ \ \ \textcolor{comment}{//\ 0:\ nothing\ holds\ above\ the\ repose\ slope;\ 1:\ a}}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ thinning\ cover\ reaches\ far\ steeper\ ground}}
+\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a45eaed18ff85e881a782cf73bd78c306}{runout}}\ =\ 0.5f;\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 0:\ avalanches\ stop\ at\ the\ foot\ of\ the\ slope}}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ in\ steep\ aprons;\ 1:\ they\ run\ far\ and\ thin}}
+\DoxyCodeLine{00046\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a517455374816370e4999f03da90c7205}{settling}}\ =\ 0.5f;\ \ \ \ \ \ \ \textcolor{comment}{//\ burial\ of\ small\ relief\ by\ the\ snow\ surface}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Wind}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a41836d042c746197a72dd97958c640ab}{wind\_strength}}\ =\ 0.5f;\ \textcolor{comment}{//\ share\ of\ the\ snowfall\ the\ wind\ can\ move}}
+\DoxyCodeLine{00051\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a51112dc458824e9e9bf028967271a39b}{wind\_angle}}\ =\ 30.f;\ \ \ \ \textcolor{comment}{//\ direction\ the\ wind\ blows\ toward,\ degrees}}
+\DoxyCodeLine{00052\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a47dba85a0ca63b9372174bbc92187c0a}{drift\_length}}\ =\ 0.06f;\ \textcolor{comment}{//\ fetch\ needed\ for\ the\ wind\ to\ load\ up}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Melt}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a4f8ebecd70551d8bfc4c68187bd10645}{melt\_strength}}\ =\ 1.f;\ \ \ \ \textcolor{comment}{//\ overall\ melt\ multiplier\ (0\ =\ no\ melt)}}
+\DoxyCodeLine{00057\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_aa625869775bb353aa9555d014ad14b45}{snowline}}\ =\ 0.25f;\ \ \ \ \ \ \ \textcolor{comment}{//\ normalized\ elevation\ where\ an\ undisturbed}}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ cover\ is\ fully\ melted}}
+\DoxyCodeLine{00059\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_af780e4caca4615f79438848a3f2f06ee}{snowline\_width}}\ =\ 0.25f;\ \textcolor{comment}{//\ elevation\ span\ over\ which\ the\ cover\ thins}}
+\DoxyCodeLine{00060\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a5ba73734743ea02cf5e2e76bcfbf1f48}{sun\_strength}}\ =\ 0.5f;\ \ \ \ \textcolor{comment}{//\ influence\ of\ aspect\ and\ cast\ shadows}}
+\DoxyCodeLine{00061\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a6616f0c72b1c9b0940635dcdae99b091}{sun\_azimuth}}\ =\ 180.f;\ \ \ \ \textcolor{comment}{//\ horizontal\ direction\ toward\ the\ sun,\ degrees}}
+\DoxyCodeLine{00062\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_ac99a3b4f50c9919fa915588ea2ec2769}{sun\_zenith}}\ =\ 50.f;\ \ \ \ \ \ \textcolor{comment}{//\ angle\ of\ the\ sun\ from\ the\ vertical,\ degrees}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Solver}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_ac7f3265acfbcedcbc2d2f12423facaa5}{iterations}}\ =\ 24;\ \textcolor{comment}{//\ relaxation\ steps\ at\ a\ 4096\ wide\ level;\ other}}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ levels\ scale\ from\ it}}
+\DoxyCodeLine{00068\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_ade47236034fef072bc13d48c30654f8f}{outflow\_boundaries}}\ =\ \textcolor{keyword}{true};\ \textcolor{comment}{//\ snow\ may\ leave\ through\ the\ domain\ border}}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Outputs}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1SnowpackParams_a24b046ab3b1b4a48de68380780322913}{coverage\_depth}}\ =\ 0.1f;\ \textcolor{comment}{//\ depth\ giving\ a\ full\ cover\ in\ the\ coverage}}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ map,\ as\ a\ share\ of\ the\ snowfall\ depth}}
+\DoxyCodeLine{00074\ \};}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
+
+\end{DoxyCode}

@@ -11,7 +11,8 @@ var searchData=
   ['simplex2sfunction_8',['Simplex2SFunction',['../classhmap_1_1Simplex2SFunction.html',1,'hmap']]],
   ['singlearraycomm_9',['SingleArrayComm',['../classhmap_1_1SingleArrayComm.html',1,'hmap']]],
   ['slopefunction_10',['SlopeFunction',['../classhmap_1_1SlopeFunction.html',1,'hmap']]],
-  ['species_11',['Species',['../structhmap_1_1Species.html',1,'hmap']]],
-  ['specieslookup_12',['SpeciesLookup',['../structhmap_1_1SpeciesLookup.html',1,'hmap']]],
-  ['stepfunction_13',['StepFunction',['../classhmap_1_1StepFunction.html',1,'hmap']]]
+  ['snowpackparams_11',['SnowpackParams',['../structhmap_1_1SnowpackParams.html',1,'hmap']]],
+  ['species_12',['Species',['../structhmap_1_1Species.html',1,'hmap']]],
+  ['specieslookup_13',['SpeciesLookup',['../structhmap_1_1SpeciesLookup.html',1,'hmap']]],
+  ['stepfunction_14',['StepFunction',['../classhmap_1_1StepFunction.html',1,'hmap']]]
 ];

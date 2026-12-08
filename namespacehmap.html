@@ -244,6 +244,8 @@ Classes</h2></td></tr>
 <tr class="memitem:Point" id="r_Point"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhmap_1_1Point.html">Point</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A class to represent and manipulate 2D points that can carry a value.  <a href="classhmap_1_1Point.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FlowGraph" id="r_FlowGraph"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1FlowGraph.html">FlowGraph</a></td></tr>
+<tr class="memitem:SnowpackParams" id="r_SnowpackParams"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parameters for the multiresolution snowpack solver.  <a href="structhmap_1_1SnowpackParams.html#details">More...</a><br /></td></tr>
 <tr class="memitem:AssertResults" id="r_AssertResults"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1AssertResults.html">AssertResults</a></td></tr>
 <tr class="memitem:RadixHeap" id="r_RadixHeap"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1RadixHeap.html">RadixHeap</a></td></tr>
 <tr class="memitem:Recorder" id="r_Recorder"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1Recorder.html">Recorder</a></td></tr>
@@ -560,6 +562,11 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a1cae7ad40a92544fc0a6772e0a4db606ab80cec5342c6b95d390617cee004b9ce">F_PIT</a> = 2
 , <a class="el" href="#a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a">F_OUTLET</a> = 4
  }</td></tr>
+<tr class="memitem:ac9a3c2db7272855f66b36ab4278ea70a" id="r_ac9a3c2db7272855f66b36ab4278ea70a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70a">SnowpackColoring</a> : int { <a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad">SPC_COVER</a>
+, <a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9">SPC_DEPTH</a>
+, <a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf">SPC_PROCESSES</a>
+ }</td></tr>
+<tr class="memdesc:ac9a3c2db7272855f66b36ab4278ea70a"><td class="mdescLeft">&#160;</td><td class="mdescRight">What <a class="el" href="#a478e1b0d8cf701b8b786d853c3dcd649" title="Color view of a snowpack, meant for inspection.">hmap::snowpack_colorize</a> shows.  <a href="#ac9a3c2db7272855f66b36ab4278ea70a">More...</a><br /></td></tr>
 <tr class="memitem:a46291bb4766800deacc1ce9b45a9ea6b" id="r_a46291bb4766800deacc1ce9b45a9ea6b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46291bb4766800deacc1ce9b45a9ea6b">InterpolationMethod1D</a> : int { <br />
 &#160;&#160;<a class="el" href="#a46291bb4766800deacc1ce9b45a9ea6ba55d2df97f3e8f051fb84453093374c96">AKIMA</a>
 , <a class="el" href="#a46291bb4766800deacc1ce9b45a9ea6bac3c354b92a241b06cbe768faa834b85e">AKIMA_PERIODIC</a>
@@ -1595,6 +1602,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a64fbc0261e13ea842762efd3ac6bcc53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Merge two water depth fields.  <br /></td></tr>
 <tr class="memitem:a78419f7981186b40c4a2d04456e4e63f" id="r_a78419f7981186b40c4a2d04456e4e63f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78419f7981186b40c4a2d04456e4e63f">snow_melting_map</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, float melt_start_elevation=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float melt_end_elevation=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float elevation_strength=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float elevation_exp=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float sun_azimuth=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float sun_zenith=60.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float aspect_strength=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float slope_exp=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float slope_strength=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>)</td></tr>
 <tr class="memdesc:a78419f7981186b40c4a2d04456e4e63f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate a spatial snow melting map from terrain features.  <br /></td></tr>
+<tr class="memitem:ae4d7cc3cb0193ba9c9964c21daf4b016" id="r_ae4d7cc3cb0193ba9c9964c21daf4b016"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4d7cc3cb0193ba9c9964c21daf4b016">snowpack</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;params={}, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_depth_map=nullptr, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_melting_map=nullptr, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_coverage=nullptr, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_wind=nullptr, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_avalanche=nullptr, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_melt=nullptr, float *p_repose_slope=nullptr)</td></tr>
+<tr class="memdesc:ae4d7cc3cb0193ba9c9964c21daf4b016"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the snowpack resting on a terrain.  <br /></td></tr>
+<tr class="memitem:a478e1b0d8cf701b8b786d853c3dcd649" id="r_a478e1b0d8cf701b8b786d853c3dcd649"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Texture.html">Texture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a478e1b0d8cf701b8b786d853c3dcd649">snowpack_colorize</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;snow_depth, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;coverage, float depth_ref, float repose_slope=1.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, <a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70a">SnowpackColoring</a> coloring=<a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad">SPC_COVER</a>, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_wind=nullptr, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_avalanche=nullptr, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_melt=nullptr, glm::vec3 snow_color={0.95<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.96<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.98<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>}, glm::vec3 ground_color={0.36<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.33<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.30f})</td></tr>
+<tr class="memdesc:a478e1b0d8cf701b8b786d853c3dcd649"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color view of a snowpack, meant for inspection.  <br /></td></tr>
 <tr class="memitem:a3a5454dd7547ce6b9d995be17a2ac410" id="r_a3a5454dd7547ce6b9d995be17a2ac410"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a5454dd7547ce6b9d995be17a2ac410">water_depth_from_mask</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;mask, float mask_threshold=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, int iterations_max=10000, float tolerance=1e-2<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>)</td></tr>
 <tr class="memdesc:a3a5454dd7547ce6b9d995be17a2ac410"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute water depth over a masked terrain using harmonic interpolation.  <br /></td></tr>
 <tr class="memitem:a3aebd62906b90ccfde11140e13b0853f" id="r_a3aebd62906b90ccfde11140e13b0853f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3aebd62906b90ccfde11140e13b0853f">water_depth_dry_out</a> (<a class="el" href="classhmap_1_1Array.html">Array</a> &amp;water_depth, float dry_out_ratio=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_mask=nullptr, float depth_max=std::numeric_limits&lt; float &gt;::max())</td></tr>
@@ -2296,6 +2307,8 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <tr class="memdesc:acbc412801dcbcce77b0e60b219dc946a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the shaded relief map (hillshading) from a heightmap.  <br /></td></tr>
 <tr class="memitem:a12f76d80fee40f96dc5b6540bb83be80" id="r_a12f76d80fee40f96dc5b6540bb83be80"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12f76d80fee40f96dc5b6540bb83be80">shadow_grid</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, float shadow_talus)</td></tr>
 <tr class="memdesc:a12f76d80fee40f96dc5b6540bb83be80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the shadow intensity using a grid-based technique.  <br /></td></tr>
+<tr class="memitem:aaaae1b21ff6c02c6e1d6e8499771f96a" id="r_aaaae1b21ff6c02c6e1d6e8499771f96a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaaae1b21ff6c02c6e1d6e8499771f96a">shadow_grid</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, float shadow_talus, float azimuth)</td></tr>
+<tr class="memdesc:aaaae1b21ff6c02c6e1d6e8499771f96a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the shadow intensity using a grid-based technique, for a light coming from any horizontal direction.  <br /></td></tr>
 <tr class="memitem:ac28f43b4f0b1b481dc8eb528f1be0f3d" id="r_ac28f43b4f0b1b481dc8eb528f1be0f3d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac28f43b4f0b1b481dc8eb528f1be0f3d">shadow_heightmap</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, float azimuth=180.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float zenith=45.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float <a class="el" href="#a567410971127d39a9e3c2d7b75364def">distance</a>=0.2<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>)</td></tr>
 <tr class="memdesc:ac28f43b4f0b1b481dc8eb528f1be0f3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute crude shadows from a heightmap.  <br /></td></tr>
 <tr class="memitem:a03570be180e333d82101d31482e78829" id="r_a03570be180e333d82101d31482e78829"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03570be180e333d82101d31482e78829">topographic_shading</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, float azimuth, float zenith, float talus_ref=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>)</td></tr>
@@ -2536,6 +2549,26 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <tr class="memitem:ac1d95f7ae0ad3658d4105580f0b9b792" id="r_ac1d95f7ae0ad3658d4105580f0b9b792"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1d95f7ae0ad3658d4105580f0b9b792">helper_estimate_count</a> (const <a class="el" href="structhmap_1_1BBox2D.html">BBox2D</a> &amp;bbox, float <a class="el" href="#a567410971127d39a9e3c2d7b75364def">distance</a>)</td></tr>
 <tr class="memitem:ad97b6a0082efd4063f7839c95a51b294" id="r_ad97b6a0082efd4063f7839c95a51b294"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad97b6a0082efd4063f7839c95a51b294">compute_gradient</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;dx, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;dy, float x_coeff[3], float y_coeff[3], float normalize_factor)</td></tr>
 <tr class="memitem:aa2c4a82ac72b15cac34f868be9743471" id="r_aa2c4a82ac72b15cac34f868be9743471"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2c4a82ac72b15cac34f868be9743471">compute_gradient_norm</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, float x_coeff[3], float y_coeff[3], float normalize_factor, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_dx=nullptr, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_dy=nullptr)</td></tr>
+<tr class="memitem:adf49f57057904aa72f86e2331ca93cfa" id="r_adf49f57057904aa72f86e2331ca93cfa"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf49f57057904aa72f86e2331ca93cfa">snowpack_cohesion_depth</a> (const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;p)</td></tr>
+<tr class="memdesc:adf49f57057904aa72f86e2331ca93cfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Depth scale of the cohesion: a slope <span class="tt">x</span> times the repose slope holds <span class="tt">c0 / (x - 1)^2</span> of snow.  <br /></td></tr>
+<tr class="memitem:afa334b1536273837d615eee472bec2ce" id="r_afa334b1536273837d615eee472bec2ce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa334b1536273837d615eee472bec2ce">snowpack_noise</a> (const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;pyramid, int level, float kw, int octaves, uint32_t seed)</td></tr>
+<tr class="memdesc:afa334b1536273837d615eee472bec2ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smooth irregularity: fractal Perlin noise with <span class="tt">kw</span> waves across the domain width, roughly in [-1, 1] (standard deviation about 0.3), computed on the level <span class="tt">level</span> of a pyramid and interpolated to its finest level.  <br /></td></tr>
+<tr class="memitem:a501c683a2d2aea075ceabf46aaa51b35" id="r_a501c683a2d2aea075ceabf46aaa51b35"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a501c683a2d2aea075ceabf46aaa51b35">snowpack_pyramid</a> (<a class="el" href="classhmap_1_1Array.html">Array</a> array, int n_levels)</td></tr>
+<tr class="memdesc:a501c683a2d2aea075ceabf46aaa51b35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolution pyramid of <span class="tt">n_levels</span> levels: <span class="tt">array</span>, then every level the mean of the previous one over cells twice as large (<a class="el" href="classhmap_1_1Array.html#a85edd01eae7a96496ed0bd88b14afba6" title="Return a resampled array of shape new_shape, every cell taking the mean of the array over the area it...">Array::resample_to_shape_mean</a>), which keeps the volume of snow.  <br /></td></tr>
+<tr class="memitem:aeba698b2a8c7a311fb0d5246065b35a6" id="r_aeba698b2a8c7a311fb0d5246065b35a6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeba698b2a8c7a311fb0d5246065b35a6">snowpack_level_fitting</a> (const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;pyramid, int dim)</td></tr>
+<tr class="memdesc:aeba698b2a8c7a311fb0d5246065b35a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the first level of a pyramid whose largest dimension fits in <span class="tt">dim</span>.  <br /></td></tr>
+<tr class="memitem:a822a8ae0878dba3843a30e3466ee7025" id="r_a822a8ae0878dba3843a30e3466ee7025"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a822a8ae0878dba3843a30e3466ee7025">snowpack_upsample</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;pyramid, int from, int to)</td></tr>
+<tr class="memdesc:a822a8ae0878dba3843a30e3466ee7025"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bilinear interpolation of an array given on the level <span class="tt">from</span> of a pyramid up to the finer level <span class="tt">to</span>, one level at a time: one interpolation over several levels would show the coarse cells.  <br /></td></tr>
+<tr class="memitem:a7d656cb537e0311dd4bbfaada295a7a2" id="r_a7d656cb537e0311dd4bbfaada295a7a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d656cb537e0311dd4bbfaada295a7a2">snowpack_upsample_state</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z_coarse, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;snowfall_coarse, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z_fine, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;snowfall_fine, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;s_coarse, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;r_coarse, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;s_fine, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;r_fine, float mu0, float c0)</td></tr>
+<tr class="memdesc:a7d656cb537e0311dd4bbfaada295a7a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snow depth and flowing snow of a level from the solution of the coarser one, the snow input being put back where the fine terrain can hold it without making or losing snow.  <br /></td></tr>
+<tr class="memitem:a407cbdc40c37a7608fc67e2fa0e5e8eb" id="r_a407cbdc40c37a7608fc67e2fa0e5e8eb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a407cbdc40c37a7608fc67e2fa0e5e8eb">snowpack_melt</a> (const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;z_pyramid, int l_meso, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;surface, float mu0, glm::vec2 zrange, const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;p, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_melting_map, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;snow, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_coverage, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_melt)</td></tr>
+<tr class="memdesc:a407cbdc40c37a7608fc67e2fa0e5e8eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Melt the snowpack and compute its ground cover.  <br /></td></tr>
+<tr class="memitem:a51820e5926aa43787da57e9f725e04d9" id="r_a51820e5926aa43787da57e9f725e04d9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a51820e5926aa43787da57e9f725e04d9">snowpack_relax</a> (const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;z_pyramid, const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;snowfall_pyramid, float mu0, const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;p, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;snow, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;surface)</td></tr>
+<tr class="memdesc:a51820e5926aa43787da57e9f725e04d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solve gravity and settling on every level, from the coarsest one.  <br /></td></tr>
+<tr class="memitem:a13e17028a41795cc0633d4f433dd6427" id="r_a13e17028a41795cc0633d4f433dd6427"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13e17028a41795cc0633d4f433dd6427">snowpack_holding_depth</a> (float x, float c0)</td></tr>
+<tr class="memdesc:a13e17028a41795cc0633d4f433dd6427"><td class="mdescLeft">&#160;</td><td class="mdescRight">Depth of snow a slope <span class="tt">x</span> times the repose slope can hold.  <br /></td></tr>
+<tr class="memitem:a6849d6824f5cd329a87a359a5a8367bb" id="r_a6849d6824f5cd329a87a359a5a8367bb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6849d6824f5cd329a87a359a5a8367bb">snowpack_wind</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;snowfall, float mu0, const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;p)</td></tr>
+<tr class="memdesc:a6849d6824f5cd329a87a359a5a8367bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Depth change of the snowfall <span class="tt">snowfall</span> under the wind, on the grid of the terrain <span class="tt">z</span>.  <br /></td></tr>
 <tr class="memitem:a567abeb8b68a281411d811987a84ee42" id="r_a567abeb8b68a281411d811987a84ee42"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a567abeb8b68a281411d811987a84ee42">is_monotonic</a> (const std::vector&lt; float &gt; &amp;data)</td></tr>
 <tr class="memitem:ad2cd9e279b20e6621b1daca2d2b732bf" id="r_ad2cd9e279b20e6621b1daca2d2b732bf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad2cd9e279b20e6621b1daca2d2b732bf">find_last_index_smaller_than</a> (const std::vector&lt; float &gt; &amp;vec, float <a class="el" href="#a30b11da38799224ac6d138dce87278b9">threshold</a>)</td></tr>
 <tr class="memitem:a18d33562e8ffbb8be79e2ec87bcf285f" id="r_a18d33562e8ffbb8be79e2ec87bcf285f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18d33562e8ffbb8be79e2ec87bcf285f">helper_wrap_phi</a> (float phi)</td></tr>
@@ -3293,6 +3326,30 @@ Variables</h2></td></tr>
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a1cae7ad40a92544fc0a6772e0a4db606afef920d9d1e1d716998fa87a9dfab325" name="a1cae7ad40a92544fc0a6772e0a4db606afef920d9d1e1d716998fa87a9dfab325"></a>F_CLOSED&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a1cae7ad40a92544fc0a6772e0a4db606ab80cec5342c6b95d390617cee004b9ce" name="a1cae7ad40a92544fc0a6772e0a4db606ab80cec5342c6b95d390617cee004b9ce"></a>F_PIT&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a" name="a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a"></a>F_OUTLET&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="ac9a3c2db7272855f66b36ab4278ea70a" name="ac9a3c2db7272855f66b36ab4278ea70a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9a3c2db7272855f66b36ab4278ea70a">&#9670;&#160;</a></span>SnowpackColoring</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70a">hmap::SnowpackColoring</a> : int</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>What <a class="el" href="#a478e1b0d8cf701b8b786d853c3dcd649" title="Color view of a snowpack, meant for inspection.">hmap::snowpack_colorize</a> shows. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad" name="ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad"></a>SPC_COVER&#160;</td><td class="fielddoc"><p>Snow over the bare ground. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9" name="ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9"></a>SPC_DEPTH&#160;</td><td class="fielddoc"><p>Snow depth as a color ramp over the bare ground. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf" name="ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf"></a>SPC_PROCESSES&#160;</td><td class="fielddoc"><p>Wind drifts, avalanche deposits and release zones. </p>
+</td></tr>
 </table>
 
 </div>
@@ -4836,7 +4893,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">                          <span class="keyword">true</span>);</div>
 <div class="line">}</div>
 <div class="ttc" id="aclasshmap_1_1Array_html_a00b8f7462c1e22b1da8a67ec62d4c8c8"><div class="ttname"><a href="classhmap_1_1Array.html#a00b8f7462c1e22b1da8a67ec62d4c8c8">hmap::Array::dump</a></div><div class="ttdeci">void dump(const std::string &amp;fname=&quot;out.png&quot;) const</div><div class="ttdoc">Debug tool, dump some infos and generate an output file (16bits grayscale).</div><div class="ttdef"><b>Definition</b> methods.cpp:110</div></div>
-<div class="ttc" id="aclasshmap_1_1Array_html_a16e6671dbf3202dbc86f5eccb0fcb1ad"><div class="ttname"><a href="classhmap_1_1Array.html#a16e6671dbf3202dbc86f5eccb0fcb1ad">hmap::Array::size</a></div><div class="ttdeci">int size() const</div><div class="ttdoc">Return the total number of elements in the array.</div><div class="ttdef"><b>Definition</b> methods.cpp:534</div></div>
+<div class="ttc" id="aclasshmap_1_1Array_html_a16e6671dbf3202dbc86f5eccb0fcb1ad"><div class="ttname"><a href="classhmap_1_1Array.html#a16e6671dbf3202dbc86f5eccb0fcb1ad">hmap::Array::size</a></div><div class="ttdeci">int size() const</div><div class="ttdoc">Return the total number of elements in the array.</div><div class="ttdef"><b>Definition</b> methods.cpp:596</div></div>
 <div class="ttc" id="aclasshmap_1_1Array_html_a9636778a72fa18be1bf20fba816f6c4d"><div class="ttname"><a href="classhmap_1_1Array.html#a9636778a72fa18be1bf20fba816f6c4d">hmap::Array::min</a></div><div class="ttdeci">float min(ICommunicator &amp;comm=SingleArrayComm::instance()) const</div><div class="ttdoc">Return the value of the smallest element in the array.</div><div class="ttdef"><b>Definition</b> methods.cpp:328</div></div>
 <div class="ttc" id="aclasshmap_1_1Array_html_a9ee3e85888021b80660357e73f35a5ea"><div class="ttname"><a href="classhmap_1_1Array.html#a9ee3e85888021b80660357e73f35a5ea">hmap::Array::shape</a></div><div class="ttdeci">glm::ivec2 shape</div><div class="ttdoc">The shape of the array {ni, nj}.</div><div class="ttdef"><b>Definition</b> array.hpp:37</div></div>
 <div class="ttc" id="aclasshmap_1_1Array_html_afdba5b214c8378e78db1978188676703"><div class="ttname"><a href="classhmap_1_1Array.html#afdba5b214c8378e78db1978188676703">hmap::Array::max</a></div><div class="ttdeci">float max(ICommunicator &amp;comm=SingleArrayComm::instance()) const</div><div class="ttdoc">Return the value of the greatest element in the array.</div><div class="ttdef"><b>Definition</b> methods.cpp:300</div></div>
@@ -7255,7 +7312,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line"> </div>
 <div class="line">  zt.to_png(<span class="stringliteral">&quot;ex_make_periodic1.png&quot;</span>, <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a0741a9943ed0e5c50042ef82d4d55492">hmap::Cmap::VIRIDIS</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a3d23e9f95cfe4a8ceeecd6ea01d1d3e4"><div class="ttname"><a href="#a3d23e9f95cfe4a8ceeecd6ea01d1d3e4">hmap::make_periodic</a></div><div class="ttdeci">void make_periodic(Array &amp;array, int nbuffer, const PeriodicityType &amp;periodicity_type=PeriodicityType::PERIODICITY_XY)</div><div class="ttdoc">Adjusts the input array to be periodic in both directions by transitioning smoothly at the boundaries...</div><div class="ttdef"><b>Definition</b> boundary.cpp:227</div></div>
+<div class="ttc" id="anamespacehmap_html_a3d23e9f95cfe4a8ceeecd6ea01d1d3e4"><div class="ttname"><a href="#a3d23e9f95cfe4a8ceeecd6ea01d1d3e4">hmap::make_periodic</a></div><div class="ttdeci">void make_periodic(Array &amp;array, int nbuffer, const PeriodicityType &amp;periodicity_type=PeriodicityType::PERIODICITY_XY)</div><div class="ttdoc">Adjusts the input array to be periodic in both directions by transitioning smoothly at the boundaries...</div><div class="ttdef"><b>Definition</b> boundary.cpp:228</div></div>
 <div class="ttc" id="anamespacehmap_html_a41f6f4d40b566b87f78344d9efe71c71a0676aefdc33468b2c6e93b2005b3ee9f"><div class="ttname"><a href="#a41f6f4d40b566b87f78344d9efe71c71a0676aefdc33468b2c6e93b2005b3ee9f">hmap::PERIODICITY_X</a></div><div class="ttdeci">@ PERIODICITY_X</div><div class="ttdoc">Periodic only along the X axis.</div><div class="ttdef"><b>Definition</b> boundary.hpp:32</div></div>
 <div class="ttc" id="anamespacehmap_html_a41f6f4d40b566b87f78344d9efe71c71ae51f7482e4aaf0f953891d46f573d88b"><div class="ttname"><a href="#a41f6f4d40b566b87f78344d9efe71c71ae51f7482e4aaf0f953891d46f573d88b">hmap::PERIODICITY_Y</a></div><div class="ttdeci">@ PERIODICITY_Y</div><div class="ttdoc">Periodic only along the Y axis.</div><div class="ttdef"><b>Definition</b> boundary.hpp:33</div></div>
 <div class="ttc" id="anamespacehmap_html_a462f8b6ebc7b8ab79c619987e0ddfce4"><div class="ttname"><a href="#a462f8b6ebc7b8ab79c619987e0ddfce4">hmap::vstack</a></div><div class="ttdeci">Array vstack(const Array &amp;array1, const Array &amp;array2)</div><div class="ttdoc">Vertically stack two arrays.</div><div class="ttdef"><b>Definition</b> operator.cpp:118</div></div>
@@ -7327,7 +7384,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">  <span class="keyword">auto</span> zt_grad = <a class="code hl_function" href="#a5f58c4149344b401d82f0be3c3807156">hmap::gradient_norm</a>(zt);</div>
 <div class="line">  zt_grad.to_png(<span class="stringliteral">&quot;ex_make_periodic_stitching_grad.png&quot;</span>, <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369afd0b9cd53cbae62c25ef686ba527d143">hmap::Cmap::INFERNO</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a0cfa879188da80b9e5bf16e8c325c9ba"><div class="ttname"><a href="#a0cfa879188da80b9e5bf16e8c325c9ba">hmap::make_periodic_stitching</a></div><div class="ttdeci">Array make_periodic_stitching(const Array &amp;array, float overlap)</div><div class="ttdoc">Creates a periodic array in both directions using a stitching operation that minimizes errors at the ...</div><div class="ttdef"><b>Definition</b> boundary.cpp:298</div></div>
+<div class="ttc" id="anamespacehmap_html_a0cfa879188da80b9e5bf16e8c325c9ba"><div class="ttname"><a href="#a0cfa879188da80b9e5bf16e8c325c9ba">hmap::make_periodic_stitching</a></div><div class="ttdeci">Array make_periodic_stitching(const Array &amp;array, float overlap)</div><div class="ttdoc">Creates a periodic array in both directions using a stitching operation that minimizes errors at the ...</div><div class="ttdef"><b>Definition</b> boundary.cpp:299</div></div>
 <div class="ttc" id="anamespacehmap_html_a5f58c4149344b401d82f0be3c3807156"><div class="ttname"><a href="#a5f58c4149344b401d82f0be3c3807156">hmap::gradient_norm</a></div><div class="ttdeci">Array gradient_norm(const Array &amp;array, Array *p_dx=nullptr, Array *p_dy=nullptr)</div><div class="ttdoc">Compute the gradient norm of a 2D array.</div><div class="ttdef"><b>Definition</b> gradient.cpp:145</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_make_periodic_stitching0.png" alt=""/>
@@ -7392,7 +7449,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">                          {z, zp},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9">hmap::Cmap::TERRAIN</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_abef85b092005d7c5b1d2962c3ed27ef0"><div class="ttname"><a href="#abef85b092005d7c5b1d2962c3ed27ef0">hmap::make_periodic_tiling</a></div><div class="ttdeci">Array make_periodic_tiling(const Array &amp;array, float overlap, glm::ivec2 tiling)</div><div class="ttdoc">Creates a tiled, periodic array by applying a transition with overlap in both directions.</div><div class="ttdef"><b>Definition</b> boundary.cpp:389</div></div>
+<div class="ttc" id="anamespacehmap_html_abef85b092005d7c5b1d2962c3ed27ef0"><div class="ttname"><a href="#abef85b092005d7c5b1d2962c3ed27ef0">hmap::make_periodic_tiling</a></div><div class="ttdeci">Array make_periodic_tiling(const Array &amp;array, float overlap, glm::ivec2 tiling)</div><div class="ttdoc">Creates a tiled, periodic array by applying a transition with overlap in both directions.</div><div class="ttdef"><b>Definition</b> boundary.cpp:390</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_make_periodic_tiling.png" alt=""/>
 </div>
@@ -9723,8 +9780,8 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="ttc" id="aclasshmap_1_1Array_html_a6059ab180f26a5580f6b271b78836ce4"><div class="ttname"><a href="classhmap_1_1Array.html#a6059ab180f26a5580f6b271b78836ce4">hmap::Array::to_png_grayscale</a></div><div class="ttdeci">void to_png_grayscale(const std::string &amp;fname, int depth=0, float vmin=0.f, float vmax=0.f) const</div><div class="ttdoc">Export the array as a grayscale PNG image file with specified bit depth.</div><div class="ttdef"><b>Definition</b> io.cpp:146</div></div>
 <div class="ttc" id="aclasshmap_1_1Texture_html_a8459decef6432076cc6f307d8719f012"><div class="ttname"><a href="classhmap_1_1Texture.html#a8459decef6432076cc6f307d8719f012">hmap::Texture::to_png</a></div><div class="ttdeci">void to_png(const std::string &amp;fname, int depth=CV_8U) const</div><div class="ttdoc">Saves the Texture as an image file (e.g. PNG).</div><div class="ttdef"><b>Definition</b> texture.cpp:256</div></div>
 <div class="ttc" id="anamespacehmap_html_ad3b2ee0d951dd1116cc489ab96600c0fadb442265791dc4c41e19aa2d350bd15d"><div class="ttname"><a href="#ad3b2ee0d951dd1116cc489ab96600c0fadb442265791dc4c41e19aa2d350bd15d">hmap::MM_LINEAR</a></div><div class="ttdeci">@ MM_LINEAR</div><div class="ttdoc">Linear RGB mixing.</div><div class="ttdef"><b>Definition</b> colorize.hpp:45</div></div>
-<div class="ttc" id="anamespacehmap_html_ad5894053c042e2076fbbc7003bf69451"><div class="ttname"><a href="#ad5894053c042e2076fbbc7003bf69451">hmap::mix</a></div><div class="ttdeci">Texture mix(const Texture &amp;tex1, const Texture &amp;tex2, MixMethod method=MM_SQRT_AVG)</div><div class="ttdoc">Mix two textures into an output texture.</div><div class="ttdef"><b>Definition</b> colorize.cpp:836</div></div>
-<div class="ttc" id="anamespacehmap_html_af57ba0aebe498d0b79b91159d7e600b5"><div class="ttname"><a href="#af57ba0aebe498d0b79b91159d7e600b5">hmap::luminance</a></div><div class="ttdeci">Array luminance(const Texture &amp;tex)</div><div class="ttdoc">Compute luminance from a Texture.</div><div class="ttdef"><b>Definition</b> colorize.cpp:830</div></div>
+<div class="ttc" id="anamespacehmap_html_ad5894053c042e2076fbbc7003bf69451"><div class="ttname"><a href="#ad5894053c042e2076fbbc7003bf69451">hmap::mix</a></div><div class="ttdeci">Texture mix(const Texture &amp;tex1, const Texture &amp;tex2, MixMethod method=MM_SQRT_AVG)</div><div class="ttdoc">Mix two textures into an output texture.</div><div class="ttdef"><b>Definition</b> colorize.cpp:849</div></div>
+<div class="ttc" id="anamespacehmap_html_af57ba0aebe498d0b79b91159d7e600b5"><div class="ttname"><a href="#af57ba0aebe498d0b79b91159d7e600b5">hmap::luminance</a></div><div class="ttdeci">Array luminance(const Texture &amp;tex)</div><div class="ttdoc">Compute luminance from a Texture.</div><div class="ttdef"><b>Definition</b> colorize.cpp:843</div></div>
 </div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="test__texture_8cpp.html">tests/src/test_texture.cpp</a> (TextureColorize.CustomColormapAndOperations) </dd></dl>
 
 </div>
@@ -10079,7 +10136,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">  <a class="code hl_class" href="classhmap_1_1Texture.html">hmap::Texture</a> col3 = <a class="code hl_function" href="#add71495a25c10df4ab696a6662e741ce">hmap::colorize_slope_height_heatmap</a>(z, <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced">hmap::Cmap::JET</a>);</div>
 <div class="line">  col3.<a class="code hl_function" href="classhmap_1_1Texture.html#a8459decef6432076cc6f307d8719f012">to_png</a>(<span class="stringliteral">&quot;ex_colorize_slope_height_heatmap.png&quot;</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_add71495a25c10df4ab696a6662e741ce"><div class="ttname"><a href="#add71495a25c10df4ab696a6662e741ce">hmap::colorize_slope_height_heatmap</a></div><div class="ttdeci">Texture colorize_slope_height_heatmap(const Array &amp;array, int cmap)</div><div class="ttdoc">Colorizes a slope height heatmap based on the gradient norms of a given array.</div><div class="ttdef"><b>Definition</b> colorize.cpp:736</div></div>
+<div class="ttc" id="anamespacehmap_html_add71495a25c10df4ab696a6662e741ce"><div class="ttname"><a href="#add71495a25c10df4ab696a6662e741ce">hmap::colorize_slope_height_heatmap</a></div><div class="ttdeci">Texture colorize_slope_height_heatmap(const Array &amp;array, int cmap)</div><div class="ttdoc">Colorizes a slope height heatmap based on the gradient norms of a given array.</div><div class="ttdef"><b>Definition</b> colorize.cpp:749</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_colorize_slope_height_heatmap.png" alt=""/>
 </div>
@@ -10127,7 +10184,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">  <a class="code hl_class" href="classhmap_1_1Texture.html">hmap::Texture</a> col3 = <a class="code hl_function" href="#a5fb3aceed8d4fd9bb613218bd224159b">hmap::colorize_vec2</a>(x, y);</div>
 <div class="line">  col3.<a class="code hl_function" href="classhmap_1_1Texture.html#a8459decef6432076cc6f307d8719f012">to_png</a>(<span class="stringliteral">&quot;ex_colorize_vec2.png&quot;</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a5fb3aceed8d4fd9bb613218bd224159b"><div class="ttname"><a href="#a5fb3aceed8d4fd9bb613218bd224159b">hmap::colorize_vec2</a></div><div class="ttdeci">Texture colorize_vec2(const Array &amp;array1, const Array &amp;array2)</div><div class="ttdoc">Combine two arrays into a colored image.</div><div class="ttdef"><b>Definition</b> colorize.cpp:783</div></div>
+<div class="ttc" id="anamespacehmap_html_a5fb3aceed8d4fd9bb613218bd224159b"><div class="ttname"><a href="#a5fb3aceed8d4fd9bb613218bd224159b">hmap::colorize_vec2</a></div><div class="ttdeci">Texture colorize_vec2(const Array &amp;array1, const Array &amp;array2)</div><div class="ttdoc">Combine two arrays into a colored image.</div><div class="ttdef"><b>Definition</b> colorize.cpp:796</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_colorize_vec2.png" alt=""/>
 </div>
@@ -31577,6 +31634,219 @@ Transport for Terrain Erosion Simulation" (N. McDonald, G. Cordonnier), <a href=
  
 </div>
 </div>
+<a id="ae4d7cc3cb0193ba9c9964c21daf4b016" name="ae4d7cc3cb0193ba9c9964c21daf4b016"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4d7cc3cb0193ba9c9964c21daf4b016">&#9670;&#160;</a></span>snowpack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::snowpack </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>params</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_depth_map</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_melting_map</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_coverage</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_wind</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_avalanche</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_melt</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>p_repose_slope</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compute the snowpack resting on a terrain. </p>
+<p>Snowfall, wind drift, avalanches, settling and melt are solved from a coarse grid up to the resolution of the input, each level starting from the solution of the coarser one. The long range transport is thus paid on small grids and the whole solve costs a few tens of sweeps over the input: about two seconds for a 4096 x 4096 heightmap on a desktop processor.</p>
+<p>The result shows what a snow simulation is expected to show: bowls, gullies and the foot of steep slopes collect deep snow, cliffs keep next to none, windward slopes and crests are scoured while the lee side is loaded, the snow surface buries the relief smaller than the snow is deep, and below the snowline the regular cover is gone while the deep deposits remain.</p>
+<p>The results are consistent across resolutions: the same terrain computed at 1024 and at 4096 carries the same snow, the finer one with more detail.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">z</td><td>Terrain elevation. </td></tr>
+    <tr><td class="paramname">params</td><td>Solver parameters. </td></tr>
+    <tr><td class="paramname">p_depth_map</td><td>Optional snowfall multiplier. </td></tr>
+    <tr><td class="paramname">p_melting_map</td><td>Optional melt factor in [0, 1] (1 clears everything), replacing the altitude and sun based melt. </td></tr>
+    <tr><td class="paramname">p_coverage</td><td>Optional ground cover in [0, 1], patchy where thin. </td></tr>
+    <tr><td class="paramname">p_wind</td><td>Optional depth moved by the wind, deposit positive. </td></tr>
+    <tr><td class="paramname">p_avalanche</td><td>Optional depth moved by gravity, deposit positive. </td></tr>
+    <tr><td class="paramname">p_melt</td><td>Optional depth removed by melt. </td></tr>
+    <tr><td class="paramname">p_repose_slope</td><td>Optional repose slope used, rise over run. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Snow depth, in the unit of the elevation.</dd></dl>
+<p><b>Example</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="highmap_8hpp.html">highmap.hpp</a>&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">void</span>)</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">const</span> glm::ivec2 shape = {256, 256};</div>
+<div class="line">  <span class="keyword">const</span> glm::vec2  kw = {4.f, 4.f};</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span>        seed = 2;</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z = <a class="code hl_function" href="#a041b03657bcd71d20dcf2b95cd1618dd">hmap::noise_fbm</a>(<a class="code hl_enumvalue" href="#ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581">hmap::NoiseType::PERLIN</a>, shape, kw, seed);</div>
+<div class="line">  z = <a class="code hl_function" href="#a2f79d48265d4af608c9cb9ff078e7e01">hmap::bulkify</a>(z, <a class="code hl_enumvalue" href="#a55542a66f890ef9ecf5f82af2c23a0cfae1780174f7412d5a5593b324ea0db7cb">hmap::PrimitiveType::PRIM_CUBIC_PULSE</a>, 1.f);</div>
+<div class="line">  <a class="code hl_function" href="#a262e6495cb2d02598f36a2b46114b2b4">hmap::remap</a>(z);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// default parameters</span></div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> snow_depth = <a class="code hl_function" href="#ae4d7cc3cb0193ba9c9964c21daf4b016">hmap::snowpack</a>(z);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// light powder and a strong wind blowing toward the west, without melt</span></div>
+<div class="line">  <a class="code hl_struct" href="structhmap_1_1SnowpackParams.html">hmap::SnowpackParams</a> params;</div>
+<div class="line">  params.<a class="code hl_variable" href="structhmap_1_1SnowpackParams.html#a81749c5087bfe8f60ad6638c0a4d3805">density</a> = 0.2f;</div>
+<div class="line">  params.<a class="code hl_variable" href="structhmap_1_1SnowpackParams.html#a41836d042c746197a72dd97958c640ab">wind_strength</a> = 1.f;</div>
+<div class="line">  params.<a class="code hl_variable" href="structhmap_1_1SnowpackParams.html#a51112dc458824e9e9bf028967271a39b">wind_angle</a> = 180.f;</div>
+<div class="line">  params.<a class="code hl_variable" href="structhmap_1_1SnowpackParams.html#a4f8ebecd70551d8bfc4c68187bd10645">melt_strength</a> = 0.f;</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> wind;</div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> snow_depth_wind = <a class="code hl_function" href="#ae4d7cc3cb0193ba9c9964c21daf4b016">hmap::snowpack</a>(z,</div>
+<div class="line">                                               params,</div>
+<div class="line">                                               <span class="keyword">nullptr</span>, <span class="comment">// depth_map</span></div>
+<div class="line">                                               <span class="keyword">nullptr</span>, <span class="comment">// melting_map</span></div>
+<div class="line">                                               <span class="keyword">nullptr</span>, <span class="comment">// coverage</span></div>
+<div class="line">                                               &amp;wind);</div>
+<div class="line"> </div>
+<div class="line">  z.<a class="code hl_function" href="classhmap_1_1Array.html#a00b8f7462c1e22b1da8a67ec62d4c8c8">dump</a>(<span class="stringliteral">&quot;z.png&quot;</span>);</div>
+<div class="line">  snow_depth.<a class="code hl_function" href="classhmap_1_1Array.html#a00b8f7462c1e22b1da8a67ec62d4c8c8">dump</a>(<span class="stringliteral">&quot;snow_depth.png&quot;</span>);</div>
+<div class="line">  (z + snow_depth).dump(<span class="stringliteral">&quot;z_snow.png&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// each panel normalized: the snow is a few hundredths of the relief</span></div>
+<div class="line">  <a class="code hl_function" href="#ac2452e568959bc21c9b7b09202e5977a">hmap::export_banner_png</a>(<span class="stringliteral">&quot;ex_snowpack.png&quot;</span>,</div>
+<div class="line">                          {z, snow_depth, snow_depth_wind, wind},</div>
+<div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced">hmap::Cmap::JET</a>,</div>
+<div class="line">                          <span class="keyword">false</span>, <span class="comment">// hillshading</span></div>
+<div class="line">                          <span class="keyword">true</span>); <span class="comment">// normalize_arrays</span></div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> 0;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacehmap_html_ae4d7cc3cb0193ba9c9964c21daf4b016"><div class="ttname"><a href="#ae4d7cc3cb0193ba9c9964c21daf4b016">hmap::snowpack</a></div><div class="ttdeci">Array snowpack(const Array &amp;z, const SnowpackParams &amp;params={}, const Array *p_depth_map=nullptr, const Array *p_melting_map=nullptr, Array *p_coverage=nullptr, Array *p_wind=nullptr, Array *p_avalanche=nullptr, Array *p_melt=nullptr, float *p_repose_slope=nullptr)</div><div class="ttdoc">Compute the snowpack resting on a terrain.</div><div class="ttdef"><b>Definition</b> snowpack.cpp:276</div></div>
+<div class="ttc" id="astructhmap_1_1SnowpackParams_html"><div class="ttname"><a href="structhmap_1_1SnowpackParams.html">hmap::SnowpackParams</a></div><div class="ttdoc">Parameters for the multiresolution snowpack solver.</div><div class="ttdef"><b>Definition</b> snowpack_parameters.hpp:25</div></div>
+<div class="ttc" id="astructhmap_1_1SnowpackParams_html_a41836d042c746197a72dd97958c640ab"><div class="ttname"><a href="structhmap_1_1SnowpackParams.html#a41836d042c746197a72dd97958c640ab">hmap::SnowpackParams::wind_strength</a></div><div class="ttdeci">float wind_strength</div><div class="ttdef"><b>Definition</b> snowpack_parameters.hpp:50</div></div>
+<div class="ttc" id="astructhmap_1_1SnowpackParams_html_a4f8ebecd70551d8bfc4c68187bd10645"><div class="ttname"><a href="structhmap_1_1SnowpackParams.html#a4f8ebecd70551d8bfc4c68187bd10645">hmap::SnowpackParams::melt_strength</a></div><div class="ttdeci">float melt_strength</div><div class="ttdef"><b>Definition</b> snowpack_parameters.hpp:56</div></div>
+<div class="ttc" id="astructhmap_1_1SnowpackParams_html_a51112dc458824e9e9bf028967271a39b"><div class="ttname"><a href="structhmap_1_1SnowpackParams.html#a51112dc458824e9e9bf028967271a39b">hmap::SnowpackParams::wind_angle</a></div><div class="ttdeci">float wind_angle</div><div class="ttdef"><b>Definition</b> snowpack_parameters.hpp:51</div></div>
+<div class="ttc" id="astructhmap_1_1SnowpackParams_html_a81749c5087bfe8f60ad6638c0a4d3805"><div class="ttname"><a href="structhmap_1_1SnowpackParams.html#a81749c5087bfe8f60ad6638c0a4d3805">hmap::SnowpackParams::density</a></div><div class="ttdeci">float density</div><div class="ttdef"><b>Definition</b> snowpack_parameters.hpp:29</div></div>
+</div><!-- fragment --><p><b>Result</b> </p><div class="image">
+<img src="ex_snowpack.png" alt=""/>
+</div>
+ 
+</div>
+</div>
+<a id="a478e1b0d8cf701b8b786d853c3dcd649" name="a478e1b0d8cf701b8b786d853c3dcd649"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a478e1b0d8cf701b8b786d853c3dcd649">&#9670;&#160;</a></span>snowpack_colorize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Texture.html">Texture</a> hmap::snowpack_colorize </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>snow_depth</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>coverage</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>depth_ref</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>repose_slope</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70a">SnowpackColoring</a></td>          <td class="paramname"><span class="paramname"><em>coloring</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad">SPC_COVER</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_wind</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_avalanche</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_melt</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>snow_color</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{0.95<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>,&#160;0.96<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>,&#160;0.98<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>ground_color</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{0.36<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>,&#160;0.33<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>,&#160;0.30f}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Color view of a snowpack, meant for inspection. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">z</td><td>Terrain elevation the snowpack was computed on. </td></tr>
+    <tr><td class="paramname">snow_depth</td><td>Snow depth returned by <a class="el" href="#ae4d7cc3cb0193ba9c9964c21daf4b016" title="Compute the snowpack resting on a terrain.">hmap::snowpack</a>. </td></tr>
+    <tr><td class="paramname">coverage</td><td>Ground cover in [0, 1] returned by <a class="el" href="#ae4d7cc3cb0193ba9c9964c21daf4b016" title="Compute the snowpack resting on a terrain.">hmap::snowpack</a>. </td></tr>
+    <tr><td class="paramname">depth_ref</td><td>Snowfall depth, used to scale the color ramps. </td></tr>
+    <tr><td class="paramname">repose_slope</td><td>Repose slope used by the solver, rise over run. </td></tr>
+    <tr><td class="paramname">coloring</td><td>What to show. </td></tr>
+    <tr><td class="paramname">p_wind</td><td>Optional wind drift layer (for SPC_PROCESSES). </td></tr>
+    <tr><td class="paramname">p_avalanche</td><td>Optional avalanche layer (for SPC_PROCESSES). </td></tr>
+    <tr><td class="paramname">p_melt</td><td>Optional melt layer (for SPC_PROCESSES). </td></tr>
+    <tr><td class="paramname">snow_color</td><td>Color of the snow. </td></tr>
+    <tr><td class="paramname">ground_color</td><td>Color of the bare ground. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Opaque RGBA texture. </dd></dl>
+
+</div>
+</div>
 <a id="a3a5454dd7547ce6b9d995be17a2ac410" name="a3a5454dd7547ce6b9d995be17a2ac410"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3a5454dd7547ce6b9d995be17a2ac410">&#9670;&#160;</a></span>water_depth_from_mask()</h2>
 
@@ -33920,6 +34190,7 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 </div><div class="memdoc">
 
 <p>Resample an array to a target array using bicubic interpolation. </p>
+<p>With <span class="tt">pixel_centered</span>, the samples are the cell centers of the target over its rectangle, as in the OpenCL version.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">source</td><td>Source array. </td></tr>
@@ -33972,6 +34243,7 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 </div><div class="memdoc">
 
 <p>Resample a source array into a target array using bicubic interpolation between two local axis-aligned bounding boxes. </p>
+<p>With <span class="tt">pixel_centered</span>, the samples are the cell centers of the target over its rectangle, as in the OpenCL version.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">source</td><td>Source array. </td></tr>
@@ -34016,6 +34288,7 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 </div><div class="memdoc">
 
 <p>Resample an array to a target array using bilinear interpolation. </p>
+<p>With <span class="tt">pixel_centered</span>, the samples are the cell centers of the target over its rectangle. Beyond the outer cell centers of the source, its border values are repeated. Both as in the OpenCL version.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">source</td><td>Source array. </td></tr>
@@ -34068,6 +34341,7 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 </div><div class="memdoc">
 
 <p>Resample a source array into a target array using bilinear interpolation between two local axis-aligned bounding boxes. </p>
+<p>With <span class="tt">pixel_centered</span>, the samples are the cell centers of the target over its rectangle. Beyond the outer cell centers of the source, its border values are repeated. Both as in the OpenCL version.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">source</td><td>Source array. </td></tr>
@@ -39318,7 +39592,7 @@ f_1 f_2}}{1 + \alpha} \]
 <div class="line">                          {mask, z, contour, <a class="code hl_function" href="#a339d883dc34fc818dd25077c5daab953">is_non_zero</a>(contour), z * contour},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced">hmap::Cmap::JET</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="aclasshmap_1_1Array_html_aead9df3c2a79ee8bc479b04ca314743e"><div class="ttname"><a href="classhmap_1_1Array.html#aead9df3c2a79ee8bc479b04ca314743e">hmap::Array::resample_to_shape_nearest</a></div><div class="ttdeci">Array resample_to_shape_nearest(glm::ivec2 new_shape) const</div><div class="ttdoc">Return a resampled array of shape new_shape using nearest neighbor interpolation.</div><div class="ttdef"><b>Definition</b> methods.cpp:497</div></div>
+<div class="ttc" id="aclasshmap_1_1Array_html_aead9df3c2a79ee8bc479b04ca314743e"><div class="ttname"><a href="classhmap_1_1Array.html#aead9df3c2a79ee8bc479b04ca314743e">hmap::Array::resample_to_shape_nearest</a></div><div class="ttdeci">Array resample_to_shape_nearest(glm::ivec2 new_shape) const</div><div class="ttdoc">Return a resampled array of shape new_shape using nearest neighbor interpolation.</div><div class="ttdef"><b>Definition</b> methods.cpp:559</div></div>
 <div class="ttc" id="anamespacehmap_html_a2420e66a1e851eff3503d805004495b3"><div class="ttname"><a href="#a2420e66a1e851eff3503d805004495b3">hmap::contour_smoothing</a></div><div class="ttdeci">Array contour_smoothing(const Array &amp;array, int ir, float transition_ratio=0.1f)</div><div class="ttdoc">Smooth contour boundaries of segmented regions.</div><div class="ttdef"><b>Definition</b> morphology.cpp:78</div></div>
 <div class="ttc" id="anamespacehmap_html_a339d883dc34fc818dd25077c5daab953"><div class="ttname"><a href="#a339d883dc34fc818dd25077c5daab953">hmap::is_non_zero</a></div><div class="ttdeci">Array is_non_zero(const Array &amp;array)</div><div class="ttdoc">Binary mask of non-zero elements.</div><div class="ttdef"><b>Definition</b> math.cpp:324</div></div>
 <div class="ttc" id="anamespacehmap_html_a4799d3f029d45240a5b40b4853583a58"><div class="ttname"><a href="#a4799d3f029d45240a5b40b4853583a58">hmap::make_binary</a></div><div class="ttdeci">void make_binary(Array &amp;array, float threshold=0.f)</div><div class="ttdoc">Convert array values to binary using a threshold.</div><div class="ttdef"><b>Definition</b> filters.cpp:538</div></div>
@@ -53073,9 +53347,9 @@ off" values that fall below the threshold, which can be useful for filtering out
 <div class="line">  hs.<a class="code hl_function" href="classhmap_1_1Array.html#a599c6c808e90fb9147454bb76975f466">to_png</a>(<span class="stringliteral">&quot;ex_hillshade1.png&quot;</span>, <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a4eb53d94f58e93c3bdb554d8cca7f306">hmap::Cmap::BONE</a>);</div>
 <div class="line">  sg.<a class="code hl_function" href="classhmap_1_1Array.html#a599c6c808e90fb9147454bb76975f466">to_png</a>(<span class="stringliteral">&quot;ex_hillshade2.png&quot;</span>, <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a4eb53d94f58e93c3bdb554d8cca7f306">hmap::Cmap::BONE</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a03570be180e333d82101d31482e78829"><div class="ttname"><a href="#a03570be180e333d82101d31482e78829">hmap::topographic_shading</a></div><div class="ttdeci">Array topographic_shading(const Array &amp;z, float azimuth, float zenith, float talus_ref=1.f)</div><div class="ttdoc">Compute the topographic shadow intensity in the range [-1, 1].</div><div class="ttdef"><b>Definition</b> shadows.cpp:33</div></div>
-<div class="ttc" id="anamespacehmap_html_a12f76d80fee40f96dc5b6540bb83be80"><div class="ttname"><a href="#a12f76d80fee40f96dc5b6540bb83be80">hmap::shadow_grid</a></div><div class="ttdeci">Array shadow_grid(const Array &amp;z, float shadow_talus)</div><div class="ttdoc">Compute the shadow intensity using a grid-based technique.</div><div class="ttdef"><b>Definition</b> shadows.cpp:52</div></div>
-<div class="ttc" id="anamespacehmap_html_acbc412801dcbcce77b0e60b219dc946a"><div class="ttname"><a href="#acbc412801dcbcce77b0e60b219dc946a">hmap::hillshade</a></div><div class="ttdeci">Array hillshade(const Array &amp;z, float azimuth, float zenith, float talus_ref=1.f)</div><div class="ttdoc">Compute the shaded relief map (hillshading) from a heightmap.</div><div class="ttdef"><b>Definition</b> shadows.cpp:16</div></div>
+<div class="ttc" id="anamespacehmap_html_a03570be180e333d82101d31482e78829"><div class="ttname"><a href="#a03570be180e333d82101d31482e78829">hmap::topographic_shading</a></div><div class="ttdeci">Array topographic_shading(const Array &amp;z, float azimuth, float zenith, float talus_ref=1.f)</div><div class="ttdoc">Compute the topographic shadow intensity in the range [-1, 1].</div><div class="ttdef"><b>Definition</b> shadows.cpp:36</div></div>
+<div class="ttc" id="anamespacehmap_html_a12f76d80fee40f96dc5b6540bb83be80"><div class="ttname"><a href="#a12f76d80fee40f96dc5b6540bb83be80">hmap::shadow_grid</a></div><div class="ttdeci">Array shadow_grid(const Array &amp;z, float shadow_talus)</div><div class="ttdoc">Compute the shadow intensity using a grid-based technique.</div><div class="ttdef"><b>Definition</b> shadows.cpp:55</div></div>
+<div class="ttc" id="anamespacehmap_html_acbc412801dcbcce77b0e60b219dc946a"><div class="ttname"><a href="#acbc412801dcbcce77b0e60b219dc946a">hmap::hillshade</a></div><div class="ttdeci">Array hillshade(const Array &amp;z, float azimuth, float zenith, float talus_ref=1.f)</div><div class="ttdoc">Compute the shaded relief map (hillshading) from a heightmap.</div><div class="ttdef"><b>Definition</b> shadows.cpp:19</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_hillshade0.png" alt=""/>
 </div>
@@ -53087,7 +53361,7 @@ off" values that fall below the threshold, which can be useful for filtering out
 </div>
 </div>
 <a id="a12f76d80fee40f96dc5b6540bb83be80" name="a12f76d80fee40f96dc5b6540bb83be80"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a12f76d80fee40f96dc5b6540bb83be80">&#9670;&#160;</a></span>shadow_grid()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a12f76d80fee40f96dc5b6540bb83be80">&#9670;&#160;</a></span>shadow_grid() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -53111,6 +53385,44 @@ off" values that fall below the threshold, which can be useful for filtering out
   <table class="params">
     <tr><td class="paramname">z</td><td>Input array representing the heightmap. </td></tr>
     <tr><td class="paramname">shadow_talus</td><td>Parameter affecting the shadow intensity computation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a> Resulting shadow intensity map. </dd></dl>
+
+</div>
+</div>
+<a id="aaaae1b21ff6c02c6e1d6e8499771f96a" name="aaaae1b21ff6c02c6e1d6e8499771f96a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaaae1b21ff6c02c6e1d6e8499771f96a">&#9670;&#160;</a></span>shadow_grid() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::shadow_grid </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>shadow_talus</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>azimuth</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compute the shadow intensity using a grid-based technique, for a light coming from any horizontal direction. </p>
+<p>The shadow line starts at the terrain on the side facing the light and descends by <span class="tt">shadow_talus</span> per cell traveled away from it; it is marched line by line across the grid, the value entering a cell being interpolated between the two cells of the previous line it comes from. The result is the elevation of the terrain minus the shadow line: zero where the cell is lit, negative and as deep as the cell lies below the shadow line otherwise. With <span class="tt">azimuth = 180</span> (light coming from the low <span class="tt">i</span> side) it is the same as <span class="tt">shadow_grid(z, shadow_talus)</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">z</td><td>Input array representing the heightmap. </td></tr>
+    <tr><td class="paramname">shadow_talus</td><td>Drop of the shadow line per cell traveled. </td></tr>
+    <tr><td class="paramname">azimuth</td><td>Horizontal direction toward the light, in degrees, counted from the <span class="tt">i</span> axis toward the <span class="tt">j</span> axis. </td></tr>
   </table>
   </dd>
 </dl>
@@ -60755,6 +61067,416 @@ template&lt;typename T&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="adf49f57057904aa72f86e2331ca93cfa" name="adf49f57057904aa72f86e2331ca93cfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf49f57057904aa72f86e2331ca93cfa">&#9670;&#160;</a></span>snowpack_cohesion_depth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float hmap::snowpack_cohesion_depth </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Depth scale of the cohesion: a slope <span class="tt">x</span> times the repose slope holds <span class="tt">c0 / (x - 1)^2</span> of snow. </p>
+
+</div>
+</div>
+<a id="afa334b1536273837d615eee472bec2ce" name="afa334b1536273837d615eee472bec2ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa334b1536273837d615eee472bec2ce">&#9670;&#160;</a></span>snowpack_noise()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::snowpack_noise </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>pyramid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>level</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>kw</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>octaves</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>seed</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Smooth irregularity: fractal Perlin noise with <span class="tt">kw</span> waves across the domain width, roughly in [-1, 1] (standard deviation about 0.3), computed on the level <span class="tt">level</span> of a pyramid and interpolated to its finest level. </p>
+
+</div>
+</div>
+<a id="a501c683a2d2aea075ceabf46aaa51b35" name="a501c683a2d2aea075ceabf46aaa51b35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a501c683a2d2aea075ceabf46aaa51b35">&#9670;&#160;</a></span>snowpack_pyramid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; hmap::snowpack_pyramid </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a></td>          <td class="paramname"><span class="paramname"><em>array</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n_levels</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolution pyramid of <span class="tt">n_levels</span> levels: <span class="tt">array</span>, then every level the mean of the previous one over cells twice as large (<a class="el" href="classhmap_1_1Array.html#a85edd01eae7a96496ed0bd88b14afba6" title="Return a resampled array of shape new_shape, every cell taking the mean of the array over the area it...">Array::resample_to_shape_mean</a>), which keeps the volume of snow. </p>
+
+</div>
+</div>
+<a id="aeba698b2a8c7a311fb0d5246065b35a6" name="aeba698b2a8c7a311fb0d5246065b35a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeba698b2a8c7a311fb0d5246065b35a6">&#9670;&#160;</a></span>snowpack_level_fitting()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int hmap::snowpack_level_fitting </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>pyramid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>dim</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Index of the first level of a pyramid whose largest dimension fits in <span class="tt">dim</span>. </p>
+
+</div>
+</div>
+<a id="a822a8ae0878dba3843a30e3466ee7025" name="a822a8ae0878dba3843a30e3466ee7025"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a822a8ae0878dba3843a30e3466ee7025">&#9670;&#160;</a></span>snowpack_upsample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::snowpack_upsample </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>array</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>pyramid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bilinear interpolation of an array given on the level <span class="tt">from</span> of a pyramid up to the finer level <span class="tt">to</span>, one level at a time: one interpolation over several levels would show the coarse cells. </p>
+
+</div>
+</div>
+<a id="a7d656cb537e0311dd4bbfaada295a7a2" name="a7d656cb537e0311dd4bbfaada295a7a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d656cb537e0311dd4bbfaada295a7a2">&#9670;&#160;</a></span>snowpack_upsample_state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void hmap::snowpack_upsample_state </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z_coarse</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>snowfall_coarse</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z_fine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>snowfall_fine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s_coarse</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>r_coarse</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s_fine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>r_fine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>mu0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>c0</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Snow depth and flowing snow of a level from the solution of the coarser one, the snow input being put back where the fine terrain can hold it without making or losing snow. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">z_coarse</td><td>Terrain of the coarse level. </td></tr>
+    <tr><td class="paramname">snowfall_coarse</td><td>Snow input of the coarse level. </td></tr>
+    <tr><td class="paramname">z_fine</td><td>Terrain of the fine level. </td></tr>
+    <tr><td class="paramname">snowfall_fine</td><td>Snow input of the fine level. </td></tr>
+    <tr><td class="paramname">s_coarse</td><td>Snow depth of the coarse level, with a border ring. </td></tr>
+    <tr><td class="paramname">r_coarse</td><td>Flowing snow of the coarse level, with a border ring. </td></tr>
+    <tr><td class="paramname">s_fine</td><td>Snow depth of the fine level, with a zero border ring. </td></tr>
+    <tr><td class="paramname">r_fine</td><td>Flowing snow of the fine level, with a zero border ring. </td></tr>
+    <tr><td class="paramname">mu0</td><td>Repose slope. </td></tr>
+    <tr><td class="paramname">c0</td><td>Cohesion depth scale. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a407cbdc40c37a7608fc67e2fa0e5e8eb" name="a407cbdc40c37a7608fc67e2fa0e5e8eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a407cbdc40c37a7608fc67e2fa0e5e8eb">&#9670;&#160;</a></span>snowpack_melt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void hmap::snowpack_melt </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>z_pyramid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>l_meso</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>mu0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec2</td>          <td class="paramname"><span class="paramname"><em>zrange</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_melting_map</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>snow</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_coverage</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_melt</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Melt the snowpack and compute its ground cover. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">z_pyramid</td><td>Terrain pyramid. </td></tr>
+    <tr><td class="paramname">l_meso</td><td>Level the cast shadows are computed on. </td></tr>
+    <tr><td class="paramname">surface</td><td>Snow surface on the finest level. </td></tr>
+    <tr><td class="paramname">mu0</td><td>Repose slope. </td></tr>
+    <tr><td class="paramname">zrange</td><td>Elevation range the snowline refers to. </td></tr>
+    <tr><td class="paramname">p</td><td>Parameters. </td></tr>
+    <tr><td class="paramname">p_melting_map</td><td>Optional melt factor replacing the melt model. </td></tr>
+    <tr><td class="paramname">snow</td><td>Snow depth, melted in place. </td></tr>
+    <tr><td class="paramname">p_coverage</td><td>Optional ground cover. </td></tr>
+    <tr><td class="paramname">p_melt</td><td>Optional depth removed by melt. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a51820e5926aa43787da57e9f725e04d9" name="a51820e5926aa43787da57e9f725e04d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51820e5926aa43787da57e9f725e04d9">&#9670;&#160;</a></span>snowpack_relax()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void hmap::snowpack_relax </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>z_pyramid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>snowfall_pyramid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>mu0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>snow</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>surface</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Solve gravity and settling on every level, from the coarsest one. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">z_pyramid</td><td>Terrain pyramid. </td></tr>
+    <tr><td class="paramname">snowfall_pyramid</td><td>Snow input pyramid (snowfall after the wind). </td></tr>
+    <tr><td class="paramname">mu0</td><td>Repose slope. </td></tr>
+    <tr><td class="paramname">p</td><td>Parameters. </td></tr>
+    <tr><td class="paramname">snow</td><td>Snow depth of the finest level. </td></tr>
+    <tr><td class="paramname">surface</td><td>Snow surface of the finest level. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a13e17028a41795cc0633d4f433dd6427" name="a13e17028a41795cc0633d4f433dd6427"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13e17028a41795cc0633d4f433dd6427">&#9670;&#160;</a></span>snowpack_holding_depth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float hmap::snowpack_holding_depth </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>c0</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Depth of snow a slope <span class="tt">x</span> times the repose slope can hold. </p>
+
+</div>
+</div>
+<a id="a6849d6824f5cd329a87a359a5a8367bb" name="a6849d6824f5cd329a87a359a5a8367bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6849d6824f5cd329a87a359a5a8367bb">&#9670;&#160;</a></span>snowpack_wind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::snowpack_wind </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>snowfall</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>mu0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Depth change of the snowfall <span class="tt">snowfall</span> under the wind, on the grid of the terrain <span class="tt">z</span>. </p>
 
 </div>
 </div>

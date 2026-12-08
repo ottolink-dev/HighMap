@@ -1,5 +1,10 @@
 var hydrology_2hydrology_8hpp =
 [
+    [ "hmap::SnowpackColoring", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70a", [
+      [ "hmap::SPC_COVER", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad", null ],
+      [ "hmap::SPC_DEPTH", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9", null ],
+      [ "hmap::SPC_PROCESSES", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf", null ]
+    ] ],
     [ "hmap::basin_id", "namespacehmap.html#aab4bf155fbf1998bd707be00152650d0", null ],
     [ "hmap::carve_riverbed", "namespacehmap.html#a70e5aa1009c3de1d301e0a8994dd8b03", null ],
     [ "hmap::d8_compute_ndip", "namespacehmap.html#a2e0533063a77bfc047472d1d85f3f63c", null ],
@@ -33,6 +38,8 @@ var hydrology_2hydrology_8hpp =
     [ "hmap::hydrology_paths_to_graph", "namespacehmap.html#a0cb5cc8e5f2cb010a50bda6c17dfb12d", null ],
     [ "hmap::merge_water_depths", "namespacehmap.html#a64fbc0261e13ea842762efd3ac6bcc53", null ],
     [ "hmap::snow_melting_map", "namespacehmap.html#a78419f7981186b40c4a2d04456e4e63f", null ],
+    [ "hmap::snowpack", "namespacehmap.html#ae4d7cc3cb0193ba9c9964c21daf4b016", null ],
+    [ "hmap::snowpack_colorize", "namespacehmap.html#a478e1b0d8cf701b8b786d853c3dcd649", null ],
     [ "hmap::water_depth_from_mask", "namespacehmap.html#a3a5454dd7547ce6b9d995be17a2ac410", null ],
     [ "hmap::water_depth_dry_out", "namespacehmap.html#a3aebd62906b90ccfde11140e13b0853f", null ],
     [ "hmap::water_depth_increase", "namespacehmap.html#a136f042ce2ad8c14033f4d839f56265d", null ],
