@@ -199,35 +199,16 @@ void helper_build_mesh(aiMesh      *p_mesh,
 
   case hmap::MeshType::TRI_OPTIMIZED:
   {
-    auto p_hmap = std::make_shared<Heightmap>(array.shape.y,
-                                              array.shape.x,
-                                              array.get_vector());
+    HeightmapMesh hm_mesh = build_mesh(array,
+                                       mesh_type,
+                                       elevation_scaling,
+                                       max_error,
+                                       fit_boundaries,
+                                       false,
+                                       false);
 
-    Triangulator tri(p_hmap);
-
-    const int max_triangles = 0;
-    const int max_points = 0;
-
-    hmap::log::trace("remeshing (Delaunay)");
-    {
-      HMAP_PROFILE_ZONE("HighMap::export_asset.triangulate");
-      tri.Run(max_error, max_triangles, max_points);
-    }
-
-    auto points = tri.Points(elevation_scaling);
-    auto triangles = tri.Triangles();
-
-    float ax = fit_boundaries
-                   ? (array.shape.y > 1 ? 1.f / (float)(array.shape.y - 1)
-                                        : 1.f)
-                   : 1.f / (float)array.shape.y;
-    float ay = fit_boundaries
-                   ? (array.shape.x > 1 ? 1.f / (float)(array.shape.x - 1)
-                                        : 1.f)
-                   : 1.f / (float)array.shape.x;
-
-    std::uint32_t n_vertices = points.size();
-    std::uint32_t n_faces = triangles.size();
+    std::uint32_t n_vertices = static_cast<std::uint32_t>(hm_mesh.vertices.size() / 3);
+    std::uint32_t n_faces = static_cast<std::uint32_t>(hm_mesh.indices.size() / 3);
 
     p_mesh->mVertices = new aiVector3D[n_vertices];
     p_mesh->mNumVertices = n_vertices;
@@ -235,14 +216,14 @@ void helper_build_mesh(aiMesh      *p_mesh,
     p_mesh->mTextureCoords[0] = new aiVector3D[n_vertices];
     p_mesh->mNumUVComponents[0] = 2;
 
-    for (size_t k = 0; k < points.size(); k++)
+    for (size_t k = 0; k < n_vertices; k++)
     {
-      p_mesh->mVertices[k] = aiVector3D(ay * points[k].y,
-                                        points[k].z,
-                                        ax * points[k].x);
+      p_mesh->mVertices[k] = aiVector3D(hm_mesh.vertices[k * 3 + 0],
+                                        hm_mesh.vertices[k * 3 + 1],
+                                        hm_mesh.vertices[k * 3 + 2]);
 
-      p_mesh->mTextureCoords[0][k] = aiVector3D(ax * points[k].x,
-                                                x_max - ay * points[k].y,
+      p_mesh->mTextureCoords[0][k] = aiVector3D(hm_mesh.uvs[k * 2 + 0],
+                                                hm_mesh.uvs[k * 2 + 1],
                                                 0.f);
     }
 
@@ -250,19 +231,101 @@ void helper_build_mesh(aiMesh      *p_mesh,
     p_mesh->mFaces = new aiFace[n_faces];
     p_mesh->mPrimitiveTypes = aiPrimitiveType_TRIANGLE;
 
-    for (size_t k = 0; k < triangles.size(); k++)
+    for (size_t k = 0; k < n_faces; k++)
     {
       p_mesh->mFaces[k].mNumIndices = 3;
       p_mesh->mFaces[k].mIndices = new unsigned[3]{
-          (std::uint32_t)triangles[k].x,
-          (std::uint32_t)triangles[k].y,
-          (std::uint32_t)triangles[k].z};
+          hm_mesh.indices[k * 3 + 0],
+          hm_mesh.indices[k * 3 + 1],
+          hm_mesh.indices[k * 3 + 2]};
     }
   }
   break;
 
   default: hmap::log::error("unknown mesh type"); break;
   }
+}
+
+HeightmapMesh build_mesh(const Array &array,
+                         MeshType     mesh_type,
+                         float        elevation_scaling,
+                         float        max_error,
+                         bool         fit_boundaries,
+                         bool         z_up,
+                         bool         center_xy)
+{
+  HeightmapMesh out;
+  if (!validate_non_empty(array))
+    return out;
+
+  if (mesh_type != MeshType::TRI_OPTIMIZED)
+  {
+    hmap::log::error("build_mesh: only TRI_OPTIMIZED is supported");
+    return out;
+  }
+
+  auto p_hmap = std::make_shared<Heightmap>(array.shape.y,
+                                            array.shape.x,
+                                            array.get_vector());
+
+  Triangulator tri(p_hmap);
+
+  const int max_triangles = 0;
+  const int max_points = 0;
+
+  hmap::log::trace("remeshing (Delaunay)");
+  {
+    HMAP_PROFILE_ZONE("HighMap::build_mesh.triangulate");
+    tri.Run(max_error, max_triangles, max_points);
+  }
+
+  auto points = tri.Points(elevation_scaling);
+  auto triangles = tri.Triangles();
+
+  float ax = fit_boundaries
+                 ? (array.shape.y > 1 ? 1.f / (float)(array.shape.y - 1) : 1.f)
+                 : 1.f / (float)array.shape.y;
+  float ay = fit_boundaries
+                 ? (array.shape.x > 1 ? 1.f / (float)(array.shape.x - 1) : 1.f)
+                 : 1.f / (float)array.shape.x;
+
+  float offset = center_xy ? 0.5f : 0.0f;
+
+  out.vertices.resize(points.size() * 3);
+  out.uvs.resize(points.size() * 2);
+  out.indices.resize(triangles.size() * 3);
+
+  for (size_t k = 0; k < points.size(); k++)
+  {
+    float px = ay * points[k].y - offset;
+    float py = ax * points[k].x - offset;
+    float pz = points[k].z;
+
+    if (z_up)
+    {
+      out.vertices[k * 3 + 0] = py;
+      out.vertices[k * 3 + 1] = -px;
+      out.vertices[k * 3 + 2] = pz;
+    }
+    else
+    {
+      out.vertices[k * 3 + 0] = px;
+      out.vertices[k * 3 + 1] = pz;
+      out.vertices[k * 3 + 2] = py;
+    }
+
+    out.uvs[k * 2 + 0] = ax * points[k].x;
+    out.uvs[k * 2 + 1] = 1.0f - ay * points[k].y;
+  }
+
+  for (size_t k = 0; k < triangles.size(); k++)
+  {
+    out.indices[k * 3 + 0] = static_cast<uint32_t>(triangles[k].x);
+    out.indices[k * 3 + 1] = static_cast<uint32_t>(triangles[k].y);
+    out.indices[k * 3 + 2] = static_cast<uint32_t>(triangles[k].z);
+  }
+
+  return out;
 }
 
 bool export_asset(const std::string &fname,
