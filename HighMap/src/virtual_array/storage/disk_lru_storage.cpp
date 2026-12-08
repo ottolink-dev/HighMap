@@ -16,9 +16,9 @@
 
 #include "highmap/array.hpp"
 #include "highmap/internal/string_utils.hpp"
-#include "highmap/virtual_array/tile_worker.hpp"
 #include "highmap/spatial/uv_tile.hpp"
 #include "highmap/virtual_array/tile_storage.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 #include <unordered_map>
 

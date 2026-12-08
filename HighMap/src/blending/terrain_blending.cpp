@@ -35,8 +35,7 @@ float blend_value(float            lower_val,
 
   case TerrainBlendMode::TBM_DISTANCE:
   {
-    if (param <= 0.f)
-      return upper_val;
+    if (param <= 0.f) return upper_val;
 
     float dx = std::min(rx_upper, 1.f - rx_upper);
     float dy = std::min(ry_upper, 1.f - ry_upper);

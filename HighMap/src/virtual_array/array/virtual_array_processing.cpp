@@ -206,15 +206,12 @@ void VirtualArray::remap(float vmin, float vmax, const ComputeMode &cm)
 
     const float scale = (vmax - vmin) / (global_max - global_min);
 
-    parallel_transform(tile.vector.begin(),
-                       tile.vector.end(),
-                       tile.vector.begin(),
-                       [global_min, scale, vmin, lo, hi](float x)
-                       {
-                         return std::clamp((x - global_min) * scale + vmin,
-                                           lo,
-                                           hi);
-                       });
+    parallel_transform(
+        tile.vector.begin(),
+        tile.vector.end(),
+        tile.vector.begin(),
+        [global_min, scale, vmin, lo, hi](float x)
+        { return std::clamp((x - global_min) * scale + vmin, lo, hi); });
   };
 
   for_each_tile(*this, lambda, cm);

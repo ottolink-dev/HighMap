@@ -13,12 +13,12 @@
 #include <opencv2/core.hpp>
 
 #include "highmap/array.hpp"
-#include "highmap/virtual_array/tile_worker.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/interpolate/interpolate2d.hpp"
 #include "highmap/interpolate/interpolate_array.hpp"
 #include "highmap/range.hpp"
 #include "highmap/vectors.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
