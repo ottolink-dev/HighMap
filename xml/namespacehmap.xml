@@ -17,6 +17,7 @@
     <innerclass refid="classhmap_1_1ICommunicator" prot="public">hmap::ICommunicator</innerclass>
     <innerclass refid="classhmap_1_1SingleArrayComm" prot="public">hmap::SingleArrayComm</innerclass>
     <innerclass refid="structhmap_1_1MiseParams" prot="public">hmap::MiseParams</innerclass>
+    <innerclass refid="structhmap_1_1HeightmapMesh" prot="public">hmap::HeightmapMesh</innerclass>
     <innerclass refid="classhmap_1_1BigTiffWriter" prot="public">hmap::BigTiffWriter</innerclass>
     <innerclass refid="structhmap_1_1ImageWriterConfig" prot="public">hmap::ImageWriterConfig</innerclass>
     <innerclass refid="classhmap_1_1ImageWriter" prot="public">hmap::ImageWriter</innerclass>
@@ -893,7 +894,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/export/asset.hpp" line="34" column="1" bodyfile="HighMap/include/highmap/export/asset.hpp" bodystart="35" bodyend="38"/>
+        <location file="HighMap/include/highmap/export/asset.hpp" line="37" column="1" bodyfile="HighMap/include/highmap/export/asset.hpp" bodystart="38" bodyend="41"/>
       </memberdef>
       <memberdef kind="enum" id="namespacehmap_1ac3d35efc6e5b596f508e2b17a5aa871b" prot="public" static="no" strong="no">
         <type>int</type>
@@ -1059,7 +1060,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/export/asset.hpp" line="59" column="1" bodyfile="HighMap/include/highmap/export/asset.hpp" bodystart="60" bodyend="80"/>
+        <location file="HighMap/include/highmap/export/asset.hpp" line="92" column="1" bodyfile="HighMap/include/highmap/export/asset.hpp" bodystart="93" bodyend="113"/>
       </memberdef>
       <memberdef kind="enum" id="namespacehmap_1a451ad02eb796f23b2f68e062e8de9875" prot="public" static="no" strong="yes">
         <type>int</type>
@@ -2879,7 +2880,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/export/asset.hpp" line="48" column="17" bodyfile="HighMap/include/highmap/export/asset.hpp" bodystart="48" bodyend="50"/>
+        <location file="HighMap/include/highmap/export/asset.hpp" line="51" column="17" bodyfile="HighMap/include/highmap/export/asset.hpp" bodystart="51" bodyend="53"/>
       </memberdef>
       <memberdef kind="variable" id="namespacehmap_1a53ee5c5907cfb58acb8f30d94f536b21" prot="public" static="yes" mutable="no">
         <type>std::map&lt; <ref refid="namespacehmap_1ac3d35efc6e5b596f508e2b17a5aa871b" kindref="member">AssetExportFormat</ref>, std::vector&lt; std::string &gt; &gt;</type>
@@ -2923,7 +2924,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/export/asset.hpp" line="103" column="1" bodyfile="HighMap/include/highmap/export/asset.hpp" bodystart="103" bodyend="123"/>
+        <location file="HighMap/include/highmap/export/asset.hpp" line="136" column="1" bodyfile="HighMap/include/highmap/export/asset.hpp" bodystart="136" bodyend="156"/>
       </memberdef>
       <memberdef kind="variable" id="namespacehmap_1a10e5f27f8bd4a9e5feecc7016f754ebb" prot="public" static="yes" mutable="no">
         <type>std::map&lt; std::string, int &gt;</type>
@@ -16981,6 +16982,115 @@ additional_depth)</computeroutput>.</para>
         </inbodydescription>
         <location file="HighMap/src/erosion/hydraulic_mise.cpp" line="629" column="6" bodyfile="HighMap/src/erosion/hydraulic_mise.cpp" bodystart="629" bodyend="676" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="83" declcolumn="6"/>
       </memberdef>
+      <memberdef kind="function" id="namespacehmap_1ab13c6cef91583bd867dda3057c9423ea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1HeightmapMesh" kindref="compound">HeightmapMesh</ref></type>
+        <definition>HeightmapMesh hmap::build_mesh</definition>
+        <argsstring>(const Array &amp;array, MeshType mesh_type=MeshType::TRI_OPTIMIZED, float elevation_scaling=0.2f, float max_error=5e-4f, bool fit_boundaries=false, bool z_up=false, bool center_xy=false)</argsstring>
+        <name>build_mesh</name>
+        <qualifiedname>hmap::build_mesh</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>array</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacehmap_1ac81a92060b89699c4eb9826495d87250" kindref="member">MeshType</ref></type>
+          <declname>mesh_type</declname>
+          <defval><ref refid="namespacehmap_1ac81a92060b89699c4eb9826495d87250a64d964458b2812e59ec68af2ee53a8ae" kindref="member">MeshType::TRI_OPTIMIZED</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>elevation_scaling</declname>
+          <defval>0.2<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>max_error</declname>
+          <defval>5e-4<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>fit_boundaries</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>z_up</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>center_xy</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Build a triangle mesh from a heightmap array. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>array</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input heightmap array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mesh_type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Mesh generation type (currently <computeroutput><ref refid="namespacehmap_1ac81a92060b89699c4eb9826495d87250a64d964458b2812e59ec68af2ee53a8ae" kindref="member">TRI_OPTIMIZED</ref></computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>elevation_scaling</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Vertical scaling factor applied to elevations. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Maximum approximation error for Delaunay triangulation. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fit_boundaries</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If true, scale domain coordinates to [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>z_up</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If true, output Z-up coordinates instead of Y-up. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>center_xy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If true, center X/Y coordinates around 0 ([-0.5, 0.5]). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Generated <computeroutput><ref refid="structhmap_1_1HeightmapMesh" kindref="compound">HeightmapMesh</ref></computeroutput> buffers. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/export/export_asset.cpp" line="249" column="15" bodyfile="HighMap/src/export/export_asset.cpp" bodystart="249" bodyend="329" declfile="HighMap/include/highmap/export/asset.hpp" declline="77" declcolumn="15"/>
+      </memberdef>
       <memberdef kind="function" id="namespacehmap_1a33c845361a82a1863a6a8a65f8027573" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool hmap::export_asset</definition>
@@ -17114,7 +17224,7 @@ additional_depth)</computeroutput>.</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/export/export_asset.cpp" line="268" column="6" bodyfile="HighMap/src/export/export_asset.cpp" bodystart="268" bodyend="345" declfile="HighMap/include/highmap/export/asset.hpp" declline="158" declcolumn="6"/>
+        <location file="HighMap/src/export/export_asset.cpp" line="331" column="6" bodyfile="HighMap/src/export/export_asset.cpp" bodystart="331" bodyend="408" declfile="HighMap/include/highmap/export/asset.hpp" declline="191" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a4f0b91aff70b29e8173cf4189a59bcad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -17165,7 +17275,7 @@ additional_depth)</computeroutput>.</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/export/export_asset.cpp" line="347" column="6" bodyfile="HighMap/src/export/export_asset.cpp" bodystart="347" bodyend="425" declfile="HighMap/include/highmap/export/asset.hpp" declline="168" declcolumn="6"/>
+        <location file="HighMap/src/export/export_asset.cpp" line="410" column="6" bodyfile="HighMap/src/export/export_asset.cpp" bodystart="410" bodyend="488" declfile="HighMap/include/highmap/export/asset.hpp" declline="201" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ae01b5471d28a8f4a9104e2ffea4484a9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -17267,7 +17377,7 @@ additional_depth)</computeroutput>.</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/export/export_points_to_ply.cpp" line="16" column="6" bodyfile="HighMap/src/export/export_points_to_ply.cpp" bodystart="16" bodyend="83" declfile="HighMap/include/highmap/export/asset.hpp" declline="195" declcolumn="6"/>
+        <location file="HighMap/src/export/export_points_to_ply.cpp" line="16" column="6" bodyfile="HighMap/src/export/export_points_to_ply.cpp" bodystart="16" bodyend="83" declfile="HighMap/include/highmap/export/asset.hpp" declline="228" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a466d4275bb86ca9ca603c9d4192f931a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -17309,7 +17419,7 @@ additional_depth)</computeroutput>.</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/export/format_raw.cpp" line="15" column="6" bodyfile="HighMap/src/export/format_raw.cpp" bodystart="15" bodyend="49" declfile="HighMap/include/highmap/export/asset.hpp" declline="214" declcolumn="6"/>
+        <location file="HighMap/src/export/format_raw.cpp" line="15" column="6" bodyfile="HighMap/src/export/format_raw.cpp" bodystart="15" bodyend="49" declfile="HighMap/include/highmap/export/asset.hpp" declline="247" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2f24b35f08d0ba5cce622c8896690fbd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -36054,6 +36164,37 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </inbodydescription>
         <location file="HighMap/src/gradient/normal_map.cpp" line="16" column="9" bodyfile="HighMap/src/gradient/normal_map.cpp" bodystart="16" bodyend="36" declfile="HighMap/include/highmap/gradient.hpp" declline="353" declcolumn="9"/>
       </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a48988b8d5308e9b18c0cfc5a6a1246fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; float &gt;</type>
+        <definition>std::vector&lt; float &gt; hmap::normal_map_rgba</definition>
+        <argsstring>(const Array &amp;array)</argsstring>
+        <name>normal_map_rgba</name>
+        <qualifiedname>hmap::normal_map_rgba</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>array</declname>
+        </param>
+        <briefdescription>
+<para>Compute a tangent-space normal map and pack it as an interleaved RGBA float buffer (alpha = 1.0). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>array</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input heightmap array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Interleaved RGBA float32 buffer of size <computeroutput>4 * shape.x * shape.y</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/gradient/normal_map.cpp" line="38" column="13" bodyfile="HighMap/src/gradient/normal_map.cpp" bodystart="38" bodyend="56" declfile="HighMap/include/highmap/gradient.hpp" declline="362" declcolumn="13"/>
+      </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad2ec6856745659f0bef18b2fa61e4eff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::normal_map_to_heightmap</definition>
@@ -36118,7 +36259,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/normal_map.cpp" line="38" column="7" bodyfile="HighMap/src/gradient/normal_map.cpp" bodystart="38" bodyend="71" declfile="HighMap/include/highmap/gradient.hpp" declline="382" declcolumn="7"/>
+        <location file="HighMap/src/gradient/normal_map.cpp" line="58" column="7" bodyfile="HighMap/src/gradient/normal_map.cpp" bodystart="58" bodyend="91" declfile="HighMap/include/highmap/gradient.hpp" declline="391" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a8776cc91b81a545c90b2a1623f011887" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -36146,7 +36287,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/normal_map.cpp" line="73" column="7" bodyfile="HighMap/src/gradient/normal_map.cpp" bodystart="73" bodyend="99" declfile="HighMap/include/highmap/gradient.hpp" declline="384" declcolumn="7"/>
+        <location file="HighMap/src/gradient/normal_map.cpp" line="93" column="7" bodyfile="HighMap/src/gradient/normal_map.cpp" bodystart="93" bodyend="119" declfile="HighMap/include/highmap/gradient.hpp" declline="393" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a0bcc84aa462aee73e1a3a52729f21ea6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -36221,7 +36362,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/solve_poisson_gauss_seidel.cpp" line="10" column="6" bodyfile="HighMap/src/gradient/solve_poisson_gauss_seidel.cpp" bodystart="10" bodyend="30" declfile="HighMap/include/highmap/gradient.hpp" declline="407" declcolumn="6"/>
+        <location file="HighMap/src/gradient/solve_poisson_gauss_seidel.cpp" line="10" column="6" bodyfile="HighMap/src/gradient/solve_poisson_gauss_seidel.cpp" bodystart="10" bodyend="30" declfile="HighMap/include/highmap/gradient.hpp" declline="416" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a3f8dc201377b61428eba8daa4a03a65f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -36283,7 +36424,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/unwrap_phase.cpp" line="16" column="7" bodyfile="HighMap/src/gradient/unwrap_phase.cpp" bodystart="16" bodyend="72" declfile="HighMap/include/highmap/gradient.hpp" declline="428" declcolumn="7"/>
+        <location file="HighMap/src/gradient/unwrap_phase.cpp" line="16" column="7" bodyfile="HighMap/src/gradient/unwrap_phase.cpp" bodystart="16" bodyend="72" declfile="HighMap/include/highmap/gradient.hpp" declline="437" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a184b9eed77a8732a8631f8dd73d75a44" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -36309,7 +36450,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="305" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="305" bodyend="312" declfile="HighMap/include/highmap/gradient.hpp" declline="431" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="305" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="305" bodyend="312" declfile="HighMap/include/highmap/gradient.hpp" declline="440" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aab4bf155fbf1998bd707be00152650d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -79087,7 +79228,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/export/export_asset.cpp" line="128" column="6" bodyfile="HighMap/src/export/export_asset.cpp" bodystart="128" bodyend="266"/>
+        <location file="HighMap/src/export/export_asset.cpp" line="128" column="6" bodyfile="HighMap/src/export/export_asset.cpp" bodystart="128" bodyend="247"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5635a383951e6438d8baa2cb1150f5e8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>

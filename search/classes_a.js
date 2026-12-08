@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['lrutileentry_0',['LruTileEntry',['../structhmap_1_1LruTileEntry.html',1,'hmap']]]
+  ['kdtree_0',['KDTree',['../classhmap_1_1KDTree.html',1,'hmap']]]
 ];

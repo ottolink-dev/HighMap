@@ -1,5 +1,6 @@
 var asset_8hpp =
 [
+    [ "hmap::HeightmapMesh", "structhmap_1_1HeightmapMesh.html", "structhmap_1_1HeightmapMesh" ],
     [ "hmap::MeshType", "namespacehmap.html#ac81a92060b89699c4eb9826495d87250", [
       [ "hmap::TRI_OPTIMIZED", "namespacehmap.html#ac81a92060b89699c4eb9826495d87250a64d964458b2812e59ec68af2ee53a8ae", null ],
       [ "hmap::TRI", "namespacehmap.html#ac81a92060b89699c4eb9826495d87250a68dced9d7f19cbd741feae05ad17ca14", null ]
@@ -25,6 +26,7 @@ var asset_8hpp =
       [ "hmap::OBJ", "namespacehmap.html#ac3d35efc6e5b596f508e2b17a5aa871bad7b6b74b201392410caefcc4933811e0", null ],
       [ "hmap::OBJNOMTL", "namespacehmap.html#ac3d35efc6e5b596f508e2b17a5aa871baf1ff28325bd7912ef3267a9ed0049efe", null ]
     ] ],
+    [ "hmap::build_mesh", "namespacehmap.html#ab13c6cef91583bd867dda3057c9423ea", null ],
     [ "hmap::export_asset", "namespacehmap.html#a33c845361a82a1863a6a8a65f8027573", null ],
     [ "hmap::export_asset", "namespacehmap.html#a4f0b91aff70b29e8173cf4189a59bcad", null ],
     [ "hmap::export_points_to_ply", "namespacehmap.html#ae01b5471d28a8f4a9104e2ffea4484a9", null ],

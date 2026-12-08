@@ -46,6 +46,8 @@ class \mbox{\hyperlink{classhmap_1_1SingleArrayComm}{Single\+Array\+Comm}}
 \begin{DoxyCompactList}\small\item\em Default standalone communicator for single-\/array computation. All collective calls are identity or no-\/ops, resulting in zero overhead. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structhmap_1_1MiseParams}{Mise\+Params}}
 \begin{DoxyCompactList}\small\item\em Parameters for the MISE (Multiscale Implicit Stream-\/power Erosion) solver. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1HeightmapMesh}{Heightmap\+Mesh}}
+\begin{DoxyCompactList}\small\item\em Triangle mesh data generated from a heightmap. \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{classhmap_1_1BigTiffWriter}{Big\+Tiff\+Writer}}
 \item 
 struct \mbox{\hyperlink{structhmap_1_1ImageWriterConfig}{Image\+Writer\+Config}}
@@ -945,6 +947,8 @@ void \mbox{\hyperlink{namespacehmap_a7b0c1711fe9d99ae8bb573e099ddd5c8}{hydraulic
 \begin{DoxyCompactList}\small\item\em Simulates multiscale implicit stream-\/power hydraulic erosion (MISE). \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a7596adf5cfdf28ff37dbf1dcda09bb75}{hydraulic\+\_\+mise}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+mask, const \mbox{\hyperlink{structhmap_1_1MiseParams}{Mise\+Params}} \&params=\mbox{\hyperlink{structhmap_1_1MiseParams}{Mise\+Params}}(), const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+bedrock=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+erodibility=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+moisture\+\_\+map=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+outlet=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+sediment=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+flow=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+erosion\+\_\+map=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+deposition\+\_\+map=nullptr)
 \begin{DoxyCompactList}\small\item\em Simulates multiscale implicit stream-\/power hydraulic erosion (MISE) with an intensity mask. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structhmap_1_1HeightmapMesh}{Heightmap\+Mesh}} \mbox{\hyperlink{namespacehmap_ab13c6cef91583bd867dda3057c9423ea}{build\+\_\+mesh}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, \mbox{\hyperlink{namespacehmap_ac81a92060b89699c4eb9826495d87250}{Mesh\+Type}} mesh\+\_\+type=\mbox{\hyperlink{namespacehmap_ac81a92060b89699c4eb9826495d87250a64d964458b2812e59ec68af2ee53a8ae}{Mesh\+Type\+::\+TRI\+\_\+\+OPTIMIZED}}, float elevation\+\_\+scaling=0.\+2\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float max\+\_\+error=5e-\/4\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, bool fit\+\_\+boundaries=false, bool z\+\_\+up=false, bool center\+\_\+xy=false)
+\begin{DoxyCompactList}\small\item\em Build a triangle mesh from a heightmap array. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{namespacehmap_a33c845361a82a1863a6a8a65f8027573}{export\+\_\+asset}} (const std\+::string \&fname, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, \mbox{\hyperlink{namespacehmap_ac81a92060b89699c4eb9826495d87250}{Mesh\+Type}} mesh\+\_\+type=\mbox{\hyperlink{namespacehmap_ac81a92060b89699c4eb9826495d87250a68dced9d7f19cbd741feae05ad17ca14}{Mesh\+Type\+::\+TRI}}, \mbox{\hyperlink{namespacehmap_ac3d35efc6e5b596f508e2b17a5aa871b}{Asset\+Export\+Format}} export\+\_\+format=\mbox{\hyperlink{namespacehmap_ac3d35efc6e5b596f508e2b17a5aa871ba0766d2c2cb91f6e1e9a1b4dfcbffd562}{Asset\+Export\+Format\+::\+GLB2}}, float elevation\+\_\+scaling=0.\+2\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const std\+::string \&texture\+\_\+fname="{}"{}, const std\+::string \&normal\+\_\+map\+\_\+fname="{}"{}, float max\+\_\+error=5e-\/4\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, bool fit\+\_\+boundaries=false)
 \begin{DoxyCompactList}\small\item\em Exports a heightmap to various 3D file formats. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{namespacehmap_a4f0b91aff70b29e8173cf4189a59bcad}{export\+\_\+asset}} (const std\+::string \&fname, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&mask, \mbox{\hyperlink{namespacehmap_ac3d35efc6e5b596f508e2b17a5aa871b}{Asset\+Export\+Format}} export\+\_\+format=\mbox{\hyperlink{namespacehmap_ac3d35efc6e5b596f508e2b17a5aa871ba0766d2c2cb91f6e1e9a1b4dfcbffd562}{Asset\+Export\+Format\+::\+GLB2}}, float elevation\+\_\+scaling=0.\+2\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const std\+::string \&texture\+\_\+fname="{}"{}, const std\+::string \&normal\+\_\+map\+\_\+fname="{}"{}, bool fit\+\_\+boundaries=false)
@@ -1443,6 +1447,8 @@ void \mbox{\hyperlink{namespacehmap_a6032811e40d11b8957dc48d98711acf9}{gradient\
 \begin{DoxyCompactList}\small\item\em Compute the Laplacian of a 2D array. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_ad3bbab242472aca5e8ee8005e97957e0}{normal\+\_\+map}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array)
 \begin{DoxyCompactList}\small\item\em Generates a normal map from a given 2D array. \end{DoxyCompactList}\item 
+std\+::vector$<$ float $>$ \mbox{\hyperlink{namespacehmap_a48988b8d5308e9b18c0cfc5a6a1246fe}{normal\+\_\+map\+\_\+rgba}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array)
+\begin{DoxyCompactList}\small\item\em Compute a tangent-\/space normal map and pack it as an interleaved RGBA float buffer (alpha = 1.\+0). \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_ad2ec6856745659f0bef18b2fa61e4eff}{normal\+\_\+map\+\_\+to\+\_\+heightmap}} (const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&nmap)
 \begin{DoxyCompactList}\small\item\em Converts a normal map to a heightmap using direct summation of gradients. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a8776cc91b81a545c90b2a1623f011887}{normal\+\_\+map\+\_\+to\+\_\+heightmap\+\_\+poisson}} (const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&nmap, int iterations=500, float omega=1.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
@@ -9890,6 +9896,36 @@ Simulates multiscale implicit stream-\/power hydraulic erosion (MISE) with an in
 {\em p\+\_\+deposition\+\_\+map} & Optional output array receiving deposition delta (z -\/ z\+\_\+before, \texorpdfstring{$>$}{>}= 0). \\
 \hline
 \end{DoxyParams}
+\Hypertarget{namespacehmap_ab13c6cef91583bd867dda3057c9423ea}\index{hmap@{hmap}!build\_mesh@{build\_mesh}}
+\index{build\_mesh@{build\_mesh}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{build\_mesh()}{build\_mesh()}}
+{\footnotesize\ttfamily \label{namespacehmap_ab13c6cef91583bd867dda3057c9423ea} 
+\mbox{\hyperlink{structhmap_1_1HeightmapMesh}{Heightmap\+Mesh}} hmap\+::build\+\_\+mesh (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{\mbox{\hyperlink{namespacehmap_ac81a92060b89699c4eb9826495d87250}{Mesh\+Type}}}]{mesh\+\_\+type}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ac81a92060b89699c4eb9826495d87250a64d964458b2812e59ec68af2ee53a8ae}{Mesh\+Type\+::\+TRI\+\_\+\+OPTIMIZED}}}, }\item[{float}]{elevation\+\_\+scaling}{ = {\ttfamily 0.2\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{max\+\_\+error}{ = {\ttfamily 5e-\/4\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{bool}]{fit\+\_\+boundaries}{ = {\ttfamily false}, }\item[{bool}]{z\+\_\+up}{ = {\ttfamily false}, }\item[{bool}]{center\+\_\+xy}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+
+
+
+Build a triangle mesh from a heightmap array. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em array} & Input heightmap array. \\
+\hline
+{\em mesh\+\_\+type} & Mesh generation type (currently {\ttfamily \doxylink{namespacehmap_ac81a92060b89699c4eb9826495d87250a64d964458b2812e59ec68af2ee53a8ae}{TRI\+\_\+\+OPTIMIZED}}). \\
+\hline
+{\em elevation\+\_\+scaling} & Vertical scaling factor applied to elevations. \\
+\hline
+{\em max\+\_\+error} & Maximum approximation error for Delaunay triangulation. \\
+\hline
+{\em fit\+\_\+boundaries} & If true, scale domain coordinates to \mbox{[}0, 1\mbox{]}. \\
+\hline
+{\em z\+\_\+up} & If true, output Z-\/up coordinates instead of Y-\/up. \\
+\hline
+{\em center\+\_\+xy} & If true, center X/Y coordinates around 0 (\mbox{[}-\/0.\+5, 0.\+5\mbox{]}). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Generated {\ttfamily \doxylink{structhmap_1_1HeightmapMesh}{Heightmap\+Mesh}} buffers. 
+\end{DoxyReturn}
 \Hypertarget{namespacehmap_a33c845361a82a1863a6a8a65f8027573}\index{hmap@{hmap}!export\_asset@{export\_asset}}
 \index{export\_asset@{export\_asset}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{export\_asset()}{export\_asset()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
@@ -19682,6 +19718,24 @@ This function calculates the normal vectors for each element in the 2D array and
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
 A tensor containing the normal vectors for each position in the input array. 
+\end{DoxyReturn}
+\Hypertarget{namespacehmap_a48988b8d5308e9b18c0cfc5a6a1246fe}\index{hmap@{hmap}!normal\_map\_rgba@{normal\_map\_rgba}}
+\index{normal\_map\_rgba@{normal\_map\_rgba}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{normal\_map\_rgba()}{normal\_map\_rgba()}}
+{\footnotesize\ttfamily \label{namespacehmap_a48988b8d5308e9b18c0cfc5a6a1246fe} 
+std\+::vector$<$ float $>$ hmap\+::normal\+\_\+map\+\_\+rgba (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{}\end{DoxyParamCaption})}
+
+
+
+Compute a tangent-\/space normal map and pack it as an interleaved RGBA float buffer (alpha = 1.\+0). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em array} & Input heightmap array. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Interleaved RGBA float32 buffer of size {\ttfamily 4 \texorpdfstring{$\ast$}{*} shape.\+x \texorpdfstring{$\ast$}{*} shape.\+y}. 
 \end{DoxyReturn}
 \Hypertarget{namespacehmap_ad2ec6856745659f0bef18b2fa61e4eff}\index{hmap@{hmap}!normal\_map\_to\_heightmap@{normal\_map\_to\_heightmap}}
 \index{normal\_map\_to\_heightmap@{normal\_map\_to\_heightmap}!hmap@{hmap}}

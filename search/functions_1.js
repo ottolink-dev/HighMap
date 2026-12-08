@@ -47,11 +47,12 @@ var searchData=
   ['build_44',['build',['../classhmap_1_1BVH2D.html#af68093985c322ceeaeb255e6d5b9a61b',1,'hmap::BVH2D::build()'],['../classhmap_1_1NaturalNeighborInterpolator.html#a9404f1043455692be64d35116a00742c',1,'hmap::NaturalNeighborInterpolator::build()']]],
   ['build_5fdensity_5flinear_45',['build_density_linear',['../namespacehmap.html#aeb287bebf689e973b6b5ed1020968d8f',1,'hmap']]],
   ['build_5fdensity_5flog_46',['build_density_log',['../namespacehmap.html#aeb27a88fc257ddfb11aa587eb7a796df',1,'hmap']]],
-  ['build_5frock_5fdensity_47',['build_rock_density',['../namespacehmap.html#ae7eff449f05f96d535be5bd9c57dbfb5',1,'hmap']]],
-  ['build_5ftree_5fdensity_48',['build_tree_density',['../namespacehmap.html#ae7c74f46c267db50e3c562eebb118e27',1,'hmap']]],
-  ['bulkify_49',['bulkify',['../namespacehmap.html#a2f79d48265d4af608c9cb9ff078e7e01',1,'hmap']]],
-  ['bump_50',['bump',['../namespacehmap.html#aa777634f213e3e64b0c8a82f7f1acac1',1,'hmap']]],
-  ['bump_5florentzian_51',['bump_lorentzian',['../namespacehmap.html#a26b4d1a77555b0f27202c769544228bd',1,'hmap']]],
-  ['bumpfunction_52',['BumpFunction',['../classhmap_1_1BumpFunction.html#a80e2476cc674ff1e15c5135829484c68',1,'hmap::BumpFunction']]],
-  ['bvh2d_53',['BVH2D',['../classhmap_1_1BVH2D.html#ad86e8787d4bad496f7496a5e6be79761',1,'hmap::BVH2D::BVH2D()=default'],['../classhmap_1_1BVH2D.html#a7cc7f3cf05bc288ee0dfe9de8775cfb7',1,'hmap::BVH2D::BVH2D(const std::vector&lt; Segment2D &gt; &amp;segments, float padding=0.f)']]]
+  ['build_5fmesh_47',['build_mesh',['../namespacehmap.html#ab13c6cef91583bd867dda3057c9423ea',1,'hmap']]],
+  ['build_5frock_5fdensity_48',['build_rock_density',['../namespacehmap.html#ae7eff449f05f96d535be5bd9c57dbfb5',1,'hmap']]],
+  ['build_5ftree_5fdensity_49',['build_tree_density',['../namespacehmap.html#ae7c74f46c267db50e3c562eebb118e27',1,'hmap']]],
+  ['bulkify_50',['bulkify',['../namespacehmap.html#a2f79d48265d4af608c9cb9ff078e7e01',1,'hmap']]],
+  ['bump_51',['bump',['../namespacehmap.html#aa777634f213e3e64b0c8a82f7f1acac1',1,'hmap']]],
+  ['bump_5florentzian_52',['bump_lorentzian',['../namespacehmap.html#a26b4d1a77555b0f27202c769544228bd',1,'hmap']]],
+  ['bumpfunction_53',['BumpFunction',['../classhmap_1_1BumpFunction.html#a80e2476cc674ff1e15c5135829484c68',1,'hmap::BumpFunction']]],
+  ['bvh2d_54',['BVH2D',['../classhmap_1_1BVH2D.html#ad86e8787d4bad496f7496a5e6be79761',1,'hmap::BVH2D::BVH2D()=default'],['../classhmap_1_1BVH2D.html#a7cc7f3cf05bc288ee0dfe9de8775cfb7',1,'hmap::BVH2D::BVH2D(const std::vector&lt; Segment2D &gt; &amp;segments, float padding=0.f)']]]
 ];

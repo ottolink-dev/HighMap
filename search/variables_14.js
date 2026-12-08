@@ -9,6 +9,7 @@ var searchData=
   ['values_6',['values',['../structhmap_1_1InteractionMatrix.html#a7c486745d36fc7e001b88d6d0f3ae1fe',1,'hmap::InteractionMatrix']]],
   ['vector_7',['vector',['../structhmap_1_1Mat.html#a4a27962ffe15d147fa23386947c08cbf',1,'hmap::Mat::vector'],['../classhmap_1_1Array.html#af586ddce153ac93df48a6d26609d7264',1,'hmap::Array::vector']]],
   ['vertex_5fcost_5fmultipliers_8',['vertex_cost_multipliers',['../structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig.html#a1561cc505f3a15c4b819bb1a13f0bd83',1,'hmap::TerrainTriMesh::MeshPathCostConfig']]],
-  ['viscosity_9',['viscosity',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a6f1fa2015e39458d3c0465e5d08893c0',1,'hmap::gpu::McDonaldParams::PhysicalParams']]],
-  ['von_5fneumann_5f4_10',['VON_NEUMANN_4',['../namespacehmap_1_1neighborhood.html#aaf79b79d8bf33769e641a751c317a3e0',1,'hmap::neighborhood']]]
+  ['vertices_9',['vertices',['../structhmap_1_1HeightmapMesh.html#a5014c7d346de085d9a588dcf4a59a4d7',1,'hmap::HeightmapMesh']]],
+  ['viscosity_10',['viscosity',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a6f1fa2015e39458d3c0465e5d08893c0',1,'hmap::gpu::McDonaldParams::PhysicalParams']]],
+  ['von_5fneumann_5f4_11',['VON_NEUMANN_4',['../namespacehmap_1_1neighborhood.html#aaf79b79d8bf33769e641a751c317a3e0',1,'hmap::neighborhood']]]
 ];

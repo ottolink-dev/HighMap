@@ -1,7 +1,7 @@
 var indexSectionsWithContent =
 {
   0: "$01234567_abcdefghijklmnopqrstuvwxyz~",
-  1: "abcdefgijklmnopqrstuvwx",
+  1: "abcdefghijklmnopqrstuvwx",
   2: "h",
   3: "abcdefghijklmnopqrstuvwz",
   4: "abcdefghijklmnopqrstuvwxz~",

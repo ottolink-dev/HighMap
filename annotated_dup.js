@@ -26,6 +26,7 @@ var annotated_dup =
       [ "ICommunicator", "classhmap_1_1ICommunicator.html", "classhmap_1_1ICommunicator" ],
       [ "SingleArrayComm", "classhmap_1_1SingleArrayComm.html", "classhmap_1_1SingleArrayComm" ],
       [ "MiseParams", "structhmap_1_1MiseParams.html", "structhmap_1_1MiseParams" ],
+      [ "HeightmapMesh", "structhmap_1_1HeightmapMesh.html", "structhmap_1_1HeightmapMesh" ],
       [ "BigTiffWriter", "classhmap_1_1BigTiffWriter.html", "classhmap_1_1BigTiffWriter" ],
       [ "ImageWriterConfig", "structhmap_1_1ImageWriterConfig.html", "structhmap_1_1ImageWriterConfig" ],
       [ "ImageWriter", "classhmap_1_1ImageWriter.html", "classhmap_1_1ImageWriter" ],

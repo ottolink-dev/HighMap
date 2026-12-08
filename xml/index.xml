@@ -689,6 +689,11 @@
     <member refid="classhmap_1_1Graph_1a10acc9e91285887d95ab12a42f2d1869" kind="function"><name>to_png</name></member>
     <member refid="classhmap_1_1Graph_1a94870e9bc6ba4d18ab47b2539d929486" kind="function"><name>ensure_adj_capacity</name></member>
   </compound>
+  <compound refid="structhmap_1_1HeightmapMesh" kind="struct"><name>hmap::HeightmapMesh</name>
+    <member refid="structhmap_1_1HeightmapMesh_1a5014c7d346de085d9a588dcf4a59a4d7" kind="variable"><name>vertices</name></member>
+    <member refid="structhmap_1_1HeightmapMesh_1a62a7af741408ba367ec56536ce69ff04" kind="variable"><name>uvs</name></member>
+    <member refid="structhmap_1_1HeightmapMesh_1aa5773fecab3cc771eda11b202635c74f" kind="variable"><name>indices</name></member>
+  </compound>
   <compound refid="classhmap_1_1ICommunicator" kind="class"><name>hmap::ICommunicator</name>
     <member refid="classhmap_1_1ICommunicator_1aa439b2a629e41691622ee478a44043b7" kind="function"><name>~ICommunicator</name></member>
     <member refid="classhmap_1_1ICommunicator_1a4443ebbbdd4ace883125829842c047d2" kind="function"><name>all_reduce</name></member>
@@ -2417,6 +2422,7 @@
     <member refid="namespacehmap_1ae80026143790cc7a8f0dd1f4c7bc8e24" kind="function"><name>generate_bedrock</name></member>
     <member refid="namespacehmap_1a7b0c1711fe9d99ae8bb573e099ddd5c8" kind="function"><name>hydraulic_mise</name></member>
     <member refid="namespacehmap_1a7596adf5cfdf28ff37dbf1dcda09bb75" kind="function"><name>hydraulic_mise</name></member>
+    <member refid="namespacehmap_1ab13c6cef91583bd867dda3057c9423ea" kind="function"><name>build_mesh</name></member>
     <member refid="namespacehmap_1a33c845361a82a1863a6a8a65f8027573" kind="function"><name>export_asset</name></member>
     <member refid="namespacehmap_1a4f0b91aff70b29e8173cf4189a59bcad" kind="function"><name>export_asset</name></member>
     <member refid="namespacehmap_1ae01b5471d28a8f4a9104e2ffea4484a9" kind="function"><name>export_points_to_ply</name></member>
@@ -2666,6 +2672,7 @@
     <member refid="namespacehmap_1a6032811e40d11b8957dc48d98711acf9" kind="function"><name>gradient_y</name></member>
     <member refid="namespacehmap_1a893bb80f635c4711c075e078cde18cf5" kind="function"><name>laplacian</name></member>
     <member refid="namespacehmap_1ad3bbab242472aca5e8ee8005e97957e0" kind="function"><name>normal_map</name></member>
+    <member refid="namespacehmap_1a48988b8d5308e9b18c0cfc5a6a1246fe" kind="function"><name>normal_map_rgba</name></member>
     <member refid="namespacehmap_1ad2ec6856745659f0bef18b2fa61e4eff" kind="function"><name>normal_map_to_heightmap</name></member>
     <member refid="namespacehmap_1a8776cc91b81a545c90b2a1623f011887" kind="function"><name>normal_map_to_heightmap_poisson</name></member>
     <member refid="namespacehmap_1a0bcc84aa462aee73e1a3a52729f21ea6" kind="function"><name>solve_poisson_gauss_seidel</name></member>
@@ -3855,11 +3862,11 @@
   </compound>
   <compound refid="geo_8hpp" kind="file"><name>geo.hpp</name>
   </compound>
-  <compound refid="profiling_8hpp" kind="file"><name>profiling.hpp</name>
-  </compound>
   <compound refid="primitives_2random_8hpp" kind="file"><name>random.hpp</name>
   </compound>
   <compound refid="random_8hpp" kind="file"><name>random.hpp</name>
+  </compound>
+  <compound refid="profiling_8hpp" kind="file"><name>profiling.hpp</name>
   </compound>
   <compound refid="range_8hpp" kind="file"><name>range.hpp</name>
   </compound>
@@ -3895,27 +3902,27 @@
   </compound>
   <compound refid="texture_8hpp" kind="file"><name>texture.hpp</name>
   </compound>
+  <compound refid="transform_8hpp" kind="file"><name>transform.hpp</name>
+  </compound>
+  <compound refid="transform_2transform_8hpp" kind="file"><name>transform.hpp</name>
+  </compound>
   <compound refid="advection__particle_8hpp" kind="file"><name>advection_particle.hpp</name>
   </compound>
   <compound refid="terrain__alignment_8hpp" kind="file"><name>terrain_alignment.hpp</name>
   </compound>
   <compound refid="texture__transform_8hpp" kind="file"><name>texture_transform.hpp</name>
   </compound>
-  <compound refid="transform_8hpp" kind="file"><name>transform.hpp</name>
-  </compound>
-  <compound refid="transform_2transform_8hpp" kind="file"><name>transform.hpp</name>
-  </compound>
   <compound refid="warp_8hpp" kind="file"><name>warp.hpp</name>
   </compound>
   <compound refid="vectors_8hpp" kind="file"><name>vectors.hpp</name>
   </compound>
-  <compound refid="communicator_8hpp" kind="file"><name>communicator.hpp</name>
-  </compound>
-  <compound refid="tile__storage_8hpp" kind="file"><name>tile_storage.hpp</name>
-  </compound>
   <compound refid="virtual__array_8hpp" kind="file"><name>virtual_array.hpp</name>
   </compound>
   <compound refid="virtual__array_2virtual__array_8hpp" kind="file"><name>virtual_array.hpp</name>
+  </compound>
+  <compound refid="communicator_8hpp" kind="file"><name>communicator.hpp</name>
+  </compound>
+  <compound refid="tile__storage_8hpp" kind="file"><name>tile_storage.hpp</name>
   </compound>
   <compound refid="virtual__array_8inl" kind="file"><name>virtual_array.inl</name>
     <member refid="virtual__array_8inl_1ab533899554e393dbefccf9a5602faa39" kind="function"><name>for_each_tile</name></member>

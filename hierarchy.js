@@ -41,6 +41,7 @@ var hierarchy =
     [ "hmap::log::format_string_with_loc&lt; Args &gt;", "structhmap_1_1log_1_1format__string__with__loc.html", null ],
     [ "hmap::GaussianPulseFunction", "classhmap_1_1GaussianPulseFunction.html", null ],
     [ "hmap::GaussianPush", "structhmap_1_1GaussianPush.html", null ],
+    [ "hmap::HeightmapMesh", "structhmap_1_1HeightmapMesh.html", null ],
     [ "hmap::ICommunicator", "classhmap_1_1ICommunicator.html", [
       [ "hmap::SequentialTileComm", "classhmap_1_1SequentialTileComm.html", null ],
       [ "hmap::SequentialTileComm::TileProxyComm", "classhmap_1_1SequentialTileComm_1_1TileProxyComm.html", null ],

@@ -17,6 +17,7 @@ var gradient_8hpp =
     [ "hmap::gradient_y", "namespacehmap.html#a6032811e40d11b8957dc48d98711acf9", null ],
     [ "hmap::laplacian", "namespacehmap.html#a893bb80f635c4711c075e078cde18cf5", null ],
     [ "hmap::normal_map", "namespacehmap.html#ad3bbab242472aca5e8ee8005e97957e0", null ],
+    [ "hmap::normal_map_rgba", "namespacehmap.html#a48988b8d5308e9b18c0cfc5a6a1246fe", null ],
     [ "hmap::normal_map_to_heightmap", "namespacehmap.html#ad2ec6856745659f0bef18b2fa61e4eff", null ],
     [ "hmap::normal_map_to_heightmap_poisson", "namespacehmap.html#a8776cc91b81a545c90b2a1623f011887", null ],
     [ "hmap::solve_poisson_gauss_seidel", "namespacehmap.html#a0bcc84aa462aee73e1a3a52729f21ea6", null ],
