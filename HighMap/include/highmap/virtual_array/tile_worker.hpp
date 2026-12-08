@@ -13,8 +13,9 @@
  * fight for the processor.
  */
 #pragma once
+#include <cstddef>
 
-namespace hmap::internal
+namespace hmap
 {
 
 inline thread_local int concurrent_tile_depth = 0;
@@ -48,4 +49,17 @@ inline bool in_concurrent_tile_worker()
   return concurrent_tile_depth > 0;
 }
 
-} // namespace hmap::internal
+inline constexpr std::size_t DEFAULT_PARALLEL_THRESHOLD = 65536;
+
+/**
+ * @brief True when a pass over n elements is large enough to justify
+ * multi-threading and the current thread is not already inside a concurrent
+ * tile loop.
+ */
+inline bool should_parallelize(std::size_t n,
+                               std::size_t threshold = DEFAULT_PARALLEL_THRESHOLD)
+{
+  return n >= threshold && !in_concurrent_tile_worker();
+}
+
+} // namespace hmap

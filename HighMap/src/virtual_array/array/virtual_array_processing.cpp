@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/array/execution.hpp"
 #include "highmap/range.hpp"
 #include "highmap/spatial/uv_tile.hpp"
 #include "highmap/vectors.hpp"
@@ -205,8 +206,15 @@ void VirtualArray::remap(float vmin, float vmax, const ComputeMode &cm)
 
     const float scale = (vmax - vmin) / (global_max - global_min);
 
-    for (float &x : tile.vector)
-      x = std::clamp((x - global_min) * scale + vmin, lo, hi);
+    parallel_transform(tile.vector.begin(),
+                       tile.vector.end(),
+                       tile.vector.begin(),
+                       [global_min, scale, vmin, lo, hi](float x)
+                       {
+                         return std::clamp((x - global_min) * scale + vmin,
+                                           lo,
+                                           hi);
+                       });
   };
 
   for_each_tile(*this, lambda, cm);

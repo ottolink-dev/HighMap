@@ -7,7 +7,7 @@
 #include <vector>
 
 #include "highmap/array.hpp"
-#include "highmap/internal/parallel_transform.hpp"
+#include "highmap/array/execution.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/math/array.hpp"
 #include "highmap/math/core.hpp"
@@ -22,7 +22,7 @@ Array abs(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return std::abs(v); });
@@ -35,7 +35,7 @@ Array abs_smooth(const Array &array, float k)
 
   Array array_out = Array(array.shape);
   float k2 = k * k;
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [&k2](float v) { return std::sqrt(v * v + k2); });
@@ -48,7 +48,7 @@ Array abs_smooth(const Array &array, float k, float vshift)
 
   Array array_out = Array(array.shape);
   float k2 = k * k;
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [&k2, &vshift](float v)
@@ -66,7 +66,7 @@ Array abs_smooth(const Array &array, float k, const Array &vshift)
 
   Array array_out = Array(array.shape);
   float k2 = k * k;
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       vshift.vector.begin(),
                       array_out.vector.begin(),
@@ -83,7 +83,7 @@ Array almost_unit_identity(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return almost_unit_identity(v); });
@@ -95,7 +95,7 @@ Array almost_unit_identity_c2(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return almost_unit_identity_c2(v); });
@@ -107,7 +107,7 @@ Array atan(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return std::atan(v); });
@@ -120,7 +120,7 @@ Array atan2(const Array &y, const Array &array)
   if (!validate_same_shape(y, array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(y.vector.begin(),
+  parallel_transform(y.vector.begin(),
                       y.vector.end(),
                       array.vector.begin(),
                       array_out.vector.begin(),
@@ -261,7 +261,7 @@ Array cos(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return std::cos(v); });
@@ -273,7 +273,7 @@ Array exp(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return std::exp(v); });
@@ -300,7 +300,7 @@ Array hypot(const Array &array1, const Array &array2)
   if (!validate_same_shape(array1, array2)) return Array();
 
   Array array_out = Array(array1.shape);
-  internal::transform(array1.vector.begin(),
+  parallel_transform(array1.vector.begin(),
                       array1.vector.end(),
                       array2.vector.begin(),
                       array_out.vector.begin(),
@@ -314,7 +314,7 @@ Array is_equal(const Array &array, float value)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [value](float v) { return v == value ? 1.f : 0.f; });
@@ -326,7 +326,7 @@ Array is_non_zero(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return v != 0.f ? 1.f : 0.f; });
@@ -338,7 +338,7 @@ Array is_zero(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return v == 0.f ? 1.f : 0.f; });
@@ -353,7 +353,7 @@ Array lerp(const Array &array1, const Array &array2, const Array &t)
 
   Array                array_out(array1.shape);
   const std::ptrdiff_t n = array1.vector.size();
-  const bool           use_threads = internal::transform_use_threads(n);
+  const bool           use_threads = transform_use_threads(n);
 
 #pragma omp parallel for schedule(static) if (use_threads)
   for (std::ptrdiff_t i = 0; i < n; ++i)
@@ -372,7 +372,7 @@ Array lerp(const Array &array1, const Array &array2, float t)
 
   Array array_out(array1.shape);
 
-  internal::transform(array1.vector.begin(),
+  parallel_transform(array1.vector.begin(),
                       array1.vector.end(),
                       array2.vector.begin(),
                       array_out.vector.begin(),
@@ -386,7 +386,7 @@ Array log10(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return std::log10(v); });
@@ -398,7 +398,7 @@ Array log_safe(const Array &array, float eps)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [eps](float v) { return log_safe(v, eps); });
@@ -418,7 +418,7 @@ Array pow(const Array &array, float exp)
   }
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [exp](float v) { return std::pow(v, exp); });
@@ -431,7 +431,7 @@ Array r_min(const Array &array1, const Array &array2, float alpha)
   if (!validate_same_shape(array1, array2)) return Array();
 
   Array array_out = Array(array1.shape);
-  internal::transform(array1.vector.begin(),
+  parallel_transform(array1.vector.begin(),
                       array1.vector.end(),
                       array2.vector.begin(),
                       array_out.vector.begin(),
@@ -445,7 +445,7 @@ Array r_max(const Array &array1, const Array &array2, float alpha)
   if (!validate_same_shape(array1, array2)) return Array();
 
   Array array_out = Array(array1.shape);
-  internal::transform(array1.vector.begin(),
+  parallel_transform(array1.vector.begin(),
                       array1.vector.end(),
                       array2.vector.begin(),
                       array_out.vector.begin(),
@@ -458,7 +458,7 @@ Array sigmoid(const Array &array, float width, float vmin, float vmax, float x0)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [width, vmin, vmax, x0](float x)
@@ -471,7 +471,7 @@ Array sin(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return std::sin(v); });
@@ -487,7 +487,7 @@ Array smoothstep3(const Array &array, float vmin, float vmax)
   const float inv_range = 1.f / (vmax - vmin);
   const float range = vmax - vmin;
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [vmin, vmax, range, inv_range](float v)
@@ -507,7 +507,7 @@ Array smoothstep3_lower(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return smoothstep3_lower(v); });
@@ -519,7 +519,7 @@ Array smoothstep3_upper(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return smoothstep3_upper(v); });
@@ -588,7 +588,7 @@ Array smoothstep5_lower(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return smoothstep5_lower(v); });
@@ -600,7 +600,7 @@ Array smoothstep5_upper(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return smoothstep5_upper(v); });
@@ -612,7 +612,7 @@ Array smoothstep7(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return smoothstep7(v); });
@@ -680,7 +680,7 @@ Array sqrt(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return std::sqrt(v); });
@@ -692,7 +692,7 @@ Array sqrt_safe(const Array &array)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [](float v) { return v > 0.f ? std::sqrt(v) : 0.f; });
@@ -704,7 +704,7 @@ Array threshold(const Array &array, float x0, float x1)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [x0, x1](float v) { return threshold(v, x0, x1); });
@@ -716,7 +716,7 @@ Array threshold_smooth(const Array &array, float x0, float x1)
   if (!validate_non_empty(array)) return Array();
 
   Array array_out = Array(array.shape);
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array_out.vector.begin(),
                       [x0, x1](float v)

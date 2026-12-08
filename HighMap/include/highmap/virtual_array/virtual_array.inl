@@ -424,7 +424,7 @@ void distributed_tile_loop(const VirtualArray &ref_va,
   {
     // the tiles are computed side by side: the algorithms should not start
     // their own teams of threads from here
-    std::optional<internal::ConcurrentTileScope> tile_scope;
+    std::optional<ConcurrentTileScope> tile_scope;
     if (ntasks > 1) tile_scope.emplace();
 
     ThreadedTileComm comm(collective_state, thread_id, ntasks, nx);

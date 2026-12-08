@@ -13,7 +13,7 @@
 #include <opencv2/core.hpp>
 
 #include "highmap/array.hpp"
-#include "highmap/internal/tile_worker.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/interpolate/interpolate2d.hpp"
 #include "highmap/interpolate/interpolate_array.hpp"
@@ -127,7 +127,7 @@ Array Array::extract_slice(glm::ivec4 idx) const
 
   // a row of the slice is a contiguous run of values
   const bool use_threads = array_out.size() >= (1 << 20) &&
-                           !internal::in_concurrent_tile_worker();
+                           !in_concurrent_tile_worker();
 
 #pragma omp parallel for schedule(static) if (use_threads)
   for (int j = idx.z; j < idx.w; j++)

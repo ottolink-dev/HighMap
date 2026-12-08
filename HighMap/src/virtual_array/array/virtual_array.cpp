@@ -194,6 +194,8 @@ void VirtualArray::from_array_bicubic(const Array &array, const ComputeMode &cm)
 
   auto lambda = [&array, this](Array &tile, const UvTile &region)
   {
+    if (region.shape.x <= 0 || region.shape.y <= 0) return;
+
     const int nx = array.shape.x;
     const int ny = array.shape.y;
 

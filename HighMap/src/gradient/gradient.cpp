@@ -9,8 +9,8 @@
 #include "highmap/boundary.hpp"
 #include "highmap/filters.hpp"
 #include "highmap/gradient.hpp"
-#include "highmap/internal/parallel_transform.hpp"
-#include "highmap/internal/tile_worker.hpp"
+#include "highmap/array/execution.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/math/array.hpp"
 #include "highmap/range.hpp"
@@ -25,7 +25,7 @@ namespace
 // whole array, not in the concurrent tile workers
 bool helper_use_threads(const Array &array)
 {
-  return array.size() >= 65536 && !internal::in_concurrent_tile_worker();
+  return array.size() >= 65536 && !in_concurrent_tile_worker();
 }
 
 } // namespace
@@ -98,7 +98,7 @@ Array gradient_angle(const Array &array, bool downward)
     dy = -1.f * dy;
   }
 
-  internal::transform(dx.vector.begin(),
+  parallel_transform(dx.vector.begin(),
                       dx.vector.end(),
                       dy.vector.begin(),
                       alpha.vector.begin(),

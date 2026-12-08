@@ -6,7 +6,7 @@
 #include <vector>
 
 #include "highmap/array.hpp"
-#include "highmap/internal/parallel_transform.hpp"
+#include "highmap/array/execution.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/math/core.hpp"
 #include "highmap/primitives/functions.hpp"
@@ -21,7 +21,7 @@ void chop(Array &array, float vmin)
 
   auto lambda = [vmin](float x) { return x > vmin ? x : 0.f; };
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array.vector.begin(),
                       lambda);
@@ -40,7 +40,7 @@ void chop_max_smooth(Array &array, float vmax)
     return x;
   };
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array.vector.begin(),
                       lambda);
@@ -52,7 +52,7 @@ void clamp(Array &array, float vmin, float vmax)
 
   auto lambda = [vmin, vmax](float x) { return std::clamp(x, vmin, vmax); };
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array.vector.begin(),
                       lambda);
@@ -91,7 +91,7 @@ void clamp_max(Array &array, float vmax)
 
   auto lambda = [vmax](float x) { return x < vmax ? x : vmax; };
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array.vector.begin(),
                       lambda);
@@ -103,7 +103,7 @@ void clamp_max(Array &array, const Array &vmax)
 
   auto lambda = [](float x, float vmax) { return x < vmax ? x : vmax; };
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       vmax.vector.begin(),
                       array.vector.begin(),
@@ -125,7 +125,7 @@ void clamp_max_smooth(Array &array, float vmax, float k)
     return std::min(x, vmax) - h * h * h * k / 6.f;
   };
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array.vector.begin(),
                       lambda);
@@ -146,7 +146,7 @@ void clamp_max_smooth(Array &array, const Array &vmax, float k)
     return std::min(x, vmax) - h * h * h * k / 6.f;
   };
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       vmax.vector.begin(),
                       array.vector.begin(),
@@ -159,7 +159,7 @@ void clamp_min(Array &array, float vmin)
 
   auto lambda = [vmin](float x) { return x > vmin ? x : vmin; };
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array.vector.begin(),
                       lambda);
@@ -171,7 +171,7 @@ void clamp_min(Array &array, const Array &vmin)
 
   auto lambda = [](float x, float vmin) { return x > vmin ? x : vmin; };
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       vmin.vector.begin(),
                       array.vector.begin(),
@@ -193,7 +193,7 @@ void clamp_min_smooth(Array &array, float vmin, float k)
     return std::max(x, vmin) + h * h * h * k / 6.f;
   };
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array.vector.begin(),
                       lambda);
@@ -214,7 +214,7 @@ void clamp_min_smooth(Array &array, const Array &vmin, float k)
     return std::max(x, vmin) + h * h * h * k / 6.f;
   };
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       vmin.vector.begin(),
                       array.vector.begin(),
@@ -289,7 +289,7 @@ void clamp_smooth(Array &array, float vmin, float vmax, float k)
     return std::min(lo, vmax) - (h * h * h) * inv6k;
   };
 
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array.vector.begin(),
                       lambda);
@@ -301,7 +301,7 @@ Array maximum(const Array &array1, const Array &array2)
     return Array();
 
   Array array_out = Array(array1.shape);
-  internal::transform(array1.vector.begin(),
+  parallel_transform(array1.vector.begin(),
                       array1.vector.end(),
                       array2.vector.begin(),
                       array_out.vector.begin(),
@@ -314,7 +314,7 @@ Array maximum(const Array &array1, const float value)
   if (!validate_non_empty(array1)) return Array();
 
   Array array_out = Array(array1.shape);
-  internal::transform(array1.vector.begin(),
+  parallel_transform(array1.vector.begin(),
                       array1.vector.end(),
                       array_out.vector.begin(),
                       [value](float a) { return std::max(a, value); });
@@ -336,7 +336,7 @@ Array maximum_smooth(const Array &array1, const Array &array2, float k)
       return std::max(a, b) + h * h * h * k / 6.f;
     };
 
-    internal::transform(array1.vector.begin(),
+    parallel_transform(array1.vector.begin(),
                         array1.vector.end(),
                         array2.vector.begin(),
                         array_out.vector.begin(),
@@ -359,7 +359,7 @@ Array minimum(const Array &array1, const Array &array2)
     return Array();
 
   Array array_out = Array(array1.shape);
-  internal::transform(array1.vector.begin(),
+  parallel_transform(array1.vector.begin(),
                       array1.vector.end(),
                       array2.vector.begin(),
                       array_out.vector.begin(),
@@ -372,7 +372,7 @@ Array minimum(const Array &array1, const float value)
   if (!validate_non_empty(array1)) return Array();
 
   Array array_out = Array(array1.shape);
-  internal::transform(array1.vector.begin(),
+  parallel_transform(array1.vector.begin(),
                       array1.vector.end(),
                       array_out.vector.begin(),
                       [value](float a) { return std::min(a, value); });
@@ -394,7 +394,7 @@ Array minimum_smooth(const Array &array1, const Array &array2, float k)
       return std::min(a, b) - h * h * h * k / 6.f;
     };
 
-    internal::transform(array1.vector.begin(),
+    parallel_transform(array1.vector.begin(),
                         array1.vector.end(),
                         array2.vector.begin(),
                         array_out.vector.begin(),
@@ -449,7 +449,7 @@ void remap(Array &array, float vmin, float vmax, float from_min, float from_max)
   // allow it (Apple Clang / AArch64 by default), which left the minimum at
   // a tiny non-zero value (e.g. -1e-10 instead of 0) and produced NaN in
   // downstream pow/log (black tiles on macOS)
-  internal::transform(array.vector.begin(),
+  parallel_transform(array.vector.begin(),
                       array.vector.end(),
                       array.vector.begin(),
                       [scale, from_min, vmin](float x)
@@ -467,7 +467,7 @@ void rescale(Array &array, float scaling, float vref)
   {
     const float offset = vref * (1.f - scaling);
 
-    internal::transform(array.vector.begin(),
+    parallel_transform(array.vector.begin(),
                         array.vector.end(),
                         array.vector.begin(),
                         [scaling, offset](float x)
@@ -488,7 +488,7 @@ void normalize_and_clip(Array         &array,
   const float denom = std::max(multiplier * sigma, 1e-12f);
 
   // the values are independent: one pass, threaded
-  internal::transform(
+  parallel_transform(
       array.vector.begin(),
       array.vector.end(),
       array.vector.begin(),

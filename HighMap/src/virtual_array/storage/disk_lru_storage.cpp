@@ -16,7 +16,7 @@
 
 #include "highmap/array.hpp"
 #include "highmap/internal/string_utils.hpp"
-#include "highmap/internal/tile_worker.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 #include "highmap/spatial/uv_tile.hpp"
 #include "highmap/virtual_array/tile_storage.hpp"
 
@@ -77,7 +77,7 @@ std::unique_ptr<TileStorage> DiskLruTileStorage::clone() const
 
     const int ncopies = static_cast<int>(copies.size());
 
-#pragma omp parallel for if (!internal::in_concurrent_tile_worker())
+#pragma omp parallel for if (!in_concurrent_tile_worker())
     for (int k = 0; k < ncopies; ++k)
       *copies[k].second = *copies[k].first;
   }

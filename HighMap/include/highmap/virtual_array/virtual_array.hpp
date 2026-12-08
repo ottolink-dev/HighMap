@@ -14,7 +14,7 @@
 
 #include "highmap/array.hpp"
 #include "highmap/filters.hpp"
-#include "highmap/internal/tile_worker.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 #include "highmap/logger.hpp"
 #include "highmap/math/core.hpp"
 #include "highmap/profiling.hpp"
