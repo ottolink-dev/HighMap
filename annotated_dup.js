@@ -115,6 +115,7 @@ var annotated_dup =
       [ "RamTileStorage", "classhmap_1_1RamTileStorage.html", "classhmap_1_1RamTileStorage" ],
       [ "LruTileEntry", "structhmap_1_1LruTileEntry.html", "structhmap_1_1LruTileEntry" ],
       [ "DiskLruTileStorage", "classhmap_1_1DiskLruTileStorage.html", "classhmap_1_1DiskLruTileStorage" ],
+      [ "ConcurrentTileScope", "structhmap_1_1ConcurrentTileScope.html", "structhmap_1_1ConcurrentTileScope" ],
       [ "ComputeMode", "structhmap_1_1ComputeMode.html", "structhmap_1_1ComputeMode" ],
       [ "VirtualArray", "structhmap_1_1VirtualArray.html", "structhmap_1_1VirtualArray" ],
       [ "VirtualTexture", "classhmap_1_1VirtualTexture.html", "classhmap_1_1VirtualTexture" ],

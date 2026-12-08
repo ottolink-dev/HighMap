@@ -33,6 +33,8 @@ Collaboration diagram for hmap\+::Ram\+Tile\+Storage\+:
 \item 
 std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classhmap_1_1TileStorage}{Tile\+Storage}} $>$ \mbox{\hyperlink{classhmap_1_1RamTileStorage_af5df1a3fe48a778b06306bb08d212022}{clone}} () const override
 \item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classhmap_1_1TileStorage}{Tile\+Storage}} $>$ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a88884cedcd5740fe62cac152a5189e52}{clone\+\_\+empty}} () const override
+\begin{DoxyCompactList}\small\item\em Returns a storage of the same kind and mode holding no tile, for the callers that overwrite every tile right after the copy. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \& \mbox{\hyperlink{classhmap_1_1RamTileStorage_a1df53fb5026fa1c262076d19f0fca1b3}{get\+\_\+tile}} (const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region) override
 \item 
 std\+::string \mbox{\hyperlink{classhmap_1_1RamTileStorage_a741b156e46b8763496e2a3c5110b9a67}{info\+\_\+string}} () const override
@@ -51,6 +53,12 @@ void \mbox{\hyperlink{classhmap_1_1RamTileStorage_a39bd03bbeaa13f8fe66aba90aef76
 virtual \mbox{\hyperlink{classhmap_1_1TileStorage_a125f3395811a46b8b104eda9736b6b23}{\texorpdfstring{$\sim$}{\string~}\+Tile\+Storage}} ()=default
 \item 
 virtual void \mbox{\hyperlink{classhmap_1_1TileStorage_ae2f24b96ed41f716ebc4eec9111f0a60}{trim}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Attributes inherited from \mbox{\hyperlink{classhmap_1_1TileStorage}{hmap\+::\+Tile\+Storage}}}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classhmap_1_1TileStorage_a9fb153257694560caabf2f3db7d2a7c2}{overlaps\+\_\+synced}} = false
 \end{DoxyCompactItemize}
 
 
@@ -83,6 +91,20 @@ std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classhmap_1_1TileStorage}{Tile\+Stora
 
 
 Implements \mbox{\hyperlink{classhmap_1_1TileStorage_a6058caeb55d8e5f1a7d86e6ba1d89047}{hmap\+::\+Tile\+Storage}}.
+
+\Hypertarget{classhmap_1_1RamTileStorage_a88884cedcd5740fe62cac152a5189e52}\index{hmap::RamTileStorage@{hmap::RamTileStorage}!clone\_empty@{clone\_empty}}
+\index{clone\_empty@{clone\_empty}!hmap::RamTileStorage@{hmap::RamTileStorage}}
+\doxysubsubsection{\texorpdfstring{clone\_empty()}{clone\_empty()}}
+{\footnotesize\ttfamily \label{classhmap_1_1RamTileStorage_a88884cedcd5740fe62cac152a5189e52} 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classhmap_1_1TileStorage}{Tile\+Storage}} $>$ hmap\+::\+Ram\+Tile\+Storage\+::clone\+\_\+empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Returns a storage of the same kind and mode holding no tile, for the callers that overwrite every tile right after the copy. 
+
+
+
+Implements \mbox{\hyperlink{classhmap_1_1TileStorage_a2215c4a52943580fb92728c5d47f7630}{hmap\+::\+Tile\+Storage}}.
 
 \Hypertarget{classhmap_1_1RamTileStorage_a1df53fb5026fa1c262076d19f0fca1b3}\index{hmap::RamTileStorage@{hmap::RamTileStorage}!get\_tile@{get\_tile}}
 \index{get\_tile@{get\_tile}!hmap::RamTileStorage@{hmap::RamTileStorage}}

@@ -117,6 +117,8 @@ Inheritance diagram for hmap::TileStorage:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a125f3395811a46b8b104eda9736b6b23" id="r_a125f3395811a46b8b104eda9736b6b23"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a125f3395811a46b8b104eda9736b6b23">~TileStorage</a> ()=default</td></tr>
 <tr class="memitem:a6058caeb55d8e5f1a7d86e6ba1d89047" id="r_a6058caeb55d8e5f1a7d86e6ba1d89047"><td class="memItemLeft" align="right" valign="top">virtual std::unique_ptr&lt; <a class="el" href="classhmap_1_1TileStorage.html">TileStorage</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6058caeb55d8e5f1a7d86e6ba1d89047">clone</a> () const =0</td></tr>
+<tr class="memitem:a2215c4a52943580fb92728c5d47f7630" id="r_a2215c4a52943580fb92728c5d47f7630"><td class="memItemLeft" align="right" valign="top">virtual std::unique_ptr&lt; <a class="el" href="classhmap_1_1TileStorage.html">TileStorage</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2215c4a52943580fb92728c5d47f7630">clone_empty</a> () const =0</td></tr>
+<tr class="memdesc:a2215c4a52943580fb92728c5d47f7630"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a storage of the same kind and mode holding no tile, for the callers that overwrite every tile right after the copy.  <br /></td></tr>
 <tr class="memitem:ac8ba17f25dbf5fd119b0068a8591ad0b" id="r_ac8ba17f25dbf5fd119b0068a8591ad0b"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8ba17f25dbf5fd119b0068a8591ad0b">get_tile</a> (const <a class="el" href="structhmap_1_1UvTile.html">UvTile</a> &amp;region)=0</td></tr>
 <tr class="memitem:a2feeb317dfb3fa8057fcd4daf4202fd8" id="r_a2feeb317dfb3fa8057fcd4daf4202fd8"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2feeb317dfb3fa8057fcd4daf4202fd8">info_string</a> () const =0</td></tr>
 <tr class="memitem:aa9c65a5ef43b55185094d2edaacee21e" id="r_aa9c65a5ef43b55185094d2edaacee21e"><td class="memItemLeft" align="right" valign="top">virtual size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9c65a5ef43b55185094d2edaacee21e">live_tile_count</a> () const =0</td></tr>
@@ -124,6 +126,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a913e34794112d5e973dc182d831db13e" id="r_a913e34794112d5e973dc182d831db13e"><td class="memItemLeft" align="right" valign="top">virtual size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a913e34794112d5e973dc182d831db13e">max_live_tiles</a> () const =0</td></tr>
 <tr class="memitem:ab282082d5666c2f9d9bab6281035b84c" id="r_ab282082d5666c2f9d9bab6281035b84c"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab282082d5666c2f9d9bab6281035b84c">release_tile</a> (const <a class="el" href="structhmap_1_1UvTile.html">UvTile</a> &amp;region)=0</td></tr>
 <tr class="memitem:ae2f24b96ed41f716ebc4eec9111f0a60" id="r_ae2f24b96ed41f716ebc4eec9111f0a60"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2f24b96ed41f716ebc4eec9111f0a60">trim</a> ()</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a9fb153257694560caabf2f3db7d2a7c2" id="r_a9fb153257694560caabf2f3db7d2a7c2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9fb153257694560caabf2f3db7d2a7c2">overlaps_synced</a> = false</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a125f3395811a46b8b104eda9736b6b23" name="a125f3395811a46b8b104eda9736b6b23"></a>
@@ -176,6 +182,35 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Implemented in <a class="el" href="classhmap_1_1DiskLruTileStorage.html#ae451ccb62c7c5aa2958046ae16b6e6e7">hmap::DiskLruTileStorage</a>, and <a class="el" href="classhmap_1_1RamTileStorage.html#af5df1a3fe48a778b06306bb08d212022">hmap::RamTileStorage</a>.</p>
+
+</div>
+</div>
+<a id="a2215c4a52943580fb92728c5d47f7630" name="a2215c4a52943580fb92728c5d47f7630"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2215c4a52943580fb92728c5d47f7630">&#9670;&#160;</a></span>clone_empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::unique_ptr&lt; <a class="el" href="classhmap_1_1TileStorage.html">TileStorage</a> &gt; hmap::TileStorage::clone_empty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a storage of the same kind and mode holding no tile, for the callers that overwrite every tile right after the copy. </p>
+
+<p>Implemented in <a class="el" href="classhmap_1_1DiskLruTileStorage.html#ab14775753f56bceeeb6bc4a330892dad">hmap::DiskLruTileStorage</a>, and <a class="el" href="classhmap_1_1RamTileStorage.html#a88884cedcd5740fe62cac152a5189e52">hmap::RamTileStorage</a>.</p>
 
 </div>
 </div>
@@ -365,6 +400,21 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Reimplemented in <a class="el" href="classhmap_1_1DiskLruTileStorage.html#aa36f0f1105b15b5652d28d37793af7aa">hmap::DiskLruTileStorage</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a9fb153257694560caabf2f3db7d2a7c2" name="a9fb153257694560caabf2f3db7d2a7c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fb153257694560caabf2f3db7d2a7c2">&#9670;&#160;</a></span>overlaps_synced</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hmap::TileStorage::overlaps_synced = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>

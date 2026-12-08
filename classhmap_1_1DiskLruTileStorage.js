@@ -3,6 +3,7 @@ var classhmap_1_1DiskLruTileStorage =
     [ "DiskLruTileStorage", "classhmap_1_1DiskLruTileStorage.html#a8879c381d75af2536cc512fb9dd85537", null ],
     [ "~DiskLruTileStorage", "classhmap_1_1DiskLruTileStorage.html#a393840ee4e31147fe792ab391c9b4f7a", null ],
     [ "clone", "classhmap_1_1DiskLruTileStorage.html#ae451ccb62c7c5aa2958046ae16b6e6e7", null ],
+    [ "clone_empty", "classhmap_1_1DiskLruTileStorage.html#ab14775753f56bceeeb6bc4a330892dad", null ],
     [ "get_tile", "classhmap_1_1DiskLruTileStorage.html#a6c03909b61888b4623ed5f0e89936960", null ],
     [ "info_string", "classhmap_1_1DiskLruTileStorage.html#a48b7cf783c653c6a6f38572b6b14fa24", null ],
     [ "live_tile_count", "classhmap_1_1DiskLruTileStorage.html#a4f8fba97eaece13b63e54799a21bcf4f", null ],

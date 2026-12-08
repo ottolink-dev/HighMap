@@ -124,6 +124,7 @@ var namespacehmap =
     [ "RamTileStorage", "classhmap_1_1RamTileStorage.html", "classhmap_1_1RamTileStorage" ],
     [ "LruTileEntry", "structhmap_1_1LruTileEntry.html", "structhmap_1_1LruTileEntry" ],
     [ "DiskLruTileStorage", "classhmap_1_1DiskLruTileStorage.html", "classhmap_1_1DiskLruTileStorage" ],
+    [ "ConcurrentTileScope", "structhmap_1_1ConcurrentTileScope.html", "structhmap_1_1ConcurrentTileScope" ],
     [ "ComputeMode", "structhmap_1_1ComputeMode.html", "structhmap_1_1ComputeMode" ],
     [ "VirtualArray", "structhmap_1_1VirtualArray.html", "structhmap_1_1VirtualArray" ],
     [ "VirtualTexture", "classhmap_1_1VirtualTexture.html", "classhmap_1_1VirtualTexture" ],
@@ -512,6 +513,10 @@ var namespacehmap =
     [ "count_zero", "namespacehmap.html#af8950d06447258f6e3fc9daf98e01737", null ],
     [ "for_each_cell", "namespacehmap.html#a05ee0ea53f1a06ac43741f11e25ec2cc", null ],
     [ "for_each_cell", "namespacehmap.html#a8a43091b3356d69271fa6d185f5bdcbe", null ],
+    [ "transform_use_threads", "namespacehmap.html#a0280c43111ab40a6ce58eecca118a37b", null ],
+    [ "parallel_for_blocks", "namespacehmap.html#aa0feff222919a77f449b8908aae5c174", null ],
+    [ "parallel_transform", "namespacehmap.html#af03b66ea8691f18db9a618012ecb2f57", null ],
+    [ "parallel_transform", "namespacehmap.html#ac48bdfe2a88ac8f876b14378e21afc7f", null ],
     [ "alter_elevation", "namespacehmap.html#a6123c18788ae302332416d5d7585fd9f", null ],
     [ "apply_gaussian_pushes", "namespacehmap.html#a127e7abc79d661d10705158a312c550c", null ],
     [ "base_elevation", "namespacehmap.html#a0f97384ee6031cde4994ddcc69480fea", null ],
@@ -1361,6 +1366,8 @@ var namespacehmap =
     [ "vector_unique_values", "namespacehmap.html#ac95d63662a6878f27011c0b4c7c70078", null ],
     [ "to_string", "namespacehmap.html#a253c7aaa3976c17e0aae21b7b3f6cc9e", null ],
     [ "make_storage", "namespacehmap.html#a43075b5f93cea5525adb69b8d6990683", null ],
+    [ "in_concurrent_tile_worker", "namespacehmap.html#a407ea3b523a5280f131f66c758cd1e5c", null ],
+    [ "should_parallelize", "namespacehmap.html#a74833ac005d8ffd043cb345e26e29279", null ],
     [ "to_string", "namespacehmap.html#af8dc7ce1ae44750316d846345854c408", null ],
     [ "copy_data", "namespacehmap.html#a4f31242a99ef8fd6e098eb319438eca4", null ],
     [ "sum_per_tile", "namespacehmap.html#a37e8c8ed7997432da123d8989639c8a5", null ],
@@ -1427,5 +1434,8 @@ var namespacehmap =
     [ "TEST", "namespacehmap.html#a780e921160b087e33de9c2abc3afbf4c", null ],
     [ "TEST", "namespacehmap.html#a0b413485616df7bbe6889578fd947593", null ],
     [ "TEST", "namespacehmap.html#ae9fdad0f3b47dbb21de79fb0d4ab46d5", null ],
-    [ "TEST", "namespacehmap.html#af89c2c8a7e01a24b8f822f655646d1c0", null ]
+    [ "TEST", "namespacehmap.html#af89c2c8a7e01a24b8f822f655646d1c0", null ],
+    [ "TRANSFORM_BLOCK", "namespacehmap.html#a7a8e414a3c74cdc7f2431343d6eaf8c2", null ],
+    [ "concurrent_tile_depth", "namespacehmap.html#adf00f4e136459ccf3f99e673a44d24e5", null ],
+    [ "DEFAULT_PARALLEL_THRESHOLD", "namespacehmap.html#a598674f9bd8c10f77aba4cfdd5b8b943", null ]
 ];

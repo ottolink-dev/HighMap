@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="tile__worker_8hpp" kind="file" language="C++">
+    <compoundname>tile_worker.hpp</compoundname>
+    <innerclass refid="structhmap_1_1ConcurrentTileScope" prot="public">hmap::ConcurrentTileScope</innerclass>
+    <innernamespace refid="namespacehmap">hmap</innernamespace>
+    <briefdescription>
+<para>Tells whether the current thread is one of the workers computing the tiles of an array side by side. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>An algorithm called on a whole array can use every core for itself. When it is called on a tile, the other tiles are already keeping the other cores busy: starting a team of threads from each of these workers only makes them fight for the processor. </para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*<sp/>Copyright<sp/>(c)<sp/>2026<sp/>Otto<sp/>Link.<sp/>Distributed<sp/>under<sp/>the<sp/>terms<sp/>of<sp/>the<sp/>GNU<sp/>General</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/><sp/><sp/>Public<sp/>License.<sp/>The<sp/>full<sp/>license<sp/>is<sp/>in<sp/>the<sp/>file<sp/>LICENSE,<sp/>distributed<sp/>with</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/><sp/><sp/>this<sp/>software.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstddef&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacehmap" kindref="compound">hmap</ref></highlight></codeline>
+<codeline lineno="19"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21" refid="namespacehmap_1adf00f4e136459ccf3f99e673a44d24e5" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">thread_local</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="namespacehmap_1adf00f4e136459ccf3f99e673a44d24e5" kindref="member">concurrent_tile_depth</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="structhmap_1_1ConcurrentTileScope" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structhmap_1_1ConcurrentTileScope_1adec15e0c7155ce2bacaf583fe32363e6" kindref="member">ConcurrentTileScope</ref></highlight></codeline>
+<codeline lineno="28"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="29" refid="structhmap_1_1ConcurrentTileScope_1adec15e0c7155ce2bacaf583fe32363e6" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1ConcurrentTileScope_1adec15e0c7155ce2bacaf583fe32363e6" kindref="member">ConcurrentTileScope</ref>()</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/>++<ref refid="namespacehmap_1adf00f4e136459ccf3f99e673a44d24e5" kindref="member">concurrent_tile_depth</ref>;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34" refid="structhmap_1_1ConcurrentTileScope_1adfc4d7c495cda49a0109f3ba20da4e4b" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1ConcurrentTileScope_1adfc4d7c495cda49a0109f3ba20da4e4b" kindref="member">~ConcurrentTileScope</ref>()</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>--<ref refid="namespacehmap_1adf00f4e136459ccf3f99e673a44d24e5" kindref="member">concurrent_tile_depth</ref>;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="structhmap_1_1ConcurrentTileScope_1a42636c78ce4457f07f9644c8cbe52c5f" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1ConcurrentTileScope_1a42636c78ce4457f07f9644c8cbe52c5f" kindref="member">ConcurrentTileScope</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1ConcurrentTileScope_1adec15e0c7155ce2bacaf583fe32363e6" kindref="member">ConcurrentTileScope</ref><sp/>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="40" refid="structhmap_1_1ConcurrentTileScope_1ac9ca3ff33150d7e48e551b54ddea8285" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1ConcurrentTileScope_1adec15e0c7155ce2bacaf583fe32363e6" kindref="member">ConcurrentTileScope</ref><sp/>&amp;<ref refid="structhmap_1_1ConcurrentTileScope_1ac9ca3ff33150d7e48e551b54ddea8285" kindref="member">operator=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1ConcurrentTileScope_1adec15e0c7155ce2bacaf583fe32363e6" kindref="member">ConcurrentTileScope</ref><sp/>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="namespacehmap_1a407ea3b523a5280f131f66c758cd1e5c" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="namespacehmap_1a407ea3b523a5280f131f66c758cd1e5c" kindref="member">in_concurrent_tile_worker</ref>()</highlight></codeline>
+<codeline lineno="48"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespacehmap_1adf00f4e136459ccf3f99e673a44d24e5" kindref="member">concurrent_tile_depth</ref><sp/>&gt;<sp/>0;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52" refid="namespacehmap_1a598674f9bd8c10f77aba4cfdd5b8b943" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>std::size_t<sp/><ref refid="namespacehmap_1a598674f9bd8c10f77aba4cfdd5b8b943" kindref="member">DEFAULT_PARALLEL_THRESHOLD</ref><sp/>=<sp/>65536;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59" refid="namespacehmap_1a74833ac005d8ffd043cb345e26e29279" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="namespacehmap_1a74833ac005d8ffd043cb345e26e29279" kindref="member">should_parallelize</ref>(std::size_t<sp/>n,</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="namespacehmap_1a30b11da38799224ac6d138dce87278b9" kindref="member">threshold</ref><sp/>=<sp/><ref refid="namespacehmap_1a598674f9bd8c10f77aba4cfdd5b8b943" kindref="member">DEFAULT_PARALLEL_THRESHOLD</ref>)</highlight></codeline>
+<codeline lineno="61"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>n<sp/>&gt;=<sp/><ref refid="namespacehmap_1a30b11da38799224ac6d138dce87278b9" kindref="member">threshold</ref><sp/>&amp;&amp;<sp/>!<ref refid="namespacehmap_1a407ea3b523a5280f131f66c758cd1e5c" kindref="member">in_concurrent_tile_worker</ref>();</highlight></codeline>
+<codeline lineno="63"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>hmap</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="HighMap/include/highmap/virtual_array/tile_worker.hpp"/>
+  </compounddef>
+</doxygen>

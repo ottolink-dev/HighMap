@@ -224,6 +224,8 @@ struct \mbox{\hyperlink{structhmap_1_1LruTileEntry}{Lru\+Tile\+Entry}}
 \item 
 class \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage}{Disk\+Lru\+Tile\+Storage}}
 \item 
+struct \mbox{\hyperlink{structhmap_1_1ConcurrentTileScope}{Concurrent\+Tile\+Scope}}
+\begin{DoxyCompactList}\small\item\em Marks the current thread as a worker of a concurrent tile loop for the lifetime of the object. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}}
 \item 
 struct \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}}
@@ -711,6 +713,14 @@ size\+\_\+t \mbox{\hyperlink{namespacehmap_af8950d06447258f6e3fc9daf98e01737}{co
 \begin{DoxyCompactList}\small\item\em Apply a function to every cell (mutable). \end{DoxyCompactList}\item 
 {\footnotesize template$<$typename Fn$>$ }\\void \mbox{\hyperlink{namespacehmap_a8a43091b3356d69271fa6d185f5bdcbe}{for\+\_\+each\+\_\+cell}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&a, Fn \&\&fn)
 \begin{DoxyCompactList}\small\item\em Apply a function to every cell (read-\/only). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespacehmap_a0280c43111ab40a6ce58eecca118a37b}{transform\+\_\+use\+\_\+threads}} (std\+::ptrdiff\+\_\+t n)
+\begin{DoxyCompactList}\small\item\em Whether a pass over n elements is worth a team of threads\+: large enough, and not already in one of the concurrent tile workers. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class Fn$>$ }\\void \mbox{\hyperlink{namespacehmap_aa0feff222919a77f449b8908aae5c174}{parallel\+\_\+for\+\_\+blocks}} (std\+::ptrdiff\+\_\+t n, Fn fn)
+\begin{DoxyCompactList}\small\item\em Runs fn(s, e) over \mbox{[}0, n) in blocks of TRANSFORM\+\_\+\+BLOCK elements, parallelized across threads when n is large enough and not inside a tile worker. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class In\+It, class Out\+It, class Op$>$ }\\void \mbox{\hyperlink{namespacehmap_af03b66ea8691f18db9a618012ecb2f57}{parallel\+\_\+transform}} (In\+It first, In\+It last, Out\+It d\+\_\+first, Op op)
+\begin{DoxyCompactList}\small\item\em Same as std\+::transform(first, last, d\+\_\+first, op), op being a pure function of the element. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class In\+It1, class In\+It2, class Out\+It, class Op$>$ }\\void \mbox{\hyperlink{namespacehmap_ac48bdfe2a88ac8f876b14378e21afc7f}{parallel\+\_\+transform}} (In\+It1 first1, In\+It1 last1, In\+It2 first2, Out\+It d\+\_\+first, Op op)
+\begin{DoxyCompactList}\small\item\em Same as std\+::transform(first1, last1, first2, d\+\_\+first, op), op being a pure function of the two elements. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a6123c18788ae302332416d5d7585fd9f}{alter\+\_\+elevation}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const \mbox{\hyperlink{classhmap_1_1Cloud}{Cloud}} \&cloud, int ir, float footprint\+\_\+ratio=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, glm\+::vec2 shift=\{0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}, glm\+::vec2 \mbox{\hyperlink{namespacehmap_a7e352e19687bc236a6360e56ec92251e}{scale}}=\{1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\})
 \begin{DoxyCompactList}\small\item\em Point-\/wise alteration\+: locally enforce a new elevation value while maintaining the \textquotesingle{}shape\textquotesingle{} of the heightmap. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a127e7abc79d661d10705158a312c550c}{apply\+\_\+gaussian\+\_\+pushes}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1GaussianPush}{Gaussian\+Push}} $>$ \&pushes)
@@ -2411,6 +2421,10 @@ std\+::string \mbox{\hyperlink{namespacehmap_a253c7aaa3976c17e0aae21b7b3f6cc9e}{
 \item 
 std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classhmap_1_1TileStorage}{Tile\+Storage}} $>$ \mbox{\hyperlink{namespacehmap_a43075b5f93cea5525adb69b8d6990683}{make\+\_\+storage}} (glm\+::ivec2 shape, glm\+::ivec2 tile\+\_\+shape, \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{Storage\+Mode}} storage\+\_\+mode)
 \item 
+bool \mbox{\hyperlink{namespacehmap_a407ea3b523a5280f131f66c758cd1e5c}{in\+\_\+concurrent\+\_\+tile\+\_\+worker}} ()
+\begin{DoxyCompactList}\small\item\em True when the current thread is computing a tile while other threads compute the other tiles. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespacehmap_a74833ac005d8ffd043cb345e26e29279}{should\+\_\+parallelize}} (std\+::size\+\_\+t n, std\+::size\+\_\+t \mbox{\hyperlink{namespacehmap_a30b11da38799224ac6d138dce87278b9}{threshold}}=\mbox{\hyperlink{namespacehmap_a598674f9bd8c10f77aba4cfdd5b8b943}{DEFAULT\+\_\+\+PARALLEL\+\_\+\+THRESHOLD}})
+\begin{DoxyCompactList}\small\item\em True when a pass over n elements is large enough to justify multi-\/threading and the current thread is not already inside a concurrent tile loop. \end{DoxyCompactList}\item 
 std\+::string \mbox{\hyperlink{namespacehmap_af8dc7ce1ae44750316d846345854c408}{to\+\_\+string}} (\mbox{\hyperlink{namespacehmap_ae383414b46ae8992e621c407f09ce7c5}{For\+Each\+Mode}} m)
 \item 
 void \mbox{\hyperlink{namespacehmap_a4f31242a99ef8fd6e098eb319438eca4}{copy\+\_\+data}} (const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&src, \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&dst, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm)
@@ -2544,6 +2558,15 @@ void \mbox{\hyperlink{namespacehmap_a5cca080874e8af74fa03a3f0f0d2f307}{reindex\+
 \mbox{\hyperlink{namespacehmap_ae9fdad0f3b47dbb21de79fb0d4ab46d5}{TEST}} (Noise\+Stretch, Gpu\+Isotropic\+And\+Directional)
 \item 
 \mbox{\hyperlink{namespacehmap_af89c2c8a7e01a24b8f822f655646d1c0}{TEST}} (Noise\+Stretch, All\+Noise\+Types\+Cpu\+And\+Gpu)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+constexpr std\+::ptrdiff\+\_\+t \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\+\_\+\+BLOCK}} = 1 $<$$<$ 15
+\item 
+int \mbox{\hyperlink{namespacehmap_adf00f4e136459ccf3f99e673a44d24e5}{concurrent\+\_\+tile\+\_\+depth}} = 0
+\item 
+constexpr std\+::size\+\_\+t \mbox{\hyperlink{namespacehmap_a598674f9bd8c10f77aba4cfdd5b8b943}{DEFAULT\+\_\+\+PARALLEL\+\_\+\+THRESHOLD}} = 65536
 \end{DoxyCompactItemize}
 
 
@@ -4264,6 +4287,49 @@ void hmap\+::for\+\_\+each\+\_\+cell (\begin{DoxyParamCaption}\item[{const \mbox
 
 
 Apply a function to every cell (read-\/only). 
+
+\Hypertarget{namespacehmap_a0280c43111ab40a6ce58eecca118a37b}\index{hmap@{hmap}!transform\_use\_threads@{transform\_use\_threads}}
+\index{transform\_use\_threads@{transform\_use\_threads}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{transform\_use\_threads()}{transform\_use\_threads()}}
+{\footnotesize\ttfamily \label{namespacehmap_a0280c43111ab40a6ce58eecca118a37b} 
+bool hmap\+::transform\+\_\+use\+\_\+threads (\begin{DoxyParamCaption}\item[{std\+::ptrdiff\+\_\+t}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Whether a pass over n elements is worth a team of threads\+: large enough, and not already in one of the concurrent tile workers. 
+
+\Hypertarget{namespacehmap_aa0feff222919a77f449b8908aae5c174}\index{hmap@{hmap}!parallel\_for\_blocks@{parallel\_for\_blocks}}
+\index{parallel\_for\_blocks@{parallel\_for\_blocks}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{parallel\_for\_blocks()}{parallel\_for\_blocks()}}
+{\footnotesize\ttfamily \label{namespacehmap_aa0feff222919a77f449b8908aae5c174} 
+template$<$class Fn$>$ \\
+void hmap\+::parallel\+\_\+for\+\_\+blocks (\begin{DoxyParamCaption}\item[{std\+::ptrdiff\+\_\+t}]{n}{, }\item[{Fn}]{fn}{}\end{DoxyParamCaption})}
+
+
+
+Runs fn(s, e) over \mbox{[}0, n) in blocks of TRANSFORM\+\_\+\+BLOCK elements, parallelized across threads when n is large enough and not inside a tile worker. 
+
+\Hypertarget{namespacehmap_af03b66ea8691f18db9a618012ecb2f57}\index{hmap@{hmap}!parallel\_transform@{parallel\_transform}}
+\index{parallel\_transform@{parallel\_transform}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{parallel\_transform()}{parallel\_transform()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacehmap_af03b66ea8691f18db9a618012ecb2f57} 
+template$<$class In\+It, class Out\+It, class Op$>$ \\
+void hmap\+::parallel\+\_\+transform (\begin{DoxyParamCaption}\item[{In\+It}]{first}{, }\item[{In\+It}]{last}{, }\item[{Out\+It}]{d\+\_\+first}{, }\item[{Op}]{op}{}\end{DoxyParamCaption})}
+
+
+
+Same as std\+::transform(first, last, d\+\_\+first, op), op being a pure function of the element. 
+
+\Hypertarget{namespacehmap_ac48bdfe2a88ac8f876b14378e21afc7f}\index{hmap@{hmap}!parallel\_transform@{parallel\_transform}}
+\index{parallel\_transform@{parallel\_transform}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{parallel\_transform()}{parallel\_transform()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacehmap_ac48bdfe2a88ac8f876b14378e21afc7f} 
+template$<$class In\+It1, class In\+It2, class Out\+It, class Op$>$ \\
+void hmap\+::parallel\+\_\+transform (\begin{DoxyParamCaption}\item[{In\+It1}]{first1}{, }\item[{In\+It1}]{last1}{, }\item[{In\+It2}]{first2}{, }\item[{Out\+It}]{d\+\_\+first}{, }\item[{Op}]{op}{}\end{DoxyParamCaption})}
+
+
+
+Same as std\+::transform(first1, last1, first2, d\+\_\+first, op), op being a pure function of the two elements. 
 
 \Hypertarget{namespacehmap_a6123c18788ae302332416d5d7585fd9f}\index{hmap@{hmap}!alter\_elevation@{alter\_elevation}}
 \index{alter\_elevation@{alter\_elevation}!hmap@{hmap}}
@@ -38865,6 +38931,26 @@ std\+::string hmap\+::to\+\_\+string (\begin{DoxyParamCaption}\item[{\mbox{\hype
 {\footnotesize\ttfamily \label{namespacehmap_a43075b5f93cea5525adb69b8d6990683} 
 std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classhmap_1_1TileStorage}{Tile\+Storage}} $>$ hmap\+::make\+\_\+storage (\begin{DoxyParamCaption}\item[{glm\+::ivec2}]{shape}{, }\item[{glm\+::ivec2}]{tile\+\_\+shape}{, }\item[{\mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{Storage\+Mode}}}]{storage\+\_\+mode}{}\end{DoxyParamCaption})}
 
+\Hypertarget{namespacehmap_a407ea3b523a5280f131f66c758cd1e5c}\index{hmap@{hmap}!in\_concurrent\_tile\_worker@{in\_concurrent\_tile\_worker}}
+\index{in\_concurrent\_tile\_worker@{in\_concurrent\_tile\_worker}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{in\_concurrent\_tile\_worker()}{in\_concurrent\_tile\_worker()}}
+{\footnotesize\ttfamily \label{namespacehmap_a407ea3b523a5280f131f66c758cd1e5c} 
+bool hmap\+::in\+\_\+concurrent\+\_\+tile\+\_\+worker (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+True when the current thread is computing a tile while other threads compute the other tiles. 
+
+\Hypertarget{namespacehmap_a74833ac005d8ffd043cb345e26e29279}\index{hmap@{hmap}!should\_parallelize@{should\_parallelize}}
+\index{should\_parallelize@{should\_parallelize}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{should\_parallelize()}{should\_parallelize()}}
+{\footnotesize\ttfamily \label{namespacehmap_a74833ac005d8ffd043cb345e26e29279} 
+bool hmap\+::should\+\_\+parallelize (\begin{DoxyParamCaption}\item[{std\+::size\+\_\+t}]{n}{, }\item[{std\+::size\+\_\+t}]{threshold}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_a598674f9bd8c10f77aba4cfdd5b8b943}{DEFAULT\+\_\+\+PARALLEL\+\_\+\+THRESHOLD}}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+True when a pass over n elements is large enough to justify multi-\/threading and the current thread is not already inside a concurrent tile loop. 
+
 \Hypertarget{namespacehmap_af8dc7ce1ae44750316d846345854c408}\index{hmap@{hmap}!to\_string@{to\_string}}
 \index{to\_string@{to\_string}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{to\_string()}{to\_string()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
@@ -39778,4 +39864,27 @@ hmap\+::\+TEST (\begin{DoxyParamCaption}\item[{Noise\+Stretch}]{}{, }\item[{Gpu\
 \doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [5/5]}}
 {\footnotesize\ttfamily \label{namespacehmap_af89c2c8a7e01a24b8f822f655646d1c0} 
 hmap\+::\+TEST (\begin{DoxyParamCaption}\item[{Noise\+Stretch}]{}{, }\item[{All\+Noise\+Types\+Cpu\+And\+Gpu}]{}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-var-members}
+\Hypertarget{namespacehmap_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}\index{hmap@{hmap}!TRANSFORM\_BLOCK@{TRANSFORM\_BLOCK}}
+\index{TRANSFORM\_BLOCK@{TRANSFORM\_BLOCK}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{TRANSFORM\_BLOCK}{TRANSFORM\_BLOCK}}
+{\footnotesize\ttfamily \label{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2} 
+std\+::ptrdiff\+\_\+t hmap\+::\+TRANSFORM\+\_\+\+BLOCK = 1 $<$$<$ 15\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacehmap_adf00f4e136459ccf3f99e673a44d24e5}\index{hmap@{hmap}!concurrent\_tile\_depth@{concurrent\_tile\_depth}}
+\index{concurrent\_tile\_depth@{concurrent\_tile\_depth}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{concurrent\_tile\_depth}{concurrent\_tile\_depth}}
+{\footnotesize\ttfamily \label{namespacehmap_adf00f4e136459ccf3f99e673a44d24e5} 
+int hmap\+::concurrent\+\_\+tile\+\_\+depth = 0\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [thread_local]}}
+
+\Hypertarget{namespacehmap_a598674f9bd8c10f77aba4cfdd5b8b943}\index{hmap@{hmap}!DEFAULT\_PARALLEL\_THRESHOLD@{DEFAULT\_PARALLEL\_THRESHOLD}}
+\index{DEFAULT\_PARALLEL\_THRESHOLD@{DEFAULT\_PARALLEL\_THRESHOLD}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{DEFAULT\_PARALLEL\_THRESHOLD}{DEFAULT\_PARALLEL\_THRESHOLD}}
+{\footnotesize\ttfamily \label{namespacehmap_a598674f9bd8c10f77aba4cfdd5b8b943} 
+std\+::size\+\_\+t hmap\+::\+DEFAULT\+\_\+\+PARALLEL\+\_\+\+THRESHOLD = 65536\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}}
 

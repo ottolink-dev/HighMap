@@ -106,6 +106,7 @@
     <innerclass refid="classhmap_1_1RamTileStorage" prot="public">hmap::RamTileStorage</innerclass>
     <innerclass refid="structhmap_1_1LruTileEntry" prot="public">hmap::LruTileEntry</innerclass>
     <innerclass refid="classhmap_1_1DiskLruTileStorage" prot="public">hmap::DiskLruTileStorage</innerclass>
+    <innerclass refid="structhmap_1_1ConcurrentTileScope" prot="public">hmap::ConcurrentTileScope</innerclass>
     <innerclass refid="structhmap_1_1ComputeMode" prot="public">hmap::ComputeMode</innerclass>
     <innerclass refid="structhmap_1_1VirtualArray" prot="public">hmap::VirtualArray</innerclass>
     <innerclass refid="classhmap_1_1VirtualTexture" prot="public">hmap::VirtualTexture</innerclass>
@@ -2758,7 +2759,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/virtual_array/virtual_array.hpp" line="30" column="1" bodyfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" bodystart="31" bodyend="35"/>
+        <location file="HighMap/include/highmap/virtual_array/virtual_array.hpp" line="32" column="1" bodyfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" bodystart="33" bodyend="37"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="typedef">
@@ -2808,6 +2809,21 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
+      <memberdef kind="variable" id="namespacehmap_1a7a8e414a3c74cdc7f2431343d6eaf8c2" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>std::ptrdiff_t</type>
+        <definition>std::ptrdiff_t hmap::TRANSFORM_BLOCK</definition>
+        <argsstring></argsstring>
+        <name>TRANSFORM_BLOCK</name>
+        <qualifiedname>hmap::TRANSFORM_BLOCK</qualifiedname>
+        <initializer>= 1 &lt;&lt; 15</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/array/execution.hpp" line="23" column="26" bodyfile="HighMap/include/highmap/array/execution.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="namespacehmap_1aed9d644531f4c1132298258bfb9dbf36" prot="public" static="yes" mutable="no">
         <type>std::map&lt; std::string, int &gt;</type>
         <definition>std::map&lt;std::string, int&gt; hmap::normal_map_blending_method_as_string</definition>
@@ -2948,6 +2964,36 @@
         </inbodydescription>
         <location file="HighMap/include/highmap/geometry/point_sampling.hpp" line="47" column="17" bodyfile="HighMap/include/highmap/geometry/point_sampling.hpp" bodystart="47" bodyend="52"/>
       </memberdef>
+      <memberdef kind="variable" id="namespacehmap_1adf00f4e136459ccf3f99e673a44d24e5" prot="public" static="no" mutable="no" thread_local="yes">
+        <type>int</type>
+        <definition>int hmap::concurrent_tile_depth</definition>
+        <argsstring></argsstring>
+        <name>concurrent_tile_depth</name>
+        <qualifiedname>hmap::concurrent_tile_depth</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/virtual_array/tile_worker.hpp" line="21" column="25" bodyfile="HighMap/include/highmap/virtual_array/tile_worker.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacehmap_1a598674f9bd8c10f77aba4cfdd5b8b943" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t hmap::DEFAULT_PARALLEL_THRESHOLD</definition>
+        <argsstring></argsstring>
+        <name>DEFAULT_PARALLEL_THRESHOLD</name>
+        <qualifiedname>hmap::DEFAULT_PARALLEL_THRESHOLD</qualifiedname>
+        <initializer>= 65536</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/virtual_array/tile_worker.hpp" line="52" column="30" bodyfile="HighMap/include/highmap/virtual_array/tile_worker.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="namespacehmap_1a2828152429273d081863dfafb293b0b6" prot="public" static="yes" mutable="no">
         <type>std::map&lt; std::string, int &gt;</type>
         <definition>std::map&lt;std::string, int&gt; hmap::for_each_mode_as_string</definition>
@@ -2964,7 +3010,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/virtual_array/virtual_array.hpp" line="48" column="17" bodyfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" bodystart="48" bodyend="51"/>
+        <location file="HighMap/include/highmap/virtual_array/virtual_array.hpp" line="50" column="17" bodyfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" bodystart="50" bodyend="53"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
@@ -3226,6 +3272,144 @@
         <inbodydescription>
         </inbodydescription>
         <location file="HighMap/include/highmap/array.hpp" line="1063" column="25" bodyfile="HighMap/include/highmap/array.hpp" bodystart="1063" bodyend="1071"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a0280c43111ab40a6ce58eecca118a37b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool hmap::transform_use_threads</definition>
+        <argsstring>(std::ptrdiff_t n)</argsstring>
+        <name>transform_use_threads</name>
+        <qualifiedname>hmap::transform_use_threads</qualifiedname>
+        <param>
+          <type>std::ptrdiff_t</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para>Whether a pass over n elements is worth a team of threads: large enough, and not already in one of the concurrent tile workers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/array/execution.hpp" line="29" column="13" bodyfile="HighMap/include/highmap/array/execution.hpp" bodystart="29" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1aa0feff222919a77f449b8908aae5c174" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Fn</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void hmap::parallel_for_blocks</definition>
+        <argsstring>(std::ptrdiff_t n, Fn fn)</argsstring>
+        <name>parallel_for_blocks</name>
+        <qualifiedname>hmap::parallel_for_blocks</qualifiedname>
+        <param>
+          <type>std::ptrdiff_t</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>Fn</type>
+          <declname>fn</declname>
+        </param>
+        <briefdescription>
+<para>Runs fn(s, e) over [0, n) in blocks of TRANSFORM_BLOCK elements, parallelized across threads when n is large enough and not inside a tile worker. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/array/execution.hpp" line="41" column="6" bodyfile="HighMap/include/highmap/array/execution.hpp" bodystart="41" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1af03b66ea8691f18db9a618012ecb2f57" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class InIt</type>
+          </param>
+          <param>
+            <type>class OutIt</type>
+          </param>
+          <param>
+            <type>class Op</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void hmap::parallel_transform</definition>
+        <argsstring>(InIt first, InIt last, OutIt d_first, Op op)</argsstring>
+        <name>parallel_transform</name>
+        <qualifiedname>hmap::parallel_transform</qualifiedname>
+        <param>
+          <type>InIt</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>InIt</type>
+          <declname>last</declname>
+        </param>
+        <param>
+          <type>OutIt</type>
+          <declname>d_first</declname>
+        </param>
+        <param>
+          <type>Op</type>
+          <declname>op</declname>
+        </param>
+        <briefdescription>
+<para>Same as std::transform(first, last, d_first, op), op being a pure function of the element. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/array/execution.hpp" line="60" column="6" bodyfile="HighMap/include/highmap/array/execution.hpp" bodystart="60" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1ac48bdfe2a88ac8f876b14378e21afc7f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class InIt1</type>
+          </param>
+          <param>
+            <type>class InIt2</type>
+          </param>
+          <param>
+            <type>class OutIt</type>
+          </param>
+          <param>
+            <type>class Op</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void hmap::parallel_transform</definition>
+        <argsstring>(InIt1 first1, InIt1 last1, InIt2 first2, OutIt d_first, Op op)</argsstring>
+        <name>parallel_transform</name>
+        <qualifiedname>hmap::parallel_transform</qualifiedname>
+        <param>
+          <type>InIt1</type>
+          <declname>first1</declname>
+        </param>
+        <param>
+          <type>InIt1</type>
+          <declname>last1</declname>
+        </param>
+        <param>
+          <type>InIt2</type>
+          <declname>first2</declname>
+        </param>
+        <param>
+          <type>OutIt</type>
+          <declname>d_first</declname>
+        </param>
+        <param>
+          <type>Op</type>
+          <declname>op</declname>
+        </param>
+        <briefdescription>
+<para>Same as std::transform(first1, last1, first2, d_first, op), op being a pure function of the two elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/array/execution.hpp" line="73" column="6" bodyfile="HighMap/include/highmap/array/execution.hpp" bodystart="73" bodyend="84"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a6123c18788ae302332416d5d7585fd9f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -35283,7 +35467,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="64" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="64" bodyend="71" declfile="HighMap/include/highmap/gradient.hpp" declline="52" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="78" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="78" bodyend="85" declfile="HighMap/include/highmap/gradient.hpp" declline="52" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab0755dccfcae2b02a211c091e33f79a9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; float &gt;</type>
@@ -35398,7 +35582,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="73" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="73" bodyend="94" declfile="HighMap/include/highmap/gradient.hpp" declline="85" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="87" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="87" bodyend="108" declfile="HighMap/include/highmap/gradient.hpp" declline="85" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5d7bb7244ff862834560b9145866e1b2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -35498,7 +35682,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="96" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="96" bodyend="129" declfile="HighMap/include/highmap/gradient.hpp" declline="121" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="110" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="110" bodyend="143" declfile="HighMap/include/highmap/gradient.hpp" declline="121" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5f58c4149344b401d82f0be3c3807156" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -35581,7 +35765,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="131" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="131" bodyend="144" declfile="HighMap/include/highmap/gradient.hpp" declline="147" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="145" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="145" bodyend="158" declfile="HighMap/include/highmap/gradient.hpp" declline="147" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a8924675e7f4be784370265a4169e0b74" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -35645,7 +35829,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="146" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="146" bodyend="159" declfile="HighMap/include/highmap/gradient.hpp" declline="168" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="160" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="160" bodyend="173" declfile="HighMap/include/highmap/gradient.hpp" declline="168" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab02a5e564763a35cd3baa727b825db4a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -35728,7 +35912,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="161" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="161" bodyend="173" declfile="HighMap/include/highmap/gradient.hpp" declline="192" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="175" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="175" bodyend="187" declfile="HighMap/include/highmap/gradient.hpp" declline="192" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a522e28e6f997165bb492aa68327556d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -35786,7 +35970,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="191" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="191" bodyend="203" declfile="HighMap/include/highmap/gradient.hpp" declline="212" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="205" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="205" bodyend="217" declfile="HighMap/include/highmap/gradient.hpp" declline="212" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad0956aa203f9962dba258a91543d2969" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -35844,7 +36028,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="176" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="176" bodyend="188" declfile="HighMap/include/highmap/gradient.hpp" declline="232" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="190" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="190" bodyend="202" declfile="HighMap/include/highmap/gradient.hpp" declline="232" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a618fb6d396a832c3dd1f053bfd27eed4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -35878,7 +36062,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="257" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="257" bodyend="264" declfile="HighMap/include/highmap/gradient.hpp" declline="250" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="277" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="277" bodyend="284" declfile="HighMap/include/highmap/gradient.hpp" declline="250" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aba851d370796b7b6654e681339561eb2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -35920,7 +36104,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="266" column="6" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="266" bodyend="288" declfile="HighMap/include/highmap/gradient.hpp" declline="265" declcolumn="6"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="286" column="6" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="286" bodyend="324" declfile="HighMap/include/highmap/gradient.hpp" declline="265" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a11d438a3f643427c957d160b7c1a04de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -35952,7 +36136,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="205" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="205" bodyend="212" declfile="HighMap/include/highmap/gradient.hpp" declline="278" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="219" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="219" bodyend="226" declfile="HighMap/include/highmap/gradient.hpp" declline="278" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a11c1600c2d67387c1b037fadcca9a069" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -35994,7 +36178,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="214" column="6" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="214" bodyend="229" declfile="HighMap/include/highmap/gradient.hpp" declline="292" declcolumn="6"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="228" column="6" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="228" bodyend="246" declfile="HighMap/include/highmap/gradient.hpp" declline="292" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a8dbef7ccc1936646831eb5a24db58d81" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -36026,7 +36210,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="231" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="231" bodyend="238" declfile="HighMap/include/highmap/gradient.hpp" declline="305" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="248" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="248" bodyend="255" declfile="HighMap/include/highmap/gradient.hpp" declline="305" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a6032811e40d11b8957dc48d98711acf9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -36068,7 +36252,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="240" column="6" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="240" bodyend="255" declfile="HighMap/include/highmap/gradient.hpp" declline="319" declcolumn="6"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="257" column="6" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="257" bodyend="275" declfile="HighMap/include/highmap/gradient.hpp" declline="319" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a893bb80f635c4711c075e078cde18cf5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -36130,7 +36314,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="290" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="290" bodyend="303" declfile="HighMap/include/highmap/gradient.hpp" declline="338" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="326" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="326" bodyend="339" declfile="HighMap/include/highmap/gradient.hpp" declline="338" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad3bbab242472aca5e8ee8005e97957e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Texture" kindref="compound">Texture</ref></type>
@@ -36450,7 +36634,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="305" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="305" bodyend="312" declfile="HighMap/include/highmap/gradient.hpp" declline="440" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="341" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="341" bodyend="348" declfile="HighMap/include/highmap/gradient.hpp" declline="440" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aab4bf155fbf1998bd707be00152650d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -42943,7 +43127,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="29" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="29" bodyend="43" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="26" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="30" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="30" bodyend="44" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="26" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a639a75e6e80e48308ccd0ac88521dd9b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43034,7 +43218,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="45" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="45" bodyend="122" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="42" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="46" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="46" bodyend="127" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="42" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a28a6744fc26597330ca8eb9bbc4cd68e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43101,7 +43285,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="124" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="124" bodyend="138" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="57" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="129" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="129" bodyend="143" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="57" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5e1b5a9e986f8a999e5343b42e485941" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43192,7 +43376,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="140" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="140" bodyend="207" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="73" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="145" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="145" bodyend="216" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="73" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab55e8132857fc52e7ac7947d82c334e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43246,7 +43430,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="209" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="209" bodyend="221" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="88" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="218" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="218" bodyend="230" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="88" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a088771bf55f15962274d038573818bda" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43324,7 +43508,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="223" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="223" bodyend="256" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="102" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="232" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="232" bodyend="265" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="102" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a1489cc458b4e23a36b8c35faa960d358" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -43393,7 +43577,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="258" column="7" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="258" bodyend="316" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="118" declcolumn="7"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="267" column="7" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="267" bodyend="327" declfile="HighMap/include/highmap/interpolate/interpolate_array.hpp" declline="118" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ac933aac4efd0e34ce5189dc31ec8f565" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43471,7 +43655,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="406" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="406" bodyend="445" declfile="HighMap/include/highmap/interpolate/interpolate_terrain.hpp" declline="37" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="417" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="417" bodyend="456" declfile="HighMap/include/highmap/interpolate/interpolate_terrain.hpp" declline="37" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aef1dc5b3a25a153ec393f440909854b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43549,7 +43733,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="447" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="447" bodyend="471" declfile="HighMap/include/highmap/interpolate/interpolate_terrain.hpp" declline="54" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="458" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="458" bodyend="482" declfile="HighMap/include/highmap/interpolate/interpolate_terrain.hpp" declline="54" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aac431d556c43836da36b005458707c62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43653,7 +43837,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="351" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="351" bodyend="404" declfile="HighMap/include/highmap/interpolate/interpolate_terrain.hpp" declline="74" declcolumn="6"/>
+        <location file="HighMap/src/interpolate/interpolate_array.cpp" line="362" column="6" bodyfile="HighMap/src/interpolate/interpolate_array.cpp" bodystart="362" bodyend="415" declfile="HighMap/include/highmap/interpolate/interpolate_terrain.hpp" declline="74" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab2ccc1e1c927a48b77dc77df3b37b5c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -45861,7 +46045,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="19" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="19" bodyend="29" declfile="HighMap/include/highmap/math/array.hpp" declline="25" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="20" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="20" bodyend="30" declfile="HighMap/include/highmap/math/array.hpp" declline="25" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa99a114cc6073cf7368c927afd9b4f87" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -45942,7 +46126,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="61" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="61" bodyend="78" declfile="HighMap/include/highmap/math/array.hpp" declline="41" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="62" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="62" bodyend="79" declfile="HighMap/include/highmap/math/array.hpp" declline="41" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ac165dd1b73f61f632f03e45c2f831fc2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -45969,7 +46153,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="44" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="44" bodyend="59" declfile="HighMap/include/highmap/math/array.hpp" declline="44" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="45" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="45" bodyend="60" declfile="HighMap/include/highmap/math/array.hpp" declline="44" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1addd566daeeba4b807513b59951de0003" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -45992,7 +46176,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="31" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="31" bodyend="42" declfile="HighMap/include/highmap/math/array.hpp" declline="47" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="32" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="32" bodyend="43" declfile="HighMap/include/highmap/math/array.hpp" declline="47" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2e282a2ea8008f2eccd99e47863adb6d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46024,7 +46208,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="80" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="80" bodyend="90" declfile="HighMap/include/highmap/math/array.hpp" declline="58" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="81" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="81" bodyend="91" declfile="HighMap/include/highmap/math/array.hpp" declline="58" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab6c6ac44aeeb411adb03eba470d32700" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46056,7 +46240,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="92" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="92" bodyend="102" declfile="HighMap/include/highmap/math/array.hpp" declline="68" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="93" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="93" bodyend="103" declfile="HighMap/include/highmap/math/array.hpp" declline="68" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1abfd3f58454c7064010dc2dd58d1a03aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46087,7 +46271,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="104" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="104" bodyend="114" declfile="HighMap/include/highmap/math/array.hpp" declline="76" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="105" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="105" bodyend="115" declfile="HighMap/include/highmap/math/array.hpp" declline="76" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1abc58609556b107fdb1825a6c423efdce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46131,7 +46315,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="116" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="116" bodyend="128" declfile="HighMap/include/highmap/math/array.hpp" declline="87" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="117" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="117" bodyend="129" declfile="HighMap/include/highmap/math/array.hpp" declline="87" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aeb287bebf689e973b6b5ed1020968d8f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46177,7 +46361,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="130" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="130" bodyend="195" declfile="HighMap/include/highmap/math/array.hpp" declline="101" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="131" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="131" bodyend="196" declfile="HighMap/include/highmap/math/array.hpp" declline="101" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aeb27a88fc257ddfb11aa587eb7a796df" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46236,7 +46420,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="197" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="197" bodyend="256" declfile="HighMap/include/highmap/math/array.hpp" declline="117" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="198" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="198" bodyend="257" declfile="HighMap/include/highmap/math/array.hpp" declline="117" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a4a3589145183ecdcc6392e28cd1ebef8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46267,7 +46451,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="258" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="258" bodyend="268" declfile="HighMap/include/highmap/math/array.hpp" declline="127" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="259" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="259" bodyend="269" declfile="HighMap/include/highmap/math/array.hpp" declline="127" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aad00066161ccf5ba4d6f93ab48c10876" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46298,7 +46482,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="270" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="270" bodyend="280" declfile="HighMap/include/highmap/math/array.hpp" declline="135" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="271" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="271" bodyend="281" declfile="HighMap/include/highmap/math/array.hpp" declline="135" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a99778512aa5779e70039e6b04e62d40c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46361,7 +46545,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="282" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="282" bodyend="294" declfile="HighMap/include/highmap/math/array.hpp" declline="150" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="283" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="283" bodyend="295" declfile="HighMap/include/highmap/math/array.hpp" declline="150" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1acc88d4cddcb41e8142b7fef4846e3454" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46405,7 +46589,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="296" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="296" bodyend="308" declfile="HighMap/include/highmap/math/array.hpp" declline="161" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="297" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="297" bodyend="310" declfile="HighMap/include/highmap/math/array.hpp" declline="161" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1abf083eedad3497bd58486775bcf3e80d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46448,7 +46632,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="310" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="310" bodyend="320" declfile="HighMap/include/highmap/math/array.hpp" declline="170" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="312" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="312" bodyend="322" declfile="HighMap/include/highmap/math/array.hpp" declline="170" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a339d883dc34fc818dd25077c5daab953" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46479,7 +46663,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="322" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="322" bodyend="332" declfile="HighMap/include/highmap/math/array.hpp" declline="178" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="324" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="324" bodyend="334" declfile="HighMap/include/highmap/math/array.hpp" declline="178" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a3a1e261b646c9df967e78fb77e5bf8c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46510,7 +46694,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="334" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="334" bodyend="344" declfile="HighMap/include/highmap/math/array.hpp" declline="186" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="336" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="336" bodyend="346" declfile="HighMap/include/highmap/math/array.hpp" declline="186" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad78d0f991f4f0eee67929b00469aea39" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46565,7 +46749,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="346" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="346" bodyend="362" declfile="HighMap/include/highmap/math/array.hpp" declline="196" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="348" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="348" bodyend="366" declfile="HighMap/include/highmap/math/array.hpp" declline="196" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a6d85b2b635d15a4361344451619253f7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46592,7 +46776,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="364" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="364" bodyend="376" declfile="HighMap/include/highmap/math/array.hpp" declline="199" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="368" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="368" bodyend="382" declfile="HighMap/include/highmap/math/array.hpp" declline="199" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a75475b6109023ce0ad64f6f9f7c4c525" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46623,7 +46807,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="378" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="378" bodyend="388" declfile="HighMap/include/highmap/math/array.hpp" declline="207" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="384" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="384" bodyend="394" declfile="HighMap/include/highmap/math/array.hpp" declline="207" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab1eced4f7ca867833f06336d9894c1a7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46668,7 +46852,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="390" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="390" bodyend="400" declfile="HighMap/include/highmap/math/array.hpp" declline="218" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="396" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="396" bodyend="406" declfile="HighMap/include/highmap/math/array.hpp" declline="218" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a105e497c433e14b4235534ae6d2b87b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46711,7 +46895,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="402" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="402" bodyend="420" declfile="HighMap/include/highmap/math/array.hpp" declline="227" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="408" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="408" bodyend="426" declfile="HighMap/include/highmap/math/array.hpp" declline="227" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad1eb8e81ef31a0e0bc7a5bd093c3aefc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46767,7 +46951,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="422" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="422" bodyend="434" declfile="HighMap/include/highmap/math/array.hpp" declline="239" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="428" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="428" bodyend="440" declfile="HighMap/include/highmap/math/array.hpp" declline="239" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa8f3fda9e1dd32c7b8011c7f2b9cbc55" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46823,7 +47007,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="436" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="436" bodyend="448" declfile="HighMap/include/highmap/math/array.hpp" declline="251" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="442" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="442" bodyend="454" declfile="HighMap/include/highmap/math/array.hpp" declline="251" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a0aa2c50266e16cf5af077e4e3f77bd8f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46929,7 +47113,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="450" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="450" bodyend="461" declfile="HighMap/include/highmap/math/array.hpp" declline="275" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="456" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="456" bodyend="467" declfile="HighMap/include/highmap/math/array.hpp" declline="275" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a03359e722d96524598aa525022317c95" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46960,7 +47144,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="463" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="463" bodyend="473" declfile="HighMap/include/highmap/math/array.hpp" declline="287" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="469" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="469" bodyend="479" declfile="HighMap/include/highmap/math/array.hpp" declline="287" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a413648e2595721d8ba4096357dbb1f84" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -47039,7 +47223,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="475" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="475" bodyend="497" declfile="HighMap/include/highmap/math/array.hpp" declline="303" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="481" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="481" bodyend="503" declfile="HighMap/include/highmap/math/array.hpp" declline="303" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a99273ca3e6836ccf87808571f30479e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -47070,7 +47254,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="499" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="499" bodyend="509" declfile="HighMap/include/highmap/math/array.hpp" declline="313" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="505" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="505" bodyend="515" declfile="HighMap/include/highmap/math/array.hpp" declline="313" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a01df0f07ab6d0583d0794d7c03abc1eb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -47101,7 +47285,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="511" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="511" bodyend="521" declfile="HighMap/include/highmap/math/array.hpp" declline="323" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="517" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="517" bodyend="527" declfile="HighMap/include/highmap/math/array.hpp" declline="323" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa4468d1e57ee67ba0be8fb1ab931045a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -47180,7 +47364,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="523" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="523" bodyend="545" declfile="HighMap/include/highmap/math/array.hpp" declline="339" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="529" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="529" bodyend="551" declfile="HighMap/include/highmap/math/array.hpp" declline="339" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa5cc0ca00f731884d7a1dad714a254c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -47206,7 +47390,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="547" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="547" bodyend="578" declfile="HighMap/include/highmap/math/array.hpp" declline="340" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="553" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="553" bodyend="584" declfile="HighMap/include/highmap/math/array.hpp" declline="340" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a9a1737227fa77975c69a2e5bea897cc1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -47237,7 +47421,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="580" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="580" bodyend="590" declfile="HighMap/include/highmap/math/array.hpp" declline="348" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="586" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="586" bodyend="596" declfile="HighMap/include/highmap/math/array.hpp" declline="348" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a24e678431e227720e4acab6ee0edcddf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -47268,7 +47452,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="592" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="592" bodyend="602" declfile="HighMap/include/highmap/math/array.hpp" declline="356" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="598" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="598" bodyend="608" declfile="HighMap/include/highmap/math/array.hpp" declline="356" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a1862b04695ee11f6b35f131f7e7e2e1d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -47299,7 +47483,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="604" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="604" bodyend="614" declfile="HighMap/include/highmap/math/array.hpp" declline="364" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="610" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="610" bodyend="620" declfile="HighMap/include/highmap/math/array.hpp" declline="364" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1abdfd9a9c8b5aaaad7a166a7c1dd97763" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt;</type>
@@ -47356,7 +47540,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="616" column="13" bodyfile="HighMap/src/math/math.cpp" bodystart="616" bodyend="657" declfile="HighMap/include/highmap/math/array.hpp" declline="374" declcolumn="13"/>
+        <location file="HighMap/src/math/math.cpp" line="622" column="13" bodyfile="HighMap/src/math/math.cpp" bodystart="622" bodyend="663" declfile="HighMap/include/highmap/math/array.hpp" declline="374" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a308af3655cd4e407942836a23c2f4a36" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt;</type>
@@ -47385,7 +47569,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="659" column="13" bodyfile="HighMap/src/math/math.cpp" bodystart="659" bodyend="670" declfile="HighMap/include/highmap/math/array.hpp" declline="379" declcolumn="13"/>
+        <location file="HighMap/src/math/math.cpp" line="665" column="13" bodyfile="HighMap/src/math/math.cpp" bodystart="665" bodyend="676" declfile="HighMap/include/highmap/math/array.hpp" declline="379" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a6b608e2826c1f9ba54a0e8922d5faa6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -47416,7 +47600,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="672" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="672" bodyend="682" declfile="HighMap/include/highmap/math/array.hpp" declline="389" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="678" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="678" bodyend="688" declfile="HighMap/include/highmap/math/array.hpp" declline="389" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a30e6961ce99edeb86af6f4ce61651bd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -47448,7 +47632,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="684" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="684" bodyend="694" declfile="HighMap/include/highmap/math/array.hpp" declline="399" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="690" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="690" bodyend="700" declfile="HighMap/include/highmap/math/array.hpp" declline="399" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a30b11da38799224ac6d138dce87278b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -47503,7 +47687,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="696" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="696" bodyend="706" declfile="HighMap/include/highmap/math/array.hpp" declline="409" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="702" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="702" bodyend="712" declfile="HighMap/include/highmap/math/array.hpp" declline="409" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a49cba67ac4811585d8c11f10972f6d8c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -47558,7 +47742,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/math/math.cpp" line="708" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="708" bodyend="718" declfile="HighMap/include/highmap/math/array.hpp" declline="419" declcolumn="7"/>
+        <location file="HighMap/src/math/math.cpp" line="714" column="7" bodyfile="HighMap/src/math/math.cpp" bodystart="714" bodyend="725" declfile="HighMap/include/highmap/math/array.hpp" declline="419" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a9411ccef8a74e06ef51efd1f5041c7b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -64653,7 +64837,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="17" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="17" bodyend="27" declfile="HighMap/include/highmap/range.hpp" declline="52" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="18" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="18" bodyend="28" declfile="HighMap/include/highmap/range.hpp" declline="52" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a0583ee2dca09a21193cb1e1830ce90bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -64715,7 +64899,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="29" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="29" bodyend="46" declfile="HighMap/include/highmap/range.hpp" declline="76" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="30" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="30" bodyend="47" declfile="HighMap/include/highmap/range.hpp" declline="76" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ae6dfd87b0368629657c3138dbf24cbc4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -64805,7 +64989,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="48" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="48" bodyend="58" declfile="HighMap/include/highmap/range.hpp" declline="98" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="49" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="49" bodyend="59" declfile="HighMap/include/highmap/range.hpp" declline="98" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1acd070bc49683535711ab36b5ec65c434" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -64865,7 +65049,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="60" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="60" bodyend="85" declfile="HighMap/include/highmap/range.hpp" declline="123" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="61" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="61" bodyend="86" declfile="HighMap/include/highmap/range.hpp" declline="123" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2badbebec49b12d0d721970a18eb420d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -64909,7 +65093,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="155" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="155" bodyend="165" declfile="HighMap/include/highmap/range.hpp" declline="136" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="156" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="156" bodyend="166" declfile="HighMap/include/highmap/range.hpp" declline="136" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1af24e0b99ff6c2046ba5dfc4ccc9da7cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -64932,7 +65116,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="167" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="167" bodyend="178" declfile="HighMap/include/highmap/range.hpp" declline="139" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="168" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="168" bodyend="179" declfile="HighMap/include/highmap/range.hpp" declline="139" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a374c6a8ff3d27e854a254139435c5d8d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -64987,7 +65171,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="180" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="180" bodyend="199" declfile="HighMap/include/highmap/range.hpp" declline="152" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="181" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="181" bodyend="200" declfile="HighMap/include/highmap/range.hpp" declline="152" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ae5d25f542f8033210b1744c281235220" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -65015,7 +65199,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="201" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="201" bodyend="221" declfile="HighMap/include/highmap/range.hpp" declline="155" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="202" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="202" bodyend="222" declfile="HighMap/include/highmap/range.hpp" declline="155" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab0307c51c15ac3d4162974c970bc9ea9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
@@ -65072,7 +65256,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="223" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="223" bodyend="228" declfile="HighMap/include/highmap/range.hpp" declline="170" declcolumn="7"/>
+        <location file="HighMap/src/range/range.cpp" line="224" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="224" bodyend="229" declfile="HighMap/include/highmap/range.hpp" declline="170" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ae239201a0a4193e1ce78bdf1fce4c151" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -65116,7 +65300,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="87" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="87" bodyend="97" declfile="HighMap/include/highmap/range.hpp" declline="183" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="88" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="88" bodyend="98" declfile="HighMap/include/highmap/range.hpp" declline="183" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad912c32892e0e80b92a54d7692b75c6a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -65139,7 +65323,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="99" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="99" bodyend="110" declfile="HighMap/include/highmap/range.hpp" declline="186" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="100" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="100" bodyend="111" declfile="HighMap/include/highmap/range.hpp" declline="186" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a936453b67a394c5da8b48473540c9459" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -65194,7 +65378,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="112" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="112" bodyend="131" declfile="HighMap/include/highmap/range.hpp" declline="199" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="113" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="113" bodyend="132" declfile="HighMap/include/highmap/range.hpp" declline="199" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1abd5e3daeb692506c7b6350516fccb3d3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -65222,7 +65406,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="133" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="133" bodyend="153" declfile="HighMap/include/highmap/range.hpp" declline="202" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="134" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="134" bodyend="154" declfile="HighMap/include/highmap/range.hpp" declline="202" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1afce073164534837e7f3dbf9897d331da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -65371,7 +65555,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="230" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="230" bodyend="267" declfile="HighMap/include/highmap/range.hpp" declline="226" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="231" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="231" bodyend="268" declfile="HighMap/include/highmap/range.hpp" declline="226" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a55574a9d91e2e7e20de954956402ba1b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -65438,7 +65622,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="269" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="269" bodyend="295" declfile="HighMap/include/highmap/range.hpp" declline="249" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="270" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="270" bodyend="296" declfile="HighMap/include/highmap/range.hpp" declline="249" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa52f3e1fcb1cad464a512c09a0c8eb54" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -65482,7 +65666,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="297" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="297" bodyend="309" declfile="HighMap/include/highmap/range.hpp" declline="262" declcolumn="7"/>
+        <location file="HighMap/src/range/range.cpp" line="298" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="298" bodyend="310" declfile="HighMap/include/highmap/range.hpp" declline="262" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a68ddaa8e59767bb244a8b6b54519ab01" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -65526,7 +65710,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="311" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="311" bodyend="321" declfile="HighMap/include/highmap/range.hpp" declline="277" declcolumn="7"/>
+        <location file="HighMap/src/range/range.cpp" line="312" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="312" bodyend="322" declfile="HighMap/include/highmap/range.hpp" declline="277" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a9e903d1c88db888832bea8cbafb19246" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -65607,7 +65791,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="323" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="323" bodyend="347" declfile="HighMap/include/highmap/range.hpp" declline="307" declcolumn="7"/>
+        <location file="HighMap/src/range/range.cpp" line="324" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="324" bodyend="348" declfile="HighMap/include/highmap/range.hpp" declline="307" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a38faafa03305fec4339e321e10ab6777" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
@@ -65700,7 +65884,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="349" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="349" bodyend="353" declfile="HighMap/include/highmap/range.hpp" declline="336" declcolumn="7"/>
+        <location file="HighMap/src/range/range.cpp" line="350" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="350" bodyend="354" declfile="HighMap/include/highmap/range.hpp" declline="336" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1afb57b7af88ca225ff5a343d4583ab998" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -65744,7 +65928,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="355" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="355" bodyend="367" declfile="HighMap/include/highmap/range.hpp" declline="349" declcolumn="7"/>
+        <location file="HighMap/src/range/range.cpp" line="356" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="356" bodyend="368" declfile="HighMap/include/highmap/range.hpp" declline="349" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a6f9cfb0636b57a00160dbcadfd8b8076" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -65788,7 +65972,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="369" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="369" bodyend="379" declfile="HighMap/include/highmap/range.hpp" declline="364" declcolumn="7"/>
+        <location file="HighMap/src/range/range.cpp" line="370" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="370" bodyend="380" declfile="HighMap/include/highmap/range.hpp" declline="364" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a453090213e0cf160406d6af6c129d872" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -65847,7 +66031,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="381" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="381" bodyend="405" declfile="HighMap/include/highmap/range.hpp" declline="384" declcolumn="7"/>
+        <location file="HighMap/src/range/range.cpp" line="382" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="382" bodyend="406" declfile="HighMap/include/highmap/range.hpp" declline="384" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a94d994f910d44a006acfae7ff453a53d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
@@ -65903,7 +66087,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="407" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="407" bodyend="411" declfile="HighMap/include/highmap/range.hpp" declline="402" declcolumn="7"/>
+        <location file="HighMap/src/range/range.cpp" line="408" column="7" bodyfile="HighMap/src/range/range.cpp" bodystart="408" bodyend="412" declfile="HighMap/include/highmap/range.hpp" declline="402" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -65998,7 +66182,7 @@ off&quot; values that fall below the threshold, which can be useful for filterin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="434" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="434" bodyend="456" declfile="HighMap/include/highmap/range.hpp" declline="423" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="435" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="435" bodyend="457" declfile="HighMap/include/highmap/range.hpp" declline="423" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5822bf67b9f3c0dcad0525f1d4c4805d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -66067,7 +66251,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="413" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="413" bodyend="432" declfile="HighMap/include/highmap/range.hpp" declline="446" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="414" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="414" bodyend="433" declfile="HighMap/include/highmap/range.hpp" declline="446" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ac126773f7c7af2364cfb4d7a6922ed96" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -66122,7 +66306,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="458" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="458" bodyend="474" declfile="HighMap/include/highmap/range.hpp" declline="465" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="459" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="459" bodyend="476" declfile="HighMap/include/highmap/range.hpp" declline="465" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad0b236f6ba6c79e39064dc55cceaa33e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -66204,7 +66388,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/range/range.cpp" line="476" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="476" bodyend="528" declfile="HighMap/include/highmap/range.hpp" declline="482" declcolumn="6"/>
+        <location file="HighMap/src/range/range.cpp" line="478" column="6" bodyfile="HighMap/src/range/range.cpp" bodystart="478" bodyend="505" declfile="HighMap/include/highmap/range.hpp" declline="482" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a8563414bbbec0c8c61ddad2fd3a358aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1ScatterField" kindref="compound">ScatterField</ref></type>
@@ -76467,7 +76651,46 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/virtual_array/storage/tile_storage.cpp" line="17" column="17" bodyfile="HighMap/src/virtual_array/storage/tile_storage.cpp" bodystart="17" bodyend="33" declfile="HighMap/include/highmap/virtual_array/tile_storage.hpp" declline="143" declcolumn="17"/>
+        <location file="HighMap/src/virtual_array/storage/tile_storage.cpp" line="17" column="17" bodyfile="HighMap/src/virtual_array/storage/tile_storage.cpp" bodystart="17" bodyend="33" declfile="HighMap/include/highmap/virtual_array/tile_storage.hpp" declline="163" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a407ea3b523a5280f131f66c758cd1e5c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool hmap::in_concurrent_tile_worker</definition>
+        <argsstring>()</argsstring>
+        <name>in_concurrent_tile_worker</name>
+        <qualifiedname>hmap::in_concurrent_tile_worker</qualifiedname>
+        <briefdescription>
+<para>True when the current thread is computing a tile while other threads compute the other tiles. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/virtual_array/tile_worker.hpp" line="47" column="13" bodyfile="HighMap/include/highmap/virtual_array/tile_worker.hpp" bodystart="47" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a74833ac005d8ffd043cb345e26e29279" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool hmap::should_parallelize</definition>
+        <argsstring>(std::size_t n, std::size_t threshold=DEFAULT_PARALLEL_THRESHOLD)</argsstring>
+        <name>should_parallelize</name>
+        <qualifiedname>hmap::should_parallelize</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>threshold</declname>
+          <defval><ref refid="namespacehmap_1a598674f9bd8c10f77aba4cfdd5b8b943" kindref="member">DEFAULT_PARALLEL_THRESHOLD</ref></defval>
+        </param>
+        <briefdescription>
+<para>True when a pass over n elements is large enough to justify multi-threading and the current thread is not already inside a concurrent tile loop. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/virtual_array/tile_worker.hpp" line="59" column="13" bodyfile="HighMap/include/highmap/virtual_array/tile_worker.hpp" bodystart="59" bodyend="63"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1af8dc7ce1ae44750316d846345854c408" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
@@ -76485,7 +76708,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/virtual_array/virtual_array.hpp" line="37" column="20" bodyfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" bodystart="37" bodyend="46"/>
+        <location file="HighMap/include/highmap/virtual_array/virtual_array.hpp" line="39" column="20" bodyfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" bodystart="39" bodyend="48"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a4f31242a99ef8fd6e098eb319438eca4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -76511,7 +76734,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/virtual_array/array/virtual_array.cpp" line="525" column="6" bodyfile="HighMap/src/virtual_array/array/virtual_array.cpp" bodystart="525" bodyend="536" declfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" declline="158" declcolumn="6"/>
+        <location file="HighMap/src/virtual_array/array/virtual_array.cpp" line="572" column="6" bodyfile="HighMap/src/virtual_array/array/virtual_array.cpp" bodystart="572" bodyend="583" declfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" declline="160" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a37e8c8ed7997432da123d8989639c8a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -76553,7 +76776,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/virtual_array/array/virtual_array.cpp" line="538" column="6" bodyfile="HighMap/src/virtual_array/array/virtual_array.cpp" bodystart="538" bodyend="638" declfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" declline="162" declcolumn="6"/>
+        <location file="HighMap/src/virtual_array/array/virtual_array.cpp" line="585" column="6" bodyfile="HighMap/src/virtual_array/array/virtual_array.cpp" bodystart="585" bodyend="685" declfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" declline="164" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1abc392f1014a9b32b8d2c760b58940e06" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -76589,7 +76812,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/virtual_array/virtual_array.hpp" line="171" column="6" bodyfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" bodystart="171" bodyend="175"/>
+        <location file="HighMap/include/highmap/virtual_array/virtual_array.hpp" line="173" column="6" bodyfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" bodystart="173" bodyend="177"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5b780b7b211653ed8a279ab553e7651f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -76617,7 +76840,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/virtual_array/virtual_array.hpp" line="177" column="20" bodyfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" bodystart="177" bodyend="180"/>
+        <location file="HighMap/include/highmap/virtual_array/virtual_array.hpp" line="179" column="20" bodyfile="HighMap/include/highmap/virtual_array/virtual_array.hpp" bodystart="179" bodyend="182"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1af66b37de86e8de6261ab902110b118a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1VirtualTexture" kindref="compound">VirtualTexture</ref></type>
@@ -78663,7 +78886,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/array/array.cpp" line="219" column="7" bodyfile="HighMap/src/array/array.cpp" bodystart="219" bodyend="228"/>
+        <location file="HighMap/src/array/array.cpp" line="220" column="7" bodyfile="HighMap/src/array/array.cpp" bodystart="220" bodyend="229"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a7f71bb0e96a77a1302a4d6e151f540cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -78705,7 +78928,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/array/array.cpp" line="257" column="7" bodyfile="HighMap/src/array/array.cpp" bodystart="257" bodyend="266"/>
+        <location file="HighMap/src/array/array.cpp" line="258" column="7" bodyfile="HighMap/src/array/array.cpp" bodystart="258" bodyend="267"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab47e8203dd4ddf61741a3a8e25a5e2f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -78747,7 +78970,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/array/array.cpp" line="293" column="7" bodyfile="HighMap/src/array/array.cpp" bodystart="293" bodyend="302"/>
+        <location file="HighMap/src/array/array.cpp" line="294" column="7" bodyfile="HighMap/src/array/array.cpp" bodystart="294" bodyend="303"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a18b032bb8f2dd4a18b9e0944dae85ae8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -78789,7 +79012,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/array/array.cpp" line="340" column="13" bodyfile="HighMap/src/array/array.cpp" bodystart="340" bodyend="349"/>
+        <location file="HighMap/src/array/array.cpp" line="341" column="13" bodyfile="HighMap/src/array/array.cpp" bodystart="341" bodyend="350"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a4fca3ce1ffb84dbc8a627b3313b1d1fb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -79466,7 +79689,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="20" column="6" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="20" bodyend="44"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="34" column="6" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="34" bodyend="58"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa2c4a82ac72b15cac34f868be9743471" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -79508,7 +79731,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient.cpp" line="46" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="46" bodyend="60"/>
+        <location file="HighMap/src/gradient/gradient.cpp" line="60" column="7" bodyfile="HighMap/src/gradient/gradient.cpp" bodystart="60" bodyend="74"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a567abeb8b68a281411d811987a84ee42" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>

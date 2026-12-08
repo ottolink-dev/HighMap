@@ -23,6 +23,7 @@ var hierarchy =
     ] ],
     [ "hmap::ColorAdjust", "structhmap_1_1ColorAdjust.html", null ],
     [ "hmap::ComputeMode", "structhmap_1_1ComputeMode.html", null ],
+    [ "hmap::ConcurrentTileScope", "structhmap_1_1ConcurrentTileScope.html", null ],
     [ "ControlFunction", null, [
       [ "hmap::ArrayControlFunction", "classhmap_1_1ArrayControlFunction.html", null ],
       [ "hmap::XyControlFunction", "classhmap_1_1XyControlFunction.html", null ]

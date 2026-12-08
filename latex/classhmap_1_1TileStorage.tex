@@ -21,6 +21,8 @@ virtual \mbox{\hyperlink{classhmap_1_1TileStorage_a125f3395811a46b8b104eda9736b6
 \item 
 virtual std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classhmap_1_1TileStorage}{Tile\+Storage}} $>$ \mbox{\hyperlink{classhmap_1_1TileStorage_a6058caeb55d8e5f1a7d86e6ba1d89047}{clone}} () const =0
 \item 
+virtual std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classhmap_1_1TileStorage}{Tile\+Storage}} $>$ \mbox{\hyperlink{classhmap_1_1TileStorage_a2215c4a52943580fb92728c5d47f7630}{clone\+\_\+empty}} () const =0
+\begin{DoxyCompactList}\small\item\em Returns a storage of the same kind and mode holding no tile, for the callers that overwrite every tile right after the copy. \end{DoxyCompactList}\item 
 virtual \mbox{\hyperlink{classhmap_1_1Array}{Array}} \& \mbox{\hyperlink{classhmap_1_1TileStorage_ac8ba17f25dbf5fd119b0068a8591ad0b}{get\+\_\+tile}} (const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region)=0
 \item 
 virtual std\+::string \mbox{\hyperlink{classhmap_1_1TileStorage_a2feeb317dfb3fa8057fcd4daf4202fd8}{info\+\_\+string}} () const =0
@@ -34,6 +36,11 @@ virtual size\+\_\+t \mbox{\hyperlink{classhmap_1_1TileStorage_a913e34794112d5e97
 virtual void \mbox{\hyperlink{classhmap_1_1TileStorage_ab282082d5666c2f9d9bab6281035b84c}{release\+\_\+tile}} (const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region)=0
 \item 
 virtual void \mbox{\hyperlink{classhmap_1_1TileStorage_ae2f24b96ed41f716ebc4eec9111f0a60}{trim}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classhmap_1_1TileStorage_a9fb153257694560caabf2f3db7d2a7c2}{overlaps\+\_\+synced}} = false
 \end{DoxyCompactItemize}
 
 
@@ -60,6 +67,20 @@ virtual std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classhmap_1_1TileStorage}{Til
 
 
 Implemented in \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_ae451ccb62c7c5aa2958046ae16b6e6e7}{hmap\+::\+Disk\+Lru\+Tile\+Storage}}, and \mbox{\hyperlink{classhmap_1_1RamTileStorage_af5df1a3fe48a778b06306bb08d212022}{hmap\+::\+Ram\+Tile\+Storage}}.
+
+\Hypertarget{classhmap_1_1TileStorage_a2215c4a52943580fb92728c5d47f7630}\index{hmap::TileStorage@{hmap::TileStorage}!clone\_empty@{clone\_empty}}
+\index{clone\_empty@{clone\_empty}!hmap::TileStorage@{hmap::TileStorage}}
+\doxysubsubsection{\texorpdfstring{clone\_empty()}{clone\_empty()}}
+{\footnotesize\ttfamily \label{classhmap_1_1TileStorage_a2215c4a52943580fb92728c5d47f7630} 
+virtual std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classhmap_1_1TileStorage}{Tile\+Storage}} $>$ hmap\+::\+Tile\+Storage\+::clone\+\_\+empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Returns a storage of the same kind and mode holding no tile, for the callers that overwrite every tile right after the copy. 
+
+
+
+Implemented in \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_ab14775753f56bceeeb6bc4a330892dad}{hmap\+::\+Disk\+Lru\+Tile\+Storage}}, and \mbox{\hyperlink{classhmap_1_1RamTileStorage_a88884cedcd5740fe62cac152a5189e52}{hmap\+::\+Ram\+Tile\+Storage}}.
 
 \Hypertarget{classhmap_1_1TileStorage_ac8ba17f25dbf5fd119b0068a8591ad0b}\index{hmap::TileStorage@{hmap::TileStorage}!get\_tile@{get\_tile}}
 \index{get\_tile@{get\_tile}!hmap::TileStorage@{hmap::TileStorage}}
@@ -130,6 +151,17 @@ void hmap\+::\+Tile\+Storage\+::trim (\begin{DoxyParamCaption}{}{}\end{DoxyParam
 
 
 Reimplemented in \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_aa36f0f1105b15b5652d28d37793af7aa}{hmap\+::\+Disk\+Lru\+Tile\+Storage}}.
+
+
+
+\label{doc-variable-members}
+\Hypertarget{classhmap_1_1TileStorage_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classhmap_1_1TileStorage_a9fb153257694560caabf2f3db7d2a7c2}\index{hmap::TileStorage@{hmap::TileStorage}!overlaps\_synced@{overlaps\_synced}}
+\index{overlaps\_synced@{overlaps\_synced}!hmap::TileStorage@{hmap::TileStorage}}
+\doxysubsubsection{\texorpdfstring{overlaps\_synced}{overlaps\_synced}}
+{\footnotesize\ttfamily \label{classhmap_1_1TileStorage_a9fb153257694560caabf2f3db7d2a7c2} 
+bool hmap\+::\+Tile\+Storage\+::overlaps\+\_\+synced = false}
 
 
 

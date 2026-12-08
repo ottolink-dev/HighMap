@@ -1,0 +1,34 @@
+\doxysection{High\+Map/include/highmap/array/execution.hpp File Reference}
+\hypertarget{execution_8hpp}{}\label{execution_8hpp}\index{HighMap/include/highmap/array/execution.hpp@{HighMap/include/highmap/array/execution.hpp}}
+
+
+Parallel execution helpers over the elements of an array, by blocks on several threads.  
+
+
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacehmap}{hmap}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{namespacehmap_a0280c43111ab40a6ce58eecca118a37b}{hmap\+::transform\+\_\+use\+\_\+threads}} (std\+::ptrdiff\+\_\+t n)
+\begin{DoxyCompactList}\small\item\em Whether a pass over n elements is worth a team of threads\+: large enough, and not already in one of the concurrent tile workers. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class Fn$>$ }\\void \mbox{\hyperlink{namespacehmap_aa0feff222919a77f449b8908aae5c174}{hmap\+::parallel\+\_\+for\+\_\+blocks}} (std\+::ptrdiff\+\_\+t n, Fn fn)
+\begin{DoxyCompactList}\small\item\em Runs fn(s, e) over \mbox{[}0, n) in blocks of TRANSFORM\+\_\+\+BLOCK elements, parallelized across threads when n is large enough and not inside a tile worker. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class In\+It, class Out\+It, class Op$>$ }\\void \mbox{\hyperlink{namespacehmap_af03b66ea8691f18db9a618012ecb2f57}{hmap\+::parallel\+\_\+transform}} (In\+It first, In\+It last, Out\+It d\+\_\+first, Op op)
+\begin{DoxyCompactList}\small\item\em Same as std\+::transform(first, last, d\+\_\+first, op), op being a pure function of the element. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class In\+It1, class In\+It2, class Out\+It, class Op$>$ }\\void \mbox{\hyperlink{namespacehmap_ac48bdfe2a88ac8f876b14378e21afc7f}{hmap\+::parallel\+\_\+transform}} (In\+It1 first1, In\+It1 last1, In\+It2 first2, Out\+It d\+\_\+first, Op op)
+\begin{DoxyCompactList}\small\item\em Same as std\+::transform(first1, last1, first2, d\+\_\+first, op), op being a pure function of the two elements. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+constexpr std\+::ptrdiff\+\_\+t \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{hmap\+::\+TRANSFORM\+\_\+\+BLOCK}} = 1 $<$$<$ 15
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Parallel execution helpers over the elements of an array, by blocks on several threads. 
+
+Each block runs on a range starting at a multiple of TRANSFORM\+\_\+\+BLOCK elements, so that the vectorized and scalar parts of the loop are split as in a single pass. 

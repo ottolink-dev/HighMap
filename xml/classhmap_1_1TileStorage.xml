@@ -5,6 +5,23 @@
     <derivedcompoundref refid="classhmap_1_1DiskLruTileStorage" prot="public" virt="non-virtual">hmap::DiskLruTileStorage</derivedcompoundref>
     <derivedcompoundref refid="classhmap_1_1RamTileStorage" prot="public" virt="non-virtual">hmap::RamTileStorage</derivedcompoundref>
     <includes refid="tile__storage_8hpp" local="no">tile_storage.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classhmap_1_1TileStorage_1a9fb153257694560caabf2f3db7d2a7c2" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool hmap::TileStorage::overlaps_synced</definition>
+        <argsstring></argsstring>
+        <name>overlaps_synced</name>
+        <qualifiedname>hmap::TileStorage::overlaps_synced</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="80" column="8" bodyfile="HighMap/include/highmap/virtual_array/tile_storage.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="classhmap_1_1TileStorage_1a125f3395811a46b8b104eda9736b6b23" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -36,6 +53,23 @@
         </inbodydescription>
         <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="58" column="27"/>
       </memberdef>
+      <memberdef kind="function" id="classhmap_1_1TileStorage_1a2215c4a52943580fb92728c5d47f7630" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::unique_ptr&lt; <ref refid="classhmap_1_1TileStorage" kindref="compound">TileStorage</ref> &gt;</type>
+        <definition>virtual std::unique_ptr&lt; TileStorage &gt; hmap::TileStorage::clone_empty</definition>
+        <argsstring>() const =0</argsstring>
+        <name>clone_empty</name>
+        <qualifiedname>hmap::TileStorage::clone_empty</qualifiedname>
+        <reimplementedby refid="classhmap_1_1DiskLruTileStorage_1ab14775753f56bceeeb6bc4a330892dad">clone_empty</reimplementedby>
+        <reimplementedby refid="classhmap_1_1RamTileStorage_1a88884cedcd5740fe62cac152a5189e52">clone_empty</reimplementedby>
+        <briefdescription>
+<para>Returns a storage of the same kind and mode holding no tile, for the callers that overwrite every tile right after the copy. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="64" column="27"/>
+      </memberdef>
       <memberdef kind="function" id="classhmap_1_1TileStorage_1ac8ba17f25dbf5fd119b0068a8591ad0b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
         <definition>virtual Array &amp; hmap::TileStorage::get_tile</definition>
@@ -54,7 +88,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="60" column="22"/>
+        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="66" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1TileStorage_1a2feeb317dfb3fa8057fcd4daf4202fd8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::string</type>
@@ -70,7 +104,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="61" column="23"/>
+        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="67" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1TileStorage_1aa9c65a5ef43b55185094d2edaacee21e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>size_t</type>
@@ -86,7 +120,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="62" column="23"/>
+        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="68" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1TileStorage_1a72aa4c018622ea5d064d1a0e049ec8c2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>size_t</type>
@@ -102,7 +136,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="63" column="23"/>
+        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="69" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1TileStorage_1a913e34794112d5e973dc182d831db13e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>size_t</type>
@@ -118,7 +152,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="64" column="23"/>
+        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="70" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1TileStorage_1ab282082d5666c2f9d9bab6281035b84c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -138,7 +172,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="65" column="23"/>
+        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="71" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1TileStorage_1ae2f24b96ed41f716ebc4eec9111f0a60" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -153,7 +187,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="66" column="23" bodyfile="HighMap/src/virtual_array/storage/tile_storage.cpp" bodystart="13" bodyend="15"/>
+        <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="72" column="23" bodyfile="HighMap/src/virtual_array/storage/tile_storage.cpp" bodystart="13" bodyend="15"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -178,14 +212,16 @@
         <link refid="classhmap_1_1TileStorage"/>
       </node>
     </inheritancegraph>
-    <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="53" column="1" bodyfile="HighMap/include/highmap/virtual_array/tile_storage.hpp" bodystart="54" bodyend="67"/>
+    <location file="HighMap/include/highmap/virtual_array/tile_storage.hpp" line="53" column="1" bodyfile="HighMap/include/highmap/virtual_array/tile_storage.hpp" bodystart="54" bodyend="81"/>
     <listofallmembers>
       <member refid="classhmap_1_1TileStorage_1a6058caeb55d8e5f1a7d86e6ba1d89047" prot="public" virt="pure-virtual"><scope>hmap::TileStorage</scope><name>clone</name></member>
+      <member refid="classhmap_1_1TileStorage_1a2215c4a52943580fb92728c5d47f7630" prot="public" virt="pure-virtual"><scope>hmap::TileStorage</scope><name>clone_empty</name></member>
       <member refid="classhmap_1_1TileStorage_1ac8ba17f25dbf5fd119b0068a8591ad0b" prot="public" virt="pure-virtual"><scope>hmap::TileStorage</scope><name>get_tile</name></member>
       <member refid="classhmap_1_1TileStorage_1a2feeb317dfb3fa8057fcd4daf4202fd8" prot="public" virt="pure-virtual"><scope>hmap::TileStorage</scope><name>info_string</name></member>
       <member refid="classhmap_1_1TileStorage_1a72aa4c018622ea5d064d1a0e049ec8c2" prot="public" virt="pure-virtual"><scope>hmap::TileStorage</scope><name>live_memory_bytes</name></member>
       <member refid="classhmap_1_1TileStorage_1aa9c65a5ef43b55185094d2edaacee21e" prot="public" virt="pure-virtual"><scope>hmap::TileStorage</scope><name>live_tile_count</name></member>
       <member refid="classhmap_1_1TileStorage_1a913e34794112d5e973dc182d831db13e" prot="public" virt="pure-virtual"><scope>hmap::TileStorage</scope><name>max_live_tiles</name></member>
+      <member refid="classhmap_1_1TileStorage_1a9fb153257694560caabf2f3db7d2a7c2" prot="public" virt="non-virtual"><scope>hmap::TileStorage</scope><name>overlaps_synced</name></member>
       <member refid="classhmap_1_1TileStorage_1ab282082d5666c2f9d9bab6281035b84c" prot="public" virt="pure-virtual"><scope>hmap::TileStorage</scope><name>release_tile</name></member>
       <member refid="classhmap_1_1TileStorage_1ae2f24b96ed41f716ebc4eec9111f0a60" prot="public" virt="virtual"><scope>hmap::TileStorage</scope><name>trim</name></member>
       <member refid="classhmap_1_1TileStorage_1a125f3395811a46b8b104eda9736b6b23" prot="public" virt="virtual"><scope>hmap::TileStorage</scope><name>~TileStorage</name></member>

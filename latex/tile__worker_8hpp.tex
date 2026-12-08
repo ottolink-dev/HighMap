@@ -1,0 +1,37 @@
+\doxysection{High\+Map/include/highmap/virtual\+\_\+array/tile\+\_\+worker.hpp File Reference}
+\hypertarget{tile__worker_8hpp}{}\label{tile__worker_8hpp}\index{HighMap/include/highmap/virtual\_array/tile\_worker.hpp@{HighMap/include/highmap/virtual\_array/tile\_worker.hpp}}
+
+
+Tells whether the current thread is one of the workers computing the tiles of an array side by side.  
+
+
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structhmap_1_1ConcurrentTileScope}{hmap\+::\+Concurrent\+Tile\+Scope}}
+\begin{DoxyCompactList}\small\item\em Marks the current thread as a worker of a concurrent tile loop for the lifetime of the object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacehmap}{hmap}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{namespacehmap_a407ea3b523a5280f131f66c758cd1e5c}{hmap\+::in\+\_\+concurrent\+\_\+tile\+\_\+worker}} ()
+\begin{DoxyCompactList}\small\item\em True when the current thread is computing a tile while other threads compute the other tiles. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespacehmap_a74833ac005d8ffd043cb345e26e29279}{hmap\+::should\+\_\+parallelize}} (std\+::size\+\_\+t n, std\+::size\+\_\+t \mbox{\hyperlink{namespacehmap_a30b11da38799224ac6d138dce87278b9}{threshold}}=\mbox{\hyperlink{namespacehmap_a598674f9bd8c10f77aba4cfdd5b8b943}{DEFAULT\+\_\+\+PARALLEL\+\_\+\+THRESHOLD}})
+\begin{DoxyCompactList}\small\item\em True when a pass over n elements is large enough to justify multi-\/threading and the current thread is not already inside a concurrent tile loop. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{namespacehmap_adf00f4e136459ccf3f99e673a44d24e5}{hmap\+::concurrent\+\_\+tile\+\_\+depth}} = 0
+\item 
+constexpr std\+::size\+\_\+t \mbox{\hyperlink{namespacehmap_a598674f9bd8c10f77aba4cfdd5b8b943}{hmap\+::\+DEFAULT\+\_\+\+PARALLEL\+\_\+\+THRESHOLD}} = 65536
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Tells whether the current thread is one of the workers computing the tiles of an array side by side. 
+
+An algorithm called on a whole array can use every core for itself. When it is called on a tile, the other tiles are already keeping the other cores busy\+: starting a team of threads from each of these workers only makes them fight for the processor. 

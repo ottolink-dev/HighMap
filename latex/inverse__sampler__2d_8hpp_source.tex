@@ -89,10 +89,21 @@
 \DoxyCodeLine{00183\ \ \ std::mt19937\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rng\_\{0\};}
 \DoxyCodeLine{00184\ \ \ std::uniform\_real\_distribution<float>\ dist\_\{0.f,\ 1.f\};}
 \DoxyCodeLine{00185\ }
-\DoxyCodeLine{00186\ \ \ \textcolor{keywordtype}{void}\ rebuild\_cdf();}
-\DoxyCodeLine{00187\ \ \ \textcolor{keywordtype}{void}\ update\_row\_cdf\_from(\textcolor{keywordtype}{int}\ jmin);}
-\DoxyCodeLine{00188\ \};}
-\DoxyCodeLine{00189\ }
-\DoxyCodeLine{00190\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
+\DoxyCodeLine{00186\ \ \ \textcolor{comment}{//\ cumulative\ weights\ of\ the\ rows\ of\ the\ region\ of\ the\ last\ call\ of}}
+\DoxyCodeLine{00187\ \ \ \textcolor{comment}{//\ sample(restricted\_bbox,\ ...)\ (rows\ sub\_imin\_\ to\ sub\_imax\_,\ columns}}
+\DoxyCodeLine{00188\ \ \ \textcolor{comment}{//\ sub\_jmin\_\ to\ sub\_jmax\_,\ sub\_imin\_\ =\ -\/1:\ none),\ and\ the\ buffer\ of\ its}}
+\DoxyCodeLine{00189\ \ \ \textcolor{comment}{//\ column\ weights}}
+\DoxyCodeLine{00190\ \ \ std::vector<float>\ sub\_r\_cdf\_;}
+\DoxyCodeLine{00191\ \ \ std::vector<float>\ sub\_c\_cdf\_;}
+\DoxyCodeLine{00192\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sub\_imin\_\ =\ -\/1;}
+\DoxyCodeLine{00193\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sub\_imax\_\ =\ -\/1;}
+\DoxyCodeLine{00194\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sub\_jmin\_\ =\ -\/1;}
+\DoxyCodeLine{00195\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sub\_jmax\_\ =\ -\/1;}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00197\ \ \ \textcolor{keywordtype}{void}\ rebuild\_cdf();}
+\DoxyCodeLine{00198\ \ \ \textcolor{keywordtype}{void}\ update\_row\_cdf\_from(\textcolor{keywordtype}{int}\ jmin);}
+\DoxyCodeLine{00199\ \};}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
 
 \end{DoxyCode}

@@ -292,6 +292,8 @@ Classes</h2></td></tr>
 <tr class="memitem:RamTileStorage" id="r_RamTileStorage"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhmap_1_1RamTileStorage.html">RamTileStorage</a></td></tr>
 <tr class="memitem:LruTileEntry" id="r_LruTileEntry"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1LruTileEntry.html">LruTileEntry</a></td></tr>
 <tr class="memitem:DiskLruTileStorage" id="r_DiskLruTileStorage"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhmap_1_1DiskLruTileStorage.html">DiskLruTileStorage</a></td></tr>
+<tr class="memitem:ConcurrentTileScope" id="r_ConcurrentTileScope"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1ConcurrentTileScope.html">ConcurrentTileScope</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the current thread as a worker of a concurrent tile loop for the lifetime of the object.  <a href="structhmap_1_1ConcurrentTileScope.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ComputeMode" id="r_ComputeMode"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1ComputeMode.html">ComputeMode</a></td></tr>
 <tr class="memitem:VirtualArray" id="r_VirtualArray"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a></td></tr>
 <tr class="memitem:VirtualTexture" id="r_VirtualTexture"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhmap_1_1VirtualTexture.html">VirtualTexture</a></td></tr>
@@ -786,6 +788,17 @@ Functions</h2></td></tr>
 <tr class="memitem:a8a43091b3356d69271fa6d185f5bdcbe" id="r_a8a43091b3356d69271fa6d185f5bdcbe"><td class="memTemplParams" colspan="2">template&lt;typename Fn&gt; </td></tr>
 <tr class="memitem:a8a43091b3356d69271fa6d185f5bdcbe template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a43091b3356d69271fa6d185f5bdcbe">for_each_cell</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;a, Fn &amp;&amp;fn)</td></tr>
 <tr class="memdesc:a8a43091b3356d69271fa6d185f5bdcbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a function to every cell (read-only).  <br /></td></tr>
+<tr class="memitem:a0280c43111ab40a6ce58eecca118a37b" id="r_a0280c43111ab40a6ce58eecca118a37b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0280c43111ab40a6ce58eecca118a37b">transform_use_threads</a> (std::ptrdiff_t n)</td></tr>
+<tr class="memdesc:a0280c43111ab40a6ce58eecca118a37b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a pass over n elements is worth a team of threads: large enough, and not already in one of the concurrent tile workers.  <br /></td></tr>
+<tr class="memitem:aa0feff222919a77f449b8908aae5c174" id="r_aa0feff222919a77f449b8908aae5c174"><td class="memTemplParams" colspan="2">template&lt;class Fn&gt; </td></tr>
+<tr class="memitem:aa0feff222919a77f449b8908aae5c174 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0feff222919a77f449b8908aae5c174">parallel_for_blocks</a> (std::ptrdiff_t n, Fn fn)</td></tr>
+<tr class="memdesc:aa0feff222919a77f449b8908aae5c174"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs fn(s, e) over [0, n) in blocks of TRANSFORM_BLOCK elements, parallelized across threads when n is large enough and not inside a tile worker.  <br /></td></tr>
+<tr class="memitem:af03b66ea8691f18db9a618012ecb2f57" id="r_af03b66ea8691f18db9a618012ecb2f57"><td class="memTemplParams" colspan="2">template&lt;class InIt, class OutIt, class Op&gt; </td></tr>
+<tr class="memitem:af03b66ea8691f18db9a618012ecb2f57 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af03b66ea8691f18db9a618012ecb2f57">parallel_transform</a> (InIt first, InIt last, OutIt d_first, Op op)</td></tr>
+<tr class="memdesc:af03b66ea8691f18db9a618012ecb2f57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as std::transform(first, last, d_first, op), op being a pure function of the element.  <br /></td></tr>
+<tr class="memitem:ac48bdfe2a88ac8f876b14378e21afc7f" id="r_ac48bdfe2a88ac8f876b14378e21afc7f"><td class="memTemplParams" colspan="2">template&lt;class InIt1, class InIt2, class OutIt, class Op&gt; </td></tr>
+<tr class="memitem:ac48bdfe2a88ac8f876b14378e21afc7f template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac48bdfe2a88ac8f876b14378e21afc7f">parallel_transform</a> (InIt1 first1, InIt1 last1, InIt2 first2, OutIt d_first, Op op)</td></tr>
+<tr class="memdesc:ac48bdfe2a88ac8f876b14378e21afc7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as std::transform(first1, last1, first2, d_first, op), op being a pure function of the two elements.  <br /></td></tr>
 <tr class="memitem:a6123c18788ae302332416d5d7585fd9f" id="r_a6123c18788ae302332416d5d7585fd9f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6123c18788ae302332416d5d7585fd9f">alter_elevation</a> (<a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, const <a class="el" href="classhmap_1_1Cloud.html">Cloud</a> &amp;cloud, int ir, float footprint_ratio=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, glm::vec2 shift={0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>}, glm::vec2 <a class="el" href="#a7e352e19687bc236a6360e56ec92251e">scale</a>={1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>})</td></tr>
 <tr class="memdesc:a6123c18788ae302332416d5d7585fd9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Point-wise alteration: locally enforce a new elevation value while maintaining the 'shape' of the heightmap.  <br /></td></tr>
 <tr class="memitem:a127e7abc79d661d10705158a312c550c" id="r_a127e7abc79d661d10705158a312c550c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a127e7abc79d661d10705158a312c550c">apply_gaussian_pushes</a> (<a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, const std::vector&lt; <a class="el" href="structhmap_1_1GaussianPush.html">GaussianPush</a> &gt; &amp;pushes)</td></tr>
@@ -2451,6 +2464,10 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <tr class="memdesc:ac95d63662a6878f27011c0b4c7c70078"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes duplicate values from a vector.  <br /></td></tr>
 <tr class="memitem:a253c7aaa3976c17e0aae21b7b3f6cc9e" id="r_a253c7aaa3976c17e0aae21b7b3f6cc9e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a253c7aaa3976c17e0aae21b7b3f6cc9e">to_string</a> (<a class="el" href="#ad21b93a34c88a47d6b54f3a4d5b65e6e">StorageMode</a> m)</td></tr>
 <tr class="memitem:a43075b5f93cea5525adb69b8d6990683" id="r_a43075b5f93cea5525adb69b8d6990683"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classhmap_1_1TileStorage.html">TileStorage</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43075b5f93cea5525adb69b8d6990683">make_storage</a> (glm::ivec2 shape, glm::ivec2 tile_shape, <a class="el" href="#ad21b93a34c88a47d6b54f3a4d5b65e6e">StorageMode</a> storage_mode)</td></tr>
+<tr class="memitem:a407ea3b523a5280f131f66c758cd1e5c" id="r_a407ea3b523a5280f131f66c758cd1e5c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a407ea3b523a5280f131f66c758cd1e5c">in_concurrent_tile_worker</a> ()</td></tr>
+<tr class="memdesc:a407ea3b523a5280f131f66c758cd1e5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the current thread is computing a tile while other threads compute the other tiles.  <br /></td></tr>
+<tr class="memitem:a74833ac005d8ffd043cb345e26e29279" id="r_a74833ac005d8ffd043cb345e26e29279"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74833ac005d8ffd043cb345e26e29279">should_parallelize</a> (std::size_t n, std::size_t <a class="el" href="#a30b11da38799224ac6d138dce87278b9">threshold</a>=<a class="el" href="#a598674f9bd8c10f77aba4cfdd5b8b943">DEFAULT_PARALLEL_THRESHOLD</a>)</td></tr>
+<tr class="memdesc:a74833ac005d8ffd043cb345e26e29279"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when a pass over n elements is large enough to justify multi-threading and the current thread is not already inside a concurrent tile loop.  <br /></td></tr>
 <tr class="memitem:af8dc7ce1ae44750316d846345854c408" id="r_af8dc7ce1ae44750316d846345854c408"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8dc7ce1ae44750316d846345854c408">to_string</a> (<a class="el" href="#ae383414b46ae8992e621c407f09ce7c5">ForEachMode</a> m)</td></tr>
 <tr class="memitem:a4f31242a99ef8fd6e098eb319438eca4" id="r_a4f31242a99ef8fd6e098eb319438eca4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f31242a99ef8fd6e098eb319438eca4">copy_data</a> (const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;src, <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;dst, const <a class="el" href="structhmap_1_1ComputeMode.html">ComputeMode</a> &amp;cm)</td></tr>
 <tr class="memitem:a37e8c8ed7997432da123d8989639c8a5" id="r_a37e8c8ed7997432da123d8989639c8a5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37e8c8ed7997432da123d8989639c8a5">sum_per_tile</a> (const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;<a class="el" href="namespacehmap_1_1va.html">va</a>, std::vector&lt; float &gt; &amp;tile_sums, float *p_total_inner_sum=nullptr, const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *p_exclusion_mask=nullptr, float exclusion_threshold=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const <a class="el" href="structhmap_1_1ComputeMode.html">ComputeMode</a> &amp;cm={})</td></tr>
@@ -2539,6 +2556,12 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <tr class="memitem:a0b413485616df7bbe6889578fd947593" id="r_a0b413485616df7bbe6889578fd947593"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b413485616df7bbe6889578fd947593">TEST</a> (NoiseStretch, CpuOctaveDecay)</td></tr>
 <tr class="memitem:ae9fdad0f3b47dbb21de79fb0d4ab46d5" id="r_ae9fdad0f3b47dbb21de79fb0d4ab46d5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9fdad0f3b47dbb21de79fb0d4ab46d5">TEST</a> (NoiseStretch, GpuIsotropicAndDirectional)</td></tr>
 <tr class="memitem:af89c2c8a7e01a24b8f822f655646d1c0" id="r_af89c2c8a7e01a24b8f822f655646d1c0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af89c2c8a7e01a24b8f822f655646d1c0">TEST</a> (NoiseStretch, AllNoiseTypesCpuAndGpu)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a7a8e414a3c74cdc7f2431343d6eaf8c2" id="r_a7a8e414a3c74cdc7f2431343d6eaf8c2"><td class="memItemLeft" align="right" valign="top">constexpr std::ptrdiff_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a8e414a3c74cdc7f2431343d6eaf8c2">TRANSFORM_BLOCK</a> = 1 &lt;&lt; 15</td></tr>
+<tr class="memitem:adf00f4e136459ccf3f99e673a44d24e5" id="r_adf00f4e136459ccf3f99e673a44d24e5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf00f4e136459ccf3f99e673a44d24e5">concurrent_tile_depth</a> = 0</td></tr>
+<tr class="memitem:a598674f9bd8c10f77aba4cfdd5b8b943" id="r_a598674f9bd8c10f77aba4cfdd5b8b943"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a598674f9bd8c10f77aba4cfdd5b8b943">DEFAULT_PARALLEL_THRESHOLD</a> = 65536</td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
 <a id="a939a44b504dcf8ce96e7624ff45dfa5c" name="a939a44b504dcf8ce96e7624ff45dfa5c"></a>
@@ -4180,6 +4203,133 @@ template&lt;typename Fn&gt; </div>
 
 </div>
 </div>
+<a id="a0280c43111ab40a6ce58eecca118a37b" name="a0280c43111ab40a6ce58eecca118a37b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0280c43111ab40a6ce58eecca118a37b">&#9670;&#160;</a></span>transform_use_threads()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hmap::transform_use_threads </td>
+          <td>(</td>
+          <td class="paramtype">std::ptrdiff_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether a pass over n elements is worth a team of threads: large enough, and not already in one of the concurrent tile workers. </p>
+
+</div>
+</div>
+<a id="aa0feff222919a77f449b8908aae5c174" name="aa0feff222919a77f449b8908aae5c174"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0feff222919a77f449b8908aae5c174">&#9670;&#160;</a></span>parallel_for_blocks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Fn&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void hmap::parallel_for_blocks </td>
+          <td>(</td>
+          <td class="paramtype">std::ptrdiff_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Fn</td>          <td class="paramname"><span class="paramname"><em>fn</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Runs fn(s, e) over [0, n) in blocks of TRANSFORM_BLOCK elements, parallelized across threads when n is large enough and not inside a tile worker. </p>
+
+</div>
+</div>
+<a id="af03b66ea8691f18db9a618012ecb2f57" name="af03b66ea8691f18db9a618012ecb2f57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af03b66ea8691f18db9a618012ecb2f57">&#9670;&#160;</a></span>parallel_transform() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class InIt, class OutIt, class Op&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void hmap::parallel_transform </td>
+          <td>(</td>
+          <td class="paramtype">InIt</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">InIt</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">OutIt</td>          <td class="paramname"><span class="paramname"><em>d_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Op</td>          <td class="paramname"><span class="paramname"><em>op</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Same as std::transform(first, last, d_first, op), op being a pure function of the element. </p>
+
+</div>
+</div>
+<a id="ac48bdfe2a88ac8f876b14378e21afc7f" name="ac48bdfe2a88ac8f876b14378e21afc7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac48bdfe2a88ac8f876b14378e21afc7f">&#9670;&#160;</a></span>parallel_transform() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class InIt1, class InIt2, class OutIt, class Op&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void hmap::parallel_transform </td>
+          <td>(</td>
+          <td class="paramtype">InIt1</td>          <td class="paramname"><span class="paramname"><em>first1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">InIt1</td>          <td class="paramname"><span class="paramname"><em>last1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">InIt2</td>          <td class="paramname"><span class="paramname"><em>first2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">OutIt</td>          <td class="paramname"><span class="paramname"><em>d_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Op</td>          <td class="paramname"><span class="paramname"><em>op</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Same as std::transform(first1, last1, first2, d_first, op), op being a pure function of the two elements. </p>
+
+</div>
+</div>
 <a id="a6123c18788ae302332416d5d7585fd9f" name="a6123c18788ae302332416d5d7585fd9f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6123c18788ae302332416d5d7585fd9f">&#9670;&#160;</a></span>alter_elevation()</h2>
 
@@ -4685,15 +4835,15 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9">hmap::Cmap::TERRAIN</a>,</div>
 <div class="line">                          <span class="keyword">true</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="aclasshmap_1_1Array_html_a00b8f7462c1e22b1da8a67ec62d4c8c8"><div class="ttname"><a href="classhmap_1_1Array.html#a00b8f7462c1e22b1da8a67ec62d4c8c8">hmap::Array::dump</a></div><div class="ttdeci">void dump(const std::string &amp;fname=&quot;out.png&quot;) const</div><div class="ttdoc">Debug tool, dump some infos and generate an output file (16bits grayscale).</div><div class="ttdef"><b>Definition</b> methods.cpp:109</div></div>
-<div class="ttc" id="aclasshmap_1_1Array_html_a16e6671dbf3202dbc86f5eccb0fcb1ad"><div class="ttname"><a href="classhmap_1_1Array.html#a16e6671dbf3202dbc86f5eccb0fcb1ad">hmap::Array::size</a></div><div class="ttdeci">int size() const</div><div class="ttdoc">Return the total number of elements in the array.</div><div class="ttdef"><b>Definition</b> methods.cpp:527</div></div>
-<div class="ttc" id="aclasshmap_1_1Array_html_a9636778a72fa18be1bf20fba816f6c4d"><div class="ttname"><a href="classhmap_1_1Array.html#a9636778a72fa18be1bf20fba816f6c4d">hmap::Array::min</a></div><div class="ttdeci">float min(ICommunicator &amp;comm=SingleArrayComm::instance()) const</div><div class="ttdoc">Return the value of the smallest element in the array.</div><div class="ttdef"><b>Definition</b> methods.cpp:321</div></div>
+<div class="ttc" id="aclasshmap_1_1Array_html_a00b8f7462c1e22b1da8a67ec62d4c8c8"><div class="ttname"><a href="classhmap_1_1Array.html#a00b8f7462c1e22b1da8a67ec62d4c8c8">hmap::Array::dump</a></div><div class="ttdeci">void dump(const std::string &amp;fname=&quot;out.png&quot;) const</div><div class="ttdoc">Debug tool, dump some infos and generate an output file (16bits grayscale).</div><div class="ttdef"><b>Definition</b> methods.cpp:110</div></div>
+<div class="ttc" id="aclasshmap_1_1Array_html_a16e6671dbf3202dbc86f5eccb0fcb1ad"><div class="ttname"><a href="classhmap_1_1Array.html#a16e6671dbf3202dbc86f5eccb0fcb1ad">hmap::Array::size</a></div><div class="ttdeci">int size() const</div><div class="ttdoc">Return the total number of elements in the array.</div><div class="ttdef"><b>Definition</b> methods.cpp:534</div></div>
+<div class="ttc" id="aclasshmap_1_1Array_html_a9636778a72fa18be1bf20fba816f6c4d"><div class="ttname"><a href="classhmap_1_1Array.html#a9636778a72fa18be1bf20fba816f6c4d">hmap::Array::min</a></div><div class="ttdeci">float min(ICommunicator &amp;comm=SingleArrayComm::instance()) const</div><div class="ttdoc">Return the value of the smallest element in the array.</div><div class="ttdef"><b>Definition</b> methods.cpp:328</div></div>
 <div class="ttc" id="aclasshmap_1_1Array_html_a9ee3e85888021b80660357e73f35a5ea"><div class="ttname"><a href="classhmap_1_1Array.html#a9ee3e85888021b80660357e73f35a5ea">hmap::Array::shape</a></div><div class="ttdeci">glm::ivec2 shape</div><div class="ttdoc">The shape of the array {ni, nj}.</div><div class="ttdef"><b>Definition</b> array.hpp:37</div></div>
-<div class="ttc" id="aclasshmap_1_1Array_html_afdba5b214c8378e78db1978188676703"><div class="ttname"><a href="classhmap_1_1Array.html#afdba5b214c8378e78db1978188676703">hmap::Array::max</a></div><div class="ttdeci">float max(ICommunicator &amp;comm=SingleArrayComm::instance()) const</div><div class="ttdoc">Return the value of the greatest element in the array.</div><div class="ttdef"><b>Definition</b> methods.cpp:293</div></div>
+<div class="ttc" id="aclasshmap_1_1Array_html_afdba5b214c8378e78db1978188676703"><div class="ttname"><a href="classhmap_1_1Array.html#afdba5b214c8378e78db1978188676703">hmap::Array::max</a></div><div class="ttdeci">float max(ICommunicator &amp;comm=SingleArrayComm::instance()) const</div><div class="ttdoc">Return the value of the greatest element in the array.</div><div class="ttdef"><b>Definition</b> methods.cpp:300</div></div>
 <div class="ttc" id="aclasshmap_1_1Cloud_html_a604e61fbcbd8cc469ed21501e65f5c7b"><div class="ttname"><a href="classhmap_1_1Cloud.html#a604e61fbcbd8cc469ed21501e65f5c7b">hmap::Cloud::set_values</a></div><div class="ttdeci">void set_values(const std::vector&lt; float &gt; &amp;new_values)</div><div class="ttdoc">Set new values for the cloud points.</div><div class="ttdef"><b>Definition</b> cloud.cpp:363</div></div>
 <div class="ttc" id="aclasshmap_1_1Path_html"><div class="ttname"><a href="classhmap_1_1Path.html">hmap::Path</a></div><div class="ttdoc">Represents an ordered set of points in 2D, forming a polyline (open or closed).</div><div class="ttdef"><b>Definition</b> path.hpp:43</div></div>
 <div class="ttc" id="aclasshmap_1_1Path_html_a584e8b744dcfaddc8f161bc2fbc62bd1"><div class="ttname"><a href="classhmap_1_1Path.html#a584e8b744dcfaddc8f161bc2fbc62bd1">hmap::Path::to_array</a></div><div class="ttdeci">void to_array(Array &amp;array, const BBox2D &amp;bbox=BBox2D{}, bool filled=false) const</div><div class="ttdoc">Project path points to an array.</div><div class="ttdef"><b>Definition</b> path.cpp:547</div></div>
-<div class="ttc" id="anamespacehmap_html_a262e6495cb2d02598f36a2b46114b2b4"><div class="ttname"><a href="#a262e6495cb2d02598f36a2b46114b2b4">hmap::remap</a></div><div class="ttdeci">void remap(Array &amp;array, float vmin, float vmax, float from_min, float from_max)</div><div class="ttdoc">Remap array elements from a starting range to a target range.</div><div class="ttdef"><b>Definition</b> range.cpp:434</div></div>
+<div class="ttc" id="anamespacehmap_html_a262e6495cb2d02598f36a2b46114b2b4"><div class="ttname"><a href="#a262e6495cb2d02598f36a2b46114b2b4">hmap::remap</a></div><div class="ttdeci">void remap(Array &amp;array, float vmin, float vmax, float from_min, float from_max)</div><div class="ttdoc">Remap array elements from a starting range to a target range.</div><div class="ttdef"><b>Definition</b> range.cpp:435</div></div>
 <div class="ttc" id="anamespacehmap_html_a3a1a5f34b1ba7240c1c81d5384822094"><div class="ttname"><a href="#a3a1a5f34b1ba7240c1c81d5384822094">hmap::elevation_from_contours</a></div><div class="ttdeci">Array elevation_from_contours(glm::ivec2 shape, const std::vector&lt; Path &gt; &amp;contours, const std::vector&lt; float &gt; &amp;elevations, const Array *p_probability=nullptr, float randomness=1.f, std::uint32_t seed=0, float peak_ratio=0.5f, float outside_ratio=1.f, bool smoothstep=false, const UvRect &amp;uv_rect=UvRect::unit())</div><div class="ttdoc">Synthesize a heightmap from sparse closed iso-contours with known elevations using stochastic front p...</div><div class="ttdef"><b>Definition</b> elevation_from_contours.cpp:872</div></div>
 <div class="ttc" id="anamespacehmap_html_abef0b5d25be030d22fd7159faafecac5"><div class="ttname"><a href="#abef0b5d25be030d22fd7159faafecac5">hmap::interpolate_values_from_array</a></div><div class="ttdeci">std::vector&lt; float &gt; interpolate_values_from_array(const Cloud &amp;cloud, const Array &amp;array, const BBox2D &amp;bbox)</div><div class="ttdoc">Interpolate values from an array at the points&#39; (x, y) locations.</div><div class="ttdef"><b>Definition</b> cloud_functions.cpp:98</div></div>
 <div class="ttc" id="anamespacehmap_html_ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9"><div class="ttname"><a href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9">hmap::TERRAIN</a></div><div class="ttdeci">@ TERRAIN</div><div class="ttdef"><b>Definition</b> colormaps.hpp:93</div></div>
@@ -5491,7 +5641,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
 <div class="ttc" id="aclasshmap_1_1Path_html_aeb2890d2ffbbf4291baf255c621095de"><div class="ttname"><a href="classhmap_1_1Path.html#aeb2890d2ffbbf4291baf255c621095de">hmap::Path::set_closed</a></div><div class="ttdeci">void set_closed(bool new_value)</div><div class="ttdoc">Set whether the path is closed.</div><div class="ttdef"><b>Definition</b> path.cpp:521</div></div>
-<div class="ttc" id="anamespacehmap_html_a2badbebec49b12d0d721970a18eb420d"><div class="ttname"><a href="#a2badbebec49b12d0d721970a18eb420d">hmap::clamp_min</a></div><div class="ttdeci">void clamp_min(Array &amp;array, float vmin)</div><div class="ttdoc">Clamp array values lower than a given bound.</div><div class="ttdef"><b>Definition</b> range.cpp:155</div></div>
+<div class="ttc" id="anamespacehmap_html_a2badbebec49b12d0d721970a18eb420d"><div class="ttname"><a href="#a2badbebec49b12d0d721970a18eb420d">hmap::clamp_min</a></div><div class="ttdeci">void clamp_min(Array &amp;array, float vmin)</div><div class="ttdoc">Clamp array values lower than a given bound.</div><div class="ttdef"><b>Definition</b> range.cpp:156</div></div>
 <div class="ttc" id="anamespacehmap_html_aaa31d3f4691447f824bf7ca1e88897a2a4a4ff914bd69d6b43e40b58f08627a3e"><div class="ttname"><a href="#aaa31d3f4691447f824bf7ca1e88897a2a4a4ff914bd69d6b43e40b58f08627a3e">hmap::ABOVE</a></div><div class="ttdeci">@ ABOVE</div><div class="ttdoc">penalize only heights below the target (target acts as a floor)</div><div class="ttdef"><b>Definition</b> authoring.hpp:34</div></div>
 <div class="ttc" id="anamespacehmap_html_aaa31d3f4691447f824bf7ca1e88897a2a7e9c666cdfeb7b317902253fda25e978"><div class="ttname"><a href="#aaa31d3f4691447f824bf7ca1e88897a2a7e9c666cdfeb7b317902253fda25e978">hmap::BELOW</a></div><div class="ttdeci">@ BELOW</div><div class="ttdef"><b>Definition</b> authoring.hpp:35</div></div>
 <div class="ttc" id="anamespacehmap_html_aaa31d3f4691447f824bf7ca1e88897a2aa5529116b7eb6406ffb42de58ae3314d"><div class="ttname"><a href="#aaa31d3f4691447f824bf7ca1e88897a2aa5529116b7eb6406ffb42de58ae3314d">hmap::MATCH</a></div><div class="ttdeci">@ MATCH</div><div class="ttdoc">penalize any deviation from the target height</div><div class="ttdef"><b>Definition</b> authoring.hpp:33</div></div>
@@ -7178,7 +7328,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">  zt_grad.to_png(<span class="stringliteral">&quot;ex_make_periodic_stitching_grad.png&quot;</span>, <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369afd0b9cd53cbae62c25ef686ba527d143">hmap::Cmap::INFERNO</a>);</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacehmap_html_a0cfa879188da80b9e5bf16e8c325c9ba"><div class="ttname"><a href="#a0cfa879188da80b9e5bf16e8c325c9ba">hmap::make_periodic_stitching</a></div><div class="ttdeci">Array make_periodic_stitching(const Array &amp;array, float overlap)</div><div class="ttdoc">Creates a periodic array in both directions using a stitching operation that minimizes errors at the ...</div><div class="ttdef"><b>Definition</b> boundary.cpp:298</div></div>
-<div class="ttc" id="anamespacehmap_html_a5f58c4149344b401d82f0be3c3807156"><div class="ttname"><a href="#a5f58c4149344b401d82f0be3c3807156">hmap::gradient_norm</a></div><div class="ttdeci">Array gradient_norm(const Array &amp;array, Array *p_dx=nullptr, Array *p_dy=nullptr)</div><div class="ttdoc">Compute the gradient norm of a 2D array.</div><div class="ttdef"><b>Definition</b> gradient.cpp:131</div></div>
+<div class="ttc" id="anamespacehmap_html_a5f58c4149344b401d82f0be3c3807156"><div class="ttname"><a href="#a5f58c4149344b401d82f0be3c3807156">hmap::gradient_norm</a></div><div class="ttdeci">Array gradient_norm(const Array &amp;array, Array *p_dx=nullptr, Array *p_dy=nullptr)</div><div class="ttdoc">Compute the gradient norm of a 2D array.</div><div class="ttdef"><b>Definition</b> gradient.cpp:145</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_make_periodic_stitching0.png" alt=""/>
 </div>
@@ -11855,7 +12005,7 @@ additional_depth)</span>.</li>
 <div class="line">                          <span class="keyword">true</span>);</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacehmap_1_1log_html_a2b618829e9c711302f726a3ec3f4ff49"><div class="ttname"><a href="namespacehmap_1_1log.html#a2b618829e9c711302f726a3ec3f4ff49">hmap::log::warn</a></div><div class="ttdeci">void warn(Args &amp;&amp;...args)</div><div class="ttdef"><b>Definition</b> logger.hpp:48</div></div>
-<div class="ttc" id="anamespacehmap_html_a618fb6d396a832c3dd1f053bfd27eed4"><div class="ttname"><a href="#a618fb6d396a832c3dd1f053bfd27eed4">hmap::gradient_talus</a></div><div class="ttdeci">Array gradient_talus(const Array &amp;array)</div><div class="ttdoc">Compute the gradient talus slope of a 2D array.</div><div class="ttdef"><b>Definition</b> gradient.cpp:257</div></div>
+<div class="ttc" id="anamespacehmap_html_a618fb6d396a832c3dd1f053bfd27eed4"><div class="ttname"><a href="#a618fb6d396a832c3dd1f053bfd27eed4">hmap::gradient_talus</a></div><div class="ttdeci">Array gradient_talus(const Array &amp;array)</div><div class="ttdoc">Compute the gradient talus slope of a 2D array.</div><div class="ttdef"><b>Definition</b> gradient.cpp:277</div></div>
 <div class="ttc" id="anamespacehmap_html_ac4f3c8b3d5f766b15c0ac64359fdc219"><div class="ttname"><a href="#ac4f3c8b3d5f766b15c0ac64359fdc219">hmap::hydraulic_algebric</a></div><div class="ttdeci">void hydraulic_algebric(Array &amp;z, Array *p_mask, float talus_ref, int ir, Array *p_bedrock=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float c_erosion=0.05f, float c_deposition=0.05f, int iterations=1)</div><div class="ttdoc">Apply an algerbic formula based on the local gradient to perform erosion/deposition.</div><div class="ttdef"><b>Definition</b> hydraulic_algebric.cpp:74</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_hydraulic_algebric.png" alt=""/>
@@ -20386,7 +20536,7 @@ The y-axis is flipped so that higher indices appear lower in the text output. </
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9">hmap::Cmap::TERRAIN</a>,</div>
 <div class="line">                          <span class="keyword">true</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a30b11da38799224ac6d138dce87278b9"><div class="ttname"><a href="#a30b11da38799224ac6d138dce87278b9">hmap::threshold</a></div><div class="ttdeci">Array threshold(const Array &amp;array, float x0, float x1)</div><div class="ttdoc">Linear threshold.</div><div class="ttdef"><b>Definition</b> math.cpp:696</div></div>
+<div class="ttc" id="anamespacehmap_html_a30b11da38799224ac6d138dce87278b9"><div class="ttname"><a href="#a30b11da38799224ac6d138dce87278b9">hmap::threshold</a></div><div class="ttdeci">Array threshold(const Array &amp;array, float x0, float x1)</div><div class="ttdoc">Linear threshold.</div><div class="ttdef"><b>Definition</b> math.cpp:702</div></div>
 <div class="ttc" id="anamespacehmap_html_ab79b21593238cc836f4dd32fecf63a58"><div class="ttname"><a href="#ab79b21593238cc836f4dd32fecf63a58">hmap::reverse_above_theshold</a></div><div class="ttdeci">void reverse_above_theshold(Array &amp;array, const Array &amp;threshold, float scaling=1.f, float transition_extent=0.f)</div><div class="ttdoc">Applies a smooth reversal of values above a given threshold.</div><div class="ttdef"><b>Definition</b> filters.cpp:785</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_reverse_above_theshold.png" alt=""/>
@@ -26172,7 +26322,7 @@ template&lt;typename Fn&gt; </div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacehmap_html_a4a5c1d584459e9b41f1dbeefc5802754"><div class="ttname"><a href="#a4a5c1d584459e9b41f1dbeefc5802754">hmap::squiggle</a></div><div class="ttdeci">Path squiggle(const Path &amp;path, int iterations=4, std::uint32_t seed=0, float height_ratio=0.5f, int orientation=0, const Array *p_weights=nullptr, const Array *p_mask=nullptr, const BBox2D &amp;bbox=BBox2D{})</div><div class="ttdoc">Generates a continuous, non-self-intersecting squiggle curve by applying the squiggle recursive trian...</div><div class="ttdef"><b>Definition</b> path_squiggle.cpp:182</div></div>
 <div class="ttc" id="anamespacehmap_html_a59a5368bfb13a6fc42c9b335cb6c1e0e"><div class="ttname"><a href="#a59a5368bfb13a6fc42c9b335cb6c1e0e">hmap::squiggle_branches</a></div><div class="ttdeci">std::vector&lt; Path &gt; squiggle_branches(const Path &amp;path, int iterations=4, std::uint32_t seed=0, float branch_probability=0.3f, int max_branches=8, float height_ratio=0.5f, int orientation=0, const Array *p_weights=nullptr, const Array *p_mask=nullptr, const BBox2D &amp;bbox=BBox2D{})</div><div class="ttdoc">Generates squiggle paths with secondary tributary branches along each edge.</div><div class="ttdef"><b>Definition</b> path_squiggle.cpp:296</div></div>
-<div class="ttc" id="anamespacehmap_html_aa52f3e1fcb1cad464a512c09a0c8eb54"><div class="ttname"><a href="#aa52f3e1fcb1cad464a512c09a0c8eb54">hmap::maximum</a></div><div class="ttdeci">Array maximum(const Array &amp;array1, const Array &amp;array2)</div><div class="ttdoc">Return the element-wise maximum of two arrays.</div><div class="ttdef"><b>Definition</b> range.cpp:297</div></div>
+<div class="ttc" id="anamespacehmap_html_aa52f3e1fcb1cad464a512c09a0c8eb54"><div class="ttname"><a href="#aa52f3e1fcb1cad464a512c09a0c8eb54">hmap::maximum</a></div><div class="ttdeci">Array maximum(const Array &amp;array1, const Array &amp;array2)</div><div class="ttdoc">Return the element-wise maximum of two arrays.</div><div class="ttdef"><b>Definition</b> range.cpp:298</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_path_squiggle.png" alt=""/>
 </div>
@@ -28119,10 +28269,10 @@ h}{\partial y}
 <div class="line">                          <span class="keyword">false</span>,</div>
 <div class="line">                          <span class="keyword">true</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a184b9eed77a8732a8631f8dd73d75a44"><div class="ttname"><a href="#a184b9eed77a8732a8631f8dd73d75a44">hmap::talus_jump_mask</a></div><div class="ttdeci">Array talus_jump_mask(const Array &amp;z, float threshold, float sigma)</div><div class="ttdef"><b>Definition</b> gradient.cpp:305</div></div>
-<div class="ttc" id="anamespacehmap_html_a5d7bb7244ff862834560b9145866e1b2"><div class="ttname"><a href="#a5d7bb7244ff862834560b9145866e1b2">hmap::gradient_angle_circular_smoothing</a></div><div class="ttdeci">Array gradient_angle_circular_smoothing(const Array &amp;array, int ir, bool downward=false)</div><div class="ttdoc">Computes a smoothed gradient angle (aspect) field with circular unwrapping.</div><div class="ttdef"><b>Definition</b> gradient.cpp:96</div></div>
+<div class="ttc" id="anamespacehmap_html_a184b9eed77a8732a8631f8dd73d75a44"><div class="ttname"><a href="#a184b9eed77a8732a8631f8dd73d75a44">hmap::talus_jump_mask</a></div><div class="ttdeci">Array talus_jump_mask(const Array &amp;z, float threshold, float sigma)</div><div class="ttdef"><b>Definition</b> gradient.cpp:341</div></div>
+<div class="ttc" id="anamespacehmap_html_a5d7bb7244ff862834560b9145866e1b2"><div class="ttname"><a href="#a5d7bb7244ff862834560b9145866e1b2">hmap::gradient_angle_circular_smoothing</a></div><div class="ttdeci">Array gradient_angle_circular_smoothing(const Array &amp;array, int ir, bool downward=false)</div><div class="ttdoc">Computes a smoothed gradient angle (aspect) field with circular unwrapping.</div><div class="ttdef"><b>Definition</b> gradient.cpp:110</div></div>
 <div class="ttc" id="anamespacehmap_html_aa2de65aa233324cf294faf2421ccec2a"><div class="ttname"><a href="#aa2de65aa233324cf294faf2421ccec2a">hmap::smooth_cpulse_edge_removing</a></div><div class="ttdeci">void smooth_cpulse_edge_removing(Array &amp;array, float talus, float talus_width, int ir)</div><div class="ttdoc">Smooths an array while attenuating edges using a gradient-based pulse.</div><div class="ttdef"><b>Definition</b> filters.cpp:1052</div></div>
-<div class="ttc" id="anamespacehmap_html_ae23a30f7964baacd6d0457c288fd3598"><div class="ttname"><a href="#ae23a30f7964baacd6d0457c288fd3598">hmap::gradient_angle</a></div><div class="ttdeci">Array gradient_angle(const Array &amp;array, bool downward=false)</div><div class="ttdoc">Compute the polar angle of the gradient of a 2D array.</div><div class="ttdef"><b>Definition</b> gradient.cpp:73</div></div>
+<div class="ttc" id="anamespacehmap_html_ae23a30f7964baacd6d0457c288fd3598"><div class="ttname"><a href="#ae23a30f7964baacd6d0457c288fd3598">hmap::gradient_angle</a></div><div class="ttdeci">Array gradient_angle(const Array &amp;array, bool downward=false)</div><div class="ttdoc">Compute the polar angle of the gradient of a 2D array.</div><div class="ttdef"><b>Definition</b> gradient.cpp:87</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_gradient_angle.png" alt=""/>
 </div>
@@ -28268,10 +28418,10 @@ h}{\partial y}
 <div class="line">                          {dz, dz_p, dz_c, dz_s, dz_f},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a0741a9943ed0e5c50042ef82d4d55492">hmap::Cmap::VIRIDIS</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a522e28e6f997165bb492aa68327556d9"><div class="ttname"><a href="#a522e28e6f997165bb492aa68327556d9">hmap::gradient_norm_scharr</a></div><div class="ttdeci">Array gradient_norm_scharr(const Array &amp;array, Array *p_dx=nullptr, Array *p_dy=nullptr)</div><div class="ttdoc">Compute the gradient norm of a 2D array using the Scharr filter.</div><div class="ttdef"><b>Definition</b> gradient.cpp:191</div></div>
-<div class="ttc" id="anamespacehmap_html_a8924675e7f4be784370265a4169e0b74"><div class="ttname"><a href="#a8924675e7f4be784370265a4169e0b74">hmap::gradient_norm_filtered</a></div><div class="ttdeci">Array gradient_norm_filtered(const Array &amp;array, int ir)</div><div class="ttdoc">Compute a smoothed gradient magnitude map.</div><div class="ttdef"><b>Definition</b> gradient.cpp:146</div></div>
-<div class="ttc" id="anamespacehmap_html_ab02a5e564763a35cd3baa727b825db4a"><div class="ttname"><a href="#ab02a5e564763a35cd3baa727b825db4a">hmap::gradient_norm_prewitt</a></div><div class="ttdeci">Array gradient_norm_prewitt(const Array &amp;array, Array *p_dx=nullptr, Array *p_dy=nullptr)</div><div class="ttdoc">Compute the gradient norm of a 2D array using the Prewitt filter.</div><div class="ttdef"><b>Definition</b> gradient.cpp:161</div></div>
-<div class="ttc" id="anamespacehmap_html_ad0956aa203f9962dba258a91543d2969"><div class="ttname"><a href="#ad0956aa203f9962dba258a91543d2969">hmap::gradient_norm_sobel</a></div><div class="ttdeci">Array gradient_norm_sobel(const Array &amp;array, Array *p_dx=nullptr, Array *p_dy=nullptr)</div><div class="ttdoc">Compute the gradient norm of a 2D array using the Sobel filter.</div><div class="ttdef"><b>Definition</b> gradient.cpp:176</div></div>
+<div class="ttc" id="anamespacehmap_html_a522e28e6f997165bb492aa68327556d9"><div class="ttname"><a href="#a522e28e6f997165bb492aa68327556d9">hmap::gradient_norm_scharr</a></div><div class="ttdeci">Array gradient_norm_scharr(const Array &amp;array, Array *p_dx=nullptr, Array *p_dy=nullptr)</div><div class="ttdoc">Compute the gradient norm of a 2D array using the Scharr filter.</div><div class="ttdef"><b>Definition</b> gradient.cpp:205</div></div>
+<div class="ttc" id="anamespacehmap_html_a8924675e7f4be784370265a4169e0b74"><div class="ttname"><a href="#a8924675e7f4be784370265a4169e0b74">hmap::gradient_norm_filtered</a></div><div class="ttdeci">Array gradient_norm_filtered(const Array &amp;array, int ir)</div><div class="ttdoc">Compute a smoothed gradient magnitude map.</div><div class="ttdef"><b>Definition</b> gradient.cpp:160</div></div>
+<div class="ttc" id="anamespacehmap_html_ab02a5e564763a35cd3baa727b825db4a"><div class="ttname"><a href="#ab02a5e564763a35cd3baa727b825db4a">hmap::gradient_norm_prewitt</a></div><div class="ttdeci">Array gradient_norm_prewitt(const Array &amp;array, Array *p_dx=nullptr, Array *p_dy=nullptr)</div><div class="ttdoc">Compute the gradient norm of a 2D array using the Prewitt filter.</div><div class="ttdef"><b>Definition</b> gradient.cpp:175</div></div>
+<div class="ttc" id="anamespacehmap_html_ad0956aa203f9962dba258a91543d2969"><div class="ttname"><a href="#ad0956aa203f9962dba258a91543d2969">hmap::gradient_norm_sobel</a></div><div class="ttdeci">Array gradient_norm_sobel(const Array &amp;array, Array *p_dx=nullptr, Array *p_dy=nullptr)</div><div class="ttdoc">Compute the gradient norm of a 2D array using the Sobel filter.</div><div class="ttdef"><b>Definition</b> gradient.cpp:190</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_gradient_norm.png" alt=""/>
 </div>
@@ -28705,7 +28855,7 @@ h}{\partial y}
 <div class="line">                          <span class="keyword">true</span>);</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacehmap_1_1gpu_html_a64d64a2cdc264ab75ace5be6f4bc8972"><div class="ttname"><a href="namespacehmap_1_1gpu.html#a64d64a2cdc264ab75ace5be6f4bc8972">hmap::gpu::laplacian_fract</a></div><div class="ttdeci">Array laplacian_fract(const Array &amp;array, float s, int ir)</div><div class="ttdoc">Compute the fractional Laplacian of an array.</div><div class="ttdef"><b>Definition</b> gradient_gpu.cpp:54</div></div>
-<div class="ttc" id="anamespacehmap_html_a893bb80f635c4711c075e078cde18cf5"><div class="ttname"><a href="#a893bb80f635c4711c075e078cde18cf5">hmap::laplacian</a></div><div class="ttdeci">Array laplacian(const Array &amp;array)</div><div class="ttdoc">Compute the Laplacian of a 2D array.</div><div class="ttdef"><b>Definition</b> gradient.cpp:290</div></div>
+<div class="ttc" id="anamespacehmap_html_a893bb80f635c4711c075e078cde18cf5"><div class="ttname"><a href="#a893bb80f635c4711c075e078cde18cf5">hmap::laplacian</a></div><div class="ttdeci">Array laplacian(const Array &amp;array)</div><div class="ttdoc">Compute the Laplacian of a 2D array.</div><div class="ttdef"><b>Definition</b> gradient.cpp:326</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_laplacian.png" alt=""/>
 </div>
@@ -29921,7 +30071,7 @@ Transport for Terrain Erosion Simulation" (N. McDonald, G. Cordonnier), <a href=
 <div class="line">  facc_dinf_log.to_png(<span class="stringliteral">&quot;ex_flow_accumulation_stochastic3.png&quot;</span>, <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a320107cf3138d908a78d3c6d97705717">hmap::Cmap::HOT</a>);</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacehmap_1_1gpu_html_ae164e4dd12c68718bb1cc85ee2b2aad1"><div class="ttname"><a href="namespacehmap_1_1gpu.html#ae164e4dd12c68718bb1cc85ee2b2aad1">hmap::gpu::flow_accumulation_stochastic</a></div><div class="ttdeci">Array flow_accumulation_stochastic(const Array &amp;z, int n_samples=1&lt;&lt; 19, std::uint32_t seed=0, const Array *p_source=nullptr, const Array *p_decay=nullptr)</div><div class="ttdoc">GPU (OpenCL) variant of hmap::flow_accumulation_stochastic — see the CPU declaration for the algorith...</div><div class="ttdef"><b>Definition</b> flow_accumulation_stochastic_gpu.cpp:19</div></div>
-<div class="ttc" id="anamespacehmap_html_a75475b6109023ce0ad64f6f9f7c4c525"><div class="ttname"><a href="#a75475b6109023ce0ad64f6f9f7c4c525">hmap::log10</a></div><div class="ttdeci">Array log10(const Array &amp;array)</div><div class="ttdoc">Base-10 logarithm.</div><div class="ttdef"><b>Definition</b> math.cpp:378</div></div>
+<div class="ttc" id="anamespacehmap_html_a75475b6109023ce0ad64f6f9f7c4c525"><div class="ttname"><a href="#a75475b6109023ce0ad64f6f9f7c4c525">hmap::log10</a></div><div class="ttdeci">Array log10(const Array &amp;array)</div><div class="ttdoc">Base-10 logarithm.</div><div class="ttdef"><b>Definition</b> math.cpp:384</div></div>
 <div class="ttc" id="anamespacehmap_html_aa57d9b915210c8b6f9463693b0252ee1"><div class="ttname"><a href="#aa57d9b915210c8b6f9463693b0252ee1">hmap::flow_accumulation_dinf</a></div><div class="ttdeci">Array flow_accumulation_dinf(const Array &amp;z, float talus_ref=0.1f, int iterations=0, const UvTile &amp;region={}, ICommunicator &amp;comm=SingleArrayComm::instance())</div><div class="ttdoc">Computes the flow accumulation for each cell using the Multiple Flow Direction (MFD) model.</div><div class="ttdef"><b>Definition</b> flow_accumulation_dinf.cpp:29</div></div>
 <div class="ttc" id="anamespacehmap_html_aa774e7d04ba3c90c4d76dedfd8f76245"><div class="ttname"><a href="#aa774e7d04ba3c90c4d76dedfd8f76245">hmap::flow_accumulation_stochastic</a></div><div class="ttdeci">Array flow_accumulation_stochastic(const Array &amp;z, int n_samples=1&lt;&lt; 19, std::uint32_t seed=0, const Array *p_source=nullptr, const Array *p_decay=nullptr)</div><div class="ttdoc">Computes flow accumulation using a stochastic (Monte-Carlo) transport estimator.</div><div class="ttdef"><b>Definition</b> flow_accumulation_stochastic.cpp:43</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
@@ -30021,7 +30171,7 @@ Transport for Terrain Erosion Simulation" (N. McDonald, G. Cordonnier), <a href=
 <div class="line">}</div>
 <div class="ttc" id="anamespacehmap_html_a33958e179938b34cae43dfd31dd5b476"><div class="ttname"><a href="#a33958e179938b34cae43dfd31dd5b476">hmap::flow_accumulation_dinf_perturbed</a></div><div class="ttdeci">Array flow_accumulation_dinf_perturbed(const Array &amp;z, float talus_ref, int nsamples, glm::vec2 kw, std::uint32_t seed, float amp, const Array *p_perturb_scaling=nullptr, const UvRect &amp;uv_rect=UvRect::unit(), int iterations=0, const UvTile &amp;region={}, ICommunicator &amp;comm=SingleArrayComm::instance())</div><div class="ttdoc">Computes averaged D-infinity flow accumulation with terrain perturbations.</div><div class="ttdef"><b>Definition</b> flow_accumulation_dinf.cpp:261</div></div>
 <div class="ttc" id="anamespacehmap_html_a38c0a582a98d48f73f49f12ebf1b78f9"><div class="ttname"><a href="#a38c0a582a98d48f73f49f12ebf1b78f9">hmap::cubic_pulse</a></div><div class="ttdeci">Array cubic_pulse(glm::ivec2 shape)</div><div class="ttdoc">Generates a cubic pulse kernel array.</div><div class="ttdef"><b>Definition</b> kernels.cpp:107</div></div>
-<div class="ttc" id="anamespacehmap_html_ae239201a0a4193e1ce78bdf1fce4c151"><div class="ttname"><a href="#ae239201a0a4193e1ce78bdf1fce4c151">hmap::clamp_max</a></div><div class="ttdeci">void clamp_max(Array &amp;array, float vmax)</div><div class="ttdoc">Clamp array values larger than a given bound.</div><div class="ttdef"><b>Definition</b> range.cpp:87</div></div>
+<div class="ttc" id="anamespacehmap_html_ae239201a0a4193e1ce78bdf1fce4c151"><div class="ttname"><a href="#ae239201a0a4193e1ce78bdf1fce4c151">hmap::clamp_max</a></div><div class="ttdeci">void clamp_max(Array &amp;array, float vmax)</div><div class="ttdoc">Clamp array values larger than a given bound.</div><div class="ttdef"><b>Definition</b> range.cpp:88</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_flow_accumulation_dinf0.png" alt=""/>
 </div>
@@ -35997,7 +36147,7 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <div class="line">                          {z, z1, z2, z3},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369afd0b9cd53cbae62c25ef686ba527d143">hmap::Cmap::INFERNO</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_aa99a114cc6073cf7368c927afd9b4f87"><div class="ttname"><a href="#aa99a114cc6073cf7368c927afd9b4f87">hmap::abs_smooth</a></div><div class="ttdeci">Array abs_smooth(const Array &amp;array, float mu, const Array &amp;vshift)</div><div class="ttdoc">Smooth absolute value.</div><div class="ttdef"><b>Definition</b> math.cpp:61</div></div>
+<div class="ttc" id="anamespacehmap_html_aa99a114cc6073cf7368c927afd9b4f87"><div class="ttname"><a href="#aa99a114cc6073cf7368c927afd9b4f87">hmap::abs_smooth</a></div><div class="ttdeci">Array abs_smooth(const Array &amp;array, float mu, const Array &amp;vshift)</div><div class="ttdoc">Smooth absolute value.</div><div class="ttdef"><b>Definition</b> math.cpp:62</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_abs_smooth.png" alt=""/>
 </div>
@@ -36341,7 +36491,7 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <div class="line">                          {z, zg},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a0741a9943ed0e5c50042ef82d4d55492">hmap::Cmap::VIRIDIS</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a99778512aa5779e70039e6b04e62d40c"><div class="ttname"><a href="#a99778512aa5779e70039e6b04e62d40c">hmap::gaussian_decay</a></div><div class="ttdeci">Array gaussian_decay(const Array &amp;array, float sigma)</div><div class="ttdoc">Gaussian decay.</div><div class="ttdef"><b>Definition</b> math.cpp:282</div></div>
+<div class="ttc" id="anamespacehmap_html_a99778512aa5779e70039e6b04e62d40c"><div class="ttname"><a href="#a99778512aa5779e70039e6b04e62d40c">hmap::gaussian_decay</a></div><div class="ttdeci">Array gaussian_decay(const Array &amp;array, float sigma)</div><div class="ttdoc">Gaussian decay.</div><div class="ttdef"><b>Definition</b> math.cpp:283</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_gaussian_decay.png" alt=""/>
 </div>
@@ -36760,7 +36910,7 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <div class="line"> </div>
 <div class="line">  <a class="code hl_function" href="#ac2452e568959bc21c9b7b09202e5977a">hmap::export_banner_png</a>(<span class="stringliteral">&quot;ex_sigmoid.png&quot;</span>, {z, z1}, <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369afd0b9cd53cbae62c25ef686ba527d143">hmap::Cmap::INFERNO</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a0aa2c50266e16cf5af077e4e3f77bd8f"><div class="ttname"><a href="#a0aa2c50266e16cf5af077e4e3f77bd8f">hmap::sigmoid</a></div><div class="ttdeci">Array sigmoid(const Array &amp;array, float width=1.f, float vmin=0.f, float vmax=1.f, float x0=0.f)</div><div class="ttdoc">Sigmoid function.</div><div class="ttdef"><b>Definition</b> math.cpp:450</div></div>
+<div class="ttc" id="anamespacehmap_html_a0aa2c50266e16cf5af077e4e3f77bd8f"><div class="ttname"><a href="#a0aa2c50266e16cf5af077e4e3f77bd8f">hmap::sigmoid</a></div><div class="ttdeci">Array sigmoid(const Array &amp;array, float width=1.f, float vmin=0.f, float vmax=1.f, float x0=0.f)</div><div class="ttdoc">Sigmoid function.</div><div class="ttdef"><b>Definition</b> math.cpp:456</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_sigmoid.png" alt=""/>
 </div>
@@ -36847,8 +36997,8 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <div class="line">                          {z, z3, z5},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369afd0b9cd53cbae62c25ef686ba527d143">hmap::Cmap::INFERNO</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a413648e2595721d8ba4096357dbb1f84"><div class="ttname"><a href="#a413648e2595721d8ba4096357dbb1f84">hmap::smoothstep3</a></div><div class="ttdeci">Array smoothstep3(const Array &amp;array, float vmin=0.f, float vmax=1.f)</div><div class="ttdoc">Cubic smoothstep.</div><div class="ttdef"><b>Definition</b> math.cpp:475</div></div>
-<div class="ttc" id="anamespacehmap_html_aa4468d1e57ee67ba0be8fb1ab931045a"><div class="ttname"><a href="#aa4468d1e57ee67ba0be8fb1ab931045a">hmap::smoothstep5</a></div><div class="ttdeci">Array smoothstep5(const Array &amp;array, float vmin=0.f, float vmax=1.f)</div><div class="ttdoc">Quintic smoothstep.</div><div class="ttdef"><b>Definition</b> math.cpp:523</div></div>
+<div class="ttc" id="anamespacehmap_html_a413648e2595721d8ba4096357dbb1f84"><div class="ttname"><a href="#a413648e2595721d8ba4096357dbb1f84">hmap::smoothstep3</a></div><div class="ttdeci">Array smoothstep3(const Array &amp;array, float vmin=0.f, float vmax=1.f)</div><div class="ttdoc">Cubic smoothstep.</div><div class="ttdef"><b>Definition</b> math.cpp:481</div></div>
+<div class="ttc" id="anamespacehmap_html_aa4468d1e57ee67ba0be8fb1ab931045a"><div class="ttname"><a href="#aa4468d1e57ee67ba0be8fb1ab931045a">hmap::smoothstep5</a></div><div class="ttdeci">Array smoothstep5(const Array &amp;array, float vmin=0.f, float vmax=1.f)</div><div class="ttdoc">Quintic smoothstep.</div><div class="ttdef"><b>Definition</b> math.cpp:529</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_smoothstep.png" alt=""/>
 </div>
@@ -37428,7 +37578,7 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <div class="line">                          {z, zs, zc},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a0741a9943ed0e5c50042ef82d4d55492">hmap::Cmap::VIRIDIS</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="aclasshmap_1_1Array_html_a094c220ce34e6c47576c51e533a9d93a"><div class="ttname"><a href="classhmap_1_1Array.html#a094c220ce34e6c47576c51e533a9d93a">hmap::Array::normalize</a></div><div class="ttdeci">void normalize(ICommunicator &amp;comm=SingleArrayComm::instance())</div><div class="ttdoc">Normalize array values so that the sum of all elements is equal to 1.</div><div class="ttdef"><b>Definition</b> methods.cpp:328</div></div>
+<div class="ttc" id="aclasshmap_1_1Array_html_a094c220ce34e6c47576c51e533a9d93a"><div class="ttname"><a href="classhmap_1_1Array.html#a094c220ce34e6c47576c51e533a9d93a">hmap::Array::normalize</a></div><div class="ttdeci">void normalize(ICommunicator &amp;comm=SingleArrayComm::instance())</div><div class="ttdoc">Normalize array values so that the sum of all elements is equal to 1.</div><div class="ttdef"><b>Definition</b> methods.cpp:335</div></div>
 <div class="ttc" id="anamespacehmap_html_a15951dcd1ef3999591c757944f894e15"><div class="ttname"><a href="#a15951dcd1ef3999591c757944f894e15">hmap::convolve2d_svd</a></div><div class="ttdeci">Array convolve2d_svd(const Array &amp;z, const Array &amp;kernel, int rank=3)</div><div class="ttdoc">Return the approximate convolution product of the array with a Singular Value Decomposition (SVD) of ...</div><div class="ttdef"><b>Definition</b> convolve2d_svd.cpp:23</div></div>
 <div class="ttc" id="anamespacehmap_html_ab9b4237b1eef6255e59cc20255757dcf"><div class="ttname"><a href="#ab9b4237b1eef6255e59cc20255757dcf">hmap::disk</a></div><div class="ttdeci">Array disk(glm::ivec2 shape)</div><div class="ttdoc">Generates a disk-shaped kernel footprint.</div><div class="ttdef"><b>Definition</b> kernels.cpp:245</div></div>
 <div class="ttc" id="anamespacehmap_html_acf8376b5e40b4373986c9a6b41c02429"><div class="ttname"><a href="#acf8376b5e40b4373986c9a6b41c02429">hmap::convolve2d</a></div><div class="ttdeci">Array convolve2d(const Array &amp;array, const Array &amp;kernel)</div><div class="ttdoc">Return the convolution product of the array with a given 2D kernel.</div><div class="ttdef"><b>Definition</b> convolve.cpp:68</div></div>
@@ -39168,9 +39318,9 @@ f_1 f_2}}{1 + \alpha} \]
 <div class="line">                          {mask, z, contour, <a class="code hl_function" href="#a339d883dc34fc818dd25077c5daab953">is_non_zero</a>(contour), z * contour},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced">hmap::Cmap::JET</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="aclasshmap_1_1Array_html_aead9df3c2a79ee8bc479b04ca314743e"><div class="ttname"><a href="classhmap_1_1Array.html#aead9df3c2a79ee8bc479b04ca314743e">hmap::Array::resample_to_shape_nearest</a></div><div class="ttdeci">Array resample_to_shape_nearest(glm::ivec2 new_shape) const</div><div class="ttdoc">Return a resampled array of shape new_shape using nearest neighbor interpolation.</div><div class="ttdef"><b>Definition</b> methods.cpp:490</div></div>
+<div class="ttc" id="aclasshmap_1_1Array_html_aead9df3c2a79ee8bc479b04ca314743e"><div class="ttname"><a href="classhmap_1_1Array.html#aead9df3c2a79ee8bc479b04ca314743e">hmap::Array::resample_to_shape_nearest</a></div><div class="ttdeci">Array resample_to_shape_nearest(glm::ivec2 new_shape) const</div><div class="ttdoc">Return a resampled array of shape new_shape using nearest neighbor interpolation.</div><div class="ttdef"><b>Definition</b> methods.cpp:497</div></div>
 <div class="ttc" id="anamespacehmap_html_a2420e66a1e851eff3503d805004495b3"><div class="ttname"><a href="#a2420e66a1e851eff3503d805004495b3">hmap::contour_smoothing</a></div><div class="ttdeci">Array contour_smoothing(const Array &amp;array, int ir, float transition_ratio=0.1f)</div><div class="ttdoc">Smooth contour boundaries of segmented regions.</div><div class="ttdef"><b>Definition</b> morphology.cpp:78</div></div>
-<div class="ttc" id="anamespacehmap_html_a339d883dc34fc818dd25077c5daab953"><div class="ttname"><a href="#a339d883dc34fc818dd25077c5daab953">hmap::is_non_zero</a></div><div class="ttdeci">Array is_non_zero(const Array &amp;array)</div><div class="ttdoc">Binary mask of non-zero elements.</div><div class="ttdef"><b>Definition</b> math.cpp:322</div></div>
+<div class="ttc" id="anamespacehmap_html_a339d883dc34fc818dd25077c5daab953"><div class="ttname"><a href="#a339d883dc34fc818dd25077c5daab953">hmap::is_non_zero</a></div><div class="ttdeci">Array is_non_zero(const Array &amp;array)</div><div class="ttdoc">Binary mask of non-zero elements.</div><div class="ttdef"><b>Definition</b> math.cpp:324</div></div>
 <div class="ttc" id="anamespacehmap_html_a4799d3f029d45240a5b40b4853583a58"><div class="ttname"><a href="#a4799d3f029d45240a5b40b4853583a58">hmap::make_binary</a></div><div class="ttdeci">void make_binary(Array &amp;array, float threshold=0.f)</div><div class="ttdoc">Convert array values to binary using a threshold.</div><div class="ttdef"><b>Definition</b> filters.cpp:538</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_contour_smoothing.png" alt=""/>
@@ -46908,7 +47058,7 @@ template&lt;typename Fn&gt; </div>
 <div class="line">                          {oblique, valley, wctrl},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9">hmap::Cmap::TERRAIN</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a9e903d1c88db888832bea8cbafb19246"><div class="ttname"><a href="#a9e903d1c88db888832bea8cbafb19246">hmap::maximum_smooth</a></div><div class="ttdeci">Array maximum_smooth(const Array &amp;array1, const Array &amp;array2, float k=0.2)</div><div class="ttdoc">Return the polynomial cubic smooth element-wise maximum of two arrays.</div><div class="ttdef"><b>Definition</b> range.cpp:323</div></div>
+<div class="ttc" id="anamespacehmap_html_a9e903d1c88db888832bea8cbafb19246"><div class="ttname"><a href="#a9e903d1c88db888832bea8cbafb19246">hmap::maximum_smooth</a></div><div class="ttdeci">Array maximum_smooth(const Array &amp;array1, const Array &amp;array2, float k=0.2)</div><div class="ttdoc">Return the polynomial cubic smooth element-wise maximum of two arrays.</div><div class="ttdef"><b>Definition</b> range.cpp:324</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_slope.png" alt=""/>
 </div>
@@ -49603,7 +49753,7 @@ off" values that fall below the threshold, which can be useful for filtering out
 <div class="line"> </div>
 <div class="line">  <a class="code hl_function" href="#ac2452e568959bc21c9b7b09202e5977a">hmap::export_banner_png</a>(<span class="stringliteral">&quot;ex_chop.png&quot;</span>, {z, z1}, <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a0741a9943ed0e5c50042ef82d4d55492">hmap::Cmap::VIRIDIS</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_abc5d54d0d76a86f083db977837c28d69"><div class="ttname"><a href="#abc5d54d0d76a86f083db977837c28d69">hmap::chop</a></div><div class="ttdeci">void chop(Array &amp;array, float vmin)</div><div class="ttdoc">Set to zero any value lower than vmin.</div><div class="ttdef"><b>Definition</b> range.cpp:17</div></div>
+<div class="ttc" id="anamespacehmap_html_abc5d54d0d76a86f083db977837c28d69"><div class="ttname"><a href="#abc5d54d0d76a86f083db977837c28d69">hmap::chop</a></div><div class="ttdeci">void chop(Array &amp;array, float vmin)</div><div class="ttdoc">Set to zero any value lower than vmin.</div><div class="ttdef"><b>Definition</b> range.cpp:18</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_chop.png" alt=""/>
 </div>
@@ -49656,7 +49806,7 @@ off" values that fall below the threshold, which can be useful for filtering out
 <div class="line">                          {z, z1},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a0741a9943ed0e5c50042ef82d4d55492">hmap::Cmap::VIRIDIS</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a0583ee2dca09a21193cb1e1830ce90bf"><div class="ttname"><a href="#a0583ee2dca09a21193cb1e1830ce90bf">hmap::chop_max_smooth</a></div><div class="ttdeci">void chop_max_smooth(Array &amp;array, float vmax)</div><div class="ttdoc">Set to zero any value lower than vmax and apply a linear decrease slope between vmax / 2 and vmax.</div><div class="ttdef"><b>Definition</b> range.cpp:29</div></div>
+<div class="ttc" id="anamespacehmap_html_a0583ee2dca09a21193cb1e1830ce90bf"><div class="ttname"><a href="#a0583ee2dca09a21193cb1e1830ce90bf">hmap::chop_max_smooth</a></div><div class="ttdeci">void chop_max_smooth(Array &amp;array, float vmax)</div><div class="ttdoc">Set to zero any value lower than vmax and apply a linear decrease slope between vmax / 2 and vmax.</div><div class="ttdef"><b>Definition</b> range.cpp:30</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_chop_max_smooth.png" alt=""/>
 </div>
@@ -49726,11 +49876,11 @@ off" values that fall below the threshold, which can be useful for filtering out
 <div class="line">                          {z1, z2, z3, z4, z5},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a0741a9943ed0e5c50042ef82d4d55492">hmap::Cmap::VIRIDIS</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a374c6a8ff3d27e854a254139435c5d8d"><div class="ttname"><a href="#a374c6a8ff3d27e854a254139435c5d8d">hmap::clamp_min_smooth</a></div><div class="ttdeci">void clamp_min_smooth(Array &amp;array, float vmin, float k=0.2f)</div><div class="ttdoc">Clamp array values lower than a given bound with a smooth transition.</div><div class="ttdef"><b>Definition</b> range.cpp:180</div></div>
-<div class="ttc" id="anamespacehmap_html_a55574a9d91e2e7e20de954956402ba1b"><div class="ttname"><a href="#a55574a9d91e2e7e20de954956402ba1b">hmap::clamp_smooth</a></div><div class="ttdeci">void clamp_smooth(Array &amp;array, float vmin, float vmax, float k=0.2f)</div><div class="ttdoc">Clamp array values within a given interval with a smooth transition.</div><div class="ttdef"><b>Definition</b> range.cpp:269</div></div>
-<div class="ttc" id="anamespacehmap_html_a936453b67a394c5da8b48473540c9459"><div class="ttname"><a href="#a936453b67a394c5da8b48473540c9459">hmap::clamp_max_smooth</a></div><div class="ttdeci">void clamp_max_smooth(Array &amp;array, float vmax, float k=0.2f)</div><div class="ttdoc">Clamp array values larger than a given bound with a smooth transition.</div><div class="ttdef"><b>Definition</b> range.cpp:112</div></div>
-<div class="ttc" id="anamespacehmap_html_ae6dfd87b0368629657c3138dbf24cbc4"><div class="ttname"><a href="#ae6dfd87b0368629657c3138dbf24cbc4">hmap::clamp</a></div><div class="ttdeci">void clamp(Array &amp;array, float vmin=0.f, float vmax=1.f)</div><div class="ttdoc">Clamp array elements to a target range.</div><div class="ttdef"><b>Definition</b> range.cpp:48</div></div>
-<div class="ttc" id="anamespacehmap_html_afce073164534837e7f3dbf9897d331da"><div class="ttname"><a href="#afce073164534837e7f3dbf9897d331da">hmap::clamp_oblique_plane</a></div><div class="ttdeci">void clamp_oblique_plane(Array &amp;array, float vmax, float angle, float slope, bool use_max_operator=true, float k=0.f, glm::vec2 center={0.5f, 0.5f}, const BBox2D &amp;bbox=BBox2D::unit())</div><div class="ttdoc">Clamps an array against an oblique plane.</div><div class="ttdef"><b>Definition</b> range.cpp:230</div></div>
+<div class="ttc" id="anamespacehmap_html_a374c6a8ff3d27e854a254139435c5d8d"><div class="ttname"><a href="#a374c6a8ff3d27e854a254139435c5d8d">hmap::clamp_min_smooth</a></div><div class="ttdeci">void clamp_min_smooth(Array &amp;array, float vmin, float k=0.2f)</div><div class="ttdoc">Clamp array values lower than a given bound with a smooth transition.</div><div class="ttdef"><b>Definition</b> range.cpp:181</div></div>
+<div class="ttc" id="anamespacehmap_html_a55574a9d91e2e7e20de954956402ba1b"><div class="ttname"><a href="#a55574a9d91e2e7e20de954956402ba1b">hmap::clamp_smooth</a></div><div class="ttdeci">void clamp_smooth(Array &amp;array, float vmin, float vmax, float k=0.2f)</div><div class="ttdoc">Clamp array values within a given interval with a smooth transition.</div><div class="ttdef"><b>Definition</b> range.cpp:270</div></div>
+<div class="ttc" id="anamespacehmap_html_a936453b67a394c5da8b48473540c9459"><div class="ttname"><a href="#a936453b67a394c5da8b48473540c9459">hmap::clamp_max_smooth</a></div><div class="ttdeci">void clamp_max_smooth(Array &amp;array, float vmax, float k=0.2f)</div><div class="ttdoc">Clamp array values larger than a given bound with a smooth transition.</div><div class="ttdef"><b>Definition</b> range.cpp:113</div></div>
+<div class="ttc" id="anamespacehmap_html_ae6dfd87b0368629657c3138dbf24cbc4"><div class="ttname"><a href="#ae6dfd87b0368629657c3138dbf24cbc4">hmap::clamp</a></div><div class="ttdeci">void clamp(Array &amp;array, float vmin=0.f, float vmax=1.f)</div><div class="ttdoc">Clamp array elements to a target range.</div><div class="ttdef"><b>Definition</b> range.cpp:49</div></div>
+<div class="ttc" id="anamespacehmap_html_afce073164534837e7f3dbf9897d331da"><div class="ttname"><a href="#afce073164534837e7f3dbf9897d331da">hmap::clamp_oblique_plane</a></div><div class="ttdeci">void clamp_oblique_plane(Array &amp;array, float vmax, float angle, float slope, bool use_max_operator=true, float k=0.f, glm::vec2 center={0.5f, 0.5f}, const BBox2D &amp;bbox=BBox2D::unit())</div><div class="ttdoc">Clamps an array against an oblique plane.</div><div class="ttdef"><b>Definition</b> range.cpp:231</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_clamp.png" alt=""/>
 </div>
@@ -52766,9 +52916,9 @@ off" values that fall below the threshold, which can be useful for filtering out
 <div class="line">                          {mask_m, mask_s},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a233f5593cf083495332bafd2607d154d">hmap::Cmap::GRAY</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a453090213e0cf160406d6af6c129d872"><div class="ttname"><a href="#a453090213e0cf160406d6af6c129d872">hmap::minimum_smooth</a></div><div class="ttdeci">Array minimum_smooth(const Array &amp;array1, const Array &amp;array2, float k=0.2)</div><div class="ttdoc">Return the polynomial cubic smooth element-wise minimum of two arrays.</div><div class="ttdef"><b>Definition</b> range.cpp:381</div></div>
+<div class="ttc" id="anamespacehmap_html_a453090213e0cf160406d6af6c129d872"><div class="ttname"><a href="#a453090213e0cf160406d6af6c129d872">hmap::minimum_smooth</a></div><div class="ttdeci">Array minimum_smooth(const Array &amp;array1, const Array &amp;array2, float k=0.2)</div><div class="ttdoc">Return the polynomial cubic smooth element-wise minimum of two arrays.</div><div class="ttdef"><b>Definition</b> range.cpp:382</div></div>
 <div class="ttc" id="anamespacehmap_html_ac6dcaa05c7c34302fa2560ddedbb9931"><div class="ttname"><a href="#ac6dcaa05c7c34302fa2560ddedbb9931">hmap::select_transitions</a></div><div class="ttdeci">Array select_transitions(const Array &amp;array1, const Array &amp;array2, const Array &amp;array_blend)</div><div class="ttdoc">Return an array filled with 1 at the blending transition between two arrays, and 0 elsewhere.</div><div class="ttdef"><b>Definition</b> selector.cpp:419</div></div>
-<div class="ttc" id="anamespacehmap_html_afb57b7af88ca225ff5a343d4583ab998"><div class="ttname"><a href="#afb57b7af88ca225ff5a343d4583ab998">hmap::minimum</a></div><div class="ttdeci">Array minimum(const Array &amp;array1, const Array &amp;array2)</div><div class="ttdoc">Return the element-wise minimum of two arrays.</div><div class="ttdef"><b>Definition</b> range.cpp:355</div></div>
+<div class="ttc" id="anamespacehmap_html_afb57b7af88ca225ff5a343d4583ab998"><div class="ttname"><a href="#afb57b7af88ca225ff5a343d4583ab998">hmap::minimum</a></div><div class="ttdeci">Array minimum(const Array &amp;array1, const Array &amp;array2)</div><div class="ttdoc">Return the element-wise minimum of two arrays.</div><div class="ttdef"><b>Definition</b> range.cpp:356</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_select_transitions0.png" alt=""/>
 </div>
@@ -56279,7 +56429,7 @@ factor)^2</span>: large exemplars with small <span class="tt">analysis_stride</s
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9">hmap::Cmap::TERRAIN</a>,</div>
 <div class="line">                          <span class="keyword">true</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="aclasshmap_1_1Array_html_adbd79d599e39db1836e720048c33452f"><div class="ttname"><a href="classhmap_1_1Array.html#adbd79d599e39db1836e720048c33452f">hmap::Array::resample_to_shape_bicubic</a></div><div class="ttdeci">Array resample_to_shape_bicubic(glm::ivec2 new_shape) const</div><div class="ttdoc">Return a resampled array of shape new_shape using bicubic interpolation.</div><div class="ttdef"><b>Definition</b> methods.cpp:468</div></div>
+<div class="ttc" id="aclasshmap_1_1Array_html_adbd79d599e39db1836e720048c33452f"><div class="ttname"><a href="classhmap_1_1Array.html#adbd79d599e39db1836e720048c33452f">hmap::Array::resample_to_shape_bicubic</a></div><div class="ttdeci">Array resample_to_shape_bicubic(glm::ivec2 new_shape) const</div><div class="ttdoc">Return a resampled array of shape new_shape using bicubic interpolation.</div><div class="ttdef"><b>Definition</b> methods.cpp:475</div></div>
 <div class="ttc" id="anamespacehmap_html_a580605e460b9b7573340233906b67517"><div class="ttname"><a href="#a580605e460b9b7573340233906b67517">hmap::terrain_super_resolution</a></div><div class="ttdeci">Array terrain_super_resolution(const Array &amp;array, const Array &amp;exemplar, int factor, int patch_size=16, int analysis_stride=8, int synthesis_stride=8, int sparsity=1)</div><div class="ttdoc">Synthesize a high-resolution heightmap from a low-resolution input using an exemplar-based sparse pat...</div><div class="ttdef"><b>Definition</b> terrain_super_resolution.cpp:328</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_terrain_super_resolution.png" alt=""/>
@@ -58372,6 +58522,64 @@ The resulting order is not guaranteed to be preserved. </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a407ea3b523a5280f131f66c758cd1e5c" name="a407ea3b523a5280f131f66c758cd1e5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a407ea3b523a5280f131f66c758cd1e5c">&#9670;&#160;</a></span>in_concurrent_tile_worker()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hmap::in_concurrent_tile_worker </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when the current thread is computing a tile while other threads compute the other tiles. </p>
+
+</div>
+</div>
+<a id="a74833ac005d8ffd043cb345e26e29279" name="a74833ac005d8ffd043cb345e26e29279"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74833ac005d8ffd043cb345e26e29279">&#9670;&#160;</a></span>should_parallelize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hmap::should_parallelize </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>threshold</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a598674f9bd8c10f77aba4cfdd5b8b943">DEFAULT_PARALLEL_THRESHOLD</a></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when a pass over n elements is large enough to justify multi-threading and the current thread is not already inside a concurrent tile loop. </p>
 
 </div>
 </div>
@@ -61100,6 +61308,73 @@ template&lt;typename F&gt; </div>
           <td class="paramtype">AllNoiseTypesCpuAndGpu</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
         </tr>
       </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a7a8e414a3c74cdc7f2431343d6eaf8c2" name="a7a8e414a3c74cdc7f2431343d6eaf8c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a8e414a3c74cdc7f2431343d6eaf8c2">&#9670;&#160;</a></span>TRANSFORM_BLOCK</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ptrdiff_t hmap::TRANSFORM_BLOCK = 1 &lt;&lt; 15</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adf00f4e136459ccf3f99e673a44d24e5" name="adf00f4e136459ccf3f99e673a44d24e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf00f4e136459ccf3f99e673a44d24e5">&#9670;&#160;</a></span>concurrent_tile_depth</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int hmap::concurrent_tile_depth = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel thread_local">thread_local</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a598674f9bd8c10f77aba4cfdd5b8b943" name="a598674f9bd8c10f77aba4cfdd5b8b943"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a598674f9bd8c10f77aba4cfdd5b8b943">&#9670;&#160;</a></span>DEFAULT_PARALLEL_THRESHOLD</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t hmap::DEFAULT_PARALLEL_THRESHOLD = 65536</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
