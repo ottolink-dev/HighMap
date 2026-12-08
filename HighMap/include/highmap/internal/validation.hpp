@@ -14,7 +14,7 @@
 #include <cstring>
 #include <string_view>
 
-#include "highmap/array.hpp"
+#include "highmap/array/array.hpp"
 #include "highmap/colormaps.hpp"
 #include "highmap/logger.hpp"
 #include "highmap/texture.hpp"
