@@ -9,11 +9,11 @@
 
 #include "highmap/array.hpp"
 #include "highmap/geometry/grids.hpp"
-#include "highmap/geometry/kd_tree.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/logger.hpp"
 #include "highmap/math/core.hpp"
 #include "highmap/primitives/geo.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
@@ -83,7 +83,7 @@ Array crater_field(glm::ivec2                    shape,
     return z;
   }
 
-  // --- Build KD-tree over crater centers
+  // --- Crater centers
 
   std::vector<float> x_c(n_craters);
   std::vector<float> y_c(n_craters);
@@ -95,8 +95,6 @@ Array crater_field(glm::ivec2                    shape,
     y_c[k] = centers[k].y;
     max_radius = std::max(max_radius, radii[k]);
   }
-
-  KDTree tree(x_c, y_c);
 
   const float alpha = angle / 180.f * M_PI;
   const float ap = 1.f + asym_ratio;
@@ -159,73 +157,96 @@ Array crater_field(glm::ivec2                    shape,
   std::vector<float> x, y;
   grid_xy_vector(x, y, shape, uv_rect, endpoint);
 
-  for (int j = 0; j < shape.y; j++)
-    for (int i = 0; i < shape.x; i++)
+  // Craters within max_influence_radius of a cell, applied by increasing
+  // index (same squared distance and strict comparison as the former KD-tree
+  // radius search, without a sorted list per cell). Since dx^2 + dy^2 >= dy^2,
+  // only the craters close enough to the row are tested.
+  const float radius_sq = max_influence_radius * max_influence_radius;
+
+  // rows are independent
+  const bool use_threads = !in_concurrent_tile_worker();
+
+#pragma omp parallel if (use_threads)
+  {
+    std::vector<size_t> row_craters;
+
+#pragma omp for schedule(dynamic, 4)
+    for (int j = 0; j < shape.y; j++)
     {
-      auto candidates = tree.radius_search(x[i], y[j], max_influence_radius);
+      row_craters.clear();
 
-      if (candidates.empty()) continue;
+      if (max_influence_radius > 0.f)
+        for (size_t k = 0; k < n_craters; k++)
+        {
+          const float dy = y[j] - y_c[k];
+          if (dy * dy < radius_sq) row_craters.push_back(k);
+        }
 
-      // sort by crater index to apply impacts sequentially
-      std::sort(candidates.begin(),
-                candidates.end(),
-                [](const auto &a, const auto &b) { return a.first < b.first; });
-
-      float dr = p_noise_r ? (*p_noise_r)(i, j) : 0.f;
-
-      for (const auto &[k, dist_sq] : candidates)
+      for (int i = 0; i < shape.x; i++)
       {
-        const float radius = radii[k];
-        if (radius <= 0.f) continue;
+        float dr = p_noise_r ? (*p_noise_r)(i, j) : 0.f;
 
-        float dx = x[i] - centers[k].x;
-        float dy = y[j] - centers[k].y;
-        float r = dr + std::sqrt(dist_sq) / radius;
-        r = std::max(r, 0.f);
-
-        if (r >= max_lip_scale) continue;
-
-        // update masks
-        float local_mask = 1.f;
-
-        if (r < 1.f)
+        for (const size_t k : row_craters)
         {
-          crater_mask(i, j) = 1.f;
+          const float ddx = x[i] - x_c[k];
+          const float ddy = y[j] - y_c[k];
+          const float dist_sq = ddx * ddx + ddy * ddy;
 
-          if (inner_crater_mask(i, j) < 0.f || r < inner_crater_mask(i, j))
-            inner_crater_mask(i, j) = r;
+          if (dist_sq >= radius_sq) continue;
+
+          const float radius = radii[k];
+          if (radius <= 0.f) continue;
+
+          float dx = x[i] - centers[k].x;
+          float dy = y[j] - centers[k].y;
+          float r = dr + std::sqrt(dist_sq) / radius;
+          r = std::max(r, 0.f);
+
+          if (r >= max_lip_scale) continue;
+
+          // update masks
+          float local_mask = 1.f;
+
+          if (r < 1.f)
+          {
+            crater_mask(i, j) = 1.f;
+
+            if (inner_crater_mask(i, j) < 0.f || r < inner_crater_mask(i, j))
+              inner_crater_mask(i, j) = r;
+          }
+          else
+          {
+            float rm = std::min(1.f, (r - 1.f) / lip_extent);
+            local_mask = 1.f - smoothstep3(rm);
+            crater_mask(i, j) = std::max(crater_mask(i, j), local_mask);
+          }
+
+          const float elev_scale = scale_elevation_with_radius ? radius : 1.f;
+
+          float val = helper_crater_profile(r,
+                                            dx,
+                                            dy,
+                                            alpha,
+                                            ap,
+                                            am,
+                                            inner_depth * elev_scale,
+                                            inner_exp,
+                                            lip_height * elev_scale,
+                                            lip_extent,
+                                            lip_exp,
+                                            central_peak_height * elev_scale,
+                                            central_peak_extent,
+                                            n_terraces,
+                                            terrace_extent,
+                                            terrace_exp,
+                                            terrace_persistence);
+
+          z(i, j) = lerp(z(i, j), z_ref[k], local_mask);
+          z(i, j) += local_mask * val;
         }
-        else
-        {
-          float rm = std::min(1.f, (r - 1.f) / lip_extent);
-          local_mask = 1.f - smoothstep3(rm);
-          crater_mask(i, j) = std::max(crater_mask(i, j), local_mask);
-        }
-
-        const float elev_scale = scale_elevation_with_radius ? radius : 1.f;
-
-        float val = helper_crater_profile(r,
-                                          dx,
-                                          dy,
-                                          alpha,
-                                          ap,
-                                          am,
-                                          inner_depth * elev_scale,
-                                          inner_exp,
-                                          lip_height * elev_scale,
-                                          lip_extent,
-                                          lip_exp,
-                                          central_peak_height * elev_scale,
-                                          central_peak_extent,
-                                          n_terraces,
-                                          terrace_extent,
-                                          terrace_exp,
-                                          terrace_persistence);
-
-        z(i, j) = lerp(z(i, j), z_ref[k], local_mask);
-        z(i, j) += local_mask * val;
       }
     }
+  }
 
   if (p_crater_mask) *p_crater_mask = std::move(crater_mask);
   if (p_inner_crater_mask) *p_inner_crater_mask = std::move(inner_crater_mask);

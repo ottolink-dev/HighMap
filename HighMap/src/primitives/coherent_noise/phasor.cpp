@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 Otto Link. Distributed under the terms of the GNU General
  * Public License. The full license is in the file LICENSE, distributed with
  * this software. */
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <functional>
@@ -11,6 +12,7 @@
 #include "highmap/math/core.hpp"
 #include "highmap/math/profiles.hpp"
 #include "highmap/range.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap::gpu
 {
@@ -61,6 +63,10 @@ Array phasor(PhasorProfile   phasor_profile,
   float profile_avg = 0.f;
   auto  fct = get_phasor_profile_function(phasor_profile, delta, &profile_avg);
 
+  // cells are independent
+  const bool use_threads = !in_concurrent_tile_worker();
+
+#pragma omp parallel for schedule(static) if (use_threads)
   for (int j = 0; j < shape.y; j++)
     for (int i = 0; i < shape.x; i++)
     {
@@ -102,6 +108,8 @@ Array phasor_fbm(PhasorProfile   phasor_profile,
   Array sum(shape, 0.f);
   Array amp(shape, 1.f);
 
+  const bool use_threads = !in_concurrent_tile_worker();
+
   for (int k = 0; k < octaves; k++)
   {
     Array value = phasor(phasor_profile,
@@ -118,10 +126,20 @@ Array phasor_fbm(PhasorProfile   phasor_profile,
                          p_noise_y,
                          uv_rect);
 
-    sum += value * amp;
-    amp *= (1.f - weight) + weight * minimum(value + 1.f, 2.f) * 0.5f;
+    // same operations as the array expressions, in one pass without
+    // temporaries
+#pragma omp parallel for schedule(static) if (use_threads)
+    for (int j = 0; j < shape.y; j++)
+      for (int i = 0; i < shape.x; i++)
+      {
+        float v = value(i, j);
+        sum(i, j) += v * amp(i, j);
+        amp(i, j) = amp(i, j) *
+                    ((1.f - weight) + weight * std::min(v + 1.f, 2.f) * 0.5f) *
+                    persistence;
+      }
+
     kp_global *= lacunarity;
-    amp *= persistence;
     seed++;
   }
 
