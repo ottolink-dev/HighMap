@@ -6,6 +6,7 @@
 
 #include "highmap/geometry/grids.hpp"
 #include "highmap/internal/validation.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
@@ -32,10 +33,13 @@ void fill_array_using_xy_function(Array        &array,
   Array ctrl_array = p_ctrl_param == nullptr ? Array(shape, 1.f)
                                              : *p_ctrl_param;
 
+  const bool use_threads = !in_concurrent_tile_worker();
+
   if (p_stretching) // with stretching
   {
     if ((!p_noise_x) and (!p_noise_y))
     {
+#pragma omp parallel for schedule(static) if (use_threads)
       for (int j = 0; j < shape.y; j++)
         for (int i = 0; i < shape.x; i++)
           array(i, j) = fct_xy(x[i] * (*p_stretching)(i, j),
@@ -44,6 +48,7 @@ void fill_array_using_xy_function(Array        &array,
     }
     else if (p_noise_x and (!p_noise_y))
     {
+#pragma omp parallel for schedule(static) if (use_threads)
       for (int j = 0; j < shape.y; j++)
         for (int i = 0; i < shape.x; i++)
           array(i,
@@ -53,6 +58,7 @@ void fill_array_using_xy_function(Array        &array,
     }
     else if ((!p_noise_x) and p_noise_y)
     {
+#pragma omp parallel for schedule(static) if (use_threads)
       for (int j = 0; j < shape.y; j++)
         for (int i = 0; i < shape.x; i++)
           array(i,
@@ -62,6 +68,7 @@ void fill_array_using_xy_function(Array        &array,
     }
     else if (p_noise_x and p_noise_y)
     {
+#pragma omp parallel for schedule(static) if (use_threads)
       for (int j = 0; j < shape.y; j++)
         for (int i = 0; i < shape.x; i++)
           array(i,
@@ -74,12 +81,14 @@ void fill_array_using_xy_function(Array        &array,
   {
     if ((!p_noise_x) and (!p_noise_y))
     {
+#pragma omp parallel for schedule(static) if (use_threads)
       for (int j = 0; j < shape.y; j++)
         for (int i = 0; i < shape.x; i++)
           array(i, j) = fct_xy(x[i], y[j], ctrl_array(i, j));
     }
     else if (p_noise_x and (!p_noise_y))
     {
+#pragma omp parallel for schedule(static) if (use_threads)
       for (int j = 0; j < shape.y; j++)
         for (int i = 0; i < shape.x; i++)
           array(i,
@@ -87,6 +96,7 @@ void fill_array_using_xy_function(Array        &array,
     }
     else if ((!p_noise_x) and p_noise_y)
     {
+#pragma omp parallel for schedule(static) if (use_threads)
       for (int j = 0; j < shape.y; j++)
         for (int i = 0; i < shape.x; i++)
           array(i,
@@ -94,6 +104,7 @@ void fill_array_using_xy_function(Array        &array,
     }
     else if (p_noise_x and p_noise_y)
     {
+#pragma omp parallel for schedule(static) if (use_threads)
       for (int j = 0; j < shape.y; j++)
         for (int i = 0; i < shape.x; i++)
           array(i, j) = fct_xy(x[i] + (*p_noise_x)(i, j),
