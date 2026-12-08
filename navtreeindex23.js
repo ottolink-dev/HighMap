@@ -1,5 +1,6 @@
 var NAVTREEINDEX23 =
 {
+"structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0128c4de587176f93a84e79ba0846319":[18,0,0,0,0,0,5],
 "structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0263976fe02450aa64b248927d359582":[17,0,0,0,1,0,11],
 "structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0263976fe02450aa64b248927d359582":[18,0,0,0,0,0,11],
 "structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a06dd77debc3c3a49b2a5d5a414660e3f":[17,0,0,0,1,0,6],
@@ -248,6 +249,5 @@ var NAVTREEINDEX23 =
 "test__color__match__mask_8cpp.html#a8c4eabc742bb3ce0dfcfd0012e50a1c0":[19,0,2,0,18,1],
 "test__color__match__mask_8cpp.html#a9eabcd3b52c85209d99a51d8ecff1087":[19,0,2,0,18,2],
 "test__color__match__mask_8cpp.html#a9f745d5e904c085ee758a133e16653ea":[19,0,2,0,18,3],
-"test__color__match__mask_8cpp.html#a9f74774378747f1f9030f75d555fd1b1":[19,0,2,0,18,0],
-"test__compute__mode__matrix_8cpp.html":[19,0,2,0,19]
+"test__color__match__mask_8cpp.html#a9f74774378747f1f9030f75d555fd1b1":[19,0,2,0,18,0]
 };

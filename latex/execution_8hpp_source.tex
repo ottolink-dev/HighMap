@@ -9,58 +9,263 @@
 \DoxyCodeLine{00014\ \textcolor{preprocessor}{\#pragma\ once}}
 \DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <algorithm>}}
 \DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <cstddef>}}
-\DoxyCodeLine{00017\ }
-\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{tile__worker_8hpp}{highmap/virtual\_array/tile\_worker.hpp}}"{}}}
-\DoxyCodeLine{00019\ }
-\DoxyCodeLine{00020\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
-\DoxyCodeLine{00021\ \{}
-\DoxyCodeLine{00022\ }
-\DoxyCodeLine{00023\ \textcolor{keyword}{constexpr}\ std::ptrdiff\_t\ \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\_BLOCK}}\ =\ 1\ <<\ 15;}
-\DoxyCodeLine{00024\ }
-\DoxyCodeLine{00029\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacehmap_a0280c43111ab40a6ce58eecca118a37b}{transform\_use\_threads}}(std::ptrdiff\_t\ n)}
-\DoxyCodeLine{00030\ \{}
-\DoxyCodeLine{00031\ \ \ \textcolor{keywordflow}{return}\ n\ >\ 0\ \&\&\ \mbox{\hyperlink{namespacehmap_a74833ac005d8ffd043cb345e26e29279}{should\_parallelize}}(\textcolor{keyword}{static\_cast<}std::size\_t\textcolor{keyword}{>}(n),}
-\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}std::size\_t\textcolor{keyword}{>}(2\ *\ \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\_BLOCK}}));}
-\DoxyCodeLine{00033\ \}}
-\DoxyCodeLine{00034\ }
-\DoxyCodeLine{00040\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ Fn>}
-\DoxyCodeLine{00041\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_aa0feff222919a77f449b8908aae5c174}{parallel\_for\_blocks}}(std::ptrdiff\_t\ n,\ Fn\ fn)}
-\DoxyCodeLine{00042\ \{}
-\DoxyCodeLine{00043\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ nblocks\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}((n\ +\ \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\_BLOCK}}\ -\/\ 1)\ /}
-\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\_BLOCK}});}
-\DoxyCodeLine{00045\ }
-\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#pragma\ omp\ parallel\ for\ schedule(static)\ if\ (transform\_use\_threads(n))}}
-\DoxyCodeLine{00047\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ b\ =\ 0;\ b\ <\ nblocks;\ ++b)}
-\DoxyCodeLine{00048\ \ \ \{}
-\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keyword}{const}\ std::ptrdiff\_t\ s\ =\ \textcolor{keyword}{static\_cast<}std::ptrdiff\_t\textcolor{keyword}{>}(b)\ *\ \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\_BLOCK}};}
-\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keyword}{const}\ std::ptrdiff\_t\ e\ =\ std::min(n,\ s\ +\ \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\_BLOCK}});}
-\DoxyCodeLine{00051\ \ \ \ \ fn(s,\ e);}
-\DoxyCodeLine{00052\ \ \ \}}
-\DoxyCodeLine{00053\ \}}
-\DoxyCodeLine{00054\ }
-\DoxyCodeLine{00059\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ InIt,\ \textcolor{keyword}{class}\ OutIt,\ \textcolor{keyword}{class}\ Op>}
-\DoxyCodeLine{00060\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_af03b66ea8691f18db9a618012ecb2f57}{parallel\_transform}}(InIt\ first,\ InIt\ last,\ OutIt\ d\_first,\ Op\ op)}
-\DoxyCodeLine{00061\ \{}
-\DoxyCodeLine{00062\ \ \ \textcolor{keyword}{const}\ std::ptrdiff\_t\ n\ =\ last\ -\/\ first;}
-\DoxyCodeLine{00063\ \ \ \mbox{\hyperlink{namespacehmap_aa0feff222919a77f449b8908aae5c174}{parallel\_for\_blocks}}(n,}
-\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [\&](std::ptrdiff\_t\ s,\ std::ptrdiff\_t\ e)}
-\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ std::transform(first\ +\ s,\ first\ +\ e,\ d\_first\ +\ s,\ op);\ \});}
-\DoxyCodeLine{00066\ \}}
-\DoxyCodeLine{00067\ }
-\DoxyCodeLine{00072\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ InIt1,\ \textcolor{keyword}{class}\ InIt2,\ \textcolor{keyword}{class}\ OutIt,\ \textcolor{keyword}{class}\ Op>}
-\DoxyCodeLine{00073\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_af03b66ea8691f18db9a618012ecb2f57}{parallel\_transform}}(InIt1\ first1,}
-\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ InIt1\ last1,}
-\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ InIt2\ first2,}
-\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ OutIt\ d\_first,}
-\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Op\ \ \ \ op)}
-\DoxyCodeLine{00078\ \{}
-\DoxyCodeLine{00079\ \ \ \textcolor{keyword}{const}\ std::ptrdiff\_t\ n\ =\ last1\ -\/\ first1;}
-\DoxyCodeLine{00080\ \ \ \mbox{\hyperlink{namespacehmap_aa0feff222919a77f449b8908aae5c174}{parallel\_for\_blocks}}(}
-\DoxyCodeLine{00081\ \ \ \ \ \ \ n,}
-\DoxyCodeLine{00082\ \ \ \ \ \ \ [\&](std::ptrdiff\_t\ s,\ std::ptrdiff\_t\ e)}
-\DoxyCodeLine{00083\ \ \ \ \ \ \ \{\ std::transform(first1\ +\ s,\ first1\ +\ e,\ first2\ +\ s,\ d\_first\ +\ s,\ op);\ \});}
-\DoxyCodeLine{00084\ \}}
-\DoxyCodeLine{00085\ }
-\DoxyCodeLine{00086\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{array_2array_8hpp}{highmap/array/array.hpp}}"{}}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{grids_8hpp}{highmap/geometry/grids.hpp}}"{}}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{validation_8hpp}{highmap/internal/validation.hpp}}"{}}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{tile__worker_8hpp}{highmap/virtual\_array/tile\_worker.hpp}}"{}}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
+\DoxyCodeLine{00025\ \{}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \mbox{\hyperlink{namespacehmap_ad78d0f991f4f0eee67929b00469aea39}{lerp}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&array1,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&array2,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&t);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{constexpr}\ std::ptrdiff\_t\ \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\_BLOCK}}\ =\ 1\ <<\ 15;}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacehmap_a0280c43111ab40a6ce58eecca118a37b}{transform\_use\_threads}}(std::ptrdiff\_t\ n)}
+\DoxyCodeLine{00036\ \{}
+\DoxyCodeLine{00037\ \ \ \textcolor{keywordflow}{return}\ n\ >\ 0\ \&\&\ \mbox{\hyperlink{namespacehmap_a74833ac005d8ffd043cb345e26e29279}{should\_parallelize}}(\textcolor{keyword}{static\_cast<}std::size\_t\textcolor{keyword}{>}(n),}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}std::size\_t\textcolor{keyword}{>}(2\ *\ \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\_BLOCK}}));}
+\DoxyCodeLine{00039\ \}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00046\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ Fn>}
+\DoxyCodeLine{00047\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_aa0feff222919a77f449b8908aae5c174}{parallel\_for\_blocks}}(std::ptrdiff\_t\ n,\ Fn\ fn)}
+\DoxyCodeLine{00048\ \{}
+\DoxyCodeLine{00049\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ nblocks\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}((n\ +\ \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\_BLOCK}}\ -\/\ 1)\ /}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\_BLOCK}});}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#pragma\ omp\ parallel\ for\ schedule(static)\ if\ (transform\_use\_threads(n))}}
+\DoxyCodeLine{00053\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ b\ =\ 0;\ b\ <\ nblocks;\ ++b)}
+\DoxyCodeLine{00054\ \ \ \{}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{const}\ std::ptrdiff\_t\ s\ =\ \textcolor{keyword}{static\_cast<}std::ptrdiff\_t\textcolor{keyword}{>}(b)\ *\ \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\_BLOCK}};}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{const}\ std::ptrdiff\_t\ e\ =\ std::min(n,\ s\ +\ \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7f2431343d6eaf8c2}{TRANSFORM\_BLOCK}});}
+\DoxyCodeLine{00057\ \ \ \ \ fn(s,\ e);}
+\DoxyCodeLine{00058\ \ \ \}}
+\DoxyCodeLine{00059\ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00065\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ InIt,\ \textcolor{keyword}{class}\ OutIt,\ \textcolor{keyword}{class}\ Op>}
+\DoxyCodeLine{00066\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_af03b66ea8691f18db9a618012ecb2f57}{parallel\_transform}}(InIt\ first,\ InIt\ last,\ OutIt\ d\_first,\ Op\ op)}
+\DoxyCodeLine{00067\ \{}
+\DoxyCodeLine{00068\ \ \ \textcolor{keyword}{const}\ std::ptrdiff\_t\ n\ =\ last\ -\/\ first;}
+\DoxyCodeLine{00069\ \ \ \mbox{\hyperlink{namespacehmap_aa0feff222919a77f449b8908aae5c174}{parallel\_for\_blocks}}(n,}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [\&](std::ptrdiff\_t\ s,\ std::ptrdiff\_t\ e)}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ std::transform(first\ +\ s,\ first\ +\ e,\ d\_first\ +\ s,\ op);\ \});}
+\DoxyCodeLine{00072\ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00078\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ InIt1,\ \textcolor{keyword}{class}\ InIt2,\ \textcolor{keyword}{class}\ OutIt,\ \textcolor{keyword}{class}\ Op>}
+\DoxyCodeLine{00079\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_af03b66ea8691f18db9a618012ecb2f57}{parallel\_transform}}(InIt1\ first1,}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ InIt1\ last1,}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ InIt2\ first2,}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ OutIt\ d\_first,}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Op\ \ \ \ op)}
+\DoxyCodeLine{00084\ \{}
+\DoxyCodeLine{00085\ \ \ \textcolor{keyword}{const}\ std::ptrdiff\_t\ n\ =\ last1\ -\/\ first1;}
+\DoxyCodeLine{00086\ \ \ \mbox{\hyperlink{namespacehmap_aa0feff222919a77f449b8908aae5c174}{parallel\_for\_blocks}}(}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ n,}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ [\&](std::ptrdiff\_t\ s,\ std::ptrdiff\_t\ e)}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \{\ std::transform(first1\ +\ s,\ first1\ +\ e,\ first2\ +\ s,\ d\_first\ +\ s,\ op);\ \});}
+\DoxyCodeLine{00090\ \}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00118\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Fn>}
+\DoxyCodeLine{00119\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_a3f13c1b640679e4d417ca03f4282a154}{fill\_array\_using\_xy\_function}}(\mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \&array,}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvRect}{UvRect}}\ \&uv\_rect,}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ *p\_ctrl\_param,}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ *p\_noise\_x,}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ *p\_noise\_y,}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ *p\_stretching,}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Fn\ \ \ \ \ \ \ \ \ \ \&\&fct\_xy)}
+\DoxyCodeLine{00126\ \{}
+\DoxyCodeLine{00127\ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacehmap_ada207723c327adabe73af8554e48e5bd}{validate\_non\_empty}}(array))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00128\ \ \ \textcolor{keywordflow}{if}\ (p\_ctrl\_param\ \&\&\ !\mbox{\hyperlink{namespacehmap_aacc13f5eefdd40efc6fc2e7ef1750c68}{validate\_same\_shape}}(array,\ *p\_ctrl\_param))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00129\ \ \ \textcolor{keywordflow}{if}\ (p\_noise\_x\ \&\&\ !\mbox{\hyperlink{namespacehmap_aacc13f5eefdd40efc6fc2e7ef1750c68}{validate\_same\_shape}}(array,\ *p\_noise\_x))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00130\ \ \ \textcolor{keywordflow}{if}\ (p\_noise\_y\ \&\&\ !\mbox{\hyperlink{namespacehmap_aacc13f5eefdd40efc6fc2e7ef1750c68}{validate\_same\_shape}}(array,\ *p\_noise\_y))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00131\ \ \ \textcolor{keywordflow}{if}\ (p\_stretching\ \&\&\ !\mbox{\hyperlink{namespacehmap_aacc13f5eefdd40efc6fc2e7ef1750c68}{validate\_same\_shape}}(array,\ *p\_stretching))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ glm::ivec2\ \ \ \ \ \ \ \ \ shape\ =\ array.\mbox{\hyperlink{classhmap_1_1Array_a9ee3e85888021b80660357e73f35a5ea}{shape}};}
+\DoxyCodeLine{00134\ \ \ std::vector<float>\ x,\ y;}
+\DoxyCodeLine{00135\ \ \ \mbox{\hyperlink{namespacehmap_a57b89562f029929de78a7c274e95731f}{grid\_xy\_vector}}(x,\ y,\ shape,\ uv\_rect,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ ctrl\_array\ =\ p\_ctrl\_param\ ==\ \textcolor{keyword}{nullptr}\ ?\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}(shape,\ 1.f)}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ *p\_ctrl\_param;}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \ \ \textcolor{keywordflow}{if}\ (p\_stretching)\ \textcolor{comment}{//\ with\ stretching}}
+\DoxyCodeLine{00141\ \ \ \{}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordflow}{if}\ ((!p\_noise\_x)\ and\ (!p\_noise\_y))}
+\DoxyCodeLine{00143\ \ \ \ \ \{}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ shape.y;\ j++)}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ shape.x;\ i++)}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ array(i,\ j)\ =\ fct\_xy(x[i]\ *\ (*p\_stretching)(i,\ j),}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ y[j]\ *\ (*p\_stretching)(i,\ j),}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ctrl\_array(i,\ j));}
+\DoxyCodeLine{00149\ \ \ \ \ \}}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (p\_noise\_x\ and\ (!p\_noise\_y))}
+\DoxyCodeLine{00151\ \ \ \ \ \{}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ shape.y;\ j++)}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ shape.x;\ i++)}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ array(i,}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ j)\ =\ fct\_xy(x[i]\ *\ (*p\_stretching)(i,\ j)\ +\ (*p\_noise\_x)(i,\ j),}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ y[j]\ *\ (*p\_stretching)(i,\ j),}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ctrl\_array(i,\ j));}
+\DoxyCodeLine{00158\ \ \ \ \ \}}
+\DoxyCodeLine{00159\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((!p\_noise\_x)\ and\ p\_noise\_y)}
+\DoxyCodeLine{00160\ \ \ \ \ \{}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ shape.y;\ j++)}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ shape.x;\ i++)}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ array(i,}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ j)\ =\ fct\_xy(x[i]\ *\ (*p\_stretching)(i,\ j),}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ y[j]\ *\ (*p\_stretching)(i,\ j)\ +\ (*p\_noise\_y)(i,\ j),}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ctrl\_array(i,\ j));}
+\DoxyCodeLine{00167\ \ \ \ \ \}}
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (p\_noise\_x\ and\ p\_noise\_y)}
+\DoxyCodeLine{00169\ \ \ \ \ \{}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ shape.y;\ j++)}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ shape.x;\ i++)}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ array(i,}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ j)\ =\ fct\_xy(x[i]\ *\ (*p\_stretching)(i,\ j)\ +\ (*p\_noise\_x)(i,\ j),}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ y[j]\ *\ (*p\_stretching)(i,\ j)\ +\ (*p\_noise\_y)(i,\ j),}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ctrl\_array(i,\ j));}
+\DoxyCodeLine{00176\ \ \ \ \ \}}
+\DoxyCodeLine{00177\ \ \ \}}
+\DoxyCodeLine{00178\ \ \ \textcolor{keywordflow}{else}\ \textcolor{comment}{//\ without\ stretching}}
+\DoxyCodeLine{00179\ \ \ \{}
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keywordflow}{if}\ ((!p\_noise\_x)\ and\ (!p\_noise\_y))}
+\DoxyCodeLine{00181\ \ \ \ \ \{}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ shape.y;\ j++)}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ shape.x;\ i++)}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ array(i,\ j)\ =\ fct\_xy(x[i],\ y[j],\ ctrl\_array(i,\ j));}
+\DoxyCodeLine{00185\ \ \ \ \ \}}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (p\_noise\_x\ and\ (!p\_noise\_y))}
+\DoxyCodeLine{00187\ \ \ \ \ \{}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ shape.y;\ j++)}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ shape.x;\ i++)}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ array(i,}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ j)\ =\ fct\_xy(x[i]\ +\ (*p\_noise\_x)(i,\ j),\ y[j],\ ctrl\_array(i,\ j));}
+\DoxyCodeLine{00192\ \ \ \ \ \}}
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((!p\_noise\_x)\ and\ p\_noise\_y)}
+\DoxyCodeLine{00194\ \ \ \ \ \{}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ shape.y;\ j++)}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ shape.x;\ i++)}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ array(i,}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ j)\ =\ fct\_xy(x[i],\ y[j]\ +\ (*p\_noise\_y)(i,\ j),\ ctrl\_array(i,\ j));}
+\DoxyCodeLine{00199\ \ \ \ \ \}}
+\DoxyCodeLine{00200\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (p\_noise\_x\ and\ p\_noise\_y)}
+\DoxyCodeLine{00201\ \ \ \ \ \{}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ shape.y;\ j++)}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ shape.x;\ i++)}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ array(i,\ j)\ =\ fct\_xy(x[i]\ +\ (*p\_noise\_x)(i,\ j),}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ y[j]\ +\ (*p\_noise\_y)(i,\ j),}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ctrl\_array(i,\ j));}
+\DoxyCodeLine{00207\ \ \ \ \ \}}
+\DoxyCodeLine{00208\ \ \ \}}
+\DoxyCodeLine{00209\ \}}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00243\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Fn>}
+\DoxyCodeLine{00244\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_a3f13c1b640679e4d417ca03f4282a154}{fill\_array\_using\_xy\_function}}(\mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \&array,}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvRect}{UvRect}}\ \&uv\_rect,}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ *p\_ctrl\_param,}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ *p\_noise\_x,}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ *p\_noise\_y,}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ *p\_stretching,}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Fn\ \ \ \ \ \ \ \ \ \ \&\&fct\_xy,}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ subsampling)}
+\DoxyCodeLine{00252\ \{}
+\DoxyCodeLine{00253\ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacehmap_ada207723c327adabe73af8554e48e5bd}{validate\_non\_empty}}(array))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00254\ \ \ \textcolor{keywordflow}{if}\ (p\_ctrl\_param\ \&\&\ !\mbox{\hyperlink{namespacehmap_aacc13f5eefdd40efc6fc2e7ef1750c68}{validate\_same\_shape}}(array,\ *p\_ctrl\_param))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00255\ \ \ \textcolor{keywordflow}{if}\ (p\_noise\_x\ \&\&\ !\mbox{\hyperlink{namespacehmap_aacc13f5eefdd40efc6fc2e7ef1750c68}{validate\_same\_shape}}(array,\ *p\_noise\_x))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00256\ \ \ \textcolor{keywordflow}{if}\ (p\_noise\_y\ \&\&\ !\mbox{\hyperlink{namespacehmap_aacc13f5eefdd40efc6fc2e7ef1750c68}{validate\_same\_shape}}(array,\ *p\_noise\_y))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00257\ \ \ \textcolor{keywordflow}{if}\ (p\_stretching\ \&\&\ !\mbox{\hyperlink{namespacehmap_aacc13f5eefdd40efc6fc2e7ef1750c68}{validate\_same\_shape}}(array,\ *p\_stretching))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00258\ }
+\DoxyCodeLine{00259\ \ \ glm::ivec2\ shape\ =\ array.\mbox{\hyperlink{classhmap_1_1Array_a9ee3e85888021b80660357e73f35a5ea}{shape}};}
+\DoxyCodeLine{00260\ \ \ glm::ivec2\ shape\_sub\ =\ glm::ivec2(shape.x\ /\ subsampling,}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ shape.y\ /\ subsampling);}
+\DoxyCodeLine{00262\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ array\_sub\ =\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}(shape\_sub);}
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00264\ \ \ std::vector<float>\ x,\ y;}
+\DoxyCodeLine{00265\ \ \ \mbox{\hyperlink{namespacehmap_a57b89562f029929de78a7c274e95731f}{grid\_xy\_vector}}(x,\ y,\ shape,\ uv\_rect,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00266\ }
+\DoxyCodeLine{00267\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ ctrl\_array\ =\ p\_ctrl\_param\ ==\ \textcolor{keyword}{nullptr}\ ?\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}(shape,\ 1.f)}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ *p\_ctrl\_param;}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \ \ \textcolor{comment}{//\ subsampled\ grid\ (with\ endpoints\ to\ cover\ the\ exact\ same\ domain\ as}}
+\DoxyCodeLine{00271\ \ \ \textcolor{comment}{//\ the\ original\ grid)}}
+\DoxyCodeLine{00272\ \ \ \mbox{\hyperlink{structhmap_1_1UvRect}{UvRect}}\ uv\_rect\_sub(x.front(),\ x.back(),\ y.front(),\ y.back());}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00274\ \ \ \textcolor{comment}{//\ resample\ control\ parameter}}
+\DoxyCodeLine{00275\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ ctrl\_array\_sub\ =\ ctrl\_array.\mbox{\hyperlink{classhmap_1_1Array_a065a69e1a3477f6dd9f8ab88c1af554d}{resample\_to\_shape}}(shape\_sub);}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ \ \ \textcolor{comment}{//\ also\ resample\ input\ noise\ and\ stretching}}
+\DoxyCodeLine{00278\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ noise\_x\_sub;}
+\DoxyCodeLine{00279\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ noise\_y\_sub;}
+\DoxyCodeLine{00280\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ stretching\_sub;}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ *p\_noise\_x\_sub\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00283\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ *p\_noise\_y\_sub\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00284\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ *p\_stretching\_sub\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \ \ \textcolor{keywordflow}{if}\ (p\_noise\_x\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00287\ \ \ \{}
+\DoxyCodeLine{00288\ \ \ \ \ noise\_x\_sub\ =\ p\_noise\_x-\/>\mbox{\hyperlink{classhmap_1_1Array_a065a69e1a3477f6dd9f8ab88c1af554d}{resample\_to\_shape}}(shape\_sub);}
+\DoxyCodeLine{00289\ \ \ \ \ p\_noise\_x\_sub\ =\ \&noise\_x\_sub;}
+\DoxyCodeLine{00290\ \ \ \}}
+\DoxyCodeLine{00291\ }
+\DoxyCodeLine{00292\ \ \ \textcolor{keywordflow}{if}\ (p\_noise\_y\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00293\ \ \ \{}
+\DoxyCodeLine{00294\ \ \ \ \ noise\_x\_sub\ =\ p\_noise\_y-\/>\mbox{\hyperlink{classhmap_1_1Array_a065a69e1a3477f6dd9f8ab88c1af554d}{resample\_to\_shape}}(shape\_sub);}
+\DoxyCodeLine{00295\ \ \ \ \ p\_noise\_y\_sub\ =\ \&noise\_x\_sub;}
+\DoxyCodeLine{00296\ \ \ \}}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00298\ \ \ \textcolor{keywordflow}{if}\ (p\_stretching\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00299\ \ \ \{}
+\DoxyCodeLine{00300\ \ \ \ \ noise\_x\_sub\ =\ p\_stretching-\/>\mbox{\hyperlink{classhmap_1_1Array_a065a69e1a3477f6dd9f8ab88c1af554d}{resample\_to\_shape}}(shape\_sub);}
+\DoxyCodeLine{00301\ \ \ \ \ p\_stretching\_sub\ =\ \&noise\_x\_sub;}
+\DoxyCodeLine{00302\ \ \ \}}
+\DoxyCodeLine{00303\ }
+\DoxyCodeLine{00304\ \ \ \mbox{\hyperlink{namespacehmap_a3f13c1b640679e4d417ca03f4282a154}{fill\_array\_using\_xy\_function}}(array\_sub,}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uv\_rect\_sub,}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&ctrl\_array\_sub,}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ p\_noise\_x\_sub,}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ p\_noise\_y\_sub,}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ p\_stretching\_sub,}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fct\_xy);}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \ \ \textcolor{comment}{//\ interpolate\ on\ finer\ grid}}
+\DoxyCodeLine{00313\ \ \ array\ =\ array\_sub.\mbox{\hyperlink{classhmap_1_1Array_a065a69e1a3477f6dd9f8ab88c1af554d}{resample\_to\_shape}}(shape);}
+\DoxyCodeLine{00314\ \}}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00327\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Fn>}
+\DoxyCodeLine{00328\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_a2091b67a724a6eb280a4ca99553b6edb}{apply\_with\_mask}}(\mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&array,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ *p\_mask,\ Fn\ \&\&fn)}
+\DoxyCodeLine{00329\ \{}
+\DoxyCodeLine{00330\ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacehmap_ada207723c327adabe73af8554e48e5bd}{validate\_non\_empty}}(array))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00331\ \ \ \textcolor{keywordflow}{if}\ (p\_mask\ \&\&\ !\mbox{\hyperlink{namespacehmap_aacc13f5eefdd40efc6fc2e7ef1750c68}{validate\_same\_shape}}(array,\ *p\_mask))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00332\ }
+\DoxyCodeLine{00333\ \ \ \textcolor{keywordflow}{if}\ (!p\_mask)}
+\DoxyCodeLine{00334\ \ \ \{}
+\DoxyCodeLine{00335\ \ \ \ \ fn(array);}
+\DoxyCodeLine{00336\ \ \ \}}
+\DoxyCodeLine{00337\ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00338\ \ \ \{}
+\DoxyCodeLine{00339\ \ \ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ result\ =\ array;}
+\DoxyCodeLine{00340\ \ \ \ \ fn(result);}
+\DoxyCodeLine{00341\ \ \ \ \ array\ =\ \mbox{\hyperlink{namespacehmap_ad78d0f991f4f0eee67929b00469aea39}{lerp}}(array,\ result,\ *p\_mask);}
+\DoxyCodeLine{00342\ \ \ \}}
+\DoxyCodeLine{00343\ \}}
+\DoxyCodeLine{00344\ }
+\DoxyCodeLine{00357\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Fn>}
+\DoxyCodeLine{00358\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \mbox{\hyperlink{namespacehmap_a7f6f419f3cc6f376344611faef5ad440}{transform\_with\_mask}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&array,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ *p\_mask,\ Fn\ \&\&fn)}
+\DoxyCodeLine{00359\ \{}
+\DoxyCodeLine{00360\ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacehmap_ada207723c327adabe73af8554e48e5bd}{validate\_non\_empty}}(array))\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}();}
+\DoxyCodeLine{00361\ \ \ \textcolor{keywordflow}{if}\ (p\_mask\ \&\&\ !\mbox{\hyperlink{namespacehmap_aacc13f5eefdd40efc6fc2e7ef1750c68}{validate\_same\_shape}}(array,\ *p\_mask))\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}(array.\mbox{\hyperlink{classhmap_1_1Array_a9ee3e85888021b80660357e73f35a5ea}{shape}});}
+\DoxyCodeLine{00362\ }
+\DoxyCodeLine{00363\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ result\ =\ fn(array);}
+\DoxyCodeLine{00364\ }
+\DoxyCodeLine{00365\ \ \ \textcolor{keywordflow}{if}\ (p\_mask)}
+\DoxyCodeLine{00366\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacehmap_ad78d0f991f4f0eee67929b00469aea39}{lerp}}(array,\ result,\ *p\_mask);}
+\DoxyCodeLine{00367\ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00368\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00369\ \}}
+\DoxyCodeLine{00370\ }
+\DoxyCodeLine{00371\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
 
 \end{DoxyCode}

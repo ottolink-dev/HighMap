@@ -123,7 +123,7 @@ var searchData=
   ['array_20mode_20singlearraycomm_120',['Single-Array Mode (&lt;span class=&quot;tt&quot;&gt;SingleArrayComm&lt;/span&gt;)',['../md_docs_2content_2dev_2tiled__communication.html#autotoc_md115',1,'']]],
   ['array_20processing_121',['Array Processing',['../md_docs_2content_2dev_2architecture.html#autotoc_md6',1,'']]],
   ['array_2ecpp_122',['array.cpp',['../array_8cpp.html',1,'']]],
-  ['array_2ehpp_123',['array.hpp',['../array_8hpp.html',1,'(Global Namespace)'],['../math_2array_8hpp.html',1,'(Global Namespace)']]],
+  ['array_2ehpp_123',['array.hpp',['../array_8hpp.html',1,'(Global Namespace)'],['../array_2array_8hpp.html',1,'(Global Namespace)'],['../math_2array_8hpp.html',1,'(Global Namespace)']]],
   ['array_5fblending_2ehpp_124',['array_blending.hpp',['../array__blending_8hpp.html',1,'']]],
   ['array_5ffunctions_2ecpp_125',['array_functions.cpp',['../array__functions_8cpp.html',1,'']]],
   ['arraycontrolfunction_126',['ArrayControlFunction',['../classhmap_1_1ArrayControlFunction.html',1,'hmap::ArrayControlFunction'],['../classhmap_1_1ArrayControlFunction.html#afb1177fcaf6160bea1d86be3b16cf55d',1,'hmap::ArrayControlFunction::ArrayControlFunction()']]],

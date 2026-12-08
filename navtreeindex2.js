@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"classhmap_1_1Cloud.html#a540b582307b8457f38c43d12d899f2bf":[18,0,0,68,21],
+"classhmap_1_1Cloud.html#a56cde6d5732d67fcbe7af505dee76cdd":[17,0,0,70,68],
 "classhmap_1_1Cloud.html#a56cde6d5732d67fcbe7af505dee76cdd":[18,0,0,68,68],
 "classhmap_1_1Cloud.html#a604e61fbcbd8cc469ed21501e65f5c7b":[17,0,0,70,20],
 "classhmap_1_1Cloud.html#a604e61fbcbd8cc469ed21501e65f5c7b":[18,0,0,68,20],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "classhmap_1_1FbmPingpongFunction.html#a66a205f3db76eef213e95c25d7442d13":[18,0,0,59,0],
 "classhmap_1_1FbmPingpongFunction.html#a8bbada15909f8dfbcaaa07386b6f96ef":[17,0,0,61,3],
 "classhmap_1_1FbmPingpongFunction.html#a8bbada15909f8dfbcaaa07386b6f96ef":[18,0,0,59,3],
-"classhmap_1_1FbmRidgedFunction.html":[17,0,0,62],
-"classhmap_1_1FbmRidgedFunction.html":[18,0,0,60],
-"classhmap_1_1FbmRidgedFunction.html#a4a6ea423490bdbe59b3580e0cc077baa":[17,0,0,62,0]
+"classhmap_1_1FbmRidgedFunction.html":[17,0,0,62]
 };

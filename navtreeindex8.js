@@ -1,5 +1,7 @@
 var NAVTREEINDEX8 =
 {
+"classhmap_1_1VirtualTexture.html#a1eb1b7178328060b7d3095f8edebce7e":[18,0,0,111,6],
+"classhmap_1_1VirtualTexture.html#a26d24df0ac625d8b46c78f45e06638a9":[17,0,0,113,13],
 "classhmap_1_1VirtualTexture.html#a26d24df0ac625d8b46c78f45e06638a9":[18,0,0,111,13],
 "classhmap_1_1VirtualTexture.html#a27fe173d52fad2b3246dbcec8974d291":[17,0,0,113,3],
 "classhmap_1_1VirtualTexture.html#a27fe173d52fad2b3246dbcec8974d291":[18,0,0,111,3],
@@ -247,7 +249,5 @@ var NAVTREEINDEX8 =
 "dir_4c063b982921a5b8720ca60b9a5562e1.html":[19,0,1,1,15],
 "dir_4e28b1ee7c8e4cbc3d56522a84eb43a0.html":[19,0,1,1,2],
 "dir_507d1b14dc393c0f4c940ba317fc177a.html":[19,0,1,0,0,21,0],
-"dir_53d4573766d056de5de1beaeca2ff3aa.html":[19,0,1,1,29,2],
-"dir_54d64179416f8528bc5b7858e675b945.html":[19,0,1,0,0,13],
-"dir_55f27c7462ff99647723e3168cd68cc9.html":[19,0,1,0,0,8]
+"dir_53d4573766d056de5de1beaeca2ff3aa.html":[19,0,1,1,29,2]
 };

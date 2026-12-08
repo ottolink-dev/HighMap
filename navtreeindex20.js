@@ -1,5 +1,6 @@
 var NAVTREEINDEX20 =
 {
+"structhmap_1_1InteractionMatrix.html#a2baa48e0ec4a6b532f28bdc546d1fea2":[18,0,0,120,0],
 "structhmap_1_1InteractionMatrix.html#a4b30fc4963599c21faf102847a0a3a76":[17,0,0,122,4],
 "structhmap_1_1InteractionMatrix.html#a4b30fc4963599c21faf102847a0a3a76":[18,0,0,120,4],
 "structhmap_1_1InteractionMatrix.html#a54e7700fa717b7f4bfd2b94ec7962da0":[17,0,0,122,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX20 =
 "structhmap_1_1RockSeedingOptions.html#abd5f9bec8368c3669a6803a84a8d3720":[18,0,0,127,1],
 "structhmap_1_1RockSeedingOptions.html#abecc375b17d2457502038b70f96128c3":[17,0,0,129,2],
 "structhmap_1_1RockSeedingOptions.html#abecc375b17d2457502038b70f96128c3":[18,0,0,127,2],
-"structhmap_1_1RockSeedingOptions.html#aca6ad1d77615f1daa14f51938ac5971d":[17,0,0,129,3],
-"structhmap_1_1RockSeedingOptions.html#aca6ad1d77615f1daa14f51938ac5971d":[18,0,0,127,3]
+"structhmap_1_1RockSeedingOptions.html#aca6ad1d77615f1daa14f51938ac5971d":[17,0,0,129,3]
 };

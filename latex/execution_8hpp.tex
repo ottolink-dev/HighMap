@@ -13,6 +13,8 @@ namespace \mbox{\hyperlink{namespacehmap}{hmap}}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_ad78d0f991f4f0eee67929b00469aea39}{hmap\+::lerp}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array1, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array2, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&t)
+\begin{DoxyCompactList}\small\item\em Linear interpolation. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{namespacehmap_a0280c43111ab40a6ce58eecca118a37b}{hmap\+::transform\+\_\+use\+\_\+threads}} (std\+::ptrdiff\+\_\+t n)
 \begin{DoxyCompactList}\small\item\em Whether a pass over n elements is worth a team of threads\+: large enough, and not already in one of the concurrent tile workers. \end{DoxyCompactList}\item 
 {\footnotesize template$<$class Fn$>$ }\\void \mbox{\hyperlink{namespacehmap_aa0feff222919a77f449b8908aae5c174}{hmap\+::parallel\+\_\+for\+\_\+blocks}} (std\+::ptrdiff\+\_\+t n, Fn fn)
@@ -20,7 +22,15 @@ bool \mbox{\hyperlink{namespacehmap_a0280c43111ab40a6ce58eecca118a37b}{hmap\+::t
 {\footnotesize template$<$class In\+It, class Out\+It, class Op$>$ }\\void \mbox{\hyperlink{namespacehmap_af03b66ea8691f18db9a618012ecb2f57}{hmap\+::parallel\+\_\+transform}} (In\+It first, In\+It last, Out\+It d\+\_\+first, Op op)
 \begin{DoxyCompactList}\small\item\em Same as std\+::transform(first, last, d\+\_\+first, op), op being a pure function of the element. \end{DoxyCompactList}\item 
 {\footnotesize template$<$class In\+It1, class In\+It2, class Out\+It, class Op$>$ }\\void \mbox{\hyperlink{namespacehmap_ac48bdfe2a88ac8f876b14378e21afc7f}{hmap\+::parallel\+\_\+transform}} (In\+It1 first1, In\+It1 last1, In\+It2 first2, Out\+It d\+\_\+first, Op op)
-\begin{DoxyCompactList}\small\item\em Same as std\+::transform(first1, last1, first2, d\+\_\+first, op), op being a pure function of the two elements. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Same as std\+::transform(first1, last1, first2, d\+\_\+first, op), op being a pure function of the two elements. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Fn$>$ }\\void \mbox{\hyperlink{namespacehmap_a3f13c1b640679e4d417ca03f4282a154}{hmap\+::fill\+\_\+array\+\_\+using\+\_\+xy\+\_\+function}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+ctrl\+\_\+param, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise\+\_\+x, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise\+\_\+y, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+stretching, Fn \&\&fct\+\_\+xy)
+\begin{DoxyCompactList}\small\item\em Fill an array using a scalar function based on (x, y) coordinates. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Fn$>$ }\\void \mbox{\hyperlink{namespacehmap_af346f8e5f6d09978e36002d8d44d9896}{hmap\+::fill\+\_\+array\+\_\+using\+\_\+xy\+\_\+function}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+ctrl\+\_\+param, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise\+\_\+x, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise\+\_\+y, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+stretching, Fn \&\&fct\+\_\+xy, int subsampling)
+\begin{DoxyCompactList}\small\item\em Fill an array using a scalar function based on (x, y) coordinates with subsampling. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Fn$>$ }\\void \mbox{\hyperlink{namespacehmap_a2091b67a724a6eb280a4ca99553b6edb}{hmap\+::apply\+\_\+with\+\_\+mask}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+mask, Fn \&\&fn)
+\begin{DoxyCompactList}\small\item\em Applies a transformation function with optional masked blending. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Fn$>$ }\\\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a7f6f419f3cc6f376344611faef5ad440}{hmap\+::transform\+\_\+with\+\_\+mask}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+mask, Fn \&\&fn)
+\begin{DoxyCompactList}\small\item\em Applies a transformation function with optional masked blending. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Variables}
 \begin{DoxyCompactItemize}
 \item 

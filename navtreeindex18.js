@@ -1,5 +1,6 @@
 var NAVTREEINDEX18 =
 {
+"point_8hpp_source.html":[19,0,1,0,0,9,8],
 "point__sampling_8cpp.html":[19,0,1,1,17,12],
 "point__sampling_8hpp.html":[19,0,1,0,0,9,9],
 "point__sampling_8hpp_source.html":[19,0,1,0,0,9,9],
@@ -248,6 +249,5 @@ var NAVTREEINDEX18 =
 "structhmap_1_1BiomeColors.html#a36d5e6e13f7c2c9c8a644a774a9334a4":[18,0,0,113,0],
 "structhmap_1_1BiomeColors.html#a4bb1a4fad6e5be0ba79beb55fffe42b8":[17,0,0,115,5],
 "structhmap_1_1BiomeColors.html#a4bb1a4fad6e5be0ba79beb55fffe42b8":[18,0,0,113,5],
-"structhmap_1_1BiomeColors.html#a5537d0e10c061b8a27ab84bafa1ddb7d":[17,0,0,115,3],
-"structhmap_1_1BiomeColors.html#a5537d0e10c061b8a27ab84bafa1ddb7d":[18,0,0,113,3]
+"structhmap_1_1BiomeColors.html#a5537d0e10c061b8a27ab84bafa1ddb7d":[17,0,0,115,3]
 };

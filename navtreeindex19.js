@@ -1,5 +1,6 @@
 var NAVTREEINDEX19 =
 {
+"structhmap_1_1BiomeColors.html#a5537d0e10c061b8a27ab84bafa1ddb7d":[18,0,0,113,3],
 "structhmap_1_1BiomeColors.html#a563e1ffec63f3eca7c329f38784fa107":[17,0,0,115,6],
 "structhmap_1_1BiomeColors.html#a563e1ffec63f3eca7c329f38784fa107":[18,0,0,113,6],
 "structhmap_1_1BiomeColors.html#a7075d89f7612c82227eeb69415175e93":[17,0,0,115,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX19 =
 "structhmap_1_1InteractionMatrix.html":[18,0,0,120],
 "structhmap_1_1InteractionMatrix.html#a27bf16b58ba7ab1d5cd2056cc2ece7bc":[17,0,0,122,3],
 "structhmap_1_1InteractionMatrix.html#a27bf16b58ba7ab1d5cd2056cc2ece7bc":[18,0,0,120,3],
-"structhmap_1_1InteractionMatrix.html#a2baa48e0ec4a6b532f28bdc546d1fea2":[17,0,0,122,0],
-"structhmap_1_1InteractionMatrix.html#a2baa48e0ec4a6b532f28bdc546d1fea2":[18,0,0,120,0]
+"structhmap_1_1InteractionMatrix.html#a2baa48e0ec4a6b532f28bdc546d1fea2":[17,0,0,122,0]
 };

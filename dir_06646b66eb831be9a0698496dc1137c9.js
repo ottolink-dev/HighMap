@@ -23,7 +23,7 @@ var dir_06646b66eb831be9a0698496dc1137c9 =
     [ "virtual_array", "dir_1df01a04ff01c9992bc6f53b8b3cc25e.html", "dir_1df01a04ff01c9992bc6f53b8b3cc25e" ],
     [ "world", "dir_3d63922ac228722201bd318c24ef9882.html", "dir_3d63922ac228722201bd318c24ef9882" ],
     [ "algebra.hpp", "algebra_8hpp.html", "algebra_8hpp" ],
-    [ "array.hpp", "array_8hpp.html", "array_8hpp" ],
+    [ "array.hpp", "array_8hpp.html", null ],
     [ "authoring.hpp", "authoring_8hpp.html", "authoring_8hpp" ],
     [ "blending.hpp", "blending_8hpp.html", null ],
     [ "boundary.hpp", "boundary_8hpp.html", "boundary_8hpp" ],
