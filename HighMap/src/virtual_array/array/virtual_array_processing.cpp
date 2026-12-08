@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/array/execution.hpp"
 #include "highmap/range.hpp"
 #include "highmap/spatial/uv_tile.hpp"
 #include "highmap/vectors.hpp"
@@ -181,19 +182,39 @@ glm::vec2 VirtualArray::range_percentile(float              p_low,
 
 void VirtualArray::remap(float vmin, float vmax, const ComputeMode &cm)
 {
-  float global_min = this->min(cm);
-  float global_max = this->max(cm);
+  // minimum and maximum in one pass over the tiles
+  const glm::vec2 range = this->range(cm);
+  const float     global_min = range.x;
+  const float     global_max = range.y;
 
   // all values lie in [global_min, global_max]: clamp the result to
   // [vmin, vmax] to drop the last-ulp rounding overshoot (see hmap::remap)
   const float lo = std::min(vmin, vmax);
   const float hi = std::max(vmin, vmax);
 
+  // hmap::remap then hmap::clamp, in one pass over a tile
   auto lambda =
       [vmin, vmax, global_min, global_max, lo, hi](Array &tile, const UvTile &)
   {
-    hmap::remap(tile, vmin, vmax, global_min, global_max);
-    hmap::clamp(tile, lo, hi);
+    if (global_min == global_max)
+    {
+      std::fill(tile.vector.begin(),
+                tile.vector.end(),
+                std::clamp(vmin, lo, hi));
+      return;
+    }
+
+    const float scale = (vmax - vmin) / (global_max - global_min);
+
+    parallel_transform(tile.vector.begin(),
+                       tile.vector.end(),
+                       tile.vector.begin(),
+                       [global_min, scale, vmin, lo, hi](float x)
+                       {
+                         return std::clamp((x - global_min) * scale + vmin,
+                                           lo,
+                                           hi);
+                       });
   };
 
   for_each_tile(*this, lambda, cm);

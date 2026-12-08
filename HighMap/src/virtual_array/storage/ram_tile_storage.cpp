@@ -27,14 +27,28 @@ std::unique_ptr<TileStorage> RamTileStorage::clone() const
   return std::make_unique<RamTileStorage>(*this);
 }
 
+std::unique_ptr<TileStorage> RamTileStorage::clone_empty() const
+{
+  return std::make_unique<RamTileStorage>();
+}
+
 Array &RamTileStorage::get_tile(const UvTile &region)
 {
-  std::lock_guard<std::mutex> lock(this->mtx);
-  auto                        it = tiles.find(region.key);
-  if (it != tiles.end()) return it->second;
+  {
+    std::lock_guard<std::mutex> lock(this->mtx);
+    this->overlaps_synced = false;
+    auto it = tiles.find(region.key);
+    if (it != tiles.end()) return it->second;
+  }
 
+  // the new tile (zeros) is made without the lock, so that the tile workers
+  // creating their tiles at once do not wait for each other; emplace keeps
+  // the tile created meanwhile for the same key, if any
   glm::ivec2 total = region.shape; // include halo
   Array      tile(total);
+
+  std::lock_guard<std::mutex> lock(this->mtx);
+  this->overlaps_synced = false;
   auto [inserted_it, _] = tiles.emplace(region.key, std::move(tile));
   return inserted_it->second;
 }

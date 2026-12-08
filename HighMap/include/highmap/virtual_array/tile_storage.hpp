@@ -57,6 +57,12 @@ public:
 
   virtual std::unique_ptr<TileStorage> clone() const = 0;
 
+  /**
+   * @brief Returns a storage of the same kind and mode holding no tile, for
+   * the callers that overwrite every tile right after the copy.
+   */
+  virtual std::unique_ptr<TileStorage> clone_empty() const = 0;
+
   virtual Array      &get_tile(const UvTile &region) = 0;
   virtual std::string info_string() const = 0;
   virtual size_t      live_tile_count() const = 0;
@@ -64,6 +70,14 @@ public:
   virtual size_t      max_live_tiles() const = 0;
   virtual void        release_tile(const UvTile &region) = 0;
   virtual void        trim();
+
+  // True when VirtualArray::sync_overlap_buffers would change nothing: the
+  // overlapping cells of the tiles were written by from_array, which gives
+  // every cell the value of its global index, or synchronized since. Every
+  // get_tile clears it (its caller may write the tile). Set and read by the
+  // VirtualArray outside of the tile loops, cleared under the lock of the
+  // storage.
+  bool overlaps_synced = false;
 };
 
 // =====================================
@@ -77,6 +91,7 @@ public:
   RamTileStorage(const RamTileStorage &other);
 
   std::unique_ptr<TileStorage> clone() const override;
+  std::unique_ptr<TileStorage> clone_empty() const override;
 
   Array      &get_tile(const UvTile &region) override;
   std::string info_string() const override;
@@ -110,6 +125,7 @@ public:
   ~DiskLruTileStorage() override;
 
   std::unique_ptr<TileStorage> clone() const override;
+  std::unique_ptr<TileStorage> clone_empty() const override;
 
   Array      &get_tile(const UvTile &region) override;
   std::string info_string() const override;
@@ -122,12 +138,16 @@ public:
   StorageMode get_mode() const;
 
 private:
-  StorageMode                                            mode;
+  StorageMode mode;
+
+  // Created by the first tile written to disk, empty until then: a storage
+  // whose tiles all stay in memory never touches the file system.
   std::filesystem::path                                  root_dir;
   std::list<TileKey>                                     lru;
   std::unordered_map<TileKey, LruTileEntry, TileKeyHash> tiles;
   mutable std::mutex                                     mutex;
 
+  void                  ensure_root_dir();
   std::filesystem::path tile_path(const TileKey &key) const;
   Array                 load_tile_from_disk(const UvTile &region);
   void save_tile_to_disk(const TileKey &key, const Array &tile);
