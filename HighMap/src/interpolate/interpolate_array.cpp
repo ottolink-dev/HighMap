@@ -58,19 +58,30 @@ void interpolate_array_bicubic(const Array  &source,
   float dx_t = 1.f / static_cast<float>(target.shape.x);
   float dy_t = 1.f / static_cast<float>(target.shape.y);
 
-  float shift_x_t = pixel_centered ? 0.5f * dx_t : 0.f;
-  float shift_y_t = pixel_centered ? 0.5f * dy_t : 0.f;
+  // pixel-centered: the samples are the cell centers of the target over its
+  // rectangle, as in the OpenCL version (the whole range is shifted by half
+  // a cell, not only its start)
+  float shift_x_t = pixel_centered
+                        ? 0.5f * dx_t *
+                              (uv_rect_target.u_max - uv_rect_target.u_min)
+                        : 0.f;
+  float shift_y_t = pixel_centered
+                        ? 0.5f * dy_t *
+                              (uv_rect_target.v_max - uv_rect_target.v_min)
+                        : 0.f;
   float shift_x_s = pixel_centered ? 0.5f : 0.f;
   float shift_y_s = pixel_centered ? 0.5f : 0.f;
 
-  // grid points (pixel-centered)
+  // grid points
   std::vector<float> x = linspace(uv_rect_target.u_min + shift_x_t,
-                                  uv_rect_target.u_max,
+                                  uv_rect_target.u_max +
+                                      (endpoint ? 0.f : shift_x_t),
                                   target.shape.x,
                                   endpoint);
 
   std::vector<float> y = linspace(uv_rect_target.v_min + shift_y_t,
-                                  uv_rect_target.v_max,
+                                  uv_rect_target.v_max +
+                                      (endpoint ? 0.f : shift_y_t),
                                   target.shape.y,
                                   endpoint);
 
@@ -157,19 +168,30 @@ void interpolate_array_bilinear(const Array  &source,
   float dx_t = 1.f / static_cast<float>(target.shape.x);
   float dy_t = 1.f / static_cast<float>(target.shape.y);
 
-  float shift_x_t = pixel_centered ? 0.5f * dx_t : 0.f;
-  float shift_y_t = pixel_centered ? 0.5f * dy_t : 0.f;
+  // pixel-centered: the samples are the cell centers of the target over its
+  // rectangle, as in the OpenCL version (the whole range is shifted by half
+  // a cell, not only its start)
+  float shift_x_t = pixel_centered
+                        ? 0.5f * dx_t *
+                              (uv_rect_target.u_max - uv_rect_target.u_min)
+                        : 0.f;
+  float shift_y_t = pixel_centered
+                        ? 0.5f * dy_t *
+                              (uv_rect_target.v_max - uv_rect_target.v_min)
+                        : 0.f;
   float shift_x_s = pixel_centered ? 0.5f : 0.f;
   float shift_y_s = pixel_centered ? 0.5f : 0.f;
 
-  // grid points (pixel-centered)
+  // grid points
   std::vector<float> x = linspace(uv_rect_target.u_min + shift_x_t,
-                                  uv_rect_target.u_max,
+                                  uv_rect_target.u_max +
+                                      (endpoint ? 0.f : shift_x_t),
                                   target.shape.x,
                                   endpoint);
 
   std::vector<float> y = linspace(uv_rect_target.v_min + shift_y_t,
-                                  uv_rect_target.v_max,
+                                  uv_rect_target.v_max +
+                                      (endpoint ? 0.f : shift_y_t),
                                   target.shape.y,
                                   endpoint);
 
@@ -189,15 +211,17 @@ void interpolate_array_bilinear(const Array  &source,
   for (int j = 0; j < target.shape.y; ++j)
     for (int i = 0; i < target.shape.x; ++i)
     {
-      // reference source index
-      float xc = x[i] / dx_s - shift_x_s;
-      float yc = y[j] / dy_s - shift_y_s;
+      // reference source index, the border values being repeated beyond the
+      // outer cell centers (clamp to edge, as in the OpenCL version)
+      float xc = std::clamp(x[i] / dx_s - shift_x_s,
+                            0.f,
+                            static_cast<float>(source.shape.x - 1));
+      float yc = std::clamp(y[j] / dy_s - shift_y_s,
+                            0.f,
+                            static_cast<float>(source.shape.y - 1));
 
       int is0 = static_cast<int>(xc);
       int js0 = static_cast<int>(yc);
-
-      is0 = std::clamp(is0, 0, source.shape.x - 1);
-      js0 = std::clamp(js0, 0, source.shape.y - 1);
 
       // interp
       float u = xc - is0;
