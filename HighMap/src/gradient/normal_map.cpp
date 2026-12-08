@@ -35,6 +35,26 @@ Texture normal_map(const Array &array)
   return nmap;
 }
 
+std::vector<float> normal_map_rgba(const Array &array)
+{
+  Texture            nmap = normal_map(array);
+  const int          nx = array.shape.x;
+  const int          ny = array.shape.y;
+  std::vector<float> rgba(static_cast<size_t>(nx) * ny * 4);
+
+  for (int j = 0; j < ny; ++j)
+    for (int i = 0; i < nx; ++i)
+    {
+      const size_t idx = (static_cast<size_t>(j) * nx + i) * 4;
+      rgba[idx + 0] = nmap(i, j, 0);
+      rgba[idx + 1] = nmap(i, j, 1);
+      rgba[idx + 2] = nmap(i, j, 2);
+      rgba[idx + 3] = 1.0f;
+    }
+
+  return rgba;
+}
+
 Array normal_map_to_heightmap(const Texture &nmap)
 {
   if (!validate_non_empty(nmap, 3)) return Array();
