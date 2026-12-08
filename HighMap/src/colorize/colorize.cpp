@@ -221,32 +221,41 @@ Texture colorize(const Array                  &array,
     cc_b.push_back(col[2]);
   }
 
-  Interpolator1D citp_r = hmap::Interpolator1D(
-      cpos,
-      cc_r,
-      hmap::InterpolationMethod1D::LINEAR);
-  Interpolator1D citp_g = hmap::Interpolator1D(
-      cpos,
-      cc_g,
-      hmap::InterpolationMethod1D::LINEAR);
-  Interpolator1D citp_b = hmap::Interpolator1D(
-      cpos,
-      cc_b,
-      hmap::InterpolationMethod1D::LINEAR);
+  try
+  {
+    const Interpolator1D check(cpos, cc_r, hmap::InterpolationMethod1D::LINEAR);
+  }
+  catch (const std::exception &e)
+  {
+    hmap::log::error("colorize: {}", e.what());
+    return Texture();
+  }
 
   Texture out(array.shape, 3);
 
-  for (int j = 0; j < array.shape.y; ++j)
+  // Interpolator1D owns a non-copyable gsl_interp_accel that is mutated on
+  // lookup, so each thread must construct its own instances; the try/catch
+  // above validates the colormap before entering the parallel region because
+  // exceptions cannot leave an OpenMP region.
+#pragma omp parallel
   {
-    for (int i = 0; i < array.shape.x; ++i)
-    {
-      float v = array(i, j) + (p_noise ? (*p_noise)(i, j) : 0.f);
-      v = (v - vmin) / (vmax - vmin);
-      v = std::clamp(v, 0.f, 1.f);
+    const Interpolator1D itp_r(cpos, cc_r, hmap::InterpolationMethod1D::LINEAR);
+    const Interpolator1D itp_g(cpos, cc_g, hmap::InterpolationMethod1D::LINEAR);
+    const Interpolator1D itp_b(cpos, cc_b, hmap::InterpolationMethod1D::LINEAR);
 
-      out(i, j, 0) = citp_r(v);
-      out(i, j, 1) = citp_g(v);
-      out(i, j, 2) = citp_b(v);
+#pragma omp for schedule(static)
+    for (int j = 0; j < array.shape.y; ++j)
+    {
+      for (int i = 0; i < array.shape.x; ++i)
+      {
+        float v = array(i, j) + (p_noise ? (*p_noise)(i, j) : 0.f);
+        v = (v - vmin) / (vmax - vmin);
+        v = std::clamp(v, 0.f, 1.f);
+
+        out(i, j, 0) = itp_r(v);
+        out(i, j, 1) = itp_g(v);
+        out(i, j, 2) = itp_b(v);
+      }
     }
   }
 
@@ -598,6 +607,10 @@ Texture colorize_lic(const Array  &u,
   Array lic(u.shape);
   Array speed(u.shape);
 
+  // Interpolator1D owns a non-copyable gsl_interp_accel that is mutated on
+  // lookup, so each thread must construct its own instances; the try/catch
+  // above validates the colormap before entering the parallel region because
+  // exceptions cannot leave an OpenMP region.
 #pragma omp parallel for schedule(static)
   for (int j = 0; j < ny; ++j)
   {
