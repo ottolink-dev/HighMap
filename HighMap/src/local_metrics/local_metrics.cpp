@@ -3,7 +3,6 @@
  * this software. */
 #include <algorithm>
 #include <cmath>
-#include <deque>
 #include <limits>
 #include <vector>
 
@@ -15,75 +14,105 @@
 #include "highmap/math/array.hpp"
 #include "highmap/math/convolve.hpp"
 #include "highmap/range.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
 
-Array local_max(const Array &array, int ir)
+namespace
+{
+
+// Centered sliding maximum (or minimum) over 2 ir + 1 values of the line of n
+// values x[0], x[stride], ..., written to y with the same stride, the line
+// being padded with ir values which never win at each end. Van Herk /
+// Gil-Werman: the padded line is cut in blocks of 2 ir + 1 values and a
+// window, which covers the end of one block and the start of the next, is
+// the best of the running extremum to the end of the first block ('to_end')
+// and of the one from the start of the next block ('from_start'), about 3
+// comparisons per value whatever the radius.
+template <bool IS_MAX>
+void sliding_extremum_line(const float        *x,
+                           float              *y,
+                           int                 n,
+                           int                 stride,
+                           int                 ir,
+                           std::vector<float> &from_start,
+                           std::vector<float> &to_end)
+{
+  const float pad = IS_MAX ? -std::numeric_limits<float>::infinity()
+                           : std::numeric_limits<float>::infinity();
+  const int   w = 2 * ir + 1;
+  const int   len = n + 2 * ir;
+
+  auto best = [](float a, float b)
+  { return IS_MAX ? std::max(a, b) : std::min(a, b); };
+
+  auto value = [&](int q)
+  { return (q >= ir && q < ir + n) ? x[(size_t)(q - ir) * stride] : pad; };
+
+  for (int q = 0; q < len; q++)
+    from_start[q] = q % w == 0 ? value(q) : best(from_start[q - 1], value(q));
+
+  for (int q = len - 1; q >= 0; q--)
+    to_end[q] = (q == len - 1 || (q + 1) % w == 0)
+                    ? value(q)
+                    : best(to_end[q + 1], value(q));
+
+  // output p is the window [p, p + 2 ir] of the padded line
+  for (int p = 0; p < n; p++)
+    y[(size_t)p * stride] = best(to_end[p], from_start[p + 2 * ir]);
+}
+
+template <bool IS_MAX> Array sliding_extremum(const Array &array, int ir)
 {
   if (!validate_non_empty(array)) return Array();
+  if (ir < 0) return Array(array.shape);
 
-  const int nx = array.shape.x;
-  const int ny = array.shape.y;
+  const int  nx = array.shape.x;
+  const int  ny = array.shape.y;
+  const bool use_threads = !in_concurrent_tile_worker();
 
   Array array_tmp = Array(array.shape);
   Array array_out = Array(array.shape);
 
-  // --- Pass 1: centered sliding max along rows
-
-#pragma omp parallel for schedule(static)
-  for (int j = 0; j < ny; ++j)
+#pragma omp parallel if (use_threads)
   {
-    std::deque<int> dq;
+    std::vector<float> from_start(std::max(nx, ny) + 2 * ir);
+    std::vector<float> to_end(std::max(nx, ny) + 2 * ir);
 
-    // iterate beyond nx-1 to flush the right side of centered windows
-    for (int i = 0; i < nx + ir; ++i)
-    {
-      // add element i if within bounds
-      if (i < nx)
-      {
-        while (!dq.empty() && array(dq.back(), j) <= array(i, j))
-          dq.pop_back();
-        dq.push_back(i);
-      }
+    // --- Pass 1: along rows
 
-      // window for output p = i-ir is [p-ir, p+ir] = [i-2*ir, i]
-      while (!dq.empty() && dq.front() < i - 2 * ir)
-        dq.pop_front();
+#pragma omp for schedule(static)
+    for (int j = 0; j < ny; ++j)
+      sliding_extremum_line<IS_MAX>(&array(0, j),
+                                    &array_tmp(0, j),
+                                    nx,
+                                    1,
+                                    ir,
+                                    from_start,
+                                    to_end);
 
-      // write output with ir-step delay
-      const int p = i - ir;
-      if (p >= 0 && p < nx && !dq.empty())
-        array_tmp(p, j) = array(dq.front(), j);
-    }
-  }
+    // --- Pass 2: along columns
 
-  // --- Pass 2: centered sliding max along columns
-
-#pragma omp parallel for schedule(static)
-  for (int i = 0; i < nx; ++i)
-  {
-    std::deque<int> dq;
-
-    for (int j = 0; j < ny + ir; ++j)
-    {
-      if (j < ny)
-      {
-        while (!dq.empty() && array_tmp(i, dq.back()) <= array_tmp(i, j))
-          dq.pop_back();
-        dq.push_back(j);
-      }
-
-      while (!dq.empty() && dq.front() < j - 2 * ir)
-        dq.pop_front();
-
-      const int p = j - ir;
-      if (p >= 0 && p < ny && !dq.empty())
-        array_out(i, p) = array_tmp(i, dq.front());
-    }
+#pragma omp for schedule(static)
+    for (int i = 0; i < nx; ++i)
+      sliding_extremum_line<IS_MAX>(&array_tmp(i, 0),
+                                    &array_out(i, 0),
+                                    ny,
+                                    nx,
+                                    ir,
+                                    from_start,
+                                    to_end);
   }
 
   return array_out;
+}
+
+} // namespace
+
+Array local_max(const Array &array, int ir)
+{
+  return sliding_extremum<true>(array, ir);
 }
 
 Array local_mean(const Array &array, int ir)
@@ -104,9 +133,7 @@ Array local_mean(const Array &array, int ir)
 
 Array local_min(const Array &array, int ir)
 {
-  if (!validate_non_empty(array)) return Array();
-
-  return -local_max(-array, ir);
+  return sliding_extremum<false>(array, ir);
 }
 
 Array local_median_deviation(const Array &array, int ir)
