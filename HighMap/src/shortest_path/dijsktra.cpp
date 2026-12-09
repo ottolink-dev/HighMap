@@ -14,6 +14,7 @@
 #include "highmap/geometry/path.hpp"
 #include "highmap/geometry/point.hpp"
 #include "highmap/internal/validation.hpp"
+#include "highmap/logger.hpp"
 #include "highmap/shortest_path.hpp"
 #include "highmap/terrain_tri_mesh.hpp"
 #include "highmap/virtual_array.hpp"
@@ -338,3 +339,58 @@ Path find_path_dijkstra(const Array   &z,
 }
 
 } // namespace hmap
+
+namespace hmap::va
+{
+
+std::vector<Path> find_paths_dijkstra(const ComputeMode                &cm,
+                                      const VirtualArray               &z,
+                                      const std::vector<glm::vec2>     &starts,
+                                      const std::vector<glm::vec2>     &ends,
+                                      const std::vector<std::uint32_t> &seeds,
+                                      size_t control_points_count,
+                                      bool   favor_domain_center)
+{
+  const size_t npaths = starts.size();
+
+  if (ends.size() != npaths || seeds.size() != npaths)
+  {
+    hmap::log::error("find_paths_dijkstra: starts, ends and seeds must have "
+                     "the same size ({}, {}, {})",
+                     starts.size(),
+                     ends.size(),
+                     seeds.size());
+    return {};
+  }
+
+  // a single pass over the tiles for all the paths
+  std::vector<Path> paths(npaths);
+
+  for_each_tile(
+      {&z},
+      {},
+      [&](std::vector<const Array *> p_arrays_in,
+          std::vector<Array *>,
+          const UvTile  &region,
+          ICommunicator &comm)
+      {
+        for (size_t k = 0; k < npaths; ++k)
+        {
+          Path path = hmap::find_path_dijkstra(*p_arrays_in[0],
+                                               starts[k],
+                                               ends[k],
+                                               seeds[k],
+                                               control_points_count,
+                                               favor_domain_center,
+                                               region,
+                                               comm);
+
+          if (comm.rank() == 0) paths[k] = std::move(path);
+        }
+      },
+      cm);
+
+  return paths;
+}
+
+} // namespace hmap::va

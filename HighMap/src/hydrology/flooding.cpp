@@ -2,6 +2,7 @@
  * Public License. The full license is in the file LICENSE, distributed with
  * this software. */
 #include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <future>
 #include <limits>
@@ -20,6 +21,47 @@
 
 namespace hmap
 {
+
+namespace
+{
+
+// Floods from the cell (i, j) the connected cells below z_level which hold
+// less water than z_level - z (depth-first search).
+void flood_from_cell(const Array &z,
+                     Array       &water_depth,
+                     int          i,
+                     int          j,
+                     float        z_level)
+{
+  const std::vector<glm::ivec2> nbrs =
+      {{-1, 0}, {0, 1}, {0, -1}, {1, 0}, {-1, -1}, {-1, 1}, {1, -1}, {1, 1}};
+
+  std::vector<glm::ivec2> queue = {{i, j}};
+
+  while (!queue.empty())
+  {
+    glm::ivec2 ij = queue.back();
+    queue.pop_back();
+
+    for (const auto &idx : nbrs)
+    {
+      glm::ivec2 pq = ij + idx;
+
+      if (pq.x >= 0 && pq.x < z.shape.x && pq.y >= 0 && pq.y < z.shape.y)
+      {
+        float dz = z_level - z(pq.x, pq.y);
+
+        if (z(pq.x, pq.y) < z_level && dz > water_depth(pq.x, pq.y))
+        {
+          water_depth(pq.x, pq.y) = dz;
+          queue.push_back({pq.x, pq.y});
+        }
+      }
+    }
+  }
+}
+
+} // namespace
 
 Array flooding_uniform_level(const Array &z, float zref)
 {
@@ -416,30 +458,7 @@ Array flooding_from_point(const Array   &z,
       return water_depth;
     }
 
-    float                   z_level = z(i, j) + depth_min;
-    std::vector<glm::ivec2> queue = {{i, j}};
-
-    while (!queue.empty())
-    {
-      glm::ivec2 ij = queue.back();
-      queue.pop_back();
-
-      for (const auto &idx : nbrs)
-      {
-        glm::ivec2 pq = ij + idx;
-
-        if (pq.x >= 0 && pq.x < z.shape.x && pq.y >= 0 && pq.y < z.shape.y)
-        {
-          float dz = z_level - z(pq.x, pq.y);
-
-          if (z(pq.x, pq.y) < z_level && dz > water_depth(pq.x, pq.y))
-          {
-            water_depth(pq.x, pq.y) = dz;
-            queue.push_back({pq.x, pq.y});
-          }
-        }
-      }
-    }
+    flood_from_cell(z, water_depth, i, j, z(i, j) + depth_min);
 
     return water_depth;
   }
@@ -559,6 +578,53 @@ Array flooding_from_point(const Array            &z,
   }
 
   Array water_depth(z.shape, 0.f);
+
+  // --- Single tile / non-distributed execution: one flood for all the seeds
+  //
+  // The maximum of the floods of each seed is built in place. Seeds are
+  // taken by decreasing water level: a flood stopped by a cell holding more
+  // water has nothing left to reach beyond it, since the flood which left
+  // that water there went at least as far (its level is at least as high).
+  // Each cell is then flooded once instead of once per seed.
+
+  if (comm.size() <= 1)
+  {
+    if (depth_min == std::numeric_limits<float>::max()) depth_min = 0.f;
+
+    struct Seed
+    {
+      float z_level;
+      int   i, j;
+    };
+
+    std::vector<Seed> seeds;
+    seeds.reserve(i.size());
+
+    for (size_t k = 0; k < i.size(); k++)
+    {
+      if (i[k] < 0 || i[k] >= z.shape.x || j[k] < 0 || j[k] >= z.shape.y)
+        continue;
+
+      const float z_level = z(i[k], j[k]) + depth_min;
+
+      // an undefined level floods nothing
+      if (std::isnan(z_level)) continue;
+
+      seeds.push_back({z_level, i[k], j[k]});
+    }
+
+    std::stable_sort(seeds.begin(),
+                     seeds.end(),
+                     [](const Seed &a, const Seed &b)
+                     { return a.z_level > b.z_level; });
+
+    for (const Seed &seed : seeds)
+      flood_from_cell(z, water_depth, seed.i, seed.j, seed.z_level);
+
+    return water_depth;
+  }
+
+  // --- Multi-tile distributed execution
 
   for (size_t k = 0; k < i.size(); k++)
   {

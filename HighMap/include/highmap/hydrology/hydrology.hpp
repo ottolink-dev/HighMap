@@ -1701,4 +1701,51 @@ Path flow_stream(const ComputeMode       &cm,
                  float                    valley_factor = 0.35f,
                  bool                     truncate_at_intersection = false);
 
+/**
+ * @brief Computes the flow paths of a list of sources across a VirtualArray,
+ * one source after the other, on a single intermediate random terrain
+ * triangular mesh (built once for all the sources).
+ *
+ * Same result as calling flow_stream() for each source with the streams found
+ * so far as `existing_streams` (when `favor_stream_merging` is set). Streams
+ * with less than two points are discarded.
+ *
+ * @param  cm                       Compute mode configuration.
+ * @param  z                        Heightmap VirtualArray.
+ * @param  starts                   Start coordinates (x, y) in [0, 1].
+ * @param  seed                     Random seed for mesh point generation.
+ * @param  control_points_count     Number of control points sampled for the
+ *                                  mesh.
+ * @param  elevation_ratio          Weight for elevation difference in the cost
+ *                                  function (default: 0.5).
+ * @param  distance_exponent        Exponent for the distance/elevation term
+ *                                  (default: 2.0).
+ * @param  upward_penalization      Penalty factor for upward elevation changes
+ *                                  (default: 100.0).
+ * @param  favor_domain_center      Favor passing through the center of the
+ *                                  domain (default: false).
+ * @param  favor_stream_merging     Attract each stream to the streams of the
+ *                                  previous sources (default: true).
+ * @param  valley_radius            Radius around existing stream cells to apply
+ *                                  attraction (default: 0.02).
+ * @param  valley_factor            Attenuation factor per distance unit in
+ *                                  valley attraction (default: 0.35).
+ * @param  truncate_at_intersection Truncate path at first intersection with an
+ *                                  existing stream (default: false).
+ * @return                          The flow paths, in the order of the sources.
+ */
+std::vector<Path> flow_streams(const ComputeMode            &cm,
+                               const VirtualArray           &z,
+                               const std::vector<glm::vec2> &starts,
+                               std::uint32_t                 seed = 0,
+                               size_t control_points_count = 2048,
+                               float  elevation_ratio = 0.5f,
+                               float  distance_exponent = 2.f,
+                               float  upward_penalization = 100.f,
+                               bool   favor_domain_center = false,
+                               bool   favor_stream_merging = true,
+                               float  valley_radius = 0.02f,
+                               float  valley_factor = 0.35f,
+                               bool   truncate_at_intersection = false);
+
 } // namespace hmap::va

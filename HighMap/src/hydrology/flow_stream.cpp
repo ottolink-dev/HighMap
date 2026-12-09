@@ -18,6 +18,7 @@
 #include "highmap/internal/validation.hpp"
 #include "highmap/shortest_path.hpp"
 #include "highmap/terrain_tri_mesh.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 #include "highmap/virtual_array/virtual_array.hpp"
 
 namespace hmap
@@ -230,69 +231,37 @@ Path flow_stream(const Array             &z,
   return path;
 }
 
-Path flow_stream(const TerrainTriMesh    &mesh,
-                 glm::vec2                xy_start,
-                 float                    elevation_ratio,
-                 float                    distance_exponent,
-                 float                    upward_penalization,
-                 bool                     favor_domain_center,
-                 const std::vector<Path> &existing_streams,
-                 float                    valley_radius,
-                 float                    valley_factor,
-                 bool                     truncate_at_intersection)
+namespace
 {
-  if (mesh.size() == 0) return Path();
 
-  const auto &pts = mesh.get_points();
-
-  // find nearest vertex to starting position
-  size_t start_idx = 0;
+// Vertex of the mesh the closest to a position.
+size_t find_nearest_vertex(const std::vector<glm::vec3> &pts, glm::vec2 xy)
+{
+  size_t idx = 0;
   float  min_dist2 = std::numeric_limits<float>::max();
 
   for (size_t i = 0; i < pts.size(); ++i)
   {
-    float dx = pts[i].x - xy_start.x;
-    float dy = pts[i].y - xy_start.y;
+    float dx = pts[i].x - xy.x;
+    float dy = pts[i].y - xy.y;
     float d2 = dx * dx + dy * dy;
 
     if (d2 < min_dist2)
     {
       min_dist2 = d2;
-      start_idx = i;
+      idx = i;
     }
   }
 
-  return flow_stream(mesh,
-                     start_idx,
-                     elevation_ratio,
-                     distance_exponent,
-                     upward_penalization,
-                     favor_domain_center,
-                     existing_streams,
-                     valley_radius,
-                     valley_factor,
-                     truncate_at_intersection);
+  return idx;
 }
 
-Path flow_stream(const TerrainTriMesh    &mesh,
-                 size_t                   start_vertex_index,
-                 float                    elevation_ratio,
-                 float                    distance_exponent,
-                 float                    upward_penalization,
-                 bool                     favor_domain_center,
-                 const std::vector<Path> &existing_streams,
-                 float                    valley_radius,
-                 float                    valley_factor,
-                 bool                     truncate_at_intersection)
+// Exit points along the boundary (convex hull): local minima of the elevation.
+std::vector<size_t> find_boundary_exits(const TerrainTriMesh &mesh)
 {
-  if (mesh.size() == 0 || start_vertex_index >= mesh.size()) return Path();
-
   const auto &points = mesh.get_points();
   const auto &convex_hull = mesh.get_convex_hull();
 
-  if (convex_hull.empty()) return Path();
-
-  // find exit points along the boundary (convex hull)
   std::vector<size_t> exits;
   const size_t        hull_size = convex_hull.size();
 
@@ -316,109 +285,130 @@ Path flow_stream(const TerrainTriMesh    &mesh,
     }
   }
 
-  // ensure boundary exits of existing streams are considered
-  for (const auto &stream : existing_streams)
+  return exits;
+}
+
+// Ensures the boundary exit of an existing stream is part of the exits.
+void add_stream_exit(const TerrainTriMesh &mesh,
+                     const Path           &stream,
+                     std::vector<size_t>  &exits)
+{
+  if (stream.empty()) return;
+
+  const auto &points = mesh.get_points();
+  const auto &convex_hull = mesh.get_convex_hull();
+
+  const auto &last_pt = stream.back();
+  float       min_d2 = std::numeric_limits<float>::max();
+  size_t      closest_hull_idx = convex_hull[0];
+
+  for (size_t h_idx : convex_hull)
   {
-    if (!stream.empty())
+    float dx = points[h_idx].x - last_pt.x;
+    float dy = points[h_idx].y - last_pt.y;
+    float d2 = dx * dx + dy * dy;
+
+    if (d2 < min_d2)
     {
-      const auto &last_pt = stream.back();
-      float       min_d2 = std::numeric_limits<float>::max();
-      size_t      closest_hull_idx = convex_hull[0];
-
-      for (size_t h_idx : convex_hull)
-      {
-        float dx = points[h_idx].x - last_pt.x;
-        float dy = points[h_idx].y - last_pt.y;
-        float d2 = dx * dx + dy * dy;
-
-        if (d2 < min_d2)
-        {
-          min_d2 = d2;
-          closest_hull_idx = h_idx;
-        }
-      }
-
-      if (std::find(exits.begin(), exits.end(), closest_hull_idx) ==
-          exits.end())
-      {
-        exits.push_back(closest_hull_idx);
-      }
+      min_d2 = d2;
+      closest_hull_idx = h_idx;
     }
   }
 
-  // fallback to all boundary vertices if no local dip was detected
-  if (exits.empty())
+  if (std::find(exits.begin(), exits.end(), closest_hull_idx) == exits.end())
   {
-    exits = convex_hull;
+    exits.push_back(closest_hull_idx);
   }
+}
 
-  // --- Compute shortest paths using TerrainTriMesh hydrological metric
+// Lowers the cost multiplier of the vertices close to an existing stream, to
+// attract the new flow paths into the existing riverbeds. The multipliers of
+// several streams combine with a minimum: they can be applied one stream after
+// the other, in any order.
+void apply_stream_attraction(const std::vector<glm::vec3> &points,
+                             const Path                   &stream,
+                             float                         valley_radius,
+                             float                         valley_factor,
+                             std::vector<float>           &multipliers)
+{
+  if (stream.empty()) return;
 
+  float thresh = valley_radius;
+  float thresh2 = thresh * thresh;
+
+  const int npoints = static_cast<int>(points.size());
+
+  // each vertex is independent from the others
+#pragma omp parallel for if (!in_concurrent_tile_worker())
+  for (int i = 0; i < npoints; ++i)
+  {
+    float min_d2 = std::numeric_limits<float>::max();
+
+    for (size_t k = 0; k < stream.size(); ++k)
+    {
+      float dx = points[i].x - stream[k].x;
+      float dy = points[i].y - stream[k].y;
+      float d2 = dx * dx + dy * dy;
+
+      if (d2 < min_d2) min_d2 = d2;
+
+      if (k + 1 < stream.size())
+      {
+        float sx = stream[k + 1].x - stream[k].x;
+        float sy = stream[k + 1].y - stream[k].y;
+        float seg_len2 = sx * sx + sy * sy;
+
+        if (seg_len2 > 1e-12f)
+        {
+          float t = ((points[i].x - stream[k].x) * sx +
+                     (points[i].y - stream[k].y) * sy) /
+                    seg_len2;
+          t = std::clamp(t, 0.f, 1.f);
+          float px = stream[k].x + t * sx;
+          float py = stream[k].y + t * sy;
+          float dist2 = (points[i].x - px) * (points[i].x - px) +
+                        (points[i].y - py) * (points[i].y - py);
+
+          if (dist2 < min_d2) min_d2 = dist2;
+        }
+      }
+    }
+
+    if (min_d2 < thresh2)
+    {
+      float d = std::sqrt(min_d2);
+      float falloff = std::max(0.f, 1.f - (d / thresh) * valley_factor * 2.f);
+      float w = std::max(0.01f, 1.f - 0.9f * falloff);
+      multipliers[i] = std::min(multipliers[i], w);
+    }
+  }
+}
+
+TerrainTriMesh::MeshPathCostConfig make_flow_stream_config(
+    float elevation_ratio,
+    float distance_exponent,
+    float upward_penalization,
+    bool  favor_domain_center)
+{
   TerrainTriMesh::MeshPathCostConfig config;
   config.metric = TerrainTriMesh::MeshPathCostConfig::Metric::HYDROLOGICAL;
   config.elevation_ratio = elevation_ratio;
   config.distance_exponent = distance_exponent;
   config.upward_penalization = upward_penalization;
   config.domain_center_weight = favor_domain_center ? 1.f : 0.f;
+  return config;
+}
 
-  if (!existing_streams.empty())
-  {
-    config.vertex_cost_multipliers.assign(points.size(), 1.0f);
-
-    float thresh = valley_radius;
-    float thresh2 = thresh * thresh;
-
-    for (const auto &stream : existing_streams)
-    {
-      if (stream.empty()) continue;
-
-      for (size_t i = 0; i < points.size(); ++i)
-      {
-        float min_d2 = std::numeric_limits<float>::max();
-
-        for (size_t k = 0; k < stream.size(); ++k)
-        {
-          float dx = points[i].x - stream[k].x;
-          float dy = points[i].y - stream[k].y;
-          float d2 = dx * dx + dy * dy;
-
-          if (d2 < min_d2) min_d2 = d2;
-
-          if (k + 1 < stream.size())
-          {
-            float sx = stream[k + 1].x - stream[k].x;
-            float sy = stream[k + 1].y - stream[k].y;
-            float seg_len2 = sx * sx + sy * sy;
-
-            if (seg_len2 > 1e-12f)
-            {
-              float t = ((points[i].x - stream[k].x) * sx +
-                         (points[i].y - stream[k].y) * sy) /
-                        seg_len2;
-              t = std::clamp(t, 0.f, 1.f);
-              float px = stream[k].x + t * sx;
-              float py = stream[k].y + t * sy;
-              float dist2 = (points[i].x - px) * (points[i].x - px) +
-                            (points[i].y - py) * (points[i].y - py);
-
-              if (dist2 < min_d2) min_d2 = dist2;
-            }
-          }
-        }
-
-        if (min_d2 < thresh2)
-        {
-          float d = std::sqrt(min_d2);
-          float falloff = std::max(0.f,
-                                   1.f - (d / thresh) * valley_factor * 2.f);
-          float w = std::max(0.01f, 1.f - 0.9f * falloff);
-          config.vertex_cost_multipliers[i] = std::min(
-              config.vertex_cost_multipliers[i],
-              w);
-        }
-      }
-    }
-  }
+// Shortest paths from the start vertex with the hydrological metric, keeping
+// the path to the exit with the minimal upward cumulated elevation.
+Path flow_stream_to_exits(const TerrainTriMesh      &mesh,
+                          size_t                     start_vertex_index,
+                          const std::vector<size_t> &exits,
+                          const TerrainTriMesh::MeshPathCostConfig &config,
+                          const std::vector<Path> &existing_streams,
+                          bool                     truncate_at_intersection)
+{
+  const auto &points = mesh.get_points();
 
   TerrainTriMesh::ShortestPathResult result = mesh.compute_shortest_paths(
       start_vertex_index,
@@ -474,16 +464,80 @@ Path flow_stream(const TerrainTriMesh    &mesh,
   return path;
 }
 
-} // namespace hmap
-
-namespace hmap::va
+// Flow paths of a list of sources on a single mesh, each stream being
+// attracted by the previous ones (favor_stream_merging): the same paths as
+// flow_stream() called for each source with the streams found so far.
+std::vector<Path> trace_flow_streams(const TerrainTriMesh         &mesh,
+                                     const std::vector<glm::vec2> &xy_starts,
+                                     float elevation_ratio,
+                                     float distance_exponent,
+                                     float upward_penalization,
+                                     bool  favor_domain_center,
+                                     bool  favor_stream_merging,
+                                     float valley_radius,
+                                     float valley_factor,
+                                     bool  truncate_at_intersection)
 {
+  std::vector<Path> streams;
 
-Path flow_stream(const ComputeMode       &cm,
-                 const VirtualArray      &z,
-                 glm::vec2                start,
-                 std::uint32_t            seed,
-                 size_t                   control_points_count,
+  if (mesh.size() == 0 || mesh.get_convex_hull().empty()) return streams;
+
+  const auto &points = mesh.get_points();
+  const auto &convex_hull = mesh.get_convex_hull();
+
+  streams.reserve(xy_starts.size());
+
+  // the exits and the cost multipliers only depend on the streams found so
+  // far: they are updated with each new stream instead of being rebuilt from
+  // the whole list for every source
+  std::vector<size_t> exits = find_boundary_exits(mesh);
+
+  TerrainTriMesh::MeshPathCostConfig config = make_flow_stream_config(
+      elevation_ratio,
+      distance_exponent,
+      upward_penalization,
+      favor_domain_center);
+
+  const std::vector<Path> no_streams;
+
+  for (const auto &xy_start : xy_starts)
+  {
+    const size_t start_idx = find_nearest_vertex(points, xy_start);
+
+    Path path = flow_stream_to_exits(mesh,
+                                     start_idx,
+                                     exits.empty() ? convex_hull : exits,
+                                     config,
+                                     favor_stream_merging ? streams
+                                                          : no_streams,
+                                     truncate_at_intersection);
+
+    if (path.size() < 2) continue;
+
+    if (favor_stream_merging)
+    {
+      add_stream_exit(mesh, path, exits);
+
+      if (config.vertex_cost_multipliers.empty())
+        config.vertex_cost_multipliers.assign(points.size(), 1.0f);
+
+      apply_stream_attraction(points,
+                              path,
+                              valley_radius,
+                              valley_factor,
+                              config.vertex_cost_multipliers);
+    }
+
+    streams.push_back(std::move(path));
+  }
+
+  return streams;
+}
+
+} // namespace
+
+Path flow_stream(const TerrainTriMesh    &mesh,
+                 glm::vec2                xy_start,
                  float                    elevation_ratio,
                  float                    distance_exponent,
                  float                    upward_penalization,
@@ -492,6 +546,96 @@ Path flow_stream(const ComputeMode       &cm,
                  float                    valley_radius,
                  float                    valley_factor,
                  bool                     truncate_at_intersection)
+{
+  if (mesh.size() == 0) return Path();
+
+  // find nearest vertex to starting position
+  const size_t start_idx = find_nearest_vertex(mesh.get_points(), xy_start);
+
+  return flow_stream(mesh,
+                     start_idx,
+                     elevation_ratio,
+                     distance_exponent,
+                     upward_penalization,
+                     favor_domain_center,
+                     existing_streams,
+                     valley_radius,
+                     valley_factor,
+                     truncate_at_intersection);
+}
+
+Path flow_stream(const TerrainTriMesh    &mesh,
+                 size_t                   start_vertex_index,
+                 float                    elevation_ratio,
+                 float                    distance_exponent,
+                 float                    upward_penalization,
+                 bool                     favor_domain_center,
+                 const std::vector<Path> &existing_streams,
+                 float                    valley_radius,
+                 float                    valley_factor,
+                 bool                     truncate_at_intersection)
+{
+  if (mesh.size() == 0 || start_vertex_index >= mesh.size()) return Path();
+
+  const auto &points = mesh.get_points();
+  const auto &convex_hull = mesh.get_convex_hull();
+
+  if (convex_hull.empty()) return Path();
+
+  // find exit points along the boundary (convex hull)
+  std::vector<size_t> exits = find_boundary_exits(mesh);
+
+  // ensure boundary exits of existing streams are considered
+  for (const auto &stream : existing_streams)
+    add_stream_exit(mesh, stream, exits);
+
+  // fallback to all boundary vertices if no local dip was detected
+  if (exits.empty())
+  {
+    exits = convex_hull;
+  }
+
+  // --- Compute shortest paths using TerrainTriMesh hydrological metric
+
+  TerrainTriMesh::MeshPathCostConfig config = make_flow_stream_config(
+      elevation_ratio,
+      distance_exponent,
+      upward_penalization,
+      favor_domain_center);
+
+  if (!existing_streams.empty())
+  {
+    config.vertex_cost_multipliers.assign(points.size(), 1.0f);
+
+    for (const auto &stream : existing_streams)
+      apply_stream_attraction(points,
+                              stream,
+                              valley_radius,
+                              valley_factor,
+                              config.vertex_cost_multipliers);
+  }
+
+  return flow_stream_to_exits(mesh,
+                              start_vertex_index,
+                              exits,
+                              config,
+                              existing_streams,
+                              truncate_at_intersection);
+}
+
+} // namespace hmap
+
+namespace hmap::va
+{
+
+namespace
+{
+
+// Random terrain mesh of the whole heightmap (collective over the tiles).
+TerrainTriMesh generate_random_mesh(const ComputeMode  &cm,
+                                    const VirtualArray &z,
+                                    size_t              control_points_count,
+                                    std::uint32_t       seed)
 {
   TerrainTriMesh mesh;
 
@@ -517,16 +661,74 @@ Path flow_stream(const ComputeMode       &cm,
       },
       cm);
 
-  return flow_stream(mesh,
-                     start,
-                     elevation_ratio,
-                     distance_exponent,
-                     upward_penalization,
-                     favor_domain_center,
-                     existing_streams,
-                     valley_radius,
-                     valley_factor,
-                     truncate_at_intersection);
+  return mesh;
+}
+
+} // namespace
+
+Path flow_stream(const ComputeMode       &cm,
+                 const VirtualArray      &z,
+                 glm::vec2                start,
+                 std::uint32_t            seed,
+                 size_t                   control_points_count,
+                 float                    elevation_ratio,
+                 float                    distance_exponent,
+                 float                    upward_penalization,
+                 bool                     favor_domain_center,
+                 const std::vector<Path> &existing_streams,
+                 float                    valley_radius,
+                 float                    valley_factor,
+                 bool                     truncate_at_intersection)
+{
+  const TerrainTriMesh mesh = generate_random_mesh(cm,
+                                                   z,
+                                                   control_points_count,
+                                                   seed);
+
+  return hmap::flow_stream(mesh,
+                           start,
+                           elevation_ratio,
+                           distance_exponent,
+                           upward_penalization,
+                           favor_domain_center,
+                           existing_streams,
+                           valley_radius,
+                           valley_factor,
+                           truncate_at_intersection);
+}
+
+std::vector<Path> flow_streams(const ComputeMode            &cm,
+                               const VirtualArray           &z,
+                               const std::vector<glm::vec2> &starts,
+                               std::uint32_t                 seed,
+                               size_t control_points_count,
+                               float  elevation_ratio,
+                               float  distance_exponent,
+                               float  upward_penalization,
+                               bool   favor_domain_center,
+                               bool   favor_stream_merging,
+                               float  valley_radius,
+                               float  valley_factor,
+                               bool   truncate_at_intersection)
+{
+  if (starts.empty()) return {};
+
+  // the mesh is the same for every source: build it once
+  const TerrainTriMesh mesh = generate_random_mesh(cm,
+                                                   z,
+                                                   control_points_count,
+                                                   seed);
+
+  return hmap::trace_flow_streams(mesh,
+                                  starts,
+                                  elevation_ratio,
+                                  distance_exponent,
+                                  upward_penalization,
+                                  favor_domain_center,
+                                  favor_stream_merging,
+                                  valley_radius,
+                                  valley_factor,
+                                  truncate_at_intersection);
 }
 
 } // namespace hmap::va
