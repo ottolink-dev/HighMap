@@ -10,6 +10,7 @@
 #include "highmap/internal/validation.hpp"
 #include "highmap/logger.hpp"
 #include "highmap/synthesis.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
@@ -88,16 +89,34 @@ struct PatchDictionary
   int                dim_hr = 0;
   int                n_atoms = 0;
   std::vector<float> atoms_lr; // n_atoms x dim_lr, unit L2 norm
-  std::vector<float> atoms_hr; // n_atoms x dim_hr, scaled by the LR norm
+
+  // The high-resolution atom paired with the atom a is the patch of the
+  // exemplar at (hr_i0[a], hr_j0[a]), its mean mean_hr[a] removed, masked
+  // and divided by the low-resolution norm norm[a] (so that the coefficients
+  // computed on the LR atoms apply directly). Its values are computed where
+  // they are used: storing all of them takes n_atoms x dim_hr floats.
+  std::vector<int>    hr_i0;
+  std::vector<int>    hr_j0;
+  std::vector<float>  norm;
+  std::vector<double> mean_hr;
+
+  float atom_hr(const Array &exemplar_hr,
+                const Array &mask_hr,
+                int          a,
+                int          p,
+                int          q) const
+  {
+    return (float)(exemplar_hr(this->hr_i0[a] + p, this->hr_j0[a] + q) -
+                   this->mean_hr[a]) *
+           mask_hr(p, q) / this->norm[a];
+  }
 };
 
-PatchDictionary build_dictionary(const Array &exemplar_hr,
-                                 const Array &exemplar_lr,
+PatchDictionary build_dictionary(const Array &exemplar_lr,
                                  int          factor,
                                  int          patch_size,
                                  int          stride,
-                                 const Array &mask_lr,
-                                 const Array &mask_hr)
+                                 const Array &mask_lr)
 {
   PatchDictionary dict;
 
@@ -109,63 +128,64 @@ PatchDictionary build_dictionary(const Array &exemplar_hr,
 
   const int d1 = (exemplar_lr.shape.x - n) / stride + 1;
   const int d2 = (exemplar_lr.shape.y - n) / stride + 1;
+  const int n_candidates = d1 * d2;
 
   // patches with no variation (relative to the exemplar range) are useless
   // as atoms and would blow up the normalization
   const float norm_min = 1e-6f * (exemplar_lr.max() - exemplar_lr.min());
 
-  dict.atoms_lr.reserve((size_t)d1 * d2 * dict.dim_lr);
-  dict.atoms_hr.reserve((size_t)d1 * d2 * dict.dim_hr);
+  // low-resolution atoms of all the patches of the exemplar, each one on its
+  // own: mean removed, masked, unit norm
+  std::vector<float> norms(n_candidates);
+  dict.atoms_lr.resize((size_t)n_candidates * dict.dim_lr);
 
-  std::vector<float> v_lr(dict.dim_lr);
-  std::vector<float> v_hr(dict.dim_hr);
+#pragma omp parallel for if (!in_concurrent_tile_worker())
+  for (int c = 0; c < n_candidates; c++)
+  {
+    const int i0 = (c % d1) * stride;
+    const int j0 = (c / d1) * stride;
+    float    *v_lr = &dict.atoms_lr[(size_t)c * dict.dim_lr];
 
-  for (int jp = 0; jp < d2; jp++)
-    for (int ip = 0; ip < d1; ip++)
-    {
-      const int i0 = ip * stride;
-      const int j0 = jp * stride;
+    double mean = 0.0;
+    for (int q = 0; q < n; q++)
+      for (int p = 0; p < n; p++)
+        mean += exemplar_lr(i0 + p, j0 + q);
+    mean /= (double)dict.dim_lr;
 
-      // low-resolution atom: mean removed, masked, unit norm
-      double mean = 0.0;
-      for (int q = 0; q < n; q++)
-        for (int p = 0; p < n; p++)
-          mean += exemplar_lr(i0 + p, j0 + q);
-      mean /= (double)dict.dim_lr;
+    double norm2 = 0.0;
+    for (int q = 0; q < n; q++)
+      for (int p = 0; p < n; p++)
+      {
+        float v = (float)(exemplar_lr(i0 + p, j0 + q) - mean) * mask_lr(p, q);
+        v_lr[p * n + q] = v;
+        norm2 += (double)v * v;
+      }
 
-      double norm2 = 0.0;
-      for (int q = 0; q < n; q++)
-        for (int p = 0; p < n; p++)
-        {
-          float v = (float)(exemplar_lr(i0 + p, j0 + q) - mean) * mask_lr(p, q);
-          v_lr[p * n + q] = v;
-          norm2 += (double)v * v;
-        }
+    norms[c] = (float)std::sqrt(norm2);
 
-      const float norm = (float)std::sqrt(norm2);
-      if (norm <= norm_min) continue;
+    if (norms[c] > norm_min)
+      for (int idx = 0; idx < dict.dim_lr; idx++)
+        v_lr[idx] /= norms[c];
+  }
 
-      // paired high-resolution atom, scaled by the low-resolution norm so
-      // that the coefficients computed on the LR atoms apply directly
-      const int I0 = i0 * factor;
-      const int J0 = j0 * factor;
+  // only the patches with some variation are kept, in their order
+  for (int c = 0; c < n_candidates; c++)
+  {
+    if (norms[c] <= norm_min) continue;
 
-      double mean_hr = 0.0;
-      for (int q = 0; q < nh; q++)
-        for (int p = 0; p < nh; p++)
-          mean_hr += exemplar_hr(I0 + p, J0 + q);
-      mean_hr /= (double)dict.dim_hr;
+    if (dict.n_atoms < c)
+      std::copy_n(&dict.atoms_lr[(size_t)c * dict.dim_lr],
+                  dict.dim_lr,
+                  &dict.atoms_lr[(size_t)dict.n_atoms * dict.dim_lr]);
 
-      for (int q = 0; q < nh; q++)
-        for (int p = 0; p < nh; p++)
-          v_hr[p * nh + q] = (float)(exemplar_hr(I0 + p, J0 + q) - mean_hr) *
-                             mask_hr(p, q) / norm;
+    dict.hr_i0.push_back((c % d1) * stride * factor);
+    dict.hr_j0.push_back((c / d1) * stride * factor);
+    dict.norm.push_back(norms[c]);
+    dict.n_atoms++;
+  }
 
-      for (float v : v_lr)
-        dict.atoms_lr.push_back(v / norm);
-      dict.atoms_hr.insert(dict.atoms_hr.end(), v_hr.begin(), v_hr.end());
-      dict.n_atoms++;
-    }
+  dict.atoms_lr.resize((size_t)dict.n_atoms * dict.dim_lr);
+  dict.mean_hr.assign(dict.n_atoms, 0.0);
 
   return dict;
 }
@@ -391,13 +411,11 @@ Array terrain_super_resolution(const Array &array,
   Array mask_lr = build_patch_mask(n);
   Array mask_hr = build_patch_mask(nh);
 
-  PatchDictionary dict = build_dictionary(exemplar,
-                                          exemplar_lr,
+  PatchDictionary dict = build_dictionary(exemplar_lr,
                                           factor,
                                           n,
                                           analysis_stride,
-                                          mask_lr,
-                                          mask_hr);
+                                          mask_lr);
 
   if (dict.n_atoms == 0)
   {
@@ -420,7 +438,9 @@ Array terrain_super_resolution(const Array &array,
   std::vector<SparseCode> codes(n_patches);
   std::vector<float>      means(n_patches);
 
-#pragma omp parallel
+  const bool use_threads = !in_concurrent_tile_worker();
+
+#pragma omp parallel if (use_threads)
   {
     std::vector<float>  x(dict.dim_lr);
     std::vector<float>  residual(dict.dim_lr);
@@ -450,35 +470,60 @@ Array terrain_super_resolution(const Array &array,
 
   // --- high-resolution synthesis: mask-weighted blend of the coded patches
 
-  Array acc(padded.shape * factor);
-  Array weight(padded.shape * factor);
+  // means of the high-resolution atoms used by the codes (see PatchDictionary)
+  std::vector<char> is_used(dict.n_atoms, 0);
+  for (const SparseCode &code : codes)
+    for (int a : code.atoms)
+      is_used[a] = 1;
 
-  std::vector<float> v_hr(dict.dim_hr);
-
-  for (int k = 0; k < n_patches; k++)
+#pragma omp parallel for schedule(dynamic) if (use_threads)
+  for (int a = 0; a < dict.n_atoms; a++)
   {
-    const int I0 = (k % e1) * synthesis_stride * factor;
-    const int J0 = (k / e1) * synthesis_stride * factor;
+    if (!is_used[a]) continue;
 
+    double mean_hr = 0.0;
     for (int q = 0; q < nh; q++)
       for (int p = 0; p < nh; p++)
-        v_hr[p * nh + q] = means[k] * mask_hr(p, q);
+        mean_hr += exemplar(dict.hr_i0[a] + p, dict.hr_j0[a] + q);
+    dict.mean_hr[a] = mean_hr / (double)dict.dim_hr;
+  }
 
-    for (size_t l = 0; l < codes[k].atoms.size(); l++)
+  // the output is cut in bands of rows shared between the threads, each band
+  // receiving the patches which reach it in the order of the patches, as when
+  // they are added one after the other
+  Array     acc(padded.shape * factor);
+  Array     weight(padded.shape * factor);
+  const int step = synthesis_stride * factor;
+  const int band = 32;
+  const int n_bands = (acc.shape.y + band - 1) / band;
+
+#pragma omp parallel for schedule(dynamic) if (use_threads)
+  for (int b = 0; b < n_bands; b++)
+  {
+    const int ja = b * band;
+    const int jb = std::min(acc.shape.y, ja + band);
+
+    // rows of patches which reach the band
+    const int jr_lo = ja < nh ? 0 : (ja - nh) / step + 1;
+    const int jr_hi = std::min(e2 - 1, (jb - 1) / step);
+
+    for (int k = jr_lo * e1; k < (jr_hi + 1) * e1; k++)
     {
-      const float
-          *atom = &dict.atoms_hr[(size_t)codes[k].atoms[l] * dict.dim_hr];
-      const float c = codes[k].coeffs[l];
-      for (int idx = 0; idx < dict.dim_hr; idx++)
-        v_hr[idx] += c * atom[idx];
-    }
+      const int I0 = (k % e1) * step;
+      const int J0 = (k / e1) * step;
 
-    for (int q = 0; q < nh; q++)
-      for (int p = 0; p < nh; p++)
-      {
-        acc(I0 + p, J0 + q) += v_hr[p * nh + q];
-        weight(I0 + p, J0 + q) += mask_hr(p, q);
-      }
+      for (int q = std::max(ja - J0, 0); q < std::min(jb - J0, nh); q++)
+        for (int p = 0; p < nh; p++)
+        {
+          float v = means[k] * mask_hr(p, q);
+          for (size_t l = 0; l < codes[k].atoms.size(); l++)
+            v += codes[k].coeffs[l] *
+                 dict.atom_hr(exemplar, mask_hr, codes[k].atoms[l], p, q);
+
+          acc(I0 + p, J0 + q) += v;
+          weight(I0 + p, J0 + q) += mask_hr(p, q);
+        }
+    }
   }
 
   // --- normalize and crop the padding
@@ -488,6 +533,7 @@ Array terrain_super_resolution(const Array &array,
 
   int n_holes = 0;
 
+#pragma omp parallel for reduction(+ : n_holes) if (use_threads)
   for (int j = 0; j < shape_out.y; j++)
     for (int i = 0; i < shape_out.x; i++)
     {

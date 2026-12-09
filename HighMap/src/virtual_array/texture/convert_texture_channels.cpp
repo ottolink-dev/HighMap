@@ -29,12 +29,13 @@ VirtualTexture convert_texture_channels(const VirtualTexture &src,
   const int src_channels = src.channels();
   const int copy_channels = std::min(src_channels, dst_channels);
 
-  // Create destination texture
+  // Create destination texture (same storage kind as the source, every tile
+  // of every channel is written below)
   VirtualTexture dst(src.shape,
                      src.tile_shape,
                      src.halo,
                      dst_channels,
-                     src.channel(0).storage->clone());
+                     src.channel(0).storage->clone_empty());
 
   // Build VirtualArray pointer lists
   std::vector<const VirtualArray *> src_vas;
