@@ -10,6 +10,7 @@
 
 #include "highmap/array.hpp"
 #include "highmap/filters.hpp"
+#include "highmap/internal/patch_map.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/logger.hpp"
 #include "highmap/transform.hpp"
@@ -143,27 +144,6 @@ Array generate_mask(glm::ivec2 shape, std::vector<int> cut_path_i, int ir)
   return mask;
 }
 
-void helper_flip_rot_transpose(Array &array,
-                               bool   do_flip,
-                               int    rot_steps,
-                               bool   do_transpose)
-{
-  if (do_flip) flip_lr(array);
-
-  // square patches support arbitrary 90-degree step rotations and transposition
-  if (array.shape.x == array.shape.y)
-  {
-    if (rot_steps == 1)
-      rot90(array);
-    else if (rot_steps == 2)
-      rot180(array);
-    else if (rot_steps == 3)
-      rot270(array);
-
-    if (do_transpose) transpose(array);
-  }
-}
-
 Array get_random_patch(const Array          &array,
                        glm::ivec2            patch_shape,
                        std::mt19937         &gen,
@@ -176,32 +156,14 @@ Array get_random_patch(const Array          &array,
   if (!validate_non_empty(array) || !validate_shape(patch_shape))
     return Array();
 
-  // clamp patch shape to array bounds
-  int pw = std::min(patch_shape.x, array.shape.x);
-  int ph = std::min(patch_shape.y, array.shape.y);
+  const PatchMap patch_map = draw_random_patch(array,
+                                               patch_shape,
+                                               gen,
+                                               patch_flip,
+                                               patch_rotate,
+                                               patch_transpose);
 
-  // uniform sampling of valid start coordinates across the source heightmap
-  int max_i = std::max(0, array.shape.x - pw);
-  int max_j = std::max(0, array.shape.y - ph);
-
-  std::uniform_int_distribution<int> dis_i(0, max_i);
-  std::uniform_int_distribution<int> dis_j(0, max_j);
-  std::uniform_int_distribution<int> dis_rot(0, 3);
-  std::bernoulli_distribution        dis_bool(0.5);
-
-  int i_start = dis_i(gen);
-  int j_start = dis_j(gen);
-  int i_end = i_start + pw;
-  int j_end = j_start + ph;
-
-  Array patch = array.extract_slice(glm::ivec4(i_start, i_end, j_start, j_end));
-
-  // sample transformations uniformly
-  bool do_flip = patch_flip && dis_bool(gen);
-  int  rot_steps = patch_rotate ? dis_rot(gen) : 0;
-  bool do_transpose = patch_transpose && dis_bool(gen);
-
-  helper_flip_rot_transpose(patch, do_flip, rot_steps, do_transpose);
+  Array patch = patch_map.extract(array, patch_shape);
 
   // apply the patch extraction with the same parameters to the
   // secondary arrays
@@ -213,10 +175,7 @@ Array get_random_patch(const Array          &array,
     {
       if (!pa || !validate_same_shape(array, *pa)) continue;
 
-      Array sec_patch = pa->extract_slice(
-          glm::ivec4(i_start, i_end, j_start, j_end));
-      helper_flip_rot_transpose(sec_patch, do_flip, rot_steps, do_transpose);
-      p_secondary_patches->push_back(std::move(sec_patch));
+      p_secondary_patches->push_back(patch_map.extract(*pa, patch_shape));
     }
   }
 

@@ -15,37 +15,15 @@
 namespace hmap
 {
 
-void add_kernel(Array &array, const Array &kernel, int ic, int jc)
+namespace
 {
-  if (!validate_non_empty(array) || !validate_non_empty(kernel)) return;
 
-  // truncate kernel to make it fit into the heightmap array
-  int nk_i0 = (int)(std::floor(0.5f * kernel.shape.x)); // left
-  int nk_i1 = kernel.shape.x - nk_i0;                   // right
-  int nk_j0 = (int)(std::floor(0.5f * kernel.shape.y));
-  int nk_j1 = kernel.shape.y - nk_j0;
-
-  int ik0 = std::max(0, nk_i0 - ic);
-  int jk0 = std::max(0, nk_j0 - jc);
-  int ik1 = std::min(kernel.shape.x,
-                     kernel.shape.x - (ic + nk_i1 - array.shape.x));
-  int jk1 = std::min(kernel.shape.y,
-                     kernel.shape.y - (jc + nk_j1 - array.shape.y));
-
-  // where it goes in the array
-  int i0 = std::max(ic - nk_i0, 0);
-  int j0 = std::max(jc - nk_j0, 0);
-
-  for (int j = jk0; j < jk1; j++)
-    for (int i = ik0; i < ik1; i++)
-      array(i - ik0 + i0, j - jk0 + j0) += kernel(i, j);
-}
-
-void add_kernel_maximum_smooth(Array       &array,
-                               const Array &kernel,
-                               float        k_smooth,
-                               int          ic,
-                               int          jc)
+template <typename BlendOp>
+void stamp_kernel(Array       &array,
+                  const Array &kernel,
+                  int          ic,
+                  int          jc,
+                  BlendOp      blend_op)
 {
   if (!validate_non_empty(array) || !validate_non_empty(kernel)) return;
 
@@ -69,11 +47,34 @@ void add_kernel_maximum_smooth(Array       &array,
   for (int j = jk0; j < jk1; j++)
     for (int i = ik0; i < ik1; i++)
     {
-      float v_prev = array(i - ik0 + i0, j - jk0 + j0);
-      float v_new = kernel(i, j);
-      array(i - ik0 + i0,
-            j - jk0 + j0) = maximum_smooth(v_prev, v_new, k_smooth);
+      float &dst = array(i - ik0 + i0, j - jk0 + j0);
+      dst = blend_op(dst, kernel(i, j));
     }
+}
+
+} // namespace
+
+void add_kernel(Array &array, const Array &kernel, int ic, int jc)
+{
+  stamp_kernel(array,
+               kernel,
+               ic,
+               jc,
+               [](float v_prev, float v_new) { return v_prev + v_new; });
+}
+
+void add_kernel_maximum_smooth(Array       &array,
+                               const Array &kernel,
+                               float        k_smooth,
+                               int          ic,
+                               int          jc)
+{
+  stamp_kernel(array,
+               kernel,
+               ic,
+               jc,
+               [k_smooth](float v_prev, float v_new)
+               { return maximum_smooth(v_prev, v_new, k_smooth); });
 }
 
 Array hstack(const Array &array1, const Array &array2) // friend function
