@@ -898,8 +898,14 @@ glm\+::vec3 \mbox{\hyperlink{namespacehmap_afb1704d090092eb82be2db22fe74dd29}{hs
 \begin{DoxyCompactList}\small\item\em Mix two textures based on a transparency mask. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_a31a770d3f3a00d8cf4dd8478b5a50a17}{mix}} (const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*} $>$ \&texs, \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}} method=\mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}})
 \begin{DoxyCompactList}\small\item\em Mix a list of textures sequentially. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_a7cc136b364cf8b8ade4d83120fac3521}{mix}} (const std\+::vector$<$ std\+::array$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}, 4 $>$ $>$ \&texs, \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}} method=\mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}})
+\begin{DoxyCompactList}\small\item\em Mix a list of textures sequentially, the 4 channels of each texture given as arrays\+: the same result as mix(texs, method) on these textures, without copying them. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_a7afbf122a0a23aac85c4e82ad621946e}{mix}} (const std\+::array$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}, 4 $>$ \&tex1, const std\+::array$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}, 4 $>$ \&tex2, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&mask, \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}} method=\mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}}, float \mbox{\hyperlink{namespacehmap_ab1e1b26c0c1eb51d0b256db94d6ca22e}{gain}}=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
+\begin{DoxyCompactList}\small\item\em Mix two textures with a mask, the 4 channels of each texture given as arrays\+: the same result as mix(tex1, tex2, mask, method, gain) on these textures, without copying them. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_a5421f279cef2873c17b26c610a7fd87a}{mix\+\_\+normal\+\_\+map}} (const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&nmap\+\_\+base, const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&nmap\+\_\+detail, float detail\+\_\+scaling, \mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9b}{Normal\+Map\+Blending\+Method}} blending\+\_\+method)
 \begin{DoxyCompactList}\small\item\em Blend two normal maps into a single output normal map. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_ad004d2a88b14c57b450710ff7aa0d2c9}{mix\+\_\+normal\+\_\+map}} (const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&nmap\+\_\+base, const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&nmap\+\_\+detail, float detail\+\_\+scaling, \mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9b}{Normal\+Map\+Blending\+Method}} blending\+\_\+method)
+\begin{DoxyCompactList}\small\item\em \doxylink{namespacehmap_a5421f279cef2873c17b26c610a7fd87a}{mix\+\_\+normal\+\_\+map()} on channels given as arrays (base\+: 3 or 4 channels, the fourth one being the alpha; detail\+: at least 3), without first copying them into textures. \end{DoxyCompactList}\item 
 glm\+::vec3 \mbox{\hyperlink{namespacehmap_a54eb8ce4196d73517024dbe2af5af81b}{shade\+\_\+color}} (const glm\+::vec3 \&color, float t)
 \begin{DoxyCompactList}\small\item\em Adjust color by shading parameter t clamped to \mbox{[}0, 1\mbox{]}. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a473177c74de27a056808d861d35eb1f3}{shade\+\_\+color}} (\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&tex, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&factor)
@@ -8177,7 +8183,7 @@ Luminance \doxylink{classhmap_1_1Array}{Array}.
 \end{DoxySeeAlso}
 \Hypertarget{namespacehmap_ad5894053c042e2076fbbc7003bf69451}\index{hmap@{hmap}!mix@{mix}}
 \index{mix@{mix}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [1/6]}}
 {\footnotesize\ttfamily \label{namespacehmap_ad5894053c042e2076fbbc7003bf69451} 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::mix (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&}]{tex1}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&}]{tex2}{, }\item[{\mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}}}]{method}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}}}}\end{DoxyParamCaption})}
 
@@ -8322,7 +8328,7 @@ Mixed \doxylink{classhmap_1_1Texture}{Texture}.
 \mbox{\hyperlink{ex_mixbox_8cpp-example}{ex\+\_\+mixbox.\+cpp}}.\end{Desc}
 \Hypertarget{namespacehmap_aba3c0883b647456926804368b2a0728e}\index{hmap@{hmap}!mix@{mix}}
 \index{mix@{mix}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [2/6]}}
 {\footnotesize\ttfamily \label{namespacehmap_aba3c0883b647456926804368b2a0728e} 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::mix (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&}]{tex1}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&}]{tex2}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{mask}{, }\item[{\mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}}}]{method}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}}}, }\item[{float}]{gain}{ = {\ttfamily 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption})}
 
@@ -8350,7 +8356,7 @@ Mixed \doxylink{classhmap_1_1Texture}{Texture}.
 \end{DoxyReturn}
 \Hypertarget{namespacehmap_a31a770d3f3a00d8cf4dd8478b5a50a17}\index{hmap@{hmap}!mix@{mix}}
 \index{mix@{mix}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [3/6]}}
 {\footnotesize\ttfamily \label{namespacehmap_a31a770d3f3a00d8cf4dd8478b5a50a17} 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::mix (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \texorpdfstring{$\ast$}{*} $>$ \&}]{texs}{, }\item[{\mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}}}]{method}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}}}}\end{DoxyParamCaption})}
 
@@ -8368,9 +8374,55 @@ Mix a list of textures sequentially.
 \begin{DoxyReturn}{Returns}
 Mixed \doxylink{classhmap_1_1Texture}{Texture}. 
 \end{DoxyReturn}
+\Hypertarget{namespacehmap_a7cc136b364cf8b8ade4d83120fac3521}\index{hmap@{hmap}!mix@{mix}}
+\index{mix@{mix}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [4/6]}}
+{\footnotesize\ttfamily \label{namespacehmap_a7cc136b364cf8b8ade4d83120fac3521} 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::mix (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ std\+::array$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}, 4 $>$ $>$ \&}]{texs}{, }\item[{\mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}}}]{method}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}}}}\end{DoxyParamCaption})}
+
+
+
+Mix a list of textures sequentially, the 4 channels of each texture given as arrays\+: the same result as mix(texs, method) on these textures, without copying them. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em texs} & Input list of textures, texs\mbox{[}t\mbox{]}\mbox{[}c\mbox{]} being the channel c of the texture t. \\
+\hline
+{\em method} & Mixing method to use. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Mixed \doxylink{classhmap_1_1Texture}{Texture}. 
+\end{DoxyReturn}
+\Hypertarget{namespacehmap_a7afbf122a0a23aac85c4e82ad621946e}\index{hmap@{hmap}!mix@{mix}}
+\index{mix@{mix}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [5/6]}}
+{\footnotesize\ttfamily \label{namespacehmap_a7afbf122a0a23aac85c4e82ad621946e} 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::mix (\begin{DoxyParamCaption}\item[{const std\+::array$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}, 4 $>$ \&}]{tex1}{, }\item[{const std\+::array$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}, 4 $>$ \&}]{tex2}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{mask}{, }\item[{\mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}}}]{method}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}}}, }\item[{float}]{gain}{ = {\ttfamily 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption})}
+
+
+
+Mix two textures with a mask, the 4 channels of each texture given as arrays\+: the same result as mix(tex1, tex2, mask, method, gain) on these textures, without copying them. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tex1} & First texture, tex1\mbox{[}c\mbox{]} being its channel c. \\
+\hline
+{\em tex2} & Second texture. \\
+\hline
+{\em mask} & Mixing ratio (0\+: tex1, 1\+: tex2). \\
+\hline
+{\em method} & Mixing method to use. \\
+\hline
+{\em gain} & Gain applied to the mask. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Mixed \doxylink{classhmap_1_1Texture}{Texture}. 
+\end{DoxyReturn}
 \Hypertarget{namespacehmap_a5421f279cef2873c17b26c610a7fd87a}\index{hmap@{hmap}!mix\_normal\_map@{mix\_normal\_map}}
 \index{mix\_normal\_map@{mix\_normal\_map}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{mix\_normal\_map()}{mix\_normal\_map()}}
+\doxysubsubsection{\texorpdfstring{mix\_normal\_map()}{mix\_normal\_map()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily \label{namespacehmap_a5421f279cef2873c17b26c610a7fd87a} 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::mix\+\_\+normal\+\_\+map (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&}]{nmap\+\_\+base}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \&}]{nmap\+\_\+detail}{, }\item[{float}]{detail\+\_\+scaling}{, }\item[{\mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9b}{Normal\+Map\+Blending\+Method}}}]{blending\+\_\+method}{}\end{DoxyParamCaption})}
 
@@ -8397,6 +8449,30 @@ Blended \doxylink{classhmap_1_1Texture}{Texture} normal map.
 \begin{DoxySeeAlso}{See also}
 \doxylink{test__texture_8cpp}{tests/src/test\+\_\+texture.\+cpp} (Texture\+Colorize.\+Custom\+Colormap\+And\+Operations) 
 \end{DoxySeeAlso}
+\Hypertarget{namespacehmap_ad004d2a88b14c57b450710ff7aa0d2c9}\index{hmap@{hmap}!mix\_normal\_map@{mix\_normal\_map}}
+\index{mix\_normal\_map@{mix\_normal\_map}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{mix\_normal\_map()}{mix\_normal\_map()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacehmap_ad004d2a88b14c57b450710ff7aa0d2c9} 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::mix\+\_\+normal\+\_\+map (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&}]{nmap\+\_\+base}{, }\item[{const std\+::vector$<$ const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} $>$ \&}]{nmap\+\_\+detail}{, }\item[{float}]{detail\+\_\+scaling}{, }\item[{\mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9b}{Normal\+Map\+Blending\+Method}}}]{blending\+\_\+method}{}\end{DoxyParamCaption})}
+
+
+
+\doxylink{namespacehmap_a5421f279cef2873c17b26c610a7fd87a}{mix\+\_\+normal\+\_\+map()} on channels given as arrays (base\+: 3 or 4 channels, the fourth one being the alpha; detail\+: at least 3), without first copying them into textures. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nmap\+\_\+base} & Channels of the base normal map. \\
+\hline
+{\em nmap\+\_\+detail} & Channels of the detail normal map. \\
+\hline
+{\em detail\+\_\+scaling} & Strength of the detail normal map. \\
+\hline
+{\em blending\+\_\+method} & Normal map blending method. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Blended \doxylink{classhmap_1_1Texture}{Texture} normal map. 
+\end{DoxyReturn}
 \Hypertarget{namespacehmap_a54eb8ce4196d73517024dbe2af5af81b}\index{hmap@{hmap}!shade\_color@{shade\_color}}
 \index{shade\_color@{shade\_color}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{shade\_color()}{shade\_color()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
@@ -39236,7 +39312,7 @@ void hmap\+::for\+\_\+each\+\_\+pixel (\begin{DoxyParamCaption}\item[{\mbox{\hyp
 
 \Hypertarget{namespacehmap_a6ebf76bf33ea49a0db0321b5877d9ec0}\index{hmap@{hmap}!mix@{mix}}
 \index{mix@{mix}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+\doxysubsubsection{\texorpdfstring{mix()}{mix()}\hspace{0.1cm}{\footnotesize\ttfamily [6/6]}}
 {\footnotesize\ttfamily \label{namespacehmap_a6ebf76bf33ea49a0db0321b5877d9ec0} 
 \mbox{\hyperlink{structhmap_1_1Biome}{Biome}} hmap\+::mix (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1Biome}{Biome}} $>$ \&}]{biomes}{, }\item[{const std\+::vector$<$ float $>$ \&}]{weights}{}\end{DoxyParamCaption})}
 
