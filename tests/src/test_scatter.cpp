@@ -874,5 +874,6 @@ TEST(ScatterFieldTest, ToPly)
   EXPECT_TRUE(has_radius_prop);
   EXPECT_TRUE(has_class_prop);
 
+  file.close();
   std::filesystem::remove(fname);
 }

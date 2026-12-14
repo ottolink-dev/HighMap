@@ -20,7 +20,7 @@ namespace hmap
 {
 
 class Cloud;
-struct Point;
+class Point;
 
 /**
  * @brief 2D KD-Tree for spatial point queries.
