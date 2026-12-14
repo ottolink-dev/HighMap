@@ -1,5 +1,6 @@
 var NAVTREEINDEX26 =
 {
+"test__point_8cpp.html#a14d69667ae35e6628b4b3b8be25944fa":[19,0,2,0,70,8],
 "test__point_8cpp.html#a1897145540705f2ed8891169448f12f8":[19,0,2,0,70,27],
 "test__point_8cpp.html#a24c1a14b7f26749320d80c4cd6ebb78d":[19,0,2,0,70,14],
 "test__point_8cpp.html#a2df7cebaf72887322aa3a01a465c8ca4":[19,0,2,0,70,17],
@@ -248,6 +249,5 @@ var NAVTREEINDEX26 =
 "test__terrain__super__resolution_8cpp.html#a1ce551c69244a1184b4f19214afb341d":[19,0,2,0,90,3],
 "test__terrain__super__resolution_8cpp.html#a2c9ce05c1c8d5656695361385f625c83":[19,0,2,0,90,5],
 "test__terrain__super__resolution_8cpp.html#a62f7814a8a33d28ab9746512eee6c172":[19,0,2,0,90,0],
-"test__terrain__super__resolution_8cpp.html#a96f6404d4b4cc84fd9e80914cbbcdd59":[19,0,2,0,90,4],
-"test__terrain__super__resolution_8cpp.html#ac2c0c7f692e0da0bf9d4d7d9d6aa7493":[19,0,2,0,90,2]
+"test__terrain__super__resolution_8cpp.html#a96f6404d4b4cc84fd9e80914cbbcdd59":[19,0,2,0,90,4]
 };
