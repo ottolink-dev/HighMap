@@ -123,7 +123,8 @@ var searchData=
   ['export_5fvirtual_5farray_120',['export_virtual_array',['../namespacehmap.html#a126f0152947cde103de88d789edcadc2',1,'hmap::export_virtual_array(const VirtualArray &amp;va, ImageWriter &amp;writer)'],['../namespacehmap.html#a1add8a2d0a618e4ac8e67dc1a9c0b1a3',1,'hmap::export_virtual_array(const VirtualArray &amp;va, ImageWriter &amp;writer, const ComputeMode &amp;cm)'],['../namespacehmap.html#a1aa09f318d1dbe53c09727fe200eb9cb',1,'hmap::export_virtual_array(const VirtualTexture &amp;vt, ImageWriter &amp;writer)'],['../namespacehmap.html#ac03889bf117b31a2593da9d4b7b64716',1,'hmap::export_virtual_array(const VirtualTexture &amp;vt, ImageWriter &amp;writer, const ComputeMode &amp;cm)']]],
   ['exposure_121',['exposure',['../structhmap_1_1ColorAdjust.html#acd22feabf5d46054cd4f4fd9771c0d26',1,'hmap::ColorAdjust']]],
   ['extent_122',['extent',['../structhmap_1_1AABB2D.html#a9838e3e84603ed143bdb9cc662a287a4',1,'hmap::AABB2D']]],
-  ['extract_5fslice_123',['extract_slice',['../classhmap_1_1Array.html#a2cb7491733f41de0f72f132c0ecff188',1,'hmap::Array::extract_slice(glm::ivec4 idx) const'],['../classhmap_1_1Array.html#a7d552a649bcc47445b11d2e42d193492',1,'hmap::Array::extract_slice(int i1, int i2, int j1, int j2) const']]],
-  ['extrapolate_5fborder_124',['extrapolate_border',['../structhmap_1_1MiseParams.html#a07deef93010cdece3e422eb3997f3b24',1,'hmap::MiseParams']]],
-  ['extrapolate_5fborders_125',['extrapolate_borders',['../namespacehmap.html#a1e4edcaea744a4a364839905693ee9e3',1,'hmap']]]
+  ['extract_123',['extract',['../structhmap_1_1PatchMap.html#a7ab235e5651fd5fde785734c2bcad26e',1,'hmap::PatchMap']]],
+  ['extract_5fslice_124',['extract_slice',['../classhmap_1_1Array.html#a2cb7491733f41de0f72f132c0ecff188',1,'hmap::Array::extract_slice(glm::ivec4 idx) const'],['../classhmap_1_1Array.html#a7d552a649bcc47445b11d2e42d193492',1,'hmap::Array::extract_slice(int i1, int i2, int j1, int j2) const']]],
+  ['extrapolate_5fborder_125',['extrapolate_border',['../structhmap_1_1MiseParams.html#a07deef93010cdece3e422eb3997f3b24',1,'hmap::MiseParams']]],
+  ['extrapolate_5fborders_126',['extrapolate_borders',['../namespacehmap.html#a1e4edcaea744a4a364839905693ee9e3',1,'hmap']]]
 ];

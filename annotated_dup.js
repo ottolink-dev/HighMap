@@ -87,6 +87,7 @@ var annotated_dup =
       [ "FlowGraph", "structhmap_1_1FlowGraph.html", "structhmap_1_1FlowGraph" ],
       [ "SnowpackParams", "structhmap_1_1SnowpackParams.html", "structhmap_1_1SnowpackParams" ],
       [ "AssertResults", "structhmap_1_1AssertResults.html", "structhmap_1_1AssertResults" ],
+      [ "PatchMap", "structhmap_1_1PatchMap.html", "structhmap_1_1PatchMap" ],
       [ "RadixHeap", "structhmap_1_1RadixHeap.html", "structhmap_1_1RadixHeap" ],
       [ "Recorder", "structhmap_1_1Recorder.html", "structhmap_1_1Recorder" ],
       [ "Timer", "classhmap_1_1Timer.html", "classhmap_1_1Timer" ],

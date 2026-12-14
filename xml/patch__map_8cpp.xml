@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="patch__map_8cpp" kind="file" language="C++">
+    <compoundname>patch_map.cpp</compoundname>
+    <innernamespace refid="namespacehmap">hmap</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*<sp/>Copyright<sp/>(c)<sp/>2023<sp/>Otto<sp/>Link.<sp/>Distributed<sp/>under<sp/>the<sp/>terms<sp/>of<sp/>the<sp/>GNU<sp/>General</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>Public<sp/>License.<sp/>The<sp/>full<sp/>license<sp/>is<sp/>in<sp/>the<sp/>file<sp/>LICENSE,<sp/>distributed<sp/>with</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>this<sp/>software.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;algorithm&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="patch__map_8hpp" kindref="compound">highmap/internal/patch_map.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacehmap" kindref="compound">hmap</ref></highlight></codeline>
+<codeline lineno="10"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1PatchMap_1ac041eb92deefaadd8518553ea0cf15ee" kindref="member">PatchMap::compose</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>u0,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ui,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>uj,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>v0,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>vi,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>vj)</highlight></codeline>
+<codeline lineno="13"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>PatchMap<sp/>m<sp/>=<sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/>this-&gt;<ref refid="structhmap_1_1PatchMap_1a94cad0013c25681d2d6a22a8d8c82164" kindref="member">i0</ref><sp/>=<sp/>m.i0<sp/>+<sp/>m.ai<sp/>*<sp/>u0<sp/>+<sp/>m.bi<sp/>*<sp/>v0;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/>this-&gt;<ref refid="structhmap_1_1PatchMap_1a9a1bf413007c94a28ae1acfa0a6c9602" kindref="member">ai</ref><sp/>=<sp/>m.ai<sp/>*<sp/>ui<sp/>+<sp/>m.bi<sp/>*<sp/>vi;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/>this-&gt;<ref refid="structhmap_1_1PatchMap_1a329ae9f04aa10b0be1587a32ab7016ba" kindref="member">bi</ref><sp/>=<sp/>m.ai<sp/>*<sp/>uj<sp/>+<sp/>m.bi<sp/>*<sp/>vj;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/>this-&gt;<ref refid="structhmap_1_1PatchMap_1a0b8b1cb96db8bd252b70073cfa10b059" kindref="member">j0</ref><sp/>=<sp/>m.j0<sp/>+<sp/>m.aj<sp/>*<sp/>u0<sp/>+<sp/>m.bj<sp/>*<sp/>v0;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/>this-&gt;<ref refid="structhmap_1_1PatchMap_1a52ee262c97f8272b4b123a9c77dc35ec" kindref="member">aj</ref><sp/>=<sp/>m.aj<sp/>*<sp/>ui<sp/>+<sp/>m.bj<sp/>*<sp/>vi;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/>this-&gt;<ref refid="structhmap_1_1PatchMap_1ab23c2bbe3cb6b8ba51debd6b9a9189c1" kindref="member">bj</ref><sp/>=<sp/>m.aj<sp/>*<sp/>uj<sp/>+<sp/>m.bj<sp/>*<sp/>vj;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/><ref refid="structhmap_1_1PatchMap_1a7ab235e5651fd5fde785734c2bcad26e" kindref="member">PatchMap::extract</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;array,<sp/>glm::ivec2<sp/>patch_shape)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="25"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>pw<sp/>=<sp/>std::min(patch_shape.x,<sp/>array.shape.x);</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ph<sp/>=<sp/>std::min(patch_shape.y,<sp/>array.shape.y);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/>Array<sp/>out(glm::ivec2(pw,<sp/>ph));</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>j<sp/>=<sp/>0;<sp/>j<sp/>&lt;<sp/>ph;<sp/>++j)</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>pw;<sp/>++i)</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>out(i,<sp/>j)<sp/>=<sp/>(*this)(array,<sp/>i,<sp/>j);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>out;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><ref refid="structhmap_1_1PatchMap" kindref="compound">PatchMap</ref><sp/><ref refid="namespacehmap_1a96b52bee6f3403d40f0a0d695a70a8a8" kindref="member">draw_random_patch</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/><sp/>&amp;array,</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>glm::ivec2<sp/><sp/><sp/><sp/>patch_shape,</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::mt19937<sp/>&amp;gen,</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>patch_flip,</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>patch_rotate,</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>patch_transpose)</highlight></codeline>
+<codeline lineno="44"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>pw<sp/>=<sp/>std::min(patch_shape.x,<sp/>array.shape.x);</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ph<sp/>=<sp/>std::min(patch_shape.y,<sp/>array.shape.y);</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/>std::uniform_int_distribution&lt;int&gt;<sp/>dis_i(0,<sp/>std::max(0,<sp/>array.shape.x<sp/>-<sp/>pw));</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/>std::uniform_int_distribution&lt;int&gt;<sp/>dis_j(0,<sp/>std::max(0,<sp/>array.shape.y<sp/>-<sp/>ph));</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/>std::uniform_int_distribution&lt;int&gt;<sp/>dis_rot(0,<sp/>3);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/>std::bernoulli_distribution<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>dis_bool(0.5);</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1PatchMap" kindref="compound">PatchMap</ref><sp/>m;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/>m.<ref refid="structhmap_1_1PatchMap_1a94cad0013c25681d2d6a22a8d8c82164" kindref="member">i0</ref><sp/>=<sp/>dis_i(gen);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/>m.j0<sp/>=<sp/>dis_j(gen);</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>do_flip<sp/>=<sp/>patch_flip<sp/>&amp;&amp;<sp/>dis_bool(gen);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/>rot_steps<sp/>=<sp/>patch_rotate<sp/>?<sp/>dis_rot(gen)<sp/>:<sp/>0;</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>do_transpose<sp/>=<sp/>patch_transpose<sp/>&amp;&amp;<sp/>dis_bool(gen);</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(do_flip)<sp/>m.compose(pw<sp/>-<sp/>1,<sp/>-1,<sp/>0,<sp/>0,<sp/>0,<sp/>1);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(pw<sp/>==<sp/>ph)</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(rot_steps<sp/>==<sp/>1)</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>m.compose(pw<sp/>-<sp/>1,<sp/>0,<sp/>-1,<sp/>0,<sp/>1,<sp/>0);</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(rot_steps<sp/>==<sp/>2)</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>m.compose(pw<sp/>-<sp/>1,<sp/>-1,<sp/>0,<sp/>pw<sp/>-<sp/>1,<sp/>0,<sp/>-1);</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(rot_steps<sp/>==<sp/>3)</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>m.compose(0,<sp/>0,<sp/>1,<sp/>pw<sp/>-<sp/>1,<sp/>-1,<sp/>0);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(do_transpose)<sp/>m.compose(0,<sp/>0,<sp/>1,<sp/>0,<sp/>1,<sp/>0);</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>m;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>hmap</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="HighMap/src/internal/patch_map.cpp"/>
+  </compounddef>
+</doxygen>

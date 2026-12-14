@@ -1,0 +1,45 @@
+\doxysection{patch\+\_\+map.\+hpp}
+\hypertarget{patch__map_8hpp_source}{}\label{patch__map_8hpp_source}\index{HighMap/include/highmap/internal/patch\_map.hpp@{HighMap/include/highmap/internal/patch\_map.hpp}}
+\mbox{\hyperlink{patch__map_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2023\ Otto\ Link.\ Distributed\ under\ the\ terms\ of\ the\ GNU\ General}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ Public\ License.\ The\ full\ license\ is\ in\ the\ file\ LICENSE,\ distributed\ with}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ this\ software.\ */}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{array_8hpp}{highmap/array.hpp}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
+\DoxyCodeLine{00010\ \{}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ A\ patch\ kept\ as\ an\ affine\ index\ map\ to\ the\ cells\ of\ its\ source\ array}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ instead\ of\ a\ copy:\ cell\ (i,\ j)\ of\ the\ patch\ is\ cell}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ (i0\ +\ ai\ *\ i\ +\ bi\ *\ j,\ j0\ +\ aj\ *\ i\ +\ bj\ *\ j)\ of\ the\ source\ array.}}
+\DoxyCodeLine{00015\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1PatchMap}{PatchMap}}}
+\DoxyCodeLine{00016\ \{}
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structhmap_1_1PatchMap_a94cad0013c25681d2d6a22a8d8c82164}{i0}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1PatchMap_a9a1bf413007c94a28ae1acfa0a6c9602}{ai}}\ =\ 1,\ \mbox{\hyperlink{structhmap_1_1PatchMap_a329ae9f04aa10b0be1587a32ab7016ba}{bi}}\ =\ 0;}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structhmap_1_1PatchMap_a0b8b1cb96db8bd252b70073cfa10b059}{j0}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1PatchMap_a52ee262c97f8272b4b123a9c77dc35ec}{aj}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1PatchMap_ab23c2bbe3cb6b8ba51debd6b9a9189c1}{bj}}\ =\ 1;}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \textcolor{comment}{//\ compose\ with\ P'(i,\ j)\ =\ P(u0\ +\ ui\ *\ i\ +\ uj\ *\ j,\ v0\ +\ vi\ *\ i\ +\ vj\ *\ j)}}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structhmap_1_1PatchMap_ac041eb92deefaadd8518553ea0cf15ee}{compose}}(\textcolor{keywordtype}{int}\ u0,\ \textcolor{keywordtype}{int}\ ui,\ \textcolor{keywordtype}{int}\ uj,\ \textcolor{keywordtype}{int}\ v0,\ \textcolor{keywordtype}{int}\ vi,\ \textcolor{keywordtype}{int}\ vj);}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1PatchMap_a943daf339e025009a779f2cf4ddfc889}{operator()}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&array,\ \textcolor{keywordtype}{int}\ i,\ \textcolor{keywordtype}{int}\ j)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00024\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordflow}{return}\ array(this-\/>i0\ +\ this-\/>\mbox{\hyperlink{structhmap_1_1PatchMap_a9a1bf413007c94a28ae1acfa0a6c9602}{ai}}\ *\ i\ +\ this-\/>\mbox{\hyperlink{structhmap_1_1PatchMap_a329ae9f04aa10b0be1587a32ab7016ba}{bi}}\ *\ j,}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>j0\ +\ this-\/>\mbox{\hyperlink{structhmap_1_1PatchMap_a52ee262c97f8272b4b123a9c77dc35ec}{aj}}\ *\ i\ +\ this-\/>\mbox{\hyperlink{structhmap_1_1PatchMap_ab23c2bbe3cb6b8ba51debd6b9a9189c1}{bj}}\ *\ j);}
+\DoxyCodeLine{00027\ \ \ \}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \mbox{\hyperlink{structhmap_1_1PatchMap_a7ab235e5651fd5fde785734c2bcad26e}{extract}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&array,\ glm::ivec2\ patch\_shape)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00030\ \};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ PatchMap\ \mbox{\hyperlink{namespacehmap_a96b52bee6f3403d40f0a0d695a70a8a8}{draw\_random\_patch}}(\textcolor{keyword}{const}\ Array\ \ \&array,}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ glm::ivec2\ \ \ \ patch\_shape,}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::mt19937\ \&gen,}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ patch\_flip\ =\ \textcolor{keyword}{false},}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ patch\_rotate\ =\ \textcolor{keyword}{false},}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ patch\_transpose\ =\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
+
+\end{DoxyCode}

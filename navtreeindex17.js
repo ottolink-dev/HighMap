@@ -233,6 +233,9 @@ var NAVTREEINDEX17 =
 "operator_8hpp_source.html":[19,0,1,0,0,48],
 "pages.html":[],
 "parberry__function_8cpp.html":[19,0,1,1,16,4],
+"patch__map_8cpp.html":[19,0,1,1,20,2],
+"patch__map_8hpp.html":[19,0,1,0,0,11,1],
+"patch__map_8hpp_source.html":[19,0,1,0,0,11,1],
 "path_8cpp.html":[19,0,1,1,17,8],
 "path_8hpp.html":[19,0,1,0,0,9,7],
 "path_8hpp_source.html":[19,0,1,0,0,9,7],
@@ -246,8 +249,5 @@ var NAVTREEINDEX17 =
 "phasor_8cpp.html":[19,0,1,1,29,0,5],
 "phasor__profile__function_8cpp.html":[19,0,1,1,24,4],
 "pick__boundary__cell_8cpp.html":[19,0,1,1,4,1],
-"plates_8cpp.html":[19,0,1,1,29,2,12],
-"poi_8cpp.html":[19,0,1,1,14,3],
-"poi_8hpp.html":[19,0,1,0,0,7,0],
-"poi_8hpp_source.html":[19,0,1,0,0,7,0]
+"plates_8cpp.html":[19,0,1,1,29,2,12]
 };

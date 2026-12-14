@@ -1049,6 +1049,17 @@
     <member refid="classhmap_1_1ParberryFunction_1a4891e1931b857fb12b8da7047fb1200a" kind="function"><name>initialize</name></member>
     <member refid="classhmap_1_1ParberryFunction_1af9086ae3a243f6977cd7e124869bfcbf" kind="function"><name>set_seed</name></member>
   </compound>
+  <compound refid="structhmap_1_1PatchMap" kind="struct"><name>hmap::PatchMap</name>
+    <member refid="structhmap_1_1PatchMap_1a94cad0013c25681d2d6a22a8d8c82164" kind="variable"><name>i0</name></member>
+    <member refid="structhmap_1_1PatchMap_1a9a1bf413007c94a28ae1acfa0a6c9602" kind="variable"><name>ai</name></member>
+    <member refid="structhmap_1_1PatchMap_1a329ae9f04aa10b0be1587a32ab7016ba" kind="variable"><name>bi</name></member>
+    <member refid="structhmap_1_1PatchMap_1a0b8b1cb96db8bd252b70073cfa10b059" kind="variable"><name>j0</name></member>
+    <member refid="structhmap_1_1PatchMap_1a52ee262c97f8272b4b123a9c77dc35ec" kind="variable"><name>aj</name></member>
+    <member refid="structhmap_1_1PatchMap_1ab23c2bbe3cb6b8ba51debd6b9a9189c1" kind="variable"><name>bj</name></member>
+    <member refid="structhmap_1_1PatchMap_1ac041eb92deefaadd8518553ea0cf15ee" kind="function"><name>compose</name></member>
+    <member refid="structhmap_1_1PatchMap_1a943daf339e025009a779f2cf4ddfc889" kind="function"><name>operator()</name></member>
+    <member refid="structhmap_1_1PatchMap_1a7ab235e5651fd5fde785734c2bcad26e" kind="function"><name>extract</name></member>
+  </compound>
   <compound refid="classhmap_1_1Path" kind="class"><name>hmap::Path</name>
     <member refid="classhmap_1_1Path_1a52c62bad1cdef88e8793d9c022357787" kind="enum"><name>EdgeDivisionMode</name></member>
     <member refid="classhmap_1_1Path_1a52c62bad1cdef88e8793d9c022357787a5192c60669f946857f5bed6f43c212ee" kind="enumvalue"><name>EDM_PER_EDGE</name></member>
@@ -2783,6 +2794,7 @@
     <member refid="namespacehmap_1a199fe70937b1653266fe9c9bedc4653d" kind="function"><name>is_subset</name></member>
     <member refid="namespacehmap_1a8198f43613e6d5926a01fd7e44444094" kind="function"><name>print_array</name></member>
     <member refid="namespacehmap_1aa162bbea6fc85aa1403204af49364230" kind="function"><name>dump_visual_check</name></member>
+    <member refid="namespacehmap_1a96b52bee6f3403d40f0a0d695a70a8a8" kind="function"><name>draw_random_patch</name></member>
     <member refid="namespacehmap_1a90fb3243b59c59c38bc18477b38bf3ca" kind="function"><name>float_key</name></member>
     <member refid="namespacehmap_1a017cf38d6df0c6fb066b61fd54d3cb5a" kind="function"><name>key_float</name></member>
     <member refid="namespacehmap_1a6503b05d83425c53c99042301cdc41d2" kind="function"><name>next_up</name></member>
@@ -3277,7 +3289,6 @@
     <member refid="namespacehmap_1ad3535c9e25ba863fcfe5931ccc556ac8" kind="function"><name>helper_make_wrapped</name></member>
     <member refid="namespacehmap_1af988efebdf30c6135f68af79aaa83605" kind="function"><name>helper_reconstruction_impl</name></member>
     <member refid="namespacehmap_1a2c98f2116e221df5f6684a7546bb233f" kind="function"><name>helper_thinning</name></member>
-    <member refid="namespacehmap_1a2675436fd50279a3f2f991204cc11195" kind="function"><name>helper_flip_rot_transpose</name></member>
     <member refid="namespacehmap_1a38823c416595a4cbc4f1d13914f1185f" kind="function"><name>helper_crater_radial_function</name></member>
     <member refid="namespacehmap_1a5b2d0ee0d1e8c28cf6ff39fc2b54433b" kind="function"><name>helper_crater_profile</name></member>
     <member refid="namespacehmap_1ac1c18c8a45119cc1d8bfa4daf4d35c06" kind="function"><name>get_scatter_class_color</name></member>
@@ -3320,6 +3331,8 @@
   <compound refid="namespacehmap_1_1_0d150323346106114230005213101263354064372170345336" kind="namespace"><name>hmap::@150323346106114230005213101263354064372170345336</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d152302147350301014217267360013133314124172154215" kind="namespace"><name>hmap::@152302147350301014217267360013133314124172154215</name>
+  </compound>
+  <compound refid="namespacehmap_1_1_0d152374027365003110117055357371144000331347367066" kind="namespace"><name>hmap::@152374027365003110117055357371144000331347367066</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d162041036135224134146026120343113254372323202306" kind="namespace"><name>hmap::@162041036135224134146026120343113254372323202306</name>
   </compound>
@@ -3893,6 +3906,8 @@
   </compound>
   <compound refid="assert_8hpp" kind="file"><name>assert.hpp</name>
   </compound>
+  <compound refid="patch__map_8hpp" kind="file"><name>patch_map.hpp</name>
+  </compound>
   <compound refid="radix__heap_8hpp" kind="file"><name>radix_heap.hpp</name>
   </compound>
   <compound refid="string__utils_8hpp" kind="file"><name>string_utils.hpp</name>
@@ -4407,6 +4422,8 @@
   <compound refid="assert_8cpp" kind="file"><name>assert.cpp</name>
   </compound>
   <compound refid="dump__visual__check_8cpp" kind="file"><name>dump_visual_check.cpp</name>
+  </compound>
+  <compound refid="patch__map_8cpp" kind="file"><name>patch_map.cpp</name>
   </compound>
   <compound refid="print__array_8cpp" kind="file"><name>print_array.cpp</name>
   </compound>

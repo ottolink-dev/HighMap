@@ -104,6 +104,7 @@ var hierarchy =
       [ "hmap::WorleyDoubleFunction", "classhmap_1_1WorleyDoubleFunction.html", null ],
       [ "hmap::WorleyFunction", "classhmap_1_1WorleyFunction.html", null ]
     ] ],
+    [ "hmap::PatchMap", "structhmap_1_1PatchMap.html", null ],
     [ "hmap::PdfSampler", "classhmap_1_1PdfSampler.html", null ],
     [ "hmap::gpu::McDonaldParams::PhysicalParams", "structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html", null ],
     [ "hmap::PoiGenerationOptions", "structhmap_1_1PoiGenerationOptions.html", null ],

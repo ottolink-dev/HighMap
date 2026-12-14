@@ -168,6 +168,8 @@ struct \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}}
 \begin{DoxyCompactList}\small\item\em Parameters for the multiresolution snowpack solver. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structhmap_1_1AssertResults}{Assert\+Results}}
 \item 
+struct \mbox{\hyperlink{structhmap_1_1PatchMap}{Patch\+Map}}
+\item 
 struct \mbox{\hyperlink{structhmap_1_1RadixHeap}{Radix\+Heap}}
 \item 
 struct \mbox{\hyperlink{structhmap_1_1Recorder}{Recorder}}
@@ -1578,6 +1580,8 @@ void \mbox{\hyperlink{namespacehmap_a8198f43613e6d5926a01fd7e44444094}{print\+\_
 \item 
 void \mbox{\hyperlink{namespacehmap_aa162bbea6fc85aa1403204af49364230}{dump\+\_\+visual\+\_\+check}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const std\+::string \&fname="{}check.\+png"{})
 \item 
+\mbox{\hyperlink{structhmap_1_1PatchMap}{Patch\+Map}} \mbox{\hyperlink{namespacehmap_a96b52bee6f3403d40f0a0d695a70a8a8}{draw\+\_\+random\+\_\+patch}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, glm\+::ivec2 patch\+\_\+shape, std\+::mt19937 \&gen, bool patch\+\_\+flip=false, bool patch\+\_\+rotate=false, bool patch\+\_\+transpose=false)
+\item 
 uint32\+\_\+t \mbox{\hyperlink{namespacehmap_a90fb3243b59c59c38bc18477b38bf3ca}{float\+\_\+key}} (float \mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
 \item 
 float \mbox{\hyperlink{namespacehmap_a017cf38d6df0c6fb066b61fd54d3cb5a}{key\+\_\+float}} (uint32\+\_\+t k)
@@ -2565,8 +2569,6 @@ float \mbox{\hyperlink{namespacehmap_a18d33562e8ffbb8be79e2ec87bcf285f}{helper\+
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_af988efebdf30c6135f68af79aaa83605}{helper\+\_\+reconstruction\+\_\+impl}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&marker, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&mask, int ir, float k\+\_\+smooth, std\+::function$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}}(const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&, int)$>$ morph\+\_\+op, std\+::function$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}}(const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&, float)$>$ clamp\+\_\+op)
 \item 
 void \mbox{\hyperlink{namespacehmap_a2c98f2116e221df5f6684a7546bb233f}{helper\+\_\+thinning}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&in, int iter)
-\item 
-void \mbox{\hyperlink{namespacehmap_a2675436fd50279a3f2f991204cc11195}{helper\+\_\+flip\+\_\+rot\+\_\+transpose}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, bool do\+\_\+flip, int rot\+\_\+steps, bool do\+\_\+transpose)
 \item 
 float \mbox{\hyperlink{namespacehmap_a38823c416595a4cbc4f1d13914f1185f}{helper\+\_\+crater\+\_\+radial\+\_\+function}} (float r, float inner\+\_\+depth, float inner\+\_\+exp, float lip\+\_\+height, float lip\+\_\+extent, float lip\+\_\+exp, int n\+\_\+terraces, float terrace\+\_\+extent, float terrace\+\_\+exp, float terrace\+\_\+persistence)
 \item 
@@ -22360,6 +22362,12 @@ void hmap\+::print\+\_\+array (\begin{DoxyParamCaption}\item[{const \mbox{\hyper
 {\footnotesize\ttfamily \label{namespacehmap_aa162bbea6fc85aa1403204af49364230} 
 void hmap\+::dump\+\_\+visual\+\_\+check (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{const std\+::string \&}]{fname}{ = {\ttfamily "{}check.png"{}}}\end{DoxyParamCaption})}
 
+\Hypertarget{namespacehmap_a96b52bee6f3403d40f0a0d695a70a8a8}\index{hmap@{hmap}!draw\_random\_patch@{draw\_random\_patch}}
+\index{draw\_random\_patch@{draw\_random\_patch}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{draw\_random\_patch()}{draw\_random\_patch()}}
+{\footnotesize\ttfamily \label{namespacehmap_a96b52bee6f3403d40f0a0d695a70a8a8} 
+\mbox{\hyperlink{structhmap_1_1PatchMap}{Patch\+Map}} hmap\+::draw\+\_\+random\+\_\+patch (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{glm\+::ivec2}]{patch\+\_\+shape}{, }\item[{std\+::mt19937 \&}]{gen}{, }\item[{bool}]{patch\+\_\+flip}{ = {\ttfamily false}, }\item[{bool}]{patch\+\_\+rotate}{ = {\ttfamily false}, }\item[{bool}]{patch\+\_\+transpose}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+
 \Hypertarget{namespacehmap_a90fb3243b59c59c38bc18477b38bf3ca}\index{hmap@{hmap}!float\_key@{float\_key}}
 \index{float\_key@{float\_key}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{float\_key()}{float\_key()}}
@@ -40163,12 +40171,6 @@ auto hmap\+::helper\+\_\+make\+\_\+wrapped (\begin{DoxyParamCaption}\item[{F}]{f
 \doxysubsubsection{\texorpdfstring{helper\_thinning()}{helper\_thinning()}}
 {\footnotesize\ttfamily \label{namespacehmap_a2c98f2116e221df5f6684a7546bb233f} 
 void hmap\+::helper\+\_\+thinning (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{in}{, }\item[{int}]{iter}{}\end{DoxyParamCaption})}
-
-\Hypertarget{namespacehmap_a2675436fd50279a3f2f991204cc11195}\index{hmap@{hmap}!helper\_flip\_rot\_transpose@{helper\_flip\_rot\_transpose}}
-\index{helper\_flip\_rot\_transpose@{helper\_flip\_rot\_transpose}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{helper\_flip\_rot\_transpose()}{helper\_flip\_rot\_transpose()}}
-{\footnotesize\ttfamily \label{namespacehmap_a2675436fd50279a3f2f991204cc11195} 
-void hmap\+::helper\+\_\+flip\+\_\+rot\+\_\+transpose (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{bool}]{do\+\_\+flip}{, }\item[{int}]{rot\+\_\+steps}{, }\item[{bool}]{do\+\_\+transpose}{}\end{DoxyParamCaption})}
 
 \Hypertarget{namespacehmap_a38823c416595a4cbc4f1d13914f1185f}\index{hmap@{hmap}!helper\_crater\_radial\_function@{helper\_crater\_radial\_function}}
 \index{helper\_crater\_radial\_function@{helper\_crater\_radial\_function}!hmap@{hmap}}
