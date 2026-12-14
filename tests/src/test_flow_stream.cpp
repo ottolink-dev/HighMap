@@ -382,3 +382,110 @@ TEST(FlowStream, HydrologyPathsToGraph)
   int max_order = *std::max_element(orders.begin(), orders.end());
   EXPECT_EQ(max_order, 2);
 }
+
+TEST(FlowStreamMesh, StreamsMatchSequentialCalls)
+{
+  hmap::Array z = hmap::noise_fbm(hmap::NoiseType::PERLIN,
+                                  {128, 128},
+                                  {2.f, 2.f},
+                                  42);
+  hmap::remap(z);
+
+  hmap::TerrainTriMesh mesh =
+      hmap::generate_terrain_tri_mesh_from_heightmap_random(z, 512, 1);
+
+  const std::vector<glm::vec2> starts = {{0.4f, 0.6f},
+                                         {0.5f, 0.5f},
+                                         {0.7f, 0.3f}};
+
+  std::vector<hmap::Path> expected;
+  for (const auto &start : starts)
+  {
+    hmap::Path path =
+        hmap::flow_stream(mesh, start, 0.5f, 2.f, 100.f, false, expected);
+    if (path.size() >= 2) expected.push_back(path);
+  }
+
+  const std::vector<hmap::Path> streams = hmap::flow_streams(mesh, starts);
+
+  ASSERT_EQ(streams.size(), expected.size());
+
+  for (size_t k = 0; k < streams.size(); ++k)
+  {
+    ASSERT_EQ(streams[k].size(), expected[k].size());
+    for (size_t i = 0; i < streams[k].size(); ++i)
+    {
+      EXPECT_EQ(streams[k][i].x, expected[k][i].x);
+      EXPECT_EQ(streams[k][i].y, expected[k][i].y);
+      EXPECT_EQ(streams[k][i].v, expected[k][i].v);
+    }
+  }
+}
+
+TEST(FindPathsDijkstra, TiledMatchesSinglePaths)
+{
+  hmap::ComputeMode cm;
+
+  hmap::Array z = hmap::noise_fbm(hmap::NoiseType::PERLIN,
+                                  {64, 64},
+                                  {2.f, 2.f},
+                                  42);
+  hmap::remap(z);
+
+  hmap::VirtualArray z_va({64, 64}, {32, 32}, 8, hmap::StorageMode::VA_RAM);
+  z_va.from_array(z, cm);
+
+  const std::vector<glm::vec2>     starts = {{0.1f, 0.1f}, {0.9f, 0.2f}};
+  const std::vector<glm::vec2>     ends = {{0.9f, 0.2f}, {0.5f, 0.9f}};
+  const std::vector<std::uint32_t> seeds = {3, 4};
+
+  std::vector<hmap::Path> paths;
+  std::vector<hmap::Path> expected(starts.size());
+
+  hmap::for_each_tile(
+      {&z_va},
+      {},
+      [&](std::vector<const hmap::Array *> p_arrays_in,
+          std::vector<hmap::Array *>,
+          const hmap::UvTile  &region,
+          hmap::ICommunicator &comm)
+      {
+        auto tile_paths = hmap::find_paths_dijkstra(*p_arrays_in[0],
+                                                    starts,
+                                                    ends,
+                                                    seeds,
+                                                    256,
+                                                    false,
+                                                    region,
+                                                    comm);
+        if (comm.rank() == 0) paths = std::move(tile_paths);
+
+        for (size_t k = 0; k < starts.size(); ++k)
+        {
+          hmap::Path path = hmap::find_path_dijkstra(*p_arrays_in[0],
+                                                     starts[k],
+                                                     ends[k],
+                                                     seeds[k],
+                                                     256,
+                                                     false,
+                                                     region,
+                                                     comm);
+          if (comm.rank() == 0) expected[k] = std::move(path);
+        }
+      },
+      cm);
+
+  ASSERT_EQ(paths.size(), expected.size());
+
+  for (size_t k = 0; k < paths.size(); ++k)
+  {
+    EXPECT_GE(paths[k].size(), 2u);
+    ASSERT_EQ(paths[k].size(), expected[k].size());
+    for (size_t i = 0; i < paths[k].size(); ++i)
+    {
+      EXPECT_EQ(paths[k][i].x, expected[k][i].x);
+      EXPECT_EQ(paths[k][i].y, expected[k][i].y);
+      EXPECT_EQ(paths[k][i].v, expected[k][i].v);
+    }
+  }
+}

@@ -14,6 +14,7 @@
 #include "highmap/geometry/path.hpp"
 #include "highmap/geometry/point.hpp"
 #include "highmap/internal/validation.hpp"
+#include "highmap/logger.hpp"
 #include "highmap/shortest_path.hpp"
 #include "highmap/terrain_tri_mesh.hpp"
 #include "highmap/virtual_array.hpp"
@@ -335,6 +336,43 @@ Path find_path_dijkstra(const Array   &z,
   }
 
   return Path(path_points);
+}
+
+std::vector<Path> find_paths_dijkstra(const Array                      &z,
+                                      const std::vector<glm::vec2>     &starts,
+                                      const std::vector<glm::vec2>     &ends,
+                                      const std::vector<std::uint32_t> &seeds,
+                                      size_t         control_points_count,
+                                      bool           favor_domain_center,
+                                      const UvTile  &region,
+                                      ICommunicator &comm)
+{
+  const size_t npaths = starts.size();
+
+  if (ends.size() != npaths || seeds.size() != npaths)
+  {
+    hmap::log::error("find_paths_dijkstra: starts, ends and seeds must have "
+                     "the same size ({}, {}, {})",
+                     starts.size(),
+                     ends.size(),
+                     seeds.size());
+    return {};
+  }
+
+  std::vector<Path> paths;
+  paths.reserve(npaths);
+
+  for (size_t k = 0; k < npaths; ++k)
+    paths.push_back(find_path_dijkstra(z,
+                                       starts[k],
+                                       ends[k],
+                                       seeds[k],
+                                       control_points_count,
+                                       favor_domain_center,
+                                       region,
+                                       comm));
+
+  return paths;
 }
 
 } // namespace hmap

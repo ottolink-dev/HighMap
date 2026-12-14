@@ -28,6 +28,7 @@
 #include "highmap/random.hpp"
 #include "highmap/range.hpp"
 #include "highmap/spatial/uv_tile.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 #include "highmap/virtual_array/virtual_array.hpp"
 
 #include <bit>
@@ -59,13 +60,15 @@ struct Level
 
 struct Scratch
 {
-  Array ero, qs, zdon, delta, powlut;
+  Array ero, qs, zdon, delta, amount, share, powlut;
   void  resize(int nx, int ny)
   {
     ero.set_shape({nx, ny});
     qs.set_shape({nx, ny});
     zdon.set_shape({nx, ny});
     delta.set_shape({nx, ny});
+    amount.set_shape({nx, ny});
+    share.set_shape({nx, ny});
   }
 };
 
@@ -292,46 +295,83 @@ void sediment_pass(const Level      &L,
 
 // --- Talus relaxation
 
-void relax_sediment(Array &z,
-                    Array &sed,
-                    int    nx,
-                    int    ny,
-                    float  talus_cell,
-                    int    iters,
-                    Array &delta)
+void relax_sediment(Array   &z,
+                    Array   &sed,
+                    int      nx,
+                    int      ny,
+                    float    talus_cell,
+                    int      iters,
+                    Scratch &W)
 {
+  Array     &delta = W.delta;
+  Array     &amount = W.amount;
+  Array     &share = W.share;
+  const bool use_threads = !in_concurrent_tile_worker();
+
+  // talus excess from (i, j) towards (p, q), a neighbor
+  auto excess = [&](int i, int j, int p, int q)
+  {
+    const float dd = (i != p && j != q) ? DD8[1] : DD8[0];
+    const float e = z(i, j) - z(p, q) - talus_cell * dd;
+    return e > 0.f ? e : 0.f;
+  };
+
   for (int it = 0; it < iters; ++it)
   {
-    delta = 0.f;
-
-    // compute talus excess and distribute to lower neighbors
-    for (int j = 1; j < ny - 1; ++j)
-      for (int i = 1; i < nx - 1; ++i)
+    // amount of sediment each cell gives away, and its share per unit of
+    // talus excess towards its lower neighbors (every cell written: the
+    // arrays are reused from one level to the next)
+#pragma omp parallel for schedule(static) if (use_threads)
+    for (int j = 0; j < ny; ++j)
+      for (int i = 0; i < nx; ++i)
       {
+        amount(i, j) = 0.f;
+        share(i, j) = 0.f;
+
+        if (i == 0 || j == 0 || i == nx - 1 || j == ny - 1) continue;
         if (sed(i, j) <= 0.f) continue;
 
-        const float zi = z(i, j);
-        float       ex[8], sum = 0.f, mx = 0.f;
+        float sum = 0.f, mx = 0.f;
 
         for (int k = 0; k < 8; ++k)
         {
-          float e = zi - z(i + DX8[k], j + DY8[k]) - talus_cell * DD8[k];
-          e = e > 0.f ? e : 0.f;
-          ex[k] = e;
+          const float e = excess(i, j, i + DX8[k], j + DY8[k]);
           sum += e;
           mx = e > mx ? e : mx;
         }
 
         if (sum <= 0.f) continue;
 
-        const float amount = std::min(0.25f * mx, sed(i, j));
-        delta(i, j) -= amount;
-
-        const float s = amount / sum;
-        for (int k = 0; k < 8; ++k)
-          if (ex[k] > 0.f) delta(i + DX8[k], j + DY8[k]) += ex[k] * s;
+        amount(i, j) = std::min(0.25f * mx, sed(i, j));
+        share(i, j) = amount(i, j) / sum;
       }
 
+    // each cell gathers what its neighbors give it, so that the cells are
+    // independent. The neighbors are taken row by row, the cell itself
+    // between its left and right neighbors: the order in which the sums were
+    // made when each cell scattered its sediment to its neighbors
+#pragma omp parallel for schedule(static) if (use_threads)
+    for (int j = 1; j < ny - 1; ++j)
+      for (int i = 1; i < nx - 1; ++i)
+      {
+        float d = 0.f;
+
+        for (int q = j - 1; q <= j + 1; ++q)
+          for (int p = i - 1; p <= i + 1; ++p)
+          {
+            if (p == i && q == j)
+              d -= amount(i, j);
+            else if (share(p, q) > 0.f)
+            {
+              const float e = excess(p, q, i, j);
+              if (e > 0.f) d += e * share(p, q);
+            }
+          }
+
+        delta(i, j) = d;
+      }
+
+#pragma omp parallel for schedule(static) if (use_threads)
     for (int j = 1; j < ny - 1; ++j)
       for (int i = 1; i < nx - 1; ++i)
       {
@@ -377,7 +417,7 @@ void erode_level(const Level      &L,
                      L.ny,
                      P.sediment_talus / (float)L.nx,
                      P.sediment_relax_iters,
-                     W.delta);
+                     W);
   }
 }
 
