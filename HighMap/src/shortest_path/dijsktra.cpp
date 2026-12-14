@@ -338,18 +338,14 @@ Path find_path_dijkstra(const Array   &z,
   return Path(path_points);
 }
 
-} // namespace hmap
-
-namespace hmap::va
-{
-
-std::vector<Path> find_paths_dijkstra(const ComputeMode                &cm,
-                                      const VirtualArray               &z,
+std::vector<Path> find_paths_dijkstra(const Array                      &z,
                                       const std::vector<glm::vec2>     &starts,
                                       const std::vector<glm::vec2>     &ends,
                                       const std::vector<std::uint32_t> &seeds,
-                                      size_t control_points_count,
-                                      bool   favor_domain_center)
+                                      size_t         control_points_count,
+                                      bool           favor_domain_center,
+                                      const UvTile  &region,
+                                      ICommunicator &comm)
 {
   const size_t npaths = starts.size();
 
@@ -363,34 +359,20 @@ std::vector<Path> find_paths_dijkstra(const ComputeMode                &cm,
     return {};
   }
 
-  // a single pass over the tiles for all the paths
-  std::vector<Path> paths(npaths);
+  std::vector<Path> paths;
+  paths.reserve(npaths);
 
-  for_each_tile(
-      {&z},
-      {},
-      [&](std::vector<const Array *> p_arrays_in,
-          std::vector<Array *>,
-          const UvTile  &region,
-          ICommunicator &comm)
-      {
-        for (size_t k = 0; k < npaths; ++k)
-        {
-          Path path = hmap::find_path_dijkstra(*p_arrays_in[0],
-                                               starts[k],
-                                               ends[k],
-                                               seeds[k],
-                                               control_points_count,
-                                               favor_domain_center,
-                                               region,
-                                               comm);
-
-          if (comm.rank() == 0) paths[k] = std::move(path);
-        }
-      },
-      cm);
+  for (size_t k = 0; k < npaths; ++k)
+    paths.push_back(find_path_dijkstra(z,
+                                       starts[k],
+                                       ends[k],
+                                       seeds[k],
+                                       control_points_count,
+                                       favor_domain_center,
+                                       region,
+                                       comm));
 
   return paths;
 }
 
-} // namespace hmap::va
+} // namespace hmap

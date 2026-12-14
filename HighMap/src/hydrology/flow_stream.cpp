@@ -464,19 +464,18 @@ Path flow_stream_to_exits(const TerrainTriMesh      &mesh,
   return path;
 }
 
-// Flow paths of a list of sources on a single mesh, each stream being
-// attracted by the previous ones (favor_stream_merging): the same paths as
-// flow_stream() called for each source with the streams found so far.
-std::vector<Path> trace_flow_streams(const TerrainTriMesh         &mesh,
-                                     const std::vector<glm::vec2> &xy_starts,
-                                     float elevation_ratio,
-                                     float distance_exponent,
-                                     float upward_penalization,
-                                     bool  favor_domain_center,
-                                     bool  favor_stream_merging,
-                                     float valley_radius,
-                                     float valley_factor,
-                                     bool  truncate_at_intersection)
+} // namespace
+
+std::vector<Path> flow_streams(const TerrainTriMesh         &mesh,
+                               const std::vector<glm::vec2> &xy_starts,
+                               float                         elevation_ratio,
+                               float                         distance_exponent,
+                               float upward_penalization,
+                               bool  favor_domain_center,
+                               bool  favor_stream_merging,
+                               float valley_radius,
+                               float valley_factor,
+                               bool  truncate_at_intersection)
 {
   std::vector<Path> streams;
 
@@ -533,8 +532,6 @@ std::vector<Path> trace_flow_streams(const TerrainTriMesh         &mesh,
 
   return streams;
 }
-
-} // namespace
 
 Path flow_stream(const TerrainTriMesh    &mesh,
                  glm::vec2                xy_start,
@@ -628,14 +625,19 @@ Path flow_stream(const TerrainTriMesh    &mesh,
 namespace hmap::va
 {
 
-namespace
-{
-
-// Random terrain mesh of the whole heightmap (collective over the tiles).
-TerrainTriMesh generate_random_mesh(const ComputeMode  &cm,
-                                    const VirtualArray &z,
-                                    size_t              control_points_count,
-                                    std::uint32_t       seed)
+Path flow_stream(const ComputeMode       &cm,
+                 const VirtualArray      &z,
+                 glm::vec2                start,
+                 std::uint32_t            seed,
+                 size_t                   control_points_count,
+                 float                    elevation_ratio,
+                 float                    distance_exponent,
+                 float                    upward_penalization,
+                 bool                     favor_domain_center,
+                 const std::vector<Path> &existing_streams,
+                 float                    valley_radius,
+                 float                    valley_factor,
+                 bool                     truncate_at_intersection)
 {
   TerrainTriMesh mesh;
 
@@ -661,74 +663,16 @@ TerrainTriMesh generate_random_mesh(const ComputeMode  &cm,
       },
       cm);
 
-  return mesh;
-}
-
-} // namespace
-
-Path flow_stream(const ComputeMode       &cm,
-                 const VirtualArray      &z,
-                 glm::vec2                start,
-                 std::uint32_t            seed,
-                 size_t                   control_points_count,
-                 float                    elevation_ratio,
-                 float                    distance_exponent,
-                 float                    upward_penalization,
-                 bool                     favor_domain_center,
-                 const std::vector<Path> &existing_streams,
-                 float                    valley_radius,
-                 float                    valley_factor,
-                 bool                     truncate_at_intersection)
-{
-  const TerrainTriMesh mesh = generate_random_mesh(cm,
-                                                   z,
-                                                   control_points_count,
-                                                   seed);
-
-  return hmap::flow_stream(mesh,
-                           start,
-                           elevation_ratio,
-                           distance_exponent,
-                           upward_penalization,
-                           favor_domain_center,
-                           existing_streams,
-                           valley_radius,
-                           valley_factor,
-                           truncate_at_intersection);
-}
-
-std::vector<Path> flow_streams(const ComputeMode            &cm,
-                               const VirtualArray           &z,
-                               const std::vector<glm::vec2> &starts,
-                               std::uint32_t                 seed,
-                               size_t control_points_count,
-                               float  elevation_ratio,
-                               float  distance_exponent,
-                               float  upward_penalization,
-                               bool   favor_domain_center,
-                               bool   favor_stream_merging,
-                               float  valley_radius,
-                               float  valley_factor,
-                               bool   truncate_at_intersection)
-{
-  if (starts.empty()) return {};
-
-  // the mesh is the same for every source: build it once
-  const TerrainTriMesh mesh = generate_random_mesh(cm,
-                                                   z,
-                                                   control_points_count,
-                                                   seed);
-
-  return hmap::trace_flow_streams(mesh,
-                                  starts,
-                                  elevation_ratio,
-                                  distance_exponent,
-                                  upward_penalization,
-                                  favor_domain_center,
-                                  favor_stream_merging,
-                                  valley_radius,
-                                  valley_factor,
-                                  truncate_at_intersection);
+  return flow_stream(mesh,
+                     start,
+                     elevation_ratio,
+                     distance_exponent,
+                     upward_penalization,
+                     favor_domain_center,
+                     existing_streams,
+                     valley_radius,
+                     valley_factor,
+                     truncate_at_intersection);
 }
 
 } // namespace hmap::va

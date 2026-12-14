@@ -307,6 +307,35 @@ Path find_path_dijkstra(const Array   &z,
                         ICommunicator &comm = SingleArrayComm::instance());
 
 /**
+ * @brief Generate several paths across a heightmap at once, each one using a
+ * random triangular mesh and Dijkstra shortest path search (tileable).
+ *
+ * Same paths as the mesh-based find_path_dijkstra called for each (start, end,
+ * seed) triplet.
+ *
+ * @param  z                    Heightmap array (or tile).
+ * @param  starts               Start coordinates (x, y) in [0, 1].
+ * @param  ends                 End coordinates (x, y) in [0, 1].
+ * @param  seeds                Random seed of the mesh of each path.
+ * @param  control_points_count Number of control points sampled for a mesh.
+ * @param  favor_domain_center  Favor passing through the center of the domain.
+ * @param  region               Tile region metadata.
+ * @param  comm                 Tiled communicator instance.
+ *
+ * @return                      One path per (start, end) pair (empty paths on
+ *                              non-root ranks).
+ */
+std::vector<Path> find_paths_dijkstra(
+    const Array                      &z,
+    const std::vector<glm::vec2>     &starts,
+    const std::vector<glm::vec2>     &ends,
+    const std::vector<std::uint32_t> &seeds,
+    size_t                            control_points_count = 2048,
+    bool                              favor_domain_center = false,
+    const UvTile                     &region = UvTile::unit(),
+    ICommunicator                    &comm = SingleArrayComm::instance());
+
+/**
  * @brief Overload of find_path_dijkstra returning a vector of grid indices.
  *
  * @param  z                   Heightmap array.
@@ -546,35 +575,3 @@ Path find_path_multiscale(const Array  &z,
                           bool          smooth_path = false);
 
 } // namespace hmap
-
-namespace hmap::va
-{
-
-/**
- * @brief Generate several paths across a heightmap at once, each one using a
- * random triangular mesh and Dijkstra shortest path search.
- *
- * Same paths as the mesh-based find_path_dijkstra called on every tile for
- * each (start, end, seed) triplet, with the meshes built in a single pass over
- * the tiles and the paths searched in parallel.
- *
- * @param  cm                   Compute mode.
- * @param  z                    Heightmap.
- * @param  starts               Start coordinates (x, y) in [0, 1].
- * @param  ends                 End coordinates (x, y) in [0, 1].
- * @param  seeds                Random seed of the mesh of each path.
- * @param  control_points_count Number of control points sampled for a mesh.
- * @param  favor_domain_center  Favor passing through the center of the domain.
- *
- * @return                      One path per (start, end) pair, empty where no
- *                              path could be computed.
- */
-std::vector<Path> find_paths_dijkstra(const ComputeMode                &cm,
-                                      const VirtualArray               &z,
-                                      const std::vector<glm::vec2>     &starts,
-                                      const std::vector<glm::vec2>     &ends,
-                                      const std::vector<std::uint32_t> &seeds,
-                                      size_t control_points_count = 2048,
-                                      bool   favor_domain_center = false);
-
-} // namespace hmap::va
