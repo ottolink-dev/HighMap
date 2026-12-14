@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/array/execution.hpp"
 #include "highmap/colorize.hpp"
 #include "highmap/colormaps.hpp"
 #include "highmap/filters.hpp"
@@ -25,6 +26,7 @@
 #include "highmap/range.hpp"
 #include "highmap/shadows.hpp"
 #include "highmap/texture.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 #include "mixbox.h"
 
