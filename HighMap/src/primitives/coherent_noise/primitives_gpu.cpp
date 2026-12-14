@@ -430,7 +430,7 @@ Array hemisphere_field(glm::ivec2    shape,
                      p_size_multiplier ? 1 : 0,
                      uv_rect);
 
-  run.write_buffer("array");
+  // the kernel writes every cell, no need to upload the array
   run.execute({array.shape.x, array.shape.y});
   run.read_buffer("array");
 
@@ -501,7 +501,7 @@ Array hemisphere_field_fbm(glm::ivec2    shape,
                      p_size_multiplier ? 1 : 0,
                      uv_rect);
 
-  run.write_buffer("array");
+  // the kernel writes every cell, no need to upload the array
   run.execute({array.shape.x, array.shape.y});
   run.read_buffer("array");
 
@@ -609,7 +609,7 @@ Array noise(NoiseType     noise_type,
                      angle,
                      stretch);
 
-  run.write_buffer("array");
+  // the kernel writes every cell, no need to upload the array
   run.execute({array.shape.x, array.shape.y});
   run.read_buffer("array");
 
@@ -670,7 +670,7 @@ Array noise_fbm(NoiseType     noise_type,
                      stretch,
                      stretch_decay);
 
-  run.write_buffer("array");
+  // the kernel writes every cell, no need to upload the array
   run.execute({array.shape.x, array.shape.y});
   run.read_buffer("array");
 
@@ -741,7 +741,7 @@ Array noise_slope(NoiseType     noise_type,
                      stretch,
                      stretch_decay);
 
-  run.write_buffer("array");
+  // the kernel writes every cell, no need to upload the array
   run.execute({array.shape.x, array.shape.y});
   run.read_buffer("array");
 
@@ -812,7 +812,7 @@ Array polygon_field(glm::ivec2    shape,
                      p_size_multiplier ? 1 : 0,
                      uv_rect);
 
-  run.write_buffer("array");
+  // the kernel writes every cell, no need to upload the array
   run.execute({array.shape.x, array.shape.y});
   run.read_buffer("array");
 
@@ -889,7 +889,7 @@ Array polygon_field_fbm(glm::ivec2    shape,
                      p_size_multiplier ? 1 : 0,
                      uv_rect);
 
-  run.write_buffer("array");
+  // the kernel writes every cell, no need to upload the array
   run.execute({array.shape.x, array.shape.y});
   run.read_buffer("array");
 

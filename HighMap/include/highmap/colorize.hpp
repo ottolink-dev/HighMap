@@ -16,6 +16,7 @@
  * @copyright Copyright (c) 2023 Otto Link
  */
 #pragma once
+#include <array>
 #include <cstdint>
 #include <map>
 #include <string>
@@ -547,6 +548,35 @@ Texture mix(const std::vector<const Texture *> &texs,
             MixMethod                           method = MM_SQRT_AVG);
 
 /**
+ * @brief Mix a list of textures sequentially, the 4 channels of each texture
+ * given as arrays: the same result as mix(texs, method) on these textures,
+ * without copying them.
+ * @param  texs   Input list of textures, texs[t][c] being the channel c of the
+ *                texture t.
+ * @param  method Mixing method to use.
+ * @return        Mixed Texture.
+ */
+Texture mix(const std::vector<std::array<const Array *, 4>> &texs,
+            MixMethod method = MM_SQRT_AVG);
+
+/**
+ * @brief Mix two textures with a mask, the 4 channels of each texture given as
+ * arrays: the same result as mix(tex1, tex2, mask, method, gain) on these
+ * textures, without copying them.
+ * @param  tex1   First texture, tex1[c] being its channel c.
+ * @param  tex2   Second texture.
+ * @param  mask   Mixing ratio (0: tex1, 1: tex2).
+ * @param  method Mixing method to use.
+ * @param  gain   Gain applied to the mask.
+ * @return        Mixed Texture.
+ */
+Texture mix(const std::array<const Array *, 4> &tex1,
+            const std::array<const Array *, 4> &tex2,
+            const Array                        &mask,
+            MixMethod                           method = MM_SQRT_AVG,
+            float                               gain = 1.f);
+
+/**
  * @brief Blend two normal maps into a single output normal map.
  *
  * Combines a base normal map with a detail normal map using the specified
@@ -565,6 +595,22 @@ Texture mix_normal_map(const Texture          &nmap_base,
                        const Texture          &nmap_detail,
                        float                   detail_scaling,
                        NormalMapBlendingMethod blending_method);
+
+/**
+ * @brief mix_normal_map() on channels given as arrays (base: 3 or 4 channels,
+ * the fourth one being the alpha; detail: at least 3), without first copying
+ * them into textures.
+ *
+ * @param  nmap_base       Channels of the base normal map.
+ * @param  nmap_detail     Channels of the detail normal map.
+ * @param  detail_scaling  Strength of the detail normal map.
+ * @param  blending_method Normal map blending method.
+ * @return                 Blended Texture normal map.
+ */
+Texture mix_normal_map(const std::vector<const Array *> &nmap_base,
+                       const std::vector<const Array *> &nmap_detail,
+                       float                             detail_scaling,
+                       NormalMapBlendingMethod           blending_method);
 
 /**
  * @brief Adjust color by shading parameter t clamped to [0, 1].

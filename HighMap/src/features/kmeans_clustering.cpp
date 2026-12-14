@@ -1,16 +1,20 @@
 /* Copyright (c) 2023 Otto Link. Distributed under the terms of the GNU General
  * Public License. The full license is in the file LICENSE, distributed with
  * this software. */
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
+#include <random>
 #include <tuple>
 #include <vector>
 
 #include "highmap/array.hpp"
 #include "highmap/geometry/point.hpp"
 #include "highmap/internal/validation.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 #include "dkm.hpp"
 
@@ -18,6 +22,101 @@
 
 namespace hmap
 {
+
+namespace
+{
+
+// dkm::kmeans_lloyd with a given seed: the same starting means, iterations
+// and result, the loops over the points shared between the threads
+template <size_t N>
+std::tuple<std::vector<std::array<float, N>>, std::vector<std::uint32_t>>
+kmeans_lloyd(const std::vector<std::array<float, N>> &data,
+             std::uint32_t                            k,
+             std::uint64_t                            seed)
+{
+  const std::int64_t n = (std::int64_t)data.size();
+  const bool         use_threads = !in_concurrent_tile_worker();
+
+  // --- starting means (k-means++, as dkm::details::random_plusplus): only
+  // the last mean can bring a point closer to the means already there
+
+  std::vector<std::array<float, N>> means;
+
+  if (std::all_of(data.begin(),
+                  data.end(),
+                  [&data](const std::array<float, N> &a)
+                  { return a == data[0]; }))
+    means.assign(k, data[0]);
+  else
+  {
+    std::linear_congruential_engine<std::uint64_t,
+                                    6364136223846793005,
+                                    1442695040888963407,
+                                    std::numeric_limits<std::uint64_t>::max()>
+        rand_engine(seed);
+
+    std::uniform_int_distribution<size_t> uniform_generator(0, n - 1);
+    means.push_back(data[uniform_generator(rand_engine)]);
+
+    std::vector<float> distances(n);
+
+    for (std::uint32_t count = 1; count < k; ++count)
+    {
+#pragma omp parallel for if (use_threads)
+      for (std::int64_t i = 0; i < n; ++i)
+      {
+        float d = dkm::details::distance_squared(data[i], means.back());
+        if (count == 1 || d < distances[i]) distances[i] = d;
+      }
+
+      std::discrete_distribution<size_t> generator(distances.begin(),
+                                                   distances.end());
+      means.push_back(data[generator(rand_engine)]);
+    }
+  }
+
+  // --- Lloyd iterations, until the means do not move anymore
+
+  std::vector<std::uint32_t>        clusters(n);
+  std::vector<std::array<float, N>> old_means;
+  std::vector<std::array<float, N>> old_old_means;
+
+  do
+  {
+#pragma omp parallel for if (use_threads)
+    for (std::int64_t i = 0; i < n; ++i)
+      clusters[i] = dkm::details::closest_mean(data[i], means);
+
+    old_old_means = std::move(old_means);
+    old_means = means;
+
+    // one cluster per thread, its points summed in their order (float
+    // count included) as dkm::details::calculate_means does
+#pragma omp parallel for schedule(dynamic) if (use_threads)
+    for (int c = 0; c < (int)k; ++c)
+    {
+      std::array<float, N> sum = {};
+      float                count = 0.f;
+
+      for (std::int64_t i = 0; i < n; ++i)
+        if (clusters[i] == (std::uint32_t)c)
+        {
+          count += 1.f;
+          for (size_t r = 0; r < N; ++r)
+            sum[r] += data[i][r];
+        }
+
+      if (count == 0.f) continue;
+
+      for (size_t r = 0; r < N; ++r)
+        means[c][r] = sum[r] / count;
+    }
+  } while (means != old_means && means != old_old_means);
+
+  return {means, clusters};
+}
+
+} // namespace
 
 Array kmeans_clustering2(const Array        &array1,
                          const Array        &array2,
@@ -45,10 +144,7 @@ Array kmeans_clustering2(const Array        &array1,
       data[k][1] = weights.y * array2(i, j);
     }
 
-  dkm::clustering_parameters<float> parameters =
-      dkm::clustering_parameters<float>(nclusters);
-  parameters.set_random_seed(seed);
-  auto dkm = dkm::kmeans_lloyd(data, parameters);
+  auto dkm = kmeans_lloyd(data, nclusters, seed);
 
   // modify labelling to ensure it remains fairly consistent when the
   // data are modified (centroid are sorted by their coordinates)
@@ -95,6 +191,7 @@ Array kmeans_clustering2(const Array        &array1,
     for (int r = 0; r < nclusters; r++)
       p_working_scores->push_back(Array(shape));
 
+#pragma omp parallel for if (!in_concurrent_tile_worker())
     for (int j = 0; j < shape.y; j++)
       for (int i = 0; i < shape.x; i++)
       {
@@ -123,6 +220,7 @@ Array kmeans_clustering2(const Array        &array1,
   {
     *p_aggregate_scoring = Array(shape);
 
+#pragma omp parallel for if (!in_concurrent_tile_worker())
     for (int j = 0; j < shape.y; j++)
       for (int i = 0; i < shape.x; i++)
       {
@@ -171,10 +269,7 @@ Array kmeans_clustering3(const Array        &array1,
       data[k][2] = weights.z * array3(i, j);
     }
 
-  dkm::clustering_parameters<float> parameters =
-      dkm::clustering_parameters<float>(nclusters);
-  parameters.set_random_seed(seed);
-  auto dkm = dkm::kmeans_lloyd(data, parameters);
+  auto dkm = kmeans_lloyd(data, nclusters, seed);
 
   // modify labelling to ensure it remains fairly consistent when the
   // data are modified (centroid are sorted by their coordinates)
@@ -212,12 +307,13 @@ Array kmeans_clustering3(const Array        &array1,
   else
     p_working_scores = &scores;
 
-  if (p_working_scores)
+  if (p_scoring || p_aggregate_scoring)
   {
     p_working_scores->reserve(nclusters);
     for (int r = 0; r < nclusters; r++)
       p_working_scores->push_back(Array(shape));
 
+#pragma omp parallel for if (!in_concurrent_tile_worker())
     for (int i = 0; i < shape.x; i++)
       for (int j = 0; j < shape.y; j++)
       {
@@ -250,6 +346,7 @@ Array kmeans_clustering3(const Array        &array1,
   {
     *p_aggregate_scoring = Array(shape);
 
+#pragma omp parallel for if (!in_concurrent_tile_worker())
     for (int i = 0; i < shape.x; i++)
       for (int j = 0; j < shape.y; j++)
       {

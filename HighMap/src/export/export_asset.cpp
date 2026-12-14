@@ -207,8 +207,10 @@ void helper_build_mesh(aiMesh      *p_mesh,
                                        false,
                                        false);
 
-    std::uint32_t n_vertices = static_cast<std::uint32_t>(hm_mesh.vertices.size() / 3);
-    std::uint32_t n_faces = static_cast<std::uint32_t>(hm_mesh.indices.size() / 3);
+    std::uint32_t n_vertices = static_cast<std::uint32_t>(
+        hm_mesh.vertices.size() / 3);
+    std::uint32_t n_faces = static_cast<std::uint32_t>(hm_mesh.indices.size() /
+                                                       3);
 
     p_mesh->mVertices = new aiVector3D[n_vertices];
     p_mesh->mNumVertices = n_vertices;
@@ -234,10 +236,9 @@ void helper_build_mesh(aiMesh      *p_mesh,
     for (size_t k = 0; k < n_faces; k++)
     {
       p_mesh->mFaces[k].mNumIndices = 3;
-      p_mesh->mFaces[k].mIndices = new unsigned[3]{
-          hm_mesh.indices[k * 3 + 0],
-          hm_mesh.indices[k * 3 + 1],
-          hm_mesh.indices[k * 3 + 2]};
+      p_mesh->mFaces[k].mIndices = new unsigned[3]{hm_mesh.indices[k * 3 + 0],
+                                                   hm_mesh.indices[k * 3 + 1],
+                                                   hm_mesh.indices[k * 3 + 2]};
     }
   }
   break;
@@ -255,8 +256,7 @@ HeightmapMesh build_mesh(const Array &array,
                          bool         center_xy)
 {
   HeightmapMesh out;
-  if (!validate_non_empty(array))
-    return out;
+  if (!validate_non_empty(array)) return out;
 
   if (mesh_type != MeshType::TRI_OPTIMIZED)
   {

@@ -193,6 +193,7 @@ Array generate_buffered_array(const Array &array,
   Array array_out = Array(glm::ivec2(array.shape.x + buffers.x + buffers.y,
                                      array.shape.y + buffers.z + buffers.w));
 
+#pragma omp parallel for schedule(static)
   for (int j = 0; j < array.shape.y; j++)
     for (int i = 0; i < array.shape.x; i++)
       array_out(i + buffers.x, j + buffers.z) = array(i, j);
