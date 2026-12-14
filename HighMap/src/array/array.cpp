@@ -8,8 +8,8 @@
 #include <vector>
 
 #include "highmap/array.hpp"
-#include "highmap/export/image.hpp"
 #include "highmap/array/execution.hpp"
+#include "highmap/export/image.hpp"
 #include "highmap/internal/validation.hpp"
 
 namespace hmap
@@ -109,9 +109,9 @@ Array &Array::operator=(const float value)
 Array &Array::operator*=(const float value)
 {
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      this->vector.begin(),
-                      [&value](float v) { return v * value; });
+                     this->vector.end(),
+                     this->vector.begin(),
+                     [&value](float v) { return v * value; });
   return *this;
 }
 
@@ -120,10 +120,10 @@ Array &Array::operator*=(const Array &array)
   if (!validate_same_shape(*this, array)) return *this;
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array.vector.begin(),
-                      this->vector.begin(),
-                      [](float v, float a) { return v * a; });
+                     this->vector.end(),
+                     array.vector.begin(),
+                     this->vector.begin(),
+                     [](float v, float a) { return v * a; });
   return *this;
 }
 
@@ -132,9 +132,9 @@ Array &Array::operator/=(const float value)
   (void)validate_not_zero(value);
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      this->vector.begin(),
-                      [value](float v) { return v / value; });
+                     this->vector.end(),
+                     this->vector.begin(),
+                     [value](float v) { return v / value; });
   return *this;
 }
 
@@ -143,19 +143,19 @@ Array &Array::operator/=(const Array &array)
   if (!validate_same_shape(*this, array)) return *this;
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array.vector.begin(),
-                      this->vector.begin(),
-                      [](float v, float a) { return v / a; });
+                     this->vector.end(),
+                     array.vector.begin(),
+                     this->vector.begin(),
+                     [](float v, float a) { return v / a; });
   return *this;
 }
 
 Array &Array::operator+=(const float value)
 {
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      this->vector.begin(),
-                      [&value](float v) { return v + value; });
+                     this->vector.end(),
+                     this->vector.begin(),
+                     [&value](float v) { return v + value; });
   return *this;
 }
 
@@ -164,19 +164,19 @@ Array &Array::operator+=(const Array &array)
   if (!validate_same_shape(*this, array)) return *this;
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array.vector.begin(),
-                      this->vector.begin(),
-                      [](float v, float a) { return v + a; });
+                     this->vector.end(),
+                     array.vector.begin(),
+                     this->vector.begin(),
+                     [](float v, float a) { return v + a; });
   return *this;
 }
 
 Array &Array::operator-=(const float value)
 {
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      this->vector.begin(),
-                      [&value](float v) { return v - value; });
+                     this->vector.end(),
+                     this->vector.begin(),
+                     [&value](float v) { return v - value; });
   return *this;
 }
 
@@ -185,10 +185,10 @@ Array &Array::operator-=(const Array &array)
   if (!validate_same_shape(*this, array)) return *this;
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array.vector.begin(),
-                      this->vector.begin(),
-                      [](float v, float a) { return v - a; });
+                     this->vector.end(),
+                     array.vector.begin(),
+                     this->vector.begin(),
+                     [](float v, float a) { return v - a; });
   return *this;
 }
 
@@ -197,9 +197,9 @@ Array Array::operator*(const float value) const
   Array array_out = Array(this->shape);
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array_out.vector.begin(),
-                      [&value](float v) { return v * value; });
+                     this->vector.end(),
+                     array_out.vector.begin(),
+                     [&value](float v) { return v * value; });
   return array_out;
 }
 
@@ -210,10 +210,10 @@ Array Array::operator*(const Array &array) const
   Array array_out = Array(array.shape);
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array.vector.begin(),
-                      array_out.vector.begin(),
-                      [](float a, float b) { return a * b; });
+                     this->vector.end(),
+                     array.vector.begin(),
+                     array_out.vector.begin(),
+                     [](float a, float b) { return a * b; });
   return array_out;
 }
 
@@ -222,9 +222,9 @@ Array operator*(const float value, const Array &array) // friend function
   Array array_out = Array(array.shape);
 
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [&value](float v) { return v * value; });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [&value](float v) { return v * value; });
   return array_out;
 }
 
@@ -235,9 +235,9 @@ Array Array::operator/(const float value) const
   Array array_out = Array(this->shape);
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array_out.vector.begin(),
-                      [value](float v) { return v / value; });
+                     this->vector.end(),
+                     array_out.vector.begin(),
+                     [value](float v) { return v / value; });
   return array_out;
 }
 
@@ -248,10 +248,10 @@ Array Array::operator/(const Array &array) const
   Array array_out = Array(array.shape);
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array.vector.begin(),
-                      array_out.vector.begin(),
-                      [](float a, float b) { return a / b; });
+                     this->vector.end(),
+                     array.vector.begin(),
+                     array_out.vector.begin(),
+                     [](float a, float b) { return a / b; });
   return array_out;
 }
 
@@ -260,9 +260,9 @@ Array operator/(const float value, const Array &array) // friend function
   Array array_out = Array(array.shape);
 
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [&value](float v) { return value / v; });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [&value](float v) { return value / v; });
   return array_out;
 }
 
@@ -271,9 +271,9 @@ Array Array::operator+(const float value) const
   Array array_out = Array(this->shape);
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array_out.vector.begin(),
-                      [&value](float v) { return v + value; });
+                     this->vector.end(),
+                     array_out.vector.begin(),
+                     [&value](float v) { return v + value; });
   return array_out;
 }
 
@@ -284,10 +284,10 @@ Array Array::operator+(const Array &array) const
   Array array_out = Array(array.shape);
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array.vector.begin(),
-                      array_out.vector.begin(),
-                      [](float a, float b) { return a + b; });
+                     this->vector.end(),
+                     array.vector.begin(),
+                     array_out.vector.begin(),
+                     [](float a, float b) { return a + b; });
   return array_out;
 }
 
@@ -296,9 +296,9 @@ Array operator+(const float value, const Array &array) // friend function
   Array array_out = Array(array.shape);
 
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [&value](float v) { return value + v; });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [&value](float v) { return value + v; });
   return array_out;
 }
 
@@ -307,9 +307,9 @@ Array Array::operator-() const
   Array array_out = Array(this->shape);
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return -v; });
+                     this->vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return -v; });
   return array_out;
 }
 
@@ -318,9 +318,9 @@ Array Array::operator-(float value) const
   Array array_out = Array(this->shape);
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array_out.vector.begin(),
-                      [&value](float v) { return v - value; });
+                     this->vector.end(),
+                     array_out.vector.begin(),
+                     [&value](float v) { return v - value; });
   return array_out;
 }
 
@@ -331,10 +331,10 @@ Array Array::operator-(const Array &array) const
   Array array_out = Array(array.shape);
 
   parallel_transform(this->vector.begin(),
-                      this->vector.end(),
-                      array.vector.begin(),
-                      array_out.vector.begin(),
-                      [](float a, float b) { return a - b; });
+                     this->vector.end(),
+                     array.vector.begin(),
+                     array_out.vector.begin(),
+                     [](float a, float b) { return a - b; });
   return array_out;
 }
 
@@ -343,9 +343,9 @@ const Array operator-(const float value, const Array &array) // friend function
   Array array_out = Array(array.shape);
 
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [&value](float v) { return value - v; });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [&value](float v) { return value - v; });
   return array_out;
 }
 

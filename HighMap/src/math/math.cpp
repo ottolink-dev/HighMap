@@ -23,9 +23,9 @@ Array abs(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return std::abs(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return std::abs(v); });
   return array_out;
 }
 
@@ -36,9 +36,9 @@ Array abs_smooth(const Array &array, float k)
   Array array_out = Array(array.shape);
   float k2 = k * k;
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [&k2](float v) { return std::sqrt(v * v + k2); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [&k2](float v) { return std::sqrt(v * v + k2); });
   return array_out;
 }
 
@@ -49,13 +49,13 @@ Array abs_smooth(const Array &array, float k, float vshift)
   Array array_out = Array(array.shape);
   float k2 = k * k;
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [&k2, &vshift](float v)
-                      {
-                        float vbis = v - vshift;
-                        return vshift + std::sqrt(vbis * vbis + k2);
-                      });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [&k2, &vshift](float v)
+                     {
+                       float vbis = v - vshift;
+                       return vshift + std::sqrt(vbis * vbis + k2);
+                     });
   return array_out;
 }
 
@@ -67,14 +67,14 @@ Array abs_smooth(const Array &array, float k, const Array &vshift)
   Array array_out = Array(array.shape);
   float k2 = k * k;
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      vshift.vector.begin(),
-                      array_out.vector.begin(),
-                      [&k2](float v, float s)
-                      {
-                        float vbis = v - s;
-                        return s + std::sqrt(vbis * vbis + k2);
-                      });
+                     array.vector.end(),
+                     vshift.vector.begin(),
+                     array_out.vector.begin(),
+                     [&k2](float v, float s)
+                     {
+                       float vbis = v - s;
+                       return s + std::sqrt(vbis * vbis + k2);
+                     });
   return array_out;
 }
 
@@ -84,9 +84,9 @@ Array almost_unit_identity(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return almost_unit_identity(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return almost_unit_identity(v); });
   return array_out;
 }
 
@@ -96,9 +96,9 @@ Array almost_unit_identity_c2(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return almost_unit_identity_c2(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return almost_unit_identity_c2(v); });
   return array_out;
 }
 
@@ -108,9 +108,9 @@ Array atan(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return std::atan(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return std::atan(v); });
   return array_out;
 }
 
@@ -121,10 +121,10 @@ Array atan2(const Array &y, const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(y.vector.begin(),
-                      y.vector.end(),
-                      array.vector.begin(),
-                      array_out.vector.begin(),
-                      [](float y_, float x_) { return std::atan2(y_, x_); });
+                     y.vector.end(),
+                     array.vector.begin(),
+                     array_out.vector.begin(),
+                     [](float y_, float x_) { return std::atan2(y_, x_); });
   return array_out;
 }
 
@@ -262,9 +262,9 @@ Array cos(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return std::cos(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return std::cos(v); });
   return array_out;
 }
 
@@ -274,9 +274,9 @@ Array exp(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return std::exp(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return std::exp(v); });
   return array_out;
 }
 
@@ -301,11 +301,10 @@ Array hypot(const Array &array1, const Array &array2)
 
   Array array_out = Array(array1.shape);
   parallel_transform(array1.vector.begin(),
-                      array1.vector.end(),
-                      array2.vector.begin(),
-                      array_out.vector.begin(),
-                      [](float a, float b)
-                      { return std::sqrt(a * a + b * b); });
+                     array1.vector.end(),
+                     array2.vector.begin(),
+                     array_out.vector.begin(),
+                     [](float a, float b) { return std::sqrt(a * a + b * b); });
   return array_out;
 }
 
@@ -315,9 +314,9 @@ Array is_equal(const Array &array, float value)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [value](float v) { return v == value ? 1.f : 0.f; });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [value](float v) { return v == value ? 1.f : 0.f; });
   return array_out;
 }
 
@@ -327,9 +326,9 @@ Array is_non_zero(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return v != 0.f ? 1.f : 0.f; });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return v != 0.f ? 1.f : 0.f; });
   return array_out;
 }
 
@@ -339,9 +338,9 @@ Array is_zero(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return v == 0.f ? 1.f : 0.f; });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return v == 0.f ? 1.f : 0.f; });
   return array_out;
 }
 
@@ -373,10 +372,10 @@ Array lerp(const Array &array1, const Array &array2, float t)
   Array array_out(array1.shape);
 
   parallel_transform(array1.vector.begin(),
-                      array1.vector.end(),
-                      array2.vector.begin(),
-                      array_out.vector.begin(),
-                      [t](float a, float b) { return a * (1.f - t) + b * t; });
+                     array1.vector.end(),
+                     array2.vector.begin(),
+                     array_out.vector.begin(),
+                     [t](float a, float b) { return a * (1.f - t) + b * t; });
 
   return array_out;
 }
@@ -387,9 +386,9 @@ Array log10(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return std::log10(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return std::log10(v); });
   return array_out;
 }
 
@@ -399,9 +398,9 @@ Array log_safe(const Array &array, float eps)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [eps](float v) { return log_safe(v, eps); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [eps](float v) { return log_safe(v, eps); });
   return array_out;
 }
 
@@ -419,9 +418,9 @@ Array pow(const Array &array, float exp)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [exp](float v) { return std::pow(v, exp); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [exp](float v) { return std::pow(v, exp); });
   return array_out;
 }
 
@@ -432,10 +431,10 @@ Array r_min(const Array &array1, const Array &array2, float alpha)
 
   Array array_out = Array(array1.shape);
   parallel_transform(array1.vector.begin(),
-                      array1.vector.end(),
-                      array2.vector.begin(),
-                      array_out.vector.begin(),
-                      [alpha](float a, float b) { return r_min(a, b, alpha); });
+                     array1.vector.end(),
+                     array2.vector.begin(),
+                     array_out.vector.begin(),
+                     [alpha](float a, float b) { return r_min(a, b, alpha); });
   return array_out;
 }
 
@@ -446,10 +445,10 @@ Array r_max(const Array &array1, const Array &array2, float alpha)
 
   Array array_out = Array(array1.shape);
   parallel_transform(array1.vector.begin(),
-                      array1.vector.end(),
-                      array2.vector.begin(),
-                      array_out.vector.begin(),
-                      [alpha](float a, float b) { return r_max(a, b, alpha); });
+                     array1.vector.end(),
+                     array2.vector.begin(),
+                     array_out.vector.begin(),
+                     [alpha](float a, float b) { return r_max(a, b, alpha); });
   return array_out;
 }
 
@@ -459,10 +458,10 @@ Array sigmoid(const Array &array, float width, float vmin, float vmax, float x0)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [width, vmin, vmax, x0](float x)
-                      { return sigmoid(x, width, vmin, vmax, x0); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [width, vmin, vmax, x0](float x)
+                     { return sigmoid(x, width, vmin, vmax, x0); });
   return array_out;
 }
 
@@ -472,9 +471,9 @@ Array sin(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return std::sin(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return std::sin(v); });
   return array_out;
 }
 
@@ -488,16 +487,16 @@ Array smoothstep3(const Array &array, float vmin, float vmax)
   const float range = vmax - vmin;
 
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [vmin, vmax, range, inv_range](float v)
-                      {
-                        if (v <= vmin) return vmin;
-                        if (v >= vmax) return vmax;
-                        float vn = (v - vmin) * inv_range;
-                        vn = vn * vn * (3.f - 2.f * vn);
-                        return vmin + range * vn;
-                      });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [vmin, vmax, range, inv_range](float v)
+                     {
+                       if (v <= vmin) return vmin;
+                       if (v >= vmax) return vmax;
+                       float vn = (v - vmin) * inv_range;
+                       vn = vn * vn * (3.f - 2.f * vn);
+                       return vmin + range * vn;
+                     });
 
   return array_out;
 }
@@ -508,9 +507,9 @@ Array smoothstep3_lower(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return smoothstep3_lower(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return smoothstep3_lower(v); });
   return array_out;
 }
 
@@ -520,9 +519,9 @@ Array smoothstep3_upper(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return smoothstep3_upper(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return smoothstep3_upper(v); });
   return array_out;
 }
 
@@ -589,9 +588,9 @@ Array smoothstep5_lower(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return smoothstep5_lower(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return smoothstep5_lower(v); });
   return array_out;
 }
 
@@ -601,9 +600,9 @@ Array smoothstep5_upper(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return smoothstep5_upper(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return smoothstep5_upper(v); });
   return array_out;
 }
 
@@ -613,9 +612,9 @@ Array smoothstep7(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return smoothstep7(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return smoothstep7(v); });
   return array_out;
 }
 
@@ -681,9 +680,9 @@ Array sqrt(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return std::sqrt(v); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return std::sqrt(v); });
   return array_out;
 }
 
@@ -693,9 +692,9 @@ Array sqrt_safe(const Array &array)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [](float v) { return v > 0.f ? std::sqrt(v) : 0.f; });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [](float v) { return v > 0.f ? std::sqrt(v) : 0.f; });
   return array_out;
 }
 
@@ -705,9 +704,9 @@ Array threshold(const Array &array, float x0, float x1)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [x0, x1](float v) { return threshold(v, x0, x1); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [x0, x1](float v) { return threshold(v, x0, x1); });
   return array_out;
 }
 
@@ -717,10 +716,9 @@ Array threshold_smooth(const Array &array, float x0, float x1)
 
   Array array_out = Array(array.shape);
   parallel_transform(array.vector.begin(),
-                      array.vector.end(),
-                      array_out.vector.begin(),
-                      [x0, x1](float v)
-                      { return threshold_smooth(v, x0, x1); });
+                     array.vector.end(),
+                     array_out.vector.begin(),
+                     [x0, x1](float v) { return threshold_smooth(v, x0, x1); });
   return array_out;
 }
 

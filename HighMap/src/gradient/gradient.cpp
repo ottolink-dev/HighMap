@@ -6,14 +6,14 @@
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/array/execution.hpp"
 #include "highmap/boundary.hpp"
 #include "highmap/filters.hpp"
 #include "highmap/gradient.hpp"
-#include "highmap/array/execution.hpp"
-#include "highmap/virtual_array/tile_worker.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/math/array.hpp"
 #include "highmap/range.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
@@ -99,10 +99,10 @@ Array gradient_angle(const Array &array, bool downward)
   }
 
   parallel_transform(dx.vector.begin(),
-                      dx.vector.end(),
-                      dy.vector.begin(),
-                      alpha.vector.begin(),
-                      [](float a, float b) { return std::atan2(b, a); });
+                     dx.vector.end(),
+                     dy.vector.begin(),
+                     alpha.vector.begin(),
+                     [](float a, float b) { return std::atan2(b, a); });
 
   return alpha;
 }

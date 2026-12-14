@@ -48,10 +48,35 @@ glm::vec2 hash22u_f(int ix, int iy, uint32_t seed)
           static_cast<float>(h1 >> 8) * (1.f / 16777216.f)};
 }
 
+// The gradient of a lattice point is the cosine and sine of an angle given by
+// the 24 high bits of its hash. Noises sampled densely (along a circle for the
+// island masks) use few lattice points many times: each thread keeps the last
+// gradients it computed, with the same expression, so the values are the same.
+constexpr uint32_t grad_cache_size = 8192;
+
+struct GradCacheEntry
+{
+  uint32_t key; // the 24 bits plus one, 0 for an empty entry
+  float    gx;
+  float    gy;
+};
+
+thread_local GradCacheEntry grad_cache[grad_cache_size];
+
 glm::vec2 grad22u_f(int ix, int iy, uint32_t seed)
 {
-  float angle = 6.2831853f * hash12u_f(ix, iy, seed);
-  return {std::cos(angle), std::sin(angle)};
+  const uint32_t  bits = hash21u_seed(ix, iy, seed) >> 8;
+  GradCacheEntry &e = grad_cache[bits & (grad_cache_size - 1)];
+
+  if (e.key != bits + 1)
+  {
+    float angle = 6.2831853f * (static_cast<float>(bits) * (1.f / 16777216.f));
+    e.gx = std::cos(angle);
+    e.gy = std::sin(angle);
+    e.key = bits + 1;
+  }
+
+  return {e.gx, e.gy};
 }
 
 float smoothstep3_f(float t)
