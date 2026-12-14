@@ -25,7 +25,7 @@ var selector_8hpp =
     [ "hmap::select_valley", "namespacehmap.html#ac472278880526ccb0609d818b741929d", null ],
     [ "hmap::smooth_mask_preserve_frontier", "namespacehmap.html#a35320b952b62280454244d95f9949105", null ],
     [ "hmap::gpu::select_cavities", "namespacehmap_1_1gpu.html#a0be57bd51c2e2559d5415d1200e1b69d", null ],
-    [ "hmap::gpu::select_soil_flow", "namespacehmap_1_1gpu.html#a0d02efe8bcec37bd7556747b2f9dafb8", null ],
+    [ "hmap::gpu::select_soil_flow", "namespacehmap_1_1gpu.html#ac347e8448676a83b3a2857042dc98ea9", null ],
     [ "hmap::gpu::select_soil_rocks", "namespacehmap_1_1gpu.html#a28e454a987e0ad5d10821c91cc11136c", null ],
     [ "hmap::gpu::select_soil_weathered", "namespacehmap_1_1gpu.html#a86f721abab35358a360195c559d18976", null ],
     [ "hmap::gpu::select_soil_weathered", "namespacehmap_1_1gpu.html#a86fde62cf532ddd03545e8d227444786", null ],

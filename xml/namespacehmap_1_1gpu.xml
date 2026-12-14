@@ -24155,10 +24155,10 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </inbodydescription>
         <location file="HighMap/src/selector/selector_gpu.cpp" line="16" column="7" bodyfile="HighMap/src/selector/selector_gpu.cpp" bodystart="16" bodyend="38" declfile="HighMap/include/highmap/selector.hpp" declline="500" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a0d02efe8bcec37bd7556747b2f9dafb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1ac347e8448676a83b3a2857042dc98ea9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::select_soil_flow</definition>
-        <argsstring>(const Array &amp;z, int ir_gradient=1, float gradient_weight=1.f, float gradient_scaling_factor=0.f, float flow_weight=0.05f, float talus_ref=0.f, float clipping_ratio=50.f, float flow_gamma=1.f, float k_smooth=0.01f, bool normalize=false, ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
+        <argsstring>(const Array &amp;z, int ir_gradient=1, float gradient_weight=1.f, float flow_weight=0.05f, float talus_ref=0.f, float clipping_ratio=50.f, float flow_gamma=1.f, float k_smooth=0.01f, bool normalize=false, ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
         <name>select_soil_flow</name>
         <qualifiedname>hmap::gpu::select_soil_flow</qualifiedname>
         <param>
@@ -24174,11 +24174,6 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
           <type>float</type>
           <declname>gradient_weight</declname>
           <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
-        </param>
-        <param>
-          <type>float</type>
-          <declname>gradient_scaling_factor</declname>
-          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
           <type>float</type>
@@ -24241,14 +24236,6 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
 </parameternamelist>
 <parameterdescription>
 <para>Weight applied to the gradient magnitude. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>gradient_scaling_factor</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scaling factor applied to the gradient; defaults to z.shape.x if &lt;= 0. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -24327,7 +24314,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>0.2f);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>flow</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>sflow<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a0d02efe8bcec37bd7556747b2f9dafb8" kindref="member">hmap::gpu::select_soil_flow</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>sflow<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1ac347e8448676a83b3a2857042dc98ea9" kindref="member">hmap::gpu::select_soil_flow</ref>(z);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(z);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(sw);</highlight></codeline>
@@ -24346,7 +24333,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/selector/select_soil_flow.cpp" line="17" column="7" bodyfile="HighMap/src/selector/select_soil_flow.cpp" bodystart="17" bodyend="62" declfile="HighMap/include/highmap/selector.hpp" declline="536" declcolumn="7"/>
+        <location file="HighMap/src/selector/select_soil_flow.cpp" line="17" column="7" bodyfile="HighMap/src/selector/select_soil_flow.cpp" bodystart="17" bodyend="58" declfile="HighMap/include/highmap/selector.hpp" declline="534" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a28e454a987e0ad5d10821c91cc11136c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -24506,7 +24493,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/selector/select_soil_rocks.cpp" line="16" column="7" bodyfile="HighMap/src/selector/select_soil_rocks.cpp" bodystart="16" bodyend="61" declfile="HighMap/include/highmap/selector.hpp" declline="579" declcolumn="7"/>
+        <location file="HighMap/src/selector/select_soil_rocks.cpp" line="16" column="7" bodyfile="HighMap/src/selector/select_soil_rocks.cpp" bodystart="16" bodyend="61" declfile="HighMap/include/highmap/selector.hpp" declline="576" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a86f721abab35358a360195c559d18976" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -24678,7 +24665,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>0.2f);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>flow</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>sflow<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a0d02efe8bcec37bd7556747b2f9dafb8" kindref="member">hmap::gpu::select_soil_flow</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>sflow<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1ac347e8448676a83b3a2857042dc98ea9" kindref="member">hmap::gpu::select_soil_flow</ref>(z);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(z);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(sw);</highlight></codeline>
@@ -24697,7 +24684,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/selector/select_soil_weathered.cpp" line="15" column="7" bodyfile="HighMap/src/selector/select_soil_weathered.cpp" bodystart="15" bodyend="44" declfile="HighMap/include/highmap/selector.hpp" declline="627" declcolumn="7"/>
+        <location file="HighMap/src/selector/select_soil_weathered.cpp" line="15" column="7" bodyfile="HighMap/src/selector/select_soil_weathered.cpp" bodystart="15" bodyend="44" declfile="HighMap/include/highmap/selector.hpp" declline="624" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a86fde62cf532ddd03545e8d227444786" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -24753,7 +24740,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/selector/select_soil_weathered.cpp" line="46" column="7" bodyfile="HighMap/src/selector/select_soil_weathered.cpp" bodystart="46" bodyend="77" declfile="HighMap/include/highmap/selector.hpp" declline="640" declcolumn="7"/>
+        <location file="HighMap/src/selector/select_soil_weathered.cpp" line="46" column="7" bodyfile="HighMap/src/selector/select_soil_weathered.cpp" bodystart="46" bodyend="77" declfile="HighMap/include/highmap/selector.hpp" declline="637" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a85ef1a82313495abe5fbd891f0aabafb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -24842,7 +24829,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/selector/selector_gpu.cpp" line="40" column="7" bodyfile="HighMap/src/selector/selector_gpu.cpp" bodystart="40" bodyend="61" declfile="HighMap/include/highmap/selector.hpp" declline="666" declcolumn="7"/>
+        <location file="HighMap/src/selector/selector_gpu.cpp" line="40" column="7" bodyfile="HighMap/src/selector/selector_gpu.cpp" bodystart="40" bodyend="61" declfile="HighMap/include/highmap/selector.hpp" declline="663" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1af90e7fbc49413268d88ff8339556aa5e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -24880,7 +24867,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/selector/selector_gpu.cpp" line="63" column="7" bodyfile="HighMap/src/selector/selector_gpu.cpp" bodystart="63" bodyend="80" declfile="HighMap/include/highmap/selector.hpp" declline="674" declcolumn="7"/>
+        <location file="HighMap/src/selector/selector_gpu.cpp" line="63" column="7" bodyfile="HighMap/src/selector/selector_gpu.cpp" bodystart="63" bodyend="80" declfile="HighMap/include/highmap/selector.hpp" declline="671" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a8f5dee1c6785b205d214f6ab1942661c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
