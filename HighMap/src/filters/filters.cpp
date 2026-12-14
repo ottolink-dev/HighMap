@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/array/execution.hpp"
 #include "highmap/boundary.hpp"
 #include "highmap/curvature.hpp"
 #include "highmap/filters.hpp"
@@ -30,6 +31,7 @@
 #include "highmap/transform.hpp"
 #include "highmap/vectors.hpp"
 #include "highmap/virtual_array/communicator.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 #define NSIGMA 2
 
@@ -242,10 +244,10 @@ void gain(Array &array, float factor)
                    : 1.f - 0.5f * std::pow(2.f * (1.f - x), factor);
   };
 
-  std::transform(array.vector.begin(),
-                 array.vector.end(),
-                 array.vector.begin(),
-                 lambda);
+  parallel_transform(array.vector.begin(),
+                     array.vector.end(),
+                     array.vector.begin(),
+                     lambda);
 }
 
 void gain(Array &array, float factor, const Array *p_mask)
@@ -262,10 +264,10 @@ void gamma_correction(Array &array, float gamma)
 
   auto lambda = [&gamma](float x) { return std::pow(x, gamma); };
 
-  std::transform(array.vector.begin(),
-                 array.vector.end(),
-                 array.vector.begin(),
-                 lambda);
+  parallel_transform(array.vector.begin(),
+                     array.vector.end(),
+                     array.vector.begin(),
+                     lambda);
 }
 
 void gamma_correction(Array &array, float gamma, const Array *p_mask)
@@ -334,56 +336,99 @@ void kuwahara(Array &array, int ir, float mix_ratio)
                                                  glm::ivec4(ir, ir, ir, ir));
   Array array_out(array.shape);
 
-  const int    nx_buf = array_buffered.shape.x;
-  const float *buf_ptr = array_buffered.vector.data();
-  const int    q_count = (ir + 1) * (ir + 1);
-  const float  inv_q = 1.0f / static_cast<float>(q_count);
+  // The four quadrants of the cell (i, j) are windows of (ir + 1) x (ir + 1)
+  // cells of the buffered array, starting at (i, j), (i, j + ir), (i + ir, j)
+  // and (i + ir, j + ir), and a window is a quadrant of up to four cells. The
+  // mean and variance of each window are computed once, with sums sliding
+  // down the columns and along the rows (in double, so that adding and
+  // removing values does not drift).
+  const int        q_size = ir + 1;
+  const double     inv_q = 1.0 / static_cast<double>(q_size * q_size);
+  const glm::ivec2 shape_b = array_buffered.shape;
+  const glm::ivec2 shape_w = array.shape + ir;
+  const bool       use_threads = !in_concurrent_tile_worker();
 
-#pragma omp parallel for collapse(2) schedule(static)
+  Array mean_w(shape_w);
+  Array var_w(shape_w);
+
+  // bands of rows of windows, each starting its column sums anew
+  const int nbands = std::min(shape_w.y, 64);
+
+#pragma omp parallel for schedule(dynamic) if (use_threads)
+  for (int b = 0; b < nbands; b++)
+  {
+    const int y_start = shape_w.y * b / nbands;
+    const int y_end = shape_w.y * (b + 1) / nbands;
+
+    // sums of the values and of their squares over the rows of the window,
+    // for each column of the buffered array
+    std::vector<double> col_sum(shape_b.x, 0.0);
+    std::vector<double> col_sum_sq(shape_b.x, 0.0);
+
+    auto add_row = [&](int y, double sign)
+    {
+      for (int x = 0; x < shape_b.x; x++)
+      {
+        const double v = array_buffered(x, y);
+        col_sum[x] += sign * v;
+        col_sum_sq[x] += sign * v * v;
+      }
+    };
+
+    for (int y = y_start; y < y_start + ir; y++)
+      add_row(y, 1.0);
+
+    for (int y0 = y_start; y0 < y_end; y0++)
+    {
+      add_row(y0 + ir, 1.0);
+
+      double sum = 0.0;
+      double sum_sq = 0.0;
+
+      for (int x = 0; x < shape_b.x; x++)
+      {
+        sum += col_sum[x];
+        sum_sq += col_sum_sq[x];
+
+        if (x >= q_size)
+        {
+          sum -= col_sum[x - q_size];
+          sum_sq -= col_sum_sq[x - q_size];
+        }
+
+        if (x >= ir)
+        {
+          const double mean = sum * inv_q;
+          mean_w(x - ir, y0) = static_cast<float>(mean);
+          var_w(x - ir, y0) = static_cast<float>(sum_sq * inv_q - mean * mean);
+        }
+      }
+
+      add_row(y0, -1.0);
+    }
+  }
+
+  // mean of the quadrant with the smallest variance (the first one among
+  // equals: top-left, bottom-left, top-right, bottom-right)
+#pragma omp parallel for schedule(static) if (use_threads)
   for (int j = 0; j < array.shape.y; j++)
   {
     for (int i = 0; i < array.shape.x; i++)
     {
-      const int bi = i + ir;
-      const int bj = j + ir;
-
-      // 4 quadrants: offsets (dx_start, dy_start)
-      const int offsets[4][2] = {
-          {-ir, -ir}, // Q1: Top-Left
-          {-ir, 0},   // Q2: Bottom-Left
-          {0, -ir},   // Q3: Top-Right
-          {0, 0}      // Q4: Bottom-Right
-      };
+      const int offsets[4][2] = {{0, 0}, {0, ir}, {ir, 0}, {ir, ir}};
 
       float min_var = std::numeric_limits<float>::max();
       float best_mean = 0.0f;
 
       for (int q = 0; q < 4; ++q)
       {
-        float sum = 0.0f;
-        float sum_sq = 0.0f;
+        const int x0 = i + offsets[q][0];
+        const int y0 = j + offsets[q][1];
 
-        const int x0 = bi + offsets[q][0];
-        const int y0 = bj + offsets[q][1];
-
-        for (int y = y0; y <= y0 + ir; ++y)
+        if (var_w(x0, y0) < min_var)
         {
-          const float *row = buf_ptr + y * nx_buf;
-          for (int x = x0; x <= x0 + ir; ++x)
-          {
-            const float val = row[x];
-            sum += val;
-            sum_sq += val * val;
-          }
-        }
-
-        const float mean = sum * inv_q;
-        const float var = (sum_sq * inv_q) - (mean * mean);
-
-        if (var < min_var)
-        {
-          min_var = var;
-          best_mean = mean;
+          min_var = var_w(x0, y0);
+          best_mean = mean_w(x0, y0);
         }
       }
 
@@ -411,34 +456,36 @@ void laplace(Array &array, float sigma, int iterations)
 {
   if (!validate_non_empty(array)) return;
 
-  glm::ivec2 shape = array.shape;
+  const glm::ivec2 shape = array.shape;
+  const bool       use_threads = !in_concurrent_tile_worker();
+  Array            delta(shape);
 
   for (int it = 0; it < iterations; it++)
   {
-    Array delta(shape);
-
+#pragma omp parallel for schedule(static) if (use_threads)
     for (int j = 0; j < shape.y; j++)
+    {
+      const int jm = std::max(j - 1, 0);
+      const int jp = std::min(j + 1, shape.y - 1);
+
       for (int i = 0; i < shape.x; i++)
       {
-        float center = array(i, j);
-        float sum_neighbors = 0.0f;
+        const int im = std::max(i - 1, 0);
+        const int ip = std::min(i + 1, shape.x - 1);
 
-        // Accumulate 8 neighbors with boundary clamping
-        for (int dj = -1; dj <= 1; dj++)
-          for (int di = -1; di <= 1; di++)
-          {
-            if (di == 0 && dj == 0) continue;
-
-            int ni = std::clamp(i + di, 0, shape.x - 1);
-            int nj = std::clamp(j + dj, 0, shape.y - 1);
-            sum_neighbors += array(ni, nj);
-          }
+        // 8 neighbors with boundary clamping, row after row
+        const float sum_neighbors = array(im, jm) + array(i, jm) +
+                                    array(ip, jm) + array(im, j) +
+                                    array(ip, j) + array(im, jp) +
+                                    array(i, jp) + array(ip, jp);
 
         // 8-neighbor Laplacian
-        delta(i, j) = sum_neighbors - 8.0f * center;
+        delta(i, j) = sum_neighbors - 8.0f * array(i, j);
       }
+    }
 
-    // Apply diffusion update
+    // apply diffusion update
+#pragma omp parallel for schedule(static) if (use_threads)
     for (int j = 0; j < shape.y; j++)
       for (int i = 0; i < shape.x; i++)
         array(i, j) += sigma * delta(i, j);
@@ -541,10 +588,10 @@ void make_binary(Array &array, float threshold)
 
   auto lambda = [&threshold](float a) { return a > threshold ? 1.f : 0.f; };
 
-  std::transform(array.vector.begin(),
-                 array.vector.end(),
-                 array.vector.begin(),
-                 lambda);
+  parallel_transform(array.vector.begin(),
+                     array.vector.end(),
+                     array.vector.begin(),
+                     lambda);
 }
 
 void match_histogram(Array &array, const Array &array_reference)
@@ -1360,16 +1407,16 @@ void terrace(Array        &array,
   };
 
   if (p_noise)
-    std::transform(array.vector.begin(),
-                   array.vector.end(),
-                   p_noise->vector.begin(),
-                   array.vector.begin(),
-                   lambda);
+    parallel_transform(array.vector.begin(),
+                       array.vector.end(),
+                       p_noise->vector.begin(),
+                       array.vector.begin(),
+                       lambda);
   else
-    std::transform(array.vector.begin(),
-                   array.vector.end(),
-                   array.vector.begin(),
-                   lambda);
+    parallel_transform(array.vector.begin(),
+                       array.vector.end(),
+                       array.vector.begin(),
+                       lambda);
 }
 
 void terrace(Array        &array,

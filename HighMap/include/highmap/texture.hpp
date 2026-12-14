@@ -19,7 +19,7 @@
 #include <opencv2/core.hpp>
 
 #include "highmap/algebra.hpp"
-#include "highmap/array.hpp"
+#include "highmap/array/array.hpp"
 
 namespace hmap
 {

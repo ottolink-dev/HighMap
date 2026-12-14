@@ -12,6 +12,7 @@
 #include "highmap/internal/validation.hpp"
 #include "highmap/local_metrics.hpp"
 #include "highmap/texture.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
@@ -143,7 +144,8 @@ void shade_color(Texture &tex, const Array &factor)
 
   const glm::ivec2 &shape = tex.shape;
 
-#pragma omp parallel for collapse(2)
+  // no thread team from a tile worker, the other tiles already use the cores
+#pragma omp parallel for if (!in_concurrent_tile_worker())
   for (int j = 0; j < shape.y; ++j)
   {
     for (int i = 0; i < shape.x; ++i)
@@ -172,7 +174,8 @@ void shade_topographic_residual(Texture     &tex,
 
   const int64_t n = static_cast<int64_t>(residual.vector.size());
 
-#pragma omp parallel for
+  // (see shade_color)
+#pragma omp parallel for if (!in_concurrent_tile_worker())
   for (int64_t idx = 0; idx < n; ++idx)
   {
     const float val = 0.5f + 0.5f * strength * residual.vector[idx];

@@ -42,8 +42,10 @@ Array connected_components(const Array            &array,
 
   // --- first pass of labelling
 
-  int                                 current_label = 0;
-  std::map<float, std::vector<float>> labels_mapping = {};
+  // links between labels: for each label, the largest smaller label it was
+  // found connected to (-1 for none)
+  int              current_label = 0;
+  std::vector<int> parent = {};
 
   // ===========================================
   //  /!\ i, j LOOP ORDER MATERS, DO NOT CHANGE
@@ -54,8 +56,8 @@ Array connected_components(const Array            &array,
       if (array_pad(i, j) != background_value)
       {
         // scan neighbors and count those that are "background"
-        std::vector<int> nbrs_label = {};
-        nbrs_label.reserve(nb);
+        int    nbrs_label[nb];
+        size_t nn = 0;
 
         for (size_t k = 0; k < nb; k++)
         {
@@ -63,74 +65,59 @@ Array connected_components(const Array            &array,
           int q = j + dj[k];
           if ((p > 0) and (p < npi) and (q > 0) and (q < npj))
             if (array_pad(p, q) != background_value)
-              nbrs_label.push_back(labels(p, q));
+              nbrs_label[nn++] = (int)labels(p, q);
         }
 
-        if (nbrs_label.size() == 0)
+        if (nn == 0)
+        {
           labels(i, j) = current_label++;
-        else if (nbrs_label.size() == 1)
+          parent.push_back(-1);
+        }
+        else if (nn == 1)
           // set current label to the value of the only
           // non-background neighbor
-          labels(i, j) = nbrs_label.back();
+          labels(i, j) = nbrs_label[0];
         else
         {
-          int lmin = *std::min_element(nbrs_label.begin(), nbrs_label.end());
+          int lmin = *std::min_element(nbrs_label, nbrs_label + nn);
           labels(i, j) = lmin;
 
           // keep track of links between label values
-          for (auto &v : nbrs_label)
-            if (lmin != v) labels_mapping[lmin].push_back(v);
+          for (size_t k = 0; k < nn; k++)
+            if (lmin != nbrs_label[k])
+              parent[nbrs_label[k]] = std::max(parent[nbrs_label[k]], lmin);
         }
       }
 
   // --- relabel components
 
-  // reverse the labels mapping
-  std::map<float, float> labels_mapping_reverse = {};
+  // root label: end of the chain of links, a parent being always smaller
+  std::vector<int> root(current_label);
 
-  for (auto &[key, v] : labels_mapping)
-    for (auto &s : v)
-      labels_mapping_reverse[s] = key;
-
-  // find the root label by "traversing" the mapping, starting from
-  // the higher labels
-  for (auto it = labels_mapping_reverse.rbegin();
-       it != labels_mapping_reverse.rend();
-       it++)
-  {
-    float label_root = it->first;
-    while (true)
-    {
-      if (labels_mapping_reverse.contains(label_root))
-        label_root = labels_mapping_reverse[label_root];
-      else
-        break;
-    }
-    it->second = label_root;
-  }
+  for (int s = 0; s < current_label; s++)
+    root[s] = parent[s] < 0 ? s : root[parent[s]];
 
   for (int j = 0; j < npj; j++)
     for (int i = 0; i < npi; i++)
     {
-      if ((labels(i, j) > 0) && (labels_mapping_reverse.contains(labels(i, j))))
-        labels(i, j) = labels_mapping_reverse[labels(i, j)];
+      if (labels(i, j) > 0) labels(i, j) = (float)root[(int)labels(i, j)];
     }
 
   // --- clean-up, remove single-cell labels and filter by surface
 
-  std::map<float, float> labels_surface = {};
+  std::vector<float> component_surface(current_label, 0.f);
 
   for (int j = 0; j < npj; j++)
     for (int i = 0; i < npi; i++)
     {
-      if (labels(i, j) > 0.f) labels_surface[labels(i, j)] += 1.f;
+      if (labels(i, j) > 0.f) component_surface[(int)labels(i, j)] += 1.f;
     }
 
   // filter
   for (int j = 0; j < labels.shape.y; j++)
     for (int i = 0; i < labels.shape.x; i++)
     {
-      if (labels_surface[labels(i, j)] <= surface_threshold)
+      if (component_surface[(int)labels(i, j)] <= surface_threshold)
         labels(i, j) = background_value;
     }
 
@@ -162,9 +149,11 @@ Array connected_components(const Array            &array,
       if (lbl != 0) labels(i, j) = label_remap[lbl];
     }
 
-  // --- update surface and centroids
+  // --- update surface and centroids (outputs)
 
-  labels_surface.clear();
+  if (!p_surfaces && !p_centroids) return labels;
+
+  std::map<float, float>                labels_surface = {};
   std::map<float, std::array<float, 2>> labels_centroids = {};
 
   for (int j = 0; j < shape.y; j++)
@@ -177,8 +166,6 @@ Array connected_components(const Array            &array,
         labels_centroids[labels(i, j)][1] += float(j);
       }
     }
-
-  // --- outputs
 
   if (p_surfaces) *p_surfaces = std::move(labels_surface);
   if (p_centroids) *p_centroids = std::move(labels_centroids);
