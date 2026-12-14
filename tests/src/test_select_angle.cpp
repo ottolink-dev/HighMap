@@ -279,7 +279,7 @@ TEST(SelectorNormalization, GpuSelectorsNormalization)
 
   // select_soil_flow GPU
   Array soil_flow =
-      gpu::select_soil_flow(z, 1, 1.f, 0.f, 0.05f, 0.f, 50.f, 1.f, 0.01f, true);
+      gpu::select_soil_flow(z, 1, 1.f, 0.05f, 0.f, 50.f, 1.f, 0.01f, true);
   for (int k = 0; k < soil_flow.size(); ++k)
   {
     EXPECT_GE(soil_flow.vector[k], 0.f);

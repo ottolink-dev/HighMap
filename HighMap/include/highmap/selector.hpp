@@ -510,8 +510,6 @@ Array select_cavities(const Array   &array,
  * @param  z                       Input heightmap.
  * @param  ir_gradient             Radius used for the morphological gradient.
  * @param  gradient_weight         Weight applied to the gradient magnitude.
- * @param  gradient_scaling_factor Scaling factor applied to the gradient;
- *                                 defaults to z.shape.x if <= 0.
  * @param  talus_ref               Reference talus value for river extraction;
  *                                 defaults to 1.f / z.shape.x if <= 0.
  * @param  clipping_ratio          Clipping ratio used in the river selection
@@ -536,7 +534,6 @@ Array select_cavities(const Array   &array,
 Array select_soil_flow(const Array   &z,
                        int            ir_gradient = 1,
                        float          gradient_weight = 1.f,
-                       float          gradient_scaling_factor = 0.f,
                        float          flow_weight = 0.05f,
                        float          talus_ref = 0.f,
                        float          clipping_ratio = 50.f,
