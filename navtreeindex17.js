@@ -1,5 +1,7 @@
 var NAVTREEINDEX17 =
 {
+"namespacehmap_1_1gpu.html#ab0737b29664736928a86f0755493895fac1321c034ba09831f5b5a040058f9477":[17,0,0,0,2,15],
+"namespacehmap_1_1gpu.html#ab0737b29664736928a86f0755493895fad5818c578f7164c55a879326e4a88b53":[17,0,0,0,2,6],
 "namespacehmap_1_1gpu.html#ab0737b29664736928a86f0755493895fad5eb4b55090fe7801d15a141769965fd":[17,0,0,0,2,10],
 "namespacehmap_1_1gpu.html#ab0737b29664736928a86f0755493895fad839ce8cff6bd20c67432d651776b569":[17,0,0,0,2,2],
 "namespacehmap_1_1gpu.html#ab0737b29664736928a86f0755493895faec1bb414a9d061b9446fe34fc55ca56d":[17,0,0,0,2,16],
@@ -247,7 +249,5 @@ var NAVTREEINDEX17 =
 "path__squiggle_8cpp.html":[19,0,1,1,17,10],
 "path__verification_8cpp.html":[19,0,1,1,17,11],
 "pdf__sampler_8cpp.html":[19,0,1,1,30,1],
-"perturb__mask__contour_8cpp.html":[19,0,1,1,34,0],
-"phase__field_8cpp.html":[19,0,1,1,18,3],
-"phasor_8cpp.html":[19,0,1,1,29,0,5]
+"perturb__mask__contour_8cpp.html":[19,0,1,1,34,0]
 };

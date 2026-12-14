@@ -34,6 +34,7 @@ var hydrology_2hydrology_8hpp =
     [ "hmap::flow_stream", "namespacehmap.html#a4cbd6dd7622a26e446901e1608cc3a87", null ],
     [ "hmap::flow_stream", "namespacehmap.html#a73c8de9d1feb25ccd5400352662c19dc", null ],
     [ "hmap::flow_stream", "namespacehmap.html#a8ec1a8c4669cf56b6f9213102e719d3f", null ],
+    [ "hmap::flow_streams", "namespacehmap.html#acda7b14bb532fdc4624fe5e0feab0af5", null ],
     [ "hmap::generate_riverbed", "namespacehmap.html#ad520fcdbb47fc012dfea450ed2e7fbe0", null ],
     [ "hmap::hydrology_paths_to_graph", "namespacehmap.html#a0cb5cc8e5f2cb010a50bda6c17dfb12d", null ],
     [ "hmap::merge_water_depths", "namespacehmap.html#a64fbc0261e13ea842762efd3ac6bcc53", null ],

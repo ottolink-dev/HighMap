@@ -1,5 +1,7 @@
 var NAVTREEINDEX19 =
 {
+"structhmap_1_1Biome.html#acbc42f34243fd47cc708a78427f466ad":[17,0,0,117,5],
+"structhmap_1_1Biome.html#acbc42f34243fd47cc708a78427f466ad":[18,0,0,115,5],
 "structhmap_1_1BiomeColors.html":[17,0,0,116],
 "structhmap_1_1BiomeColors.html":[18,0,0,114],
 "structhmap_1_1BiomeColors.html#a36d5e6e13f7c2c9c8a644a774a9334a4":[17,0,0,116,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX19 =
 "structhmap_1_1ImageWriterConfig.html#ab6e00e3fe5dc9baa354785c317cea9b8":[17,0,0,22,4],
 "structhmap_1_1ImageWriterConfig.html#ab6e00e3fe5dc9baa354785c317cea9b8":[18,0,0,20,4],
 "structhmap_1_1ImageWriterConfig.html#ac758f750850b5f064a647b14e8505232":[17,0,0,22,6],
-"structhmap_1_1ImageWriterConfig.html#ac758f750850b5f064a647b14e8505232":[18,0,0,20,6],
-"structhmap_1_1ImageWriterConfig.html#ad2e35b1e4db0b40a483108bff4189a86":[17,0,0,22,7],
-"structhmap_1_1ImageWriterConfig.html#ad2e35b1e4db0b40a483108bff4189a86":[18,0,0,20,7]
+"structhmap_1_1ImageWriterConfig.html#ac758f750850b5f064a647b14e8505232":[18,0,0,20,6]
 };

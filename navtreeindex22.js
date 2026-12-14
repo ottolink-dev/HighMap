@@ -1,5 +1,7 @@
 var NAVTREEINDEX22 =
 {
+"structhmap_1_1TerrainTriMesh_1_1Edge.html#a929e0593ce70fabcac04c77ef18de2a0":[17,0,0,100,0,3],
+"structhmap_1_1TerrainTriMesh_1_1Edge.html#a929e0593ce70fabcac04c77ef18de2a0":[18,0,0,98,0,3],
 "structhmap_1_1TerrainTriMesh_1_1EdgeHash.html":[17,0,0,100,1],
 "structhmap_1_1TerrainTriMesh_1_1EdgeHash.html":[18,0,0,98,1],
 "structhmap_1_1TerrainTriMesh_1_1EdgeHash.html#a2e1e1c6cab60e06b91a62200367cbff9":[17,0,0,100,1,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX22 =
 "structhmap_1_1VirtualTextureStorage.html":[17,0,0,115],
 "structhmap_1_1VirtualTextureStorage.html":[18,0,0,113],
 "structhmap_1_1VirtualTextureStorage.html#a21c8303565af1216ffd3ebc96f5751b1":[17,0,0,115,2],
-"structhmap_1_1VirtualTextureStorage.html#a21c8303565af1216ffd3ebc96f5751b1":[18,0,0,113,2],
-"structhmap_1_1VirtualTextureStorage.html#a4f2d03a10a486427a4792228477c8d8c":[17,0,0,115,4],
-"structhmap_1_1VirtualTextureStorage.html#a4f2d03a10a486427a4792228477c8d8c":[18,0,0,113,4]
+"structhmap_1_1VirtualTextureStorage.html#a21c8303565af1216ffd3ebc96f5751b1":[18,0,0,113,2]
 };

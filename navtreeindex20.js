@@ -1,5 +1,7 @@
 var NAVTREEINDEX20 =
 {
+"structhmap_1_1ImageWriterConfig.html#ad2e35b1e4db0b40a483108bff4189a86":[17,0,0,22,7],
+"structhmap_1_1ImageWriterConfig.html#ad2e35b1e4db0b40a483108bff4189a86":[18,0,0,20,7],
 "structhmap_1_1ImageWriterConfig.html#af0c7c17bdff85662e0a448d9162dc1f8":[17,0,0,22,5],
 "structhmap_1_1ImageWriterConfig.html#af0c7c17bdff85662e0a448d9162dc1f8":[18,0,0,20,5],
 "structhmap_1_1InteractionMatrix.html":[17,0,0,123],
@@ -247,7 +249,5 @@ var NAVTREEINDEX20 =
 "structhmap_1_1Recorder.html#ad553f417348e2de1e528eaacdfbf2d5e":[17,0,0,83,5],
 "structhmap_1_1Recorder.html#ad553f417348e2de1e528eaacdfbf2d5e":[18,0,0,81,5],
 "structhmap_1_1Recorder.html#ad758a2382f097ff1fb636744e902aa49":[17,0,0,83,2],
-"structhmap_1_1Recorder.html#ad758a2382f097ff1fb636744e902aa49":[18,0,0,81,2],
-"structhmap_1_1Recorder.html#af6f300d4c80eabfbaf57fdbebde9062e":[17,0,0,83,7],
-"structhmap_1_1Recorder.html#af6f300d4c80eabfbaf57fdbebde9062e":[18,0,0,81,7]
+"structhmap_1_1Recorder.html#ad758a2382f097ff1fb636744e902aa49":[18,0,0,81,2]
 };
