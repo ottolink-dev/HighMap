@@ -15,9 +15,26 @@
 #include "highmap/internal/validation.hpp"
 #include "highmap/logger.hpp"
 #include "highmap/math/convolve.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
+
+namespace
+{
+
+// out[i] += in[i] * weight, the kernel terms of a cell being added in the
+// order of the kernel as before, a whole line at a time
+void add_scaled_line(float *__restrict out,
+                     const float *__restrict in,
+                     float weight,
+                     int   n)
+{
+  for (int i = 0; i < n; i++)
+    out[i] += in[i] * weight;
+}
+
+} // namespace
 
 Array convolve1d_i(const Array &array, const std::vector<float> &kernel)
 {
@@ -25,19 +42,28 @@ Array convolve1d_i(const Array &array, const std::vector<float> &kernel)
   if (!validate_non_empty(kernel, "Kernel")) return Array(array.shape);
 
   Array     array_out = Array(array.shape);
+  const int nx = array.shape.x;
   const int nk = (int)kernel.size();
   const int i1 = nk / 2;
 
-#pragma omp parallel for
-  for (int j = 0; j < array.shape.y; j++)
+  // one thread per tile when the tiles are computed side by side, a team of
+  // threads from each tile worker only fights the others for the cores
+  const bool use_threads = !in_concurrent_tile_worker();
+
+#pragma omp parallel if (use_threads)
   {
-    for (int p = 0; p < nk; p++)
+    // row with its two ends extended by their last value, as far as the
+    // kernel reaches out of the array
+    std::vector<float> line(nx + nk);
+
+#pragma omp for
+    for (int j = 0; j < array.shape.y; j++)
     {
-      for (int i = 0; i < array.shape.x; i++)
-      {
-        const int ii = std::clamp(i + p - i1, 0, array.shape.x - 1);
-        array_out(i, j) += array(ii, j) * kernel[p];
-      }
+      for (int t = 0; t < nx + nk; t++)
+        line[t] = array(std::clamp(t - i1, 0, nx - 1), j);
+
+      for (int p = 0; p < nk; p++)
+        add_scaled_line(&array_out(0, j), line.data() + p, kernel[p], nx);
     }
   }
   return array_out;
@@ -52,14 +78,18 @@ Array convolve1d_j(const Array &array, const std::vector<float> &kernel)
   const int nk = (int)kernel.size();
   const int j1 = nk / 2;
 
-#pragma omp parallel for
+  const bool use_threads = !in_concurrent_tile_worker();
+
+#pragma omp parallel for if (use_threads)
   for (int j = 0; j < array.shape.y; j++)
   {
     for (int p = 0; p < nk; p++)
     {
       const int jj = std::clamp(j + p - j1, 0, array.shape.y - 1);
-      for (int i = 0; i < array.shape.x; i++)
-        array_out(i, j) += array(i, jj) * kernel[p];
+      add_scaled_line(&array_out(0, j),
+                      &array(0, jj),
+                      kernel[p],
+                      array.shape.x);
     }
   }
   return array_out;

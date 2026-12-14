@@ -11,6 +11,7 @@
 #include "highmap/internal/validation.hpp"
 #include "highmap/math/array.hpp"
 #include "highmap/operator.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap::gpu
 {
@@ -64,27 +65,35 @@ Array spectral_equalizer(const Array              &array,
     blurred.push_back(std::move(wrk));
   }
 
-  // --- Weighted rebuild
+  // --- Weighted rebuild, cell by cell rather than with two temporary arrays
+  // --- per band
 
-  Array out(shape);
+  Array      out(shape);
+  const int  n = (int)out.vector.size();
+  const bool use_threads = !in_concurrent_tile_worker();
 
   for (size_t k = 0; k < nbands; ++k)
   {
-    Array band(shape);
+    // weights are from low to high wavenumbers
+    const float  w = weights[nbands - 1 - k];
+    const Array &bk = blurred[k];
 
     if (k < nbands - 1)
     {
       // band-pass: Bk - Bk+1
-      band = blurred[k] - blurred[k + 1];
+      const Array &bk1 = blurred[k + 1];
+
+#pragma omp parallel for schedule(static) if (use_threads)
+      for (int q = 0; q < n; q++)
+        out.vector[q] += w * (bk.vector[q] - bk1.vector[q]);
     }
     else
     {
       // last band = residual low frequencies
-      band = blurred[k];
+#pragma omp parallel for schedule(static) if (use_threads)
+      for (int q = 0; q < n; q++)
+        out.vector[q] += w * bk.vector[q];
     }
-
-    // weights are from low to high wavenumbers
-    out += weights[nbands - 1 - k] * band;
   }
 
   return out;
