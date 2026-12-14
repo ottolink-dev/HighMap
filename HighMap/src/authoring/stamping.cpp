@@ -113,6 +113,28 @@ Array stamping(glm::ivec2                shape,
       }
     }
 
+    // blend (center kernel on point)
+    int i0 = (int)(xrs[k] * (shape.x - 1));
+    int j0 = (int)(yrs[k] * (shape.y - 1));
+
+    i0 -= (int)(0.5f * scaled_kernel_shape.x);
+    j0 -= (int)(0.5f * scaled_kernel_shape.y);
+
+    // a stamp outside the array (each tile of a tiled array gets all the
+    // points) only makes its random draws, to keep the sequence, its kernel is
+    // not copied and transformed
+    if (i0 + scaled_kernel_shape.x <= 0 || i0 >= shape.x ||
+        j0 + scaled_kernel_shape.y <= 0 || j0 >= shape.y)
+    {
+      if (kernel_flip)
+        for (int r = 0; r < 4; ++r)
+          (void)dis(gen);
+
+      if (kernel_rotate) (void)dis(gen);
+
+      continue;
+    }
+
     Array kernel_local = kernel_scaled;
 
     // transform
@@ -136,13 +158,6 @@ Array stamping(glm::ivec2                shape,
 
     // amplitude
     if (kernel_scale_amplitude) kernel_local *= zr[k];
-
-    // blend (center kernel on point)
-    int i0 = (int)(xrs[k] * (shape.x - 1));
-    int j0 = (int)(yrs[k] * (shape.y - 1));
-
-    i0 -= (int)(0.5f * scaled_kernel_shape.x);
-    j0 -= (int)(0.5f * scaled_kernel_shape.y);
 
     for (int j = 0; j < scaled_kernel_shape.y; j++)
       for (int i = 0; i < scaled_kernel_shape.x; i++)
