@@ -35,9 +35,6 @@ namespace hmap
 namespace
 {
 
-// snow still flowing at the end of the solve finishes its run at this size
-constexpr int runout_dim = 256;
-
 // distance over which a thin flow of snow dies out on gentle ground
 constexpr float settling_length = 0.015f;
 
@@ -360,33 +357,6 @@ void relax_steps(Array                &surface,
   }
 }
 
-// Snow still on the move after the last step has a long way to go on the
-// finest grid. It finishes its run on a coarse one, over the surface just
-// computed, and comes back as a smooth deposit (returned on the finest grid).
-Array runout(const std::vector<Array> &z_pyramid,
-             const Array              &surface,
-             const Array              &flowing,
-             const SnowpackParams     &p,
-             float                     mu0)
-{
-  const int        l_run = snowpack_level_fitting(z_pyramid, runout_dim);
-  const glm::ivec2 shape = z_pyramid[l_run].shape;
-
-  Array base = with_ring(surface.resample_to_shape_mean(shape));
-  Array flow = with_ring(flowing.resample_to_shape_mean(shape));
-  set_surface_ring(base, p.outflow_boundaries);
-
-  Array     settled(base.shape);
-  const int n_run = 2 * std::max(shape.x, shape.y) + 32;
-
-  // the flowing snow runs on, the coarse surface does not settle
-  relax_steps(base, settled, flow, p, 1.f / float(shape.x), mu0, 0.f, n_run);
-
-  const Array deposit = without_ring(settled) + without_ring(flow);
-
-  return snowpack_upsample(deposit, z_pyramid, l_run, 0);
-}
-
 } // namespace
 
 void snowpack_relax(const std::vector<Array> &z_pyramid,
@@ -394,7 +364,10 @@ void snowpack_relax(const std::vector<Array> &z_pyramid,
                     float                     mu0,
                     const SnowpackParams     &p,
                     Array                    &snow,
-                    Array                    &surface)
+                    Array                    &surface,
+                    Array                    &flowing,
+                    const Array              *p_start,
+                    const UvRect             &uv_rect)
 {
   const int   n_levels = int(z_pyramid.size());
   const float c0 = snowpack_cohesion_depth(p);
@@ -412,13 +385,17 @@ void snowpack_relax(const std::vector<Array> &z_pyramid,
   {
     const Array     &z = z_pyramid[l];
     const glm::ivec2 shape = z.shape;
-    const float      h = 1.f / float(shape.x);
+    const float      width = snowpack_domain_width(shape, uv_rect);
+    const float      height = float(shape.y) / (uv_rect.v_max - uv_rect.v_min);
+    const float      h = 1.f / width;
 
     // no snow comes in from outside: the rings stay zero
     if (l == n_levels - 1)
     {
-      sr = with_ring(snowfall_pyramid[l]);
+      sr = with_ring(p_start ? *p_start : snowfall_pyramid[l]);
       rr = Array(shape + 2);
+
+      if (p_start && l > 0) continue;
     }
     else
     {
@@ -432,7 +409,8 @@ void snowpack_relax(const std::vector<Array> &z_pyramid,
                               sf,
                               rf,
                               mu0,
-                              c0);
+                              c0,
+                              uv_rect);
       sr = std::move(sf);
       rr = std::move(rf);
     }
@@ -446,7 +424,7 @@ void snowpack_relax(const std::vector<Array> &z_pyramid,
 
     set_surface_ring(hr, p.outflow_boundaries);
 
-    const int n_iter = level_iterations(std::max(shape.x, shape.y),
+    const int n_iter = level_iterations(int(std::max(width, height) + 0.5f),
                                         p.iterations);
 
     // the steps of a level spread the surface over `settle` snow depths
@@ -458,16 +436,32 @@ void snowpack_relax(const std::vector<Array> &z_pyramid,
     {
       snow = without_ring(sr);
       surface = without_ring(hr);
-
-      const Array deposit = runout(z_pyramid,
-                                   surface,
-                                   without_ring(rr),
-                                   p,
-                                   mu0);
-      snow += deposit;
-      surface += deposit;
+      flowing = without_ring(rr);
     }
   }
+}
+
+// Snow still on the move after the last step has a long way to go on the
+// finest grid. It finishes its run on a coarse one, over the surface just
+// computed, and comes back as a smooth deposit.
+Array snowpack_runout(const Array          &surface,
+                      const Array          &flowing,
+                      float                 mu0,
+                      const SnowpackParams &p)
+{
+  const glm::ivec2 shape = surface.shape;
+
+  Array base = with_ring(surface);
+  Array flow = with_ring(flowing);
+  set_surface_ring(base, p.outflow_boundaries);
+
+  Array     settled(base.shape);
+  const int n_run = 2 * std::max(shape.x, shape.y) + 32;
+
+  // the flowing snow runs on, the coarse surface does not settle
+  relax_steps(base, settled, flow, p, 1.f / float(shape.x), mu0, 0.f, n_run);
+
+  return without_ring(settled) + without_ring(flow);
 }
 
 } // namespace hmap

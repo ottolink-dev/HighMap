@@ -1059,6 +1059,7 @@ Array snowpack(const Array          &z,
  * @param  p_melt       Optional melt layer (for SPC_PROCESSES).
  * @param  snow_color   Color of the snow.
  * @param  ground_color Color of the bare ground.
+ * @param  region       Normalized UV-domain tile descriptor.
  * @return              Opaque RGBA texture.
  */
 Texture snowpack_colorize(const Array     &z,
@@ -1071,7 +1072,8 @@ Texture snowpack_colorize(const Array     &z,
                           const Array     *p_avalanche = nullptr,
                           const Array     *p_melt = nullptr,
                           glm::vec3        snow_color = {0.95f, 0.96f, 0.98f},
-                          glm::vec3 ground_color = {0.36f, 0.33f, 0.30f});
+                          glm::vec3        ground_color = {0.36f, 0.33f, 0.30f},
+                          const UvTile    &region = UvTile::unit());
 
 /**
  * @brief Compute water depth over a masked terrain using harmonic
@@ -1739,5 +1741,39 @@ Path flow_stream(const ComputeMode       &cm,
                  float                    valley_radius = 0.02f,
                  float                    valley_factor = 0.35f,
                  bool                     truncate_at_intersection = false);
+
+/**
+ * @brief Computes the snowpack resting on a tiled terrain, see
+ * hmap::snowpack.
+ *
+ * Up to the cut-off resolution the snowpack is solved at once over the whole
+ * domain. Above it, the coarse levels are solved over the whole domain, the
+ * finer ones tile by tile from that solution.
+ *
+ * @param  cm                Compute mode configuration.
+ * @param  z                 Terrain elevation.
+ * @param  cutoff_resolution Largest resolution solved over the whole domain.
+ * @param  params            Solver parameters.
+ * @param  p_depth_map       Optional snowfall multiplier.
+ * @param  p_melting_map     Optional melt factor in [0, 1], replacing the
+ *                           altitude and sun based melt.
+ * @param  p_coverage        Optional ground cover in [0, 1].
+ * @param  p_wind            Optional depth moved by the wind.
+ * @param  p_avalanche       Optional depth moved by gravity.
+ * @param  p_melt            Optional depth removed by melt.
+ * @param  p_repose_slope    Optional repose slope used, rise over run.
+ * @return                   Snow depth, in the unit of the elevation.
+ */
+VirtualArray snowpack(const ComputeMode    &cm,
+                      const VirtualArray   &z,
+                      int                   cutoff_resolution = 1024,
+                      const SnowpackParams &params = {},
+                      const VirtualArray   *p_depth_map = nullptr,
+                      const VirtualArray   *p_melting_map = nullptr,
+                      VirtualArray         *p_coverage = nullptr,
+                      VirtualArray         *p_wind = nullptr,
+                      VirtualArray         *p_avalanche = nullptr,
+                      VirtualArray         *p_melt = nullptr,
+                      float                *p_repose_slope = nullptr);
 
 } // namespace hmap::va

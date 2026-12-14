@@ -552,6 +552,89 @@ Array VirtualArray::to_array_dbg() const
   return array;
 }
 
+Array VirtualArray::to_array_mean(const glm::ivec2  &array_shape,
+                                  const ComputeMode &cm) const
+{
+  HMAP_PROFILE_ZONE("HighMap::VirtualArray::to_array_mean");
+  if (!validate_shape(array_shape)) return Array();
+  if (array_shape == this->shape) return this->to_array(cm);
+
+  const double rx = double(this->shape.x) / double(array_shape.x);
+  const double ry = double(this->shape.y) / double(array_shape.y);
+
+  // share of the destination cell `k` covered by the source cell `s`
+  auto weight = [](int k, int s, double r)
+  {
+    const double w = std::min(double(k + 1) * r, double(s + 1)) -
+                     std::max(double(k) * r, double(s));
+    return float(std::max(w, 0.0) / r);
+  };
+
+  // what the inner cells of every tile bring to the destination cells they
+  // cover, added up afterwards in the order of the tiles since a destination
+  // cell can be shared by several of them
+  std::vector<Array>      blocks(this->get_ntiles());
+  std::vector<glm::ivec2> origins(this->get_ntiles());
+
+  auto lambda = [&](const Array &tile, const UvTile &region)
+  {
+    const glm::ivec2  ij0 = this->tile_region_global_indices(region);
+    const glm::ivec4 &b = region.halo;
+
+    const int x0 = ij0.x + b.x;
+    const int x1 = ij0.x + region.shape.x - b.y;
+    const int y0 = ij0.y + b.z;
+    const int y1 = ij0.y + region.shape.y - b.w;
+
+    const int i0 = int(double(x0) / rx);
+    const int i1 = std::min(int(std::ceil(double(x1) / rx)), array_shape.x);
+    const int j0 = int(double(y0) / ry);
+    const int j1 = std::min(int(std::ceil(double(y1) / ry)), array_shape.y);
+
+    if (i1 <= i0 || j1 <= j0) return;
+
+    Array block(glm::ivec2(i1 - i0, j1 - j0));
+
+    for (int j = j0; j < j1; ++j)
+    {
+      const int s0 = std::max(int(double(j) * ry), y0);
+      const int s1 = std::min(int(std::ceil(double(j + 1) * ry)), y1);
+
+      for (int i = i0; i < i1; ++i)
+      {
+        const int r0 = std::max(int(double(i) * rx), x0);
+        const int r1 = std::min(int(std::ceil(double(i + 1) * rx)), x1);
+        float     sum = 0.f;
+
+        for (int s = s0; s < s1; ++s)
+        {
+          float row = 0.f;
+          for (int r = r0; r < r1; ++r)
+            row += weight(i, r, rx) * tile(r - ij0.x, s - ij0.y);
+          sum += weight(j, s, ry) * row;
+        }
+
+        block(i - i0, j - j0) = sum;
+      }
+    }
+
+    const int k = region.linear_index();
+    blocks[k] = std::move(block);
+    origins[k] = {i0, j0};
+  };
+
+  for_each_tile(*this, lambda, cm);
+
+  Array array(array_shape);
+
+  for (size_t k = 0; k < blocks.size(); ++k)
+    for (int j = 0; j < blocks[k].shape.y; ++j)
+      for (int i = 0; i < blocks[k].shape.x; ++i)
+        array(origins[k].x + i, origins[k].y + j) += blocks[k](i, j);
+
+  return array;
+}
+
 void VirtualArray::trim_storage() const
 {
   if (this->storage) this->storage->trim();
