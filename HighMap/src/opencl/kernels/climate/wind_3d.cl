@@ -66,9 +66,8 @@ void kernel wind_3d_prepare(const global float *z,
 
   float z_c = z[linear_index(i, j, nx)];
   float z_span = z_max - z_min;
-  float z_norm = (z_span > 1e-6f)
-                     ? clamp((z_c - z_min) / z_span, 0.f, 1.f)
-                     : 0.f;
+  float z_norm = (z_span > 1e-6f) ? clamp((z_c - z_min) / z_span, 0.f, 1.f)
+                                  : 0.f;
 
   // Terrain-following channeling along slopes/gullies and Venturi speedup in
   // concave channels (positive Laplacian)

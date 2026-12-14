@@ -823,11 +823,11 @@ public:
    * @brief Return a resampled array of shape `new_shape`, every cell taking the
    * mean of the array over the area it covers (box filter).
    *
-   * Meant for downsampling. Each cell of the array contributes in proportion
-   * to the area it shares with the cell of the result, so the mean of the
-   * array is preserved and a reduction by an integer factor is the plain mean
-   * of the blocks of cells (2 x 2 cells for a factor 2). Both arrays span the
-   * same domain with pixel-centered cells, like the other resampling methods.
+   * Meant for downsampling. Each cell of the array contributes in proportion to
+   * the area it shares with the cell of the result, so the mean of the array is
+   * preserved and a reduction by an integer factor is the plain mean of the
+   * blocks of cells (2 x 2 cells for a factor 2). Both arrays span the same
+   * domain with pixel-centered cells, like the other resampling methods.
    * Upsampling with it gives a piecewise constant result.
    *
    * @param  new_shape The target shape for the resampled array.

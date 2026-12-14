@@ -14,13 +14,13 @@
 
 #include "highmap/array.hpp"
 #include "highmap/filters.hpp"
-#include "highmap/virtual_array/tile_worker.hpp"
 #include "highmap/logger.hpp"
 #include "highmap/math/core.hpp"
 #include "highmap/profiling.hpp"
 #include "highmap/spatial/uv_tile.hpp"
 #include "highmap/virtual_array/communicator.hpp"
 #include "highmap/virtual_array/tile_storage.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {

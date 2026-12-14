@@ -58,8 +58,8 @@ public:
   virtual std::unique_ptr<TileStorage> clone() const = 0;
 
   /**
-   * @brief Returns a storage of the same kind and mode holding no tile, for
-   * the callers that overwrite every tile right after the copy.
+   * @brief Returns a storage of the same kind and mode holding no tile, for the
+   * callers that overwrite every tile right after the copy.
    */
   virtual std::unique_ptr<TileStorage> clone_empty() const = 0;
 

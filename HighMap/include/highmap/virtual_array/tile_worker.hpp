@@ -21,8 +21,8 @@ namespace hmap
 inline thread_local int concurrent_tile_depth = 0;
 
 /**
- * @brief Marks the current thread as a worker of a concurrent tile loop for
- * the lifetime of the object.
+ * @brief Marks the current thread as a worker of a concurrent tile loop for the
+ * lifetime of the object.
  */
 struct ConcurrentTileScope
 {
@@ -56,8 +56,9 @@ inline constexpr std::size_t DEFAULT_PARALLEL_THRESHOLD = 65536;
  * multi-threading and the current thread is not already inside a concurrent
  * tile loop.
  */
-inline bool should_parallelize(std::size_t n,
-                               std::size_t threshold = DEFAULT_PARALLEL_THRESHOLD)
+inline bool should_parallelize(
+    std::size_t n,
+    std::size_t threshold = DEFAULT_PARALLEL_THRESHOLD)
 {
   return n >= threshold && !in_concurrent_tile_worker();
 }

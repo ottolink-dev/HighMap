@@ -67,8 +67,8 @@ namespace hmap::gpu
 {
 
 /**
- * @brief Compute atmospheric moisture in [0, 1] directly from terrain
- * elevation and temperature by running 3D GPU wind simulation internally.
+ * @brief Compute atmospheric moisture in [0, 1] directly from terrain elevation
+ * and temperature by running 3D GPU wind simulation internally.
  *
  * @param  z            Input terrain elevation array.
  * @param  t            Surface temperature array in [0, 1].

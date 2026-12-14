@@ -1003,25 +1003,25 @@ Array snow_melting_map(const Array &z,
  * @brief Compute the snowpack resting on a terrain.
  *
  * Snowfall, wind drift, avalanches, settling and melt are solved from a coarse
- * grid up to the resolution of the input, each level starting from the
- * solution of the coarser one. The long range transport is thus paid on small
- * grids and the whole solve costs a few tens of sweeps over the input: about
- * two seconds for a 4096 x 4096 heightmap on a desktop processor.
+ * grid up to the resolution of the input, each level starting from the solution
+ * of the coarser one. The long range transport is thus paid on small grids and
+ * the whole solve costs a few tens of sweeps over the input: about two seconds
+ * for a 4096 x 4096 heightmap on a desktop processor.
  *
  * The result shows what a snow simulation is expected to show: bowls, gullies
  * and the foot of steep slopes collect deep snow, cliffs keep next to none,
- * windward slopes and crests are scoured while the lee side is loaded, the
- * snow surface buries the relief smaller than the snow is deep, and below the
+ * windward slopes and crests are scoured while the lee side is loaded, the snow
+ * surface buries the relief smaller than the snow is deep, and below the
  * snowline the regular cover is gone while the deep deposits remain.
  *
  * The results are consistent across resolutions: the same terrain computed at
  * 1024 and at 4096 carries the same snow, the finer one with more detail.
  *
- * @param  z             Terrain elevation.
- * @param  params        Solver parameters.
- * @param  p_depth_map   Optional snowfall multiplier.
- * @param  p_melting_map Optional melt factor in [0, 1] (1 clears everything),
- *                       replacing the altitude and sun based melt.
+ * @param  z              Terrain elevation.
+ * @param  params         Solver parameters.
+ * @param  p_depth_map    Optional snowfall multiplier.
+ * @param  p_melting_map  Optional melt factor in [0, 1] (1 clears everything),
+ *                        replacing the altitude and sun based melt.
  * @param  p_coverage     Optional ground cover in [0, 1], patchy where thin.
  * @param  p_wind         Optional depth moved by the wind, deposit positive.
  * @param  p_avalanche    Optional depth moved by gravity, deposit positive.

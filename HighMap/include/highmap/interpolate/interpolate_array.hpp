@@ -56,8 +56,8 @@ void interpolate_array_bicubic(const Array  &source,
  * @brief Resample an array to a target array using bilinear interpolation.
  *
  * With `pixel_centered`, the samples are the cell centers of the target over
- * its rectangle. Beyond the outer cell centers of the source, its border
- * values are repeated. Both as in the OpenCL version.
+ * its rectangle. Beyond the outer cell centers of the source, its border values
+ * are repeated. Both as in the OpenCL version.
  *
  * @param source         Source array.
  * @param target         Target array.
@@ -74,8 +74,8 @@ void interpolate_array_bilinear(const Array &source,
  * interpolation between two local axis-aligned bounding boxes.
  *
  * With `pixel_centered`, the samples are the cell centers of the target over
- * its rectangle. Beyond the outer cell centers of the source, its border
- * values are repeated. Both as in the OpenCL version.
+ * its rectangle. Beyond the outer cell centers of the source, its border values
+ * are repeated. Both as in the OpenCL version.
  *
  * @param source         Source array.
  * @param target         Target array.

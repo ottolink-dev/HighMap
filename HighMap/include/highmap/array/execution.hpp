@@ -4,12 +4,12 @@
 
 /**
  * @file execution.hpp
- * @brief Parallel execution helpers over the elements of an array, by blocks
- * on several threads.
+ * @brief Parallel execution helpers over the elements of an array, by blocks on
+ * several threads.
  *
- * Each block runs on a range starting at a multiple of TRANSFORM_BLOCK elements,
- * so that the vectorized and scalar parts of the loop are split as in a single
- * pass.
+ * Each block runs on a range starting at a multiple of TRANSFORM_BLOCK
+ * elements, so that the vectorized and scalar parts of the loop are split as in
+ * a single pass.
  */
 #pragma once
 #include <algorithm>
@@ -34,8 +34,9 @@ constexpr std::ptrdiff_t TRANSFORM_BLOCK = 1 << 15;
  */
 inline bool transform_use_threads(std::ptrdiff_t n)
 {
-  return n > 0 && should_parallelize(static_cast<std::size_t>(n),
-                                     static_cast<std::size_t>(2 * TRANSFORM_BLOCK));
+  return n > 0 &&
+         should_parallelize(static_cast<std::size_t>(n),
+                            static_cast<std::size_t>(2 * TRANSFORM_BLOCK));
 }
 
 /**
@@ -43,8 +44,7 @@ inline bool transform_use_threads(std::ptrdiff_t n)
  * parallelized across threads when n is large enough and not inside a tile
  * worker.
  */
-template <class Fn>
-void parallel_for_blocks(std::ptrdiff_t n, Fn fn)
+template <class Fn> void parallel_for_blocks(std::ptrdiff_t n, Fn fn)
 {
   const int nblocks = static_cast<int>((n + TRANSFORM_BLOCK - 1) /
                                        TRANSFORM_BLOCK);
@@ -66,14 +66,15 @@ template <class InIt, class OutIt, class Op>
 void parallel_transform(InIt first, InIt last, OutIt d_first, Op op)
 {
   const std::ptrdiff_t n = last - first;
-  parallel_for_blocks(n,
-                      [&](std::ptrdiff_t s, std::ptrdiff_t e)
-                      { std::transform(first + s, first + e, d_first + s, op); });
+  parallel_for_blocks(
+      n,
+      [&](std::ptrdiff_t s, std::ptrdiff_t e)
+      { std::transform(first + s, first + e, d_first + s, op); });
 }
 
 /**
- * @brief Same as std::transform(first1, last1, first2, d_first, op), op being
- * a pure function of the two elements.
+ * @brief Same as std::transform(first1, last1, first2, d_first, op), op being a
+ * pure function of the two elements.
  */
 template <class InIt1, class InIt2, class OutIt, class Op>
 void parallel_transform(InIt1 first1,

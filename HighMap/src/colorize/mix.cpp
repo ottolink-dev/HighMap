@@ -107,8 +107,7 @@ Texture mix(const Texture &tex1,
   if (!validate_non_empty(mask)) return Texture();
   if (!validate_same_shape(tex1, mask)) return Texture();
 
-  const int                  num_channels = std::min(tex1.num_channels(),
-                                    tex2.num_channels());
+  const int num_channels = std::min(tex1.num_channels(), tex2.num_channels());
   std::vector<const Array *> c1, c2;
   for (int ch = 0; ch < num_channels; ++ch)
   {
@@ -181,7 +180,8 @@ Texture mix(const std::vector<std::array<const Array *, 4>> &texs,
   {
     if (channels.size() != 4) return Texture();
     for (const Array *a : channels)
-      if (!a || !validate_non_empty(*a) || !validate_same_shape(*texs[0][0], *a))
+      if (!a || !validate_non_empty(*a) ||
+          !validate_same_shape(*texs[0][0], *a))
         return Texture();
   }
 
@@ -283,8 +283,7 @@ Texture mix_normal_map_channels(const std::vector<const Array *> &base,
   {
     blending_fct = [](glm::vec3 &n1, glm::vec3 &n2)
     {
-      return glm::normalize(
-          glm::vec3(n1.x + n2.x, n1.y + n2.y, n1.z * n2.z));
+      return glm::normalize(glm::vec3(n1.x + n2.x, n1.y + n2.y, n1.z * n2.z));
     };
     break;
   }

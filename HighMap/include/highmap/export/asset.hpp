@@ -14,12 +14,10 @@
  * @copyright Copyright (c) 2023 Otto Link
  */
 #pragma once
+#include <cstdint>
 #include <filesystem>
 #include <map>
 #include <string>
-#include <vector>
-
-#include <cstdint>
 #include <vector>
 
 #include "highmap/array.hpp"
@@ -57,22 +55,24 @@ static std::map<MeshType, std::string> mesh_type_as_string = {
  */
 struct HeightmapMesh
 {
-  std::vector<float>    vertices; ///< Interleaved vertex positions (x, y, z).
-  std::vector<float>    uvs;      ///< Interleaved texture coordinates (u, v).
-  std::vector<uint32_t> indices;  ///< Triangle vertex indices (3 per face).
+  std::vector<float> vertices;   ///< Interleaved vertex positions (x, y, z).
+  std::vector<float>    uvs;     ///< Interleaved texture coordinates (u, v).
+  std::vector<uint32_t> indices; ///< Triangle vertex indices (3 per face).
 };
 
 /**
  * @brief Build a triangle mesh from a heightmap array.
  *
- * @param array             Input heightmap array.
- * @param mesh_type         Mesh generation type (currently `TRI_OPTIMIZED`).
- * @param elevation_scaling Vertical scaling factor applied to elevations.
- * @param max_error         Maximum approximation error for Delaunay triangulation.
- * @param fit_boundaries    If true, scale domain coordinates to [0, 1].
- * @param z_up              If true, output Z-up coordinates instead of Y-up.
- * @param center_xy         If true, center X/Y coordinates around 0 ([-0.5, 0.5]).
- * @return                  Generated `HeightmapMesh` buffers.
+ * @param  array             Input heightmap array.
+ * @param  mesh_type         Mesh generation type (currently `TRI_OPTIMIZED`).
+ * @param  elevation_scaling Vertical scaling factor applied to elevations.
+ * @param  max_error         Maximum approximation error for Delaunay
+ *                           triangulation.
+ * @param  fit_boundaries    If true, scale domain coordinates to [0, 1].
+ * @param  z_up              If true, output Z-up coordinates instead of Y-up.
+ * @param  center_xy         If true, center X/Y coordinates around 0 ([-0.5,
+ *                           0.5]).
+ * @return                   Generated `HeightmapMesh` buffers.
  */
 HeightmapMesh build_mesh(const Array &array,
                          MeshType     mesh_type = MeshType::TRI_OPTIMIZED,

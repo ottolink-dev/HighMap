@@ -356,8 +356,9 @@ Texture normal_map(const Array &array);
  * @brief Compute a tangent-space normal map and pack it as an interleaved RGBA
  * float buffer (alpha = 1.0).
  *
- * @param array Input heightmap array.
- * @return      Interleaved RGBA float32 buffer of size `4 * shape.x * shape.y`.
+ * @param  array Input heightmap array.
+ * @return       Interleaved RGBA float32 buffer of size `4 * shape.x *
+ *               shape.y`.
  */
 std::vector<float> normal_map_rgba(const Array &array);
 
