@@ -49,13 +49,9 @@ Array area_remove(const Array &array,
 
   const size_t       nlabels = static_cast<size_t>(area.rbegin()->first) + 1;
   std::vector<float> area_of(nlabels, 0.f);
-  std::vector<bool>  has_area(nlabels, false);
 
   for (const auto &[label, a] : area)
-  {
     area_of[static_cast<size_t>(label)] = a;
-    has_area[static_cast<size_t>(label)] = true;
-  }
 
   for (int j = 0; j < shape.y; j++)
     for (int i = 0; i < shape.x; i++)
@@ -65,7 +61,7 @@ Array area_remove(const Array &array,
 
       const size_t l = static_cast<size_t>(lf);
       // (a label without an entry would have been added with an area of 0)
-      const float a = (l < nlabels && has_area[l]) ? area_of[l] : 0.f;
+      const float a = (l < nlabels) ? area_of[l] : 0.f;
       if (a < threshold_size) out(i, j) = fill_value;
     }
 
