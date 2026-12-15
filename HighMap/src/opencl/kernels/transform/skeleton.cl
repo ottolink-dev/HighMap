@@ -15,6 +15,7 @@ float sample(read_only image2d_t in, sampler_t s, int x, int y, int nx, int ny)
 
 void kernel thinning(read_only image2d_t  in,
                      write_only image2d_t out,
+                     global int          *changed,
                      int                  nx,
                      int                  ny,
                      int                  iter)
@@ -63,11 +64,15 @@ void kernel thinning(read_only image2d_t  in,
                                                                       : 0.f;
 
   write_imagef(out, (int2)(i, j), val * (1.f - marker));
+
+  if (marker > 0.f && val != 0.f) *changed = 1;
 }
 
+// row_sk and row_bd: distance to the nearest skeleton / border cell in the
+// same row within the search radius, negative if there is none
 void kernel relative_distance_from_skeleton(read_only image2d_t  array,
-                                            read_only image2d_t  sk,
-                                            read_only image2d_t  border,
+                                            read_only image2d_t  row_sk,
+                                            read_only image2d_t  row_bd,
                                             write_only image2d_t rdist,
                                             const int            nx,
                                             const int            ny,
@@ -80,27 +85,23 @@ void kernel relative_distance_from_skeleton(read_only image2d_t  array,
   const sampler_t sampler = CLK_NORMALIZED_COORDS_FALSE |
                             CLK_ADDRESS_CLAMP_TO_EDGE | CLK_FILTER_NEAREST;
 
-  if (read_imagef(array, sampler, g).x == 0.f) return;
+  if (read_imagef(array, sampler, g).x == 0.f)
+  {
+    write_imagef(rdist, g, 0.f);
+    return;
+  }
 
   float dmin_sk = FLT_MAX;
   float dmin_bd = FLT_MAX;
 
-  for (int p = g.x - ir; p <= g.x + ir; p++)
+  for (int q = max(g.y - ir, 0); q <= min(g.y + ir, ny - 1); q++)
   {
-    const int dp2 = (g.x - p) * (g.x - p); // ← hoisted out of inner loop
-    for (int q = g.y - ir; q <= g.y + ir; q++)
-    {
-      const float vsk = read_imagef(sk, sampler, (int2)(p, q)).x;
-      const float vbd = read_imagef(border, sampler, (int2)(p, q)).x;
+    const float hsk = read_imagef(row_sk, sampler, (int2)(g.x, q)).x;
+    const float hbd = read_imagef(row_bd, sampler, (int2)(g.x, q)).x;
+    const int   dq2 = (g.y - q) * (g.y - q);
 
-      // skip non-feature cells early
-      if (vsk != 1.f && vbd != 1.f) continue;
-
-      const int d2 = dp2 + (g.y - q) * (g.y - q);
-
-      if (vsk == 1.f && d2 < dmin_sk) dmin_sk = d2;
-      if (vbd == 1.f && d2 < dmin_bd) dmin_bd = d2;
-    }
+    if (hsk >= 0.f) dmin_sk = min(dmin_sk, hsk * hsk + dq2);
+    if (hbd >= 0.f) dmin_bd = min(dmin_bd, hbd * hbd + dq2);
   }
 
   const float sum = dmin_sk + dmin_bd;

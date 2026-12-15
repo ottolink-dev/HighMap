@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "cl_wrapper/run.hpp"
@@ -455,7 +456,7 @@ std::vector<Array> advection_particle(
     if (p_mask)
       out_fields.push_back(lerp(out, advected_field, *p_mask));
     else
-      out_fields.push_back(out);
+      out_fields.push_back(std::move(out));
   }
 
   return out_fields;
