@@ -724,6 +724,8 @@ size\+\_\+t \mbox{\hyperlink{namespacehmap_af8950d06447258f6e3fc9daf98e01737}{co
 \begin{DoxyCompactList}\small\item\em Apply a function to every cell (read-\/only). \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_ad78d0f991f4f0eee67929b00469aea39}{lerp}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array1, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array2, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&t)
 \begin{DoxyCompactList}\small\item\em Linear interpolation. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacehmap_a57b89562f029929de78a7c274e95731f}{grid\+\_\+xy\+\_\+vector}} (std\+::vector$<$ float $>$ \&x, std\+::vector$<$ float $>$ \&y, glm\+::ivec2 shape, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}(), bool endpoint=false)
+\begin{DoxyCompactList}\small\item\em Return x and y coordinates of a regular grid, as two 1D vectors. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{namespacehmap_a0280c43111ab40a6ce58eecca118a37b}{transform\+\_\+use\+\_\+threads}} (std\+::ptrdiff\+\_\+t n)
 \begin{DoxyCompactList}\small\item\em Whether a pass over n elements is worth a team of threads\+: large enough, and not already in one of the concurrent tile workers. \end{DoxyCompactList}\item 
 {\footnotesize template$<$class Fn$>$ }\\void \mbox{\hyperlink{namespacehmap_aa0feff222919a77f449b8908aae5c174}{parallel\+\_\+for\+\_\+blocks}} (std\+::ptrdiff\+\_\+t n, Fn fn)
@@ -1312,8 +1314,6 @@ void \mbox{\hyperlink{namespacehmap_adc2dddf3dbeb30eeed881a4e8249ef12}{rejection
 \item 
 int \mbox{\hyperlink{namespacehmap_ab085d07bc0e897729ca16c0dd2035fe1}{convert\+\_\+length\+\_\+to\+\_\+pixel}} (float x, int nx, bool lim\+\_\+inf=true, bool lim\+\_\+sup=false, float \mbox{\hyperlink{namespacehmap_a7e352e19687bc236a6360e56ec92251e}{scale}}=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
 \begin{DoxyCompactList}\small\item\em Converts a length value to a pixel index in a discretized space. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{namespacehmap_a57b89562f029929de78a7c274e95731f}{grid\+\_\+xy\+\_\+vector}} (std\+::vector$<$ float $>$ \&x, std\+::vector$<$ float $>$ \&y, glm\+::ivec2 shape, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}(), bool endpoint=false)
-\begin{DoxyCompactList}\small\item\em Return x and y coordinates of a regular grid, as two 1D vectors. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a24a82a4ea6276f4de7321697b327add4}{rescale\+\_\+grid\+\_\+from\+\_\+unit\+\_\+square\+\_\+to\+\_\+bbox}} (std\+::vector$<$ float $>$ \&x, std\+::vector$<$ float $>$ \&y, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect)
 \begin{DoxyCompactList}\small\item\em Rescale 1D grid vectors from unit square \mbox{[}0, 1\mbox{]} to target UV rectangle. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Path}{Path}} \mbox{\hyperlink{namespacehmap_ac39b5e32d90e0351f4124ea61334461d}{bezier}} (const \mbox{\hyperlink{classhmap_1_1Path}{Path}} \&path, float curvature\+\_\+ratio=0.\+3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int edge\+\_\+divisions=10, \mbox{\hyperlink{classhmap_1_1Path_a52c62bad1cdef88e8793d9c022357787}{Path\+::\+Edge\+Division\+Mode}} edm=\mbox{\hyperlink{classhmap_1_1Path_a52c62bad1cdef88e8793d9c022357787a5192c60669f946857f5bed6f43c212ee}{Path\+::\+Edge\+Division\+Mode\+::\+EDM\+\_\+\+PER\+\_\+\+EDGE}})
@@ -4379,6 +4379,29 @@ Linear interpolation.
 \begin{DoxyReturn}{Returns}
 Interpolated array. 
 \end{DoxyReturn}
+\Hypertarget{namespacehmap_a57b89562f029929de78a7c274e95731f}\index{hmap@{hmap}!grid\_xy\_vector@{grid\_xy\_vector}}
+\index{grid\_xy\_vector@{grid\_xy\_vector}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{grid\_xy\_vector()}{grid\_xy\_vector()}}
+{\footnotesize\ttfamily \label{namespacehmap_a57b89562f029929de78a7c274e95731f} 
+void hmap\+::grid\+\_\+xy\+\_\+vector (\begin{DoxyParamCaption}\item[{std\+::vector$<$ float $>$ \&}]{x}{, }\item[{std\+::vector$<$ float $>$ \&}]{y}{, }\item[{glm\+::ivec2}]{shape}{, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}()}, }\item[{bool}]{endpoint}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+
+
+
+Return x and y coordinates of a regular grid, as two 1D vectors. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x\mbox{[}out\mbox{]}} & Vector x. \\
+\hline
+{\em y\mbox{[}out\mbox{]}} & Vector y. \\
+\hline
+{\em shape} & Shape. \\
+\hline
+{\em bbox} & Bounding box. \\
+\hline
+{\em endpoint} & Include or not the endpoint. \\
+\hline
+\end{DoxyParams}
 \Hypertarget{namespacehmap_a0280c43111ab40a6ce58eecca118a37b}\index{hmap@{hmap}!transform\_use\_threads@{transform\_use\_threads}}
 \index{transform\_use\_threads@{transform\_use\_threads}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{transform\_use\_threads()}{transform\_use\_threads()}}
@@ -17557,29 +17580,6 @@ This function maps a floating-\/point length {\ttfamily x} to an integer pixel i
 \begin{DoxyReturn}{Returns}
 The computed pixel index. 
 \end{DoxyReturn}
-\Hypertarget{namespacehmap_a57b89562f029929de78a7c274e95731f}\index{hmap@{hmap}!grid\_xy\_vector@{grid\_xy\_vector}}
-\index{grid\_xy\_vector@{grid\_xy\_vector}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{grid\_xy\_vector()}{grid\_xy\_vector()}}
-{\footnotesize\ttfamily \label{namespacehmap_a57b89562f029929de78a7c274e95731f} 
-void hmap\+::grid\+\_\+xy\+\_\+vector (\begin{DoxyParamCaption}\item[{std\+::vector$<$ float $>$ \&}]{x}{, }\item[{std\+::vector$<$ float $>$ \&}]{y}{, }\item[{glm\+::ivec2}]{shape}{, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}()}, }\item[{bool}]{endpoint}{ = {\ttfamily false}}\end{DoxyParamCaption})}
-
-
-
-Return x and y coordinates of a regular grid, as two 1D vectors. 
-
-
-\begin{DoxyParams}{Parameters}
-{\em x\mbox{[}out\mbox{]}} & Vector x. \\
-\hline
-{\em y\mbox{[}out\mbox{]}} & Vector y. \\
-\hline
-{\em shape} & Shape. \\
-\hline
-{\em bbox} & Bounding box. \\
-\hline
-{\em endpoint} & Include or not the endpoint. \\
-\hline
-\end{DoxyParams}
 \Hypertarget{namespacehmap_a24a82a4ea6276f4de7321697b327add4}\index{hmap@{hmap}!rescale\_grid\_from\_unit\_square\_to\_bbox@{rescale\_grid\_from\_unit\_square\_to\_bbox}}
 \index{rescale\_grid\_from\_unit\_square\_to\_bbox@{rescale\_grid\_from\_unit\_square\_to\_bbox}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{rescale\_grid\_from\_unit\_square\_to\_bbox()}{rescale\_grid\_from\_unit\_square\_to\_bbox()}}
