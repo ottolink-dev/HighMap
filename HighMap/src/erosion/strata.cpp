@@ -230,28 +230,57 @@ void strata_cells_fbm(Array        &z,
 
   // --- Fbm layers
 
+  // same layers as strata_cells(), z and the noises staying on the device,
+  // only the wavenumbers and the amplitude change from one layer to the next
+  if (octaves <= 0) return;
+
+  const Array *p_mask = nullptr;
+
+  auto run = clwrapper::Run("strata_cells");
+
+  run.bind_buffer<float>("z", z.vector);
+
+  helper_bind_optional_buffer(run, "mask", p_mask);
+  helper_bind_optional_buffer(run, "noise_x", p_noise_x);
+  helper_bind_optional_buffer(run, "noise_y", p_noise_y);
+
+  run.bind_arguments(z.shape.x,
+                     z.shape.y,
+                     kw.x,
+                     kw.y,
+                     seed,
+                     gamma,
+                     gamma_lateral,
+                     angle,
+                     amp,
+                     /* noise_amp */ 1.f,
+                     absolute_displacement ? 1 : 0,
+                     occurence_probability,
+                     p_mask ? 1 : 0,
+                     p_noise_x ? 1 : 0,
+                     p_noise_y ? 1 : 0,
+                     uv_rect);
+
+  run.write_buffer("z");
+
   float a = 1.f;
   float m = 1.f;
 
   for (int k = 0; k < octaves; ++k)
   {
-    strata_cells(z,
-                 m * kw,
-                 a * amp,
-                 seed,
-                 gamma,
-                 gamma_lateral,
-                 angle,
-                 /* noise_amp */ 1.f,
-                 absolute_displacement,
-                 occurence_probability,
-                 p_noise_x,
-                 p_noise_y,
-                 uv_rect);
+    const glm::vec2 kw_layer = m * kw;
+
+    // arguments kx, ky and amp of the kernel
+    run.set_argument(6, kw_layer.x);
+    run.set_argument(7, kw_layer.y);
+    run.set_argument(12, a * amp);
+    run.execute({z.shape.x, z.shape.y});
 
     a *= persistence;
     m *= lacunarity;
   }
+
+  run.read_buffer("z");
 }
 
 void strata_cells_fbm(Array        &z,

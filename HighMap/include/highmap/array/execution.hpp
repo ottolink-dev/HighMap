@@ -26,6 +26,12 @@ namespace hmap
 
 Array lerp(const Array &array1, const Array &array2, const Array &t);
 
+void grid_xy_vector(std::vector<float> &x,
+                    std::vector<float> &y,
+                    glm::ivec2          shape,
+                    const UvRect       &uv_rect,
+                    bool                endpoint);
+
 constexpr std::ptrdiff_t TRANSFORM_BLOCK = 1 << 15;
 
 /**
