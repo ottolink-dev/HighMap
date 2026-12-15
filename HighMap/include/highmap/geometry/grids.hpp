@@ -12,7 +12,7 @@
 #include <vector>
 
 #include "highmap/algebra.hpp"
-#include "highmap/array.hpp"
+#include "highmap/array/array.hpp"
 
 #include <numbers>
 
