@@ -1,0 +1,88 @@
+\doxysection{triangulator.\+hpp}
+\hypertarget{triangulator_8hpp_source}{}\label{triangulator_8hpp_source}\index{HighMap/src/geometry/tiled\_heightmap/triangulator.hpp@{HighMap/src/geometry/tiled\_heightmap/triangulator.hpp}}
+\mbox{\hyperlink{triangulator_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Derived\ from\ fogleman/hmm\ (MIT).\ See\ LICENSE.md\ and\ PROVENANCE.txt.}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <glm/glm.hpp>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{heightmap_8hpp}{heightmap.hpp}}"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap_1_1detail_1_1tiled}{hmap::detail::tiled}}}
+\DoxyCodeLine{00012\ \{}
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Triangulator_af50c9422aed2de983b81c22b80eaf7f7}{Triangulator}}}
+\DoxyCodeLine{00014\ \{}
+\DoxyCodeLine{00015\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00016\ \ \ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Triangulator_af50c9422aed2de983b81c22b80eaf7f7}{Triangulator}}(\textcolor{keyword}{const}\ std::shared\_ptr<Heightmap>\ \&heightmap);}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Triangulator_aceadd24a99bd1587dec5bcde81c2d98e}{RunFixedBoundary}}(\textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ maxError,}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<glm::ivec2>\ \&boundary);}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Triangulator_a2e417de987a6b4905b955bde04c9487c}{NumPoints}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00022\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordflow}{return}\ m\_Points.size();}
+\DoxyCodeLine{00024\ \ \ \}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Triangulator_a18dd206ca8b02c06d2662b87ea880a01}{NumTriangles}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00027\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordflow}{return}\ m\_Queue.size();}
+\DoxyCodeLine{00029\ \ \ \}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Triangulator_acf788804ad27ac746c112ad2813e9358}{Error}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ std::vector<glm::vec3>\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Triangulator_ae5ba756028581d9ae7781c752cf98194}{Points}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ zScale)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ std::vector<glm::ivec3>\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Triangulator_a51c5e33469a6d90ef4678002840469f1}{Triangles}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00038\ \ \ \textcolor{keywordtype}{void}\ Initialize();}
+\DoxyCodeLine{00039\ \ \ \textcolor{keywordtype}{void}\ InsertHullPoint(glm::ivec2\ p);}
+\DoxyCodeLine{00040\ \ \ \textcolor{keywordtype}{void}\ SplitTriangle(\textcolor{keywordtype}{int}\ t,\ glm::ivec2\ p);}
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{void}\ Flush();}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \textcolor{keywordtype}{void}\ Step();}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \textcolor{keywordtype}{int}\ AddPoint(\textcolor{keyword}{const}\ glm::ivec2\ point);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \textcolor{keywordtype}{int}\ AddTriangle(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ a,}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ b,}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ c,}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ ab,}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ bc,}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ ca,}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ e);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \textcolor{keywordtype}{void}\ Legalize(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ a);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \textcolor{keywordtype}{void}\ QueuePush(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ t);}
+\DoxyCodeLine{00058\ \ \ \textcolor{keywordtype}{int}\ \ QueuePop();}
+\DoxyCodeLine{00059\ \ \ \textcolor{keywordtype}{int}\ \ QueuePopBack();}
+\DoxyCodeLine{00060\ \ \ \textcolor{keywordtype}{void}\ QueueRemove(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ t);}
+\DoxyCodeLine{00061\ \ \ \textcolor{keywordtype}{bool}\ QueueLess(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ i,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ j)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00062\ \ \ \textcolor{keywordtype}{void}\ QueueSwap(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ i,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ j);}
+\DoxyCodeLine{00063\ \ \ \textcolor{keywordtype}{void}\ QueueUp(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ j0);}
+\DoxyCodeLine{00064\ \ \ \textcolor{keywordtype}{bool}\ QueueDown(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ i0,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ n);}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ std::shared\_ptr<Heightmap>\ m\_Heightmap;}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ std::vector<glm::ivec2>\ m\_Points;}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ std::vector<int>\ m\_Triangles;}
+\DoxyCodeLine{00071\ \ \ std::vector<int>\ m\_Halfedges;}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ std::vector<glm::ivec2>\ m\_Candidates;}
+\DoxyCodeLine{00074\ \ \ std::vector<float>\ \ \ \ \ \ m\_Errors;}
+\DoxyCodeLine{00075\ \ \ std::vector<int>\ \ \ \ \ \ \ \ m\_QueueIndexes;}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ std::vector<int>\ m\_Queue;}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ std::vector<int>\ m\_Pending;}
+\DoxyCodeLine{00080\ \};}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \}\ \textcolor{comment}{//\ namespace\ hmap::detail::tiled}}
+
+\end{DoxyCode}

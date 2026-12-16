@@ -8,5 +8,6 @@ var searchData=
   ['width_5',['width',['../classhmap_1_1RiftFunction.html#aa153a55040ae2c46d68d6b56c2e8500b',1,'hmap::RiftFunction']]],
   ['wind_5fangle_6',['wind_angle',['../structhmap_1_1SnowpackParams.html#a51112dc458824e9e9bf028967271a39b',1,'hmap::SnowpackParams']]],
   ['wind_5fstrength_7',['wind_strength',['../structhmap_1_1SnowpackParams.html#a41836d042c746197a72dd97958c640ab',1,'hmap::SnowpackParams']]],
-  ['world_5fextent_5fkm_8',['world_extent_km',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#ac8c03c5ae496d676dd21d9c5b081e117',1,'hmap::gpu::McDonaldParams::PhysicalParams']]]
+  ['workers_8',['workers',['../structhmap_1_1TiledMeshOptions.html#acfe504bd578ff40cb222157627880f3b',1,'hmap::TiledMeshOptions']]],
+  ['world_5fextent_5fkm_9',['world_extent_km',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#ac8c03c5ae496d676dd21d9c5b081e117',1,'hmap::gpu::McDonaldParams::PhysicalParams']]]
 ];

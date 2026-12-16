@@ -9,5 +9,6 @@ var dir_e3886812acc4a770a1eeec0ffad797b7 =
     [ "kd_tree.hpp", "kd__tree_8hpp.html", "kd__tree_8hpp" ],
     [ "path.hpp", "path_8hpp.html", "path_8hpp" ],
     [ "point.hpp", "point_8hpp.html", "point_8hpp" ],
-    [ "point_sampling.hpp", "point__sampling_8hpp.html", "point__sampling_8hpp" ]
+    [ "point_sampling.hpp", "point__sampling_8hpp.html", "point__sampling_8hpp" ],
+    [ "tiled_heightmap.hpp", "tiled__heightmap_8hpp.html", "tiled__heightmap_8hpp" ]
 ];

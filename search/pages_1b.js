@@ -1,9 +1,9 @@
 var searchData=
 [
   ['talus_20erosion_20algorithms_0',['Thermal Weathering and Talus Erosion Algorithms',['../md_docs_2content_2dev_2thermal__erosion.html',1,'']]],
-  ['talus_20grid_20space_20elevation_20difference_1',['Talus (Grid-Space Elevation Difference)',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md134',1,'']]],
-  ['talus_20slope_20nx_2',['Relationship: talus = slope / nx',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md136',1,'']]],
-  ['talus_20vs_20slope_3',['4. Talus vs. Slope',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md133',1,'']]],
+  ['talus_20grid_20space_20elevation_20difference_1',['Talus (Grid-Space Elevation Difference)',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md139',1,'']]],
+  ['talus_20slope_20nx_2',['Relationship: talus = slope / nx',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md141',1,'']]],
+  ['talus_20vs_20slope_3',['4. Talus vs. Slope',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md138',1,'']]],
   ['the_20gpu_20kernel_20brute_20force_4',['Rationale: Keeping the GPU Kernel Brute Force',['../md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md75',1,'']]],
   ['theoretical_20formulation_20and_20kinematics_5',['2. Theoretical Formulation and Kinematics',['../md_docs_2content_2dev_2hydraulic__mise.html#autotoc_md23',1,'']]],
   ['thermal_6',['1. Standard Thermal Weathering (&lt;span class=&quot;tt&quot;&gt;thermal&lt;/span&gt;)',['..//home/runner/work/HighMap/HighMap/docs/content/dev/thermal_erosion.md#autotoc_md100',1,'']]],
@@ -21,12 +21,14 @@ var searchData=
   ['thermal_5fschott_18',['3. Schott Model (&lt;span class=&quot;tt&quot;&gt;thermal_schott&lt;/span&gt;)',['..//home/runner/work/HighMap/HighMap/docs/content/dev/thermal_erosion.md#autotoc_md102',1,'']]],
   ['threadedtilecomm_19',['Multithreaded Distributed Mode (&lt;span class=&quot;tt&quot;&gt;ThreadedTileComm&lt;/span&gt;)',['../md_docs_2content_2dev_2tiled__communication.html#autotoc_md116',1,'']]],
   ['tiled_20communication_20and_20overlap_20synchronization_20',['Tiled Communication and Overlap Synchronization',['../md_docs_2content_2dev_2tiled__communication.html',1,'']]],
-  ['time_20comparison_20_24256_20256_24_20grid_21',['Execution Time Comparison ($256 \\times 256$ Grid)',['../md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md68',1,'']]],
-  ['time_20comparison_20_24512_20512_24_20grid_22',['Execution Time Comparison ($512 \\times 512$ Grid)',['../md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md67',1,'']]],
-  ['to_20raster_20fields_23',['4. Converting to Raster Fields',['../md_docs_2content_2dev_2scatter__field.html#autotoc_md93',1,'']]],
-  ['tracy_20cpu_20profiling_24',['Optional Tracy CPU profiling',['../md_docs_2profiling.html',1,'']]],
-  ['trajectories_25',['2. Particle Kinematics and Trajectories',['../md_docs_2content_2dev_2hydraulic__particle.html#autotoc_md36',1,'']]],
-  ['trajectory_20integration_20and_20momentum_20blending_26',['Trajectory Integration and Momentum Blending',['../md_docs_2content_2dev_2hydraulic__particle.html#autotoc_md38',1,'']]],
-  ['transport_20and_20deposition_27',['3. Sediment Transport and Deposition',['..//home/runner/work/HighMap/HighMap/docs/content/dev/hydraulic_mise.md#autotoc_md27',1,'']]],
-  ['transport_20dynamics_28',['3. Sediment Transport Dynamics',['../md_docs_2content_2dev_2hydraulic__particle.html#autotoc_md40',1,'']]]
+  ['tiled_20heightmap_20triangulation_21',['Tiled heightmap triangulation',['../md_docs_2content_2dev_2tiled__heightmap.html',1,'']]],
+  ['time_20comparison_20_24256_20256_24_20grid_22',['Execution Time Comparison ($256 \\times 256$ Grid)',['../md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md68',1,'']]],
+  ['time_20comparison_20_24512_20512_24_20grid_23',['Execution Time Comparison ($512 \\times 512$ Grid)',['../md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md67',1,'']]],
+  ['to_20raster_20fields_24',['4. Converting to Raster Fields',['../md_docs_2content_2dev_2scatter__field.html#autotoc_md93',1,'']]],
+  ['tracy_20cpu_20profiling_25',['Optional Tracy CPU profiling',['../md_docs_2profiling.html',1,'']]],
+  ['trajectories_26',['2. Particle Kinematics and Trajectories',['../md_docs_2content_2dev_2hydraulic__particle.html#autotoc_md36',1,'']]],
+  ['trajectory_20integration_20and_20momentum_20blending_27',['Trajectory Integration and Momentum Blending',['../md_docs_2content_2dev_2hydraulic__particle.html#autotoc_md38',1,'']]],
+  ['transport_20and_20deposition_28',['3. Sediment Transport and Deposition',['..//home/runner/work/HighMap/HighMap/docs/content/dev/hydraulic_mise.md#autotoc_md27',1,'']]],
+  ['transport_20dynamics_29',['3. Sediment Transport Dynamics',['../md_docs_2content_2dev_2hydraulic__particle.html#autotoc_md40',1,'']]],
+  ['triangulation_30',['Tiled heightmap triangulation',['../md_docs_2content_2dev_2tiled__heightmap.html',1,'']]]
 ];

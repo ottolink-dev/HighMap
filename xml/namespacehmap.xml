@@ -75,6 +75,9 @@
     <innerclass refid="classhmap_1_1KDTree" prot="public">hmap::KDTree</innerclass>
     <innerclass refid="classhmap_1_1Path" prot="public">hmap::Path</innerclass>
     <innerclass refid="classhmap_1_1Point" prot="public">hmap::Point</innerclass>
+    <innerclass refid="structhmap_1_1TiledMeshOptions" prot="public">hmap::TiledMeshOptions</innerclass>
+    <innerclass refid="structhmap_1_1TiledMeshVertex" prot="public">hmap::TiledMeshVertex</innerclass>
+    <innerclass refid="structhmap_1_1HeightmapTileMesh" prot="public">hmap::HeightmapTileMesh</innerclass>
     <innerclass refid="structhmap_1_1FlowGraph" prot="public">hmap::FlowGraph</innerclass>
     <innerclass refid="structhmap_1_1SnowpackParams" prot="public">hmap::SnowpackParams</innerclass>
     <innerclass refid="structhmap_1_1AssertResults" prot="public">hmap::AssertResults</innerclass>
@@ -134,6 +137,7 @@
     <innernamespace refid="namespacehmap_1_1neighborhood">hmap::neighborhood</innernamespace>
     <innernamespace refid="namespacehmap_1_1log">hmap::log</innernamespace>
     <innernamespace refid="namespacehmap_1_1cte">hmap::cte</innernamespace>
+    <innernamespace refid="namespacehmap_1_1detail">hmap::detail</innernamespace>
     <sectiondef kind="enum">
       <memberdef kind="enum" id="namespacehmap_1a5101273ec456f5267dddc3e22dae223b" prot="public" static="no" strong="no">
         <type>int</type>
@@ -2815,6 +2819,34 @@
         <inbodydescription>
         </inbodydescription>
         <location file="HighMap/include/highmap/core/communicator_interface.hpp" line="49" column="1" bodyfile="HighMap/include/highmap/core/communicator_interface.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacehmap_1afb59f482ed2b7dff5bda4580647e6c04" prot="public" static="no">
+        <type>std::function&lt; float(int, int)&gt;</type>
+        <definition>using hmap::HeightmapSample =  std::function&lt;float(int, int)&gt;</definition>
+        <argsstring></argsstring>
+        <name>HeightmapSample</name>
+        <qualifiedname>hmap::HeightmapSample</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/geometry/tiled_heightmap.hpp" line="47" column="1" bodyfile="HighMap/include/highmap/geometry/tiled_heightmap.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacehmap_1a5aac2c7308322b96056081f17e9e9978" prot="public" static="no">
+        <type>std::function&lt; void(const <ref refid="structhmap_1_1HeightmapTileMesh" kindref="compound">HeightmapTileMesh</ref> &amp;)&gt;</type>
+        <definition>using hmap::HeightmapTileSink =  std::function&lt;void(const HeightmapTileMesh &amp;)&gt;</definition>
+        <argsstring></argsstring>
+        <name>HeightmapTileSink</name>
+        <qualifiedname>hmap::HeightmapTileSink</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/geometry/tiled_heightmap.hpp" line="48" column="1" bodyfile="HighMap/include/highmap/geometry/tiled_heightmap.hpp" bodystart="48" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="namespacehmap_1a527656b2ec2ff9bbc343a996ea62070e" prot="public" static="no">
         <type><ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref></type>
@@ -36148,6 +36180,99 @@ See unit tests: <ref refid="test__splines_8cpp" kindref="compound">test_splines.
         <inbodydescription>
         </inbodydescription>
         <location file="HighMap/src/geometry/grid.cpp" line="169" column="6" bodyfile="HighMap/src/geometry/grid.cpp" bodystart="169" bodyend="197" declfile="HighMap/include/highmap/geometry/point_sampling.hpp" declline="329" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a51484120c4187e644db8c43c52c30d07" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::triangulate_tiled</definition>
+        <argsstring>(glm::ivec2 shape, const HeightmapSample &amp;sample, const HeightmapTileSink &amp;sink, const TiledMeshOptions &amp;options={})</argsstring>
+        <name>triangulate_tiled</name>
+        <qualifiedname>hmap::triangulate_tiled</qualifiedname>
+        <param>
+          <type>glm::ivec2</type>
+          <declname>shape</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespacehmap_1afb59f482ed2b7dff5bda4580647e6c04" kindref="member">HeightmapSample</ref> &amp;</type>
+          <declname>sample</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespacehmap_1a5aac2c7308322b96056081f17e9e9978" kindref="member">HeightmapTileSink</ref> &amp;</type>
+          <declname>sink</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1TiledMeshOptions" kindref="compound">TiledMeshOptions</ref> &amp;</type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Triangulate a heightmap with shared borders and bounded working memory. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Shapes must have at least two samples on each axis. Samples must be finite, normalized heights in [-1,1]. The sampler must return the same value on every read and support concurrent reads when workers &gt; 1. Shared edges are simplified in a canonical direction using vertical Douglas-Peucker residuals. Their fixed vertices have identical ids and heights in both adjacent tiles. Gatherers can index by vertex id without coordinate-based welding; triangle indices are local to each callback. A single tile uses the original hmm triangulator.</para>
+<para>Error is measured at source-grid samples, with a 1e-6 floating-point allowance. It is not an error guarantee after conversion to normalized/world float coordinates or serialization. Integer x/y coordinates preserve source locations.</para>
+<para>Callbacks are serialized; workers == 1 delivers row-major order on the calling thread, while parallel delivery order is unspecified. Tile references expire when the callback returns. Consuming and releasing each tile uses O(workers * tile_cells^2) mesher memory, independent of full heightmap area. Source storage and any output retained by the sink are additional.</para>
+<para>Invalid arguments/samples throw std::invalid_argument. Source/sink exceptions stop new delivery and propagate after all workers join. Already delivered tiles remain delivered; the sink owns rollback or file cleanup. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/geometry/tiled_heightmap/tiled_heightmap.cpp" line="236" column="6" bodyfile="HighMap/src/geometry/tiled_heightmap/tiled_heightmap.cpp" bodystart="236" bodyend="255" declfile="HighMap/include/highmap/geometry/tiled_heightmap.hpp" declline="78" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1af5f54b51d48a2c233ea933f42f7eabd8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::triangulate_tiled</definition>
+        <argsstring>(const Array &amp;source, const HeightmapTileSink &amp;sink, const TiledMeshOptions &amp;options={})</argsstring>
+        <name>triangulate_tiled</name>
+        <qualifiedname>hmap::triangulate_tiled</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespacehmap_1a5aac2c7308322b96056081f17e9e9978" kindref="member">HeightmapTileSink</ref> &amp;</type>
+          <declname>sink</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1TiledMeshOptions" kindref="compound">TiledMeshOptions</ref> &amp;</type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Read samples directly from an <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> without copying the whole input. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/geometry/tiled_heightmap/tiled_heightmap.cpp" line="257" column="6" bodyfile="HighMap/src/geometry/tiled_heightmap/tiled_heightmap.cpp" bodystart="257" bodyend="270" declfile="HighMap/include/highmap/geometry/tiled_heightmap.hpp" declline="85" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a1e5d0014c4dd281dd4df8fd74b812917" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::triangulate_tiled</definition>
+        <argsstring>(const VirtualArray &amp;source, const HeightmapTileSink &amp;sink, const TiledMeshOptions &amp;options={})</argsstring>
+        <name>triangulate_tiled</name>
+        <qualifiedname>hmap::triangulate_tiled</qualifiedname>
+        <param>
+          <type>const <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> &amp;</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespacehmap_1a5aac2c7308322b96056081f17e9e9978" kindref="member">HeightmapTileSink</ref> &amp;</type>
+          <declname>sink</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1TiledMeshOptions" kindref="compound">TiledMeshOptions</ref> &amp;</type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Read <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> tiles without a whole-image gather. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Each worker pins at most one storage tile while copying its intersection into the current meshing tile. All pins are released before triangulation/delivery, including on failure. The source must be initialized and remain unchanged for the call. Its existing RAM/disk/cache policy still governs source residency. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/geometry/tiled_heightmap/tiled_heightmap.cpp" line="272" column="6" bodyfile="HighMap/src/geometry/tiled_heightmap/tiled_heightmap.cpp" bodystart="272" bodyend="336" declfile="HighMap/include/highmap/geometry/tiled_heightmap.hpp" declline="98" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a27518ea42feb447ad4eb83147663c24d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>

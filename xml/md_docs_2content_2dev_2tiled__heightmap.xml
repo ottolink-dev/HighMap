@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="md_docs_2content_2dev_2tiled__heightmap" kind="page">
+    <compoundname>md_docs_2content_2dev_2tiled__heightmap</compoundname>
+    <title>Tiled heightmap triangulation</title>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><anchor id="md_docs_2content_2dev_2tiled__heightmap_1autotoc_md125"/></para>
+<para><computeroutput><ref refid="namespacehmap_1a51484120c4187e644db8c43c52c30d07" kindref="member">hmap::triangulate_tiled</ref></computeroutput> produces an error-driven triangle mesh one tile at a time. It accepts an <computeroutput>Array</computeroutput>, a <computeroutput>VirtualArray</computeroutput>, or a deterministic height-sampling callback. Include <computeroutput><ref refid="tiled__heightmap_8hpp" kindref="compound">highmap/geometry/tiled_heightmap.hpp</ref></computeroutput> or <computeroutput><ref refid="highmap_8hpp" kindref="compound">highmap.hpp</ref></computeroutput>.</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal"><ref refid="structhmap_1_1TiledMeshOptions" kindref="compound">hmap::TiledMeshOptions</ref><sp/>options;</highlight></codeline>
+<codeline><highlight class="normal">options.<ref refid="structhmap_1_1TiledMeshOptions_1a78e8a51068fdd6cc4271e5f683f5cafe" kindref="member">tile_cells</ref><sp/>=<sp/>128;</highlight></codeline>
+<codeline><highlight class="normal">options.<ref refid="structhmap_1_1TiledMeshOptions_1a76b50678973395f3676231e1491c4981" kindref="member">max_error</ref><sp/>=<sp/>0.0005f;</highlight></codeline>
+<codeline><highlight class="normal">options.<ref refid="structhmap_1_1TiledMeshOptions_1acfe504bd578ff40cb222157627880f3b" kindref="member">workers</ref><sp/>=<sp/>4;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><ref refid="namespacehmap_1a51484120c4187e644db8c43c52c30d07" kindref="member">hmap::triangulate_tiled</ref>(source,<sp/>[&amp;](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1HeightmapTileMesh" kindref="compound">hmap::HeightmapTileMesh</ref><sp/>&amp;tile)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Consume<sp/>or<sp/>write<sp/>this<sp/>tile<sp/>before<sp/>returning.<sp/>The<sp/>reference<sp/>expires<sp/>here.</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Triangle<sp/>indices<sp/>address<sp/>tile.vertices.<sp/>vertex.id<sp/>identifies<sp/>a<sp/>sample</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>globally<sp/>and<sp/>is<sp/>identical<sp/>on<sp/>both<sp/>sides<sp/>of<sp/>a<sp/>shared<sp/>tile<sp/>border.</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">},<sp/>options);</highlight></codeline>
+</programlisting></para>
+<para>For procedural or custom storage, use the overload taking a sample-grid shape, <computeroutput>float sample(int x, int y)</computeroutput>, a sink, and options. The complete example is in <computeroutput>examples/ex_triangulate_tiled</computeroutput>.</para>
+<sect1 id="md_docs_2content_2dev_2tiled__heightmap_1autotoc_md126">
+<title>Coordinates and numerical contract</title><para>Inputs have at least two samples per axis and finite normalized heights in <computeroutput>[-1,1]</computeroutput>. <computeroutput>max_error</computeroutput> is nonnegative and expressed in these source-height units. Invalid options or samples throw <computeroutput>std::invalid_argument</computeroutput>.</para>
+<para>Vertices retain integer source indices <computeroutput>(x,y)</computeroutput> and their original height <computeroutput>z</computeroutput>. Their sparse 64-bit identifier is <computeroutput>y * width + x</computeroutput>. This avoids losing source locations when a large domain cannot be represented accurately using normalized float coordinates. A gatherer can map these identifiers to contiguous indices; it does not need floating-point coordinate matching. Triangles use local vertex indices and have the same winding as the original hmm source-grid triangulation.</para>
+<para>Error is checked at source-grid samples, allowing <computeroutput>1e-6</computeroutput> floating-point roundoff. This does not establish a bound between samples or after a consumer converts coordinates, scales heights, or writes an asset format. Normalizing world-space heights and converting their error budget remains the caller&apos;s responsibility.</para>
+</sect1>
+<sect1 id="md_docs_2content_2dev_2tiled__heightmap_1autotoc_md127">
+<title>Shared edges and scheduling</title><para>Tiles overlap by one sample. Each edge profile is simplified using its vertical height residual, with tolerance equal to <computeroutput>max_error</computeroutput>; corners are always kept. Adjacent tiles evaluate that edge in the same canonical direction, producing identical border samples and IDs. Recomputing the edge avoids retaining a global edge registry. The fixed hull is seeded before interior greedy refinement, and border pixels are excluded from the interior candidate search.</para>
+<para>A single tile calls the original hmm triangulator, preserving its full vertex and triangle sequence. Multiple tiles introduce fixed constraints, so their interior triangulation and triangle count can differ from whole-map meshing.</para>
+<para><computeroutput>tile_cells</computeroutput> is in <computeroutput>[1,4096]</computeroutput>; the upper bound protects the inherited integer geometric predicates. <computeroutput>workers</computeroutput> is in <computeroutput>[1,256]</computeroutput>. Parallel sources must support concurrent reads and return the same height on repeated reads. Sink callbacks are serialized. One worker delivers tiles in row-major order on the calling thread; parallel delivery order is unspecified.</para>
+<para>Source or sink exceptions stop delivery and are rethrown after all workers join. Previously delivered tiles are not rolled back. The consumer is responsible for cleaning up partial output or publishing it transactionally.</para>
+</sect1>
+<sect1 id="md_docs_2content_2dev_2tiled__heightmap_1autotoc_md128">
+<title>Memory and storage</title><para>With a sink that releases each tile, mesher working memory is bounded by <computeroutput>O(workers * tile_cells²)</computeroutput>. There is no full-heightmap allocation, per-image edge registry, tile task list, or queue of completed meshes. Each worker holds only its current tile, and a slow sink applies backpressure to the workers.</para>
+<para>The VirtualArray overload copies intersections from its storage tiles, accounting for halos and partial boundary tiles. It pins at most one storage tile per worker and releases all pins before meshing or delivery. The source&apos;s RAM/disk/cache policy still controls source residency. Retained sink output, full images, renderer buffers, and asset-writer allocations are additional memory.</para>
+<para>On Linux, enable <computeroutput>HIGHMAP_ENABLE_BENCHMARKS</computeroutput> and build <computeroutput>highmap_tiled_memory</computeroutput> to measure the mesher in fresh processes:</para>
+<para><programlisting filename=".sh"><codeline><highlight class="normal">build/bin/highmap_tiled_memory<sp/>stream<sp/>noise<sp/>257<sp/>257<sp/>128<sp/>0.0005<sp/>1</highlight></codeline>
+<codeline><highlight class="normal">build/bin/highmap_tiled_memory<sp/>stream<sp/>noise<sp/>2049<sp/>2049<sp/>128<sp/>0.0005<sp/>1</highlight></codeline>
+<codeline><highlight class="normal">build/bin/highmap_tiled_memory<sp/>gather<sp/>noise<sp/>1025<sp/>1025<sp/>128<sp/>0.0005<sp/>1</highlight></codeline>
+</programlisting></para>
+<para>The JSON output includes peak RSS, tile/geometry counts, and order-independent checksums. <computeroutput>stream</computeroutput> immediately consumes each tile; <computeroutput>gather</computeroutput> retains a deduplicated mesh as a comparison. These measurements describe meshing, not complete asset export. Tests independently reconstruct every source-grid sample, check edge incidence and coverage, compare single-tile output with hmm, and exercise RAM and disk-backed sources and exception cleanup.</para>
+<sect2 id="md_docs_2content_2dev_2tiled__heightmap_1autotoc_md129">
+<title>Validation on Linux (GCC 16.2, Release)</title><para>All 123 focused tests pass natively, with AddressSanitizer/UndefinedBehaviorSanitizer, and with ThreadSanitizer. The sanitizer runs instrument the new mesher, the original hmm heightmap/triangulator, and the tests; other HighMap and third-party objects remain uninstrumented. The 18 single-tile cases compare complete vertex and triangle sequences with the original hmm implementation.</para>
+<para>Fresh-process peak RSS below includes the linked HighMap dependencies and a procedural source, with 128-cell tiles and error tolerance 0.0005. Each streaming value is the median of three runs. Geometry checksums match across repetitions, worker counts, and streaming/gathered sinks.</para>
+<para><table rows="5" cols="5"><row>
+<entry thead="yes"><para>Source size  </para>
+</entry><entry thead="yes" align='right'><para>Hill, 1 worker  </para>
+</entry><entry thead="yes" align='right'><para>Hill, 4 workers  </para>
+</entry><entry thead="yes" align='right'><para>Noise, 1 worker  </para>
+</entry><entry thead="yes" align='right'><para>Noise, 4 workers  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>257²  </para>
+</entry><entry thead="no" align='right'><para>56.38 MiB  </para>
+</entry><entry thead="no" align='right'><para>57.60 MiB  </para>
+</entry><entry thead="no" align='right'><para>58.40 MiB  </para>
+</entry><entry thead="no" align='right'><para>65.53 MiB  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>513²  </para>
+</entry><entry thead="no" align='right'><para>56.12 MiB  </para>
+</entry><entry thead="no" align='right'><para>57.29 MiB  </para>
+</entry><entry thead="no" align='right'><para>58.39 MiB  </para>
+</entry><entry thead="no" align='right'><para>65.70 MiB  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>1025²  </para>
+</entry><entry thead="no" align='right'><para>56.16 MiB  </para>
+</entry><entry thead="no" align='right'><para>57.34 MiB  </para>
+</entry><entry thead="no" align='right'><para>58.33 MiB  </para>
+</entry><entry thead="no" align='right'><para>65.44 MiB  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>2049²  </para>
+</entry><entry thead="no" align='right'><para>56.09 MiB  </para>
+</entry><entry thead="no" align='right'><para>57.29 MiB  </para>
+</entry><entry thead="no" align='right'><para>58.47 MiB  </para>
+</entry><entry thead="no" align='right'><para>65.58 MiB  </para>
+</entry></row>
+</table>
+</para>
+<para>As a retained-output comparison, gathered noise meshes with one worker measured 65.86, 92.20, and 196.03 MiB at 257², 513², and 1025² respectively (one run each). These results demonstrate bounded mesher working memory over the measured sizes; they do not measure asset writers, images, or full application export. </para>
+</sect2>
+</sect1>
+    </detaileddescription>
+    <location file="docs/content/dev/tiled_heightmap.md"/>
+  </compounddef>
+</doxygen>

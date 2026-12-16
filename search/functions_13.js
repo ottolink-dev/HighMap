@@ -76,9 +76,12 @@ var searchData=
   ['triangle_73',['triangle',['../namespacehmap.html#adce0295b768dd046d1ddcd117cb1b8b4',1,'hmap']]],
   ['triangle_5farea_74',['triangle_area',['../namespacehmap.html#a9249226d73f4396157c1c6415ebf3a7c',1,'hmap']]],
   ['triangle_5farea_5fsigned_75',['triangle_area_signed',['../namespacehmap.html#a5dc01b8ec213bc19fc4800e1286b0975',1,'hmap']]],
-  ['triangulate_5fdelaunay_76',['triangulate_delaunay',['../classhmap_1_1TerrainTriMesh.html#a2b764615c2ac8424ffe60469d7b68970',1,'hmap::TerrainTriMesh']]],
-  ['tricube_77',['tricube',['../namespacehmap.html#af79b0d6faf3275a80f3948dfff6adaf5',1,'hmap']]],
-  ['trim_78',['trim',['../classhmap_1_1TileStorage.html#ae2f24b96ed41f716ebc4eec9111f0a60',1,'hmap::TileStorage::trim()'],['../classhmap_1_1DiskLruTileStorage.html#aa36f0f1105b15b5652d28d37793af7aa',1,'hmap::DiskLruTileStorage::trim()']]],
-  ['trim_5fstorage_79',['trim_storage',['../structhmap_1_1VirtualArray.html#a9a319d40a7059ab7f41447b0960b772c',1,'hmap::VirtualArray::trim_storage()'],['../classhmap_1_1VirtualTexture.html#aad6dfcfe623e7e7cfc9958fe9c97db72',1,'hmap::VirtualTexture::trim_storage()'],['../structhmap_1_1VirtualTextureStorage.html#a4f2d03a10a486427a4792228477c8d8c',1,'hmap::VirtualTextureStorage::trim_storage()']]],
-  ['truncate_5fat_5ffirst_5fintersection_80',['truncate_at_first_intersection',['../namespacehmap.html#ad2bc7ea79ab4f1ec8e0e3b276291deaf',1,'hmap']]]
+  ['triangles_76',['Triangles',['../classhmap_1_1detail_1_1tiled_1_1Triangulator.html#a51c5e33469a6d90ef4678002840469f1',1,'hmap::detail::tiled::Triangulator']]],
+  ['triangulate_5fdelaunay_77',['triangulate_delaunay',['../classhmap_1_1TerrainTriMesh.html#a2b764615c2ac8424ffe60469d7b68970',1,'hmap::TerrainTriMesh']]],
+  ['triangulate_5ftiled_78',['triangulate_tiled',['../namespacehmap.html#a51484120c4187e644db8c43c52c30d07',1,'hmap::triangulate_tiled(glm::ivec2 shape, const HeightmapSample &amp;sample, const HeightmapTileSink &amp;sink, const TiledMeshOptions &amp;options={})'],['../namespacehmap.html#af5f54b51d48a2c233ea933f42f7eabd8',1,'hmap::triangulate_tiled(const Array &amp;source, const HeightmapTileSink &amp;sink, const TiledMeshOptions &amp;options={})'],['../namespacehmap.html#a1e5d0014c4dd281dd4df8fd74b812917',1,'hmap::triangulate_tiled(const VirtualArray &amp;source, const HeightmapTileSink &amp;sink, const TiledMeshOptions &amp;options={})']]],
+  ['triangulator_79',['Triangulator',['../classhmap_1_1detail_1_1tiled_1_1Triangulator.html#af50c9422aed2de983b81c22b80eaf7f7',1,'hmap::detail::tiled::Triangulator']]],
+  ['tricube_80',['tricube',['../namespacehmap.html#af79b0d6faf3275a80f3948dfff6adaf5',1,'hmap']]],
+  ['trim_81',['trim',['../classhmap_1_1TileStorage.html#ae2f24b96ed41f716ebc4eec9111f0a60',1,'hmap::TileStorage::trim()'],['../classhmap_1_1DiskLruTileStorage.html#aa36f0f1105b15b5652d28d37793af7aa',1,'hmap::DiskLruTileStorage::trim()']]],
+  ['trim_5fstorage_82',['trim_storage',['../structhmap_1_1VirtualArray.html#a9a319d40a7059ab7f41447b0960b772c',1,'hmap::VirtualArray::trim_storage()'],['../classhmap_1_1VirtualTexture.html#aad6dfcfe623e7e7cfc9958fe9c97db72',1,'hmap::VirtualTexture::trim_storage()'],['../structhmap_1_1VirtualTextureStorage.html#a4f2d03a10a486427a4792228477c8d8c',1,'hmap::VirtualTextureStorage::trim_storage()']]],
+  ['truncate_5fat_5ffirst_5fintersection_83',['truncate_at_first_intersection',['../namespacehmap.html#ad2bc7ea79ab4f1ec8e0e3b276291deaf',1,'hmap']]]
 ];

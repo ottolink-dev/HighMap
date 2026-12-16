@@ -1,0 +1,68 @@
+\chapter{Tiled heightmap triangulation }
+\hypertarget{md_docs_2content_2dev_2tiled__heightmap}{}\label{md_docs_2content_2dev_2tiled__heightmap}\index{Tiled heightmap triangulation@{Tiled heightmap triangulation}}
+\label{md_docs_2content_2dev_2tiled__heightmap_autotoc_md125}%
+\Hypertarget{md_docs_2content_2dev_2tiled__heightmap_autotoc_md125}%
+
+
+{\ttfamily \doxylink{namespacehmap_a51484120c4187e644db8c43c52c30d07}{hmap\+::triangulate\+\_\+tiled}} produces an error-\/driven triangle mesh one tile at a time. It accepts an {\ttfamily Array}, a {\ttfamily Virtual\+Array}, or a deterministic height-\/sampling callback. Include {\ttfamily \doxylink{tiled__heightmap_8hpp}{highmap/geometry/tiled\+\_\+heightmap.\+hpp}} or {\ttfamily \doxylink{highmap_8hpp}{highmap.\+hpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{structhmap_1_1TiledMeshOptions}{hmap::TiledMeshOptions}}\ options;}
+\DoxyCodeLine{options.\mbox{\hyperlink{structhmap_1_1TiledMeshOptions_a78e8a51068fdd6cc4271e5f683f5cafe}{tile\_cells}}\ =\ 128;}
+\DoxyCodeLine{options.\mbox{\hyperlink{structhmap_1_1TiledMeshOptions_a76b50678973395f3676231e1491c4981}{max\_error}}\ =\ 0.0005f;}
+\DoxyCodeLine{options.\mbox{\hyperlink{structhmap_1_1TiledMeshOptions_acfe504bd578ff40cb222157627880f3b}{workers}}\ =\ 4;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\mbox{\hyperlink{namespacehmap_a51484120c4187e644db8c43c52c30d07}{hmap::triangulate\_tiled}}(source,\ [\&](\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1HeightmapTileMesh}{hmap::HeightmapTileMesh}}\ \&tile)\ \{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ Consume\ or\ write\ this\ tile\ before\ returning.\ The\ reference\ expires\ here.}}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ Triangle\ indices\ address\ tile.vertices.\ vertex.id\ identifies\ a\ sample}}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ globally\ and\ is\ identical\ on\ both\ sides\ of\ a\ shared\ tile\ border.}}
+\DoxyCodeLine{\},\ options);}
+
+\end{DoxyCode}
+
+
+For procedural or custom storage, use the overload taking a sample-\/grid shape, {\ttfamily float sample(int x, int y)}, a sink, and options. The complete example is in {\ttfamily examples/ex\+\_\+triangulate\+\_\+tiled}.\hypertarget{md_docs_2content_2dev_2tiled__heightmap_autotoc_md126}{}\doxysection{\texorpdfstring{Coordinates and numerical contract}{Coordinates and numerical contract}}\label{md_docs_2content_2dev_2tiled__heightmap_autotoc_md126}
+Inputs have at least two samples per axis and finite normalized heights in {\ttfamily \mbox{[}-\/1,1\mbox{]}}. {\ttfamily max\+\_\+error} is nonnegative and expressed in these source-\/height units. Invalid options or samples throw {\ttfamily std\+::invalid\+\_\+argument}.
+
+Vertices retain integer source indices {\ttfamily (x,y)} and their original height {\ttfamily z}. Their sparse 64-\/bit identifier is {\ttfamily y \texorpdfstring{$\ast$}{*} width + x}. This avoids losing source locations when a large domain cannot be represented accurately using normalized float coordinates. A gatherer can map these identifiers to contiguous indices; it does not need floating-\/point coordinate matching. Triangles use local vertex indices and have the same winding as the original hmm source-\/grid triangulation.
+
+Error is checked at source-\/grid samples, allowing {\ttfamily 1e-\/6} floating-\/point roundoff. This does not establish a bound between samples or after a consumer converts coordinates, scales heights, or writes an asset format. Normalizing world-\/space heights and converting their error budget remains the caller\textquotesingle{}s responsibility.\hypertarget{md_docs_2content_2dev_2tiled__heightmap_autotoc_md127}{}\doxysection{\texorpdfstring{Shared edges and scheduling}{Shared edges and scheduling}}\label{md_docs_2content_2dev_2tiled__heightmap_autotoc_md127}
+Tiles overlap by one sample. Each edge profile is simplified using its vertical height residual, with tolerance equal to {\ttfamily max\+\_\+error}; corners are always kept. Adjacent tiles evaluate that edge in the same canonical direction, producing identical border samples and IDs. Recomputing the edge avoids retaining a global edge registry. The fixed hull is seeded before interior greedy refinement, and border pixels are excluded from the interior candidate search.
+
+A single tile calls the original hmm triangulator, preserving its full vertex and triangle sequence. Multiple tiles introduce fixed constraints, so their interior triangulation and triangle count can differ from whole-\/map meshing.
+
+{\ttfamily tile\+\_\+cells} is in {\ttfamily \mbox{[}1,4096\mbox{]}}; the upper bound protects the inherited integer geometric predicates. {\ttfamily workers} is in {\ttfamily \mbox{[}1,256\mbox{]}}. Parallel sources must support concurrent reads and return the same height on repeated reads. Sink callbacks are serialized. One worker delivers tiles in row-\/major order on the calling thread; parallel delivery order is unspecified.
+
+Source or sink exceptions stop delivery and are rethrown after all workers join. Previously delivered tiles are not rolled back. The consumer is responsible for cleaning up partial output or publishing it transactionally.\hypertarget{md_docs_2content_2dev_2tiled__heightmap_autotoc_md128}{}\doxysection{\texorpdfstring{Memory and storage}{Memory and storage}}\label{md_docs_2content_2dev_2tiled__heightmap_autotoc_md128}
+With a sink that releases each tile, mesher working memory is bounded by {\ttfamily O(workers \texorpdfstring{$\ast$}{*} tile\+\_\+cells²)}. There is no full-\/heightmap allocation, per-\/image edge registry, tile task list, or queue of completed meshes. Each worker holds only its current tile, and a slow sink applies backpressure to the workers.
+
+The Virtual\+Array overload copies intersections from its storage tiles, accounting for halos and partial boundary tiles. It pins at most one storage tile per worker and releases all pins before meshing or delivery. The source\textquotesingle{}s RAM/disk/cache policy still controls source residency. Retained sink output, full images, renderer buffers, and asset-\/writer allocations are additional memory.
+
+On Linux, enable {\ttfamily HIGHMAP\+\_\+\+ENABLE\+\_\+\+BENCHMARKS} and build {\ttfamily highmap\+\_\+tiled\+\_\+memory} to measure the mesher in fresh processes\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{build/bin/highmap\_tiled\_memory\ stream\ noise\ 257\ 257\ 128\ 0.0005\ 1}
+\DoxyCodeLine{build/bin/highmap\_tiled\_memory\ stream\ noise\ 2049\ 2049\ 128\ 0.0005\ 1}
+\DoxyCodeLine{build/bin/highmap\_tiled\_memory\ gather\ noise\ 1025\ 1025\ 128\ 0.0005\ 1}
+
+\end{DoxyCode}
+
+
+The JSON output includes peak RSS, tile/geometry counts, and order-\/independent checksums. {\ttfamily stream} immediately consumes each tile; {\ttfamily gather} retains a deduplicated mesh as a comparison. These measurements describe meshing, not complete asset export. Tests independently reconstruct every source-\/grid sample, check edge incidence and coverage, compare single-\/tile output with hmm, and exercise RAM and disk-\/backed sources and exception cleanup.\hypertarget{md_docs_2content_2dev_2tiled__heightmap_autotoc_md129}{}\doxysubsection{\texorpdfstring{Validation on Linux (GCC 16.\+2, Release)}{Validation on Linux (GCC 16.\+2, Release)}}\label{md_docs_2content_2dev_2tiled__heightmap_autotoc_md129}
+All 123 focused tests pass natively, with Address\+Sanitizer/\+Undefined\+Behavior\+Sanitizer, and with Thread\+Sanitizer. The sanitizer runs instrument the new mesher, the original hmm heightmap/triangulator, and the tests; other High\+Map and third-\/party objects remain uninstrumented. The 18 single-\/tile cases compare complete vertex and triangle sequences with the original hmm implementation.
+
+Fresh-\/process peak RSS below includes the linked High\+Map dependencies and a procedural source, with 128-\/cell tiles and error tolerance 0.\+0005. Each streaming value is the median of three runs. Geometry checksums match across repetitions, worker counts, and streaming/gathered sinks.
+
+
+\begin{DoxyTable}{5}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Source size  &\SetCell{r,bg=\tableheadbgcolor,font=\bfseries}Hill, 1 worker  &\SetCell{r,bg=\tableheadbgcolor,font=\bfseries}Hill, 4 workers  &\SetCell{r,bg=\tableheadbgcolor,font=\bfseries}Noise, 1 worker  &\SetCell{r,bg=\tableheadbgcolor,font=\bfseries}Noise, 4 workers  \\
+257²  &\SetCell{r}56.\+38 MiB  &\SetCell{r}57.\+60 MiB  &\SetCell{r}58.\+40 MiB  &\SetCell{r}65.\+53 MiB  \\
+513²  &\SetCell{r}56.\+12 MiB  &\SetCell{r}57.\+29 MiB  &\SetCell{r}58.\+39 MiB  &\SetCell{r}65.\+70 MiB  \\
+1025²  &\SetCell{r}56.\+16 MiB  &\SetCell{r}57.\+34 MiB  &\SetCell{r}58.\+33 MiB  &\SetCell{r}65.\+44 MiB  \\
+2049²  &\SetCell{r}56.\+09 MiB  &\SetCell{r}57.\+29 MiB  &\SetCell{r}58.\+47 MiB  &\SetCell{r}65.\+58 MiB  \\
+\end{DoxyTable}
+
+
+As a retained-\/output comparison, gathered noise meshes with one worker measured 65.\+86, 92.\+20, and 196.\+03 MiB at 257², 513², and 1025² respectively (one run each). These results demonstrate bounded mesher working memory over the measured sizes; they do not measure asset writers, images, or full application export. 

@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "HighMap library (C++)", "index.html", [
+    [ "LICENSE", "md_HighMap_2src_2geometry_2tiled__heightmap_2LICENSE.html", null ],
     [ "Architecture Overview", "md_docs_2content_2dev_2architecture.html", [
       [ "1. Module Hierarchy", "md_docs_2content_2dev_2architecture.html#autotoc_md2", null ],
       [ "2. Layers", "md_docs_2content_2dev_2architecture.html#autotoc_md3", [
@@ -151,40 +152,47 @@ var NAVTREE =
         [ "Runtime Shape Validation", "md_docs_2content_2dev_2tiled__communication.html#autotoc_md124", null ]
       ] ]
     ] ],
+    [ "Tiled heightmap triangulation", "md_docs_2content_2dev_2tiled__heightmap.html", [
+      [ "Coordinates and numerical contract", "md_docs_2content_2dev_2tiled__heightmap.html#autotoc_md126", null ],
+      [ "Shared edges and scheduling", "md_docs_2content_2dev_2tiled__heightmap.html#autotoc_md127", null ],
+      [ "Memory and storage", "md_docs_2content_2dev_2tiled__heightmap.html#autotoc_md128", [
+        [ "Validation on Linux (GCC 16.2, Release)", "md_docs_2content_2dev_2tiled__heightmap.html#autotoc_md129", null ]
+      ] ]
+    ] ],
     [ "Few-Layer 3D Wind Simulation (<span class=\"tt\">wind_simulation_3d</span>)", "md_docs_2content_2dev_2wind__simulation__3d.html", [
-      [ "Why 3D Instead of 2D?", "md_docs_2content_2dev_2wind__simulation__3d.html#autotoc_md126", null ],
-      [ "Model &amp; GPU Solver Overview", "md_docs_2content_2dev_2wind__simulation__3d.html#autotoc_md127", null ]
+      [ "Why 3D Instead of 2D?", "md_docs_2content_2dev_2wind__simulation__3d.html#autotoc_md131", null ],
+      [ "Model &amp; GPU Solver Overview", "md_docs_2content_2dev_2wind__simulation__3d.html#autotoc_md132", null ]
     ] ],
     [ "Core Concepts", "md_docs_2content_2getting__started_2core__concepts.html", [
-      [ "1. Elevation Representations", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md129", [
-        [ "Array", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md130", null ]
+      [ "1. Elevation Representations", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md134", [
+        [ "Array", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md135", null ]
       ] ],
-      [ "2. Bivariate Functions", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md131", null ],
-      [ "3. Geometric Primitives", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md132", null ],
-      [ "4. Talus vs. Slope", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md133", [
-        [ "Talus (Grid-Space Elevation Difference)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md134", null ],
-        [ "Slope (Metric Surface Gradient)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md135", null ],
-        [ "Relationship: talus = slope / nx", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md136", null ]
+      [ "2. Bivariate Functions", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md136", null ],
+      [ "3. Geometric Primitives", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md137", null ],
+      [ "4. Talus vs. Slope", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md138", [
+        [ "Talus (Grid-Space Elevation Difference)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md139", null ],
+        [ "Slope (Metric Surface Gradient)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md140", null ],
+        [ "Relationship: talus = slope / nx", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md141", null ]
       ] ],
-      [ "5. Scattering", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md137", null ],
-      [ "6. Spatial Coordinates: UV, BBox, and CoordFrame", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md138", [
-        [ "UV (<span class=\"tt\">[0, 1]^2</span> Normalized Domain)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md139", null ],
-        [ "BBox (<span class=\"tt\">BBox2D</span> Axis-Aligned Bounding Box)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md140", null ],
-        [ "CoordFrame (<span class=\"tt\">CoordFrame</span> Oriented Local Frame)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md141", null ]
+      [ "5. Scattering", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md142", null ],
+      [ "6. Spatial Coordinates: UV, BBox, and CoordFrame", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md143", [
+        [ "UV (<span class=\"tt\">[0, 1]^2</span> Normalized Domain)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md144", null ],
+        [ "BBox (<span class=\"tt\">BBox2D</span> Axis-Aligned Bounding Box)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md145", null ],
+        [ "CoordFrame (<span class=\"tt\">CoordFrame</span> Oriented Local Frame)", "md_docs_2content_2getting__started_2core__concepts.html#autotoc_md146", null ]
       ] ]
     ] ],
     [ "Quickstart", "md_docs_2content_2getting__started_2quickstart.html", [
-      [ "1. Example", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md143", null ],
-      [ "2. CMake Integration", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md144", null ],
-      [ "3. Basic Operations", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md145", null ],
-      [ "4. Next Steps", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md146", null ]
+      [ "1. Example", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md148", null ],
+      [ "2. CMake Integration", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md149", null ],
+      [ "3. Basic Operations", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md150", null ],
+      [ "4. Next Steps", "md_docs_2content_2getting__started_2quickstart.html#autotoc_md151", null ]
     ] ],
     [ "HighMap Documentation", "md_docs_2index.html", [
-      [ "Documentation", "md_docs_2index.html#autotoc_md148", [
-        [ "Getting Started", "md_docs_2index.html#autotoc_md149", null ],
-        [ "Developer Documentation", "md_docs_2index.html#autotoc_md150", null ]
+      [ "Documentation", "md_docs_2index.html#autotoc_md153", [
+        [ "Getting Started", "md_docs_2index.html#autotoc_md154", null ],
+        [ "Developer Documentation", "md_docs_2index.html#autotoc_md155", null ]
       ] ],
-      [ "Installation", "md_docs_2index.html#autotoc_md151", null ]
+      [ "Installation", "md_docs_2index.html#autotoc_md156", null ]
     ] ],
     [ "Optional Tracy CPU profiling", "md_docs_2profiling.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
@@ -235,25 +243,26 @@ var NAVTREEINDEX =
 "classhmap_1_1ScatterField.html#a2c5b4cc3f66be3ac58dbbb4d0fc9ffdd",
 "classhmap_1_1TerrainTriMesh.html#a3da697b9cfb9dc0c8b6ff8f5759021c4",
 "classhmap_1_1VirtualTexture.html#a1eb1b7178328060b7d3095f8edebce7e",
-"dir_54d64179416f8528bc5b7858e675b945.html",
-"globals_func_e.html",
-"morphology_8hpp.html",
-"namespacehmap.html#a2ff2761f87976a24c39df7b6509576f1a12dec4e1f7ec620651b2b95c440ffac0",
-"namespacehmap.html#a5944fc905be512784a9caceb527703d4",
-"namespacehmap.html#a98feadac2cf9a77dbaa715d5aee4803f",
-"namespacehmap.html#ac70fe3cbb32e0340d5dd3e15cdcf9369a233f5593cf083495332bafd2607d154d",
-"namespacehmap.html#af80bcff234bf1482cf26896b9d21d270",
-"namespacehmap_1_1gpu.html#ab0737b29664736928a86f0755493895fa919b512837145887c412526966767a9f",
-"path__length__to__sink_8cpp.html",
-"structhmap_1_1Biome.html#a32b6f18f3440bf76442cc5280efc2954",
-"structhmap_1_1ImageWriterConfig.html#aa40e252246ea357b6cc3c6f795651856",
-"structhmap_1_1Recorder.html#ac5bd6628a256636229047bbc12ced680",
-"structhmap_1_1TerrainTriMesh_1_1Edge.html#a05d85dd3a216e3de27fee89c72d3650a",
-"structhmap_1_1VirtualArray.html#af98faefefaaeb9ffc84bcc5997fbae8e",
-"test__cloud_8cpp.html#a32b6a086db4cf0e6569402e0bd273c99",
-"test__forest__seeding_8cpp.html#a66b0a754ab600b86b438aef47bb7c48b",
-"test__path__scale_8cpp.html#a549b5d45dea737af3f8cd059ddd6677a",
-"test__skeleton_8cpp.html#adcd728feb3bc4b7777534da3df98c75e"
+"dir_08d5af6327a33e9b63a01acc871a7ce5.html",
+"functions_vars_o.html",
+"md_docs_2content_2dev_2tiled__communication.html#autotoc_md122",
+"namespacehmap.html#a2ac3034879fe68a7cc67d2d452a60c1a",
+"namespacehmap.html#a518f05118e1b9704160a7c3276a2f483",
+"namespacehmap.html#a8c20cd6c2b1cd1ec20ffb2ce86ed0ecb",
+"namespacehmap.html#ac1ef851b5f9d1bfbf93b5d391af85cde",
+"namespacehmap.html#ae9fdad0f3b47dbb21de79fb0d4ab46d5",
+"namespacehmap_1_1gpu.html#a85ef1a82313495abe5fbd891f0aabafb",
+"namespacemembers_l.html",
+"structhmap_1_1BBox2D.html#a6dd17e2fe5d53c1fd281b0d8c5dcb222",
+"structhmap_1_1ForestSeedingOptions.html#ab808daf58fd66d7c297ba65efd2f84d6",
+"structhmap_1_1PoiGenerationOptions.html",
+"structhmap_1_1SpeciesLookup.html#a53a65231e6afe2a5714426ba3d1339bf",
+"structhmap_1_1VirtualArray.html#a037ca97b101483eeb9628bf7662ee7ee",
+"test__biome__lut_8cpp.html#ab00fa6346430d024bb893a711d6aebca",
+"test__flatten__around__points__terrain__aware_8cpp.html",
+"test__math_8cpp.html#a6ab76b3a1a9b99079b43e1239195cc9d",
+"test__rocks_8cpp.html#a6cc2a4abab66b43f5810a43c08ee3e2e",
+"thermal__erosion_8hpp.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -22,6 +22,6 @@ var searchData=
   ['formulation_20and_20kinematics_19',['2. Theoretical Formulation and Kinematics',['../md_docs_2content_2dev_2hydraulic__mise.html#autotoc_md23',1,'']]],
   ['foundational_20math_20',['Foundational Math',['../md_docs_2content_2dev_2architecture.html#autotoc_md4',1,'']]],
   ['foundations_21',['1. Physical Foundations',['../md_docs_2content_2dev_2thermal__erosion.html#autotoc_md95',1,'']]],
-  ['frame_22',['CoordFrame (&lt;span class=&quot;tt&quot;&gt;CoordFrame&lt;/span&gt; Oriented Local Frame)',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md141',1,'']]],
-  ['functions_23',['Functions',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md131',1,'2. Bivariate Functions'],['../md_docs_2content_2dev_2architecture.html#autotoc_md12',1,'Stateless Processing Functions']]]
+  ['frame_22',['CoordFrame (&lt;span class=&quot;tt&quot;&gt;CoordFrame&lt;/span&gt; Oriented Local Frame)',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md146',1,'']]],
+  ['functions_23',['Functions',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md136',1,'2. Bivariate Functions'],['../md_docs_2content_2dev_2architecture.html#autotoc_md12',1,'Stateless Processing Functions']]]
 ];

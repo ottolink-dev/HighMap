@@ -98,9 +98,9 @@ $(function(){initNavTree('md_docs_2content_2dev_2wind__simulation__3d.html','','
   <div class="headertitle"><div class="title">Few-Layer 3D Wind Simulation (<span class="tt">wind_simulation_3d</span>) </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md125"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md130"></a></p>
 <p>HighMap's diagnostic wind model (<span class="tt"><a class="el" href="namespacehmap_1_1gpu.html#aacc269472f6d255aada3b5ab608949b9" title="Simulate a fast, few-layer 3D terrain-following wind field on GPU.">hmap::gpu::wind_simulation_3d</a></span>, declared in <span class="tt"><a class="el" href="wind_8hpp.html" title="GPU few-layer 3D terrain-aware diagnostic wind simulation.">highmap/climate/wind.hpp</a></span>) computes a terrain-aware surface wind field $(u, v)$ and vertical uplift $w$ on GPU using a <b>thin 3D</b> ($N_z = 4\text{&ndash;}8$ vertical layers) mass-consistent solver.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
 Why 3D Instead of 2D?</h1>
 <p>A pure 2D depth-integrated Poisson model ($\nabla_{xy} \cdot (H \mathbf{u}) = 0$) was prototyped and removed because of fundamental physical limitations:</p>
 <ol type="1">
@@ -108,7 +108,7 @@ Why 3D Instead of 2D?</h1>
 <li><b>No true vertical motion ($w$):</b> 2D flow cannot push air upward into upper layers, so it misses real orographic uplift ($w &gt; 0$ on windward slopes, $w &lt; 0$ on leeward slopes) needed for downstream climate effects such as orographic precipitation.</li>
 <li><b>3D solves both naturally:</b> With just a few vertical layers, an atmospheric stability parameter $\alpha$ (<span class="tt">stability</span>) and dividing-streamline <span class="tt">blocking</span> smoothly trade off <b>lateral splitting around peaks</b> (low $\alpha$, high <span class="tt">blocking</span>) against <b>ridge crossing and vertical uplift</b> (high $\alpha$).</li>
 </ol>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
 Model &amp; GPU Solver Overview</h1>
 <ul>
 <li><b>Grid &amp; Initial Profile:</b> $N_z$ stretched terrain-following layers ($N_z \in [2, 16]$, default <span class="tt">6</span>) with a logarithmic-like vertical wind profile $\mathbf{u}_0(k)$, attenuated in lower layers by <span class="tt">p_roughness</span> and dividing-streamline <span class="tt">blocking</span>.</li>

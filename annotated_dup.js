@@ -11,6 +11,12 @@ var annotated_dup =
       [ "log", "namespacehmap_1_1log.html", [
         [ "format_string_with_loc", "structhmap_1_1log_1_1format__string__with__loc.html", "structhmap_1_1log_1_1format__string__with__loc" ]
       ] ],
+      [ "detail", "namespacehmap_1_1detail.html", [
+        [ "tiled", "namespacehmap_1_1detail_1_1tiled.html", [
+          [ "Heightmap", "classhmap_1_1detail_1_1tiled_1_1Heightmap.html", "classhmap_1_1detail_1_1tiled_1_1Heightmap" ],
+          [ "Triangulator", "classhmap_1_1detail_1_1tiled_1_1Triangulator.html", "classhmap_1_1detail_1_1tiled_1_1Triangulator" ]
+        ] ]
+      ] ],
       [ "IVec2Hash", "structhmap_1_1IVec2Hash.html", "structhmap_1_1IVec2Hash" ],
       [ "IVec2Eq", "structhmap_1_1IVec2Eq.html", "structhmap_1_1IVec2Eq" ],
       [ "IVec4Hash", "structhmap_1_1IVec4Hash.html", "structhmap_1_1IVec4Hash" ],
@@ -84,6 +90,9 @@ var annotated_dup =
       [ "KDTree", "classhmap_1_1KDTree.html", "classhmap_1_1KDTree" ],
       [ "Path", "classhmap_1_1Path.html", "classhmap_1_1Path" ],
       [ "Point", "classhmap_1_1Point.html", "classhmap_1_1Point" ],
+      [ "TiledMeshOptions", "structhmap_1_1TiledMeshOptions.html", "structhmap_1_1TiledMeshOptions" ],
+      [ "TiledMeshVertex", "structhmap_1_1TiledMeshVertex.html", "structhmap_1_1TiledMeshVertex" ],
+      [ "HeightmapTileMesh", "structhmap_1_1HeightmapTileMesh.html", "structhmap_1_1HeightmapTileMesh" ],
       [ "FlowGraph", "structhmap_1_1FlowGraph.html", "structhmap_1_1FlowGraph" ],
       [ "SnowpackParams", "structhmap_1_1SnowpackParams.html", "structhmap_1_1SnowpackParams" ],
       [ "AssertResults", "structhmap_1_1AssertResults.html", "structhmap_1_1AssertResults" ],

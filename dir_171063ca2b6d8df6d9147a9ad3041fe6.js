@@ -95,6 +95,7 @@ var dir_171063ca2b6d8df6d9147a9ad3041fe6 =
     [ "test_terrain_super_resolution.cpp", "test__terrain__super__resolution_8cpp.html", "test__terrain__super__resolution_8cpp" ],
     [ "test_terrain_tri_mesh.cpp", "test__terrain__tri__mesh_8cpp.html", "test__terrain__tri__mesh_8cpp" ],
     [ "test_texture.cpp", "test__texture_8cpp.html", "test__texture_8cpp" ],
+    [ "test_tiled_heightmap.cpp", "test__tiled__heightmap_8cpp.html", null ],
     [ "test_tiled_monolithic.cpp", "test__tiled__monolithic_8cpp.html", "test__tiled__monolithic_8cpp" ],
     [ "test_trench.cpp", "test__trench_8cpp.html", "test__trench_8cpp" ],
     [ "test_validation.cpp", "test__validation_8cpp.html", "test__validation_8cpp" ],

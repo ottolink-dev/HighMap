@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="tiled__heightmap_8md" kind="file" language="Markdown">
+    <compoundname>tiled_heightmap.md</compoundname>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline><highlight class="normal">#<sp/>Tiled<sp/>heightmap<sp/>triangulation</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">`hmap::triangulate_tiled`<sp/>produces<sp/>an<sp/>error-driven<sp/>triangle<sp/>mesh<sp/>one<sp/>tile<sp/>at<sp/>a</highlight></codeline>
+<codeline><highlight class="normal">time.<sp/>It<sp/>accepts<sp/>an<sp/>`Array`,<sp/>a<sp/>`VirtualArray`,<sp/>or<sp/>a<sp/>deterministic<sp/>height-sampling</highlight></codeline>
+<codeline><highlight class="normal">callback.<sp/>Include<sp/>`highmap/geometry/tiled_heightmap.hpp`<sp/>or<sp/>`highmap.hpp`.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">```cpp</highlight></codeline>
+<codeline><highlight class="normal">hmap::TiledMeshOptions<sp/>options;</highlight></codeline>
+<codeline><highlight class="normal">options.tile_cells<sp/>=<sp/>128;</highlight></codeline>
+<codeline><highlight class="normal">options.max_error<sp/>=<sp/>0.0005f;</highlight></codeline>
+<codeline><highlight class="normal">options.workers<sp/>=<sp/>4;</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">hmap::triangulate_tiled(source,<sp/>[&amp;](const<sp/>hmap::HeightmapTileMesh<sp/>&amp;tile)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>//<sp/>Consume<sp/>or<sp/>write<sp/>this<sp/>tile<sp/>before<sp/>returning.<sp/>The<sp/>reference<sp/>expires<sp/>here.</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>//<sp/>Triangle<sp/>indices<sp/>address<sp/>tile.vertices.<sp/>vertex.id<sp/>identifies<sp/>a<sp/>sample</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>//<sp/>globally<sp/>and<sp/>is<sp/>identical<sp/>on<sp/>both<sp/>sides<sp/>of<sp/>a<sp/>shared<sp/>tile<sp/>border.</highlight></codeline>
+<codeline><highlight class="normal">},<sp/>options);</highlight></codeline>
+<codeline><highlight class="normal">```</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">For<sp/>procedural<sp/>or<sp/>custom<sp/>storage,<sp/>use<sp/>the<sp/>overload<sp/>taking<sp/>a<sp/>sample-grid<sp/>shape,</highlight></codeline>
+<codeline><highlight class="normal">`float<sp/>sample(int<sp/>x,<sp/>int<sp/>y)`,<sp/>a<sp/>sink,<sp/>and<sp/>options.<sp/>The<sp/>complete<sp/>example<sp/>is<sp/>in</highlight></codeline>
+<codeline><highlight class="normal">`examples/ex_triangulate_tiled`.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">##<sp/>Coordinates<sp/>and<sp/>numerical<sp/>contract</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">Inputs<sp/>have<sp/>at<sp/>least<sp/>two<sp/>samples<sp/>per<sp/>axis<sp/>and<sp/>finite<sp/>normalized<sp/>heights<sp/>in</highlight></codeline>
+<codeline><highlight class="normal">`[-1,1]`.<sp/>`max_error`<sp/>is<sp/>nonnegative<sp/>and<sp/>expressed<sp/>in<sp/>these<sp/>source-height<sp/>units.</highlight></codeline>
+<codeline><highlight class="normal">Invalid<sp/>options<sp/>or<sp/>samples<sp/>throw<sp/>`std::invalid_argument`.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">Vertices<sp/>retain<sp/>integer<sp/>source<sp/>indices<sp/>`(x,y)`<sp/>and<sp/>their<sp/>original<sp/>height<sp/>`z`.</highlight></codeline>
+<codeline><highlight class="normal">Their<sp/>sparse<sp/>64-bit<sp/>identifier<sp/>is<sp/>`y<sp/>*<sp/>width<sp/>+<sp/>x`.<sp/>This<sp/>avoids<sp/>losing<sp/>source</highlight></codeline>
+<codeline><highlight class="normal">locations<sp/>when<sp/>a<sp/>large<sp/>domain<sp/>cannot<sp/>be<sp/>represented<sp/>accurately<sp/>using<sp/>normalized</highlight></codeline>
+<codeline><highlight class="normal">float<sp/>coordinates.<sp/>A<sp/>gatherer<sp/>can<sp/>map<sp/>these<sp/>identifiers<sp/>to<sp/>contiguous<sp/>indices;</highlight></codeline>
+<codeline><highlight class="normal">it<sp/>does<sp/>not<sp/>need<sp/>floating-point<sp/>coordinate<sp/>matching.<sp/>Triangles<sp/>use<sp/>local<sp/>vertex</highlight></codeline>
+<codeline><highlight class="normal">indices<sp/>and<sp/>have<sp/>the<sp/>same<sp/>winding<sp/>as<sp/>the<sp/>original<sp/>hmm<sp/>source-grid<sp/>triangulation.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">Error<sp/>is<sp/>checked<sp/>at<sp/>source-grid<sp/>samples,<sp/>allowing<sp/>`1e-6`<sp/>floating-point<sp/>roundoff.</highlight></codeline>
+<codeline><highlight class="normal">This<sp/>does<sp/>not<sp/>establish<sp/>a<sp/>bound<sp/>between<sp/>samples<sp/>or<sp/>after<sp/>a<sp/>consumer<sp/>converts</highlight></codeline>
+<codeline><highlight class="normal">coordinates,<sp/>scales<sp/>heights,<sp/>or<sp/>writes<sp/>an<sp/>asset<sp/>format.<sp/>Normalizing<sp/>world-space</highlight></codeline>
+<codeline><highlight class="normal">heights<sp/>and<sp/>converting<sp/>their<sp/>error<sp/>budget<sp/>remains<sp/>the<sp/>caller&apos;s<sp/>responsibility.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">##<sp/>Shared<sp/>edges<sp/>and<sp/>scheduling</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">Tiles<sp/>overlap<sp/>by<sp/>one<sp/>sample.<sp/>Each<sp/>edge<sp/>profile<sp/>is<sp/>simplified<sp/>using<sp/>its<sp/>vertical</highlight></codeline>
+<codeline><highlight class="normal">height<sp/>residual,<sp/>with<sp/>tolerance<sp/>equal<sp/>to<sp/>`max_error`;<sp/>corners<sp/>are<sp/>always<sp/>kept.</highlight></codeline>
+<codeline><highlight class="normal">Adjacent<sp/>tiles<sp/>evaluate<sp/>that<sp/>edge<sp/>in<sp/>the<sp/>same<sp/>canonical<sp/>direction,<sp/>producing</highlight></codeline>
+<codeline><highlight class="normal">identical<sp/>border<sp/>samples<sp/>and<sp/>IDs.<sp/>Recomputing<sp/>the<sp/>edge<sp/>avoids<sp/>retaining<sp/>a<sp/>global</highlight></codeline>
+<codeline><highlight class="normal">edge<sp/>registry.<sp/>The<sp/>fixed<sp/>hull<sp/>is<sp/>seeded<sp/>before<sp/>interior<sp/>greedy<sp/>refinement,<sp/>and</highlight></codeline>
+<codeline><highlight class="normal">border<sp/>pixels<sp/>are<sp/>excluded<sp/>from<sp/>the<sp/>interior<sp/>candidate<sp/>search.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">A<sp/>single<sp/>tile<sp/>calls<sp/>the<sp/>original<sp/>hmm<sp/>triangulator,<sp/>preserving<sp/>its<sp/>full<sp/>vertex</highlight></codeline>
+<codeline><highlight class="normal">and<sp/>triangle<sp/>sequence.<sp/>Multiple<sp/>tiles<sp/>introduce<sp/>fixed<sp/>constraints,<sp/>so<sp/>their</highlight></codeline>
+<codeline><highlight class="normal">interior<sp/>triangulation<sp/>and<sp/>triangle<sp/>count<sp/>can<sp/>differ<sp/>from<sp/>whole-map<sp/>meshing.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">`tile_cells`<sp/>is<sp/>in<sp/>`[1,4096]`;<sp/>the<sp/>upper<sp/>bound<sp/>protects<sp/>the<sp/>inherited<sp/>integer</highlight></codeline>
+<codeline><highlight class="normal">geometric<sp/>predicates.<sp/>`workers`<sp/>is<sp/>in<sp/>`[1,256]`.<sp/>Parallel<sp/>sources<sp/>must<sp/>support</highlight></codeline>
+<codeline><highlight class="normal">concurrent<sp/>reads<sp/>and<sp/>return<sp/>the<sp/>same<sp/>height<sp/>on<sp/>repeated<sp/>reads.<sp/>Sink<sp/>callbacks</highlight></codeline>
+<codeline><highlight class="normal">are<sp/>serialized.<sp/>One<sp/>worker<sp/>delivers<sp/>tiles<sp/>in<sp/>row-major<sp/>order<sp/>on<sp/>the<sp/>calling</highlight></codeline>
+<codeline><highlight class="normal">thread;<sp/>parallel<sp/>delivery<sp/>order<sp/>is<sp/>unspecified.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">Source<sp/>or<sp/>sink<sp/>exceptions<sp/>stop<sp/>delivery<sp/>and<sp/>are<sp/>rethrown<sp/>after<sp/>all<sp/>workers<sp/>join.</highlight></codeline>
+<codeline><highlight class="normal">Previously<sp/>delivered<sp/>tiles<sp/>are<sp/>not<sp/>rolled<sp/>back.<sp/>The<sp/>consumer<sp/>is<sp/>responsible<sp/>for</highlight></codeline>
+<codeline><highlight class="normal">cleaning<sp/>up<sp/>partial<sp/>output<sp/>or<sp/>publishing<sp/>it<sp/>transactionally.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">##<sp/>Memory<sp/>and<sp/>storage</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">With<sp/>a<sp/>sink<sp/>that<sp/>releases<sp/>each<sp/>tile,<sp/>mesher<sp/>working<sp/>memory<sp/>is<sp/>bounded<sp/>by</highlight></codeline>
+<codeline><highlight class="normal">`O(workers<sp/>*<sp/>tile_cells²)`.<sp/>There<sp/>is<sp/>no<sp/>full-heightmap<sp/>allocation,<sp/>per-image<sp/>edge</highlight></codeline>
+<codeline><highlight class="normal">registry,<sp/>tile<sp/>task<sp/>list,<sp/>or<sp/>queue<sp/>of<sp/>completed<sp/>meshes.<sp/>Each<sp/>worker<sp/>holds<sp/>only</highlight></codeline>
+<codeline><highlight class="normal">its<sp/>current<sp/>tile,<sp/>and<sp/>a<sp/>slow<sp/>sink<sp/>applies<sp/>backpressure<sp/>to<sp/>the<sp/>workers.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">The<sp/>VirtualArray<sp/>overload<sp/>copies<sp/>intersections<sp/>from<sp/>its<sp/>storage<sp/>tiles,<sp/>accounting</highlight></codeline>
+<codeline><highlight class="normal">for<sp/>halos<sp/>and<sp/>partial<sp/>boundary<sp/>tiles.<sp/>It<sp/>pins<sp/>at<sp/>most<sp/>one<sp/>storage<sp/>tile<sp/>per<sp/>worker</highlight></codeline>
+<codeline><highlight class="normal">and<sp/>releases<sp/>all<sp/>pins<sp/>before<sp/>meshing<sp/>or<sp/>delivery.<sp/>The<sp/>source&apos;s<sp/>RAM/disk/cache</highlight></codeline>
+<codeline><highlight class="normal">policy<sp/>still<sp/>controls<sp/>source<sp/>residency.<sp/>Retained<sp/>sink<sp/>output,<sp/>full<sp/>images,</highlight></codeline>
+<codeline><highlight class="normal">renderer<sp/>buffers,<sp/>and<sp/>asset-writer<sp/>allocations<sp/>are<sp/>additional<sp/>memory.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">On<sp/>Linux,<sp/>enable<sp/>`HIGHMAP_ENABLE_BENCHMARKS`<sp/>and<sp/>build<sp/>`highmap_tiled_memory`<sp/>to</highlight></codeline>
+<codeline><highlight class="normal">measure<sp/>the<sp/>mesher<sp/>in<sp/>fresh<sp/>processes:</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">```sh</highlight></codeline>
+<codeline><highlight class="normal">build/bin/highmap_tiled_memory<sp/>stream<sp/>noise<sp/>257<sp/>257<sp/>128<sp/>0.0005<sp/>1</highlight></codeline>
+<codeline><highlight class="normal">build/bin/highmap_tiled_memory<sp/>stream<sp/>noise<sp/>2049<sp/>2049<sp/>128<sp/>0.0005<sp/>1</highlight></codeline>
+<codeline><highlight class="normal">build/bin/highmap_tiled_memory<sp/>gather<sp/>noise<sp/>1025<sp/>1025<sp/>128<sp/>0.0005<sp/>1</highlight></codeline>
+<codeline><highlight class="normal">```</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">The<sp/>JSON<sp/>output<sp/>includes<sp/>peak<sp/>RSS,<sp/>tile/geometry<sp/>counts,<sp/>and<sp/>order-independent</highlight></codeline>
+<codeline><highlight class="normal">checksums.<sp/>`stream`<sp/>immediately<sp/>consumes<sp/>each<sp/>tile;<sp/>`gather`<sp/>retains<sp/>a<sp/>deduplicated</highlight></codeline>
+<codeline><highlight class="normal">mesh<sp/>as<sp/>a<sp/>comparison.<sp/>These<sp/>measurements<sp/>describe<sp/>meshing,<sp/>not<sp/>complete<sp/>asset</highlight></codeline>
+<codeline><highlight class="normal">export.<sp/>Tests<sp/>independently<sp/>reconstruct<sp/>every<sp/>source-grid<sp/>sample,<sp/>check<sp/>edge</highlight></codeline>
+<codeline><highlight class="normal">incidence<sp/>and<sp/>coverage,<sp/>compare<sp/>single-tile<sp/>output<sp/>with<sp/>hmm,<sp/>and<sp/>exercise<sp/>RAM<sp/>and</highlight></codeline>
+<codeline><highlight class="normal">disk-backed<sp/>sources<sp/>and<sp/>exception<sp/>cleanup.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">###<sp/>Validation<sp/>on<sp/>Linux<sp/>(GCC<sp/>16.2,<sp/>Release)</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">All<sp/>123<sp/>focused<sp/>tests<sp/>pass<sp/>natively,<sp/>with<sp/>AddressSanitizer/UndefinedBehaviorSanitizer,</highlight></codeline>
+<codeline><highlight class="normal">and<sp/>with<sp/>ThreadSanitizer.<sp/>The<sp/>sanitizer<sp/>runs<sp/>instrument<sp/>the<sp/>new<sp/>mesher,<sp/>the</highlight></codeline>
+<codeline><highlight class="normal">original<sp/>hmm<sp/>heightmap/triangulator,<sp/>and<sp/>the<sp/>tests;<sp/>other<sp/>HighMap<sp/>and<sp/>third-party</highlight></codeline>
+<codeline><highlight class="normal">objects<sp/>remain<sp/>uninstrumented.<sp/>The<sp/>18<sp/>single-tile<sp/>cases<sp/>compare<sp/>complete<sp/>vertex</highlight></codeline>
+<codeline><highlight class="normal">and<sp/>triangle<sp/>sequences<sp/>with<sp/>the<sp/>original<sp/>hmm<sp/>implementation.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">Fresh-process<sp/>peak<sp/>RSS<sp/>below<sp/>includes<sp/>the<sp/>linked<sp/>HighMap<sp/>dependencies<sp/>and<sp/>a</highlight></codeline>
+<codeline><highlight class="normal">procedural<sp/>source,<sp/>with<sp/>128-cell<sp/>tiles<sp/>and<sp/>error<sp/>tolerance<sp/>0.0005.<sp/>Each<sp/>streaming</highlight></codeline>
+<codeline><highlight class="normal">value<sp/>is<sp/>the<sp/>median<sp/>of<sp/>three<sp/>runs.<sp/>Geometry<sp/>checksums<sp/>match<sp/>across<sp/>repetitions,</highlight></codeline>
+<codeline><highlight class="normal">worker<sp/>counts,<sp/>and<sp/>streaming/gathered<sp/>sinks.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">|<sp/>Source<sp/>size<sp/>|<sp/>Hill,<sp/>1<sp/>worker<sp/>|<sp/>Hill,<sp/>4<sp/>workers<sp/>|<sp/>Noise,<sp/>1<sp/>worker<sp/>|<sp/>Noise,<sp/>4<sp/>workers<sp/>|</highlight></codeline>
+<codeline><highlight class="normal">|<sp/>---<sp/>|<sp/>---:<sp/>|<sp/>---:<sp/>|<sp/>---:<sp/>|<sp/>---:<sp/>|</highlight></codeline>
+<codeline><highlight class="normal">|<sp/>257²<sp/>|<sp/>56.38<sp/>MiB<sp/>|<sp/>57.60<sp/>MiB<sp/>|<sp/>58.40<sp/>MiB<sp/>|<sp/>65.53<sp/>MiB<sp/>|</highlight></codeline>
+<codeline><highlight class="normal">|<sp/>513²<sp/>|<sp/>56.12<sp/>MiB<sp/>|<sp/>57.29<sp/>MiB<sp/>|<sp/>58.39<sp/>MiB<sp/>|<sp/>65.70<sp/>MiB<sp/>|</highlight></codeline>
+<codeline><highlight class="normal">|<sp/>1025²<sp/>|<sp/>56.16<sp/>MiB<sp/>|<sp/>57.34<sp/>MiB<sp/>|<sp/>58.33<sp/>MiB<sp/>|<sp/>65.44<sp/>MiB<sp/>|</highlight></codeline>
+<codeline><highlight class="normal">|<sp/>2049²<sp/>|<sp/>56.09<sp/>MiB<sp/>|<sp/>57.29<sp/>MiB<sp/>|<sp/>58.47<sp/>MiB<sp/>|<sp/>65.58<sp/>MiB<sp/>|</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">As<sp/>a<sp/>retained-output<sp/>comparison,<sp/>gathered<sp/>noise<sp/>meshes<sp/>with<sp/>one<sp/>worker<sp/>measured</highlight></codeline>
+<codeline><highlight class="normal">65.86,<sp/>92.20,<sp/>and<sp/>196.03<sp/>MiB<sp/>at<sp/>257²,<sp/>513²,<sp/>and<sp/>1025²<sp/>respectively<sp/>(one<sp/>run<sp/>each).</highlight></codeline>
+<codeline><highlight class="normal">These<sp/>results<sp/>demonstrate<sp/>bounded<sp/>mesher<sp/>working<sp/>memory<sp/>over<sp/>the<sp/>measured<sp/>sizes;</highlight></codeline>
+<codeline><highlight class="normal">they<sp/>do<sp/>not<sp/>measure<sp/>asset<sp/>writers,<sp/>images,<sp/>or<sp/>full<sp/>application<sp/>export.</highlight></codeline>
+    </programlisting>
+    <location file="docs/content/dev/tiled_heightmap.md"/>
+  </compounddef>
+</doxygen>

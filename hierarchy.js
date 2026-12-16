@@ -42,7 +42,9 @@ var hierarchy =
     [ "hmap::log::format_string_with_loc&lt; Args &gt;", "structhmap_1_1log_1_1format__string__with__loc.html", null ],
     [ "hmap::GaussianPulseFunction", "classhmap_1_1GaussianPulseFunction.html", null ],
     [ "hmap::GaussianPush", "structhmap_1_1GaussianPush.html", null ],
+    [ "hmap::detail::tiled::Heightmap", "classhmap_1_1detail_1_1tiled_1_1Heightmap.html", null ],
     [ "hmap::HeightmapMesh", "structhmap_1_1HeightmapMesh.html", null ],
+    [ "hmap::HeightmapTileMesh", "structhmap_1_1HeightmapTileMesh.html", null ],
     [ "hmap::ICommunicator", "classhmap_1_1ICommunicator.html", [
       [ "hmap::SequentialTileComm", "classhmap_1_1SequentialTileComm.html", null ],
       [ "hmap::SequentialTileComm::TileProxyComm", "classhmap_1_1SequentialTileComm_1_1TileProxyComm.html", null ],
@@ -143,6 +145,8 @@ var hierarchy =
     [ "hmap::Texture", "classhmap_1_1Texture.html", null ],
     [ "hmap::ThreadedCollectiveState", "classhmap_1_1ThreadedCollectiveState.html", null ],
     [ "TileAccess", "structTileAccess.html", null ],
+    [ "hmap::TiledMeshOptions", "structhmap_1_1TiledMeshOptions.html", null ],
+    [ "hmap::TiledMeshVertex", "structhmap_1_1TiledMeshVertex.html", null ],
     [ "hmap::TileKey", "structhmap_1_1TileKey.html", null ],
     [ "hmap::TileKeyHash", "structhmap_1_1TileKeyHash.html", null ],
     [ "hmap::TileStorage", "classhmap_1_1TileStorage.html", [
@@ -151,6 +155,7 @@ var hierarchy =
     ] ],
     [ "hmap::Timer", "classhmap_1_1Timer.html", null ],
     [ "hmap::TerrainTriMesh::Triangle", "structhmap_1_1TerrainTriMesh_1_1Triangle.html", null ],
+    [ "hmap::detail::tiled::Triangulator", "classhmap_1_1detail_1_1tiled_1_1Triangulator.html", null ],
     [ "hmap::UvRect", "structhmap_1_1UvRect.html", null ],
     [ "hmap::UvTile", "structhmap_1_1UvTile.html", null ],
     [ "hmap::VirtualArray", "structhmap_1_1VirtualArray.html", null ],

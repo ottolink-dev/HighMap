@@ -1,0 +1,52 @@
+\doxysection{heightmap.\+hpp}
+\hypertarget{heightmap_8hpp_source}{}\label{heightmap_8hpp_source}\index{HighMap/src/geometry/tiled\_heightmap/heightmap.hpp@{HighMap/src/geometry/tiled\_heightmap/heightmap.hpp}}
+\mbox{\hyperlink{heightmap_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Derived\ from\ fogleman/hmm\ (MIT).\ See\ LICENSE.md\ and\ PROVENANCE.txt.}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <glm/glm.hpp>}}
+\DoxyCodeLine{00007\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap_1_1detail_1_1tiled}{hmap::detail::tiled}}}
+\DoxyCodeLine{00008\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Heightmap_a7bbc9d3eba6a822c7e99f3343184f0aa}{Heightmap}}}
+\DoxyCodeLine{00010\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00012\ \ \ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Heightmap_a7bbc9d3eba6a822c7e99f3343184f0aa}{Heightmap}}(\textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ height,\ \textcolor{keyword}{const}\ std::vector<float>\ \&data)}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ :\ m\_Width(width),\ m\_Height(height),\ m\_Data(data)}
+\DoxyCodeLine{00014\ \ \ \{}
+\DoxyCodeLine{00015\ \ \ \}}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Heightmap_a3353bf514bb030be16952cafd24caec6}{Width}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00017\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordflow}{return}\ m\_Width;}
+\DoxyCodeLine{00019\ \ \ \}}
+\DoxyCodeLine{00020\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Heightmap_a765b4f79c8b6cdc176a3d672ddab0402}{Height}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00021\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordflow}{return}\ m\_Height;}
+\DoxyCodeLine{00023\ \ \ \}}
+\DoxyCodeLine{00024\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Heightmap_aa1ea1a3c18c4cb1d7c1d2afb1e60853c}{At}}(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00025\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordflow}{return}\ m\_Data[y\ *\ m\_Width\ +\ x];}
+\DoxyCodeLine{00027\ \ \ \}}
+\DoxyCodeLine{00028\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Heightmap_aaa5299cb41d2208575e38b0aeee6d2e4}{At}}(glm::ivec2\ p)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00029\ \textcolor{keyword}{\ \ }\{}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Heightmap_aa1ea1a3c18c4cb1d7c1d2afb1e60853c}{At}}(p.x,\ p.y);}
+\DoxyCodeLine{00031\ \ \ \}}
+\DoxyCodeLine{00032\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Heightmap_a2751c0dc0dd1c96568e76b307c7e2266}{ExcludeBoundary}}(\textcolor{keywordtype}{bool}\ value)}
+\DoxyCodeLine{00033\ \ \ \{}
+\DoxyCodeLine{00034\ \ \ \ \ m\_ExcludeBoundary\ =\ value;}
+\DoxyCodeLine{00035\ \ \ \}}
+\DoxyCodeLine{00036\ \ \ std::pair<glm::ivec2,\ float>\ \mbox{\hyperlink{classhmap_1_1detail_1_1tiled_1_1Heightmap_a5580dc4f12e290c331e5685536af6c98}{FindCandidate}}(glm::ivec2,}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ glm::ivec2,}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ glm::ivec2)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_Width,\ m\_Height;}
+\DoxyCodeLine{00042\ \ \ std::vector<float>\ m\_Data;}
+\DoxyCodeLine{00043\ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_ExcludeBoundary\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00044\ \};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \}\ \textcolor{comment}{//\ namespace\ hmap::detail::tiled}}
+
+\end{DoxyCode}

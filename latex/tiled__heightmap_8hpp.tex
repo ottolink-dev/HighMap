@@ -1,0 +1,32 @@
+\doxysection{High\+Map/include/highmap/geometry/tiled\+\_\+heightmap.hpp File Reference}
+\hypertarget{tiled__heightmap_8hpp}{}\label{tiled__heightmap_8hpp}\index{HighMap/include/highmap/geometry/tiled\_heightmap.hpp@{HighMap/include/highmap/geometry/tiled\_heightmap.hpp}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structhmap_1_1TiledMeshOptions}{hmap\+::\+Tiled\+Mesh\+Options}}
+\begin{DoxyCompactList}\small\item\em Controls error-\/driven triangulation of overlapping heightmap tiles. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1TiledMeshVertex}{hmap\+::\+Tiled\+Mesh\+Vertex}}
+\begin{DoxyCompactList}\small\item\em A source-\/grid vertex with a stable, sparse global sample identifier. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1HeightmapTileMesh}{hmap\+::\+Heightmap\+Tile\+Mesh}}
+\begin{DoxyCompactList}\small\item\em One tile of a heightmap triangulation. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacehmap}{hmap}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+using \mbox{\hyperlink{namespacehmap_afb59f482ed2b7dff5bda4580647e6c04}{hmap\+::\+Heightmap\+Sample}} = std\+::function$<$float(int, int)$>$
+\item 
+using \mbox{\hyperlink{namespacehmap_a5aac2c7308322b96056081f17e9e9978}{hmap\+::\+Heightmap\+Tile\+Sink}} = std\+::function$<$void(const \mbox{\hyperlink{structhmap_1_1HeightmapTileMesh}{Heightmap\+Tile\+Mesh}} \&)$>$
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{namespacehmap_a51484120c4187e644db8c43c52c30d07}{hmap\+::triangulate\+\_\+tiled}} (glm\+::ivec2 shape, const \mbox{\hyperlink{namespacehmap_afb59f482ed2b7dff5bda4580647e6c04}{Heightmap\+Sample}} \&sample, const \mbox{\hyperlink{namespacehmap_a5aac2c7308322b96056081f17e9e9978}{Heightmap\+Tile\+Sink}} \&sink, const \mbox{\hyperlink{structhmap_1_1TiledMeshOptions}{Tiled\+Mesh\+Options}} \&options=\{\})
+\begin{DoxyCompactList}\small\item\em Triangulate a heightmap with shared borders and bounded working memory. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacehmap_af5f54b51d48a2c233ea933f42f7eabd8}{hmap\+::triangulate\+\_\+tiled}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&source, const \mbox{\hyperlink{namespacehmap_a5aac2c7308322b96056081f17e9e9978}{Heightmap\+Tile\+Sink}} \&sink, const \mbox{\hyperlink{structhmap_1_1TiledMeshOptions}{Tiled\+Mesh\+Options}} \&options=\{\})
+\begin{DoxyCompactList}\small\item\em Read samples directly from an \doxylink{classhmap_1_1Array}{Array} without copying the whole input. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacehmap_a1e5d0014c4dd281dd4df8fd74b812917}{hmap\+::triangulate\+\_\+tiled}} (const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&source, const \mbox{\hyperlink{namespacehmap_a5aac2c7308322b96056081f17e9e9978}{Heightmap\+Tile\+Sink}} \&sink, const \mbox{\hyperlink{structhmap_1_1TiledMeshOptions}{Tiled\+Mesh\+Options}} \&options=\{\})
+\begin{DoxyCompactList}\small\item\em Read \doxylink{structhmap_1_1VirtualArray}{Virtual\+Array} tiles without a whole-\/image gather. \end{DoxyCompactList}\end{DoxyCompactItemize}

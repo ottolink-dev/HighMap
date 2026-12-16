@@ -1,10 +1,10 @@
 \chapter{Few-\/\+Layer 3D Wind Simulation ({\ttfamily wind\+\_\+simulation\+\_\+3d}) }
 \hypertarget{md_docs_2content_2dev_2wind__simulation__3d}{}\label{md_docs_2content_2dev_2wind__simulation__3d}\index{Few-\/Layer 3D Wind Simulation ($<$tt$>$wind\_simulation\_3d$<$/tt$>$)@{Few-\/Layer 3D Wind Simulation ($<$tt$>$wind\_simulation\_3d$<$/tt$>$)}}
-\label{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md125}%
-\Hypertarget{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md125}%
+\label{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md130}%
+\Hypertarget{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md130}%
 
 
-High\+Map\textquotesingle{}s diagnostic wind model ({\ttfamily \doxylink{namespacehmap_1_1gpu_aacc269472f6d255aada3b5ab608949b9}{hmap\+::gpu\+::wind\+\_\+simulation\+\_\+3d}}, declared in {\ttfamily \doxylink{wind_8hpp}{highmap/climate/wind.\+hpp}}) computes a terrain-\/aware surface wind field \$(u, v)\$ and vertical uplift \$w\$ on GPU using a {\bfseries{thin 3D}} (\$\+N\+\_\+z = 4\textbackslash{}text\{--\}8\$ vertical layers) mass-\/consistent solver.\hypertarget{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md126}{}\doxysection{\texorpdfstring{Why 3D Instead of 2D?}{Why 3D Instead of 2D?}}\label{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md126}
+High\+Map\textquotesingle{}s diagnostic wind model ({\ttfamily \doxylink{namespacehmap_1_1gpu_aacc269472f6d255aada3b5ab608949b9}{hmap\+::gpu\+::wind\+\_\+simulation\+\_\+3d}}, declared in {\ttfamily \doxylink{wind_8hpp}{highmap/climate/wind.\+hpp}}) computes a terrain-\/aware surface wind field \$(u, v)\$ and vertical uplift \$w\$ on GPU using a {\bfseries{thin 3D}} (\$\+N\+\_\+z = 4\textbackslash{}text\{--\}8\$ vertical layers) mass-\/consistent solver.\hypertarget{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md131}{}\doxysection{\texorpdfstring{Why 3D Instead of 2D?}{Why 3D Instead of 2D?}}\label{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md131}
 A pure 2D depth-\/integrated Poisson model (\$\textbackslash{}nabla\+\_\+\{xy\} \textbackslash{}cdot (H \textbackslash{}mathbf\{u\}) = 0\$) was prototyped and removed because of fundamental physical limitations\+:
 
 
@@ -12,7 +12,7 @@ A pure 2D depth-\/integrated Poisson model (\$\textbackslash{}nabla\+\_\+\{xy\} 
 \item {\bfseries{Hilltop speedup instead of peak avoidance\+:}} In 2D, conserving \$H \textbackslash{}mathbf\{u\}\$ over a thinner column \$\+H\$ over a peak forces \$\textbackslash{}mathbf\{u\}\$ to {\itshape accelerate} over summits rather than deflecting around them, unless artificial blockage hacks are added.
 \item {\bfseries{No true vertical motion (\$w\$)\+:}} 2D flow cannot push air upward into upper layers, so it misses real orographic uplift (\$w \texorpdfstring{$>$}{>} 0\$ on windward slopes, \$w \texorpdfstring{$<$}{<} 0\$ on leeward slopes) needed for downstream climate effects such as orographic precipitation.
 \item {\bfseries{3D solves both naturally\+:}} With just a few vertical layers, an atmospheric stability parameter \$\textbackslash{}alpha\$ ({\ttfamily stability}) and dividing-\/streamline {\ttfamily blocking} smoothly trade off {\bfseries{lateral splitting around peaks}} (low \$\textbackslash{}alpha\$, high {\ttfamily blocking}) against {\bfseries{ridge crossing and vertical uplift}} (high \$\textbackslash{}alpha\$).
-\end{DoxyEnumerate}\hypertarget{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md127}{}\doxysection{\texorpdfstring{Model \& GPU Solver Overview}{Model \& GPU Solver Overview}}\label{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md127}
+\end{DoxyEnumerate}\hypertarget{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md132}{}\doxysection{\texorpdfstring{Model \& GPU Solver Overview}{Model \& GPU Solver Overview}}\label{md_docs_2content_2dev_2wind__simulation__3d_autotoc_md132}
 
 \begin{DoxyItemize}
 \item {\bfseries{Grid \& Initial Profile\+:}} \$\+N\+\_\+z\$ stretched terrain-\/following layers (\$\+N\+\_\+z \textbackslash{}in \mbox{[}2, 16\mbox{]}\$, default {\ttfamily 6}) with a logarithmic-\/like vertical wind profile \$\textbackslash{}mathbf\{u\}\+\_\+0(k)\$, attenuated in lower layers by {\ttfamily p\+\_\+roughness} and dividing-\/streamline {\ttfamily blocking}.
