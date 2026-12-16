@@ -1,0 +1,19 @@
+Derived from fogleman/hmm, commit 5ea611461e9f8b40f3d97e9f10fcf0f40592030b.
+Source: https://github.com/fogleman/hmm
+License: MIT; see LICENSE.md.
+Prototype modifications:
+- Heightmap is reduced to constructor, sample access and original candidate search.
+  Image loading/writing and image filters are omitted.
+- Candidate search optionally excludes outer tile-border samples.
+- Triangulator initialization and triangle insertion extracted into helpers.
+- Fixed-boundary mode inserts predetermined hull samples, then refines interiors.
+- Original Run path and candidate arithmetic preserved for legacy comparisons.
+- Nonfinite candidate residuals fail explicitly instead of being silently ignored.
+- Public wrapper limits local dimensions to 4097 samples to keep original integer
+  geometric predicates within their supported range.
+Promoted from the issue599 prototype for the streaming exporter. Types are isolated
+in hmap::streaming_detail; the existing production hmm path is unchanged.
+
+Numerical scope: finite normalized source heights in [-1,1]. The wrapper rejects
+other finite values because the original single-precision candidate arithmetic
+can underreport errors at large height offsets/scales. See core/numeric-limits.txt.
