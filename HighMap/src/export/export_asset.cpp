@@ -264,8 +264,8 @@ HeightmapMesh build_mesh(const Array &array,
     return out;
   }
 
-  auto p_hmap = std::make_shared<Heightmap>(array.shape.y,
-                                            array.shape.x,
+  auto p_hmap = std::make_shared<Heightmap>(array.shape.x,
+                                            array.shape.y,
                                             array.get_vector());
 
   Triangulator tri(p_hmap);
@@ -283,11 +283,11 @@ HeightmapMesh build_mesh(const Array &array,
   auto triangles = tri.Triangles();
 
   float ax = fit_boundaries
-                 ? (array.shape.y > 1 ? 1.f / (float)(array.shape.y - 1) : 1.f)
-                 : 1.f / (float)array.shape.y;
-  float ay = fit_boundaries
                  ? (array.shape.x > 1 ? 1.f / (float)(array.shape.x - 1) : 1.f)
                  : 1.f / (float)array.shape.x;
+  float ay = fit_boundaries
+                 ? (array.shape.y > 1 ? 1.f / (float)(array.shape.y - 1) : 1.f)
+                 : 1.f / (float)array.shape.y;
 
   float offset = center_xy ? 0.5f : 0.0f;
 
@@ -297,21 +297,21 @@ HeightmapMesh build_mesh(const Array &array,
 
   for (size_t k = 0; k < points.size(); k++)
   {
-    float px = ay * points[k].y - offset;
-    float py = ax * points[k].x - offset;
+    float px = ax * points[k].x - offset;
+    float py = ay * points[k].y - offset;
     float pz = points[k].z;
 
     if (z_up)
     {
-      out.vertices[k * 3 + 0] = py;
-      out.vertices[k * 3 + 1] = -px;
+      out.vertices[k * 3 + 0] = px;
+      out.vertices[k * 3 + 1] = -py;
       out.vertices[k * 3 + 2] = pz;
     }
     else
     {
-      out.vertices[k * 3 + 0] = px;
+      out.vertices[k * 3 + 0] = py;
       out.vertices[k * 3 + 1] = pz;
-      out.vertices[k * 3 + 2] = py;
+      out.vertices[k * 3 + 2] = px;
     }
 
     out.uvs[k * 2 + 0] = ax * points[k].x;
