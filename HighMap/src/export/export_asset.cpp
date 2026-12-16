@@ -264,6 +264,8 @@ HeightmapMesh build_mesh(const Array &array,
     return out;
   }
 
+  // heightmap consumes row-major samples, just like Array; swapping these
+  // dimensions reshapes rectangular inputs instead of transposing them
   auto p_hmap = std::make_shared<Heightmap>(array.shape.x,
                                             array.shape.y,
                                             array.get_vector());
@@ -315,7 +317,7 @@ HeightmapMesh build_mesh(const Array &array,
     }
 
     out.uvs[k * 2 + 0] = ax * points[k].x;
-    out.uvs[k * 2 + 1] = 1.0f - ay * points[k].y;
+    out.uvs[k * 2 + 1] = ay * ((array.shape.y - 1) - points[k].y);
   }
 
   for (size_t k = 0; k < triangles.size(); k++)
