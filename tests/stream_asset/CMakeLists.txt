@@ -1,0 +1,10 @@
+add_executable(test_stream_asset test_stream_asset.cpp)
+target_link_libraries(test_stream_asset PRIVATE highmap)
+if(NOT MSVC)
+  target_compile_options(test_stream_asset PRIVATE -fno-fast-math)
+endif()
+add_test(NAME stream_asset COMMAND test_stream_asset)
+set_tests_properties(stream_asset PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=1")
+
+add_executable(compare_export_images compare_export_images.cpp)
+target_link_libraries(compare_export_images PRIVATE highmap)

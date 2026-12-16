@@ -11,7 +11,7 @@ project(
 file(GLOB_RECURSE SOURCES ${PROJECT_SOURCE_DIR}/src/*.cpp)
 
 if(NOT HIGHMAP_ENABLE_OPENCV)
-  list(FILTER SOURCES EXCLUDE REGEX ".*/(opencv_wrapper|opencv_writer)\\.cpp$")
+  list(FILTER SOURCES EXCLUDE REGEX ".*/(opencv_wrapper|opencv_writer|stream_images|stream_bundle)\\.cpp$")
 endif()
 
 if(NOT HIGHMAP_ENABLE_LIGHTUSD)
@@ -96,4 +96,19 @@ if(HIGHMAP_ENABLE_PCH)
     <unordered_map>
     <iostream>
     <glm/glm.hpp>)
+endif()
+
+# Keep serialized-coordinate checks and the mesher's finite-value validation
+# valid even when the rest of HighMap is built with fast-math.
+set(STREAM_SOURCES src/export/stream_asset.cpp src/export/stream_images.cpp
+    src/export/streaming/tiled_mesh.cpp src/export/streaming/heightmap.cpp
+    src/export/streaming/triangulator.cpp)
+if(MSVC)
+  set_source_files_properties(${STREAM_SOURCES} PROPERTIES COMPILE_OPTIONS /fp:precise)
+else()
+  set_source_files_properties(${STREAM_SOURCES} PROPERTIES COMPILE_OPTIONS -fno-fast-math)
+endif()
+if(HIGHMAP_ENABLE_OPENCV)
+  find_package(PNG REQUIRED)
+  target_link_libraries(highmap PUBLIC PNG::PNG)
 endif()
