@@ -1,0 +1,11 @@
+Derived from fogleman/hmm, commit 5ea611461e9f8b40f3d97e9f10fcf0f40592030b.
+Source: https://github.com/fogleman/hmm
+License: MIT; see LICENSE.md.
+
+Adapted from the locally validated HighMap #599 meshing prototype:
+- Only sample storage, candidate search and triangulation are retained.
+- Fixed-boundary mode inserts prescribed hull samples and refines interiors.
+- Border pixels are excluded from the interior candidate search.
+- Classes live in hmap::detail::tiled, separate from upstream hmm.
+- Single-tile calls use the original hmm dependency, not this derivative.
+- The wrapper bounds local dimensions and validates finite normalized heights.

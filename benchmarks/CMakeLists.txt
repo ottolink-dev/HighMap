@@ -22,3 +22,9 @@ target_link_libraries(${PROJECT_NAME}
     benchmark::benchmark
     highmap
 )
+
+# Fresh-process working-memory probe; reads Linux /proc/self/status for RSS.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  add_executable(highmap_tiled_memory tiled_heightmap_memory.cpp)
+  target_link_libraries(highmap_tiled_memory PRIVATE highmap)
+endif()

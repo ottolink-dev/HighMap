@@ -1,0 +1,2 @@
+add_executable(ex_triangulate_tiled ex_triangulate_tiled.cpp)
+target_link_libraries(ex_triangulate_tiled highmap)
