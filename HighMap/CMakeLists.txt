@@ -20,6 +20,22 @@ endif()
 
 add_library(${PROJECT_NAME} STATIC ${SOURCES})
 
+# Canonical shared-edge decisions and finite-input validation require strict
+# floating-point semantics even in the library's fast-math release builds.
+set(TILED_HEIGHTMAP_SOURCES
+    src/geometry/tiled_heightmap/tiled_heightmap.cpp
+    src/geometry/tiled_heightmap/heightmap.cpp
+    src/geometry/tiled_heightmap/triangulator.cpp)
+if(MSVC)
+  set_source_files_properties(${TILED_HEIGHTMAP_SOURCES}
+                              PROPERTIES COMPILE_OPTIONS "/fp:precise")
+else()
+  set_source_files_properties(${TILED_HEIGHTMAP_SOURCES}
+                              PROPERTIES COMPILE_OPTIONS "-fno-fast-math")
+endif()
+find_package(Threads REQUIRED)
+target_link_libraries(${PROJECT_NAME} PUBLIC Threads::Threads)
+
 if(HIGHMAP_ENABLE_TRACY)
   find_package(Tracy CONFIG REQUIRED)
   # Public because the tile dispatcher is instantiated by library consumers.
