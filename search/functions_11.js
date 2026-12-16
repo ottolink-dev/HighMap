@@ -110,6 +110,7 @@ var searchData=
   ['row_5fto_5fvector_107',['row_to_vector',['../classhmap_1_1Array.html#a82d3cc92545cb9ee442d47b4d672750c',1,'hmap::Array']]],
   ['ruggedness_108',['ruggedness',['../namespacehmap.html#af4ec8b5be149e6749fdf09759daf1e9e',1,'hmap::ruggedness()'],['../namespacehmap_1_1gpu.html#a62292cc4bf9f6eb5c7b63b1e26f8cc88',1,'hmap::gpu::ruggedness()']]],
   ['rugosity_109',['rugosity',['../namespacehmap.html#a85e411c67e97deb8459f25d4440546c3',1,'hmap::rugosity()'],['../namespacehmap_1_1gpu.html#aa5a3e087822525c41f057a51255e2bad',1,'hmap::gpu::rugosity()']]],
-  ['run_5fcooperative_5ftiles_110',['run_cooperative_tiles',['../classhmap_1_1SequentialTileComm.html#ac2c1bef94cb6b74515830100401b2968',1,'hmap::SequentialTileComm']]],
-  ['runfixedboundary_111',['RunFixedBoundary',['../classhmap_1_1detail_1_1tiled_1_1Triangulator.html#aceadd24a99bd1587dec5bcde81c2d98e',1,'hmap::detail::tiled::Triangulator']]]
+  ['run_110',['Run',['../classhmap_1_1streaming__detail_1_1Triangulator.html#a3163b52853e1764b5cd2f80b1a6ca64e',1,'hmap::streaming_detail::Triangulator']]],
+  ['run_5fcooperative_5ftiles_111',['run_cooperative_tiles',['../classhmap_1_1SequentialTileComm.html#ac2c1bef94cb6b74515830100401b2968',1,'hmap::SequentialTileComm']]],
+  ['runfixedboundary_112',['RunFixedBoundary',['../classhmap_1_1streaming__detail_1_1Triangulator.html#affb03de31e554653a4c2ad5f25ebd10c',1,'hmap::streaming_detail::Triangulator::RunFixedBoundary()'],['../classhmap_1_1detail_1_1tiled_1_1Triangulator.html#aceadd24a99bd1587dec5bcde81c2d98e',1,'hmap::detail::tiled::Triangulator::RunFixedBoundary()']]]
 ];

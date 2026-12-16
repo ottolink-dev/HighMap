@@ -13,6 +13,8 @@ namespace \mbox{\hyperlink{namespacehmap_1_1log}{log}}
 \item 
 namespace \mbox{\hyperlink{namespacehmap_1_1cte}{cte}}
 \item 
+namespace \mbox{\hyperlink{namespacehmap_1_1streaming__detail}{streaming\+\_\+detail}}
+\item 
 namespace \mbox{\hyperlink{namespacehmap_1_1detail}{detail}}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Classes}
@@ -59,6 +61,12 @@ class \mbox{\hyperlink{classhmap_1_1ImageWriter}{Image\+Writer}}
 class \mbox{\hyperlink{classhmap_1_1OpenCVWriter}{Open\+CVWriter}}
 \item 
 class \mbox{\hyperlink{classhmap_1_1OpenEXRWriter}{Open\+EXRWriter}}
+\item 
+struct \mbox{\hyperlink{structhmap_1_1StreamAssetOptions}{Stream\+Asset\+Options}}
+\item 
+struct \mbox{\hyperlink{structhmap_1_1StreamExportStats}{Stream\+Export\+Stats}}
+\item 
+struct \mbox{\hyperlink{structhmap_1_1StreamImageStats}{Stream\+Image\+Stats}}
 \item 
 struct \mbox{\hyperlink{structhmap_1_1PointOfInterest}{Point\+Of\+Interest}}
 \begin{DoxyCompactList}\small\item\em Represents a terrain-\/aware point of interest with physical descriptors. \end{DoxyCompactList}\item 
@@ -1040,6 +1048,14 @@ void \mbox{\hyperlink{namespacehmap_a91708f107a53c4b8ef68bb1d0291c73f}{export\+\
 \begin{DoxyCompactList}\small\item\em Reads an image file and converts it to a 2D array. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{namespacehmap_a565d90964be3bdc0d95aedb80288ce57}{export\+\_\+usd}} (const std\+::string \&fname, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&elevation=\{\}, const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Forest}{Forest}} $>$ \&forests=\{\}, const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1RockField}{Rock\+Field}} $>$ \&rock\+\_\+fields=\{\}, const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Cloud}{Cloud}} $>$ \&clouds=\{\}, const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Path}{Path}} $>$ \&paths=\{\}, \mbox{\hyperlink{namespacehmap_ac81a92060b89699c4eb9826495d87250}{Mesh\+Type}} mesh\+\_\+type=\mbox{\hyperlink{namespacehmap_ac81a92060b89699c4eb9826495d87250a68dced9d7f19cbd741feae05ad17ca14}{Mesh\+Type\+::\+TRI}}, float elevation\+\_\+scaling=0.\+2\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const std\+::string \&texture\+\_\+fname="{}"{}, const std\+::string \&normal\+\_\+map\+\_\+fname="{}"{}, float max\+\_\+error=5e-\/4\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, bool fit\+\_\+boundaries=false)
 \begin{DoxyCompactList}\small\item\em Exports a composite scene (terrain, forests, rock fields, clouds, and paths) to Universal Scene Description (USD). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structhmap_1_1StreamExportStats}{Stream\+Export\+Stats}} \mbox{\hyperlink{namespacehmap_adfa3b95411a783b4f9c6ba93b2bfb3ab}{export\+\_\+asset\+\_\+streamed}} (const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&, const std\+::filesystem\+::path \&, const \mbox{\hyperlink{structhmap_1_1StreamAssetOptions}{Stream\+Asset\+Options}} \&=\{\})
+\item 
+\mbox{\hyperlink{structhmap_1_1StreamImageStats}{Stream\+Image\+Stats}} \mbox{\hyperlink{namespacehmap_ab9f51d92f8cf7a9dd6a1ac9192474c24}{write\+\_\+stream\+\_\+color\+\_\+png}} (const \mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \&, const std\+::filesystem\+::path \&, bool flip\+\_\+x=false, bool flip\+\_\+y=false)
+\item 
+\mbox{\hyperlink{structhmap_1_1StreamImageStats}{Stream\+Image\+Stats}} \mbox{\hyperlink{namespacehmap_a53d1b7ca4283b0af7b5a12c13106e8b5}{write\+\_\+stream\+\_\+normal\+\_\+png}} (const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&, const std\+::filesystem\+::path \&, bool flip\+\_\+x=false, bool flip\+\_\+y=false, const \mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacehmap_1_1detail}{detail}}=nullptr, float detail\+\_\+scale=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9b}{Normal\+Map\+Blending\+Method}} blend=\mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9bac248af7dd230247485e3c09a663cedd0}{NMAP\+\_\+\+LINEAR}})
+\item 
+\mbox{\hyperlink{structhmap_1_1StreamExportStats}{Stream\+Export\+Stats}} \mbox{\hyperlink{namespacehmap_a28be647845f4c8649a4d071def5bb46b}{export\+\_\+asset\+\_\+streamed\+\_\+bundle}} (const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&, const std\+::filesystem\+::path \&output\+\_\+glb, const \mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \texorpdfstring{$\ast$}{*}color, const \mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacehmap_1_1detail}{detail}}, const \mbox{\hyperlink{structhmap_1_1StreamAssetOptions}{Stream\+Asset\+Options}} \&=\{\}, float detail\+\_\+scale=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9b}{Normal\+Map\+Blending\+Method}} blend=\mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9bac248af7dd230247485e3c09a663cedd0}{NMAP\+\_\+\+LINEAR}})
+\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a736f36f2a5809dc934724defa8a52f92}{compute\+\_\+poi\+\_\+suitability\+\_\+field}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&heightmap, \mbox{\hyperlink{namespacehmap_ade234d7bb6c23c67317077ab7a9082ca}{Poi\+Type}} type, const \mbox{\hyperlink{structhmap_1_1PoiGenerationOptions}{Poi\+Generation\+Options}} \&options)
 \begin{DoxyCompactList}\small\item\em Computes a normalized suitability/score field in \mbox{[}0, 1\mbox{]} for a given terrain feature type. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Cloud}{Cloud}} \mbox{\hyperlink{namespacehmap_a25da67b2f53f904c1bcb1aabee636ed2}{generate\+\_\+points\+\_\+of\+\_\+interest\+\_\+cloud}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&heightmap, \mbox{\hyperlink{namespacehmap_ade234d7bb6c23c67317077ab7a9082ca}{Poi\+Type}} type, const \mbox{\hyperlink{structhmap_1_1PoiGenerationOptions}{Poi\+Generation\+Options}} \&options)
@@ -2553,6 +2569,8 @@ void \mbox{\hyperlink{namespacehmap_aec2b0c4bc7a299e0506e3568715c38a8}{helper\+\
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_a5635a383951e6438d8baa2cb1150f5e8}{compute\+\_\+splatmap}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+r, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+g, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+b, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+a)
 \item 
 glm\+::ivec4 \mbox{\hyperlink{namespacehmap_af0767f033501ba4d10fc09be32833520}{helper\+\_\+compute\+\_\+tile\+\_\+bounds}} (int tile\+\_\+x, int tile\+\_\+y, const glm\+::ivec2 \&tile\+\_\+count, const glm\+::ivec2 \&array\+\_\+shape, bool overlapping\+\_\+edges, bool reverse\+\_\+tile\+\_\+y\+\_\+indexing)
+\item 
+\mbox{\hyperlink{structhmap_1_1StreamExportStats}{Stream\+Export\+Stats}} \mbox{\hyperlink{namespacehmap_a30d44d8ef9321723690d13c7de39123d}{export\+\_\+asset\+\_\+streamed}} (const \mbox{\hyperlink{structhmap_1_1VirtualArray}{hmap\+::\+Virtual\+Array}} \&source, const fs\+::path \&output\+\_\+glb, const \mbox{\hyperlink{structhmap_1_1StreamAssetOptions}{Stream\+Asset\+Options}} \&options)
 \item 
 void \mbox{\hyperlink{namespacehmap_ad8482d5a5c0650c20ffe1dc86b5f8a61}{recurve\+\_\+bexp}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, float tau, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+mask)
 \item 
@@ -4759,7 +4777,7 @@ Replays, in order, the deformations recorded by \doxylink{namespacehmap_abec90e8
 
 
 \begin{DoxyParams}{Parameters}
-{\em array} & Heightmap to deform (modified in place). \\
+{\em array} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} to deform (modified in place). \\
 \hline
 {\em pushes} & Push operations to apply, in order.\\
 \hline
@@ -5662,7 +5680,7 @@ This function creates a heightmap by stamping a specified kernel at given x, y, 
 \hline
 {\em kernel\+\_\+scale\+\_\+amplitude} & Boolean flag to scale the kernel amplitude based on the z-\/coordinates. \\
 \hline
-{\em blend\+\_\+method} & The method used for blending multiple kernel stamps. Options may include additive, maximum, minimum, etc. \\
+{\em blend\+\_\+method} & The method used for blending multiple kernel stamps. \doxylink{structhmap_1_1streaming__detail_1_1Options}{Options} may include additive, maximum, minimum, etc. \\
 \hline
 {\em seed} & Random seed number for kernel randomization. \\
 \hline
@@ -6324,7 +6342,7 @@ This function modifies the elements of the input {\ttfamily array} by applying a
 \hline
 {\em strength} & The strength of the falloff effect. A higher value results in a stronger falloff. Default is 1.\+0f. \\
 \hline
-{\em dist\+\_\+fct} & The distance function to be used for calculating the falloff. Options include Euclidian and others, with {\ttfamily \doxylink{namespacehmap_a670f50d6c08ecd639d42db9c75a5273aab5937b3ae1efaa098f517fe7c761b781}{Distance\+Function\+::\+EUCLIDIAN}} as the default. \\
+{\em dist\+\_\+fct} & The distance function to be used for calculating the falloff. \doxylink{structhmap_1_1streaming__detail_1_1Options}{Options} include Euclidian and others, with {\ttfamily \doxylink{namespacehmap_a670f50d6c08ecd639d42db9c75a5273aab5937b3ae1efaa098f517fe7c761b781}{Distance\+Function\+::\+EUCLIDIAN}} as the default. \\
 \hline
 {\em p\+\_\+noise} & Optional pointer to an array that provides noise to be added to the falloff effect. If nullptr (default), no noise is added. \\
 \hline
@@ -7016,7 +7034,7 @@ Each point has its own influence radius. For a given cell, only the points whose
 
 
 \begin{DoxyParams}[1]{Parameters}
-\mbox{\texttt{in,out}}  & {\em z} & Heightmap array to modify in place. \\
+\mbox{\texttt{in,out}}  & {\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array to modify in place. \\
 \hline
 \mbox{\texttt{in}}  & {\em xp} & \doxylink{classhmap_1_1Point}{Point} x coordinates (in the bounding box). \\
 \hline
@@ -7063,7 +7081,7 @@ The cost distance replaces the Euclidean distance in the radial profile. The tar
 
 
 \begin{DoxyParams}[1]{Parameters}
-\mbox{\texttt{in,out}}  & {\em z} & Heightmap array to modify in place. \\
+\mbox{\texttt{in,out}}  & {\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array to modify in place. \\
 \hline
 \mbox{\texttt{in}}  & {\em xp} & Seed x coordinates (in the bounding box). \\
 \hline
@@ -7116,7 +7134,7 @@ Carves and blends a flatbed shape along a path into the provided array, using a 
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap to modify in place. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} to modify in place. \\
 \hline
 {\em path} & \doxylink{classhmap_1_1Path}{Path} defining the bed centerline. \\
 \hline
@@ -7226,7 +7244,7 @@ This function modifies the input heightmap by carving a trench defined by a poly
 
 
 \begin{DoxyParams}[1]{Parameters}
-\mbox{\texttt{in,out}}  & {\em z} & Heightmap to modify (2D array of elevations). \\
+\mbox{\texttt{in,out}}  & {\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} to modify (2D array of elevations). \\
 \hline
 \mbox{\texttt{in}}  & {\em path} & Polyline defining the trench centerline. \\
 \hline
@@ -9836,7 +9854,7 @@ Runs stream-\/power erosion over a geometric resolution ladder (coarsest first, 
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap array to modify. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array to modify. \\
 \hline
 {\em c\+\_\+erosion} & Erosion coefficient. \\
 \hline
@@ -10261,7 +10279,7 @@ Adapted from MISE by Leonhard (\href{https://github.com/Leonhardmaster2}{\texttt
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap array to be eroded in-\/place. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array to be eroded in-\/place. \\
 \hline
 {\em params} & Solver parameters. \\
 \hline
@@ -10360,7 +10378,7 @@ Simulates multiscale implicit stream-\/power hydraulic erosion (MISE) with an in
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap array to be eroded in-\/place. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array to be eroded in-\/place. \\
 \hline
 {\em p\+\_\+mask} & Intensity mask in \mbox{[}0, 1\mbox{]} used for blending post-\/erosion. \\
 \hline
@@ -11155,7 +11173,31 @@ Generates a USD stage (.usda, .usdc, or .usdz) containing\+:
 \DoxyCodeLine{\}}
 
 \end{DoxyCodeInclude}
- \Hypertarget{namespacehmap_a736f36f2a5809dc934724defa8a52f92}\index{hmap@{hmap}!compute\_poi\_suitability\_field@{compute\_poi\_suitability\_field}}
+ \Hypertarget{namespacehmap_adfa3b95411a783b4f9c6ba93b2bfb3ab}\index{hmap@{hmap}!export\_asset\_streamed@{export\_asset\_streamed}}
+\index{export\_asset\_streamed@{export\_asset\_streamed}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{export\_asset\_streamed()}{export\_asset\_streamed()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacehmap_adfa3b95411a783b4f9c6ba93b2bfb3ab} 
+\mbox{\hyperlink{structhmap_1_1StreamExportStats}{Stream\+Export\+Stats}} hmap\+::export\+\_\+asset\+\_\+streamed (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&}]{}{, }\item[{const std\+::filesystem\+::path \&}]{}{, }\item[{const \mbox{\hyperlink{structhmap_1_1StreamAssetOptions}{Stream\+Asset\+Options}} \&}]{}{ = {\ttfamily \{\}}}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacehmap_ab9f51d92f8cf7a9dd6a1ac9192474c24}\index{hmap@{hmap}!write\_stream\_color\_png@{write\_stream\_color\_png}}
+\index{write\_stream\_color\_png@{write\_stream\_color\_png}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{write\_stream\_color\_png()}{write\_stream\_color\_png()}}
+{\footnotesize\ttfamily \label{namespacehmap_ab9f51d92f8cf7a9dd6a1ac9192474c24} 
+\mbox{\hyperlink{structhmap_1_1StreamImageStats}{Stream\+Image\+Stats}} hmap\+::write\+\_\+stream\+\_\+color\+\_\+png (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \&}]{source}{, }\item[{const std\+::filesystem\+::path \&}]{out}{, }\item[{bool}]{flip\+\_\+x}{ = {\ttfamily false}, }\item[{bool}]{flip\+\_\+y}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacehmap_a53d1b7ca4283b0af7b5a12c13106e8b5}\index{hmap@{hmap}!write\_stream\_normal\_png@{write\_stream\_normal\_png}}
+\index{write\_stream\_normal\_png@{write\_stream\_normal\_png}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{write\_stream\_normal\_png()}{write\_stream\_normal\_png()}}
+{\footnotesize\ttfamily \label{namespacehmap_a53d1b7ca4283b0af7b5a12c13106e8b5} 
+\mbox{\hyperlink{structhmap_1_1StreamImageStats}{Stream\+Image\+Stats}} hmap\+::write\+\_\+stream\+\_\+normal\+\_\+png (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&}]{source}{, }\item[{const std\+::filesystem\+::path \&}]{out}{, }\item[{bool}]{flip\+\_\+x}{ = {\ttfamily false}, }\item[{bool}]{flip\+\_\+y}{ = {\ttfamily false}, }\item[{const \mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \texorpdfstring{$\ast$}{*}}]{detail}{ = {\ttfamily nullptr}, }\item[{float}]{detail\+\_\+scale}{ = {\ttfamily 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{\mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9b}{Normal\+Map\+Blending\+Method}}}]{blend}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9bac248af7dd230247485e3c09a663cedd0}{NMAP\+\_\+\+LINEAR}}}}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacehmap_a28be647845f4c8649a4d071def5bb46b}\index{hmap@{hmap}!export\_asset\_streamed\_bundle@{export\_asset\_streamed\_bundle}}
+\index{export\_asset\_streamed\_bundle@{export\_asset\_streamed\_bundle}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{export\_asset\_streamed\_bundle()}{export\_asset\_streamed\_bundle()}}
+{\footnotesize\ttfamily \label{namespacehmap_a28be647845f4c8649a4d071def5bb46b} 
+\mbox{\hyperlink{structhmap_1_1StreamExportStats}{Stream\+Export\+Stats}} hmap\+::export\+\_\+asset\+\_\+streamed\+\_\+bundle (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&}]{elevation}{, }\item[{const std\+::filesystem\+::path \&}]{output\+\_\+glb}{, }\item[{const \mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \texorpdfstring{$\ast$}{*}}]{color}{, }\item[{const \mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \texorpdfstring{$\ast$}{*}}]{detail}{, }\item[{const \mbox{\hyperlink{structhmap_1_1StreamAssetOptions}{Stream\+Asset\+Options}} \&}]{options}{ = {\ttfamily \{\}}, }\item[{float}]{detail\+\_\+scale}{ = {\ttfamily 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{\mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9b}{Normal\+Map\+Blending\+Method}}}]{blend}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9bac248af7dd230247485e3c09a663cedd0}{NMAP\+\_\+\+LINEAR}}}}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacehmap_a736f36f2a5809dc934724defa8a52f92}\index{hmap@{hmap}!compute\_poi\_suitability\_field@{compute\_poi\_suitability\_field}}
 \index{compute\_poi\_suitability\_field@{compute\_poi\_suitability\_field}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{compute\_poi\_suitability\_field()}{compute\_poi\_suitability\_field()}}
 {\footnotesize\ttfamily \label{namespacehmap_a736f36f2a5809dc934724defa8a52f92} 
@@ -24313,7 +24355,7 @@ For each cell, follows the steepest-\/descending flow path and returns the numbe
 
 Computes the downstream path length to the nearest sink. 
 
-For each cell, follows the steepest-\/descending flow path and returns the number of downstream cells required to reach a sink. Sink cells have a path length of 0.
+For each cell, follows the steepest-\/descending flow path and returns the number of downstream cells required to reach a sink. \doxylink{namespacehmap_1_1streaming__detail_a64dd828e9f2956a9ae1b7ef2fb2b686e}{Sink} cells have a path length of 0.
 
 {\bfseries{Example}} 
 \begin{DoxyCodeInclude}{0}
@@ -33590,7 +33632,7 @@ Generates a fast deterministic uniform float in \mbox{[}0,1) using a 32-\/bit ha
 \begin{DoxyParams}{Parameters}
 {\em seed} & Base seed value. \\
 \hline
-{\em k} & Sample index. \\
+{\em k} & \doxylink{namespacehmap_1_1streaming__detail_a1cef5d1b5540b630f7ffe0144c6d2d81}{Sample} index. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
@@ -33691,7 +33733,7 @@ The function combines the base seed and sample index, hashes the result using Sp
 \begin{DoxyParams}{Parameters}
 {\em seed} & Base seed value. \\
 \hline
-{\em k} & Sample index. \\
+{\em k} & \doxylink{namespacehmap_1_1streaming__detail_a1cef5d1b5540b630f7ffe0144c6d2d81}{Sample} index. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
@@ -36105,7 +36147,7 @@ Selects the lowest point on the {\ttfamily start} and {\ttfamily end} boundaries
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap array. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array. \\
 \hline
 {\em start} & Boundary where the path begins. \\
 \hline
@@ -36178,7 +36220,7 @@ Generate a cut path across a heightmap using a random triangular mesh and Dijkst
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap array (or tile). \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array (or tile). \\
 \hline
 {\em start} & Start boundary. \\
 \hline
@@ -36218,7 +36260,7 @@ Creates a path between the {\ttfamily start} and {\ttfamily end} boundaries of h
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap array. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array. \\
 \hline
 {\em start} & Start boundary. \\
 \hline
@@ -36301,7 +36343,7 @@ Selects candidate boundary cells on the {\ttfamily start} and {\ttfamily end} bo
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap array. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array. \\
 \hline
 {\em start} & Boundary where the path begins. \\
 \hline
@@ -36426,7 +36468,7 @@ Generate a path between two points across a heightmap using a random triangular 
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap array (or tile). \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array (or tile). \\
 \hline
 {\em start} & Start coordinates (x, y) in \mbox{[}0, 1\mbox{]}. \\
 \hline
@@ -36460,7 +36502,7 @@ Same paths as the mesh-\/based find\+\_\+path\+\_\+dijkstra called for each (sta
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap array (or tile). \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array (or tile). \\
 \hline
 {\em starts} & Start coordinates (x, y) in \mbox{[}0, 1\mbox{]}. \\
 \hline
@@ -36492,7 +36534,7 @@ Overload of find\+\_\+path\+\_\+dijkstra returning a vector of grid indices.
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap array. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array. \\
 \hline
 {\em ij\+\_\+start} & Start grid index (i, j). \\
 \hline
@@ -36524,7 +36566,7 @@ Overload of find\+\_\+path\+\_\+dijkstra returning a \doxylink{classhmap_1_1Path
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap array. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} array. \\
 \hline
 {\em ij\+\_\+start} & Start grid index (i, j). \\
 \hline
@@ -36702,7 +36744,7 @@ This function solves pathfinding across multiple grid resolutions to drastically
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap or cost array. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} or cost array. \\
 \hline
 {\em ij\+\_\+start} & Starting grid index (i, j). \\
 \hline
@@ -36835,7 +36877,7 @@ Overload of find\+\_\+path\+\_\+multiscale returning a vector of grid indices.
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap or cost array. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} or cost array. \\
 \hline
 {\em ij\+\_\+start} & Starting grid index (i, j). \\
 \hline
@@ -36875,7 +36917,7 @@ Overload of find\+\_\+path\+\_\+multiscale returning a \doxylink{classhmap_1_1Pa
 
 
 \begin{DoxyParams}{Parameters}
-{\em z} & Heightmap or cost array. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap} or cost array. \\
 \hline
 {\em ij\+\_\+start} & Starting grid index (i, j). \\
 \hline
@@ -39777,7 +39819,7 @@ Based on the paper of Molinero et al. {\bfseries \mbox{[}\+Molinero2020\mbox{]}}
 \hline
 {\em bbox} & Bounding box. \\
 \hline
-{\em z} & Heightmap. \\
+{\em z} & \doxylink{classhmap_1_1streaming__detail_1_1Heightmap}{Heightmap}. \\
 \hline
 {\em seed} & Random seed number. \\
 \hline
@@ -40165,6 +40207,12 @@ void hmap\+::helper\+\_\+build\+\_\+mesh (\begin{DoxyParamCaption}\item[{ai\+Mes
 \doxysubsubsection{\texorpdfstring{helper\_compute\_tile\_bounds()}{helper\_compute\_tile\_bounds()}}
 {\footnotesize\ttfamily \label{namespacehmap_af0767f033501ba4d10fc09be32833520} 
 glm\+::ivec4 hmap\+::helper\+\_\+compute\+\_\+tile\+\_\+bounds (\begin{DoxyParamCaption}\item[{int}]{tile\+\_\+x}{, }\item[{int}]{tile\+\_\+y}{, }\item[{const glm\+::ivec2 \&}]{tile\+\_\+count}{, }\item[{const glm\+::ivec2 \&}]{array\+\_\+shape}{, }\item[{bool}]{overlapping\+\_\+edges}{, }\item[{bool}]{reverse\+\_\+tile\+\_\+y\+\_\+indexing}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacehmap_a30d44d8ef9321723690d13c7de39123d}\index{hmap@{hmap}!export\_asset\_streamed@{export\_asset\_streamed}}
+\index{export\_asset\_streamed@{export\_asset\_streamed}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{export\_asset\_streamed()}{export\_asset\_streamed()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacehmap_a30d44d8ef9321723690d13c7de39123d} 
+\mbox{\hyperlink{structhmap_1_1StreamExportStats}{Stream\+Export\+Stats}} hmap\+::export\+\_\+asset\+\_\+streamed (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1VirtualArray}{hmap\+::\+Virtual\+Array}} \&}]{source}{, }\item[{const fs\+::path \&}]{output\+\_\+glb}{, }\item[{const \mbox{\hyperlink{structhmap_1_1StreamAssetOptions}{Stream\+Asset\+Options}} \&}]{options}{}\end{DoxyParamCaption})}
 
 \Hypertarget{namespacehmap_ad8482d5a5c0650c20ffe1dc86b5f8a61}\index{hmap@{hmap}!recurve\_bexp@{recurve\_bexp}}
 \index{recurve\_bexp@{recurve\_bexp}!hmap@{hmap}}

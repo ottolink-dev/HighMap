@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "HighMap library (C++)", "index.html", [
+    [ "LICENSE", "md_HighMap_2src_2export_2streaming_2LICENSE.html", null ],
     [ "LICENSE", "md_HighMap_2src_2geometry_2tiled__heightmap_2LICENSE.html", null ],
     [ "Architecture Overview", "md_docs_2content_2dev_2architecture.html", [
       [ "1. Module Hierarchy", "md_docs_2content_2dev_2architecture.html#autotoc_md2", null ],
@@ -243,26 +244,27 @@ var NAVTREEINDEX =
 "classhmap_1_1ScatterField.html#a2c5b4cc3f66be3ac58dbbb4d0fc9ffdd",
 "classhmap_1_1TerrainTriMesh.html#a3da697b9cfb9dc0c8b6ff8f5759021c4",
 "classhmap_1_1VirtualTexture.html#a1eb1b7178328060b7d3095f8edebce7e",
-"dir_08d5af6327a33e9b63a01acc871a7ce5.html",
-"functions_vars_o.html",
-"md_docs_2content_2dev_2tiled__communication.html#autotoc_md122",
-"namespacehmap.html#a2ac3034879fe68a7cc67d2d452a60c1a",
-"namespacehmap.html#a518f05118e1b9704160a7c3276a2f483",
-"namespacehmap.html#a8c20cd6c2b1cd1ec20ffb2ce86ed0ecb",
-"namespacehmap.html#ac1ef851b5f9d1bfbf93b5d391af85cde",
-"namespacehmap.html#ae9fdad0f3b47dbb21de79fb0d4ab46d5",
-"namespacehmap_1_1gpu.html#a85ef1a82313495abe5fbd891f0aabafb",
-"namespacemembers_l.html",
-"structhmap_1_1BBox2D.html#a6dd17e2fe5d53c1fd281b0d8c5dcb222",
-"structhmap_1_1ForestSeedingOptions.html#ab808daf58fd66d7c297ba65efd2f84d6",
-"structhmap_1_1PoiGenerationOptions.html",
-"structhmap_1_1SpeciesLookup.html#a53a65231e6afe2a5714426ba3d1339bf",
-"structhmap_1_1VirtualArray.html#a037ca97b101483eeb9628bf7662ee7ee",
-"test__biome__lut_8cpp.html#ab00fa6346430d024bb893a711d6aebca",
-"test__flatten__around__points__terrain__aware_8cpp.html",
-"test__math_8cpp.html#a6ab76b3a1a9b99079b43e1239195cc9d",
-"test__rocks_8cpp.html#a6cc2a4abab66b43f5810a43c08ee3e2e",
-"thermal__erosion_8hpp.html"
+"core_8cpp.html",
+"functions_func_v.html",
+"md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md63",
+"namespacehmap.html#a2354c84425c66a7d9cf120d811379f4c",
+"namespacehmap.html#a4aad0dde957ecf5887323f3d3a4f4f0a",
+"namespacehmap.html#a823804201f4a5d9d2f2ada14120a6c8c",
+"namespacehmap.html#aba3674787d520af15267ee7d1e46d220",
+"namespacehmap.html#ade234d7bb6c23c67317077ab7a9082caa78c92c39b75832ba14c029fd28e841a2",
+"namespacehmap_1_1gpu.html#a646bc97523a9d9d93712405e77c0c14b",
+"namespacemembers_eval_a.html",
+"structhmap_1_1AABB2D.html#a02c15d457826615942f7bc826be9a88b",
+"structhmap_1_1FlowGraph.html#a7aed44ede924a62d354b3a0f5e723e72",
+"structhmap_1_1MiseParams.html#ae1ba6d69d13230162b42e80d8b23ec11",
+"structhmap_1_1SnowpackParams.html#a51112dc458824e9e9bf028967271a39b",
+"structhmap_1_1TerrainTriMesh_1_1ShortestPathResult.html#ad9901b3bb269976ef8b20b4d596eb06f",
+"structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0128c4de587176f93a84e79ba0846319",
+"test__circus_8cpp.html",
+"test__fold__periodic_8cpp.html#ac429d184b12fef8b480ab36b5cc7a591",
+"test__path__multiscale_8cpp.html#a7f4b379f21bc93d53cd212675e0be300",
+"test__shade__color_8cpp.html",
+"virtual__texture_8inl.html#ac8177181b343f820027e9c46cc22f146"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

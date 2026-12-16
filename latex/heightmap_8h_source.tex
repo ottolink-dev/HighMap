@@ -1,0 +1,33 @@
+\doxysection{heightmap.\+h}
+\hypertarget{heightmap_8h_source}{}\label{heightmap_8h_source}\index{HighMap/src/export/streaming/heightmap.h@{HighMap/src/export/streaming/heightmap.h}}
+\mbox{\hyperlink{heightmap_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <glm/glm.hpp>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap_1_1streaming__detail}{hmap::streaming\_detail}}}
+\DoxyCodeLine{00007\ \{}
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1streaming__detail_1_1Heightmap_a66b41228e86cab54c6df3737da09771a}{Heightmap}}}
+\DoxyCodeLine{00009\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00011\ \ \ \mbox{\hyperlink{classhmap_1_1streaming__detail_1_1Heightmap_a66b41228e86cab54c6df3737da09771a}{Heightmap}}(\textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ height,\ \textcolor{keyword}{const}\ std::vector<float>\ \&data)}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ :\ m\_Width(width),\ m\_Height(height),\ m\_Data(data)}
+\DoxyCodeLine{00013\ \ \ \{}
+\DoxyCodeLine{00014\ \ \ \}}
+\DoxyCodeLine{00015\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1streaming__detail_1_1Heightmap_a983a9c58bfb6c7bf0e7d08553862c917}{Width}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_Width;\ \}}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1streaming__detail_1_1Heightmap_a5f38be3cf92813a5a04af790313502d9}{Height}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_Height;\ \}}
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1streaming__detail_1_1Heightmap_ad7ee3adebb7f907a76c6820f772141ff}{At}}(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_Data[y\ *\ m\_Width\ +\ x];\ \}}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1streaming__detail_1_1Heightmap_a131d5cb37f24b23248a5bee887ba0a2c}{At}}(glm::ivec2\ p)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classhmap_1_1streaming__detail_1_1Heightmap_a131d5cb37f24b23248a5bee887ba0a2c}{At}}(p.x,\ p.y);\ \}}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1streaming__detail_1_1Heightmap_ae49b50d9953cf5fab90daba3224bda40}{ExcludeBoundary}}(\textcolor{keywordtype}{bool}\ value)\ \{\ m\_ExcludeBoundary\ =\ value;\ \}}
+\DoxyCodeLine{00020\ \ \ std::pair<glm::ivec2,\ float>\ \mbox{\hyperlink{classhmap_1_1streaming__detail_1_1Heightmap_a7e43442da081557242f73e38b61d3214}{FindCandidate}}(glm::ivec2,\ glm::ivec2,\ glm::ivec2)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00023\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_Width,\ m\_Height;}
+\DoxyCodeLine{00024\ \ \ std::vector<float>\ m\_Data;}
+\DoxyCodeLine{00025\ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_ExcludeBoundary\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00026\ \};}
+\DoxyCodeLine{00027\ \}\ \textcolor{comment}{//\ namespace\ hmap::streaming\_detail}}
+
+\end{DoxyCode}

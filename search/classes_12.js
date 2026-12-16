@@ -14,5 +14,8 @@ var searchData=
   ['snowpackparams_11',['SnowpackParams',['../structhmap_1_1SnowpackParams.html',1,'hmap']]],
   ['species_12',['Species',['../structhmap_1_1Species.html',1,'hmap']]],
   ['specieslookup_13',['SpeciesLookup',['../structhmap_1_1SpeciesLookup.html',1,'hmap']]],
-  ['stepfunction_14',['StepFunction',['../classhmap_1_1StepFunction.html',1,'hmap']]]
+  ['stepfunction_14',['StepFunction',['../classhmap_1_1StepFunction.html',1,'hmap']]],
+  ['streamassetoptions_15',['StreamAssetOptions',['../structhmap_1_1StreamAssetOptions.html',1,'hmap']]],
+  ['streamexportstats_16',['StreamExportStats',['../structhmap_1_1StreamExportStats.html',1,'hmap']]],
+  ['streamimagestats_17',['StreamImageStats',['../structhmap_1_1StreamImageStats.html',1,'hmap']]]
 ];

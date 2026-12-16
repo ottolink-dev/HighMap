@@ -1,0 +1,64 @@
+\doxysection{workspace.\+hpp}
+\hypertarget{workspace_8hpp_source}{}\label{workspace_8hpp_source}\index{HighMap/src/export/streaming/workspace.hpp@{HighMap/src/export/streaming/workspace.hpp}}
+\mbox{\hyperlink{workspace_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <filesystem>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifdef\ \_WIN32}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ NOMINMAX}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ NOMINMAX}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <windows.h>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00012\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap_1_1streaming__detail}{hmap::streaming\_detail}}}
+\DoxyCodeLine{00013\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Workspace_a0372caaf9e478f76ba9c44cfd7672ff1}{Workspace}}}
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00016\ \ \ std::filesystem::path\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Workspace_a811d4fc525084400fdb654910806e000}{path}};}
+\DoxyCodeLine{00017\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Workspace_a0372caaf9e478f76ba9c44cfd7672ff1}{Workspace}}(\textcolor{keyword}{const}\ std::filesystem::path\ \&parent)}
+\DoxyCodeLine{00018\ \ \ \{}
+\DoxyCodeLine{00019\ \ \ \ \ std::random\_device\ random;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ attempt\ =\ 0;\ attempt\ <\ 64;\ ++attempt)}
+\DoxyCodeLine{00021\ \ \ \ \ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \textcolor{keyword}{auto}\ candidate\ =\ parent\ /\ (\textcolor{stringliteral}{"{}.highmap-\/stream-\/"{}}\ +\ std::to\_string(random())\ +\ \textcolor{stringliteral}{"{}-\/"{}}\ +}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::to\_string(random()));}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ std::error\_code\ error;}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (std::filesystem::create\_directory(candidate,\ error))}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Workspace_a811d4fc525084400fdb654910806e000}{path}}\ =\ candidate;}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (error\ \&\&\ error\ !=\ std::errc::file\_exists)}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::filesystem::filesystem\_error(\textcolor{stringliteral}{"{}create\ export\ workspace"{}},}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ candidate,}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ error);}
+\DoxyCodeLine{00034\ \ \ \ \ \}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}cannot\ create\ unique\ export\ workspace"{}});}
+\DoxyCodeLine{00036\ \ \ \}}
+\DoxyCodeLine{00037\ \ \ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Workspace_a55d2b188e44a8d46872976aba43b0258}{Workspace}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Workspace_a0372caaf9e478f76ba9c44cfd7672ff1}{Workspace}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00038\ \ \ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Workspace_a0372caaf9e478f76ba9c44cfd7672ff1}{Workspace}}\ \&\mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Workspace_a5ce6eff346b202644c5cadc70843a51a}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Workspace_a0372caaf9e478f76ba9c44cfd7672ff1}{Workspace}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00039\ \ \ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Workspace_afca8db134dc548dbc18d3fb445a803f1}{\string~Workspace}}()}
+\DoxyCodeLine{00040\ \ \ \{}
+\DoxyCodeLine{00041\ \ \ \ \ std::error\_code\ error;}
+\DoxyCodeLine{00042\ \ \ \ \ std::filesystem::remove\_all(\mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Workspace_a811d4fc525084400fdb654910806e000}{path}},\ error);}
+\DoxyCodeLine{00043\ \ \ \}}
+\DoxyCodeLine{00044\ \};}
+\DoxyCodeLine{00045\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a8f04c8d2fd997265d340fa45091fd903}{publish}}(\textcolor{keyword}{const}\ std::filesystem::path\ \&from,\ \textcolor{keyword}{const}\ std::filesystem::path\ \&to)}
+\DoxyCodeLine{00046\ \{}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#ifdef\ \_WIN32}}
+\DoxyCodeLine{00048\ \ \ \textcolor{keywordflow}{if}\ (!MoveFileExW(from.c\_str(),\ to.c\_str(),\ MOVEFILE\_REPLACE\_EXISTING))}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordflow}{throw}\ std::filesystem::filesystem\_error(}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}publish\ export"{}},}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ from,}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ to,}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ std::error\_code(GetLastError(),\ std::system\_category()));}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00055\ \ \ std::filesystem::rename(from,\ to);}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00057\ \}}
+\DoxyCodeLine{00058\ \}\ \textcolor{comment}{//\ namespace\ hmap::streaming\_detail}}
+
+\end{DoxyCode}

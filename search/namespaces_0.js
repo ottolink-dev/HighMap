@@ -9,5 +9,6 @@ var searchData=
   ['hmap_3a_3alog_6',['log',['../namespacehmap_1_1log.html',1,'hmap']]],
   ['hmap_3a_3alog_3a_3adetail_7',['detail',['../namespacehmap_1_1log_1_1detail.html',1,'hmap::log']]],
   ['hmap_3a_3aneighborhood_8',['neighborhood',['../namespacehmap_1_1neighborhood.html',1,'hmap']]],
-  ['hmap_3a_3ava_9',['va',['../namespacehmap_1_1va.html',1,'hmap']]]
+  ['hmap_3a_3astreaming_5fdetail_9',['streaming_detail',['../namespacehmap_1_1streaming__detail.html',1,'hmap']]],
+  ['hmap_3a_3ava_10',['va',['../namespacehmap_1_1va.html',1,'hmap']]]
 ];

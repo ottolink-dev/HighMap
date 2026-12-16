@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespacehmap_1_1streaming__detail" kind="namespace" language="C++">
+    <compoundname>hmap::streaming_detail</compoundname>
+    <innerclass refid="classhmap_1_1streaming__detail_1_1Heightmap" prot="public">hmap::streaming_detail::Heightmap</innerclass>
+    <innerclass refid="structhmap_1_1streaming__detail_1_1Options" prot="public">hmap::streaming_detail::Options</innerclass>
+    <innerclass refid="structhmap_1_1streaming__detail_1_1Vertex" prot="public">hmap::streaming_detail::Vertex</innerclass>
+    <innerclass refid="structhmap_1_1streaming__detail_1_1TileMesh" prot="public">hmap::streaming_detail::TileMesh</innerclass>
+    <innerclass refid="classhmap_1_1streaming__detail_1_1Triangulator" prot="public">hmap::streaming_detail::Triangulator</innerclass>
+    <innerclass refid="structhmap_1_1streaming__detail_1_1Workspace" prot="public">hmap::streaming_detail::Workspace</innerclass>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="namespacehmap_1_1streaming__detail_1a1cef5d1b5540b630f7ffe0144c6d2d81" prot="public" static="no">
+        <type>std::function&lt; float(int, int)&gt;</type>
+        <definition>using hmap::streaming_detail::Sample =  std::function&lt;float(int, int)&gt;</definition>
+        <argsstring></argsstring>
+        <name>Sample</name>
+        <qualifiedname>hmap::streaming_detail::Sample</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/export/streaming/tiled_mesh.hpp" line="30" column="1" bodyfile="HighMap/src/export/streaming/tiled_mesh.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespacehmap_1_1streaming__detail_1a64dd828e9f2956a9ae1b7ef2fb2b686e" prot="public" static="no">
+        <type>std::function&lt; void(const <ref refid="structhmap_1_1streaming__detail_1_1TileMesh" kindref="compound">TileMesh</ref> &amp;)&gt;</type>
+        <definition>using hmap::streaming_detail::Sink =  std::function&lt;void(const TileMesh &amp;)&gt;</definition>
+        <argsstring></argsstring>
+        <name>Sink</name>
+        <qualifiedname>hmap::streaming_detail::Sink</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/export/streaming/tiled_mesh.hpp" line="31" column="1" bodyfile="HighMap/src/export/streaming/tiled_mesh.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacehmap_1_1streaming__detail_1ae411d5078c731db4829b56f7ca5c3bc9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1streaming__detail_1_1TileMesh" kindref="compound">TileMesh</ref></type>
+        <definition>TileMesh hmap::streaming_detail::triangulate_legacy</definition>
+        <argsstring>(const Options &amp;o, const Sample &amp;sample)</argsstring>
+        <name>triangulate_legacy</name>
+        <qualifiedname>hmap::streaming_detail::triangulate_legacy</qualifiedname>
+        <param>
+          <type>const <ref refid="structhmap_1_1streaming__detail_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>o</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespacehmap_1_1streaming__detail_1a1cef5d1b5540b630f7ffe0144c6d2d81" kindref="member">Sample</ref> &amp;</type>
+          <declname>sample</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/export/streaming/tiled_mesh.cpp" line="148" column="10" bodyfile="HighMap/src/export/streaming/tiled_mesh.cpp" bodystart="148" bodyend="155" declfile="HighMap/src/export/streaming/tiled_mesh.hpp" declline="40" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1_1streaming__detail_1a1589d42282ae9207609afe3a5fd9931e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::streaming_detail::triangulate_tiled</definition>
+        <argsstring>(const Options &amp;o, const Sample &amp;sample, const Sink &amp;sink)</argsstring>
+        <name>triangulate_tiled</name>
+        <qualifiedname>hmap::streaming_detail::triangulate_tiled</qualifiedname>
+        <param>
+          <type>const <ref refid="structhmap_1_1streaming__detail_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>o</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespacehmap_1_1streaming__detail_1a1cef5d1b5540b630f7ffe0144c6d2d81" kindref="member">Sample</ref> &amp;</type>
+          <declname>sample</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespacehmap_1_1streaming__detail_1a64dd828e9f2956a9ae1b7ef2fb2b686e" kindref="member">Sink</ref> &amp;</type>
+          <declname>sink</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/export/streaming/tiled_mesh.cpp" line="157" column="6" bodyfile="HighMap/src/export/streaming/tiled_mesh.cpp" bodystart="157" bodyend="220" declfile="HighMap/src/export/streaming/tiled_mesh.hpp" declline="38" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1_1streaming__detail_1a8f04c8d2fd997265d340fa45091fd903" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::streaming_detail::publish</definition>
+        <argsstring>(const std::filesystem::path &amp;from, const std::filesystem::path &amp;to)</argsstring>
+        <name>publish</name>
+        <qualifiedname>hmap::streaming_detail::publish</qualifiedname>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <declname>to</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/export/streaming/workspace.hpp" line="45" column="13" bodyfile="HighMap/src/export/streaming/workspace.hpp" bodystart="45" bodyend="57"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="HighMap/src/export/streaming/heightmap.cpp" line="6" column="1"/>
+  </compounddef>
+</doxygen>

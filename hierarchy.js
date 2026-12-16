@@ -43,6 +43,7 @@ var hierarchy =
     [ "hmap::GaussianPulseFunction", "classhmap_1_1GaussianPulseFunction.html", null ],
     [ "hmap::GaussianPush", "structhmap_1_1GaussianPush.html", null ],
     [ "hmap::detail::tiled::Heightmap", "classhmap_1_1detail_1_1tiled_1_1Heightmap.html", null ],
+    [ "hmap::streaming_detail::Heightmap", "classhmap_1_1streaming__detail_1_1Heightmap.html", null ],
     [ "hmap::HeightmapMesh", "structhmap_1_1HeightmapMesh.html", null ],
     [ "hmap::HeightmapTileMesh", "structhmap_1_1HeightmapTileMesh.html", null ],
     [ "hmap::ICommunicator", "classhmap_1_1ICommunicator.html", [
@@ -106,6 +107,7 @@ var hierarchy =
       [ "hmap::WorleyDoubleFunction", "classhmap_1_1WorleyDoubleFunction.html", null ],
       [ "hmap::WorleyFunction", "classhmap_1_1WorleyFunction.html", null ]
     ] ],
+    [ "hmap::streaming_detail::Options", "structhmap_1_1streaming__detail_1_1Options.html", null ],
     [ "hmap::PatchMap", "structhmap_1_1PatchMap.html", null ],
     [ "hmap::PdfSampler", "classhmap_1_1PdfSampler.html", null ],
     [ "hmap::gpu::McDonaldParams::PhysicalParams", "structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html", null ],
@@ -134,6 +136,9 @@ var hierarchy =
     [ "hmap::Species", "structhmap_1_1Species.html", null ],
     [ "hmap::SpeciesLookup", "structhmap_1_1SpeciesLookup.html", null ],
     [ "hmap::StepFunction", "classhmap_1_1StepFunction.html", null ],
+    [ "hmap::StreamAssetOptions", "structhmap_1_1StreamAssetOptions.html", null ],
+    [ "hmap::StreamExportStats", "structhmap_1_1StreamExportStats.html", null ],
+    [ "hmap::StreamImageStats", "structhmap_1_1StreamImageStats.html", null ],
     [ "hmap::TerrainAlignment", "structhmap_1_1TerrainAlignment.html", null ],
     [ "hmap::TerrainTextureParams", "structhmap_1_1TerrainTextureParams.html", null ],
     [ "hmap::TerrainTriMesh", "classhmap_1_1TerrainTriMesh.html", null ],
@@ -149,6 +154,7 @@ var hierarchy =
     [ "hmap::TiledMeshVertex", "structhmap_1_1TiledMeshVertex.html", null ],
     [ "hmap::TileKey", "structhmap_1_1TileKey.html", null ],
     [ "hmap::TileKeyHash", "structhmap_1_1TileKeyHash.html", null ],
+    [ "hmap::streaming_detail::TileMesh", "structhmap_1_1streaming__detail_1_1TileMesh.html", null ],
     [ "hmap::TileStorage", "classhmap_1_1TileStorage.html", [
       [ "hmap::DiskLruTileStorage", "classhmap_1_1DiskLruTileStorage.html", null ],
       [ "hmap::RamTileStorage", "classhmap_1_1RamTileStorage.html", null ]
@@ -156,13 +162,16 @@ var hierarchy =
     [ "hmap::Timer", "classhmap_1_1Timer.html", null ],
     [ "hmap::TerrainTriMesh::Triangle", "structhmap_1_1TerrainTriMesh_1_1Triangle.html", null ],
     [ "hmap::detail::tiled::Triangulator", "classhmap_1_1detail_1_1tiled_1_1Triangulator.html", null ],
+    [ "hmap::streaming_detail::Triangulator", "classhmap_1_1streaming__detail_1_1Triangulator.html", null ],
     [ "hmap::UvRect", "structhmap_1_1UvRect.html", null ],
     [ "hmap::UvTile", "structhmap_1_1UvTile.html", null ],
+    [ "hmap::streaming_detail::Vertex", "structhmap_1_1streaming__detail_1_1Vertex.html", null ],
     [ "hmap::VirtualArray", "structhmap_1_1VirtualArray.html", null ],
     [ "hmap::VirtualTexture", "classhmap_1_1VirtualTexture.html", null ],
     [ "hmap::VirtualTextureStorage", "structhmap_1_1VirtualTextureStorage.html", null ],
     [ "hmap::WaveDuneFunction", "classhmap_1_1WaveDuneFunction.html", null ],
     [ "hmap::WaveSineFunction", "classhmap_1_1WaveSineFunction.html", null ],
     [ "hmap::WaveSquareFunction", "classhmap_1_1WaveSquareFunction.html", null ],
-    [ "hmap::WaveTriangularFunction", "classhmap_1_1WaveTriangularFunction.html", null ]
+    [ "hmap::WaveTriangularFunction", "classhmap_1_1WaveTriangularFunction.html", null ],
+    [ "hmap::streaming_detail::Workspace", "structhmap_1_1streaming__detail_1_1Workspace.html", null ]
 ];

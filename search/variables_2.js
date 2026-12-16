@@ -20,11 +20,12 @@ var searchData=
   ['concurrent_5ftile_5fdepth_17',['concurrent_tile_depth',['../namespacehmap.html#adf00f4e136459ccf3f99e673a44d24e5',1,'hmap']]],
   ['config_18',['config',['../structhmap_1_1BigTiffWriter_1_1Impl.html#a8bf913a264952038398bca582e956847',1,'hmap::BigTiffWriter::Impl::config'],['../structhmap_1_1OpenCVWriter_1_1Impl.html#ac849629dde1ec2d35b849704685027ef',1,'hmap::OpenCVWriter::Impl::config'],['../structhmap_1_1OpenEXRWriter_1_1Impl.html#aa052a4d977058befcbafdee5746321c5',1,'hmap::OpenEXRWriter::Impl::config']]],
   ['contrast_19',['contrast',['../structhmap_1_1ColorAdjust.html#a9d4b1c3d2a6af81d3d5c61491782a74d',1,'hmap::ColorAdjust']]],
-  ['cos_5fa_20',['cos_a',['../classhmap_1_1GenericFractalFunction.html#aa76b12133e29ddea5c853083e53d1699',1,'hmap::GenericFractalFunction']]],
-  ['count_21',['count',['../structhmap_1_1AssertResults.html#a4c628df3519b0272201adac2607573a9',1,'hmap::AssertResults::count'],['../structhmap_1_1RadixHeap.html#a2a48e1c5aa4fbbf9a37952a54610e3b4',1,'hmap::RadixHeap::count']]],
-  ['cover_22',['cover',['../structhmap_1_1TerrainTextureParams.html#a29c789a4132d34e528c302a56e7c9625',1,'hmap::TerrainTextureParams::cover'],['../structhmap_1_1BiomeColors.html#a563e1ffec63f3eca7c329f38784fa107',1,'hmap::BiomeColors::cover'],['../structhmap_1_1BiomeFieldColors.html#ad28a86098f76be48a46519ccb7770ca0',1,'hmap::BiomeFieldColors::cover']]],
-  ['coverage_5fdepth_23',['coverage_depth',['../structhmap_1_1SnowpackParams.html#a24b046ab3b1b4a48de68380780322913',1,'hmap::SnowpackParams']]],
-  ['crit_5fslope_24',['crit_slope',['../structhmap_1_1gpu_1_1McDonaldParams.html#a15250e4ae46007787eadad79bad7f2d0',1,'hmap::gpu::McDonaldParams::crit_slope'],['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0263976fe02450aa64b248927d359582',1,'hmap::gpu::McDonaldParams::PhysicalParams::crit_slope']]],
-  ['cx_25',['cx',['../structhmap_1_1AffineTransform2D.html#a2dbdf74c170cc900b905b3a0f43e7114',1,'hmap::AffineTransform2D']]],
-  ['cy_26',['cy',['../structhmap_1_1AffineTransform2D.html#a2388d285b5af7faacd16cb9c47273434',1,'hmap::AffineTransform2D']]]
+  ['copy_5fbuffer_5fbytes_20',['copy_buffer_bytes',['../structhmap_1_1StreamExportStats.html#acfad2e536f03953bc4f3f06b54d30020',1,'hmap::StreamExportStats']]],
+  ['cos_5fa_21',['cos_a',['../classhmap_1_1GenericFractalFunction.html#aa76b12133e29ddea5c853083e53d1699',1,'hmap::GenericFractalFunction']]],
+  ['count_22',['count',['../structhmap_1_1AssertResults.html#a4c628df3519b0272201adac2607573a9',1,'hmap::AssertResults::count'],['../structhmap_1_1RadixHeap.html#a2a48e1c5aa4fbbf9a37952a54610e3b4',1,'hmap::RadixHeap::count']]],
+  ['cover_23',['cover',['../structhmap_1_1TerrainTextureParams.html#a29c789a4132d34e528c302a56e7c9625',1,'hmap::TerrainTextureParams::cover'],['../structhmap_1_1BiomeColors.html#a563e1ffec63f3eca7c329f38784fa107',1,'hmap::BiomeColors::cover'],['../structhmap_1_1BiomeFieldColors.html#ad28a86098f76be48a46519ccb7770ca0',1,'hmap::BiomeFieldColors::cover']]],
+  ['coverage_5fdepth_24',['coverage_depth',['../structhmap_1_1SnowpackParams.html#a24b046ab3b1b4a48de68380780322913',1,'hmap::SnowpackParams']]],
+  ['crit_5fslope_25',['crit_slope',['../structhmap_1_1gpu_1_1McDonaldParams.html#a15250e4ae46007787eadad79bad7f2d0',1,'hmap::gpu::McDonaldParams::crit_slope'],['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a0263976fe02450aa64b248927d359582',1,'hmap::gpu::McDonaldParams::PhysicalParams::crit_slope']]],
+  ['cx_26',['cx',['../structhmap_1_1AffineTransform2D.html#a2dbdf74c170cc900b905b3a0f43e7114',1,'hmap::AffineTransform2D']]],
+  ['cy_27',['cy',['../structhmap_1_1AffineTransform2D.html#a2388d285b5af7faacd16cb9c47273434',1,'hmap::AffineTransform2D']]]
 ];

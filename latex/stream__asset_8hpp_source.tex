@@ -1,0 +1,82 @@
+\doxysection{stream\+\_\+asset.\+hpp}
+\hypertarget{stream__asset_8hpp_source}{}\label{stream__asset_8hpp_source}\index{HighMap/include/highmap/export/stream\_asset.hpp@{HighMap/include/highmap/export/stream\_asset.hpp}}
+\mbox{\hyperlink{stream__asset_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{colorize_8hpp}{highmap/colorize.hpp}}"{}}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <cstddef>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <filesystem>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
+\DoxyCodeLine{00008\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1VirtualArray}{VirtualArray}};}
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1VirtualTexture}{VirtualTexture}};}
+\DoxyCodeLine{00011\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1StreamAssetOptions}{StreamAssetOptions}}}
+\DoxyCodeLine{00012\ \{}
+\DoxyCodeLine{00013\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1StreamAssetOptions_a027847a5f0681cd25d788286e8ed9dd0}{tile\_cells}}\ =\ 128;}
+\DoxyCodeLine{00014\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1StreamAssetOptions_a4ed56a00433b0d0edcb58971e8b7184a}{epsilon}}\ =\ 0.0005f;}
+\DoxyCodeLine{00015\ \ \ \textcolor{keywordtype}{unsigned}\ \ \ \ \mbox{\hyperlink{structhmap_1_1StreamAssetOptions_a312a093ec2a14abccbd5ce58291c90a6}{workers}}\ =\ 1;}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1StreamAssetOptions_af4321256cf627f33060f04397875cb6b}{elevation\_scale}}\ =\ 0.2f;}
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1StreamAssetOptions_a892e30c448109383dd7b9be990c90230}{fit\_boundaries}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1StreamAssetOptions_afc64d24ee8a0872b890ed08962531864}{flip\_x}}\ =\ \textcolor{keyword}{false},\ \mbox{\hyperlink{structhmap_1_1StreamAssetOptions_a8777cb18d4569fc608248c9060dd5ac1}{flip\_y}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{unsigned}\ \ \ \ \mbox{\hyperlink{structhmap_1_1StreamAssetOptions_aadf539ba2c8a3dfdd1bb4f0281e4ac04}{source\_cache\_tiles\_per\_worker}}\ =\ 4;}
+\DoxyCodeLine{00020\ \ \ std::string\ \mbox{\hyperlink{structhmap_1_1StreamAssetOptions_ae5614bb296791998e9008c35756f3565}{texture\_filename}};}
+\DoxyCodeLine{00021\ \ \ std::string\ \mbox{\hyperlink{structhmap_1_1StreamAssetOptions_a5ae571366b70e0d1342ce2db99a89d0c}{normal\_filename}};}
+\DoxyCodeLine{00022\ \};}
+\DoxyCodeLine{00023\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1StreamExportStats}{StreamExportStats}}}
+\DoxyCodeLine{00024\ \{}
+\DoxyCodeLine{00025\ \ \ std::uint64\_t\ \mbox{\hyperlink{structhmap_1_1StreamExportStats_a47f1a95d5babd984bc89138a8cedb59d}{vertices}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1StreamExportStats_a2277f8579d3bd80c4fa07fc81a05058a}{triangles}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1StreamExportStats_ad0546ba87ba726e32c5eebe041dd383c}{tiles}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1StreamExportStats_af662f068addf643363265e681ca6185d}{source\_reads}}\ =\ 0;}
+\DoxyCodeLine{00026\ \ \ std::uint64\_t\ \mbox{\hyperlink{structhmap_1_1StreamExportStats_a57c4009fad9c77412e1a44e71d269b7a}{source\_tile\_acquisitions}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1StreamExportStats_ae92cd3353eb27fdfbce00fb71cb73150}{spool\_bytes}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1StreamExportStats_a6672a22859f47b34a8a112fb0e8a3e83}{output\_bytes}}\ =\ 0;}
+\DoxyCodeLine{00027\ \ \ std::size\_t\ \ \ \mbox{\hyperlink{structhmap_1_1StreamExportStats_abc15bbca624d6849cb12c6038ec8904f}{peak\_pinned\_source\_tiles}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1StreamExportStats_a5e889545054f14df392dc1d1b4fcdd7f}{peak\_source\_storage\_bytes}}\ =\ 0;}
+\DoxyCodeLine{00028\ \ \ std::size\_t\ \ \ \mbox{\hyperlink{structhmap_1_1StreamExportStats_abe45e523509275a56e08a635c91a5c50}{peak\_tile\_vertices}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1StreamExportStats_a972ad130ab4fefeca61fd73fe11e9b50}{peak\_tile\_triangles}}\ =\ 0;}
+\DoxyCodeLine{00029\ \ \ std::size\_t\ \ \ \mbox{\hyperlink{structhmap_1_1StreamExportStats_acfad2e536f03953bc4f3f06b54d30020}{copy\_buffer\_bytes}}\ =\ 1024\ *\ 1024;}
+\DoxyCodeLine{00030\ \ \ \textcolor{keywordtype}{double}\ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1StreamExportStats_a7544712349e8ad3ba44f85fd4bc20b12}{mesh\_seconds}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1StreamExportStats_af74c4faac1f2e0a2fc0f64fea3e1549e}{write\_seconds}}\ =\ 0;}
+\DoxyCodeLine{00031\ \ \ \textcolor{keywordtype}{double}\ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1StreamExportStats_a07355e475ba20957550bd265b4749be4}{max\_surface\_error}}\ =\ 0;}
+\DoxyCodeLine{00032\ \ \ std::uint64\_t\ \mbox{\hyperlink{structhmap_1_1StreamExportStats_a95874c65cf1ea0a6fa0822e631dd302b}{samples\_checked}}\ =\ 0;}
+\DoxyCodeLine{00033\ \ \ \textcolor{keywordtype}{long}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1StreamExportStats_a60dd2391d18e4245993529054e2c0859}{mesh\_peak\_rss\_kib}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1StreamExportStats_a440dc80d3992cd6019187b9ff5edf7e6}{export\_peak\_rss\_kib}}\ =\ 0;}
+\DoxyCodeLine{00034\ \};}
+\DoxyCodeLine{00035\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1StreamImageStats}{StreamImageStats}}}
+\DoxyCodeLine{00036\ \{}
+\DoxyCodeLine{00037\ \ \ std::uint64\_t\ \mbox{\hyperlink{structhmap_1_1StreamImageStats_a05ed0fbd1b56705c2a2ef3e2f6619a7d}{rows}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1StreamImageStats_a19658296b8adb66003b4674c11aef80b}{source\_tile\_acquisitions}}\ =\ 0;}
+\DoxyCodeLine{00038\ \ \ std::size\_t\ \ \ \mbox{\hyperlink{structhmap_1_1StreamImageStats_af79610e9e7fc793763c4cec7ac16a62e}{peak\_buffer\_bytes}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1StreamImageStats_a849ed26d6f25cf4c61808f42c9b4bf2f}{peak\_pinned\_source\_tiles}}\ =\ 0;}
+\DoxyCodeLine{00039\ \ \ std::size\_t\ \ \ \mbox{\hyperlink{structhmap_1_1StreamImageStats_a58bfe83b765a50dc94fa85cec19eeab4}{peak\_source\_storage\_bytes}}\ =\ 0;}
+\DoxyCodeLine{00040\ \};}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{comment}{//\ Sequential\ GLB\ export\ with\ tile-\/bounded\ RAM\ and\ disk\ spools.\ Welds\ shared}}
+\DoxyCodeLine{00043\ \textcolor{comment}{//\ borders\ by\ source\ sample\ identity.\ Does\ not\ emit\ vertex\ normals/tangents.}}
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ Epsilon\ bounds\ source-\/grid\ heights\ reconstructed\ using\ serialized\ float}}
+\DoxyCodeLine{00045\ \textcolor{comment}{//\ positions,\ in\ normalized\ source\ units,\ plus\ 2e-\/6\ arithmetic\ allowance.}}
+\DoxyCodeLine{00046\ \textcolor{comment}{//\ Throws\ before\ replacing\ the\ destination\ if\ the\ bound\ is\ not\ achievable.}}
+\DoxyCodeLine{00047\ \textcolor{comment}{//\ Heights\ must\ be\ finite\ in\ [-\/1,1].\ Masks\ are\ not\ supported.\ A\ zero\ elevation}}
+\DoxyCodeLine{00048\ \textcolor{comment}{//\ scale\ produces\ a\ flat\ mesh.\ GLB's\ 32-\/bit\ length\ limit\ is\ enforced.}}
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ Source\ storage\ keeps\ its\ existing\ policy;\ use\ disk-\/backed\ inputs\ to\ bound\ RAM.}}
+\DoxyCodeLine{00050\ \textcolor{comment}{//\ Disk\ spools,\ a\ sparse\ 4*width*height\ border\ table,\ and\ output\ coexist\ until}}
+\DoxyCodeLine{00051\ \textcolor{comment}{//\ publication.\ Texture\ references\ must\ be\ readable\ relative\ paths.}}
+\DoxyCodeLine{00052\ \mbox{\hyperlink{structhmap_1_1StreamExportStats}{StreamExportStats}}\ \mbox{\hyperlink{namespacehmap_adfa3b95411a783b4f9c6ba93b2bfb3ab}{export\_asset\_streamed}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1VirtualArray}{VirtualArray}}\ \&,}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::filesystem::path\ \&,}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1StreamAssetOptions}{StreamAssetOptions}}\ \&\ =\ \{\});}
+\DoxyCodeLine{00055\ StreamImageStats\ \ \mbox{\hyperlink{namespacehmap_ab9f51d92f8cf7a9dd6a1ac9192474c24}{write\_stream\_color\_png}}(\textcolor{keyword}{const}\ VirtualTexture\ \&,}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::filesystem::path\ \&,}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ flip\_x\ =\ \textcolor{keyword}{false},}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ flip\_y\ =\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00059\ StreamImageStats\ \ \mbox{\hyperlink{namespacehmap_a53d1b7ca4283b0af7b5a12c13106e8b5}{write\_stream\_normal\_png}}(\textcolor{keyword}{const}\ VirtualArray\ \&,}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::filesystem::path\ \&,}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ flip\_x\ =\ \textcolor{keyword}{false},}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ flip\_y\ =\ \textcolor{keyword}{false},}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ VirtualTexture\ \ \ *detail\ =\ \textcolor{keyword}{nullptr},}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ detail\_scale\ =\ 1.f,}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9b}{NormalMapBlendingMethod}}\ blend\ =\ \mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9bac248af7dd230247485e3c09a663cedd0}{NMAP\_LINEAR}});}
+\DoxyCodeLine{00066\ \textcolor{comment}{//\ Stages\ the\ mesh\ and\ its\ PNG\ sidecars\ before\ publishing\ any\ output.\ Roll\ back}}
+\DoxyCodeLine{00067\ \textcolor{comment}{//\ ordinary\ publication\ errors;\ not\ a\ crash-\/durable\ multi-\/file\ transaction.}}
+\DoxyCodeLine{00068\ StreamExportStats\ \mbox{\hyperlink{namespacehmap_a28be647845f4c8649a4d071def5bb46b}{export\_asset\_streamed\_bundle}}(}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keyword}{const}\ VirtualArray\ \&,}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keyword}{const}\ std::filesystem::path\ \&output\_glb,}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keyword}{const}\ VirtualTexture\ \ \ \ \ \ \ \ *color,}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keyword}{const}\ VirtualTexture\ \ \ \ \ \ \ \ *detail,}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keyword}{const}\ StreamAssetOptions\ \&\ =\ \{\},}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ detail\_scale\ =\ 1.f,}
+\DoxyCodeLine{00075\ \ \ \ \ \mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9b}{NormalMapBlendingMethod}}\ blend\ =\ \mbox{\hyperlink{namespacehmap_abc952321c99ec11d60b4037e3d27db9bac248af7dd230247485e3c09a663cedd0}{NMAP\_LINEAR}});}
+\DoxyCodeLine{00076\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
+
+\end{DoxyCode}

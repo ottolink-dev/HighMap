@@ -35,6 +35,6 @@ var searchData=
   ['normalized_5fshape_5ffactor_5frel_32',['normalized_shape_factor_rel',['../classhmap_1_1CoordFrame.html#a79df20e43ce62599f2cfb86b7adc12ce',1,'hmap::CoordFrame']]],
   ['num_5fchannels_33',['num_channels',['../classhmap_1_1Texture.html#a3d94e8bea60fdb4d2cd505f67f60e2c4',1,'hmap::Texture']]],
   ['num_5fedges_34',['num_edges',['../classhmap_1_1Graph.html#a99a6f2b1940db4c49cbf51dcb592a198',1,'hmap::Graph']]],
-  ['numpoints_35',['NumPoints',['../classhmap_1_1detail_1_1tiled_1_1Triangulator.html#a2e417de987a6b4905b955bde04c9487c',1,'hmap::detail::tiled::Triangulator']]],
-  ['numtriangles_36',['NumTriangles',['../classhmap_1_1detail_1_1tiled_1_1Triangulator.html#a18dd206ca8b02c06d2662b87ea880a01',1,'hmap::detail::tiled::Triangulator']]]
+  ['numpoints_35',['NumPoints',['../classhmap_1_1streaming__detail_1_1Triangulator.html#a9f74d8867dea1de479a42b7d635c2660',1,'hmap::streaming_detail::Triangulator::NumPoints()'],['../classhmap_1_1detail_1_1tiled_1_1Triangulator.html#a2e417de987a6b4905b955bde04c9487c',1,'hmap::detail::tiled::Triangulator::NumPoints()']]],
+  ['numtriangles_36',['NumTriangles',['../classhmap_1_1streaming__detail_1_1Triangulator.html#a916c9ed0e8f8f09c275fd1690760fd87',1,'hmap::streaming_detail::Triangulator::NumTriangles()'],['../classhmap_1_1detail_1_1tiled_1_1Triangulator.html#a18dd206ca8b02c06d2662b87ea880a01',1,'hmap::detail::tiled::Triangulator::NumTriangles()']]]
 ];

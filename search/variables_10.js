@@ -13,7 +13,7 @@ var searchData=
   ['relief_5fscale_10',['relief_scale',['../structhmap_1_1gpu_1_1McDonaldParams.html#a37f6ecca05e08dd313553aa601023d08',1,'hmap::gpu::McDonaldParams']]],
   ['remap_5fmax_11',['remap_max',['../structhmap_1_1ImageWriterConfig.html#ac758f750850b5f064a647b14e8505232',1,'hmap::ImageWriterConfig']]],
   ['remap_5fmin_12',['remap_min',['../structhmap_1_1ImageWriterConfig.html#af0c7c17bdff85662e0a448d9162dc1f8',1,'hmap::ImageWriterConfig']]],
-  ['reported_5ferror_13',['reported_error',['../structhmap_1_1HeightmapTileMesh.html#a2c66864d04ed0e5dbf752504430069b0',1,'hmap::HeightmapTileMesh']]],
+  ['reported_5ferror_13',['reported_error',['../structhmap_1_1HeightmapTileMesh.html#a2c66864d04ed0e5dbf752504430069b0',1,'hmap::HeightmapTileMesh::reported_error'],['../structhmap_1_1streaming__detail_1_1TileMesh.html#a4bbb3126d88189ef8c6ffabdc527072c',1,'hmap::streaming_detail::TileMesh::reported_error']]],
   ['repose_5fslope_14',['repose_slope',['../structhmap_1_1SnowpackParams.html#a7ce20e02c2c4b976c4fafad9d558b5c1',1,'hmap::SnowpackParams']]],
   ['respawn_5fout_5fof_5fbounds_15',['respawn_out_of_bounds',['../structhmap_1_1RockSimulationOptions.html#a78f0777ea563f1e4da954608278fb544',1,'hmap::RockSimulationOptions']]],
   ['ret_16',['ret',['../structhmap_1_1AssertResults.html#a8999b609fb640f3c04ee1c54d2195ef5',1,'hmap::AssertResults']]],
@@ -23,7 +23,8 @@ var searchData=
   ['rock_5fexposure_20',['rock_exposure',['../structhmap_1_1SnowpackParams.html#aeda12ebd21a680dbdad55aee8f2cb229',1,'hmap::SnowpackParams']]],
   ['rock_5ftalus_21',['rock_talus',['../structhmap_1_1TerrainTextureParams.html#aee3761b5126695abf6719969fef1b1a4',1,'hmap::TerrainTextureParams']]],
   ['rolling_5fresistance_22',['rolling_resistance',['../structhmap_1_1RockSimulationOptions.html#a60d030d641551fccabed148ab4bb8b17',1,'hmap::RockSimulationOptions']]],
-  ['runout_23',['runout',['../structhmap_1_1SnowpackParams.html#a45eaed18ff85e881a782cf73bd78c306',1,'hmap::SnowpackParams']]],
-  ['rx_24',['rx',['../classhmap_1_1RectangleFunction.html#a4cb4e1ecf55533045db6f660d410de2f',1,'hmap::RectangleFunction']]],
-  ['ry_25',['ry',['../classhmap_1_1RectangleFunction.html#a522e126417d6f1b6b8069ee05cf523a7',1,'hmap::RectangleFunction']]]
+  ['rows_23',['rows',['../structhmap_1_1StreamImageStats.html#a05ed0fbd1b56705c2a2ef3e2f6619a7d',1,'hmap::StreamImageStats']]],
+  ['runout_24',['runout',['../structhmap_1_1SnowpackParams.html#a45eaed18ff85e881a782cf73bd78c306',1,'hmap::SnowpackParams']]],
+  ['rx_25',['rx',['../classhmap_1_1RectangleFunction.html#a4cb4e1ecf55533045db6f660d410de2f',1,'hmap::RectangleFunction']]],
+  ['ry_26',['ry',['../classhmap_1_1RectangleFunction.html#a522e126417d6f1b6b8069ee05cf523a7',1,'hmap::RectangleFunction']]]
 ];

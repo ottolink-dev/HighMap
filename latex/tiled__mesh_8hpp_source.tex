@@ -1,0 +1,47 @@
+\doxysection{tiled\+\_\+mesh.\+hpp}
+\hypertarget{tiled__mesh_8hpp_source}{}\label{tiled__mesh_8hpp_source}\index{HighMap/src/export/streaming/tiled\_mesh.hpp@{HighMap/src/export/streaming/tiled\_mesh.hpp}}
+\mbox{\hyperlink{tiled__mesh_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <array>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap_1_1streaming__detail}{hmap::streaming\_detail}}}
+\DoxyCodeLine{00008\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Options}{Options}}}
+\DoxyCodeLine{00010\ \{}
+\DoxyCodeLine{00011\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Options_a4982a564f481ac158b4f74742d2e1d06}{width}}\ =\ 0,\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Options_a7be6909fb8a9e4262a447d06c870300c}{height}}\ =\ 0;}
+\DoxyCodeLine{00012\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Options_a1e540a48117f11a91c6b417e3398f072}{tile\_cells}}\ =\ 128;\ \ \textcolor{comment}{//\ Tile\ has\ up\ to\ tile\_cells+1\ samples\ per\ axis.}}
+\DoxyCodeLine{00013\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Options_ad4b449404b0e3a91e2b520da23d9b288}{epsilon}}\ =\ 0.0005f;\ \textcolor{comment}{//\ Vertical\ error\ in\ source-\/height\ units.}}
+\DoxyCodeLine{00014\ \ \ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Options_af3bf867285864f1c56a3352e777d575c}{workers}}\ =\ 1;}
+\DoxyCodeLine{00015\ \};}
+\DoxyCodeLine{00016\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Vertex}{Vertex}}}
+\DoxyCodeLine{00017\ \{}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Vertex_ac8dab6f754172b92d0219be461672528}{x}},\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Vertex_ab1cdb548531df6136811db0d05396580}{y}};}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Vertex_ad9b7f1516fc285b698b1cc513e0bcff1}{z}};}
+\DoxyCodeLine{00020\ \ \ std::uint64\_t\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Vertex_afd34c298fb4557681d251e80a47fbf89}{id}};}
+\DoxyCodeLine{00021\ \};}
+\DoxyCodeLine{00022\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh}{TileMesh}}}
+\DoxyCodeLine{00023\ \{}
+\DoxyCodeLine{00024\ \ \ std::uint64\_t\ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh_a5cfd9e4bee86ee8d56e50174cd105a37}{tile\_index}};}
+\DoxyCodeLine{00025\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh_ae448e66abec6d78172ed180ccb7407bf}{x0}},\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh_a03bfc67bcfd402f74cbe07506a9b86f3}{y0}},\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh_afd3c68ec8808f36609abd664bc5f061f}{x1}},\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh_a8c62625064fa814dc52793189cb7ea7e}{y1}};\ \textcolor{comment}{//\ Inclusive\ global\ sample\ bounds.}}
+\DoxyCodeLine{00026\ \ \ std::vector<Vertex>\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh_a8eea732a9f9f585490fd7f614c43aa78}{vertices}};}
+\DoxyCodeLine{00027\ \ \ std::vector<std::array<std::uint32\_t,\ 3>>\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh_ab048199c0188be533e2ab65f0671263f}{triangles}};}
+\DoxyCodeLine{00028\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh_a4bbb3126d88189ef8c6ffabdc527072c}{reported\_error}}\ =\ 0;}
+\DoxyCodeLine{00029\ \};}
+\DoxyCodeLine{00030\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacehmap_1_1streaming__detail_a1cef5d1b5540b630f7ffe0144c6d2d81}{Sample}}\ =\ std::function<float(\textcolor{keywordtype}{int},\ \textcolor{keywordtype}{int})>;}
+\DoxyCodeLine{00031\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacehmap_1_1streaming__detail_a64dd828e9f2956a9ae1b7ef2fb2b686e}{Sink}}\ =\ std::function<void(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh}{TileMesh}}\ \&)>;}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ Source\ heights\ must\ be\ finite\ and\ normalized\ to\ [-\/1,1].\ The\ original\ float}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ candidate\ arithmetic\ is\ retained;\ tests\ allow\ 1e-\/6\ reconstruction\ roundoff.}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//\ Source\ must\ be\ deterministic\ and\ thread-\/safe\ for\ workers>1.\ Callback\ is\ serialized;}}
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ delivery\ order\ is\ unspecified\ for\ workers>1.\ Retaining\ results\ is\ sink-\/owned\ memory.}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ Throws\ on\ invalid\ options,\ nonfinite/out-\/of-\/range\ heights,\ source/sink\ exceptions.}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ Previously\ delivered\ tiles\ are\ not\ rolled\ back\ on\ failure;\ sink\ owns\ cleanup.}}
+\DoxyCodeLine{00038\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a1589d42282ae9207609afe3a5fd9931e}{triangulate\_tiled}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Options}{Options}}\ \&,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a1cef5d1b5540b630f7ffe0144c6d2d81}{Sample}}\ \&,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a64dd828e9f2956a9ae1b7ef2fb2b686e}{Sink}}\ \&);}
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ Original\ corner-\/seeded\ hmm\ run,\ for\ whole-\/map\ comparison.\ Ignores\ tile\_cells/workers.}}
+\DoxyCodeLine{00040\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh}{TileMesh}}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_ae411d5078c731db4829b56f7ca5c3bc9}{triangulate\_legacy}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Options}{Options}}\ \&,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a1cef5d1b5540b630f7ffe0144c6d2d81}{Sample}}\ \&);}
+\DoxyCodeLine{00041\ \}\ \textcolor{comment}{//\ namespace\ hmap::streaming\_detail}}
+
+\end{DoxyCode}

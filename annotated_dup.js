@@ -11,6 +11,14 @@ var annotated_dup =
       [ "log", "namespacehmap_1_1log.html", [
         [ "format_string_with_loc", "structhmap_1_1log_1_1format__string__with__loc.html", "structhmap_1_1log_1_1format__string__with__loc" ]
       ] ],
+      [ "streaming_detail", "namespacehmap_1_1streaming__detail.html", [
+        [ "Heightmap", "classhmap_1_1streaming__detail_1_1Heightmap.html", "classhmap_1_1streaming__detail_1_1Heightmap" ],
+        [ "Options", "structhmap_1_1streaming__detail_1_1Options.html", "structhmap_1_1streaming__detail_1_1Options" ],
+        [ "Vertex", "structhmap_1_1streaming__detail_1_1Vertex.html", "structhmap_1_1streaming__detail_1_1Vertex" ],
+        [ "TileMesh", "structhmap_1_1streaming__detail_1_1TileMesh.html", "structhmap_1_1streaming__detail_1_1TileMesh" ],
+        [ "Triangulator", "classhmap_1_1streaming__detail_1_1Triangulator.html", "classhmap_1_1streaming__detail_1_1Triangulator" ],
+        [ "Workspace", "structhmap_1_1streaming__detail_1_1Workspace.html", "structhmap_1_1streaming__detail_1_1Workspace" ]
+      ] ],
       [ "detail", "namespacehmap_1_1detail.html", [
         [ "tiled", "namespacehmap_1_1detail_1_1tiled.html", [
           [ "Heightmap", "classhmap_1_1detail_1_1tiled_1_1Heightmap.html", "classhmap_1_1detail_1_1tiled_1_1Heightmap" ],
@@ -38,6 +46,9 @@ var annotated_dup =
       [ "ImageWriter", "classhmap_1_1ImageWriter.html", "classhmap_1_1ImageWriter" ],
       [ "OpenCVWriter", "classhmap_1_1OpenCVWriter.html", "classhmap_1_1OpenCVWriter" ],
       [ "OpenEXRWriter", "classhmap_1_1OpenEXRWriter.html", "classhmap_1_1OpenEXRWriter" ],
+      [ "StreamAssetOptions", "structhmap_1_1StreamAssetOptions.html", "structhmap_1_1StreamAssetOptions" ],
+      [ "StreamExportStats", "structhmap_1_1StreamExportStats.html", "structhmap_1_1StreamExportStats" ],
+      [ "StreamImageStats", "structhmap_1_1StreamImageStats.html", "structhmap_1_1StreamImageStats" ],
       [ "PointOfInterest", "structhmap_1_1PointOfInterest.html", "structhmap_1_1PointOfInterest" ],
       [ "PoiGenerationOptions", "structhmap_1_1PoiGenerationOptions.html", "structhmap_1_1PoiGenerationOptions" ],
       [ "ArrayFunction", "classhmap_1_1ArrayFunction.html", "classhmap_1_1ArrayFunction" ],

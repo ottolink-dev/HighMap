@@ -23,6 +23,9 @@
     <innerclass refid="classhmap_1_1ImageWriter" prot="public">hmap::ImageWriter</innerclass>
     <innerclass refid="classhmap_1_1OpenCVWriter" prot="public">hmap::OpenCVWriter</innerclass>
     <innerclass refid="classhmap_1_1OpenEXRWriter" prot="public">hmap::OpenEXRWriter</innerclass>
+    <innerclass refid="structhmap_1_1StreamAssetOptions" prot="public">hmap::StreamAssetOptions</innerclass>
+    <innerclass refid="structhmap_1_1StreamExportStats" prot="public">hmap::StreamExportStats</innerclass>
+    <innerclass refid="structhmap_1_1StreamImageStats" prot="public">hmap::StreamImageStats</innerclass>
     <innerclass refid="structhmap_1_1PointOfInterest" prot="public">hmap::PointOfInterest</innerclass>
     <innerclass refid="structhmap_1_1PoiGenerationOptions" prot="public">hmap::PoiGenerationOptions</innerclass>
     <innerclass refid="classhmap_1_1ArrayFunction" prot="public">hmap::ArrayFunction</innerclass>
@@ -137,6 +140,7 @@
     <innernamespace refid="namespacehmap_1_1neighborhood">hmap::neighborhood</innernamespace>
     <innernamespace refid="namespacehmap_1_1log">hmap::log</innernamespace>
     <innernamespace refid="namespacehmap_1_1cte">hmap::cte</innernamespace>
+    <innernamespace refid="namespacehmap_1_1streaming__detail">hmap::streaming_detail</innernamespace>
     <innernamespace refid="namespacehmap_1_1detail">hmap::detail</innernamespace>
     <sectiondef kind="enum">
       <memberdef kind="enum" id="namespacehmap_1a5101273ec456f5267dddc3e22dae223b" prot="public" static="no" strong="no">
@@ -4207,7 +4211,7 @@
 <parametername>array</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap to deform (modified in place). </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> to deform (modified in place). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -6038,7 +6042,7 @@
 <parametername>blend_method</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The method used for blending multiple kernel stamps. Options may include additive, maximum, minimum, etc. </para>
+<para>The method used for blending multiple kernel stamps. <ref refid="structhmap_1_1streaming__detail_1_1Options" kindref="compound">Options</ref> may include additive, maximum, minimum, etc. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -7589,7 +7593,7 @@
 <parametername>dist_fct</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The distance function to be used for calculating the falloff. Options include Euclidian and others, with <computeroutput><ref refid="namespacehmap_1a670f50d6c08ecd639d42db9c75a5273aab5937b3ae1efaa098f517fe7c761b781" kindref="member">DistanceFunction::EUCLIDIAN</ref></computeroutput> as the default. </para>
+<para>The distance function to be used for calculating the falloff. <ref refid="structhmap_1_1streaming__detail_1_1Options" kindref="compound">Options</ref> include Euclidian and others, with <computeroutput><ref refid="namespacehmap_1a670f50d6c08ecd639d42db9c75a5273aab5937b3ae1efaa098f517fe7c761b781" kindref="member">DistanceFunction::EUCLIDIAN</ref></computeroutput> as the default. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -9063,7 +9067,7 @@
 <parametername direction="inout">z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array to modify in place. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array to modify in place. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -9288,7 +9292,7 @@
 <parametername direction="inout">z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array to modify in place. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array to modify in place. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -9561,7 +9565,7 @@
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap to modify in place. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> to modify in place. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -9850,7 +9854,7 @@
 <parametername direction="inout">z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap to modify (2D array of elevations). </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> to modify (2D array of elevations). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -16337,7 +16341,7 @@ additional_depth)</computeroutput>.</para>
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array to modify. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array to modify. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -17704,7 +17708,7 @@ additional_depth)</computeroutput>.</para>
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array to be eroded in-place. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array to be eroded in-place. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -17916,7 +17920,7 @@ additional_depth)</computeroutput>.</para>
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array to be eroded in-place. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array to be eroded in-place. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -19866,6 +19870,154 @@ Each tile is extracted using slicing, adjusted for overlap if specified, and the
         <inbodydescription>
         </inbodydescription>
         <location file="HighMap/src/export/export_usd.cpp" line="344" column="6" bodyfile="HighMap/src/export/export_usd.cpp" bodystart="344" bodyend="469" declfile="HighMap/include/highmap/export/scene.hpp" declline="66" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1adfa3b95411a783b4f9c6ba93b2bfb3ab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1StreamExportStats" kindref="compound">StreamExportStats</ref></type>
+        <definition>StreamExportStats hmap::export_asset_streamed</definition>
+        <argsstring>(const VirtualArray &amp;, const std::filesystem::path &amp;, const StreamAssetOptions &amp;={})</argsstring>
+        <name>export_asset_streamed</name>
+        <qualifiedname>hmap::export_asset_streamed</qualifiedname>
+        <param>
+          <type>const <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> &amp;</type>
+        </param>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1StreamAssetOptions" kindref="compound">StreamAssetOptions</ref> &amp;</type>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/export/stream_asset.hpp" line="52" column="19" declfile="HighMap/include/highmap/export/stream_asset.hpp" declline="52" declcolumn="19"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1ab9f51d92f8cf7a9dd6a1ac9192474c24" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1StreamImageStats" kindref="compound">StreamImageStats</ref></type>
+        <definition>StreamImageStats hmap::write_stream_color_png</definition>
+        <argsstring>(const VirtualTexture &amp;, const std::filesystem::path &amp;, bool flip_x=false, bool flip_y=false)</argsstring>
+        <name>write_stream_color_png</name>
+        <qualifiedname>hmap::write_stream_color_png</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1VirtualTexture" kindref="compound">VirtualTexture</ref> &amp;</type>
+          <defname>source</defname>
+        </param>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <defname>out</defname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>flip_x</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>flip_y</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/export/stream_images.cpp" line="214" column="18" bodyfile="HighMap/src/export/stream_images.cpp" bodystart="214" bodyend="255" declfile="HighMap/include/highmap/export/stream_asset.hpp" declline="55" declcolumn="19"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a53d1b7ca4283b0af7b5a12c13106e8b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1StreamImageStats" kindref="compound">StreamImageStats</ref></type>
+        <definition>StreamImageStats hmap::write_stream_normal_png</definition>
+        <argsstring>(const VirtualArray &amp;, const std::filesystem::path &amp;, bool flip_x=false, bool flip_y=false, const VirtualTexture *detail=nullptr, float detail_scale=1.f, NormalMapBlendingMethod blend=NMAP_LINEAR)</argsstring>
+        <name>write_stream_normal_png</name>
+        <qualifiedname>hmap::write_stream_normal_png</qualifiedname>
+        <param>
+          <type>const <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> &amp;</type>
+          <defname>source</defname>
+        </param>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <defname>out</defname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>flip_x</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>flip_y</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1VirtualTexture" kindref="compound">VirtualTexture</ref> *</type>
+          <declname>detail</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>detail_scale</declname>
+          <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type><ref refid="namespacehmap_1abc952321c99ec11d60b4037e3d27db9b" kindref="member">NormalMapBlendingMethod</ref></type>
+          <declname>blend</declname>
+          <defval><ref refid="namespacehmap_1abc952321c99ec11d60b4037e3d27db9bac248af7dd230247485e3c09a663cedd0" kindref="member">NMAP_LINEAR</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/export/stream_images.cpp" line="256" column="18" bodyfile="HighMap/src/export/stream_images.cpp" bodystart="256" bodyend="360" declfile="HighMap/include/highmap/export/stream_asset.hpp" declline="59" declcolumn="19"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a28be647845f4c8649a4d071def5bb46b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1StreamExportStats" kindref="compound">StreamExportStats</ref></type>
+        <definition>StreamExportStats hmap::export_asset_streamed_bundle</definition>
+        <argsstring>(const VirtualArray &amp;, const std::filesystem::path &amp;output_glb, const VirtualTexture *color, const VirtualTexture *detail, const StreamAssetOptions &amp;={}, float detail_scale=1.f, NormalMapBlendingMethod blend=NMAP_LINEAR)</argsstring>
+        <name>export_asset_streamed_bundle</name>
+        <qualifiedname>hmap::export_asset_streamed_bundle</qualifiedname>
+        <param>
+          <type>const <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> &amp;</type>
+          <defname>elevation</defname>
+        </param>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <declname>output_glb</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1VirtualTexture" kindref="compound">VirtualTexture</ref> *</type>
+          <declname>color</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1VirtualTexture" kindref="compound">VirtualTexture</ref> *</type>
+          <declname>detail</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1StreamAssetOptions" kindref="compound">StreamAssetOptions</ref> &amp;</type>
+          <defname>options</defname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>detail_scale</declname>
+          <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type><ref refid="namespacehmap_1abc952321c99ec11d60b4037e3d27db9b" kindref="member">NormalMapBlendingMethod</ref></type>
+          <declname>blend</declname>
+          <defval><ref refid="namespacehmap_1abc952321c99ec11d60b4037e3d27db9bac248af7dd230247485e3c09a663cedd0" kindref="member">NMAP_LINEAR</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/export/stream_bundle.cpp" line="6" column="19" bodyfile="HighMap/src/export/stream_bundle.cpp" bodystart="6" bodyend="97" declfile="HighMap/include/highmap/export/stream_asset.hpp" declline="68" declcolumn="19"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a736f36f2a5809dc934724defa8a52f92" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -46598,7 +46750,7 @@ The output path consists of:<itemizedlist>
 <para>Computes the downstream path length to the nearest sink. </para>
         </briefdescription>
         <detaileddescription>
-<para>For each cell, follows the steepest-descending flow path and returns the number of downstream cells required to reach a sink. Sink cells have a path length of 0.</para>
+<para>For each cell, follows the steepest-descending flow path and returns the number of downstream cells required to reach a sink. <ref refid="namespacehmap_1_1streaming__detail_1a64dd828e9f2956a9ae1b7ef2fb2b686e" kindref="member">Sink</ref> cells have a path length of 0.</para>
 <para><bold>Example</bold> <programlisting filename="ex_path_length_to_sink.cpp"><codeline><highlight class="preprocessor">#include<sp/>&quot;<ref refid="highmap_8hpp" kindref="compound">highmap.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="main_8cpp_1a3c04138a5bfe5d72780bb7e82a18e627" kindref="member">main</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
@@ -65413,7 +65565,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
 <parametername>k</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Sample index. </para>
+<para><ref refid="namespacehmap_1_1streaming__detail_1a1cef5d1b5540b630f7ffe0144c6d2d81" kindref="member">Sample</ref> index. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -65596,7 +65748,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
 <parametername>k</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Sample index. </para>
+<para><ref refid="namespacehmap_1_1streaming__detail_1a1cef5d1b5540b630f7ffe0144c6d2d81" kindref="member">Sample</ref> index. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -70665,7 +70817,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -70830,7 +70982,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array (or tile). </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array (or tile). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -70989,7 +71141,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -71208,7 +71360,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -71607,7 +71759,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array (or tile). </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array (or tile). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -71727,7 +71879,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array (or tile). </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array (or tile). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -71847,7 +71999,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -71971,7 +72123,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap array. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -72494,7 +72646,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap or cost array. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> or cost array. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -72768,7 +72920,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap or cost array. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> or cost array. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -72944,7 +73096,7 @@ See unit tests: <ref refid="test__remap_8cpp" kindref="compound">test_remap.cpp<
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap or cost array. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> or cost array. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -79206,7 +79358,7 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
 <parametername>z</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Heightmap. </para>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -80614,6 +80766,32 @@ See unit tests: <ref refid="test__variance_8cpp" kindref="compound">test_varianc
         <inbodydescription>
         </inbodydescription>
         <location file="HighMap/src/export/export_tiled.cpp" line="15" column="12" bodyfile="HighMap/src/export/export_tiled.cpp" bodystart="15" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a30d44d8ef9321723690d13c7de39123d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1StreamExportStats" kindref="compound">StreamExportStats</ref></type>
+        <definition>StreamExportStats hmap::export_asset_streamed</definition>
+        <argsstring>(const hmap::VirtualArray &amp;source, const fs::path &amp;output_glb, const StreamAssetOptions &amp;options)</argsstring>
+        <name>export_asset_streamed</name>
+        <qualifiedname>hmap::export_asset_streamed</qualifiedname>
+        <param>
+          <type>const <ref refid="structhmap_1_1VirtualArray" kindref="compound">hmap::VirtualArray</ref> &amp;</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>const fs::path &amp;</type>
+          <declname>output_glb</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1StreamAssetOptions" kindref="compound">StreamAssetOptions</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/export/stream_asset.cpp" line="246" column="19" bodyfile="HighMap/src/export/stream_asset.cpp" bodystart="246" bodyend="545"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad8482d5a5c0650c20ffe1dc86b5f8a61" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
