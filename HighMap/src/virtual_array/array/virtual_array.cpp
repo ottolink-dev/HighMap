@@ -556,7 +556,7 @@ Array VirtualArray::to_array_mean(const glm::ivec2  &array_shape,
                                   const ComputeMode &cm) const
 {
   HMAP_PROFILE_ZONE("HighMap::VirtualArray::to_array_mean");
-  if (!validate_shape(array_shape)) return Array();
+  if (this->empty() || !validate_shape(array_shape)) return Array();
   if (array_shape == this->shape) return this->to_array(cm);
 
   const double rx = double(this->shape.x) / double(array_shape.x);

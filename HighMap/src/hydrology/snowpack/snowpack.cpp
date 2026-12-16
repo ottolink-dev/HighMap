@@ -474,6 +474,8 @@ VirtualArray snowpack(const ComputeMode    &cm,
   for (VirtualArray *p_va : {&out, p_coverage, p_wind, p_avalanche, p_melt})
     if (p_va) p_va->copy_from(z, cm, /* copy_src_data */ false);
 
+  if (!(params.snow_depth > 0.f)) return out;
+
   // Levels finer than the cut-off resolution, solved per tile. The tiles must
   // remain a few cells wide on the coarsest of them.
   int        n_fine = 0;
@@ -488,7 +490,7 @@ VirtualArray snowpack(const ComputeMode    &cm,
 
   // --- The domain fits in the cut-off resolution: solved at once
 
-  if (n_fine == 0 || !(params.snow_depth > 0.f))
+  if (n_fine == 0)
   {
     const Array depth_map = p_depth_map ? p_depth_map->to_array(cm) : Array();
     const Array melting_map = p_melting_map ? p_melting_map->to_array(cm)
@@ -657,7 +659,7 @@ VirtualArray snowpack(const ComputeMode    &cm,
       },
       cm_tile);
 
-  for (VirtualArray *p_va : {&out, p_coverage, p_avalanche, p_melt})
+  for (VirtualArray *p_va : {&out, p_coverage, p_wind, p_avalanche, p_melt})
     if (p_va) p_va->sync_overlap_buffers(SyncOperation::SmoothBlend);
 
   return out;
