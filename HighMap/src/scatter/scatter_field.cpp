@@ -607,6 +607,43 @@ void ScatterField::prune_collisions(const ScatterField &other)
   items = std::move(retained);
 }
 
+void ScatterField::prune_by_field_value(const Array  &field_values,
+                                        glm::vec2     value_range,
+                                        const UvRect &uv_rect)
+{
+  if (items.empty() || !validate_non_empty(field_values)) return;
+
+  const float dx = uv_rect.u_max - uv_rect.u_min;
+  const float dy = uv_rect.v_max - uv_rect.v_min;
+
+  if (std::abs(dx) < 1e-7f || std::abs(dy) < 1e-7f) return;
+
+  std::erase_if(
+      items,
+      [&](const ScatterItem &item)
+      {
+        float xn = (item.position.x - uv_rect.u_min) / dx;
+        float yn = (item.position.y - uv_rect.v_min) / dy;
+
+        xn *= static_cast<float>(field_values.shape.x - 1);
+        yn *= static_cast<float>(field_values.shape.y - 1);
+
+        const int i = static_cast<int>(xn);
+        const int j = static_cast<int>(yn);
+
+        if (i >= 0 && i < field_values.shape.x && j >= 0 && j < field_values.shape.y)
+        {
+          const float u = xn - static_cast<float>(i);
+          const float v = yn - static_cast<float>(j);
+
+          const float val = field_values.get_value_bilinear_at(i, j, u, v);
+          return val < value_range.x || val > value_range.y;
+        }
+
+        return false;
+      });
+}
+
 void ScatterField::prune_density(const Array  &density_mask,
                                  float         target_ratio,
                                  uint32_t      seed,

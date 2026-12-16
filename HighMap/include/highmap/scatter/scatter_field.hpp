@@ -297,6 +297,18 @@ public:
                      const UvRect &uv_rect = {0.f, 1.f, 0.f, 1.f});
 
   /**
+   * @brief Prunes items whose sampled value in the given field falls outside
+   * the specified range.
+   *
+   * @param field_values Scalar field array.
+   * @param value_range  Valid value range [min, max].
+   * @param uv_rect      Bounding box defining the domain of the field array.
+   */
+  void prune_by_field_value(const Array  &field_values,
+                            glm::vec2     value_range,
+                            const UvRect &uv_rect = {0.f, 1.f, 0.f, 1.f});
+
+  /**
    * @brief Relaxes/regularizes item positions using k-nearest neighbor
    * repulsion.
    *
