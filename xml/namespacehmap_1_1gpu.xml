@@ -8041,10 +8041,10 @@ This is an overloaded member function, provided for convenience. It differs from
         </inbodydescription>
         <location file="HighMap/src/filters/filters_gpu.cpp" line="142" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="142" bodyend="157" declfile="HighMap/include/highmap/filters.hpp" declline="2473" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1aabfa9ecb72d717ce1cbccb95b6c683a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1af61b2911b75e991332a845fcaabcede6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::jagged</definition>
-        <argsstring>(const Array &amp;array, glm::vec2 kw, float amp=0.1f, std::uint32_t seed=0, glm::vec2 jitter={0.5f, 0.5f}, float gamma=1.f, float angle=0.f, const Array *p_mask=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <argsstring>(const Array &amp;array, glm::vec2 kw, float amp=0.1f, std::uint32_t seed=0, glm::vec2 jitter={0.5f, 0.5f}, float gamma=1.f, float angle=0.f, float stretch=1.f, const Array *p_mask=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>jagged</name>
         <qualifiedname>hmap::gpu::jagged</qualifiedname>
         <param>
@@ -8079,6 +8079,11 @@ This is an overloaded member function, provided for convenience. It differs from
           <type>float</type>
           <declname>angle</declname>
           <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>stretch</declname>
+          <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
@@ -8165,6 +8170,14 @@ This is an overloaded member function, provided for convenience. It differs from
 </parameteritem>
 <parameteritem>
 <parameternamelist>
+<parametername>stretch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Stretching factor along the rotated X-axis (default: 1.0f). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>p_mask</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -8225,20 +8238,21 @@ This is an overloaded member function, provided for convenience. It differs from
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>mask_sigma<sp/>=<sp/>0.25f;</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Jagged<sp/>bubble<sp/>domes<sp/>with<sp/>plateau<sp/>profile<sp/>(gamma<sp/>=<sp/>0.5)</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z1<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1aabfa9ecb72d717ce1cbccb95b6c683a2" kindref="member">hmap::gpu::jagged</ref>(z0,<sp/>kw,<sp/>amp_mild,<sp/>seed,<sp/>jitter,<sp/>gamma_plateau);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z1<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1af61b2911b75e991332a845fcaabcede6" kindref="member">hmap::gpu::jagged</ref>(z0,<sp/>kw,<sp/>amp_mild,<sp/>seed,<sp/>jitter,<sp/>gamma_plateau);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Jagged<sp/>bubble<sp/>domes<sp/>with<sp/>standard<sp/>parabolic<sp/>profile<sp/>(gamma<sp/>=<sp/>1.0)</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1aabfa9ecb72d717ce1cbccb95b6c683a2" kindref="member">hmap::gpu::jagged</ref>(z0,<sp/>kw,<sp/>amp_mild,<sp/>seed,<sp/>jitter,<sp/>1.0f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1af61b2911b75e991332a845fcaabcede6" kindref="member">hmap::gpu::jagged</ref>(z0,<sp/>kw,<sp/>amp_mild,<sp/>seed,<sp/>jitter,<sp/>1.0f);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Jagged<sp/>bubble<sp/>domes<sp/>with<sp/>cusp<sp/>profile<sp/>and<sp/>mask<sp/>(gamma<sp/>=<sp/>2.0)</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>mask<sp/>=<sp/><ref refid="namespacehmap_1a55f8bee550cd8ba1e7f5e1d9ba99935f" kindref="member">hmap::gaussian_pulse</ref>(shape,<sp/>mask_sigma);</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z3<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1aabfa9ecb72d717ce1cbccb95b6c683a2" kindref="member">hmap::gpu::jagged</ref>(z0,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z3<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1af61b2911b75e991332a845fcaabcede6" kindref="member">hmap::gpu::jagged</ref>(z0,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>kw_fine,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>amp_strong,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>jitter,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>gamma_cusp,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>30.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>1.f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;mask);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ac2452e568959bc21c9b7b09202e5977a" kindref="member">hmap::export_banner_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_jagged.png&quot;</highlight><highlight class="normal">,</highlight></codeline>
@@ -8252,12 +8266,12 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/jagged.cpp" line="19" column="7" bodyfile="HighMap/src/filters/jagged.cpp" bodystart="19" bodyend="69" declfile="HighMap/include/highmap/filters.hpp" declline="2515" declcolumn="7"/>
+        <location file="HighMap/src/filters/jagged.cpp" line="21" column="7" bodyfile="HighMap/src/filters/jagged.cpp" bodystart="21" bodyend="73" declfile="HighMap/include/highmap/filters.hpp" declline="2516" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a18a902d47cbc9e4507883441485c2b92" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a2640668da089d3d3fb10608708334a95" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::jagged</definition>
-        <argsstring>(const Array &amp;array, float kw, float amp=0.1f, std::uint32_t seed=0, glm::vec2 jitter={0.5f, 0.5f}, float gamma=1.f, float angle=0.f, const Array *p_mask=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <argsstring>(const Array &amp;array, float kw, float amp=0.1f, std::uint32_t seed=0, glm::vec2 jitter={0.5f, 0.5f}, float gamma=1.f, float angle=0.f, float stretch=1.f, const Array *p_mask=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>jagged</name>
         <qualifiedname>hmap::gpu::jagged</qualifiedname>
         <param>
@@ -8292,6 +8306,11 @@ This is an overloaded member function, provided for convenience. It differs from
           <type>float</type>
           <declname>angle</declname>
           <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>stretch</declname>
+          <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
@@ -8375,6 +8394,14 @@ This is an overloaded member function, provided for convenience. It differs from
 </parameteritem>
 <parameteritem>
 <parameternamelist>
+<parametername>stretch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Stretching factor along the rotated X-axis (default: 1.0f). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>p_mask</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -8412,12 +8439,12 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/jagged.cpp" line="71" column="7" bodyfile="HighMap/src/filters/jagged.cpp" bodystart="71" bodyend="94" declfile="HighMap/include/highmap/filters.hpp" declline="2550" declcolumn="7"/>
+        <location file="HighMap/src/filters/jagged.cpp" line="75" column="7" bodyfile="HighMap/src/filters/jagged.cpp" bodystart="75" bodyend="100" declfile="HighMap/include/highmap/filters.hpp" declline="2553" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a3ce4c8ed8bc835b0d97596fbb91bc3dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1aa8d39fbe8c6f24246c34fb907f735618" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::jagged_fbm</definition>
-        <argsstring>(const Array &amp;array, glm::vec2 kw, float amp=0.1f, std::uint32_t seed=0, int octaves=8, float persistence=0.5f, float lacunarity=2.f, bool switch_kx_ky=false, glm::vec2 jitter={0.5f, 0.5f}, float gamma=1.f, float angle=0.f, const Array *p_mask=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <argsstring>(const Array &amp;array, glm::vec2 kw, float amp=0.1f, std::uint32_t seed=0, int octaves=8, float persistence=0.5f, float lacunarity=2.f, bool switch_kx_ky=false, glm::vec2 jitter={0.5f, 0.5f}, float gamma=1.f, float angle=0.f, float stretch=1.f, float stretch_decay=0.f, const Array *p_mask=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>jagged_fbm</name>
         <qualifiedname>hmap::gpu::jagged_fbm</qualifiedname>
         <param>
@@ -8471,6 +8498,16 @@ This is an overloaded member function, provided for convenience. It differs from
         <param>
           <type>float</type>
           <declname>angle</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>stretch</declname>
+          <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>stretch_decay</declname>
           <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
@@ -8588,6 +8625,22 @@ This is an overloaded member function, provided for convenience. It differs from
 </parameteritem>
 <parameteritem>
 <parameternamelist>
+<parametername>stretch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Stretching factor along the rotated X-axis (default: 1.0f). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stretch_decay</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Progressive decay of stretching across octaves (default: 0.0f). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>p_mask</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -8645,7 +8698,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::vec2<sp/>jitter<sp/>=<sp/>{0.6f,<sp/>0.6f};</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>1.<sp/>Isotropic<sp/>jagged<sp/>fBm<sp/>(kw<sp/>=<sp/>6)</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z1<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a3ce4c8ed8bc835b0d97596fbb91bc3dd" kindref="member">hmap::gpu::jagged_fbm</ref>(z0,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z1<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1aa8d39fbe8c6f24246c34fb907f735618" kindref="member">hmap::gpu::jagged_fbm</ref>(z0,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>6.f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>amp,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
@@ -8657,7 +8710,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>2.<sp/>Anisotropic<sp/>jagged<sp/>fBm<sp/>without<sp/>switching<sp/>(kw<sp/>=<sp/>{12,<sp/>3})</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::vec2<sp/>kw_aniso<sp/>=<sp/>{12.f,<sp/>3.f};</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a3ce4c8ed8bc835b0d97596fbb91bc3dd" kindref="member">hmap::gpu::jagged_fbm</ref>(z0,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1aa8d39fbe8c6f24246c34fb907f735618" kindref="member">hmap::gpu::jagged_fbm</ref>(z0,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>kw_aniso,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>amp,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
@@ -8668,7 +8721,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>jitter);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>3.<sp/>Anisotropic<sp/>jagged<sp/>fBm<sp/>with<sp/>switching<sp/>kx<sp/>and<sp/>ky<sp/>at<sp/>each<sp/>octave</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z3<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a3ce4c8ed8bc835b0d97596fbb91bc3dd" kindref="member">hmap::gpu::jagged_fbm</ref>(z0,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z3<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1aa8d39fbe8c6f24246c34fb907f735618" kindref="member">hmap::gpu::jagged_fbm</ref>(z0,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>kw_aniso,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>amp,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
@@ -8689,12 +8742,12 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/jagged.cpp" line="96" column="7" bodyfile="HighMap/src/filters/jagged.cpp" bodystart="96" bodyend="177" declfile="HighMap/include/highmap/filters.hpp" declline="2599" declcolumn="7"/>
+        <location file="HighMap/src/filters/jagged.cpp" line="102" column="7" bodyfile="HighMap/src/filters/jagged.cpp" bodystart="102" bodyend="191" declfile="HighMap/include/highmap/filters.hpp" declline="2607" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1ae06f61dcccb3c934a859fe10a874e0db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a373209847a8bbd38b456aa9b077d93b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::jagged_fbm</definition>
-        <argsstring>(const Array &amp;array, float kw, float amp=0.1f, std::uint32_t seed=0, int octaves=8, float persistence=0.5f, float lacunarity=2.f, bool switch_kx_ky=false, glm::vec2 jitter={0.5f, 0.5f}, float gamma=1.f, float angle=0.f, const Array *p_mask=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <argsstring>(const Array &amp;array, float kw, float amp=0.1f, std::uint32_t seed=0, int octaves=8, float persistence=0.5f, float lacunarity=2.f, bool switch_kx_ky=false, glm::vec2 jitter={0.5f, 0.5f}, float gamma=1.f, float angle=0.f, float stretch=1.f, float stretch_decay=0.f, const Array *p_mask=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>jagged_fbm</name>
         <qualifiedname>hmap::gpu::jagged_fbm</qualifiedname>
         <param>
@@ -8748,6 +8801,16 @@ This is an overloaded member function, provided for convenience. It differs from
         <param>
           <type>float</type>
           <declname>angle</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>stretch</declname>
+          <defval>1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>stretch_decay</declname>
           <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
@@ -8864,6 +8927,22 @@ This is an overloaded member function, provided for convenience. It differs from
 </parameteritem>
 <parameteritem>
 <parameternamelist>
+<parametername>stretch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Stretching factor along the rotated X-axis (default: 1.0f). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stretch_decay</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Progressive decay of stretching across octaves (default: 0.0f). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>p_mask</parametername>
 </parameternamelist>
 <parameterdescription>
@@ -8901,7 +8980,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/jagged.cpp" line="179" column="7" bodyfile="HighMap/src/filters/jagged.cpp" bodystart="179" bodyend="210" declfile="HighMap/include/highmap/filters.hpp" declline="2644" declcolumn="7"/>
+        <location file="HighMap/src/filters/jagged.cpp" line="193" column="7" bodyfile="HighMap/src/filters/jagged.cpp" bodystart="193" bodyend="228" declfile="HighMap/include/highmap/filters.hpp" declline="2658" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a13625ec501979795138bac6499ac0f08" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -8930,7 +9009,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="159" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="159" bodyend="174" declfile="HighMap/include/highmap/filters.hpp" declline="2661" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="159" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="159" bodyend="174" declfile="HighMap/include/highmap/filters.hpp" declline="2677" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a65f49b330320b4c60d8ca5083eda8e86" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -8963,7 +9042,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="176" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="176" bodyend="184" declfile="HighMap/include/highmap/filters.hpp" declline="2664" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="176" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="176" bodyend="184" declfile="HighMap/include/highmap/filters.hpp" declline="2680" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a54dd015841925f624e6e2bed159f9d37" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -9000,7 +9079,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="186" column="7" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="186" bodyend="214" declfile="HighMap/include/highmap/filters.hpp" declline="2669" declcolumn="7"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="186" column="7" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="186" bodyend="214" declfile="HighMap/include/highmap/filters.hpp" declline="2685" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ab2bb3f78e7b0943ad185213d52ab53b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -9040,7 +9119,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="216" column="7" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="216" bodyend="231" declfile="HighMap/include/highmap/filters.hpp" declline="2675" declcolumn="7"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="216" column="7" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="216" bodyend="231" declfile="HighMap/include/highmap/filters.hpp" declline="2691" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1aeb2e79274db3110eaa716f2472399bff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9059,7 +9138,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="233" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="233" bodyend="246" declfile="HighMap/include/highmap/filters.hpp" declline="2683" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="233" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="233" bodyend="246" declfile="HighMap/include/highmap/filters.hpp" declline="2699" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ad412a65a4ada057f8b51b631f332ea67" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9082,7 +9161,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="248" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="248" bodyend="254" declfile="HighMap/include/highmap/filters.hpp" declline="2686" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="248" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="248" bodyend="254" declfile="HighMap/include/highmap/filters.hpp" declline="2702" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ad899151ee039affa2137db4a0e01be56" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -9110,7 +9189,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="256" column="7" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="256" bodyend="263" declfile="HighMap/include/highmap/filters.hpp" declline="2688" declcolumn="7"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="256" column="7" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="256" bodyend="263" declfile="HighMap/include/highmap/filters.hpp" declline="2704" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a9aa4af458740db48fdcd55cc90238ce2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9144,7 +9223,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="265" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="265" bodyend="284" declfile="HighMap/include/highmap/filters.hpp" declline="2693" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="265" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="265" bodyend="284" declfile="HighMap/include/highmap/filters.hpp" declline="2709" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a638d2358ff4ea4cb6a4f24106aa3c94d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9182,7 +9261,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="286" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="286" bodyend="299" declfile="HighMap/include/highmap/filters.hpp" declline="2699" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="286" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="286" bodyend="299" declfile="HighMap/include/highmap/filters.hpp" declline="2715" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ab92f0fe4baf9678ac1c1d6f454725038" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9218,7 +9297,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="301" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="301" bodyend="334" declfile="HighMap/include/highmap/filters.hpp" declline="2705" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="301" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="301" bodyend="334" declfile="HighMap/include/highmap/filters.hpp" declline="2721" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1afac304e88619a3d6fb35f7ff959368dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9250,7 +9329,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="336" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="336" bodyend="340" declfile="HighMap/include/highmap/filters.hpp" declline="2712" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="336" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="336" bodyend="340" declfile="HighMap/include/highmap/filters.hpp" declline="2728" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a0925ea6d4015309249863be8076af45f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -9316,7 +9395,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="342" column="7" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="342" bodyend="391" declfile="HighMap/include/highmap/filters.hpp" declline="2739" declcolumn="7"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="342" column="7" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="342" bodyend="391" declfile="HighMap/include/highmap/filters.hpp" declline="2755" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ae6c94ff5fe464c75e5ef05b05d5ccacf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -9352,7 +9431,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="393" column="7" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="393" bodyend="408" declfile="HighMap/include/highmap/filters.hpp" declline="2744" declcolumn="7"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="393" column="7" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="393" bodyend="408" declfile="HighMap/include/highmap/filters.hpp" declline="2760" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a6af5f330083c38eb8b9deb0213d40c0f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9529,7 +9608,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/recast_cliff.cpp" line="27" column="6" bodyfile="HighMap/src/filters/recast_cliff.cpp" bodystart="27" bodyend="130" declfile="HighMap/include/highmap/filters.hpp" declline="2770" declcolumn="6"/>
+        <location file="HighMap/src/filters/recast_cliff.cpp" line="27" column="6" bodyfile="HighMap/src/filters/recast_cliff.cpp" bodystart="27" bodyend="130" declfile="HighMap/include/highmap/filters.hpp" declline="2786" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a1573441235b0fdba05ef9724b021b3b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9594,7 +9673,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/recast_cliff.cpp" line="132" column="6" bodyfile="HighMap/src/filters/recast_cliff.cpp" bodystart="132" bodyend="164" declfile="HighMap/include/highmap/filters.hpp" declline="2782" declcolumn="6"/>
+        <location file="HighMap/src/filters/recast_cliff.cpp" line="132" column="6" bodyfile="HighMap/src/filters/recast_cliff.cpp" bodystart="132" bodyend="164" declfile="HighMap/include/highmap/filters.hpp" declline="2798" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a8f697de19493f433e9db98b444081c81" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9815,7 +9894,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/recast_cliff.cpp" line="166" column="6" bodyfile="HighMap/src/filters/recast_cliff.cpp" bodystart="166" bodyend="193" declfile="HighMap/include/highmap/filters.hpp" declline="2822" declcolumn="6"/>
+        <location file="HighMap/src/filters/recast_cliff.cpp" line="166" column="6" bodyfile="HighMap/src/filters/recast_cliff.cpp" bodystart="166" bodyend="193" declfile="HighMap/include/highmap/filters.hpp" declline="2838" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ad529acb1ff8e7e45565cbe3169c1ad1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9884,7 +9963,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/recast_cliff.cpp" line="195" column="6" bodyfile="HighMap/src/filters/recast_cliff.cpp" bodystart="195" bodyend="224" declfile="HighMap/include/highmap/filters.hpp" declline="2836" declcolumn="6"/>
+        <location file="HighMap/src/filters/recast_cliff.cpp" line="195" column="6" bodyfile="HighMap/src/filters/recast_cliff.cpp" bodystart="195" bodyend="224" declfile="HighMap/include/highmap/filters.hpp" declline="2852" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1afc3e574ea76bac20d9b6d47b6aa282c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9949,7 +10028,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/recast_cliff.cpp" line="226" column="6" bodyfile="HighMap/src/filters/recast_cliff.cpp" bodystart="226" bodyend="250" declfile="HighMap/include/highmap/filters.hpp" declline="2851" declcolumn="6"/>
+        <location file="HighMap/src/filters/recast_cliff.cpp" line="226" column="6" bodyfile="HighMap/src/filters/recast_cliff.cpp" bodystart="226" bodyend="250" declfile="HighMap/include/highmap/filters.hpp" declline="2867" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1aed51e42feedb33fad75d944ff405e3b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10018,7 +10097,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/recast_cliff.cpp" line="252" column="6" bodyfile="HighMap/src/filters/recast_cliff.cpp" bodystart="252" bodyend="392" declfile="HighMap/include/highmap/filters.hpp" declline="2865" declcolumn="6"/>
+        <location file="HighMap/src/filters/recast_cliff.cpp" line="252" column="6" bodyfile="HighMap/src/filters/recast_cliff.cpp" bodystart="252" bodyend="392" declfile="HighMap/include/highmap/filters.hpp" declline="2881" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1af3c4a498eabdcccc53e6ad750e069e79" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10052,7 +10131,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="410" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="410" bodyend="429" declfile="HighMap/include/highmap/filters.hpp" declline="2880" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="410" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="410" bodyend="429" declfile="HighMap/include/highmap/filters.hpp" declline="2896" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a02adff51ac10629e93424abc5451d535" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10090,7 +10169,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="431" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="431" bodyend="444" declfile="HighMap/include/highmap/filters.hpp" declline="2886" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="431" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="431" bodyend="444" declfile="HighMap/include/highmap/filters.hpp" declline="2902" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a5639aa9dbe4048e12f83ff5c5660db07" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10118,7 +10197,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="446" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="446" bodyend="452" declfile="HighMap/include/highmap/filters.hpp" declline="2893" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="446" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="446" bodyend="452" declfile="HighMap/include/highmap/filters.hpp" declline="2909" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a551b9d1203331ed95e472c57a6e439c4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10150,7 +10229,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="454" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="454" bodyend="469" declfile="HighMap/include/highmap/filters.hpp" declline="2896" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="454" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="454" bodyend="469" declfile="HighMap/include/highmap/filters.hpp" declline="2912" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a95377c44e7202205d867d42fe4cfa93d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10178,7 +10257,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="471" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="471" bodyend="503" declfile="HighMap/include/highmap/filters.hpp" declline="2899" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="471" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="471" bodyend="503" declfile="HighMap/include/highmap/filters.hpp" declline="2915" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a11bc9aa25f858fb2587a8b6118570fa0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10210,7 +10289,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="505" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="505" bodyend="517" declfile="HighMap/include/highmap/filters.hpp" declline="2902" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="505" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="505" bodyend="517" declfile="HighMap/include/highmap/filters.hpp" declline="2918" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1aabdca5cdda030f3c6edaa82841fdaff6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10248,7 +10327,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="519" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="519" bodyend="590" declfile="HighMap/include/highmap/filters.hpp" declline="2908" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="519" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="519" bodyend="590" declfile="HighMap/include/highmap/filters.hpp" declline="2924" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a4744808e10a1dfaf752cd68366824ee9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10279,7 +10358,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="592" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="592" bodyend="603" declfile="HighMap/include/highmap/filters.hpp" declline="2915" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="592" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="592" bodyend="603" declfile="HighMap/include/highmap/filters.hpp" declline="2931" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ab10a6dc3d92519c7bd3244571bcd6429" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10312,7 +10391,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="605" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="605" bodyend="615" declfile="HighMap/include/highmap/filters.hpp" declline="2921" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="605" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="605" bodyend="615" declfile="HighMap/include/highmap/filters.hpp" declline="2937" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1adc6356d5b5690f553d33810380417805" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10349,7 +10428,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="617" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="617" bodyend="630" declfile="HighMap/include/highmap/filters.hpp" declline="2927" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="617" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="617" bodyend="630" declfile="HighMap/include/highmap/filters.hpp" declline="2943" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a4d9bec907c550123aa7db34f4dadc3e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10372,7 +10451,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="632" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="632" bodyend="648" declfile="HighMap/include/highmap/filters.hpp" declline="2933" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="632" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="632" bodyend="648" declfile="HighMap/include/highmap/filters.hpp" declline="2949" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a249288f5956cedfaffefd7b0b8fba17d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10399,7 +10478,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="650" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="650" bodyend="658" declfile="HighMap/include/highmap/filters.hpp" declline="2936" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="650" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="650" bodyend="658" declfile="HighMap/include/highmap/filters.hpp" declline="2952" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a37f556d4d43005e2d618f0aa6c3527bb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10422,7 +10501,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="660" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="660" bodyend="676" declfile="HighMap/include/highmap/filters.hpp" declline="2938" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="660" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="660" bodyend="676" declfile="HighMap/include/highmap/filters.hpp" declline="2954" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1acb80d6cda31177534d6e63c97675d46d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10449,7 +10528,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters_gpu.cpp" line="678" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="678" bodyend="686" declfile="HighMap/include/highmap/filters.hpp" declline="2941" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters_gpu.cpp" line="678" column="6" bodyfile="HighMap/src/filters/filters_gpu.cpp" bodystart="678" bodyend="686" declfile="HighMap/include/highmap/filters.hpp" declline="2957" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a302ad3eae3f0a06441915c2b97d56641" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -10519,7 +10598,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/spectral_equalizer.cpp" line="19" column="7" bodyfile="HighMap/src/filters/spectral_equalizer.cpp" bodystart="19" bodyend="100" declfile="HighMap/include/highmap/filters.hpp" declline="2961" declcolumn="7"/>
+        <location file="HighMap/src/filters/spectral_equalizer.cpp" line="19" column="7" bodyfile="HighMap/src/filters/spectral_equalizer.cpp" bodystart="19" bodyend="100" declfile="HighMap/include/highmap/filters.hpp" declline="2977" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ae94d740e0c470e8b8732bbb3a2498de4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -10554,7 +10633,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/spectral_equalizer.cpp" line="102" column="7" bodyfile="HighMap/src/filters/spectral_equalizer.cpp" bodystart="102" bodyend="122" declfile="HighMap/include/highmap/filters.hpp" declline="2967" declcolumn="7"/>
+        <location file="HighMap/src/filters/spectral_equalizer.cpp" line="102" column="7" bodyfile="HighMap/src/filters/spectral_equalizer.cpp" bodystart="102" bodyend="122" declfile="HighMap/include/highmap/filters.hpp" declline="2983" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a875722a5f878ffb18bd38d7a844d48c4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -10715,7 +10794,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/voronoi_shrink.cpp" line="21" column="7" bodyfile="HighMap/src/filters/voronoi_shrink.cpp" bodystart="21" bodyend="71" declfile="HighMap/include/highmap/filters.hpp" declline="2998" declcolumn="7"/>
+        <location file="HighMap/src/filters/voronoi_shrink.cpp" line="21" column="7" bodyfile="HighMap/src/filters/voronoi_shrink.cpp" bodystart="21" bodyend="71" declfile="HighMap/include/highmap/filters.hpp" declline="3014" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1aee01feda82eb5018daa1c631ce63083c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -10875,7 +10954,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/voronoi_shrink.cpp" line="73" column="7" bodyfile="HighMap/src/filters/voronoi_shrink.cpp" bodystart="73" bodyend="96" declfile="HighMap/include/highmap/filters.hpp" declline="3033" declcolumn="7"/>
+        <location file="HighMap/src/filters/voronoi_shrink.cpp" line="73" column="7" bodyfile="HighMap/src/filters/voronoi_shrink.cpp" bodystart="73" bodyend="96" declfile="HighMap/include/highmap/filters.hpp" declline="3049" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ab2fe1c8cf35be5a9928dc84c7acec71a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -10996,7 +11075,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/voronoi_shrink.cpp" line="98" column="7" bodyfile="HighMap/src/filters/voronoi_shrink.cpp" bodystart="98" bodyend="151" declfile="HighMap/include/highmap/filters.hpp" declline="3061" declcolumn="7"/>
+        <location file="HighMap/src/filters/voronoi_shrink.cpp" line="98" column="7" bodyfile="HighMap/src/filters/voronoi_shrink.cpp" bodystart="98" bodyend="151" declfile="HighMap/include/highmap/filters.hpp" declline="3077" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a6333a1a4273a3e1b0aa55a945b86fb62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -11117,7 +11196,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/voronoi_shrink.cpp" line="153" column="7" bodyfile="HighMap/src/filters/voronoi_shrink.cpp" bodystart="153" bodyend="170" declfile="HighMap/include/highmap/filters.hpp" declline="3088" declcolumn="7"/>
+        <location file="HighMap/src/filters/voronoi_shrink.cpp" line="153" column="7" bodyfile="HighMap/src/filters/voronoi_shrink.cpp" bodystart="153" bodyend="170" declfile="HighMap/include/highmap/filters.hpp" declline="3104" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a7ac41aa177d4f5fb79c5e2465883bd05" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -11238,7 +11317,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/voronoi_shrink.cpp" line="172" column="7" bodyfile="HighMap/src/filters/voronoi_shrink.cpp" bodystart="172" bodyend="196" declfile="HighMap/include/highmap/filters.hpp" declline="3116" declcolumn="7"/>
+        <location file="HighMap/src/filters/voronoi_shrink.cpp" line="172" column="7" bodyfile="HighMap/src/filters/voronoi_shrink.cpp" bodystart="172" bodyend="196" declfile="HighMap/include/highmap/filters.hpp" declline="3132" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ad7d44c74bc5ddc81c7a2adf94cec4058" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
