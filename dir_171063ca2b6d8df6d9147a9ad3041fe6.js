@@ -90,6 +90,7 @@ var dir_171063ca2b6d8df6d9147a9ad3041fe6 =
     [ "test_sls_deformation.cpp", "test__sls__deformation_8cpp.html", "test__sls__deformation_8cpp" ],
     [ "test_smooth_cpulse.cpp", "test__smooth__cpulse_8cpp.html", "test__smooth__cpulse_8cpp" ],
     [ "test_snow_simulation.cpp", "test__snow__simulation_8cpp.html", "test__snow__simulation_8cpp" ],
+    [ "test_snowpack.cpp", "test__snowpack_8cpp.html", "test__snowpack_8cpp" ],
     [ "test_splines.cpp", "test__splines_8cpp.html", "test__splines_8cpp" ],
     [ "test_terrain_super_resolution.cpp", "test__terrain__super__resolution_8cpp.html", "test__terrain__super__resolution_8cpp" ],
     [ "test_terrain_tri_mesh.cpp", "test__terrain__tri__mesh_8cpp.html", "test__terrain__tri__mesh_8cpp" ],

@@ -19,6 +19,7 @@ var structhmap_1_1VirtualArray =
     [ "to_array", "structhmap_1_1VirtualArray.html#a8eded8df42118627fc15ecf504deb2c1", null ],
     [ "to_array", "structhmap_1_1VirtualArray.html#a72a1341b322d90e51275dc8336944c16", null ],
     [ "to_array_dbg", "structhmap_1_1VirtualArray.html#a037ca97b101483eeb9628bf7662ee7ee", null ],
+    [ "to_array_mean", "structhmap_1_1VirtualArray.html#a48d5c7f72c5af8890237601a1c201c52", null ],
     [ "max", "structhmap_1_1VirtualArray.html#a95ef87e8953451eb40d8b8e43e09f051", null ],
     [ "mean", "structhmap_1_1VirtualArray.html#ac67dd8407b579ec8e8dced6cf45faa7e", null ],
     [ "min", "structhmap_1_1VirtualArray.html#a86a3950c3cb912d82c694a752bb20f4c", null ],

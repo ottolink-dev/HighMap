@@ -1,4 +1,4 @@
 var snowpack__colorize_8cpp =
 [
-    [ "hmap::snowpack_colorize", "namespacehmap.html#a478e1b0d8cf701b8b786d853c3dcd649", null ]
+    [ "hmap::snowpack_colorize", "namespacehmap.html#a848982c3431499135171418e6ed3c2af", null ]
 ];

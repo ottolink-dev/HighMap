@@ -6,7 +6,8 @@ var namespacehmap =
       [ "hydraulic_mise", "namespacehmap_1_1va.html#a39ee127fce3d8250c7423d10a80ce890", null ],
       [ "flow_fixing_mst_paths", "namespacehmap_1_1va.html#a050c3c7ecc102d86f566bf55b3a72c51", null ],
       [ "flow_fixing_mst_triangulated", "namespacehmap_1_1va.html#a79c8b1b0f1447fcb8f94f6e2cec8788b", null ],
-      [ "flow_stream", "namespacehmap_1_1va.html#ae1f6f9589633a460dabd6bb44473d4fe", null ]
+      [ "flow_stream", "namespacehmap_1_1va.html#ae1f6f9589633a460dabd6bb44473d4fe", null ],
+      [ "snowpack", "namespacehmap_1_1va.html#af7447e941883786f30726208ff067da0", null ]
     ] ],
     [ "neighborhood", "namespacehmap_1_1neighborhood.html", "namespacehmap_1_1neighborhood" ],
     [ "log", "namespacehmap_1_1log.html", "namespacehmap_1_1log" ],
@@ -941,7 +942,7 @@ var namespacehmap =
     [ "merge_water_depths", "namespacehmap.html#a64fbc0261e13ea842762efd3ac6bcc53", null ],
     [ "snow_melting_map", "namespacehmap.html#a78419f7981186b40c4a2d04456e4e63f", null ],
     [ "snowpack", "namespacehmap.html#ae4d7cc3cb0193ba9c9964c21daf4b016", null ],
-    [ "snowpack_colorize", "namespacehmap.html#a478e1b0d8cf701b8b786d853c3dcd649", null ],
+    [ "snowpack_colorize", "namespacehmap.html#a848982c3431499135171418e6ed3c2af", null ],
     [ "water_depth_from_mask", "namespacehmap.html#a3a5454dd7547ce6b9d995be17a2ac410", null ],
     [ "water_depth_dry_out", "namespacehmap.html#a3aebd62906b90ccfde11140e13b0853f", null ],
     [ "water_depth_increase", "namespacehmap.html#a136f042ce2ad8c14033f4d839f56265d", null ],
@@ -1437,9 +1438,12 @@ var namespacehmap =
     [ "snowpack_pyramid", "namespacehmap.html#a501c683a2d2aea075ceabf46aaa51b35", null ],
     [ "snowpack_level_fitting", "namespacehmap.html#aeba698b2a8c7a311fb0d5246065b35a6", null ],
     [ "snowpack_upsample", "namespacehmap.html#a822a8ae0878dba3843a30e3466ee7025", null ],
-    [ "snowpack_upsample_state", "namespacehmap.html#a7d656cb537e0311dd4bbfaada295a7a2", null ],
-    [ "snowpack_melt", "namespacehmap.html#a407cbdc40c37a7608fc67e2fa0e5e8eb", null ],
-    [ "snowpack_relax", "namespacehmap.html#a51820e5926aa43787da57e9f725e04d9", null ],
+    [ "snowpack_upsample_state", "namespacehmap.html#abb410f745441118ad2329e1732b0dca6", null ],
+    [ "snowpack_melt_fields", "namespacehmap.html#aa326b8d4d531a765995e7737a0c829cb", null ],
+    [ "snowpack_melt", "namespacehmap.html#a5e048d50968f0f0ce53d4a34d2dcb1ad", null ],
+    [ "snowpack_relax", "namespacehmap.html#a102ad42c9182257796b8f77721ad3abe", null ],
+    [ "snowpack_runout", "namespacehmap.html#a176ab6c15340ba3c7344e662438ab683", null ],
+    [ "snowpack_domain_width", "namespacehmap.html#ad3c3ea25ae6fb05bd6f3caa2db26e009", null ],
     [ "snowpack_holding_depth", "namespacehmap.html#a13e17028a41795cc0633d4f433dd6427", null ],
     [ "snowpack_wind", "namespacehmap.html#a6849d6824f5cd329a87a359a5a8367bb", null ],
     [ "is_monotonic", "namespacehmap.html#a567abeb8b68a281411d811987a84ee42", null ],
@@ -1462,5 +1466,6 @@ var namespacehmap =
     [ "TEST", "namespacehmap.html#af89c2c8a7e01a24b8f822f655646d1c0", null ],
     [ "TRANSFORM_BLOCK", "namespacehmap.html#a7a8e414a3c74cdc7f2431343d6eaf8c2", null ],
     [ "concurrent_tile_depth", "namespacehmap.html#adf00f4e136459ccf3f99e673a44d24e5", null ],
-    [ "DEFAULT_PARALLEL_THRESHOLD", "namespacehmap.html#a598674f9bd8c10f77aba4cfdd5b8b943", null ]
+    [ "DEFAULT_PARALLEL_THRESHOLD", "namespacehmap.html#a598674f9bd8c10f77aba4cfdd5b8b943", null ],
+    [ "snowpack_runout_dim", "namespacehmap.html#ad5c516a1f732c3bda7ce7e88373b5700", null ]
 ];
