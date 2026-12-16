@@ -1,5 +1,7 @@
 var NAVTREEINDEX10 =
 {
+"functions_func_t.html":[21,3,1,18],
+"functions_func_u.html":[21,3,1,19],
 "functions_func_v.html":[21,3,1,20],
 "functions_func_w.html":[21,3,1,21],
 "functions_func_x.html":[21,3,1,22],
@@ -247,7 +249,5 @@ var NAVTREEINDEX10 =
 "md_docs_2content_2dev_2hydraulic__stream__log.html#autotoc_md57":[6,3],
 "md_docs_2content_2dev_2hydraulic__stream__log.html#autotoc_md58":[6,3,0],
 "md_docs_2content_2dev_2hydraulic__stream__log.html#autotoc_md59":[6,4],
-"md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html":[7],
-"md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md61":[7,0],
-"md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md62":[7,1]
+"md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html":[7]
 };

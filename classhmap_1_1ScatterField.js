@@ -42,6 +42,7 @@ var classhmap_1_1ScatterField =
     [ "prune_collisions", "classhmap_1_1ScatterField.html#a2c5b4cc3f66be3ac58dbbb4d0fc9ffdd", null ],
     [ "prune_collisions", "classhmap_1_1ScatterField.html#ae2eb863c4cd700836a85b4cf09f04a35", null ],
     [ "prune_density", "classhmap_1_1ScatterField.html#af00e4a2949e873ecd7cfcd2f30b4db76", null ],
+    [ "prune_by_field_value", "classhmap_1_1ScatterField.html#a02a826e756bf49692e9ac6527c5882a7", null ],
     [ "regularize_positions", "classhmap_1_1ScatterField.html#a86565a4632900420e6a22762bab7b597", null ],
     [ "reinforce_class_clusters", "classhmap_1_1ScatterField.html#aa97bb7dc10919eebaa875018068ebbe4", null ],
     [ "resolve_collisions", "classhmap_1_1ScatterField.html#acbd1ac9b264b98e5ebbc25d9b2c104b6", null ],

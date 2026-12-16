@@ -1,5 +1,7 @@
 var NAVTREEINDEX8 =
 {
+"classhmap_1_1VirtualTexture.html#a1bfe8a01c2605b6a464d1e2f96165452":[21,0,0,120,14],
+"classhmap_1_1VirtualTexture.html#a1eb1b7178328060b7d3095f8edebce7e":[20,0,0,122,6],
 "classhmap_1_1VirtualTexture.html#a1eb1b7178328060b7d3095f8edebce7e":[21,0,0,120,6],
 "classhmap_1_1VirtualTexture.html#a26d24df0ac625d8b46c78f45e06638a9":[20,0,0,122,13],
 "classhmap_1_1VirtualTexture.html#a26d24df0ac625d8b46c78f45e06638a9":[21,0,0,120,13],
@@ -247,7 +249,5 @@ var NAVTREEINDEX8 =
 "convolve_8cpp.html":[22,0,1,1,9,0],
 "convolve_8hpp.html":[22,0,1,0,0,13,3],
 "convolve_8hpp_source.html":[22,0,1,0,0,13,3],
-"coord__frame_8cpp.html":[22,0,1,1,10,0],
-"coord__frame_8hpp.html":[22,0,1,0,0,31],
-"coord__frame_8hpp_source.html":[22,0,1,0,0,31]
+"coord__frame_8cpp.html":[22,0,1,1,10,0]
 };

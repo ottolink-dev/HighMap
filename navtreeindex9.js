@@ -1,5 +1,7 @@
 var NAVTREEINDEX9 =
 {
+"coord__frame_8hpp.html":[22,0,1,0,0,31],
+"coord__frame_8hpp_source.html":[22,0,1,0,0,31],
 "core_8cpp.html":[22,0,1,1,24,0],
 "core_8hpp.html":[22,0,1,0,0,13,4],
 "core_8hpp_source.html":[22,0,1,0,0,13,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX9 =
 "functions_func_p.html":[21,3,1,14],
 "functions_func_q.html":[21,3,1,15],
 "functions_func_r.html":[21,3,1,16],
-"functions_func_s.html":[21,3,1,17],
-"functions_func_t.html":[21,3,1,18],
-"functions_func_u.html":[21,3,1,19]
+"functions_func_s.html":[21,3,1,17]
 };

@@ -184,90 +184,94 @@
 \DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ \ \ \ \ \ seed\ =\ 0,}
 \DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ UvRect\ \&uv\_rect\ =\ \{0.f,\ 1.f,\ 0.f,\ 1.f\});}
 \DoxyCodeLine{00298\ }
-\DoxyCodeLine{00310\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_a86565a4632900420e6a22762bab7b597}{regularize\_positions}}(\textcolor{keywordtype}{size\_t}\ k\_neighbors\ =\ 8,}
-\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ step\_size\ =\ 0.1f,}
-\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ iterations\ =\ 10);}
-\DoxyCodeLine{00313\ }
-\DoxyCodeLine{00323\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_aa97bb7dc10919eebaa875018068ebbe4}{reinforce\_class\_clusters}}(\textcolor{keywordtype}{size\_t}\ iterations\ =\ 2,}
-\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ k\_neighbors\ =\ 4,}
-\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ include\_self\ =\ \textcolor{keyword}{true});}
-\DoxyCodeLine{00326\ }
-\DoxyCodeLine{00341\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_acbd1ac9b264b98e5ebbc25d9b2c104b6}{resolve\_collisions}}(\textcolor{keywordtype}{size\_t}\ iterations\ =\ 20,}
-\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ tolerance\ =\ 0.f,}
-\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ step\_size\ =\ 2.,}
-\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ triangulation\_substep\ =\ 5);}
-\DoxyCodeLine{00345\ }
-\DoxyCodeLine{00362\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_acbd1ac9b264b98e5ebbc25d9b2c104b6}{resolve\_collisions}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{ScatterField}}\ \&other,}
-\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ iterations\ =\ 20,}
-\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tolerance\ =\ 0.f,}
-\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ step\_size\ =\ 2.f,}
-\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ triangulation\_substep\ =\ 5);}
-\DoxyCodeLine{00367\ }
-\DoxyCodeLine{00375\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_a41a62413c3434cc46136aef56c810144}{set\_elevation\_from\_terrain}}(\textcolor{keyword}{const}\ Array\ \ \&elevation,}
-\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ UvRect\ \&uv\_rect\ =\ \{0.f,\ 1.f,\ 0.f,\ 1.f\});}
-\DoxyCodeLine{00377\ }
-\DoxyCodeLine{00386\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_aea3394fe15e737f15f1cca806009f19c}{shuffle\_classes}}(\textcolor{keywordtype}{float}\ \ \ \ ratio\ =\ 0.1f,}
-\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \ \ k\_neighbors\ =\ 4,}
-\DoxyCodeLine{00388\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ seed\ =\ 0);}
+\DoxyCodeLine{00307\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_a02a826e756bf49692e9ac6527c5882a7}{prune\_by\_field\_value}}(\textcolor{keyword}{const}\ Array\ \ \&field\_values,}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ glm::vec2\ \ \ \ \ value\_range,}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ UvRect\ \&uv\_rect\ =\ \{0.f,\ 1.f,\ 0.f,\ 1.f\});}
+\DoxyCodeLine{00310\ }
+\DoxyCodeLine{00322\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_a86565a4632900420e6a22762bab7b597}{regularize\_positions}}(\textcolor{keywordtype}{size\_t}\ k\_neighbors\ =\ 8,}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ step\_size\ =\ 0.1f,}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ iterations\ =\ 10);}
+\DoxyCodeLine{00325\ }
+\DoxyCodeLine{00335\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_aa97bb7dc10919eebaa875018068ebbe4}{reinforce\_class\_clusters}}(\textcolor{keywordtype}{size\_t}\ iterations\ =\ 2,}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ k\_neighbors\ =\ 4,}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ include\_self\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00338\ }
+\DoxyCodeLine{00353\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_acbd1ac9b264b98e5ebbc25d9b2c104b6}{resolve\_collisions}}(\textcolor{keywordtype}{size\_t}\ iterations\ =\ 20,}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ tolerance\ =\ 0.f,}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ step\_size\ =\ 2.,}
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ triangulation\_substep\ =\ 5);}
+\DoxyCodeLine{00357\ }
+\DoxyCodeLine{00374\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_acbd1ac9b264b98e5ebbc25d9b2c104b6}{resolve\_collisions}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{ScatterField}}\ \&other,}
+\DoxyCodeLine{00375\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ iterations\ =\ 20,}
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tolerance\ =\ 0.f,}
+\DoxyCodeLine{00377\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ step\_size\ =\ 2.f,}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ triangulation\_substep\ =\ 5);}
+\DoxyCodeLine{00379\ }
+\DoxyCodeLine{00387\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_a41a62413c3434cc46136aef56c810144}{set\_elevation\_from\_terrain}}(\textcolor{keyword}{const}\ Array\ \ \&elevation,}
+\DoxyCodeLine{00388\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ UvRect\ \&uv\_rect\ =\ \{0.f,\ 1.f,\ 0.f,\ 1.f\});}
 \DoxyCodeLine{00389\ }
-\DoxyCodeLine{00395\ \ \ Cloud\ \mbox{\hyperlink{classhmap_1_1ScatterField_a2c0c29725aed25aacb9fd51466e5f637}{to\_cloud}}()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00396\ }
-\DoxyCodeLine{00414\ \ \ Array\ \mbox{\hyperlink{classhmap_1_1ScatterField_ad2aa04d19b9d6af9ee17af9c832f5607}{to\_density\_map}}(glm::ivec2\ \ \ \ \ \ \ \ \ \ \ \ \ \ shape,}
-\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sigma\ =\ 0.0f,}
-\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::optional<uint32\_t>\ class\_id\ =\ std::nullopt,}
-\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ weighted\_by\_area\ =\ \textcolor{keyword}{false},}
-\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_a939a44b504dcf8ce96e7624ff45dfa5c}{UvTile}}\ \ \ \ \ \ \ \ \ \ \ \&region\ =\ \mbox{\hyperlink{structhmap_1_1UvTile_a3a8878fea7b8e8885ab62c31fcc0d4ac}{UvTile::dummy}}(),}
-\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ICommunicator\ \&comm\ =\ \mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{SingleArrayComm::instance}}())\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00420\ }
-\DoxyCodeLine{00439\ \ \ Array\ \mbox{\hyperlink{classhmap_1_1ScatterField_a39ff256c690a2119d656fc2e38fb1875}{to\_heightmap}}(glm::ivec2\ \ \ \ \ \ \ \ \ \ \ \ \ \ shape,}
-\DoxyCodeLine{00440\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_a1074c818c371781872a62a556c98b3d3}{ScatterShape}}\ \ \ \ \ \ \ \ \ \ \ \ shape\_type\ =\ \mbox{\hyperlink{namespacehmap_a1074c818c371781872a62a556c98b3d3a4430687d407bf19b6b643880bc6e2fa3}{SCATTER\_SHAPE\_DISK}},}
-\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ height\_radius\_ratio\ =\ 1.0f,}
-\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::optional<uint32\_t>\ class\_id\ =\ std::nullopt,}
-\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Array\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *p\_rock\_map\ =\ \textcolor{keyword}{nullptr},}
-\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed\ =\ 0,}
-\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ UvRect\ \ \ \ \ \ \ \ \ \ \ \&uv\_rect\ =\ \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{UvRect::unit}}())\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00446\ }
-\DoxyCodeLine{00451\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_a4cf0ddf4c16900b485b580643cceb3d7}{to\_csv}}(\textcolor{keyword}{const}\ std::string\ \&fname)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00452\ }
-\DoxyCodeLine{00464\ \ \ std::vector<uint8\_t>\ \mbox{\hyperlink{classhmap_1_1ScatterField_ad80802daca8c3fae41b4b59ab5db9eca}{to\_img\_8bit}}(glm::ivec2\ \ \ \ shape,}
-\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ Array\ \ \&background\ =\ \{\},}
-\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ UvRect\ \&uv\_rect\ =\ \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{UvRect::unit}}(),}
-\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ flip\_y\ =\ \textcolor{keyword}{false})\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00468\ }
-\DoxyCodeLine{00474\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_a82f35fac538be48ff677c97099234b7f}{to\_ply}}(\textcolor{keyword}{const}\ std::string\ \&fname)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00475\ }
-\DoxyCodeLine{00484\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_adc438b2d177210003d39f86989b2e6e6}{to\_png}}(\textcolor{keyword}{const}\ std::string\ \&fname,}
-\DoxyCodeLine{00485\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ glm::ivec2\ \ \ \ \ \ \ \ \ shape,}
-\DoxyCodeLine{00486\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ Array\ \ \ \ \ \ \ \&background\ =\ \{\},}
-\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ UvRect\ \ \ \ \ \ \&uv\_rect\ =\ \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{UvRect::unit}}())\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00488\ }
-\DoxyCodeLine{00493\ \ \ \textcolor{keyword}{virtual}\ std::string\ \mbox{\hyperlink{classhmap_1_1ScatterField_aece4b7ce3a6d09279928b0468fb55efb}{to\_string}}()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00494\ }
-\DoxyCodeLine{00495\ \textcolor{keyword}{protected}:}
-\DoxyCodeLine{00496\ \ \ std::vector<ScatterItem>\ \mbox{\hyperlink{classhmap_1_1ScatterField_aeb89e13a2a22fc06a08bc02e0fdcaa61}{items}}\ =\ \{\};\ }
-\DoxyCodeLine{00497\ \};}
-\DoxyCodeLine{00498\ }
-\DoxyCodeLine{00499\ \textcolor{comment}{//\ ============================================================================}}
-\DoxyCodeLine{00500\ \textcolor{comment}{//\ \ Functions\ (Alphabetically\ Sorted)}}
-\DoxyCodeLine{00501\ \textcolor{comment}{//\ ============================================================================}}
-\DoxyCodeLine{00502\ }
-\DoxyCodeLine{00512\ ScatterField\ \mbox{\hyperlink{namespacehmap_a8563414bbbec0c8c61ddad2fd3a358aa}{merge\_scatter\_fields}}(\textcolor{keyword}{const}\ std::vector<ScatterField>\ \&fields,}
-\DoxyCodeLine{00513\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ merge\_by\_class\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00398\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_aea3394fe15e737f15f1cca806009f19c}{shuffle\_classes}}(\textcolor{keywordtype}{float}\ \ \ \ ratio\ =\ 0.1f,}
+\DoxyCodeLine{00399\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \ \ k\_neighbors\ =\ 4,}
+\DoxyCodeLine{00400\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ seed\ =\ 0);}
+\DoxyCodeLine{00401\ }
+\DoxyCodeLine{00407\ \ \ Cloud\ \mbox{\hyperlink{classhmap_1_1ScatterField_a2c0c29725aed25aacb9fd51466e5f637}{to\_cloud}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00408\ }
+\DoxyCodeLine{00426\ \ \ Array\ \mbox{\hyperlink{classhmap_1_1ScatterField_ad2aa04d19b9d6af9ee17af9c832f5607}{to\_density\_map}}(glm::ivec2\ \ \ \ \ \ \ \ \ \ \ \ \ \ shape,}
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sigma\ =\ 0.0f,}
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::optional<uint32\_t>\ class\_id\ =\ std::nullopt,}
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ weighted\_by\_area\ =\ \textcolor{keyword}{false},}
+\DoxyCodeLine{00430\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_a939a44b504dcf8ce96e7624ff45dfa5c}{UvTile}}\ \ \ \ \ \ \ \ \ \ \ \&region\ =\ \mbox{\hyperlink{structhmap_1_1UvTile_a3a8878fea7b8e8885ab62c31fcc0d4ac}{UvTile::dummy}}(),}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ICommunicator\ \&comm\ =\ \mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{SingleArrayComm::instance}}())\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00432\ }
+\DoxyCodeLine{00451\ \ \ Array\ \mbox{\hyperlink{classhmap_1_1ScatterField_a39ff256c690a2119d656fc2e38fb1875}{to\_heightmap}}(glm::ivec2\ \ \ \ \ \ \ \ \ \ \ \ \ \ shape,}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_a1074c818c371781872a62a556c98b3d3}{ScatterShape}}\ \ \ \ \ \ \ \ \ \ \ \ shape\_type\ =\ \mbox{\hyperlink{namespacehmap_a1074c818c371781872a62a556c98b3d3a4430687d407bf19b6b643880bc6e2fa3}{SCATTER\_SHAPE\_DISK}},}
+\DoxyCodeLine{00453\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ height\_radius\_ratio\ =\ 1.0f,}
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::optional<uint32\_t>\ class\_id\ =\ std::nullopt,}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Array\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *p\_rock\_map\ =\ \textcolor{keyword}{nullptr},}
+\DoxyCodeLine{00456\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed\ =\ 0,}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ UvRect\ \ \ \ \ \ \ \ \ \ \ \&uv\_rect\ =\ \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{UvRect::unit}}())\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00458\ }
+\DoxyCodeLine{00463\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_a4cf0ddf4c16900b485b580643cceb3d7}{to\_csv}}(\textcolor{keyword}{const}\ std::string\ \&fname)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00464\ }
+\DoxyCodeLine{00476\ \ \ std::vector<uint8\_t>\ \mbox{\hyperlink{classhmap_1_1ScatterField_ad80802daca8c3fae41b4b59ab5db9eca}{to\_img\_8bit}}(glm::ivec2\ \ \ \ shape,}
+\DoxyCodeLine{00477\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ Array\ \ \&background\ =\ \{\},}
+\DoxyCodeLine{00478\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ UvRect\ \&uv\_rect\ =\ \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{UvRect::unit}}(),}
+\DoxyCodeLine{00479\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ flip\_y\ =\ \textcolor{keyword}{false})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00480\ }
+\DoxyCodeLine{00486\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_a82f35fac538be48ff677c97099234b7f}{to\_ply}}(\textcolor{keyword}{const}\ std::string\ \&fname)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00487\ }
+\DoxyCodeLine{00496\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1ScatterField_adc438b2d177210003d39f86989b2e6e6}{to\_png}}(\textcolor{keyword}{const}\ std::string\ \&fname,}
+\DoxyCodeLine{00497\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ glm::ivec2\ \ \ \ \ \ \ \ \ shape,}
+\DoxyCodeLine{00498\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ Array\ \ \ \ \ \ \ \&background\ =\ \{\},}
+\DoxyCodeLine{00499\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ UvRect\ \ \ \ \ \ \&uv\_rect\ =\ \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{UvRect::unit}}())\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00500\ }
+\DoxyCodeLine{00505\ \ \ \textcolor{keyword}{virtual}\ std::string\ \mbox{\hyperlink{classhmap_1_1ScatterField_aece4b7ce3a6d09279928b0468fb55efb}{to\_string}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00506\ }
+\DoxyCodeLine{00507\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00508\ \ \ std::vector<ScatterItem>\ \mbox{\hyperlink{classhmap_1_1ScatterField_aeb89e13a2a22fc06a08bc02e0fdcaa61}{items}}\ =\ \{\};\ }
+\DoxyCodeLine{00509\ \};}
+\DoxyCodeLine{00510\ }
+\DoxyCodeLine{00511\ \textcolor{comment}{//\ ============================================================================}}
+\DoxyCodeLine{00512\ \textcolor{comment}{//\ \ Functions\ (Alphabetically\ Sorted)}}
+\DoxyCodeLine{00513\ \textcolor{comment}{//\ ============================================================================}}
 \DoxyCodeLine{00514\ }
-\DoxyCodeLine{00528\ ScatterField\ \mbox{\hyperlink{namespacehmap_a8563414bbbec0c8c61ddad2fd3a358aa}{merge\_scatter\_fields}}(\textcolor{keyword}{const}\ std::vector<ScatterField>\ \&fields,}
-\DoxyCodeLine{00529\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<BBox2D>\ \ \ \ \ \ \ \&bboxs,}
-\DoxyCodeLine{00530\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ merge\_by\_class\ =\ \textcolor{keyword}{true});}
-\DoxyCodeLine{00531\ }
-\DoxyCodeLine{00548\ Array\ \mbox{\hyperlink{namespacehmap_ad07e82273feb6a9b2c6f498ee6c581e0}{scatter\_field\_to\_heightmap}}(}
-\DoxyCodeLine{00549\ \ \ \ \ \textcolor{keyword}{const}\ ScatterField\ \ \ \ \ \&field,}
-\DoxyCodeLine{00550\ \ \ \ \ glm::ivec2\ \ \ \ \ \ \ \ \ \ \ \ \ \ shape,}
-\DoxyCodeLine{00551\ \ \ \ \ \mbox{\hyperlink{namespacehmap_a1074c818c371781872a62a556c98b3d3}{ScatterShape}}\ \ \ \ \ \ \ \ \ \ \ \ shape\_type\ =\ \mbox{\hyperlink{namespacehmap_a1074c818c371781872a62a556c98b3d3a4430687d407bf19b6b643880bc6e2fa3}{SCATTER\_SHAPE\_DISK}},}
-\DoxyCodeLine{00552\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ height\_radius\_ratio\ =\ 1.0f,}
-\DoxyCodeLine{00553\ \ \ \ \ std::optional<uint32\_t>\ class\_id\ =\ std::nullopt,}
-\DoxyCodeLine{00554\ \ \ \ \ Array\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *p\_rock\_map\ =\ \textcolor{keyword}{nullptr},}
-\DoxyCodeLine{00555\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed\ =\ 0,}
-\DoxyCodeLine{00556\ \ \ \ \ \textcolor{keyword}{const}\ UvRect\ \ \ \ \ \ \ \ \ \ \ \&uv\_rect\ =\ \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{UvRect::unit}}());}
-\DoxyCodeLine{00557\ }
-\DoxyCodeLine{00558\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
+\DoxyCodeLine{00524\ ScatterField\ \mbox{\hyperlink{namespacehmap_a8563414bbbec0c8c61ddad2fd3a358aa}{merge\_scatter\_fields}}(\textcolor{keyword}{const}\ std::vector<ScatterField>\ \&fields,}
+\DoxyCodeLine{00525\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ merge\_by\_class\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00526\ }
+\DoxyCodeLine{00540\ ScatterField\ \mbox{\hyperlink{namespacehmap_a8563414bbbec0c8c61ddad2fd3a358aa}{merge\_scatter\_fields}}(\textcolor{keyword}{const}\ std::vector<ScatterField>\ \&fields,}
+\DoxyCodeLine{00541\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<BBox2D>\ \ \ \ \ \ \ \&bboxs,}
+\DoxyCodeLine{00542\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ merge\_by\_class\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00543\ }
+\DoxyCodeLine{00560\ Array\ \mbox{\hyperlink{namespacehmap_ad07e82273feb6a9b2c6f498ee6c581e0}{scatter\_field\_to\_heightmap}}(}
+\DoxyCodeLine{00561\ \ \ \ \ \textcolor{keyword}{const}\ ScatterField\ \ \ \ \ \&field,}
+\DoxyCodeLine{00562\ \ \ \ \ glm::ivec2\ \ \ \ \ \ \ \ \ \ \ \ \ \ shape,}
+\DoxyCodeLine{00563\ \ \ \ \ \mbox{\hyperlink{namespacehmap_a1074c818c371781872a62a556c98b3d3}{ScatterShape}}\ \ \ \ \ \ \ \ \ \ \ \ shape\_type\ =\ \mbox{\hyperlink{namespacehmap_a1074c818c371781872a62a556c98b3d3a4430687d407bf19b6b643880bc6e2fa3}{SCATTER\_SHAPE\_DISK}},}
+\DoxyCodeLine{00564\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ height\_radius\_ratio\ =\ 1.0f,}
+\DoxyCodeLine{00565\ \ \ \ \ std::optional<uint32\_t>\ class\_id\ =\ std::nullopt,}
+\DoxyCodeLine{00566\ \ \ \ \ Array\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *p\_rock\_map\ =\ \textcolor{keyword}{nullptr},}
+\DoxyCodeLine{00567\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed\ =\ 0,}
+\DoxyCodeLine{00568\ \ \ \ \ \textcolor{keyword}{const}\ UvRect\ \ \ \ \ \ \ \ \ \ \ \&uv\_rect\ =\ \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{UvRect::unit}}());}
+\DoxyCodeLine{00569\ }
+\DoxyCodeLine{00570\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
 
 \end{DoxyCode}

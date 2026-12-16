@@ -1,5 +1,7 @@
 var NAVTREEINDEX7 =
 {
+"classhmap_1_1TerrainTriMesh.html#a37612085ed993e68df599c7917cdae80":[21,0,0,106,9],
+"classhmap_1_1TerrainTriMesh.html#a3da697b9cfb9dc0c8b6ff8f5759021c4":[20,0,0,108,21],
 "classhmap_1_1TerrainTriMesh.html#a3da697b9cfb9dc0c8b6ff8f5759021c4":[21,0,0,106,21],
 "classhmap_1_1TerrainTriMesh.html#a3e9d39039a00946a48cac2b9afea937c":[20,0,0,108,32],
 "classhmap_1_1TerrainTriMesh.html#a3e9d39039a00946a48cac2b9afea937c":[21,0,0,106,32],
@@ -247,7 +249,5 @@ var NAVTREEINDEX7 =
 "classhmap_1_1VirtualTexture.html#a02cf0e91c5b4aade97a94c1303291464":[21,0,0,120,12],
 "classhmap_1_1VirtualTexture.html#a086adf51b2d8005792bc505045a1974c":[20,0,0,122,23],
 "classhmap_1_1VirtualTexture.html#a086adf51b2d8005792bc505045a1974c":[21,0,0,120,23],
-"classhmap_1_1VirtualTexture.html#a1bfe8a01c2605b6a464d1e2f96165452":[20,0,0,122,14],
-"classhmap_1_1VirtualTexture.html#a1bfe8a01c2605b6a464d1e2f96165452":[21,0,0,120,14],
-"classhmap_1_1VirtualTexture.html#a1eb1b7178328060b7d3095f8edebce7e":[20,0,0,122,6]
+"classhmap_1_1VirtualTexture.html#a1bfe8a01c2605b6a464d1e2f96165452":[20,0,0,122,14]
 };
