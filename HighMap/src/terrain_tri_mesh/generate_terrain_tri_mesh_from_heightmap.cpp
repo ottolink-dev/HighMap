@@ -27,8 +27,8 @@ TerrainTriMesh generate_terrain_tri_mesh_from_heightmap(const Array &z,
 
   const glm::ivec2 &shape = z.shape;
 
-  const auto   p_hmap = std::make_shared<Heightmap>(shape.y,
-                                                  shape.x,
+  const auto   p_hmap = std::make_shared<Heightmap>(shape.x,
+                                                  shape.y,
                                                   z.get_vector());
   Triangulator tri(p_hmap);
   tri.Run(max_error, max_triangles, max_points);
@@ -36,14 +36,14 @@ TerrainTriMesh generate_terrain_tri_mesh_from_heightmap(const Array &z,
   const auto &points = tri.Points(1.f);
 
   // x, y normalization coefficients
-  const float ax = 1.f / float(shape.y - 1);
-  const float ay = 1.f / float(shape.x - 1);
+  const float ax = shape.x > 1 ? 1.f / float(shape.x - 1) : 1.f;
+  const float ay = shape.y > 1 ? 1.f / float(shape.y - 1) : 1.f;
 
   std::vector<glm::vec3> xyz;
   xyz.reserve(points.size());
 
   for (const auto &p : points)
-    xyz.push_back({ay * p.y, ax * p.x, p.z});
+    xyz.push_back({ax * p.x, ay * p.y, p.z});
 
   return TerrainTriMesh(xyz);
 }

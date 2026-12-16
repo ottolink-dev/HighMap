@@ -85,11 +85,11 @@ Array lit_share(const std::vector<Array> &z_pyramid,
 // horizontal area like the snow depth itself, in [0, 2]: slopes of the
 // surface facing the sun and cast shadows. `v_scale` turns the slopes of the
 // heightmap into physical ones.
-Array insolation(const std::vector<Array> &z_pyramid,
-                 int                       l_meso,
-                 const Array              &surface,
-                 float                     v_scale,
-                 const SnowpackParams     &p)
+Array insolation(const Array          &lit,
+                 const Array          &surface,
+                 float                 v_scale,
+                 const SnowpackParams &p,
+                 const UvRect         &uv_rect)
 {
   const float zenith = std::clamp(p.sun_zenith, 0.f, 85.f) * cte::deg_to_rad;
   const float cos_z = std::cos(zenith);
@@ -103,12 +103,12 @@ Array insolation(const std::vector<Array> &z_pyramid,
     sun_y[k] = std::sin(azimuth * cte::deg_to_rad);
   }
 
-  const float drop = (cos_z / std::max(sin_z, 1e-3f)) / v_scale;
-  Array       out = lit_share(z_pyramid, l_meso, surface, p.sun_azimuth, drop);
+  Array out = lit;
 
   const Array hx = gradient_x(surface);
   const Array hy = gradient_y(surface);
-  const float slope_scale = float(surface.shape.x) * v_scale;
+  const float slope_scale = snowpack_domain_width(surface.shape, uv_rect) *
+                            v_scale;
   const float inv_cos_z = 1.f / std::max(cos_z, 0.1f);
 
 #pragma omp parallel for schedule(static)
@@ -127,21 +127,16 @@ Array insolation(const std::vector<Array> &z_pyramid,
   return out;
 }
 
-// Fine relief: the terrain minus its smooth interpolation from a coarse level,
-// in units of half the snowfall depth (ribs and bumps positive). Empty when
-// the terrain has no coarser level.
-Array fine_relief(const std::vector<Array> &z_pyramid, float depth)
+// Fine relief: the terrain minus its smooth version, in units of half the
+// snowfall depth (ribs and bumps positive).
+Array fine_relief(const Array &z, const Array &z_smooth, float depth)
 {
-  const int l_relief = snowpack_level_fitting(z_pyramid, relief_dim);
-  if (l_relief == 0) return Array();
-
-  Array relief = snowpack_upsample(z_pyramid[l_relief], z_pyramid, l_relief, 0);
-  const Array &z = z_pyramid[0];
-  const float  inv_relief = 1.f / std::max(0.5f * depth, 1e-9f);
+  const float inv_relief = 1.f / std::max(0.5f * depth, 1e-9f);
+  Array       relief(z.shape);
 
 #pragma omp parallel for schedule(static)
   for (int k = 0; k < relief.size(); ++k)
-    relief.vector[k] = (z.vector[k] - relief.vector[k]) * inv_relief;
+    relief.vector[k] = (z.vector[k] - z_smooth.vector[k]) * inv_relief;
 
   return relief;
 }
@@ -152,25 +147,31 @@ Array fine_relief(const std::vector<Array> &z_pyramid, float depth)
 void ground_cover(const Array          &snow,
                   const Array          &relief,
                   const SnowpackParams &p,
+                  const UvRect         &uv_rect,
                   Array                &coverage)
 {
   const glm::ivec2 shape = snow.shape;
+  const float      width = snowpack_domain_width(shape, uv_rect);
   const bool       use_relief = relief.size() > 0;
   const float      inv_cover = 1.f /
                           std::max(p.coverage_depth * p.snow_depth, 1e-9f);
 
   // grain of a thin cover, down to two cells; a coarse grid gets a coarser
   // grain rather than one it cannot sample. Only the thin cover needs it.
-  const float grain_kw_level = std::min(grain_kw, 0.25f * float(shape.x));
+  const float grain_kw_level = std::min(grain_kw, 0.25f * width);
   const FbmFunction<PerlinFunction> grain(
       PerlinFunction({grain_kw_level, grain_kw_level}, p.seed + 211u),
-      std::clamp(int(std::log2(float(shape.x) / (2.f * grain_kw_level))) + 1,
-                 1,
-                 5),
+      std::clamp(int(std::log2(width / (2.f * grain_kw_level))) + 1, 1, 5),
       0.f, // weight
       0.5f,
       2.f);
-  const float h = 1.f / float(shape.x);
+  const float h = 1.f / width;
+
+  // center of the first cell, in cells of the domain
+  const float i0 = uv_rect.u_min * width + 0.5f;
+  const float j0 = uv_rect.v_min * float(shape.y) /
+                       (uv_rect.v_max - uv_rect.v_min) +
+                   0.5f;
 
 #pragma omp parallel for schedule(static)
   for (int j = 0; j < shape.y; ++j)
@@ -180,8 +181,7 @@ void ground_cover(const Array          &snow,
 
       if (t > 0.f && t < 4.f)
       {
-        float g = 0.8f * 1.4f *
-                  grain((float(i) + 0.5f) * h, (float(j) + 0.5f) * h);
+        float g = 0.8f * 1.4f * grain((float(i) + i0) * h, (float(j) + j0) * h);
         if (use_relief) g -= 0.5f * std::clamp(relief(i, j), -1.f, 1.f);
         t *= std::max(1.f + g, 0.f);
       }
@@ -192,43 +192,37 @@ void ground_cover(const Array          &snow,
 
 } // namespace
 
-void snowpack_melt(const std::vector<Array> &z_pyramid,
-                   int                       l_meso,
-                   const Array              &surface,
-                   float                     mu0,
-                   glm::vec2                 zrange,
-                   const SnowpackParams     &p,
-                   const Array              *p_melting_map,
-                   Array                    &snow,
-                   Array                    *p_coverage,
-                   Array                    *p_melt)
+void snowpack_melt_fields(const std::vector<Array> &z_pyramid,
+                          int                       l_meso,
+                          const Array              &surface,
+                          float                     mu0,
+                          const SnowpackParams     &p,
+                          bool                      has_melting_map,
+                          Array                    &lit,
+                          Array                    &z_smooth,
+                          Array                    &line_noise)
 {
-  const Array     &z = z_pyramid[0];
-  const glm::ivec2 shape = z.shape;
+  if (has_melting_map || !(p.melt_strength > 0.f)) return;
 
-  const float depth = p.snow_depth;
-  const float melt_strength = std::max(p.melt_strength, 0.f);
-  const float variability = std::clamp(p.variability, 0.f, 1.f);
-  const bool  use_lapse = melt_strength > 0.f && !p_melting_map;
-  const bool  use_sun = use_lapse && p.sun_strength > 0.f;
+  if (p.sun_strength > 0.f)
+  {
+    const float zenith = std::clamp(p.sun_zenith, 0.f, 85.f) * cte::deg_to_rad;
+    const float v_scale = physical_repose / mu0;
+    const float drop = (std::cos(zenith) / std::max(std::sin(zenith), 1e-3f)) /
+                       v_scale;
 
-  // The snowline is not a contour line: besides the sun, the melt follows the
-  // fine relief (ribs and bumps clear first, the snow lingers in the hollows)
-  // and an irregularity of its own, down to a few cells of the input (smooth,
-  // it is computed on the meso level and interpolated).
-  const Array insol = use_sun ? insolation(z_pyramid,
-                                           l_meso,
-                                           surface,
-                                           physical_repose / mu0,
-                                           p)
-                              : Array();
-  const Array relief = use_lapse ? fine_relief(z_pyramid, depth) : Array();
-  Array       line_noise;
+    lit = lit_share(z_pyramid, l_meso, surface, p.sun_azimuth, drop);
+  }
 
-  if (use_lapse && variability > 0.f)
+  const int l_relief = snowpack_level_fitting(z_pyramid, relief_dim);
+
+  if (l_relief > 0)
+    z_smooth = snowpack_upsample(z_pyramid[l_relief], z_pyramid, l_relief, 0);
+
+  if (p.variability > 0.f)
   {
     const int octaves = std::clamp(
-        int(std::log2(float(shape.x) / (8.f * snowline_kw))) + 1,
+        int(std::log2(float(z_pyramid[0].shape.x) / (8.f * snowline_kw))) + 1,
         1,
         5);
     line_noise = snowpack_noise(z_pyramid,
@@ -237,6 +231,40 @@ void snowpack_melt(const std::vector<Array> &z_pyramid,
                                 octaves,
                                 p.seed + 101u);
   }
+}
+
+// The snowline is not a contour line: besides the sun, the melt follows the
+// fine relief (ribs and bumps clear first, the snow lingers in the hollows)
+// and an irregularity of its own.
+void snowpack_melt(const Array          &z,
+                   const Array          &surface,
+                   const Array          &lit,
+                   const Array          &z_smooth,
+                   const Array          &line_noise,
+                   float                 mu0,
+                   glm::vec2             zrange,
+                   const SnowpackParams &p,
+                   const Array          *p_melting_map,
+                   Array                &snow,
+                   Array                *p_coverage,
+                   Array                *p_melt,
+                   const UvRect         &uv_rect)
+{
+  const glm::ivec2 shape = z.shape;
+
+  const float depth = p.snow_depth;
+  const float melt_strength = std::max(p.melt_strength, 0.f);
+  const float variability = std::clamp(p.variability, 0.f, 1.f);
+  const bool  use_sun = lit.size() > 0;
+
+  const Array insol = use_sun ? insolation(lit,
+                                           surface,
+                                           physical_repose / mu0,
+                                           p,
+                                           uv_rect)
+                              : Array();
+  const Array relief = z_smooth.size() > 0 ? fine_relief(z, z_smooth, depth)
+                                           : Array();
 
   const bool  use_relief = relief.size() > 0;
   const float inv_range = zrange.y - zrange.x > 1e-9f
@@ -276,7 +304,7 @@ void snowpack_melt(const std::vector<Array> &z_pyramid,
       if (p_melt) (*p_melt)(i, j) = sv - left;
     }
 
-  if (p_coverage) ground_cover(snow, relief, p, *p_coverage);
+  if (p_coverage) ground_cover(snow, relief, p, uv_rect, *p_coverage);
 }
 
 } // namespace hmap

@@ -12,6 +12,8 @@
 #include "highmap/range.hpp"
 #include "highmap/texture.hpp"
 
+#include "snowpack_solver.hpp"
+
 namespace hmap
 {
 
@@ -47,7 +49,8 @@ Texture snowpack_colorize(const Array     &z,
                           const Array     *p_avalanche,
                           const Array     *p_melt,
                           glm::vec3        snow_color,
-                          glm::vec3        ground_color)
+                          glm::vec3        ground_color,
+                          const UvTile    &region)
 {
   if (!validate_non_empty(z)) return Texture();
   if (!validate_same_shape(z, snow_depth)) return Texture();
@@ -82,7 +85,8 @@ Texture snowpack_colorize(const Array     &z,
   // relief readable where everything is bare: steepness 0 at the repose slope,
   // 1 at twice of it.
   const float inv_repose = 1.f / std::max(repose_slope, 1e-3f);
-  Array       steep = gradient_norm(z) * (float(shape.x) * inv_repose) - 1.f;
+  const float width = snowpack_domain_width(shape, region.uv_rect);
+  Array       steep = gradient_norm(z) * (width * inv_repose) - 1.f;
   clamp(steep, 0.f, 1.f);
 
   const glm::vec3 base = coloring == SPC_COVER ? ground_color : neutral_ground;
