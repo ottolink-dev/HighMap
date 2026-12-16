@@ -85,16 +85,17 @@ Array snowpack_upsample(const Array              &array,
 // small cliffs: the snow input of the fine level is therefore put back where
 // the fine terrain can hold it, and the coarse solution only contributes what
 // it moved (deposits, thinning near the edges).
-void snowpack_upsample_state(const Array &z_coarse,
-                             const Array &snowfall_coarse,
-                             const Array &z_fine,
-                             const Array &snowfall_fine,
-                             const Array &s_coarse,
-                             const Array &r_coarse,
-                             Array       &s_fine,
-                             Array       &r_fine,
-                             float        mu0,
-                             float        c0)
+void snowpack_upsample_state(const Array  &z_coarse,
+                             const Array  &snowfall_coarse,
+                             const Array  &z_fine,
+                             const Array  &snowfall_fine,
+                             const Array  &s_coarse,
+                             const Array  &r_coarse,
+                             Array        &s_fine,
+                             Array        &r_fine,
+                             float         mu0,
+                             float         c0,
+                             const UvRect &uv_rect)
 {
   const glm::ivec2 sc = z_coarse.shape;
   const glm::ivec2 sf = z_fine.shape;
@@ -103,7 +104,7 @@ void snowpack_upsample_state(const Array &z_coarse,
   Array moved(sc); // everything else: deposits minus other losses
 
   {
-    const float inv_mu_h = float(sc.x) / mu0;
+    const float inv_mu_h = snowpack_domain_width(sc, uv_rect) / mu0;
 
 #pragma omp parallel for schedule(static)
     for (int j = 0; j < sc.y; ++j)
@@ -128,7 +129,7 @@ void snowpack_upsample_state(const Array &z_coarse,
   s_fine = Array(sf + 2);
   r_fine = Array(sf + 2);
 
-  const float mu_h = mu0 / float(sf.x);
+  const float mu_h = mu0 / snowpack_domain_width(sf, uv_rect);
   const float inv_mu_h = 1.f / mu_h;
 
   // The snow put back on the ledges was carried away by the coarse level and

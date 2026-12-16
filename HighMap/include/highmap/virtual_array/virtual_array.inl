@@ -418,7 +418,9 @@ void distributed_tile_loop(const VirtualArray &ref_va,
   auto collective_state = std::make_shared<ThreadedCollectiveState>(nthreads);
 
   std::vector<std::future<void>> futures;
+  std::vector<std::thread>       threads;
   futures.reserve(nthreads);
+  threads.reserve(nthreads);
 
   auto worker = [&](int thread_id)
   {
@@ -436,10 +438,19 @@ void distributed_tile_loop(const VirtualArray &ref_va,
     dispatcher(region, comm);
   };
 
+  // one thread per tile rather than std::async: the tiles waiting for each
+  // other at a collective operation must all be running, and the thread pool
+  // behind std::async on Windows is slow to grow once its threads are all
+  // waiting
   for (int t = 0; t < nthreads; ++t)
   {
-    futures.emplace_back(std::async(std::launch::async, worker, t));
+    std::packaged_task<void(int)> task(worker);
+    futures.push_back(task.get_future());
+    threads.emplace_back(std::move(task), t);
   }
+
+  for (auto &thread : threads)
+    thread.join();
 
   for (auto &f : futures)
     f.get();

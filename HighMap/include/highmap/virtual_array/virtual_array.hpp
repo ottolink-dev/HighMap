@@ -105,6 +105,10 @@ struct VirtualArray
   Array to_array(const ComputeMode &cm) const;
   Array to_array_dbg() const;
 
+  // box filter, keeps the mean (see Array::resample_to_shape_mean)
+  Array to_array_mean(const glm::ivec2  &array_shape,
+                      const ComputeMode &cm) const;
+
   // --- Processing methods
 
   float max(const ComputeMode &cm) const;

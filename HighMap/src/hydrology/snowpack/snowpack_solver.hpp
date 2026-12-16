@@ -13,6 +13,9 @@
  * the input and every next level half as fine, all spanning the same domain.
  * Arrays without a border ring hold one value per cell; the relaxation works
  * on arrays with a one-cell border ring, set with the helpers of boundary.hpp.
+ *
+ * The steps run over the whole domain or over a tile of it: `uv_rect` is the
+ * part of the domain covered by the arrays.
  */
 #pragma once
 #include <algorithm>
@@ -21,9 +24,23 @@
 
 #include "highmap/array.hpp"
 #include "highmap/hydrology/snowpack_parameters.hpp"
+#include "highmap/spatial/uv_rect.hpp"
 
 namespace hmap
 {
+
+// snow still flowing at the end of the solve finishes its run at this size
+constexpr int snowpack_runout_dim = 256;
+
+/**
+ * @brief Number of cells across the domain width, for an array covering
+ * `uv_rect`.
+ */
+inline float snowpack_domain_width(const glm::ivec2 &shape,
+                                   const UvRect     &uv_rect)
+{
+  return float(shape.x) / (uv_rect.u_max - uv_rect.u_min);
+}
 
 // --- Levels (snowpack_levels.cpp)
 
@@ -67,17 +84,19 @@ Array snowpack_upsample(const Array              &array,
  *                        ring.
  * @param mu0             Repose slope.
  * @param c0              Cohesion depth scale.
+ * @param uv_rect         Part of the domain covered by the arrays.
  */
-void snowpack_upsample_state(const Array &z_coarse,
-                             const Array &snowfall_coarse,
-                             const Array &z_fine,
-                             const Array &snowfall_fine,
-                             const Array &s_coarse,
-                             const Array &r_coarse,
-                             Array       &s_fine,
-                             Array       &r_fine,
-                             float        mu0,
-                             float        c0);
+void snowpack_upsample_state(const Array  &z_coarse,
+                             const Array  &snowfall_coarse,
+                             const Array  &z_fine,
+                             const Array  &snowfall_fine,
+                             const Array  &s_coarse,
+                             const Array  &r_coarse,
+                             Array        &s_fine,
+                             Array        &r_fine,
+                             float         mu0,
+                             float         c0,
+                             const UvRect &uv_rect = UvRect::unit());
 
 /**
  * @brief Depth of snow a slope `x` times the repose slope can hold.
@@ -116,22 +135,64 @@ Array snowpack_wind(const Array          &z,
  * @param p                Parameters.
  * @param snow             Snow depth of the finest level.
  * @param surface          Snow surface of the finest level.
+ * @param flowing          Snow still flowing on the finest level.
+ * @param p_start          Optional snow depth of the coarsest level, already
+ *                         solved.
+ * @param uv_rect          Part of the domain covered by the arrays.
  */
 void snowpack_relax(const std::vector<Array> &z_pyramid,
                     const std::vector<Array> &snowfall_pyramid,
                     float                     mu0,
                     const SnowpackParams     &p,
                     Array                    &snow,
-                    Array                    &surface);
+                    Array                    &surface,
+                    Array                    &flowing,
+                    const Array              *p_start = nullptr,
+                    const UvRect             &uv_rect = UvRect::unit());
+
+/**
+ * @brief Deposit left by the snow still flowing at the end of the relaxation,
+ * solved over the whole domain on a grid of about `snowpack_runout_dim` cells.
+ */
+Array snowpack_runout(const Array          &surface,
+                      const Array          &flowing,
+                      float                 mu0,
+                      const SnowpackParams &p);
 
 // --- Melt (snowpack_melt.cpp)
 
 /**
+ * @brief Smooth fields of the melt model, solved over the whole domain. The
+ * ones the parameters do not need are left empty.
+ *
+ * @param z_pyramid       Terrain pyramid.
+ * @param l_meso          Level the cast shadows are computed on.
+ * @param surface         Snow surface on the finest level.
+ * @param mu0             Repose slope.
+ * @param p               Parameters.
+ * @param has_melting_map A melt factor replaces the melt model.
+ * @param lit             Lit share of the cells, cast shadows.
+ * @param z_smooth        Terrain without its fine relief.
+ * @param line_noise      Irregularity of the snowline.
+ */
+void snowpack_melt_fields(const std::vector<Array> &z_pyramid,
+                          int                       l_meso,
+                          const Array              &surface,
+                          float                     mu0,
+                          const SnowpackParams     &p,
+                          bool                      has_melting_map,
+                          Array                    &lit,
+                          Array                    &z_smooth,
+                          Array                    &line_noise);
+
+/**
  * @brief Melt the snowpack and compute its ground cover.
  *
- * @param z_pyramid     Terrain pyramid.
- * @param l_meso        Level the cast shadows are computed on.
- * @param surface       Snow surface on the finest level.
+ * @param z             Terrain.
+ * @param surface       Snow surface.
+ * @param lit           Lit share, from `snowpack_melt_fields`.
+ * @param z_smooth      Smooth terrain, from `snowpack_melt_fields`.
+ * @param line_noise    Snowline noise, from `snowpack_melt_fields`.
  * @param mu0           Repose slope.
  * @param zrange        Elevation range the snowline refers to.
  * @param p             Parameters.
@@ -139,17 +200,21 @@ void snowpack_relax(const std::vector<Array> &z_pyramid,
  * @param snow          Snow depth, melted in place.
  * @param p_coverage    Optional ground cover.
  * @param p_melt        Optional depth removed by melt.
+ * @param uv_rect       Part of the domain covered by the arrays.
  */
-void snowpack_melt(const std::vector<Array> &z_pyramid,
-                   int                       l_meso,
-                   const Array              &surface,
-                   float                     mu0,
-                   glm::vec2                 zrange,
-                   const SnowpackParams     &p,
-                   const Array              *p_melting_map,
-                   Array                    &snow,
-                   Array                    *p_coverage,
-                   Array                    *p_melt);
+void snowpack_melt(const Array          &z,
+                   const Array          &surface,
+                   const Array          &lit,
+                   const Array          &z_smooth,
+                   const Array          &line_noise,
+                   float                 mu0,
+                   glm::vec2             zrange,
+                   const SnowpackParams &p,
+                   const Array          *p_melting_map,
+                   Array                &snow,
+                   Array                *p_coverage,
+                   Array                *p_melt,
+                   const UvRect         &uv_rect = UvRect::unit());
 
 // --- Shared helpers (snowpack.cpp)
 
