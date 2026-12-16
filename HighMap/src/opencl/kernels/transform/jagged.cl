@@ -17,6 +17,7 @@ void kernel jagged(read_only image2d_t  in,
                    const float          amp,
                    const float          gamma,
                    const float          angle,
+                   const float          stretch,
                    const int            has_mask,
                    const int            has_noise_x,
                    const int            has_noise_y,
@@ -42,6 +43,11 @@ void kernel jagged(read_only image2d_t  in,
     float ca = cos(alpha);
     float sa = sin(alpha);
     pos = (float2)(pos.x * ca - pos.y * sa, pos.x * sa + pos.y * ca);
+  }
+
+  if (stretch != 1.f)
+  {
+    pos.x /= fmax(stretch, 1e-6f);
   }
 
   float2 p = floor(pos);

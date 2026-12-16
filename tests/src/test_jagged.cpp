@@ -74,6 +74,7 @@ TEST_F(JaggedTest, MaskPreservesUnmaskedArea)
                           {0.5f, 0.5f},
                           1.f,
                           0.f,
+                          1.f,
                           &mask);
 
   // Bottom half (mask = 0) should remain unchanged
@@ -215,6 +216,8 @@ TEST_F(JaggedTest, FbmMaskPreservesUnmaskedArea)
                               {0.5f, 0.5f},
                               1.f,
                               0.f,
+                              1.f,
+                              0.f,
                               &mask);
 
   // Bottom half (mask = 0) should remain unchanged
@@ -308,4 +311,81 @@ TEST_F(JaggedTest, FbmSwitchKxKyAlternatesComponents)
                                                /* switch_kx_ky */ true);
   EXPECT_TRUE(
       assert_almost_equal(out_oct1_no_switch, out_oct1_with_switch, 1e-5f));
+}
+
+TEST_F(JaggedTest, StretchModifiesPattern)
+{
+  glm::ivec2 shape = {64, 64};
+  Array      input = noise_fbm(NoiseType::PERLIN, shape, {2.f, 2.f}, 42);
+
+  Array out_s1 = gpu::jagged(input, 6.f, 0.2f, 1, {0.5f, 0.5f}, 1.f, 25.f, 1.f);
+  Array out_s2 = gpu::jagged(input, 6.f, 0.2f, 1, {0.5f, 0.5f}, 1.f, 25.f, 2.f);
+  Array out_s05 =
+      gpu::jagged(input, 6.f, 0.2f, 1, {0.5f, 0.5f}, 1.f, 25.f, 0.5f);
+
+  EXPECT_FALSE(assert_almost_equal(out_s1, out_s2, 1e-3f));
+  EXPECT_FALSE(assert_almost_equal(out_s1, out_s05, 1e-3f));
+  EXPECT_FALSE(assert_almost_equal(out_s2, out_s05, 1e-3f));
+}
+
+TEST_F(JaggedTest, StretchClampsNonPositive)
+{
+  glm::ivec2 shape = {64, 64};
+  Array      input = noise_fbm(NoiseType::PERLIN, shape, {2.f, 2.f}, 42);
+
+  Array out = gpu::jagged(input, 6.f, 0.2f, 1, {0.5f, 0.5f}, 1.f, 0.f, 0.f);
+
+  for (float v : out.vector)
+  {
+    EXPECT_TRUE(std::isfinite(v));
+  }
+}
+
+TEST_F(JaggedTest, FbmStretchAndDecayModulatePattern)
+{
+  glm::ivec2 shape = {64, 64};
+  Array      input = noise_fbm(NoiseType::PERLIN, shape, {2.f, 2.f}, 42);
+
+  Array out_s1 = gpu::jagged_fbm(input,
+                                 6.f,
+                                 0.2f,
+                                 1,
+                                 4,
+                                 0.5f,
+                                 2.f,
+                                 false,
+                                 {0.5f, 0.5f},
+                                 1.f,
+                                 20.f,
+                                 1.f,
+                                 0.f);
+  Array out_s2_no_decay = gpu::jagged_fbm(input,
+                                          6.f,
+                                          0.2f,
+                                          1,
+                                          4,
+                                          0.5f,
+                                          2.f,
+                                          false,
+                                          {0.5f, 0.5f},
+                                          1.f,
+                                          20.f,
+                                          2.5f,
+                                          0.f);
+  Array out_s2_decay = gpu::jagged_fbm(input,
+                                       6.f,
+                                       0.2f,
+                                       1,
+                                       4,
+                                       0.5f,
+                                       2.f,
+                                       false,
+                                       {0.5f, 0.5f},
+                                       1.f,
+                                       20.f,
+                                       2.5f,
+                                       0.5f);
+
+  EXPECT_FALSE(assert_almost_equal(out_s1, out_s2_no_decay, 1e-3f));
+  EXPECT_FALSE(assert_almost_equal(out_s2_no_decay, out_s2_decay, 1e-3f));
 }

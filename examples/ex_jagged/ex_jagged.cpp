@@ -39,6 +39,7 @@ int main(void)
                               jitter,
                               gamma_cusp,
                               30.f,
+                              1.f,
                               &mask);
 
   hmap::export_banner_png("ex_jagged.png",
