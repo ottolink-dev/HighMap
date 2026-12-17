@@ -1,7 +1,8 @@
-#include "heightmap.h"
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
+
+#include "heightmap.h"
 
 namespace hmap::streaming_detail
 {
@@ -9,7 +10,8 @@ std::pair<glm::ivec2, float> Heightmap::FindCandidate(const glm::ivec2 p0,
                                                       const glm::ivec2 p1,
                                                       const glm::ivec2 p2) const
 {
-  const auto edge = [](const glm::ivec2 a, const glm::ivec2 b, const glm::ivec2 c)
+  const auto edge =
+      [](const glm::ivec2 a, const glm::ivec2 b, const glm::ivec2 c)
   { return (b.x - c.x) * (a.y - c.y) - (b.y - c.y) * (a.x - c.x); };
 
   // triangle bounding box
@@ -72,8 +74,9 @@ std::pair<glm::ivec2, float> Heightmap::FindCandidate(const glm::ivec2 p0,
         if (!std::isfinite(dz))
           throw std::invalid_argument(
               "height dynamic range exceeds prototype arithmetic");
-        if (dz > maxError && (!m_ExcludeBoundary ||
-                              (x > 0 && y > 0 && x < m_Width - 1 && y < m_Height - 1)))
+        if (dz > maxError &&
+            (!m_ExcludeBoundary ||
+             (x > 0 && y > 0 && x < m_Width - 1 && y < m_Height - 1)))
         {
           maxError = dz;
           maxPoint = glm::ivec2(x, y);

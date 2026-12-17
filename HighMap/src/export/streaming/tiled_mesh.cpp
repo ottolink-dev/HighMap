@@ -1,6 +1,3 @@
-#include "tiled_mesh.hpp"
-#include "heightmap.h"
-#include "triangulator.h"
 #include <algorithm>
 #include <atomic>
 #include <cmath>
@@ -11,6 +8,10 @@
 #include <stdexcept>
 #include <thread>
 #include <utility>
+
+#include "heightmap.h"
+#include "tiled_mesh.hpp"
+#include "triangulator.h"
 
 namespace hmap::streaming_detail
 {
@@ -27,11 +28,11 @@ void          validate(const Options &o, const Sample &sample)
     throw std::invalid_argument("epsilon must be finite and nonnegative");
   if (o.workers < 1 || o.workers > 256)
     throw std::invalid_argument("workers must be in [1,256]");
-  if (!sample)
-    throw std::invalid_argument("sample callback is required");
+  if (!sample) throw std::invalid_argument("sample callback is required");
 }
-// Edge coordinates always increase, independent of which adjacent tile requests it.
-// Recomputing an edge deterministically avoids an image-sized edge registry.
+// Edge coordinates always increase, independent of which adjacent tile requests
+// it. Recomputing an edge deterministically avoids an image-sized edge
+// registry.
 std::vector<glm::ivec2> simplify_edge(const Heightmap &h,
                                       glm::ivec2       a,
                                       glm::ivec2       b,
@@ -71,8 +72,7 @@ std::vector<glm::ivec2> simplify_edge(const Heightmap &h,
   }
   std::vector<glm::ivec2> vertices;
   for (int i = 0; i <= n; ++i)
-    if (keep[i])
-      vertices.push_back(a + i * step);
+    if (keep[i]) vertices.push_back(a + i * step);
   return vertices;
 }
 TileMesh build_tile(const Options &o,
@@ -134,7 +134,10 @@ TileMesh build_tile(const Options &o,
     // hmm's external Points flips y; convert to the source-grid convention.
     const int gx = x0 + int(p.x), gy = y0 + h - 1 - int(p.y);
     result.vertices.push_back(
-        {gx, gy, p.z, std::uint64_t(gy) * std::uint64_t(o.width) + std::uint64_t(gx)});
+        {gx,
+         gy,
+         p.z,
+         std::uint64_t(gy) * std::uint64_t(o.width) + std::uint64_t(gx)});
   }
   const auto faces = tri.Triangles();
   result.triangles.reserve(faces.size());
@@ -157,12 +160,11 @@ TileMesh triangulate_legacy(const Options &o, const Sample &sample)
 void triangulate_tiled(const Options &o, const Sample &sample, const Sink &sink)
 {
   validate(o, sample);
-  if (!sink)
-    throw std::invalid_argument("sink callback is required");
+  if (!sink) throw std::invalid_argument("sink callback is required");
   const std::uint64_t nx = (o.width - 2) / o.tile_cells + 1;
   const std::uint64_t ny = (o.height - 2) / o.tile_cells + 1;
   const std::uint64_t count = nx * ny;
-  const unsigned      workers = unsigned(std::min(std::uint64_t(o.workers), count));
+  const unsigned workers = unsigned(std::min(std::uint64_t(o.workers), count));
   std::atomic<std::uint64_t> next{0};
   std::atomic<bool>          stop{false};
   std::mutex                 sink_mutex, error_mutex;
@@ -174,24 +176,21 @@ void triangulate_tiled(const Options &o, const Sample &sample, const Sink &sink)
       while (!stop.load())
       {
         const auto index = next.fetch_add(1);
-        if (index >= count)
-          break;
+        if (index >= count) break;
         const int x0 = int((index % nx) * std::uint64_t(o.tile_cells));
         const int y0 = int((index / nx) * std::uint64_t(o.tile_cells));
         const int x1 = x0 + std::min(o.tile_cells, o.width - 1 - x0);
         const int y1 = y0 + std::min(o.tile_cells, o.height - 1 - y0);
-        auto      mesh = build_tile(o, sample, x0, y0, x1, y1, index, count == 1);
+        auto mesh = build_tile(o, sample, x0, y0, x1, y1, index, count == 1);
         std::lock_guard<std::mutex> guard(sink_mutex);
-        if (!stop.load())
-          sink(mesh);
+        if (!stop.load()) sink(mesh);
       }
     }
     catch (...)
     {
       stop.store(true);
       std::lock_guard<std::mutex> guard(error_mutex);
-      if (!error)
-        error = std::current_exception();
+      if (!error) error = std::current_exception();
     }
   };
   if (workers == 1)
@@ -215,7 +214,6 @@ void triangulate_tiled(const Options &o, const Sample &sample, const Sink &sink)
     for (auto &thread : threads)
       thread.join();
   }
-  if (error)
-    std::rethrow_exception(error);
+  if (error) std::rethrow_exception(error);
 }
 } // namespace hmap::streaming_detail

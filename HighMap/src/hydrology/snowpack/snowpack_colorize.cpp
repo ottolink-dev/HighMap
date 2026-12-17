@@ -39,18 +39,18 @@ Array clamped(const Array &array, float scale)
 
 } // namespace
 
-Texture snowpack_colorize(const Array     &z,
-                          const Array     &snow_depth,
-                          const Array     &coverage,
-                          float            depth_ref,
-                          float            repose_slope,
-                          SnowpackColoring coloring,
-                          const Array     *p_wind,
-                          const Array     *p_avalanche,
-                          const Array     *p_melt,
-                          glm::vec3        snow_color,
-                          glm::vec3        ground_color,
-                          const UvTile    &region)
+Texture snow_colorize(const Array     &z,
+                      const Array     &snow_depth,
+                      const Array     &coverage,
+                      float            depth_ref,
+                      float            repose_slope,
+                      SnowpackColoring coloring,
+                      const Array     *p_wind,
+                      const Array     *p_avalanche,
+                      const Array     *p_melt,
+                      glm::vec3        snow_color,
+                      glm::vec3        ground_color,
+                      const UvTile    &region)
 {
   if (!validate_non_empty(z)) return Texture();
   if (!validate_same_shape(z, snow_depth)) return Texture();
@@ -138,6 +138,32 @@ Texture snowpack_colorize(const Array     &z,
   tex.channels.push_back(Array(shape, 1.f));
 
   return tex;
+}
+
+Texture snow_colorize(const Array     &z,
+                      const Array     &snow_depth,
+                      float            depth_ref,
+                      float            repose_slope,
+                      SnowpackColoring coloring,
+                      glm::vec3        snow_color,
+                      glm::vec3        ground_color,
+                      const UvTile    &region)
+{
+  const float inv_ref = 1.f / std::max(depth_ref, 1e-9f);
+  const Array coverage = clamped(snow_depth, inv_ref);
+
+  return snow_colorize(z,
+                       snow_depth,
+                       coverage,
+                       depth_ref,
+                       repose_slope,
+                       coloring,
+                       nullptr,
+                       nullptr,
+                       nullptr,
+                       snow_color,
+                       ground_color,
+                       region);
 }
 
 } // namespace hmap

@@ -1,19 +1,23 @@
-#include "highmap/colorize.hpp"
-#include "highmap/export/stream_asset.hpp"
-#include "highmap/virtual_array/virtual_array.hpp"
-#include "highmap/virtual_array/virtual_texture.hpp"
-#include "streaming/workspace.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <limits>
-#include <opencv2/core.hpp>
-#include <png.h>
 #include <stdexcept>
 #include <string>
 #include <vector>
+
+#include <opencv2/core.hpp>
+
+#include "highmap/colorize.hpp"
+#include "highmap/export/stream_asset.hpp"
+#include "highmap/virtual_array/virtual_array.hpp"
+#include "highmap/virtual_array/virtual_texture.hpp"
+
+#include "streaming/workspace.hpp"
+
+#include <png.h>
 
 namespace hmap
 {
@@ -24,7 +28,8 @@ void          validate(const hmap::VirtualArray &s)
 {
   if (!s.storage || s.shape.x < 1 || s.shape.y < 1 || s.tile_shape.x < 1 ||
       s.tile_shape.y < 1 || s.halo < 0)
-    throw std::invalid_argument("initialized source with positive shape required");
+    throw std::invalid_argument(
+        "initialized source with positive shape required");
 }
 void read_strip(const hmap::VirtualArray &s,
                 int                       y0,
@@ -37,9 +42,9 @@ void read_strip(const hmap::VirtualArray &s,
 {
   data.resize(std::size_t(s.shape.x) * rows);
   const int output_y0 = y0;
-  if (flip_y)
-    y0 = s.shape.y - y0 - rows;
-  for (int ty = y0 / s.tile_shape.y; ty <= (y0 + rows - 1) / s.tile_shape.y; ++ty)
+  if (flip_y) y0 = s.shape.y - y0 - rows;
+  for (int ty = y0 / s.tile_shape.y; ty <= (y0 + rows - 1) / s.tile_shape.y;
+       ++ty)
     for (int tx = 0; tx <= (s.shape.x - 1) / s.tile_shape.x; ++tx)
     {
       auto  region = s.tile_region_from_tile_coords(tx, ty);
@@ -56,8 +61,7 @@ void read_strip(const hmap::VirtualArray &s,
         }
         ~Pin() noexcept
         {
-          if (active)
-            try
+          if (active) try
             {
               s.storage->release_tile(r);
             }
@@ -68,9 +72,11 @@ void read_strip(const hmap::VirtualArray &s,
       } pin{s, region};
       ++stats.source_tile_acquisitions;
       stats.peak_pinned_source_tiles = 1;
-      stats.peak_source_storage_bytes = std::max(stats.peak_source_storage_bytes,
-                                                 s.live_memory_bytes());
-      const int xa = tx * s.tile_shape.x, xb = std::min(s.shape.x, xa + s.tile_shape.x);
+      stats.peak_source_storage_bytes = std::max(
+          stats.peak_source_storage_bytes,
+          s.live_memory_bytes());
+      const int xa = tx * s.tile_shape.x,
+                xb = std::min(s.shape.x, xa + s.tile_shape.x);
       const int ya = std::max(y0, ty * s.tile_shape.y),
                 yb = std::min(y0 + rows, (ty + 1) * s.tile_shape.y);
       for (int y = ya; y < yb; ++y)
@@ -78,10 +84,12 @@ void read_strip(const hmap::VirtualArray &s,
         {
           auto        local = s.local_indices(region, x, y);
           const float value = tile(local);
-          if (!std::isfinite(value) || (normalized && (value < -1.f || value > 1.f)))
-            throw std::invalid_argument(
-                "image source must be finite; normal heights must be in [-1,1]");
-          data[std::size_t((flip_y ? s.shape.y - 1 - y : y) - output_y0) * s.shape.x +
+          if (!std::isfinite(value) ||
+              (normalized && (value < -1.f || value > 1.f)))
+            throw std::invalid_argument("image source must be finite; normal "
+                                        "heights must be in [-1,1]");
+          data[std::size_t((flip_y ? s.shape.y - 1 - y : y) - output_y0) *
+                   s.shape.x +
                (flip_x ? s.shape.x - 1 - x : x)] = value;
         }
       pin.release();
@@ -101,19 +109,19 @@ class PngWriter
     std::strncpy(self->error, message, sizeof(self->error) - 1);
     png_longjmp(p, 1);
   }
-  static void on_warning(png_structp, png_const_charp) {}
-  void        cleanup() noexcept
+  static void on_warning(png_structp, png_const_charp)
   {
-    if (png)
-      png_destroy_write_struct(&png, &info);
+  }
+  void cleanup() noexcept
+  {
+    if (png) png_destroy_write_struct(&png, &info);
     if (file)
     {
       std::fclose(file);
       file = nullptr;
     }
     std::error_code ec;
-    if (!temp.empty())
-      std::filesystem::remove(temp, ec);
+    if (!temp.empty()) std::filesystem::remove(temp, ec);
   }
 
 public:
@@ -122,22 +130,21 @@ public:
   {
     try
     {
-      if (out.empty())
-        throw std::invalid_argument("output filename required");
+      if (out.empty()) throw std::invalid_argument("output filename required");
       temp = workspace.path / "image.png";
 #ifdef _WIN32
       file = _wfopen(temp.c_str(), L"wb");
 #else
       file = std::fopen(temp.c_str(), "wb");
 #endif
-      if (!file)
-        throw std::runtime_error("cannot open PNG output stream");
-      png = png_create_write_struct(PNG_LIBPNG_VER_STRING, this, on_error, on_warning);
-      if (!png)
-        throw std::runtime_error("cannot allocate PNG writer");
+      if (!file) throw std::runtime_error("cannot open PNG output stream");
+      png = png_create_write_struct(PNG_LIBPNG_VER_STRING,
+                                    this,
+                                    on_error,
+                                    on_warning);
+      if (!png) throw std::runtime_error("cannot allocate PNG writer");
       info = png_create_info_struct(png);
-      if (!info)
-        throw std::runtime_error("cannot allocate PNG info");
+      if (!info) throw std::runtime_error("cannot allocate PNG info");
       if (setjmp(png_jmpbuf(png)))
         throw std::runtime_error(std::string("PNG header: ") + error);
       png_init_io(png, file);
@@ -159,7 +166,10 @@ public:
       throw;
     }
   }
-  ~PngWriter() { cleanup(); }
+  ~PngWriter()
+  {
+    cleanup();
+  }
   void row(png_bytep bytes)
   {
     if (setjmp(png_jmpbuf(png)))
@@ -187,15 +197,19 @@ class Row
 
 public:
   explicit Row(int width)
-      : floats(1, width, CV_32FC4), quantized(1, width, CV_16UC4),
+      : floats(1, width, CV_32FC4),
+        quantized(1, width, CV_16UC4),
         bytes(std::size_t(width) * 8)
   {
   }
-  float      *values() { return floats.ptr<float>(); }
+  float *values()
+  {
+    return floats.ptr<float>();
+  }
   std::size_t buffer_bytes() const
   {
-    return floats.total() * floats.elemSize() + quantized.total() * quantized.elemSize() +
-           bytes.size();
+    return floats.total() * floats.elemSize() +
+           quantized.total() * quantized.elemSize() + bytes.size();
   }
   void write(PngWriter &png)
   {
@@ -232,12 +246,20 @@ StreamImageStats write_stream_color_png(const hmap::VirtualTexture  &source,
   {
     const int low = std::max(0, high - strip_rows + 1), rows = high - low + 1;
     for (int c = 0; c < 4; ++c)
-      read_strip(source.channel(c), low, rows, strip[c], stats, false, flip_x, flip_y);
+      read_strip(source.channel(c),
+                 low,
+                 rows,
+                 strip[c],
+                 stats,
+                 false,
+                 flip_x,
+                 flip_y);
     std::size_t bytes = row.buffer_bytes();
     for (const auto &s : strip)
       bytes += s.capacity() * sizeof(float);
     stats.peak_buffer_bytes = std::max(stats.peak_buffer_bytes, bytes);
-    // Total source storage across all RGBA channels, including RAM-resident input.
+    // Total source storage across all RGBA channels, including RAM-resident
+    // input.
     stats.peak_source_storage_bytes = std::max(stats.peak_source_storage_bytes,
                                                source.live_memory_bytes());
     for (int y = high; y >= low; --y)
@@ -245,7 +267,8 @@ StreamImageStats write_stream_color_png(const hmap::VirtualTexture  &source,
       auto *values = row.values();
       for (int x = 0; x < source.shape.x; ++x)
         for (int c = 0; c < 4; ++c)
-          values[4 * x + c] = strip[c][std::size_t(y - low) * source.shape.x + x];
+          values[4 * x + c] = strip[c]
+                                   [std::size_t(y - low) * source.shape.x + x];
       row.write(png);
       ++stats.rows;
     }
@@ -258,16 +281,16 @@ StreamImageStats write_stream_normal_png(const hmap::VirtualArray    &source,
                                          bool                         flip_x,
                                          bool                         flip_y,
                                          const VirtualTexture        *detail,
-                                         float                        detail_scale,
-                                         NormalMapBlendingMethod      blend)
+                                         float                   detail_scale,
+                                         NormalMapBlendingMethod blend)
 {
   validate(source);
   if (source.shape.x < 2 || source.shape.y < 2)
     throw std::invalid_argument("normal source dimensions must be >=2");
   const int w = source.shape.x, h = source.shape.y;
   if (detail && (detail->shape != source.shape || detail->channels() < 3))
-    throw std::invalid_argument(
-        "detail normals must have the elevation shape and at least three channels");
+    throw std::invalid_argument("detail normals must have the elevation shape "
+                                "and at least three channels");
   if (!std::isfinite(detail_scale))
     throw std::invalid_argument("detail scale must be finite");
   if (detail)
@@ -287,9 +310,16 @@ StreamImageStats write_stream_normal_png(const hmap::VirtualArray    &source,
   strip.reserve(std::size_t(w) * std::min(h, strip_rows + 2));
   for (int high = h - 1; high >= 0; high -= strip_rows)
   {
-    const int low = std::max(0, high - strip_rows + 1), first = std::max(0, low - 1),
-              last = std::min(h - 1, high + 1);
-    read_strip(source, first, last - first + 1, strip, stats, true, flip_x, flip_y);
+    const int low = std::max(0, high - strip_rows + 1),
+              first = std::max(0, low - 1), last = std::min(h - 1, high + 1);
+    read_strip(source,
+               first,
+               last - first + 1,
+               strip,
+               stats,
+               true,
+               flip_x,
+               flip_y);
     stats.peak_buffer_bytes = std::max(stats.peak_buffer_bytes,
                                        strip.capacity() * sizeof(float) +
                                            row.buffer_bytes());
@@ -303,7 +333,8 @@ StreamImageStats write_stream_normal_png(const hmap::VirtualArray    &source,
                    false,
                    flip_x,
                    flip_y);
-    auto sample = [&](int x, int y) { return strip[std::size_t(y - first) * w + x]; };
+    auto sample = [&](int x, int y)
+    { return strip[std::size_t(y - first) * w + x]; };
     for (int y = high; y >= low; --y)
     {
       auto *values = row.values();
@@ -332,7 +363,10 @@ StreamImageStats write_stream_normal_png(const hmap::VirtualArray    &source,
           for (int c = 0; c < 3; ++c)
             detail_row(x, 0, c) = detail_strip[c][std::size_t(y - low) * w + x];
         }
-        const auto mixed = mix_normal_map(base_row, detail_row, detail_scale, blend);
+        const auto mixed = mix_normal_map(base_row,
+                                          detail_row,
+                                          detail_scale,
+                                          blend);
         for (int x = 0; x < w; ++x)
           for (int c = 0; c < 4; ++c)
           {

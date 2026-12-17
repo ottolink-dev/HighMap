@@ -1,20 +1,23 @@
-#include "highmap/export/stream_asset.hpp"
-#include "highmap/virtual_array/virtual_array.hpp"
-#include "streaming/tiled_mesh.hpp"
-#include "streaming/workspace.hpp"
 #include <algorithm>
 #include <array>
-#include <bit>
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
 #include <fstream>
 #include <limits>
 #include <list>
-#include <nlohmann/json.hpp>
 #include <stdexcept>
 #include <system_error>
 #include <vector>
+
+#include "highmap/export/stream_asset.hpp"
+#include "highmap/virtual_array/virtual_array.hpp"
+
+#include "streaming/tiled_mesh.hpp"
+#include "streaming/workspace.hpp"
+
+#include <bit>
+#include <nlohmann/json.hpp>
 
 namespace hmap
 {
@@ -25,8 +28,8 @@ namespace fs = std::filesystem;
 using Clock = std::chrono::steady_clock;
 using Json = nlohmann::json;
 // Public epsilon is checked against final serialized positions, with a small
-// explicit allowance for float height quantization. It is not merely an hmm stop
-// threshold.
+// explicit allowance for float height quantization. It is not merely an hmm
+// stop threshold.
 constexpr double height_roundoff = 2e-6;
 struct SurfacePoint
 {
@@ -99,8 +102,9 @@ void f32(std::ostream &out, float value)
     throw std::overflow_error("nonfinite output coordinate");
   u32(out, std::bit_cast<std::uint32_t>(value));
 }
-// Only one source cache exists: triangulate_tiled uses a single worker and calls
-// this reader sequentially. Keep source pins bounded independently of image size.
+// Only one source cache exists: triangulate_tiled uses a single worker and
+// calls this reader sequentially. Keep source pins bounded independently of
+// image size.
 class Reader
 {
   struct Entry
@@ -114,7 +118,9 @@ class Reader
   std::list<Entry>          entries;
 
 public:
-  Reader(const hmap::VirtualArray &s, const StreamAssetOptions &o, StreamExportStats &st)
+  Reader(const hmap::VirtualArray &s,
+         const StreamAssetOptions &o,
+         StreamExportStats        &st)
       : source(s), options(o), stats(st)
   {
   }
@@ -139,27 +145,24 @@ public:
       }
       catch (...)
       {
-        if (!error)
-          error = std::current_exception();
+        if (!error) error = std::current_exception();
       }
       entries.pop_back();
     }
-    if (error)
-      std::rethrow_exception(error);
+    if (error) std::rethrow_exception(error);
   }
   float operator()(int x, int y)
   {
-    if (options.flip_x)
-      x = source.shape.x - 1 - x;
-    if (options.flip_y)
-      y = source.shape.y - 1 - y;
+    if (options.flip_x) x = source.shape.x - 1 - x;
+    if (options.flip_y) y = source.shape.y - 1 - y;
     if (x < 0 || y < 0 || x >= source.shape.x || y >= source.shape.y)
       throw std::out_of_range("source sample index");
     const int tx = x / source.tile_shape.x, ty = y / source.tile_shape.y;
-    auto      it = std::find_if(entries.begin(),
-                           entries.end(),
-                           [&](const Entry &e)
-                           { return e.region.key.tx == tx && e.region.key.ty == ty; });
+    auto      it = std::find_if(
+        entries.begin(),
+        entries.end(),
+        [&](const Entry &e)
+        { return e.region.key.tx == tx && e.region.key.ty == ty; });
     if (it == entries.end())
     {
       if (entries.size() >= options.source_cache_tiles_per_worker)
@@ -181,8 +184,9 @@ public:
       ++stats.source_tile_acquisitions;
       stats.peak_pinned_source_tiles = std::max(stats.peak_pinned_source_tiles,
                                                 entries.size());
-      stats.peak_source_storage_bytes = std::max(stats.peak_source_storage_bytes,
-                                                 source.live_memory_bytes());
+      stats.peak_source_storage_bytes = std::max(
+          stats.peak_source_storage_bytes,
+          source.live_memory_bytes());
       it = entries.begin();
     }
     else if (it != entries.begin())
@@ -193,23 +197,27 @@ public:
     const auto local = source.local_indices(it->region, x, y);
     if (local.x < 0 || local.y < 0 || local.x >= it->tile->shape.x ||
         local.y >= it->tile->shape.y)
-      throw std::runtime_error("VirtualArray region does not cover requested sample");
+      throw std::runtime_error(
+          "VirtualArray region does not cover requested sample");
     ++stats.source_reads;
     return (*it->tile)(local);
   }
 };
 std::string texture_uri(const std::string &filename, const fs::path &output)
 {
-  const auto relative = fs::absolute(filename).lexically_normal().lexically_relative(
-      output.parent_path());
+  const auto relative = fs::absolute(filename)
+                            .lexically_normal()
+                            .lexically_relative(output.parent_path());
   if (relative.empty() || relative.is_absolute())
-    throw std::invalid_argument("texture cannot be expressed as a relative path");
+    throw std::invalid_argument(
+        "texture cannot be expressed as a relative path");
   std::string    uri;
   constexpr char hex[] = "0123456789ABCDEF";
   for (unsigned char c : relative.generic_string())
   {
-    if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
-        c == '-' || c == '_' || c == '.' || c == '~' || c == '/')
+    if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+        (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.' ||
+        c == '~' || c == '/')
       uri += char(c);
     else
     {
@@ -226,8 +234,7 @@ void copy_spool(const fs::path    &path,
                 std::vector<char> &buffer)
 {
   std::ifstream in(path, std::ios::binary);
-  if (!in)
-    throw std::runtime_error("cannot reopen geometry spool");
+  if (!in) throw std::runtime_error("cannot reopen geometry spool");
   while (expected)
   {
     const auto count = static_cast<std::streamsize>(
@@ -249,16 +256,18 @@ StreamExportStats export_asset_streamed(const hmap::VirtualArray &source,
 {
   if (!source.storage || source.shape.x < 2 || source.shape.y < 2 ||
       source.tile_shape.x < 1 || source.tile_shape.y < 1 || source.halo < 0)
-    throw std::invalid_argument(
-        "initialized VirtualArray with dimensions >=2 and positive tile shape required");
+    throw std::invalid_argument("initialized VirtualArray with dimensions >=2 "
+                                "and positive tile shape required");
   if (options.workers != 1)
     throw std::invalid_argument(
         "streaming prototype requires exactly one meshing worker");
   if (!std::isfinite(options.elevation_scale) || options.elevation_scale < 0)
-    throw std::invalid_argument("elevation_scale must be finite and nonnegative");
+    throw std::invalid_argument(
+        "elevation_scale must be finite and nonnegative");
   if (options.source_cache_tiles_per_worker < 1 ||
       options.source_cache_tiles_per_worker > 64)
-    throw std::invalid_argument("source cache tiles per worker must be in [1,64]");
+    throw std::invalid_argument(
+        "source cache tiles per worker must be in [1,64]");
   if (output_glb.empty() || output_glb.filename().empty())
     throw std::invalid_argument("output filename required");
   const fs::path output = fs::absolute(output_glb).lexically_normal();
@@ -266,14 +275,15 @@ StreamExportStats export_asset_streamed(const hmap::VirtualArray &source,
   const fs::path positions = workspace.path / "positions.bin",
                  uvs = workspace.path / "uvs.bin",
                  indices = workspace.path / "indices.bin";
-  StreamExportStats    stats;
-  const auto           start = Clock::now();
-  const double         xmax = options.fit_boundaries ? 1. : 1. - 1. / source.shape.x;
-  const double         ymax = options.fit_boundaries ? 1. : 1. - 1. / source.shape.y;
+  StreamExportStats stats;
+  const auto        start = Clock::now();
+  const double xmax = options.fit_boundaries ? 1. : 1. - 1. / source.shape.x;
+  const double ymax = options.fit_boundaries ? 1. : 1. - 1. / source.shape.y;
   std::array<float, 3> minimum{INFINITY, INFINITY, INFINITY},
       maximum{-INFINITY, -INFINITY, -INFINITY};
   {
-    auto pos = open_output(positions), uv = open_output(uvs), idx = open_output(indices);
+    auto pos = open_output(positions), uv = open_output(uvs),
+         idx = open_output(indices);
     // Sparse, disk-backed border index table. Interior vertices are never
     // entered. A zero slot means unseen; stored values are global index + 1.
     // This welds shared edges without a terrain-sized in-memory map.
@@ -281,8 +291,10 @@ StreamExportStats export_asset_streamed(const hmap::VirtualArray &source,
     {
       auto file = open_output(border_path);
     }
-    fs::resize_file(border_path, std::uint64_t(source.shape.x) * source.shape.y * 4);
-    std::fstream borders(border_path, std::ios::binary | std::ios::in | std::ios::out);
+    fs::resize_file(border_path,
+                    std::uint64_t(source.shape.x) * source.shape.y * 4);
+    std::fstream borders(border_path,
+                         std::ios::binary | std::ios::in | std::ios::out);
     borders.exceptions(std::ios::badbit | std::ios::failbit);
     Reader                          reader(source, options, stats);
     const streaming_detail::Options mesh_options{source.shape.x,
@@ -300,8 +312,9 @@ StreamExportStats export_asset_streamed(const hmap::VirtualArray &source,
             throw std::overflow_error("glTF vertex index range exceeded");
           const auto nv = stats.vertices + tile.vertices.size(),
                      nt = stats.triangles + tile.triangles.size();
-          // Bound before any per-tile serialization. This leaves the small header
-          // check until JSON is known; all multiplications are checked by division.
+          // Bound before any per-tile serialization. This leaves the small
+          // header check until JSON is known; all multiplications are checked
+          // by division.
           if (nv > max_glb / 20 || nt > (max_glb - nv * 20) / 12)
             throw std::overflow_error("GLB exceeds 32-bit file-size limit");
           std::vector<std::uint32_t> remap;
@@ -310,22 +323,25 @@ StreamExportStats export_asset_streamed(const hmap::VirtualArray &source,
           points.reserve(tile.vertices.size());
           for (const auto &v : tile.vertices)
           {
-            const float u = float(xmax * double(v.x) / double(source.shape.x - 1));
-            const float t = float(ymax * double(v.y) / double(source.shape.y - 1));
+            const float u = float(xmax * double(v.x) /
+                                  double(source.shape.x - 1));
+            const float t = float(ymax * double(v.y) /
+                                  double(source.shape.y - 1));
             const auto  p = position(v,
                                     source.shape.x,
                                     source.shape.y,
                                     xmax,
                                     ymax,
                                     options.elevation_scale);
-            points.push_back({double(p[2]) / xmax * (source.shape.x - 1),
-                              (ymax - double(p[0])) / ymax * (source.shape.y - 1),
-                              options.elevation_scale == 0
-                                  ? 0.
-                                  : double(p[1]) / options.elevation_scale});
+            points.push_back(
+                {double(p[2]) / xmax * (source.shape.x - 1),
+                 (ymax - double(p[0])) / ymax * (source.shape.y - 1),
+                 options.elevation_scale == 0
+                     ? 0.
+                     : double(p[1]) / options.elevation_scale});
             std::uint32_t stored = 0;
-            const bool    border = v.x == tile.x0 || v.x == tile.x1 || v.y == tile.y0 ||
-                                v.y == tile.y1;
+            const bool    border = v.x == tile.x0 || v.x == tile.x1 ||
+                                v.y == tile.y0 || v.y == tile.y1;
             const auto offset = std::streamoff(v.id * 4);
             if (border)
             {
@@ -333,7 +349,8 @@ StreamExportStats export_asset_streamed(const hmap::VirtualArray &source,
               borders.seekg(offset);
               borders.read(bytes, 4);
               for (unsigned k = 0; k < 4; ++k)
-                stored |= std::uint32_t(static_cast<unsigned char>(bytes[k])) << (8 * k);
+                stored |= std::uint32_t(static_cast<unsigned char>(bytes[k]))
+                          << (8 * k);
             }
             if (stored)
             {
@@ -358,61 +375,74 @@ StreamExportStats export_asset_streamed(const hmap::VirtualArray &source,
               f32(uv, 1.f - t);
             }
           }
-          // Rasterize only this tile's serialized triangles. Coverage storage is
-          // bounded by tile dimensions, independent of the total terrain area.
-          const auto a = position(streaming_detail::Vertex{tile.x0, tile.y0, 0, 0},
-                                  source.shape.x,
-                                  source.shape.y,
-                                  xmax,
-                                  ymax,
-                                  options.elevation_scale);
-          const auto b = position(streaming_detail::Vertex{tile.x1, tile.y1, 0, 0},
-                                  source.shape.x,
-                                  source.shape.y,
-                                  xmax,
-                                  ymax,
-                                  options.elevation_scale);
-          const int  lo_x = std::max(
+          // Rasterize only this tile's serialized triangles. Coverage storage
+          // is bounded by tile dimensions, independent of the total terrain
+          // area.
+          const auto a = position(
+              streaming_detail::Vertex{tile.x0, tile.y0, 0, 0},
+              source.shape.x,
+              source.shape.y,
+              xmax,
+              ymax,
+              options.elevation_scale);
+          const auto b = position(
+              streaming_detail::Vertex{tile.x1, tile.y1, 0, 0},
+              source.shape.x,
+              source.shape.y,
+              xmax,
+              ymax,
+              options.elevation_scale);
+          const int lo_x = std::max(
               0,
               int(std::ceil(double(a[2]) / xmax * (source.shape.x - 1))));
           const int hi_x = std::min(
               source.shape.x - 1,
               int(std::floor(double(b[2]) / xmax * (source.shape.x - 1))));
-          const int lo_y = std::max(
-              0,
-              int(std::ceil((ymax - double(a[0])) / ymax * (source.shape.y - 1))));
+          const int lo_y = std::max(0,
+                                    int(std::ceil((ymax - double(a[0])) / ymax *
+                                                  (source.shape.y - 1))));
           const int hi_y = std::min(
               source.shape.y - 1,
-              int(std::floor((ymax - double(b[0])) / ymax * (source.shape.y - 1))));
+              int(std::floor((ymax - double(b[0])) / ymax *
+                             (source.shape.y - 1))));
           const int                  span = hi_x - lo_x + 1;
-          std::vector<unsigned char> covered(std::size_t(span) * (hi_y - lo_y + 1), 0);
+          std::vector<unsigned char> covered(std::size_t(span) *
+                                                 (hi_y - lo_y + 1),
+                                             0);
           for (const auto &tri : tile.triangles)
           {
             const auto &a = points.at(tri[0]), &b = points.at(tri[1]),
                        &c = points.at(tri[2]);
-            const double det = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y);
+            const double det = (b.y - c.y) * (a.x - c.x) +
+                               (c.x - b.x) * (a.y - c.y);
             if (!std::isfinite(det) || det == 0)
               throw std::runtime_error("degenerate serialized triangle");
-            const int x0 = std::max(lo_x, int(std::floor(std::min({a.x, b.x, c.x}))));
-            const int x1 = std::min(hi_x, int(std::ceil(std::max({a.x, b.x, c.x}))));
-            const int y0 = std::max(lo_y, int(std::floor(std::min({a.y, b.y, c.y}))));
-            const int y1 = std::min(hi_y, int(std::ceil(std::max({a.y, b.y, c.y}))));
+            const int x0 = std::max(lo_x,
+                                    int(std::floor(std::min({a.x, b.x, c.x}))));
+            const int x1 = std::min(hi_x,
+                                    int(std::ceil(std::max({a.x, b.x, c.x}))));
+            const int y0 = std::max(lo_y,
+                                    int(std::floor(std::min({a.y, b.y, c.y}))));
+            const int y1 = std::min(hi_y,
+                                    int(std::ceil(std::max({a.y, b.y, c.y}))));
             for (int y = y0; y <= y1; ++y)
               for (int x = x0; x <= x1; ++x)
               {
-                const double wa = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) /
+                const double wa = ((b.y - c.y) * (x - c.x) +
+                                   (c.x - b.x) * (y - c.y)) /
                                   det;
-                const double wb = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) /
+                const double wb = ((c.y - a.y) * (x - c.x) +
+                                   (a.x - c.x) * (y - c.y)) /
                                   det,
                              wc = 1. - wa - wb;
-                if (wa < -1e-10 || wb < -1e-10 || wc < -1e-10)
-                  continue;
+                if (wa < -1e-10 || wb < -1e-10 || wc < -1e-10) continue;
                 covered[std::size_t(y - lo_y) * span + x - lo_x] = 1;
                 if (options.elevation_scale != 0)
                 {
                   const double error = std::abs(wa * a.z + wb * b.z + wc * c.z -
                                                 double(reader(x, y)));
-                  stats.max_surface_error = std::max(stats.max_surface_error, error);
+                  stats.max_surface_error = std::max(stats.max_surface_error,
+                                                     error);
                   if (error > double(options.epsilon) + height_roundoff)
                     throw std::runtime_error(
                         "serialized mesh exceeds requested height error at (" +
@@ -423,7 +453,8 @@ StreamExportStats export_asset_streamed(const hmap::VirtualArray &source,
               }
           }
           if (std::find(covered.begin(), covered.end(), 0) != covered.end())
-            throw std::runtime_error("serialized mesh leaves source samples uncovered");
+            throw std::runtime_error(
+                "serialized mesh leaves source samples uncovered");
           stats.samples_checked += covered.size();
           for (const auto &tri : tile.triangles)
             for (auto i : tri)
@@ -449,11 +480,13 @@ StreamExportStats export_asset_streamed(const hmap::VirtualArray &source,
   if (stats.vertices == 0 || stats.triangles == 0)
     throw std::runtime_error("empty triangulated mesh");
   const auto          write_start = Clock::now();
-  const std::uint64_t pos_bytes = stats.vertices * 12, uv_bytes = stats.vertices * 8,
+  const std::uint64_t pos_bytes = stats.vertices * 12,
+                      uv_bytes = stats.vertices * 8,
                       idx_bytes = stats.triangles * 12;
   stats.spool_bytes = pos_bytes + uv_bytes + idx_bytes;
   Json doc = {
-      {"asset", {{"version", "2.0"}, {"generator", "HighMap streaming export"}}},
+      {"asset",
+       {{"version", "2.0"}, {"generator", "HighMap streaming export"}}},
       {"scene", 0},
       {"scenes", Json::array({{{"nodes", {0}}}})},
       {"nodes", Json::array({{{"mesh", 0}}})},
@@ -488,7 +521,8 @@ StreamExportStats export_asset_streamed(const hmap::VirtualArray &source,
                      {"type", "SCALAR"}}})},
       {"meshes",
        Json::array({{{"primitives",
-                      Json::array({{{"attributes", {{"POSITION", 0}, {"TEXCOORD_0", 1}}},
+                      Json::array({{{"attributes",
+                                     {{"POSITION", 0}, {"TEXCOORD_0", 1}}},
                                     {"indices", 2},
                                     {"mode", 4},
                                     {"material", 0}}})}}})}};
@@ -514,7 +548,8 @@ StreamExportStats export_asset_streamed(const hmap::VirtualArray &source,
   std::string json = doc.dump();
   while (json.size() % 4)
     json += ' ';
-  const std::uint64_t total = 12 + 8 + std::uint64_t(json.size()) + 8 + stats.spool_bytes;
+  const std::uint64_t total = 12 + 8 + std::uint64_t(json.size()) + 8 +
+                              stats.spool_bytes;
   if (total > max_glb || json.size() > max_glb)
     throw std::overflow_error("GLB exceeds 32-bit file-size limit");
   const auto final_path = workspace.path / "complete.glb";

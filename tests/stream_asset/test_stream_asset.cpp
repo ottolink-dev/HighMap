@@ -1,25 +1,27 @@
-#include "highmap/export/stream_asset.hpp"
-#include "highmap/gradient.hpp"
-#include "highmap/transform.hpp"
-#include "highmap/virtual_array/virtual_texture.hpp"
 #include <algorithm>
 #include <array>
-#include <assimp/Importer.hpp>
-#include <assimp/scene.h>
 #include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <map>
-#include <opencv2/imgcodecs.hpp>
 #include <random>
 #include <stdexcept>
 #include <vector>
+
+#include <opencv2/imgcodecs.hpp>
+
+#include "highmap/export/stream_asset.hpp"
+#include "highmap/gradient.hpp"
+#include "highmap/transform.hpp"
+#include "highmap/virtual_array/virtual_texture.hpp"
+
+#include <assimp/Importer.hpp>
+#include <assimp/scene.h>
 namespace fs = std::filesystem;
 void check(bool ok, const std::string &message)
 {
-  if (!ok)
-    throw std::runtime_error(message);
+  if (!ok) throw std::runtime_error(message);
 }
 std::string contents(const fs::path &path)
 {
@@ -46,7 +48,9 @@ void verify_surface(const fs::path                 &file,
   for (unsigned i = 0; i < m.mNumVertices; ++i)
   {
     const auto v = m.mVertices[i];
-    p.push_back({v.z / ex * (w - 1), (ey - v.x) / ey * (h - 1), v.y / o.elevation_scale});
+    p.push_back({v.z / ex * (w - 1),
+                 (ey - v.x) / ey * (h - 1),
+                 v.y / o.elevation_scale});
     const auto &q = p.back();
     const int   x = std::lround(q.x), y = std::lround(q.y);
     check(unique.emplace(std::make_pair(x, y), i).second,
@@ -60,7 +64,8 @@ void verify_surface(const fs::path                 &file,
   {
     const auto &f = m.mFaces[i];
     check(f.mNumIndices == 3, "non-triangle");
-    const auto a = p.at(f.mIndices[0]), b = p.at(f.mIndices[1]), c = p.at(f.mIndices[2]);
+    const auto a = p.at(f.mIndices[0]), b = p.at(f.mIndices[1]),
+               c = p.at(f.mIndices[2]);
     for (int e = 0; e < 3; ++e)
       ++edges[std::minmax(f.mIndices[e], f.mIndices[(e + 1) % 3])];
     const double d = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y);
@@ -72,24 +77,27 @@ void verify_surface(const fs::path                 &file,
     for (int y = y0; y <= y1; ++y)
       for (int x = x0; x <= x1; ++x)
       {
-        const double wa = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) / d;
-        const double wb = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) / d,
+        const double wa = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) /
+                          d;
+        const double wb = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) /
+                          d,
                      wc = 1 - wa - wb;
-        if (wa < -1e-10 || wb < -1e-10 || wc < -1e-10)
-          continue;
+        if (wa < -1e-10 || wb < -1e-10 || wc < -1e-10) continue;
         covered[std::size_t(y) * w + x] = true;
         const double expected = height(o.flip_x ? w - 1 - x : x,
                                        o.flip_y ? h - 1 - y : y);
-        worst = std::max(worst, std::abs(wa * a.z + wb * b.z + wc * c.z - expected));
+        worst = std::max(worst,
+                         std::abs(wa * a.z + wb * b.z + wc * c.z - expected));
       }
   }
   for (const auto &[edge, n] : edges)
   {
     const auto a = p[edge.first], b = p[edge.second];
-    const int  ax = std::lround(a.x), ay = std::lround(a.y), bx = std::lround(b.x),
-              by = std::lround(b.y);
+    const int  ax = std::lround(a.x), ay = std::lround(a.y),
+              bx = std::lround(b.x), by = std::lround(b.y);
     const bool outer = (ax == 0 && bx == 0) || (ay == 0 && by == 0) ||
-                       (ax == w - 1 && bx == w - 1) || (ay == h - 1 && by == h - 1);
+                       (ax == w - 1 && bx == w - 1) ||
+                       (ay == h - 1 && by == h - 1);
     check(n == (outer ? 1u : 2u), "non-welded or nonmanifold seam");
   }
   check(std::all_of(covered.begin(), covered.end(), [](bool b) { return b; }),
@@ -99,7 +107,8 @@ void verify_surface(const fs::path                 &file,
 int main()
 {
   const auto root = fs::temp_directory_path() /
-                    ("highmap-stream-tests-" + std::to_string(std::random_device{}()));
+                    ("highmap-stream-tests-" +
+                     std::to_string(std::random_device{}()));
   fs::create_directory(root);
   unsigned passed = 0, failed = 0;
   auto     test = [&](const std::string &name, auto fn)
@@ -117,14 +126,17 @@ int main()
     }
   };
   const hmap::ComputeMode cm{hmap::VA_SEQUENTIAL, true, 1};
-  for (auto shape :
-       {glm::ivec2(73, 49), glm::ivec2(49, 73), glm::ivec2(2, 2), glm::ivec2(129, 131)})
+  for (auto shape : {glm::ivec2(73, 49),
+                     glm::ivec2(49, 73),
+                     glm::ivec2(2, 2),
+                     glm::ivec2(129, 131)})
     for (bool fit : {false, true})
       for (bool fx : {false, true})
         for (bool fy : {false, true})
         {
-          const auto name = std::to_string(shape.x) + "x" + std::to_string(shape.y) +
-                            std::to_string(fit) + std::to_string(fx) + std::to_string(fy);
+          const auto name = std::to_string(shape.x) + "x" +
+                            std::to_string(shape.y) + std::to_string(fit) +
+                            std::to_string(fx) + std::to_string(fy);
           test(name,
                [&]
                {
@@ -132,7 +144,10 @@ int main()
                  for (int y = 0; y < shape.y; ++y)
                    for (int x = 0; x < shape.x; ++x)
                      a(x, y) = float(.4 + .2 * std::sin(x * .31 + y * .19));
-                 hmap::VirtualArray va(shape, {16, 13}, 2, hmap::VA_DISK_LRU_STREAM);
+                 hmap::VirtualArray va(shape,
+                                       {16, 13},
+                                       2,
+                                       hmap::VA_DISK_LRU_STREAM);
                  va.from_array(a, cm);
                  va.trim_storage();
                  hmap::StreamAssetOptions o;
@@ -141,9 +156,10 @@ int main()
                  o.flip_x = fx;
                  o.flip_y = fy;
                  o.elevation_scale = .375f;
-                 const auto stats = hmap::export_asset_streamed(va,
-                                                                root / (name + ".glb"),
-                                                                o);
+                 const auto stats = hmap::export_asset_streamed(
+                     va,
+                     root / (name + ".glb"),
+                     o);
                  check(stats.peak_pinned_source_tiles <= 4, "source pin bound");
                  verify_surface(root / (name + ".glb"), a, o);
                  va.trim_storage();
@@ -160,70 +176,81 @@ int main()
       {
         const auto name = "images" + std::to_string(fx) + std::to_string(fy) +
                           std::to_string(int(blend));
-        test(
-            name,
-            [&]
-            {
-              glm::ivec2    shape(137, 271);
-              hmap::Array   a(shape);
-              hmap::Texture color(shape, 4), detail(shape, 4);
-              for (int y = 0; y < shape.y; ++y)
-                for (int x = 0; x < shape.x; ++x)
-                {
-                  a(x, y) = float(.4 + .1 * std::sin(x * .31 + y * .19));
-                  color(x, y, 0) = float(x) / shape.x;
-                  color(x, y, 1) = float(y) / shape.y;
-                  color(x, y, 2) = a(x, y);
-                  color(x, y, 3) = 1;
-                  detail(x, y, 0) = .5f + .08f * std::sin(x * .11f + y * .07f);
-                  detail(x, y, 1) = .5f + .08f * std::cos(x * .13f - y * .09f);
-                  detail(x, y, 2) = 1;
-                  detail(x, y, 3) = 1;
-                }
-              hmap::VirtualArray va(shape, {16, 13}, 2, hmap::VA_DISK_LRU_STREAM);
-              va.from_array(a, cm);
-              hmap::VirtualTexture vc(shape, {16, 13}, 2, 4, hmap::VA_DISK_LRU_STREAM),
-                  vd(shape, {16, 13}, 2, 4, hmap::VA_DISK_LRU_STREAM);
-              vc.from_arrays({&color[0], &color[1], &color[2], &color[3]}, cm);
-              vd.from_arrays({&detail[0], &detail[1], &detail[2], &detail[3]}, cm);
-              hmap::write_stream_color_png(vc, root / "color.png", fx, fy);
-              hmap::write_stream_normal_png(va,
-                                            root / "normal.png",
-                                            fx,
-                                            fy,
-                                            &vd,
-                                            .7f,
-                                            blend);
-              if (fx)
-              {
-                hmap::flip_lr(a);
-                hmap::flip_lr(color);
-                hmap::flip_lr(detail);
-              }
-              if (fy)
-              {
-                hmap::flip_ud(a);
-                hmap::flip_ud(color);
-                hmap::flip_ud(detail);
-              }
-              color.to_png((root / "ref-color.png").string(), CV_16U);
-              auto normal = hmap::mix_normal_map(hmap::normal_map(a), detail, .7f, blend);
-              normal.to_png((root / "ref-normal.png").string(), CV_16U);
-              for (auto kind : {"color", "normal"})
-              {
-                auto actual = cv::imread((root / (std::string(kind) + ".png")).string(),
-                                         cv::IMREAD_UNCHANGED);
-                auto expected = cv::imread(
-                    (root / (std::string("ref-") + kind + ".png")).string(),
-                    cv::IMREAD_UNCHANGED);
-                check(actual.size() == expected.size() &&
-                          actual.type() == expected.type(),
-                      "image dimensions/type");
-                check(cv::norm(actual, expected, cv::NORM_INF) <=
-                          (std::string(kind) == "color" ? 0 : 1),
-                      "decoded image difference");
-              }
-            });
+        test(name,
+             [&]
+             {
+               glm::ivec2    shape(137, 271);
+               hmap::Array   a(shape);
+               hmap::Texture color(shape, 4), detail(shape, 4);
+               for (int y = 0; y < shape.y; ++y)
+                 for (int x = 0; x < shape.x; ++x)
+                 {
+                   a(x, y) = float(.4 + .1 * std::sin(x * .31 + y * .19));
+                   color(x, y, 0) = float(x) / shape.x;
+                   color(x, y, 1) = float(y) / shape.y;
+                   color(x, y, 2) = a(x, y);
+                   color(x, y, 3) = 1;
+                   detail(x, y, 0) = .5f + .08f * std::sin(x * .11f + y * .07f);
+                   detail(x, y, 1) = .5f + .08f * std::cos(x * .13f - y * .09f);
+                   detail(x, y, 2) = 1;
+                   detail(x, y, 3) = 1;
+                 }
+               hmap::VirtualArray va(shape,
+                                     {16, 13},
+                                     2,
+                                     hmap::VA_DISK_LRU_STREAM);
+               va.from_array(a, cm);
+               hmap::VirtualTexture vc(shape,
+                                       {16, 13},
+                                       2,
+                                       4,
+                                       hmap::VA_DISK_LRU_STREAM),
+                   vd(shape, {16, 13}, 2, 4, hmap::VA_DISK_LRU_STREAM);
+               vc.from_arrays({&color[0], &color[1], &color[2], &color[3]}, cm);
+               vd.from_arrays({&detail[0], &detail[1], &detail[2], &detail[3]},
+                              cm);
+               hmap::write_stream_color_png(vc, root / "color.png", fx, fy);
+               hmap::write_stream_normal_png(va,
+                                             root / "normal.png",
+                                             fx,
+                                             fy,
+                                             &vd,
+                                             .7f,
+                                             blend);
+               if (fx)
+               {
+                 hmap::flip_lr(a);
+                 hmap::flip_lr(color);
+                 hmap::flip_lr(detail);
+               }
+               if (fy)
+               {
+                 hmap::flip_ud(a);
+                 hmap::flip_ud(color);
+                 hmap::flip_ud(detail);
+               }
+               color.to_png((root / "ref-color.png").string(), CV_16U);
+               auto normal = hmap::mix_normal_map(hmap::normal_map(a),
+                                                  detail,
+                                                  .7f,
+                                                  blend);
+               normal.to_png((root / "ref-normal.png").string(), CV_16U);
+               for (auto kind : {"color", "normal"})
+               {
+                 auto actual = cv::imread(
+                     (root / (std::string(kind) + ".png")).string(),
+                     cv::IMREAD_UNCHANGED);
+                 auto expected = cv::imread(
+                     (root / (std::string("ref-") + kind + ".png")).string(),
+                     cv::IMREAD_UNCHANGED);
+                 check(actual.size() == expected.size() &&
+                           actual.type() == expected.type(),
+                       "image dimensions/type");
+                 check(cv::norm(actual, expected, cv::NORM_INF) <=
+                           (std::string(kind) == "color" ? 0 : 1),
+                       "decoded image difference");
+               }
+             });
       }
   test("bundle rollback",
        [&]
@@ -238,7 +265,10 @@ int main()
          bool caught = false;
          try
          {
-           hmap::export_asset_streamed_bundle(va, dir / "asset.glb", nullptr, nullptr);
+           hmap::export_asset_streamed_bundle(va,
+                                              dir / "asset.glb",
+                                              nullptr,
+                                              nullptr);
          }
          catch (...)
          {
@@ -274,8 +304,8 @@ int main()
          va.trim_storage();
          check(va.live_tile_count() == 0, "failure leaked pins");
        });
-  std::cout << passed << " passed, " << failed << " failed; artifacts: " << root << '\n';
-  if (!failed)
-    fs::remove_all(root);
+  std::cout << passed << " passed, " << failed << " failed; artifacts: " << root
+            << '\n';
+  if (!failed) fs::remove_all(root);
   return failed ? 1 : 0;
 }

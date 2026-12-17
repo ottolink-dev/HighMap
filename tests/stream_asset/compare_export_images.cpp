@@ -1,16 +1,20 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
-#include <nlohmann/json.hpp>
+
 #include <opencv2/core.hpp>
 #include <opencv2/imgcodecs.hpp>
-std::filesystem::path image_file(const std::filesystem::path &directory, bool normal)
+
+#include <nlohmann/json.hpp>
+std::filesystem::path image_file(const std::filesystem::path &directory,
+                                 bool                         normal)
 {
   std::filesystem::path result;
   for (const auto &entry : std::filesystem::directory_iterator(directory))
   {
     const auto &p = entry.path();
-    if (p.extension() == ".png" && p.filename().string().ends_with("_nmap.png") == normal)
+    if (p.extension() == ".png" &&
+        p.filename().string().ends_with("_nmap.png") == normal)
     {
       if (!result.empty())
         throw std::runtime_error("ambiguous PNGs in " + directory.string());
@@ -31,12 +35,14 @@ try
   bool           passed = true;
   for (const auto name : {"color", "normal"})
   {
-    const auto a = cv::imread(image_file(argv[1], std::string(name) == "normal").string(),
-                              cv::IMREAD_UNCHANGED);
-    const auto b = cv::imread(image_file(argv[2], std::string(name) == "normal").string(),
-                              cv::IMREAD_UNCHANGED);
-    if (a.empty() || b.empty() || a.type() != CV_16UC4 || b.type() != a.type() ||
-        a.size() != b.size())
+    const auto a = cv::imread(
+        image_file(argv[1], std::string(name) == "normal").string(),
+        cv::IMREAD_UNCHANGED);
+    const auto b = cv::imread(
+        image_file(argv[2], std::string(name) == "normal").string(),
+        cv::IMREAD_UNCHANGED);
+    if (a.empty() || b.empty() || a.type() != CV_16UC4 ||
+        b.type() != a.type() || a.size() != b.size())
       throw std::runtime_error("invalid image shape/type");
     std::uint64_t                different_channels = 0, different_pixels = 0;
     int                          maximum = 0;

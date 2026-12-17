@@ -1,8 +1,8 @@
-#include "triangulator.h"
-
 #include <algorithm>
 #include <cstdint>
 #include <stdexcept>
+
+#include "triangulator.h"
 
 namespace hmap::streaming_detail
 {
@@ -12,7 +12,9 @@ Triangulator::Triangulator(const std::shared_ptr<Heightmap> &heightmap)
 {
 }
 
-void Triangulator::Run(const float maxError, const int maxTriangles, const int maxPoints)
+void Triangulator::Run(const float maxError,
+                       const int   maxTriangles,
+                       const int   maxPoints)
 {
   Initialize();
 
@@ -72,12 +74,10 @@ void Triangulator::RunFixedBoundary(float                          maxError,
 
 void Triangulator::InsertHullPoint(glm::ivec2 p)
 {
-  if (std::find(m_Points.begin(), m_Points.end(), p) != m_Points.end())
-    return;
+  if (std::find(m_Points.begin(), m_Points.end(), p) != m_Points.end()) return;
   for (int e = 0; e < static_cast<int>(m_Halfedges.size()); ++e)
   {
-    if (m_Halfedges[e] >= 0)
-      continue;
+    if (m_Halfedges[e] >= 0) continue;
     const int          t = e / 3;
     const auto         a = m_Points[m_Triangles[e]];
     const auto         b = m_Points[m_Triangles[t * 3 + (e + 1) % 3]];
@@ -94,7 +94,10 @@ void Triangulator::InsertHullPoint(glm::ivec2 p)
   throw std::runtime_error("fixed border vertex does not lie on a hull edge");
 }
 
-float Triangulator::Error() const { return m_Errors[m_Queue[0]]; }
+float Triangulator::Error() const
+{
+  return m_Errors[m_Queue[0]];
+}
 
 std::vector<glm::vec3> Triangulator::Points(const float zScale) const
 {
@@ -126,9 +129,10 @@ void Triangulator::Flush()
   for (const int t : m_Pending)
   {
     // rasterize triangle to find maximum pixel error
-    const auto pair = m_Heightmap->FindCandidate(m_Points[m_Triangles[t * 3 + 0]],
-                                                 m_Points[m_Triangles[t * 3 + 1]],
-                                                 m_Points[m_Triangles[t * 3 + 2]]);
+    const auto pair = m_Heightmap->FindCandidate(
+        m_Points[m_Triangles[t * 3 + 0]],
+        m_Points[m_Triangles[t * 3 + 1]],
+        m_Points[m_Triangles[t * 3 + 2]]);
     // update metadata
     m_Candidates[t] = pair.first;
     m_Errors[t] = pair.second;
@@ -162,7 +166,8 @@ void Triangulator::SplitTriangle(int t, glm::ivec2 p)
 
   const int pn = AddPoint(p);
 
-  const auto collinear = [](const glm::ivec2 p0, const glm::ivec2 p1, const glm::ivec2 p2)
+  const auto collinear =
+      [](const glm::ivec2 p0, const glm::ivec2 p1, const glm::ivec2 p2)
   { return (p1.y - p0.y) * (p2.x - p1.x) == (p2.y - p1.y) * (p1.x - p0.x); };
 
   const auto handleCollinear = [this](const int pn, const int a)
@@ -320,8 +325,10 @@ void Triangulator::Legalize(const int a)
   //          \||/                  \  /
   //           pr                    pr
 
-  const auto inCircle =
-      [](const glm::ivec2 a, const glm::ivec2 b, const glm::ivec2 c, const glm::ivec2 p)
+  const auto inCircle = [](const glm::ivec2 a,
+                           const glm::ivec2 b,
+                           const glm::ivec2 c,
+                           const glm::ivec2 p)
   {
     const int64_t dx = a.x - p.x;
     const int64_t dy = a.y - p.y;

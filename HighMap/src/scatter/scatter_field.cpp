@@ -631,7 +631,8 @@ void ScatterField::prune_by_field_value(const Array  &field_values,
         const int i = static_cast<int>(xn);
         const int j = static_cast<int>(yn);
 
-        if (i >= 0 && i < field_values.shape.x && j >= 0 && j < field_values.shape.y)
+        if (i >= 0 && i < field_values.shape.x && j >= 0 &&
+            j < field_values.shape.y)
         {
           const float u = xn - static_cast<float>(i);
           const float v = yn - static_cast<float>(j);

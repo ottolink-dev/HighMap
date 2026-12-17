@@ -1,15 +1,18 @@
-#include "highmap/export/stream_asset.hpp"
-#include "streaming/workspace.hpp"
 #include <vector>
+
+#include "highmap/export/stream_asset.hpp"
+
+#include "streaming/workspace.hpp"
 namespace hmap
 {
-StreamExportStats export_asset_streamed_bundle(const VirtualArray          &elevation,
-                                               const std::filesystem::path &output_glb,
-                                               const VirtualTexture        *color,
-                                               const VirtualTexture        *detail,
-                                               const StreamAssetOptions    &options,
-                                               float                        detail_scale,
-                                               NormalMapBlendingMethod      blend)
+StreamExportStats export_asset_streamed_bundle(
+    const VirtualArray          &elevation,
+    const std::filesystem::path &output_glb,
+    const VirtualTexture        *color,
+    const VirtualTexture        *detail,
+    const StreamAssetOptions    &options,
+    float                        detail_scale,
+    NormalMapBlendingMethod      blend)
 {
   namespace fs = std::filesystem;
   const auto                  output = fs::absolute(output_glb);
@@ -54,7 +57,8 @@ StreamExportStats export_asset_streamed_bundle(const VirtualArray          &elev
     for (const auto &name : files)
     {
       journal.push_back(
-          {name, workspace.path / ("backup-" + std::to_string(journal.size()))});
+          {name,
+           workspace.path / ("backup-" + std::to_string(journal.size()))});
       auto      &entry = journal.back();
       const auto destination = output.parent_path() / name;
       if (fs::exists(destination))
@@ -75,21 +79,20 @@ StreamExportStats export_asset_streamed_bundle(const VirtualArray          &elev
     for (auto it = journal.rbegin(); it != journal.rend(); ++it)
     {
       std::error_code error;
-      if (it->published)
-        fs::remove(output.parent_path() / it->name, error);
+      if (it->published) fs::remove(output.parent_path() / it->name, error);
       if (it->backed_up)
       {
         fs::rename(it->backup, output.parent_path() / it->name, error);
-        if (error)
-          restored = false;
+        if (error) restored = false;
       }
     }
     if (!restored)
     {
       const auto recovery = workspace.path;
       workspace.path.clear();
-      throw std::runtime_error("export publication failed; originals retained in " +
-                               recovery.string());
+      throw std::runtime_error(
+          "export publication failed; originals retained in " +
+          recovery.string());
     }
     throw;
   }

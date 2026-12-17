@@ -26,6 +26,7 @@
 #include <limits>
 
 #include "highmap/array.hpp"
+#include "highmap/colorize.hpp"
 #include "highmap/geometry/grids.hpp"
 #include "highmap/geometry/path.hpp"
 #include "highmap/hydrology/flow_graph.hpp"
@@ -39,16 +40,6 @@ namespace hmap
 
 class Graph;
 class TerrainTriMesh;
-
-/**
- * @brief What hmap::snowpack_colorize shows.
- */
-enum SnowpackColoring : int
-{
-  SPC_COVER,     ///< Snow over the bare ground.
-  SPC_DEPTH,     ///< Snow depth as a color ramp over the bare ground.
-  SPC_PROCESSES, ///< Wind drifts, avalanche deposits and release zones.
-};
 
 /**
  * @brief Label drainage basins using a priority-flood algorithm.
@@ -1044,36 +1035,6 @@ Array snowpack(const Array          &z,
                Array                *p_avalanche = nullptr,
                Array                *p_melt = nullptr,
                float                *p_repose_slope = nullptr);
-
-/**
- * @brief Color view of a snowpack, meant for inspection.
- *
- * @param  z            Terrain elevation the snowpack was computed on.
- * @param  snow_depth   Snow depth returned by hmap::snowpack.
- * @param  coverage     Ground cover in [0, 1] returned by hmap::snowpack.
- * @param  depth_ref    Snowfall depth, used to scale the color ramps.
- * @param  repose_slope Repose slope used by the solver, rise over run.
- * @param  coloring     What to show.
- * @param  p_wind       Optional wind drift layer (for SPC_PROCESSES).
- * @param  p_avalanche  Optional avalanche layer (for SPC_PROCESSES).
- * @param  p_melt       Optional melt layer (for SPC_PROCESSES).
- * @param  snow_color   Color of the snow.
- * @param  ground_color Color of the bare ground.
- * @param  region       Normalized UV-domain tile descriptor.
- * @return              Opaque RGBA texture.
- */
-Texture snowpack_colorize(const Array     &z,
-                          const Array     &snow_depth,
-                          const Array     &coverage,
-                          float            depth_ref,
-                          float            repose_slope = 1.5f,
-                          SnowpackColoring coloring = SPC_COVER,
-                          const Array     *p_wind = nullptr,
-                          const Array     *p_avalanche = nullptr,
-                          const Array     *p_melt = nullptr,
-                          glm::vec3        snow_color = {0.95f, 0.96f, 0.98f},
-                          glm::vec3        ground_color = {0.36f, 0.33f, 0.30f},
-                          const UvTile    &region = UvTile::unit());
 
 /**
  * @brief Compute water depth over a masked terrain using harmonic
