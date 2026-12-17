@@ -24,6 +24,34 @@ namespace hmap
 namespace
 {
 
+// Share the exact overlap calculation with wrappers choosing crop coverage.
+glm::ivec2 quilting_patch_shape(const std::vector<const Array *> &sources,
+                                glm::ivec2                        base,
+                                float                             overlap)
+{
+  overlap = std::max(0.f, overlap);
+  glm::ivec2 patch = {int(base.x * (1.f + overlap)), int(base.y * (1.f + overlap))};
+  for (const auto *source : sources)
+    patch = glm::min(patch, source->shape);
+  return glm::max(patch, base);
+}
+
+glm::ivec2 tiling_for_crop(const std::vector<const Array *> &sources,
+                           glm::ivec2                        shape,
+                           glm::ivec2                        base,
+                           float                             overlap)
+{
+  const auto extra = quilting_patch_shape(sources, base, overlap) - base;
+  auto       tiling = shape / base;
+  // Keep the historical count and RNG sequence whenever the overlap already
+  // covers the remainder. Only incomplete crops need one additional tile.
+  if (tiling.x * base.x + extra.x < shape.x)
+    ++tiling.x;
+  if (tiling.y * base.y + extra.y < shape.y)
+    ++tiling.y;
+  return glm::max(tiling, glm::ivec2(1));
+}
+
 // A patch of get_random_patch kept as a map to the cells of its source array
 // instead of a copy: the cell (i, j) of the patch is the cell (i0 + ai i + bi
 // j, j0 + aj i + bj j) of the array
@@ -176,21 +204,9 @@ Array quilting(const std::vector<const Array *> &p_arrays,
 
   std::uniform_int_distribution<int> dis_a(0, (int)p_arrays.size() - 1);
 
-  overlap = std::max(0.f, overlap);
-
-  glm::ivec2 patch_shape = {(int)(patch_base_shape.x * (1.f + overlap)),
-                            (int)(patch_base_shape.y * (1.f + overlap))};
-
-  // keep size under control across all input arrays
-  for (const auto *p : p_arrays)
-  {
-    patch_shape.x = std::min(patch_shape.x, p->shape.x);
-    patch_shape.y = std::min(patch_shape.y, p->shape.y);
-  }
-
-  // ensure patch is at least patch_base_shape
-  patch_shape.x = std::max(patch_shape.x, patch_base_shape.x);
-  patch_shape.y = std::max(patch_shape.y, patch_base_shape.y);
+  const glm::ivec2 patch_shape = quilting_patch_shape(p_arrays,
+                                                       patch_base_shape,
+                                                       overlap);
 
   glm::ivec2 noverlap = {patch_shape.x - patch_base_shape.x,
                          patch_shape.y - patch_base_shape.y};
@@ -337,9 +353,8 @@ Array quilting_blend(const std::vector<const Array *> &p_arrays,
 
   glm::ivec2 shape = p_arrays.back()->shape;
 
-  glm::ivec2 tiling = glm::ivec2(
-      (int)(std::ceil(shape.x / patch_base_shape.x)),
-      (int)(std::ceil(shape.y / patch_base_shape.y)));
+  const auto tiling = tiling_for_crop(p_arrays, shape,
+                                       patch_base_shape, overlap);
 
   Array array_out = quilting(p_arrays,
                              patch_base_shape,
@@ -435,9 +450,8 @@ Array quilting_expand(const Array         &array,
         (int)(array.shape.x * expansion_ratio),
         (int)(array.shape.y * expansion_ratio));
 
-    glm::ivec2 tiling = glm::ivec2(
-        (int)(std::ceil(expanded_shape.x / patch_base_shape.x)),
-        (int)(std::ceil(expanded_shape.y / patch_base_shape.y)));
+    const auto tiling = tiling_for_crop({&array}, expanded_shape,
+                                         patch_base_shape, overlap);
 
     std::vector<const Array *> input = {&array};
 
@@ -479,9 +493,8 @@ Array quilting_shuffle(const Array         &array,
   for (const auto *p : secondary_arrays)
     if (!p || !validate_non_empty(*p)) return Array();
 
-  glm::ivec2 tiling = glm::ivec2(
-      (int)(std::ceil(array.shape.x / patch_base_shape.x)),
-      (int)(std::ceil(array.shape.y / patch_base_shape.y)));
+  const auto tiling = tiling_for_crop({&array}, array.shape,
+                                       patch_base_shape, overlap);
 
   std::vector<const Array *> input = {&array};
 
