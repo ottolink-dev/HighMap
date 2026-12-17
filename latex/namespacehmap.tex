@@ -354,6 +354,11 @@ enum \mbox{\hyperlink{namespacehmap_a22e54d4ecd4b37d658c1d9ac9531377d}{Elevation
 , \mbox{\hyperlink{namespacehmap_a22e54d4ecd4b37d658c1d9ac9531377dab5d3567f29e73ff4a65b0ac46f55d1a3}{ELP\+\_\+\+INCREASING}}
  \}
 \item 
+enum \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a}{Snowpack\+Coloring}} \+: int \{ \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad}{SPC\+\_\+\+COVER}}
+, \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9}{SPC\+\_\+\+DEPTH}}
+, \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf}{SPC\+\_\+\+PROCESSES}}
+ \}
+\begin{DoxyCompactList}\small\item\em What \doxylink{namespacehmap_aabc4cdef44b0e47f619544085b18c4d9}{hmap\+::snow\+\_\+colorize} shows. \end{DoxyCompactList}\item 
 enum \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}{Mix\+Method}} \+: int \{ \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fadb442265791dc4c41e19aa2d350bd15d}{MM\+\_\+\+LINEAR}}
 , \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9}{MM\+\_\+\+SQRT\+\_\+\+AVG}}
 , \mbox{\hyperlink{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0fa1f0467ead0c69d25b41b6838f330902e}{MM\+\_\+\+MIXBOX}}
@@ -517,11 +522,6 @@ enum \mbox{\hyperlink{namespacehmap_a1cae7ad40a92544fc0a6772e0a4db606}{Flow\+Gra
 , \mbox{\hyperlink{namespacehmap_a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a}{F\+\_\+\+OUTLET}} = 4
  \}
 \item 
-enum \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a}{Snowpack\+Coloring}} \+: int \{ \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad}{SPC\+\_\+\+COVER}}
-, \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9}{SPC\+\_\+\+DEPTH}}
-, \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf}{SPC\+\_\+\+PROCESSES}}
- \}
-\begin{DoxyCompactList}\small\item\em What \doxylink{namespacehmap_a848982c3431499135171418e6ed3c2af}{hmap\+::snowpack\+\_\+colorize} shows. \end{DoxyCompactList}\item 
 enum \mbox{\hyperlink{namespacehmap_a46291bb4766800deacc1ce9b45a9ea6b}{Interpolation\+Method1D}} \+: int \{ \newline
 \mbox{\hyperlink{namespacehmap_a46291bb4766800deacc1ce9b45a9ea6ba55d2df97f3e8f051fb84453093374c96}{AKIMA}}
 , \mbox{\hyperlink{namespacehmap_a46291bb4766800deacc1ce9b45a9ea6bac3c354b92a241b06cbe768faa834b85e}{AKIMA\+\_\+\+PERIODIC}}
@@ -940,6 +940,10 @@ void \mbox{\hyperlink{namespacehmap_aa26e98751bbe16f0223c8c117a35ec6e}{shade\+\_
 \begin{DoxyCompactList}\small\item\em Overload of terrain\+\_\+texture accepting optional per-\/pixel base color Textures. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_a1bedb5e4abe2c723f881c6eab44ce4f5}{terrain\+\_\+texture}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{structhmap_1_1BiomeField}{Biome\+Field}} \&bf, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+deposition=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+cover\+\_\+depth=nullptr, const \mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}} \&params=\mbox{\hyperlink{structhmap_1_1TerrainTextureParams}{Terrain\+Texture\+Params}}(), const \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}} \&bbox=\mbox{\hyperlink{structhmap_1_1BBox2D_a774922e6b45626ab401057f33b8fbeda}{BBox2\+D\+::unit}}(), const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise=nullptr, \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}())
 \begin{DoxyCompactList}\small\item\em Overload of terrain\+\_\+texture driven by a \doxylink{structhmap_1_1BiomeField}{Biome\+Field} using abstract surface roles ("{}base"{}, "{}dry"{}, "{}subsoil"{}, "{}sediment"{}, "{}cliff"{}, "{}ridge"{}, "{}cover"{}). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_aabc4cdef44b0e47f619544085b18c4d9}{snow\+\_\+colorize}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snow\+\_\+depth, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&coverage, float depth\+\_\+ref, float repose\+\_\+slope=1.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a}{Snowpack\+Coloring}} coloring=\mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad}{SPC\+\_\+\+COVER}}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+wind=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+avalanche=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+melt=nullptr, glm\+::vec3 snow\+\_\+color=\{0.\+95\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+96\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+98\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}, glm\+::vec3 ground\+\_\+color=\{0.\+36\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+33\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+30f\}, const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region=\mbox{\hyperlink{structhmap_1_1UvTile_a3a8878fea7b8e8885ab62c31fcc0d4ac}{Uv\+Tile\+::dummy}}())
+\begin{DoxyCompactList}\small\item\em Color view of a snowpack or snow simulation, meant for inspection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_a5c7c324769bf2cee6811976bc524446b}{snow\+\_\+colorize}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snow\+\_\+depth, float depth\+\_\+ref, float repose\+\_\+slope=1.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a}{Snowpack\+Coloring}} coloring=\mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad}{SPC\+\_\+\+COVER}}, glm\+::vec3 snow\+\_\+color=\{0.\+95\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+96\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+98\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}, glm\+::vec3 ground\+\_\+color=\{0.\+36\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+33\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+30f\}, const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region=\mbox{\hyperlink{structhmap_1_1UvTile_a3a8878fea7b8e8885ab62c31fcc0d4ac}{Uv\+Tile\+::dummy}}())
+\begin{DoxyCompactList}\small\item\em Color view of a snow simulation (derives ground cover from snow depth). \end{DoxyCompactList}\item 
 std\+::vector$<$ glm\+::vec3 $>$ \mbox{\hyperlink{namespacehmap_a2f2ca726f4e41128135e6c77120c66d8}{get\+\_\+colormap\+\_\+data}} (int cmap)
 \item 
 std\+::string \mbox{\hyperlink{namespacehmap_af51191620f4e1671658a1d677e9291de}{to\+\_\+string}} (\mbox{\hyperlink{namespacehmap_a53ddf39f16d1bda499b7fce512478e9f}{Reduce\+Op}} op)
@@ -1598,8 +1602,6 @@ std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Path}{Path}} $>$ \mbox{\hyperlink
 \begin{DoxyCompactList}\small\item\em Generate a spatial snow melting map from terrain features. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_ae4d7cc3cb0193ba9c9964c21daf4b016}{snowpack}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&params=\{\}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+depth\+\_\+map=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+melting\+\_\+map=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+coverage=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+wind=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+avalanche=nullptr, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+melt=nullptr, float \texorpdfstring{$\ast$}{*}p\+\_\+repose\+\_\+slope=nullptr)
 \begin{DoxyCompactList}\small\item\em Compute the snowpack resting on a terrain. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{namespacehmap_a848982c3431499135171418e6ed3c2af}{snowpack\+\_\+colorize}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snow\+\_\+depth, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&coverage, float depth\+\_\+ref, float repose\+\_\+slope=1.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a}{Snowpack\+Coloring}} coloring=\mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad}{SPC\+\_\+\+COVER}}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+wind=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+avalanche=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+melt=nullptr, glm\+::vec3 snow\+\_\+color=\{0.\+95\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+96\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+98\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}, glm\+::vec3 ground\+\_\+color=\{0.\+36\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+33\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+30f\}, const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region=\mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{Uv\+Tile\+::unit}}())
-\begin{DoxyCompactList}\small\item\em Color view of a snowpack, meant for inspection. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a3a5454dd7547ce6b9d995be17a2ac410}{water\+\_\+depth\+\_\+from\+\_\+mask}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&mask, float mask\+\_\+threshold=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int iterations\+\_\+max=10000, float tolerance=1e-\/2\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
 \begin{DoxyCompactList}\small\item\em Compute water depth over a masked terrain using harmonic interpolation. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a3aebd62906b90ccfde11140e13b0853f}{water\+\_\+depth\+\_\+dry\+\_\+out}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&water\+\_\+depth, float dry\+\_\+out\+\_\+ratio=0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+mask=nullptr, float depth\+\_\+max=std\+::numeric\+\_\+limits$<$ float $>$\+::max())
@@ -2909,6 +2911,30 @@ ELP\+\_\+\+INCREASING&\\
 \hline
 
 \end{DoxyEnumFields}
+\Hypertarget{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a}\index{hmap@{hmap}!SnowpackColoring@{SnowpackColoring}}
+\index{SnowpackColoring@{SnowpackColoring}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{SnowpackColoring}{SnowpackColoring}}
+{\footnotesize\ttfamily \label{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a} 
+enum \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a}{hmap\+::\+Snowpack\+Coloring}} \+: int}
+
+
+
+What \doxylink{namespacehmap_aabc4cdef44b0e47f619544085b18c4d9}{hmap\+::snow\+\_\+colorize} shows. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SPC\_COVER@{SPC\_COVER}!hmap@{hmap}}\index{hmap@{hmap}!SPC\_COVER@{SPC\_COVER}}}\Hypertarget{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad}\label{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad} 
+SPC\+\_\+\+COVER&Snow over the bare ground. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SPC\_DEPTH@{SPC\_DEPTH}!hmap@{hmap}}\index{hmap@{hmap}!SPC\_DEPTH@{SPC\_DEPTH}}}\Hypertarget{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9}\label{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9} 
+SPC\+\_\+\+DEPTH&Snow depth as a color ramp over the bare ground. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SPC\_PROCESSES@{SPC\_PROCESSES}!hmap@{hmap}}\index{hmap@{hmap}!SPC\_PROCESSES@{SPC\_PROCESSES}}}\Hypertarget{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf}\label{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf} 
+SPC\+\_\+\+PROCESSES&Wind drifts, avalanche deposits and release zones. \\
+\hline
+
+\end{DoxyEnumFields}
 \Hypertarget{namespacehmap_ad3b2ee0d951dd1116cc489ab96600c0f}\index{hmap@{hmap}!MixMethod@{MixMethod}}
 \index{MixMethod@{MixMethod}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{MixMethod}{MixMethod}}
@@ -3514,30 +3540,6 @@ F\+\_\+\+PIT&\\
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{F\_OUTLET@{F\_OUTLET}!hmap@{hmap}}\index{hmap@{hmap}!F\_OUTLET@{F\_OUTLET}}}\Hypertarget{namespacehmap_a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a}\label{namespacehmap_a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a} 
 F\+\_\+\+OUTLET&\\
-\hline
-
-\end{DoxyEnumFields}
-\Hypertarget{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a}\index{hmap@{hmap}!SnowpackColoring@{SnowpackColoring}}
-\index{SnowpackColoring@{SnowpackColoring}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{SnowpackColoring}{SnowpackColoring}}
-{\footnotesize\ttfamily \label{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a} 
-enum \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a}{hmap\+::\+Snowpack\+Coloring}} \+: int}
-
-
-
-What \doxylink{namespacehmap_a848982c3431499135171418e6ed3c2af}{hmap\+::snowpack\+\_\+colorize} shows. 
-
-\begin{DoxyEnumFields}[2]{Enumerator}
-\raisebox{\heightof{T}}[0pt][0pt]{\index{SPC\_COVER@{SPC\_COVER}!hmap@{hmap}}\index{hmap@{hmap}!SPC\_COVER@{SPC\_COVER}}}\Hypertarget{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad}\label{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad} 
-SPC\+\_\+\+COVER&Snow over the bare ground. \\
-\hline
-
-\raisebox{\heightof{T}}[0pt][0pt]{\index{SPC\_DEPTH@{SPC\_DEPTH}!hmap@{hmap}}\index{hmap@{hmap}!SPC\_DEPTH@{SPC\_DEPTH}}}\Hypertarget{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9}\label{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9} 
-SPC\+\_\+\+DEPTH&Snow depth as a color ramp over the bare ground. \\
-\hline
-
-\raisebox{\heightof{T}}[0pt][0pt]{\index{SPC\_PROCESSES@{SPC\_PROCESSES}!hmap@{hmap}}\index{hmap@{hmap}!SPC\_PROCESSES@{SPC\_PROCESSES}}}\Hypertarget{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf}\label{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf} 
-SPC\+\_\+\+PROCESSES&Wind drifts, avalanche deposits and release zones. \\
 \hline
 
 \end{DoxyEnumFields}
@@ -8672,7 +8674,79 @@ Any non-\/null \doxylink{classhmap_1_1Texture}{Texture} overrides the correspond
 
 Overload of terrain\+\_\+texture driven by a \doxylink{structhmap_1_1BiomeField}{Biome\+Field} using abstract surface roles ("{}base"{}, "{}dry"{}, "{}subsoil"{}, "{}sediment"{}, "{}cliff"{}, "{}ridge"{}, "{}cover"{}). 
 
-Any role present in {\ttfamily bf.\+colors} overrides the corresponding uniform color in {\ttfamily params}. \Hypertarget{namespacehmap_a2f2ca726f4e41128135e6c77120c66d8}\index{hmap@{hmap}!get\_colormap\_data@{get\_colormap\_data}}
+Any role present in {\ttfamily bf.\+colors} overrides the corresponding uniform color in {\ttfamily params}. \Hypertarget{namespacehmap_aabc4cdef44b0e47f619544085b18c4d9}\index{hmap@{hmap}!snow\_colorize@{snow\_colorize}}
+\index{snow\_colorize@{snow\_colorize}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{snow\_colorize()}{snow\_colorize()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacehmap_aabc4cdef44b0e47f619544085b18c4d9} 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::snow\+\_\+colorize (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{snow\+\_\+depth}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{coverage}{, }\item[{float}]{depth\+\_\+ref}{, }\item[{float}]{repose\+\_\+slope}{ = {\ttfamily 1.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{\mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a}{Snowpack\+Coloring}}}]{coloring}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad}{SPC\+\_\+\+COVER}}}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+wind}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+avalanche}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+melt}{ = {\ttfamily nullptr}, }\item[{glm\+::vec3}]{snow\+\_\+color}{ = {\ttfamily \{0.95\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.96\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.98\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}}, }\item[{glm\+::vec3}]{ground\+\_\+color}{ = {\ttfamily \{0.36\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.33\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.30f\}}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvTile_a3a8878fea7b8e8885ab62c31fcc0d4ac}{Uv\+Tile\+::dummy}}()}}\end{DoxyParamCaption})}
+
+
+
+Color view of a snowpack or snow simulation, meant for inspection. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em z} & Terrain elevation the snow was computed on. \\
+\hline
+{\em snow\+\_\+depth} & Snow depth returned by \doxylink{namespacehmap_ae4d7cc3cb0193ba9c9964c21daf4b016}{hmap\+::snowpack} or \doxylink{namespacehmap_1_1gpu_a2ba47d4e0c2e994445728af3f258a286}{hmap\+::gpu\+::snow\+\_\+simulation}. \\
+\hline
+{\em coverage} & Ground cover in \mbox{[}0, 1\mbox{]} returned by \doxylink{namespacehmap_ae4d7cc3cb0193ba9c9964c21daf4b016}{hmap\+::snowpack}. \\
+\hline
+{\em depth\+\_\+ref} & Snowfall depth, used to scale the color ramps. \\
+\hline
+{\em repose\+\_\+slope} & Repose slope used by the solver, rise over run. \\
+\hline
+{\em coloring} & What to show. \\
+\hline
+{\em p\+\_\+wind} & Optional wind drift layer (for SPC\+\_\+\+PROCESSES). \\
+\hline
+{\em p\+\_\+avalanche} & Optional avalanche layer (for SPC\+\_\+\+PROCESSES). \\
+\hline
+{\em p\+\_\+melt} & Optional melt layer (for SPC\+\_\+\+PROCESSES). \\
+\hline
+{\em snow\+\_\+color} & Color of the snow. \\
+\hline
+{\em ground\+\_\+color} & Color of the bare ground. \\
+\hline
+{\em region} & Normalized UV-\/domain tile descriptor. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Opaque RGBA texture. 
+\end{DoxyReturn}
+\Hypertarget{namespacehmap_a5c7c324769bf2cee6811976bc524446b}\index{hmap@{hmap}!snow\_colorize@{snow\_colorize}}
+\index{snow\_colorize@{snow\_colorize}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{snow\_colorize()}{snow\_colorize()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacehmap_a5c7c324769bf2cee6811976bc524446b} 
+\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::snow\+\_\+colorize (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{snow\+\_\+depth}{, }\item[{float}]{depth\+\_\+ref}{, }\item[{float}]{repose\+\_\+slope}{ = {\ttfamily 1.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{\mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a}{Snowpack\+Coloring}}}]{coloring}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad}{SPC\+\_\+\+COVER}}}, }\item[{glm\+::vec3}]{snow\+\_\+color}{ = {\ttfamily \{0.95\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.96\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.98\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}}, }\item[{glm\+::vec3}]{ground\+\_\+color}{ = {\ttfamily \{0.36\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.33\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.30f\}}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvTile_a3a8878fea7b8e8885ab62c31fcc0d4ac}{Uv\+Tile\+::dummy}}()}}\end{DoxyParamCaption})}
+
+
+
+Color view of a snow simulation (derives ground cover from snow depth). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em z} & Terrain elevation the snow was computed on. \\
+\hline
+{\em snow\+\_\+depth} & Snow depth returned by \doxylink{namespacehmap_1_1gpu_a2ba47d4e0c2e994445728af3f258a286}{hmap\+::gpu\+::snow\+\_\+simulation}. \\
+\hline
+{\em depth\+\_\+ref} & Snowfall depth, used to scale cover and color ramps. \\
+\hline
+{\em repose\+\_\+slope} & Repose slope, rise over run. \\
+\hline
+{\em coloring} & What to show (SPC\+\_\+\+COVER or SPC\+\_\+\+DEPTH). \\
+\hline
+{\em snow\+\_\+color} & Color of the snow. \\
+\hline
+{\em ground\+\_\+color} & Color of the bare ground. \\
+\hline
+{\em region} & Normalized UV-\/domain tile descriptor. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Opaque RGBA texture. 
+\end{DoxyReturn}
+\Hypertarget{namespacehmap_a2f2ca726f4e41128135e6c77120c66d8}\index{hmap@{hmap}!get\_colormap\_data@{get\_colormap\_data}}
 \index{get\_colormap\_data@{get\_colormap\_data}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{get\_colormap\_data()}{get\_colormap\_data()}}
 {\footnotesize\ttfamily \label{namespacehmap_a2f2ca726f4e41128135e6c77120c66d8} 
@@ -22132,47 +22206,7 @@ Snow depth, in the unit of the elevation.
 \end{DoxyCodeInclude}
 
 
-{\bfseries{Result}}  \Hypertarget{namespacehmap_a848982c3431499135171418e6ed3c2af}\index{hmap@{hmap}!snowpack\_colorize@{snowpack\_colorize}}
-\index{snowpack\_colorize@{snowpack\_colorize}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{snowpack\_colorize()}{snowpack\_colorize()}}
-{\footnotesize\ttfamily \label{namespacehmap_a848982c3431499135171418e6ed3c2af} 
-\mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::snowpack\+\_\+colorize (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{snow\+\_\+depth}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{coverage}{, }\item[{float}]{depth\+\_\+ref}{, }\item[{float}]{repose\+\_\+slope}{ = {\ttfamily 1.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{\mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70a}{Snowpack\+Coloring}}}]{coloring}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad}{SPC\+\_\+\+COVER}}}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+wind}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+avalanche}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+melt}{ = {\ttfamily nullptr}, }\item[{glm\+::vec3}]{snow\+\_\+color}{ = {\ttfamily \{0.95\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.96\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.98\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}}, }\item[{glm\+::vec3}]{ground\+\_\+color}{ = {\ttfamily \{0.36\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.33\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.30f\}}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{Uv\+Tile\+::unit}}()}}\end{DoxyParamCaption})}
-
-
-
-Color view of a snowpack, meant for inspection. 
-
-
-\begin{DoxyParams}{Parameters}
-{\em z} & Terrain elevation the snowpack was computed on. \\
-\hline
-{\em snow\+\_\+depth} & Snow depth returned by \doxylink{namespacehmap_ae4d7cc3cb0193ba9c9964c21daf4b016}{hmap\+::snowpack}. \\
-\hline
-{\em coverage} & Ground cover in \mbox{[}0, 1\mbox{]} returned by \doxylink{namespacehmap_ae4d7cc3cb0193ba9c9964c21daf4b016}{hmap\+::snowpack}. \\
-\hline
-{\em depth\+\_\+ref} & Snowfall depth, used to scale the color ramps. \\
-\hline
-{\em repose\+\_\+slope} & Repose slope used by the solver, rise over run. \\
-\hline
-{\em coloring} & What to show. \\
-\hline
-{\em p\+\_\+wind} & Optional wind drift layer (for SPC\+\_\+\+PROCESSES). \\
-\hline
-{\em p\+\_\+avalanche} & Optional avalanche layer (for SPC\+\_\+\+PROCESSES). \\
-\hline
-{\em p\+\_\+melt} & Optional melt layer (for SPC\+\_\+\+PROCESSES). \\
-\hline
-{\em snow\+\_\+color} & Color of the snow. \\
-\hline
-{\em ground\+\_\+color} & Color of the bare ground. \\
-\hline
-{\em region} & Normalized UV-\/domain tile descriptor. \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-Opaque RGBA texture. 
-\end{DoxyReturn}
-\Hypertarget{namespacehmap_a3a5454dd7547ce6b9d995be17a2ac410}\index{hmap@{hmap}!water\_depth\_from\_mask@{water\_depth\_from\_mask}}
+{\bfseries{Result}}  \Hypertarget{namespacehmap_a3a5454dd7547ce6b9d995be17a2ac410}\index{hmap@{hmap}!water\_depth\_from\_mask@{water\_depth\_from\_mask}}
 \index{water\_depth\_from\_mask@{water\_depth\_from\_mask}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{water\_depth\_from\_mask()}{water\_depth\_from\_mask()}}
 {\footnotesize\ttfamily \label{namespacehmap_a3a5454dd7547ce6b9d995be17a2ac410} 

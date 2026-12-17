@@ -2,6 +2,11 @@ var colorize_8hpp =
 [
     [ "hmap::ColorAdjust", "structhmap_1_1ColorAdjust.html", "structhmap_1_1ColorAdjust" ],
     [ "hmap::TerrainTextureParams", "structhmap_1_1TerrainTextureParams.html", "structhmap_1_1TerrainTextureParams" ],
+    [ "hmap::SnowpackColoring", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70a", [
+      [ "hmap::SPC_COVER", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad", null ],
+      [ "hmap::SPC_DEPTH", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9", null ],
+      [ "hmap::SPC_PROCESSES", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf", null ]
+    ] ],
     [ "hmap::MixMethod", "namespacehmap.html#ad3b2ee0d951dd1116cc489ab96600c0f", [
       [ "hmap::MM_LINEAR", "namespacehmap.html#ad3b2ee0d951dd1116cc489ab96600c0fadb442265791dc4c41e19aa2d350bd15d", null ],
       [ "hmap::MM_SQRT_AVG", "namespacehmap.html#ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9", null ],
@@ -41,5 +46,7 @@ var colorize_8hpp =
     [ "hmap::shade_topographic_residual", "namespacehmap.html#aa26e98751bbe16f0223c8c117a35ec6e", null ],
     [ "hmap::terrain_texture", "namespacehmap.html#a266ebf5aec193f5859cd1d2d12b3d8de", null ],
     [ "hmap::terrain_texture", "namespacehmap.html#ab61b72b288f58b8924c221acc1b1e98f", null ],
-    [ "hmap::terrain_texture", "namespacehmap.html#a1bedb5e4abe2c723f881c6eab44ce4f5", null ]
+    [ "hmap::terrain_texture", "namespacehmap.html#a1bedb5e4abe2c723f881c6eab44ce4f5", null ],
+    [ "hmap::snow_colorize", "namespacehmap.html#aabc4cdef44b0e47f619544085b18c4d9", null ],
+    [ "hmap::snow_colorize", "namespacehmap.html#a5c7c324769bf2cee6811976bc524446b", null ]
 ];

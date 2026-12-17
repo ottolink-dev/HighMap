@@ -207,6 +207,11 @@ var namespacehmap =
       [ "ELP_DECREASING", "namespacehmap.html#a22e54d4ecd4b37d658c1d9ac9531377daf9b3bb1e76572464d8a6a413d9f12cef", null ],
       [ "ELP_INCREASING", "namespacehmap.html#a22e54d4ecd4b37d658c1d9ac9531377dab5d3567f29e73ff4a65b0ac46f55d1a3", null ]
     ] ],
+    [ "SnowpackColoring", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70a", [
+      [ "SPC_COVER", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad", null ],
+      [ "SPC_DEPTH", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9", null ],
+      [ "SPC_PROCESSES", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf", null ]
+    ] ],
     [ "MixMethod", "namespacehmap.html#ad3b2ee0d951dd1116cc489ab96600c0f", [
       [ "MM_LINEAR", "namespacehmap.html#ad3b2ee0d951dd1116cc489ab96600c0fadb442265791dc4c41e19aa2d350bd15d", null ],
       [ "MM_SQRT_AVG", "namespacehmap.html#ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9", null ],
@@ -346,11 +351,6 @@ var namespacehmap =
       [ "F_CLOSED", "namespacehmap.html#a1cae7ad40a92544fc0a6772e0a4db606afef920d9d1e1d716998fa87a9dfab325", null ],
       [ "F_PIT", "namespacehmap.html#a1cae7ad40a92544fc0a6772e0a4db606ab80cec5342c6b95d390617cee004b9ce", null ],
       [ "F_OUTLET", "namespacehmap.html#a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a", null ]
-    ] ],
-    [ "SnowpackColoring", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70a", [
-      [ "SPC_COVER", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad", null ],
-      [ "SPC_DEPTH", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9", null ],
-      [ "SPC_PROCESSES", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf", null ]
     ] ],
     [ "InterpolationMethod1D", "namespacehmap.html#a46291bb4766800deacc1ce9b45a9ea6b", [
       [ "AKIMA", "namespacehmap.html#a46291bb4766800deacc1ce9b45a9ea6ba55d2df97f3e8f051fb84453093374c96", null ],
@@ -630,6 +630,8 @@ var namespacehmap =
     [ "terrain_texture", "namespacehmap.html#a266ebf5aec193f5859cd1d2d12b3d8de", null ],
     [ "terrain_texture", "namespacehmap.html#ab61b72b288f58b8924c221acc1b1e98f", null ],
     [ "terrain_texture", "namespacehmap.html#a1bedb5e4abe2c723f881c6eab44ce4f5", null ],
+    [ "snow_colorize", "namespacehmap.html#aabc4cdef44b0e47f619544085b18c4d9", null ],
+    [ "snow_colorize", "namespacehmap.html#a5c7c324769bf2cee6811976bc524446b", null ],
     [ "get_colormap_data", "namespacehmap.html#a2f2ca726f4e41128135e6c77120c66d8", null ],
     [ "to_string", "namespacehmap.html#af51191620f4e1671658a1d677e9291de", null ],
     [ "level_set_curvature", "namespacehmap.html#aa1f2e119a09d246fe0cf27e859ddb2e6", null ],
@@ -959,7 +961,6 @@ var namespacehmap =
     [ "merge_water_depths", "namespacehmap.html#a64fbc0261e13ea842762efd3ac6bcc53", null ],
     [ "snow_melting_map", "namespacehmap.html#a78419f7981186b40c4a2d04456e4e63f", null ],
     [ "snowpack", "namespacehmap.html#ae4d7cc3cb0193ba9c9964c21daf4b016", null ],
-    [ "snowpack_colorize", "namespacehmap.html#a848982c3431499135171418e6ed3c2af", null ],
     [ "water_depth_from_mask", "namespacehmap.html#a3a5454dd7547ce6b9d995be17a2ac410", null ],
     [ "water_depth_dry_out", "namespacehmap.html#a3aebd62906b90ccfde11140e13b0853f", null ],
     [ "water_depth_increase", "namespacehmap.html#a136f042ce2ad8c14033f4d839f56265d", null ],
