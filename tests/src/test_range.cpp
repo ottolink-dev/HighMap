@@ -263,3 +263,28 @@ TEST(RangeClampSmooth, ZeroWidthUsesHardBoundsForEveryOverload)
     value = clamp_min_smooth(value, 0.f, 0.f);
   check(a, {0.f, 0.f, 0.5f, 1.f, 2.f});
 }
+
+TEST(RangeScaleAndClamp, DefaultAndCustomBounds)
+{
+  Array input = Array({{-1.f, 0.f, 0.25f, 1.f}});
+
+  Array unit = scale_and_clamp(input, 2.f);
+  EXPECT_FLOAT_EQ(unit(0, 0), 0.f);
+  EXPECT_FLOAT_EQ(unit(0, 1), 0.f);
+  EXPECT_FLOAT_EQ(unit(0, 2), 0.5f);
+  EXPECT_FLOAT_EQ(unit(0, 3), 1.f);
+
+  Array negative_scale = scale_and_clamp(input, -2.f);
+  EXPECT_FLOAT_EQ(negative_scale(0, 0), 1.f);
+  EXPECT_FLOAT_EQ(negative_scale(0, 1), 0.f);
+  EXPECT_FLOAT_EQ(negative_scale(0, 2), 0.f);
+  EXPECT_FLOAT_EQ(negative_scale(0, 3), 0.f);
+
+  Array custom = scale_and_clamp(input, 2.f, -1.f, 0.8f);
+  EXPECT_FLOAT_EQ(custom(0, 0), -1.f);
+  EXPECT_FLOAT_EQ(custom(0, 1), 0.f);
+  EXPECT_FLOAT_EQ(custom(0, 2), 0.5f);
+  EXPECT_FLOAT_EQ(custom(0, 3), 0.8f);
+
+  EXPECT_EQ(scale_and_clamp(Array(), 2.f).size(), 0);
+}

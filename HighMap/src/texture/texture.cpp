@@ -33,6 +33,13 @@ Texture::Texture(glm::ivec2 shape, int num_channels, float fill_value)
 {
 }
 
+Texture::Texture(glm::ivec2 shape, const glm::vec3 &color)
+    : shape(shape),
+      channels(
+          {Array(shape, color.r), Array(shape, color.g), Array(shape, color.b)})
+{
+}
+
 Texture::Texture(const Array &array) : shape(array.shape), channels({array})
 {
 }

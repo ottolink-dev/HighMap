@@ -56,6 +56,7 @@ int main(void)
   const float smax = 0.01f;
 
   hmap::Array z_bumps = bed_bumps + hmap::Array(shape, smax);
+  hmap::Array sed_bumps;
 
   hmap::aeolian_erosion(z_bumps,
                         steps,
@@ -64,7 +65,7 @@ int main(void)
                         /* p_bedrock */ &bed_bumps,
                         /* p_vegetation */ nullptr,
                         /* p_abrasion_mask */ nullptr,
-                        /* p_sediment_map */ nullptr,
+                        /* p_sediment_map */ &sed_bumps,
                         /* p_bedrock_map */ nullptr,
                         /* cell_size */ -1.f,
                         /* matter_to_move */ smax / 50.f,
@@ -77,7 +78,14 @@ int main(void)
                         /* repose_rate */ 0.35f);
 
   bed_bumps.dump("z.png");
-  (z_bumps - bed_bumps).dump("s.png");
+  sed_bumps.dump("s.png");
+
+  hmap::Texture sand_tex = hmap::sand_colorize(z_bumps,
+                                               sed_bumps,
+                                               smax,
+                                               0.65f,
+                                               hmap::SDC_DEPTH);
+  sand_tex.to_png("ex_aeolian_erosion_sand.png");
 
   // --- 3. Barchan dunes (higher wind speed with lower sand supply)
 

@@ -17,28 +17,6 @@
 namespace hmap
 {
 
-namespace
-{
-
-// texture of a single color
-Texture uniform_texture(glm::ivec2 shape, glm::vec3 color)
-{
-  Texture tex(shape, 3);
-  for (int c = 0; c < 3; ++c)
-    tex[c] = color[c];
-  return tex;
-}
-
-// `array * scale` clamped to [0, 1]
-Array clamped(const Array &array, float scale)
-{
-  Array out = array * scale;
-  clamp(out, 0.f, 1.f);
-  return out;
-}
-
-} // namespace
-
 Texture snow_colorize(const Array     &z,
                       const Array     &snow_depth,
                       const Array     &coverage,
@@ -110,26 +88,26 @@ Texture snow_colorize(const Array     &z,
                     {0.f, 1.f},
                     {snow_color, drift_color});
     snow = mix(snow,
-               uniform_texture(shape, deposit_color),
-               clamped(*p_avalanche, 0.5f * inv_ref),
+               Texture(shape, deposit_color),
+               scale_and_clamp(*p_avalanche, 0.5f * inv_ref),
                MM_LINEAR);
 
     // bare ground tells why it is bare: shed by gravity or melted out
-    const Array shed = clamped(*p_avalanche, -inv_ref);
-    const Array melted = clamped(*p_melt, inv_ref) * (1.f - shed);
+    const Array shed = scale_and_clamp(*p_avalanche, -inv_ref);
+    const Array melted = scale_and_clamp(*p_melt, inv_ref) * (1.f - shed);
 
     ground = mix(ground,
-                 uniform_texture(shape, melted_color),
+                 Texture(shape, melted_color),
                  0.8f * melted,
                  MM_LINEAR);
     ground = mix(ground,
-                 uniform_texture(shape, release_color),
+                 Texture(shape, release_color),
                  0.8f * shed,
                  MM_LINEAR);
   }
   else
   {
-    snow = uniform_texture(shape, snow_color);
+    snow = Texture(shape, snow_color);
   }
 
   Texture tex = mix(ground, snow, coverage, MM_LINEAR);
@@ -150,7 +128,7 @@ Texture snow_colorize(const Array     &z,
                       const UvTile    &region)
 {
   const float inv_ref = 1.f / std::max(depth_ref, 1e-9f);
-  const Array coverage = clamped(snow_depth, inv_ref);
+  const Array coverage = scale_and_clamp(snow_depth, inv_ref);
 
   return snow_colorize(z,
                        snow_depth,

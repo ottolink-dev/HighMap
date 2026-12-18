@@ -465,6 +465,22 @@ void remap(Array         &array,
 void rescale(Array &array, float scaling, float vref = 0.f);
 
 /**
+ * @brief Return a copy of an array scaled by a factor and clamped to a range.
+ *
+ * Each element is computed as `std::clamp(x * scale, vmin, vmax)`.
+ *
+ * @param  array Input array.
+ * @param  scale Multiplicative factor applied before clamping.
+ * @param  vmin  Lower bound of the clamping range (default is 0).
+ * @param  vmax  Upper bound of the clamping range (default is 1).
+ * @return       Array Scaled and clamped copy of `array`.
+ */
+Array scale_and_clamp(const Array &array,
+                      float        scale,
+                      float        vmin = 0.f,
+                      float        vmax = 1.f);
+
+/**
  * @brief Normalize an array around its mean and clip values.
  *
  * Centers the array by subtracting its mean, scales by (multiplier * std), and
