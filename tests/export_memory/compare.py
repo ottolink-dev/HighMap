@@ -54,6 +54,20 @@ def main():
                         if fmt == 3:  # Assxml's comment-only creation timestamp.
                             data = re.sub(rb'^  (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) [^\n]+$',
                                           b'  <creation time>', data, flags=re.M)
+                            data = re.sub(rb'^  Library version: [^\n]+$',
+                                          b'  Library version: <build version>', data, flags=re.M)
+                        if fmt == 9:  # GLB1: Git checkout vs tarball build metadata.
+                            magic, version, length, json_size, kind = struct.unpack('<5I', data[:20])
+                            if (magic, version, length, kind) != (0x46546C67, 1, len(data), 0):
+                                raise ValueError('Invalid GLB1 header: ' + str(asset))
+                            document = json.loads(data[20:20 + json_size])
+                            document['asset']['generator'] = '<build version>'
+                            # Preserve every semantic JSON field and every binary
+                            # payload byte. Only generator text and its alignment
+                            # padding differ between Git and source-tarball builds.
+                            body_start = (20 + json_size + 3) & ~3
+                            data = (json.dumps(document, sort_keys=True).encode()
+                                    + b'\0' + data[body_start:])
                         if fmt == 14:  # STEP FILE_NAME header timestamp only.
                             data = re.sub(rb"(FILE_NAME\('asset.stp',')[^']*(')",
                                           rb"\1<creation time>\2", data)
