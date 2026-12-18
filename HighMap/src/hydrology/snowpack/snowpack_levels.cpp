@@ -41,45 +41,6 @@ float downhill_drop(const Array &z, int i, int j)
 
 } // namespace
 
-std::vector<Array> snowpack_pyramid(Array array, int n_levels)
-{
-  std::vector<Array> pyramid;
-  pyramid.reserve(std::max(n_levels, 1));
-  pyramid.push_back(std::move(array));
-
-  for (int l = 1; l < n_levels; ++l)
-  {
-    const Array &fine = pyramid.back();
-    pyramid.push_back(fine.resample_to_shape_mean((fine.shape + 1) / 2));
-  }
-
-  return pyramid;
-}
-
-int snowpack_level_fitting(const std::vector<Array> &pyramid, int dim)
-{
-  const int n = int(pyramid.size());
-  int       l = 0;
-
-  while (l < n - 1 && std::max(pyramid[l].shape.x, pyramid[l].shape.y) > dim)
-    ++l;
-
-  return l;
-}
-
-Array snowpack_upsample(const Array              &array,
-                        const std::vector<Array> &pyramid,
-                        int                       from,
-                        int                       to)
-{
-  Array out = array;
-
-  for (int l = from - 1; l >= to; --l)
-    out = out.resample_to_shape_bilinear(pyramid[l].shape);
-
-  return out;
-}
-
 // A coarse cell that shed its snow because it is steep says nothing about the
 // ledges it contains, and a coarse cell that kept its snow nothing about the
 // small cliffs: the snow input of the fine level is therefore put back where

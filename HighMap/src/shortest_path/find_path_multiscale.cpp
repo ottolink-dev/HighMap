@@ -19,6 +19,7 @@
 #include "highmap/geometry/path.hpp"
 #include "highmap/geometry/point.hpp"
 #include "highmap/internal/validation.hpp"
+#include "highmap/multiscale/pyramid.hpp"
 #include "highmap/shortest_path.hpp"
 
 #include <format>
@@ -288,42 +289,25 @@ std::vector<glm::ivec2> find_path_multiscale(const Array &z,
 
   if (ij_start == ij_end) return {ij_start};
 
-  // --- Determine pyramid level shapes
-
-  n_levels = std::max(1, n_levels);
-  std::vector<glm::ivec2> level_shapes;
-  level_shapes.push_back(shape_orig);
-
-  for (int l = 1; l < n_levels; ++l)
-  {
-    int        factor = 1 << l;
-    glm::ivec2 sh = {std::max(4, shape_orig.x / factor),
-                     std::max(4, shape_orig.y / factor)};
-    if (sh == level_shapes.back()) break;
-    level_shapes.push_back(sh);
-  }
-
-  int actual_levels = int(level_shapes.size());
-
   // --- Build downsampled pyramid
 
-  std::vector<Array> z_pyramid(actual_levels);
-  std::vector<Array> mask_pyramid(actual_levels);
+  const ArrayPyramid z_pyramid = ArrayPyramid::build_n_levels(
+      z,
+      std::max(1, n_levels),
+      PyramidMode::BILINEAR,
+      4);
+  ArrayPyramid mask_pyramid;
+  if (p_mask_nogo)
+    mask_pyramid = ArrayPyramid::build_matching(*p_mask_nogo,
+                                                z_pyramid.shapes(),
+                                                PyramidMode::BILINEAR);
 
-  z_pyramid[0] = z;
-  if (p_mask_nogo) mask_pyramid[0] = *p_mask_nogo;
-
-  for (int l = 1; l < actual_levels; ++l)
-  {
-    z_pyramid[l] = z.resample_to_shape(level_shapes[l]);
-    if (p_mask_nogo)
-      mask_pyramid[l] = p_mask_nogo->resample_to_shape(level_shapes[l]);
-  }
+  int actual_levels = z_pyramid.size();
 
   // --- Coarsest level solve
 
   int        coarsest = actual_levels - 1;
-  glm::ivec2 shape_c = level_shapes[coarsest];
+  glm::ivec2 shape_c = z_pyramid.shape(coarsest);
 
   glm::ivec2 start_c = {
       int(std::round(float(ij_start.x) / float(shape_orig.x - 1) *
@@ -363,8 +347,8 @@ std::vector<glm::ivec2> find_path_multiscale(const Array &z,
 
   for (int l = coarsest - 1; l >= 0; --l)
   {
-    glm::ivec2 prev_shape = level_shapes[l + 1];
-    glm::ivec2 cur_shape = level_shapes[l];
+    glm::ivec2 prev_shape = z_pyramid.shape(l + 1);
+    glm::ivec2 cur_shape = z_pyramid.shape(l);
 
     glm::ivec2 cur_start = (l == 0)
                                ? ij_start

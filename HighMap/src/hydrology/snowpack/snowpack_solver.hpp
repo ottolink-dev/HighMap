@@ -24,6 +24,7 @@
 
 #include "highmap/array.hpp"
 #include "highmap/hydrology/snowpack_parameters.hpp"
+#include "highmap/multiscale/pyramid.hpp"
 #include "highmap/spatial/uv_rect.hpp"
 
 namespace hmap
@@ -43,29 +44,6 @@ inline float snowpack_domain_width(const glm::ivec2 &shape,
 }
 
 // --- Levels (snowpack_levels.cpp)
-
-/**
- * @brief Resolution pyramid of `n_levels` levels: `array`, then every level
- * the mean of the previous one over cells twice as large
- * (Array::resample_to_shape_mean), which keeps the volume of snow.
- */
-std::vector<Array> snowpack_pyramid(Array array, int n_levels);
-
-/**
- * @brief Index of the first level of a pyramid whose largest dimension fits
- * in `dim`.
- */
-int snowpack_level_fitting(const std::vector<Array> &pyramid, int dim);
-
-/**
- * @brief Bilinear interpolation of an array given on the level `from` of a
- * pyramid up to the finer level `to`, one level at a time: one interpolation
- * over several levels would show the coarse cells.
- */
-Array snowpack_upsample(const Array              &array,
-                        const std::vector<Array> &pyramid,
-                        int                       from,
-                        int                       to);
 
 /**
  * @brief Snow depth and flowing snow of a level from the solution of the
@@ -140,15 +118,15 @@ Array snowpack_wind(const Array          &z,
  *                         solved.
  * @param uv_rect          Part of the domain covered by the arrays.
  */
-void snowpack_relax(const std::vector<Array> &z_pyramid,
-                    const std::vector<Array> &snowfall_pyramid,
-                    float                     mu0,
-                    const SnowpackParams     &p,
-                    Array                    &snow,
-                    Array                    &surface,
-                    Array                    &flowing,
-                    const Array              *p_start = nullptr,
-                    const UvRect             &uv_rect = UvRect::unit());
+void snowpack_relax(const ArrayPyramid   &z_pyramid,
+                    const ArrayPyramid   &snowfall_pyramid,
+                    float                 mu0,
+                    const SnowpackParams &p,
+                    Array                &snow,
+                    Array                &surface,
+                    Array                &flowing,
+                    const Array          *p_start = nullptr,
+                    const UvRect         &uv_rect = UvRect::unit());
 
 /**
  * @brief Deposit left by the snow still flowing at the end of the relaxation,
@@ -175,15 +153,15 @@ Array snowpack_runout(const Array          &surface,
  * @param z_smooth        Terrain without its fine relief.
  * @param line_noise      Irregularity of the snowline.
  */
-void snowpack_melt_fields(const std::vector<Array> &z_pyramid,
-                          int                       l_meso,
-                          const Array              &surface,
-                          float                     mu0,
-                          const SnowpackParams     &p,
-                          bool                      has_melting_map,
-                          Array                    &lit,
-                          Array                    &z_smooth,
-                          Array                    &line_noise);
+void snowpack_melt_fields(const ArrayPyramid   &z_pyramid,
+                          int                   l_meso,
+                          const Array          &surface,
+                          float                 mu0,
+                          const SnowpackParams &p,
+                          bool                  has_melting_map,
+                          Array                &lit,
+                          Array                &z_smooth,
+                          Array                &line_noise);
 
 /**
  * @brief Melt the snowpack and compute its ground cover.
@@ -223,10 +201,10 @@ void snowpack_melt(const Array          &z,
  * domain width, roughly in [-1, 1] (standard deviation about 0.3), computed on
  * the level `level` of a pyramid and interpolated to its finest level.
  */
-Array snowpack_noise(const std::vector<Array> &pyramid,
-                     int                       level,
-                     float                     kw,
-                     int                       octaves,
-                     uint32_t                  seed);
+Array snowpack_noise(const ArrayPyramid &pyramid,
+                     int                 level,
+                     float               kw,
+                     int                 octaves,
+                     uint32_t            seed);
 
 } // namespace hmap

@@ -131,25 +131,12 @@ float slope_quantile(const Array &z, float quantile, float z_floor)
 
 // Number of levels of the pyramids: halving the shape until its largest
 // dimension fits in `coarsest_dim`, while the smallest stays usable.
-int level_count(glm::ivec2 shape)
-{
-  int n = 1;
 
-  while (std::max(shape.x, shape.y) > coarsest_dim &&
-         std::min(shape.x, shape.y) >= 16)
-  {
-    shape = (shape + 1) / 2;
-    ++n;
-  }
-
-  return n;
-}
-
-float compute_repose_slope(const std::vector<Array> &z_pyramid,
-                           const SnowpackParams     &p,
-                           float                     raw_repose_slope,
-                           glm::vec2                 zrange,
-                           bool                      has_melting_map)
+float compute_repose_slope(const ArrayPyramid   &z_pyramid,
+                           const SnowpackParams &p,
+                           float                 raw_repose_slope,
+                           glm::vec2             zrange,
+                           bool                  has_melting_map)
 {
   float mu0 = p.repose_slope;
 
@@ -165,7 +152,7 @@ float compute_repose_slope(const std::vector<Array> &z_pyramid,
     // lies, and how many times the repose slope a slope must be to hold so
     // little snow that the rock shows
     const float bare_slope = slope_quantile(
-        z_pyramid[snowpack_level_fitting(z_pyramid, stats_dim)],
+        z_pyramid[z_pyramid.level_fitting(stats_dim)],
         1.f - p.rock_exposure,
         z_floor);
     const float x_bare = 1.f + std::sqrt(snowpack_cohesion_depth(p) /
@@ -230,15 +217,15 @@ void apply_wind_drift(const Array &drift, Array &snowfall, Array *p_wind)
 // fields the finer levels take from it.
 struct DomainSolution
 {
-  std::vector<Array> z_pyramid;
-  int                l_meso; // level of the wind and of the cast shadows
-  glm::vec2          zrange;
-  float              mu0;   // repose slope
-  Array              noise; // irregularity of the snowfall
-  Array              drift; // depth moved by the wind
-  Array              snowfall;
-  Array              snow;
-  Array              surface;
+  ArrayPyramid z_pyramid;
+  int          l_meso; // level of the wind and of the cast shadows
+  glm::vec2    zrange;
+  float        mu0;   // repose slope
+  Array        noise; // irregularity of the snowfall
+  Array        drift; // depth moved by the wind
+  Array        snowfall;
+  Array        snow;
+  Array        surface;
 };
 
 DomainSolution solve_domain(const Array          &z,
@@ -252,14 +239,12 @@ DomainSolution solve_domain(const Array          &z,
 
   // --- Terrain pyramid and repose slope
 
-  const int n_levels = level_count(z.shape);
-  d.z_pyramid = snowpack_pyramid(z, n_levels);
+  d.z_pyramid = ArrayPyramid::build(z, coarsest_dim, PyramidMode::MEAN, 16);
 
   // The elevation range the snowline refers to is that of a coarse level: the
   // extremes of the input itself hang on single cells, and move with the
   // resolution the terrain is computed at.
-  d.zrange = d.z_pyramid[snowpack_level_fitting(d.z_pyramid, range_dim)]
-                 .range();
+  d.zrange = d.z_pyramid[d.z_pyramid.level_fitting(range_dim)].range();
   d.mu0 = compute_repose_slope(d.z_pyramid,
                                p,
                                raw_repose_slope,
@@ -269,7 +254,7 @@ DomainSolution solve_domain(const Array          &z,
   // --- Snowfall and wind, the smooth fields being solved on the meso level
   // --- and interpolated
 
-  d.l_meso = snowpack_level_fitting(d.z_pyramid, meso_dim);
+  d.l_meso = d.z_pyramid.level_fitting(meso_dim);
 
   if (p.variability > 0.f)
     d.noise = snowpack_noise(d.z_pyramid, d.l_meso, 3.f, 2, p.seed);
@@ -279,12 +264,11 @@ DomainSolution solve_domain(const Array          &z,
   if (p.wind_strength > 0.f)
   {
     const Array &z_meso = d.z_pyramid[d.l_meso];
-    d.drift = snowpack_upsample(
+    d.drift = d.z_pyramid.upsample_to(
         snowpack_wind(z_meso,
                       snowfall.resample_to_shape_mean(z_meso.shape),
                       d.mu0,
                       p),
-        d.z_pyramid,
         d.l_meso,
         0);
     apply_wind_drift(d.drift, snowfall, p_wind);
@@ -292,9 +276,11 @@ DomainSolution solve_domain(const Array          &z,
 
   // --- Gravity and settling
 
-  std::vector<Array> snowfall_pyramid = snowpack_pyramid(std::move(snowfall),
-                                                         n_levels);
-  Array              flowing;
+  ArrayPyramid snowfall_pyramid = ArrayPyramid::build_matching(
+      std::move(snowfall),
+      d.z_pyramid.shapes(),
+      PyramidMode::MEAN);
+  Array flowing;
 
   snowpack_relax(d.z_pyramid,
                  snowfall_pyramid,
@@ -304,14 +290,13 @@ DomainSolution solve_domain(const Array          &z,
                  d.surface,
                  flowing);
 
-  const int l_run = snowpack_level_fitting(d.z_pyramid, snowpack_runout_dim);
+  const int        l_run = d.z_pyramid.level_fitting(snowpack_runout_dim);
   const glm::ivec2 run_shape = d.z_pyramid[l_run].shape;
-  const Array      deposit = snowpack_upsample(
+  const Array      deposit = d.z_pyramid.upsample_to(
       snowpack_runout(d.surface.resample_to_shape_mean(run_shape),
                       flowing.resample_to_shape_mean(run_shape),
                       d.mu0,
                       p),
-      d.z_pyramid,
       l_run,
       0);
 
@@ -331,9 +316,10 @@ Array sample_domain(const Array  &field,
 {
   if (field.size() == 0) return Array();
 
-  std::vector<glm::ivec2> shapes = {shape};
-  for (int l = 0; l < n_fine; ++l)
-    shapes.push_back((shapes.back() + 1) / 2);
+  const std::vector<glm::ivec2> shapes = halving_shapes_n(shape,
+                                                          n_fine + 1,
+                                                          1,
+                                                          false);
 
   Array out(shapes.back());
   interpolate_array_bilinear(field,
@@ -343,10 +329,7 @@ Array sample_domain(const Array  &field,
                              false, // endpoint
                              true); // pixel_centered
 
-  for (int l = n_fine - 1; l >= 0; --l)
-    out = out.resample_to_shape_bilinear(shapes[l]);
-
-  return out;
+  return upsample_to_shapes(out, shapes, n_fine, 0);
 }
 
 } // namespace
@@ -359,11 +342,11 @@ float snowpack_cohesion_depth(const SnowpackParams &p)
 
 // The fbm of Perlin noise has a standard deviation of about 0.2 with these
 // settings, brought to about 0.3 like the irregularity fields of the model
-Array snowpack_noise(const std::vector<Array> &pyramid,
-                     int                       level,
-                     float                     kw,
-                     int                       octaves,
-                     uint32_t                  seed)
+Array snowpack_noise(const ArrayPyramid &pyramid,
+                     int                 level,
+                     float               kw,
+                     int                 octaves,
+                     uint32_t            seed)
 {
   const FbmFunction<PerlinFunction> fbm(PerlinFunction({kw, kw}, seed),
                                         octaves,
@@ -379,7 +362,7 @@ Array snowpack_noise(const std::vector<Array> &pyramid,
     for (int i = 0; i < shape.x; ++i)
       noise(i, j) = 1.4f * fbm((float(i) + 0.5f) * h, (float(j) + 0.5f) * h);
 
-  return snowpack_upsample(noise, pyramid, level, 0);
+  return pyramid.upsample_to(noise, level, 0);
 }
 
 Array snowpack(const Array          &z,
@@ -570,13 +553,18 @@ VirtualArray snowpack(const ComputeMode    &cm,
         else if (pa_wind)
           *pa_wind = Array(shape);
 
-        const std::vector<Array> z_pyramid = snowpack_pyramid(*pa_z,
-                                                              n_fine + 1);
-        const std::vector<Array> snowfall_pyramid = snowpack_pyramid(
+        const ArrayPyramid z_pyramid = ArrayPyramid::build_n_levels(
+            *pa_z,
+            n_fine + 1,
+            PyramidMode::MEAN,
+            1);
+        const ArrayPyramid snowfall_pyramid = ArrayPyramid::build_n_levels(
             std::move(snowfall),
-            n_fine + 1);
+            n_fine + 1,
+            PyramidMode::MEAN,
+            1);
         const Array start = sample_domain(d.snow,
-                                          z_pyramid.back().shape,
+                                          z_pyramid.coarsest().shape,
                                           uv_rect,
                                           0);
         Array       surface;
@@ -599,14 +587,13 @@ VirtualArray snowpack(const ComputeMode    &cm,
 
   // --- 3. Run-out of the flowing snow, over the whole domain
 
-  const int l_run = snowpack_level_fitting(d.z_pyramid, snowpack_runout_dim);
+  const int        l_run = d.z_pyramid.level_fitting(snowpack_runout_dim);
   const glm::ivec2 run_shape = d.z_pyramid[l_run].shape;
-  const Array      deposit = snowpack_upsample(
+  const Array      deposit = d.z_pyramid.upsample_to(
       snowpack_runout(d.z_pyramid[l_run] + out.to_array_mean(run_shape, cm),
                       flowing.to_array_mean(run_shape, cm),
                       d.mu0,
                       p),
-      d.z_pyramid,
       l_run,
       0);
 

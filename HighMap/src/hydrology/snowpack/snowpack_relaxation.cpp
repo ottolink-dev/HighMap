@@ -359,17 +359,17 @@ void relax_steps(Array                &surface,
 
 } // namespace
 
-void snowpack_relax(const std::vector<Array> &z_pyramid,
-                    const std::vector<Array> &snowfall_pyramid,
-                    float                     mu0,
-                    const SnowpackParams     &p,
-                    Array                    &snow,
-                    Array                    &surface,
-                    Array                    &flowing,
-                    const Array              *p_start,
-                    const UvRect             &uv_rect)
+void snowpack_relax(const ArrayPyramid   &z_pyramid,
+                    const ArrayPyramid   &snowfall_pyramid,
+                    float                 mu0,
+                    const SnowpackParams &p,
+                    Array                &snow,
+                    Array                &surface,
+                    Array                &flowing,
+                    const Array          *p_start,
+                    const UvRect         &uv_rect)
 {
-  const int   n_levels = int(z_pyramid.size());
+  const int   n_levels = z_pyramid.size();
   const float c0 = snowpack_cohesion_depth(p);
 
   // Settling spreads the snow surface over a length proportional to the snow

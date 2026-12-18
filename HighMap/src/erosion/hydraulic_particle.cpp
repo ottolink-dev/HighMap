@@ -13,6 +13,7 @@
 #include "highmap/erosion/hydraulic_erosion.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/interpolate/interpolate_array.hpp"
+#include "highmap/multiscale/pyramid.hpp"
 #include "highmap/opencl/gpu_opencl.hpp"
 #include "highmap/operator.hpp"
 #include "highmap/range.hpp"
@@ -201,56 +202,33 @@ void hydraulic_particle_multiscale(Array                  &z,
   Array z_bckp = Array();
   if ((p_erosion_map != nullptr) || (p_deposition_map != nullptr)) z_bckp = z;
 
-  // Build halving pyramid ladder (coarsest first, final level == z.shape)
-  std::vector<glm::ivec2> ladder(nlevels);
-  for (int i = 0; i < nlevels; ++i)
-  {
-    int shift = nlevels - 1 - i;
-    ladder[i] = {std::max(2, z.shape.x >> shift),
-                 std::max(2, z.shape.y >> shift)};
-  }
+  std::vector<glm::ivec2> ladder = halving_shapes_n(z.shape, nlevels, 2, true);
+  nlevels = static_cast<int>(ladder.size());
 
-  // Iterate coarse-to-fine across resolution levels
   for (int i = 0; i < nlevels; ++i)
   {
-    int level_particles = static_cast<int>(particles_ratio * ladder[i].x *
-                                           ladder[i].y);
-    int level_iterations = std::max(1, steps_per_level[i]);
+    const int level_particles = static_cast<int>(particles_ratio * ladder[i].x *
+                                                 ladder[i].y);
+    const int level_iterations = std::max(1, steps_per_level[i]);
+
+    Array        lvl_bedrock, lvl_erodibility, lvl_moisture, lvl_shift;
+    const Array *p_lvl_bedrock = downsample_optional(p_bedrock,
+                                                     ladder[i],
+                                                     lvl_bedrock);
+    const Array *p_lvl_erodibility = downsample_optional(p_erodibility,
+                                                         ladder[i],
+                                                         lvl_erodibility);
+    const Array *p_lvl_moisture = downsample_optional(p_moisture_map,
+                                                      ladder[i],
+                                                      lvl_moisture);
+    const Array *p_lvl_shift = downsample_optional(p_elevation_shift,
+                                                   ladder[i],
+                                                   lvl_shift);
 
     if (i < nlevels - 1)
     {
-      // --- Coarse resolution level: compute macro-scale valley incision delta
-
       Array z_coarse = z.resample_to_shape(ladder[i]);
       Array z_coarse_before = z_coarse;
-
-      // Resample optional input maps to level shape if provided
-      Array level_bedrock, level_erodibility, level_moisture, level_shift;
-      const Array *p_lvl_bedrock = nullptr;
-      const Array *p_lvl_erodibility = nullptr;
-      const Array *p_lvl_moisture = nullptr;
-      const Array *p_lvl_shift = nullptr;
-
-      if (p_bedrock)
-      {
-        level_bedrock = p_bedrock->resample_to_shape(ladder[i]);
-        p_lvl_bedrock = &level_bedrock;
-      }
-      if (p_erodibility)
-      {
-        level_erodibility = p_erodibility->resample_to_shape(ladder[i]);
-        p_lvl_erodibility = &level_erodibility;
-      }
-      if (p_moisture_map)
-      {
-        level_moisture = p_moisture_map->resample_to_shape(ladder[i]);
-        p_lvl_moisture = &level_moisture;
-      }
-      if (p_elevation_shift)
-      {
-        level_shift = p_elevation_shift->resample_to_shape(ladder[i]);
-        p_lvl_shift = &level_shift;
-      }
 
       gpu::hydraulic_particle(z_coarse,
                               level_particles,
@@ -272,33 +250,26 @@ void hydraulic_particle_multiscale(Array                  &z,
                               collapse_rate,
                               level_iterations);
 
-      // Compute incision delta and upsample smoothly to full resolution with
-      // optional domain warp
-      Array delta_coarse = z_coarse_before - z_coarse;
-      clamp_min(delta_coarse, 0.f);
-
-      Array delta_full = resample_bicubic_warp(
-          delta_coarse,
+      const Array delta_full = upsample_delta_warp(
+          z_coarse_before,
+          z_coarse,
           z.shape,
           warp,
-          seed + static_cast<std::uint32_t>(i * 37));
-      clamp_min(delta_full, 0.f);
+          seed + static_cast<std::uint32_t>(i * 37),
+          true);
 
-      // Carve coarse valley delta into full-resolution terrain
       z -= std::clamp(mix, 0.f, 1.f) * delta_full;
       if (p_bedrock) z = maximum(*p_bedrock, z);
     }
     else
     {
-      // --- Final level: run particle erosion directly on full-detail terrain
-
       gpu::hydraulic_particle(z,
                               level_particles,
                               seed + static_cast<std::uint32_t>(i * 1000),
-                              p_bedrock,
-                              p_erodibility,
-                              p_moisture_map,
-                              p_elevation_shift,
+                              p_lvl_bedrock,
+                              p_lvl_erodibility,
+                              p_lvl_moisture,
+                              p_lvl_shift,
                               /* p_erosion_map */ nullptr,
                               /* p_deposition_map */ nullptr,
                               c_capacity,
