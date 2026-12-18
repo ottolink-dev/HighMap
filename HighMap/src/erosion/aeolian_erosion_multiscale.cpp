@@ -9,6 +9,7 @@
 #include "highmap/erosion/aeolian_erosion.hpp"
 #include "highmap/filters.hpp"
 #include "highmap/internal/validation.hpp"
+#include "highmap/multiscale/pyramid.hpp"
 #include "highmap/operator.hpp"
 #include "highmap/range.hpp"
 
@@ -147,11 +148,11 @@ void aeolian_erosion_multiscale(Array        &z,
     Array bed_l0 = bed_l;
     Array sed_l0 = sed_l;
 
-    Array veg_l;
-    Array mask_l;
-
-    if (p_vegetation) veg_l = p_vegetation->resample_to_shape(shape_l);
-    if (p_abrasion_mask) mask_l = p_abrasion_mask->resample_to_shape(shape_l);
+    Array        veg_l, mask_l;
+    const Array *p_veg_l = downsample_optional(p_vegetation, shape_l, veg_l);
+    const Array *p_mask_l = downsample_optional(p_abrasion_mask,
+                                                shape_l,
+                                                mask_l);
 
     Array z_l = bed_l + sed_l;
 
@@ -160,8 +161,8 @@ void aeolian_erosion_multiscale(Array        &z,
                     level_seed,
                     wind,
                     &bed_l,
-                    p_vegetation ? &veg_l : nullptr,
-                    p_abrasion_mask ? &mask_l : nullptr,
+                    p_veg_l,
+                    p_mask_l,
                     &sed_l,
                     &bed_l,
                     cell_size * static_cast<float>(factor),

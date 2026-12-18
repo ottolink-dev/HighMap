@@ -6,7 +6,9 @@
 #include <vector>
 
 #include "highmap/internal/validation.hpp"
+#include "highmap/interpolate/interpolate_array.hpp"
 #include "highmap/multiscale/pyramid.hpp"
+#include "highmap/range.hpp"
 
 namespace hmap
 {
@@ -190,6 +192,17 @@ Array downsample_mean_2x2(const Array &array)
   return array.resample_to_shape_mean(sc);
 }
 
+const Array *downsample_optional(const Array *p_src,
+                                 glm::ivec2   shape,
+                                 Array       &storage)
+{
+  if (!p_src) return nullptr;
+  if (p_src->shape == shape) return p_src;
+
+  storage = p_src->resample_to_shape(shape);
+  return &storage;
+}
+
 std::vector<glm::ivec2> halving_shapes(glm::ivec2 base_shape,
                                        int        coarsest_dim,
                                        int        min_side)
@@ -254,6 +267,22 @@ Array upsample_bilinear_centered(const Array &coarse,
   }
 
   return coarse.resample_to_shape_bilinear(fine_shape);
+}
+
+Array upsample_delta_warp(const Array  &before,
+                          const Array  &after,
+                          glm::ivec2    target_shape,
+                          float         warp,
+                          std::uint32_t seed,
+                          bool          clamp_positive)
+{
+  Array delta = before - after;
+  if (clamp_positive) clamp_min(delta, 0.f);
+
+  Array delta_full = resample_bicubic_warp(delta, target_shape, warp, seed);
+  if (clamp_positive) clamp_min(delta_full, 0.f);
+
+  return delta_full;
 }
 
 Array upsample_to_shapes(const Array                   &array,

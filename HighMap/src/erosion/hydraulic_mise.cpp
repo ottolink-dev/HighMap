@@ -25,6 +25,7 @@
 #include "highmap/interpolate/interpolate_array.hpp"
 #include "highmap/math/array.hpp"
 #include "highmap/math/convolve.hpp"
+#include "highmap/multiscale/pyramid.hpp"
 #include "highmap/random.hpp"
 #include "highmap/range.hpp"
 #include "highmap/spatial/uv_tile.hpp"
@@ -550,9 +551,9 @@ void hydraulic_mise(Array            &z,
       Array                el, rl, bl;
       std::vector<uint8_t> ol;
 
-      if (p_erodibility) el = p_erodibility->resample_to_shape(coarse_shape);
-      if (p_moisture_map) rl = p_moisture_map->resample_to_shape(coarse_shape);
-      if (p_bedrock) bl = p_bedrock->resample_to_shape(coarse_shape);
+      const Array *p_el = downsample_optional(p_erodibility, coarse_shape, el);
+      const Array *p_rl = downsample_optional(p_moisture_map, coarse_shape, rl);
+      const Array *p_bl = downsample_optional(p_bedrock, coarse_shape, bl);
 
       if (p_outlet)
       {
@@ -567,9 +568,9 @@ void hydraulic_mise(Array            &z,
               ly,
               &zl,
               &sl,
-              p_erodibility ? &el : nullptr,
-              p_moisture_map ? &rl : nullptr,
-              p_bedrock ? &bl : nullptr,
+              p_el,
+              p_rl,
+              p_bl,
               p_outlet_ptr ? ol.data() : nullptr};
       erode_level(L, params, share, it, seed, G, W);
 

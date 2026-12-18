@@ -96,7 +96,7 @@ TEST(Pyramid, UpsampleBilinearCenteredNoDrift)
 
 TEST(Pyramid, BuildLevelFittingAndUpsampleTo)
 {
-  const Array        base = noise_fbm(NoiseType::PERLIN, {256, 256}, {4.f, 4.f}, 1);
+  const Array base = noise_fbm(NoiseType::PERLIN, {256, 256}, {4.f, 4.f}, 1);
   const ArrayPyramid pyr = ArrayPyramid::build(base, 32, PyramidMode::MEAN, 16);
 
   ASSERT_EQ(pyr.size(), 4);
@@ -112,4 +112,39 @@ TEST(Pyramid, BuildLevelFittingAndUpsampleTo)
   const Array up = pyr.upsample_to(pyr.coarsest(), 3, 0);
   EXPECT_EQ(up.shape, glm::ivec2(256, 256));
   EXPECT_NEAR(up.mean(), pyr.coarsest().mean(), 1e-3f);
+}
+
+TEST(Pyramid, DownsampleOptionalAndUpsampleDeltaWarp)
+{
+  const Array src = noise_fbm(NoiseType::PERLIN, {64, 64}, {4.f, 4.f}, 3);
+  Array       storage;
+
+  EXPECT_EQ(downsample_optional(nullptr, {32, 32}, storage), nullptr);
+  EXPECT_EQ(downsample_optional(&src, {64, 64}, storage), &src);
+
+  const Array *p_half = downsample_optional(&src, {32, 32}, storage);
+  ASSERT_EQ(p_half, &storage);
+  EXPECT_EQ(p_half->shape, glm::ivec2(32, 32));
+
+  // clamp_positive = true zeroes negative changes
+  Array before(glm::ivec2(16, 16), 1.f);
+  Array after(glm::ivec2(16, 16), 0.5f);
+  after(0, 0) = 2.f;
+
+  const Array delta_pos = upsample_delta_warp(before,
+                                              after,
+                                              {32, 32},
+                                              0.f,
+                                              0,
+                                              true);
+  EXPECT_EQ(delta_pos.shape, glm::ivec2(32, 32));
+  EXPECT_GE(delta_pos.min(), 0.f);
+
+  const Array delta_signed = upsample_delta_warp(before,
+                                                 after,
+                                                 {32, 32},
+                                                 0.f,
+                                                 0,
+                                                 false);
+  EXPECT_LT(delta_signed.min(), 0.f);
 }

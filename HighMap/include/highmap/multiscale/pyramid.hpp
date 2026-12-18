@@ -11,6 +11,7 @@
  */
 #pragma once
 
+#include <cstdint>
 #include <vector>
 
 #include <glm/vec2.hpp>
@@ -103,6 +104,17 @@ struct ArrayPyramid
 Array downsample_mean_2x2(const Array &array);
 
 /**
+ * @brief Resample an optional source array to `shape` if non-null and not
+ * already matching `shape`.
+ *
+ * Returns `nullptr` when `p_src` is null, `p_src` directly when its shape
+ * already matches `shape`, or `&storage` after resampling into `storage`.
+ */
+const Array *downsample_optional(const Array *p_src,
+                                 glm::ivec2   shape,
+                                 Array       &storage);
+
+/**
  * @brief Generate a finest-first sequence of halving shapes stopping when the
  * largest dimension fits in `coarsest_dim` or the smallest drops below
  * `min_side`.
@@ -131,6 +143,17 @@ std::vector<glm::ivec2> halving_shapes_n(glm::ivec2 base_shape,
 Array upsample_bilinear_centered(const Array &coarse,
                                  glm::ivec2   fine_shape,
                                  bool         has_border_ring = false);
+
+/**
+ * @brief Compute a coarse-level change `before - after` and upsample it to
+ * `target_shape` with optional bicubic domain warping.
+ */
+Array upsample_delta_warp(const Array  &before,
+                          const Array  &after,
+                          glm::ivec2    target_shape,
+                          float         warp,
+                          std::uint32_t seed,
+                          bool          clamp_positive = true);
 
 /**
  * @brief Step-by-step bilinear upsampling of `array` from level `from` to

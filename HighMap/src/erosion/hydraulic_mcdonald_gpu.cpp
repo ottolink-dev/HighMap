@@ -322,8 +322,8 @@ void hydraulic_mcdonald_multiscale(Array                  &z,
   Array bed = z.resample_to_shape(ladder[0]);
   Array sed(ladder[0]), dis(ladder[0]), mx(ladder[0]), my(ladder[0]);
 
-  Array moist;
-  if (p_moisture_map) moist = p_moisture_map->resample_to_shape(ladder[0]);
+  Array        moist;
+  const Array *p_moist = downsample_optional(p_moisture_map, ladder[0], moist);
 
   for (int i = 0; i < nlevels; ++i)
   {
@@ -334,7 +334,7 @@ void hydraulic_mcdonald_multiscale(Array                  &z,
       dis = dis.resample_to_shape(ladder[i]);
       mx = mx.resample_to_shape(ladder[i]);
       my = my.resample_to_shape(ladder[i]);
-      if (p_moisture_map) moist = p_moisture_map->resample_to_shape(ladder[i]);
+      p_moist = downsample_optional(p_moisture_map, ladder[i], moist);
     }
 
     detail::mcdonald_run_steps(bed,
@@ -342,7 +342,7 @@ void hydraulic_mcdonald_multiscale(Array                  &z,
                                dis,
                                mx,
                                my,
-                               p_moisture_map ? &moist : nullptr,
+                               p_moist,
                                steps_per_level[i],
                                seed + (std::uint32_t)i,
                                world_extent_km,
