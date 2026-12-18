@@ -114,8 +114,8 @@ $(function(){initNavTree('workspace_8hpp_source.html','',''); });
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    std::random_device random;</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> attempt = 0; attempt &lt; 64; ++attempt)</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    {</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>      <span class="keyword">auto</span> candidate = parent / (<span class="stringliteral">&quot;.highmap-stream-&quot;</span> + std::to_string(random()) + <span class="stringliteral">&quot;-&quot;</span> +</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>                                 std::to_string(random()));</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>      <span class="keyword">auto</span> candidate = parent / (<span class="stringliteral">&quot;.highmap-stream-&quot;</span> + std::to_string(random()) +</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>                                 <span class="stringliteral">&quot;-&quot;</span> + std::to_string(random()));</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>      std::error_code error;</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>      <span class="keywordflow">if</span> (std::filesystem::create_directory(candidate, error))</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>      {</div>
@@ -142,21 +142,22 @@ $(function(){initNavTree('workspace_8hpp_source.html','',''); });
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>};</div>
 </div>
 <div class="foldopen" id="foldopen00045" data-start="{" data-end="}">
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="namespacehmap_1_1streaming__detail.html#a8f04c8d2fd997265d340fa45091fd903">   45</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacehmap_1_1streaming__detail.html#a8f04c8d2fd997265d340fa45091fd903">publish</a>(<span class="keyword">const</span> std::filesystem::path &amp;from, <span class="keyword">const</span> std::filesystem::path &amp;to)</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>{</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="preprocessor">#ifdef _WIN32</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="keywordflow">if</span> (!MoveFileExW(from.c_str(), to.c_str(), MOVEFILE_REPLACE_EXISTING))</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">throw</span> std::filesystem::filesystem_error(</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="stringliteral">&quot;publish export&quot;</span>,</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        from,</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        to,</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        std::error_code(GetLastError(), std::system_category()));</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  std::filesystem::rename(from, to);</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>}</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="namespacehmap_1_1streaming__detail.html#a8f04c8d2fd997265d340fa45091fd903">   45</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacehmap_1_1streaming__detail.html#a8f04c8d2fd997265d340fa45091fd903">publish</a>(<span class="keyword">const</span> std::filesystem::path &amp;from,</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                    <span class="keyword">const</span> std::filesystem::path &amp;to)</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>{</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">#ifdef _WIN32</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="keywordflow">if</span> (!MoveFileExW(from.c_str(), to.c_str(), MOVEFILE_REPLACE_EXISTING))</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordflow">throw</span> std::filesystem::filesystem_error(</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <span class="stringliteral">&quot;publish export&quot;</span>,</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        from,</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        to,</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        std::error_code(GetLastError(), std::system_category()));</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  std::filesystem::rename(from, to);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>}</div>
 </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>} <span class="comment">// namespace hmap::streaming_detail</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>} <span class="comment">// namespace hmap::streaming_detail</span></div>
 <div class="ttc" id="anamespacehmap_1_1streaming__detail_html"><div class="ttname"><a href="namespacehmap_1_1streaming__detail.html">hmap::streaming_detail</a></div><div class="ttdef"><b>Definition</b> heightmap.cpp:8</div></div>
 <div class="ttc" id="anamespacehmap_1_1streaming__detail_html_a8f04c8d2fd997265d340fa45091fd903"><div class="ttname"><a href="namespacehmap_1_1streaming__detail.html#a8f04c8d2fd997265d340fa45091fd903">hmap::streaming_detail::publish</a></div><div class="ttdeci">void publish(const std::filesystem::path &amp;from, const std::filesystem::path &amp;to)</div><div class="ttdef"><b>Definition</b> workspace.hpp:45</div></div>
 <div class="ttc" id="astructhmap_1_1streaming__detail_1_1Workspace_html_a0372caaf9e478f76ba9c44cfd7672ff1"><div class="ttname"><a href="structhmap_1_1streaming__detail_1_1Workspace.html#a0372caaf9e478f76ba9c44cfd7672ff1">hmap::streaming_detail::Workspace::Workspace</a></div><div class="ttdeci">Workspace(const std::filesystem::path &amp;parent)</div><div class="ttdef"><b>Definition</b> workspace.hpp:17</div></div>

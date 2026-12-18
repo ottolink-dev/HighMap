@@ -35,13 +35,15 @@
 \DoxyCodeLine{00031\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacehmap_1_1streaming__detail_a64dd828e9f2956a9ae1b7ef2fb2b686e}{Sink}}\ =\ std::function<void(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh}{TileMesh}}\ \&)>;}
 \DoxyCodeLine{00032\ \textcolor{comment}{//\ Source\ heights\ must\ be\ finite\ and\ normalized\ to\ [-\/1,1].\ The\ original\ float}}
 \DoxyCodeLine{00033\ \textcolor{comment}{//\ candidate\ arithmetic\ is\ retained;\ tests\ allow\ 1e-\/6\ reconstruction\ roundoff.}}
-\DoxyCodeLine{00034\ \textcolor{comment}{//\ Source\ must\ be\ deterministic\ and\ thread-\/safe\ for\ workers>1.\ Callback\ is\ serialized;}}
-\DoxyCodeLine{00035\ \textcolor{comment}{//\ delivery\ order\ is\ unspecified\ for\ workers>1.\ Retaining\ results\ is\ sink-\/owned\ memory.}}
-\DoxyCodeLine{00036\ \textcolor{comment}{//\ Throws\ on\ invalid\ options,\ nonfinite/out-\/of-\/range\ heights,\ source/sink\ exceptions.}}
-\DoxyCodeLine{00037\ \textcolor{comment}{//\ Previously\ delivered\ tiles\ are\ not\ rolled\ back\ on\ failure;\ sink\ owns\ cleanup.}}
-\DoxyCodeLine{00038\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a1589d42282ae9207609afe3a5fd9931e}{triangulate\_tiled}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Options}{Options}}\ \&,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a1cef5d1b5540b630f7ffe0144c6d2d81}{Sample}}\ \&,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a64dd828e9f2956a9ae1b7ef2fb2b686e}{Sink}}\ \&);}
-\DoxyCodeLine{00039\ \textcolor{comment}{//\ Original\ corner-\/seeded\ hmm\ run,\ for\ whole-\/map\ comparison.\ Ignores\ tile\_cells/workers.}}
-\DoxyCodeLine{00040\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh}{TileMesh}}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_ae411d5078c731db4829b56f7ca5c3bc9}{triangulate\_legacy}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Options}{Options}}\ \&,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a1cef5d1b5540b630f7ffe0144c6d2d81}{Sample}}\ \&);}
-\DoxyCodeLine{00041\ \}\ \textcolor{comment}{//\ namespace\ hmap::streaming\_detail}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//\ Source\ must\ be\ deterministic\ and\ thread-\/safe\ for\ workers>1.\ Callback\ is}}
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ serialized;\ delivery\ order\ is\ unspecified\ for\ workers>1.\ Retaining\ results\ is}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ sink-\/owned\ memory.\ Throws\ on\ invalid\ options,\ nonfinite/out-\/of-\/range\ heights,}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ source/sink\ exceptions.\ Previously\ delivered\ tiles\ are\ not\ rolled\ back\ on}}
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ failure;\ sink\ owns\ cleanup.}}
+\DoxyCodeLine{00039\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a1589d42282ae9207609afe3a5fd9931e}{triangulate\_tiled}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Options}{Options}}\ \&,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a1cef5d1b5540b630f7ffe0144c6d2d81}{Sample}}\ \&,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a64dd828e9f2956a9ae1b7ef2fb2b686e}{Sink}}\ \&);}
+\DoxyCodeLine{00040\ \textcolor{comment}{//\ Original\ corner-\/seeded\ hmm\ run,\ for\ whole-\/map\ comparison.\ Ignores}}
+\DoxyCodeLine{00041\ \textcolor{comment}{//\ tile\_cells/workers.}}
+\DoxyCodeLine{00042\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1TileMesh}{TileMesh}}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_ae411d5078c731db4829b56f7ca5c3bc9}{triangulate\_legacy}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Options}{Options}}\ \&,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a1cef5d1b5540b630f7ffe0144c6d2d81}{Sample}}\ \&);}
+\DoxyCodeLine{00043\ \}\ \textcolor{comment}{//\ namespace\ hmap::streaming\_detail}}
 
 \end{DoxyCode}

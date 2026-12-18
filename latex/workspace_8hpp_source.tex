@@ -23,8 +23,8 @@
 \DoxyCodeLine{00019\ \ \ \ \ std::random\_device\ random;}
 \DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ attempt\ =\ 0;\ attempt\ <\ 64;\ ++attempt)}
 \DoxyCodeLine{00021\ \ \ \ \ \{}
-\DoxyCodeLine{00022\ \ \ \ \ \ \ \textcolor{keyword}{auto}\ candidate\ =\ parent\ /\ (\textcolor{stringliteral}{"{}.highmap-\/stream-\/"{}}\ +\ std::to\_string(random())\ +\ \textcolor{stringliteral}{"{}-\/"{}}\ +}
-\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::to\_string(random()));}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \textcolor{keyword}{auto}\ candidate\ =\ parent\ /\ (\textcolor{stringliteral}{"{}.highmap-\/stream-\/"{}}\ +\ std::to\_string(random())\ +}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}-\/"{}}\ +\ std::to\_string(random()));}
 \DoxyCodeLine{00024\ \ \ \ \ \ \ std::error\_code\ error;}
 \DoxyCodeLine{00025\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (std::filesystem::create\_directory(candidate,\ error))}
 \DoxyCodeLine{00026\ \ \ \ \ \ \ \{}
@@ -46,19 +46,20 @@
 \DoxyCodeLine{00042\ \ \ \ \ std::filesystem::remove\_all(\mbox{\hyperlink{structhmap_1_1streaming__detail_1_1Workspace_a811d4fc525084400fdb654910806e000}{path}},\ error);}
 \DoxyCodeLine{00043\ \ \ \}}
 \DoxyCodeLine{00044\ \};}
-\DoxyCodeLine{00045\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a8f04c8d2fd997265d340fa45091fd903}{publish}}(\textcolor{keyword}{const}\ std::filesystem::path\ \&from,\ \textcolor{keyword}{const}\ std::filesystem::path\ \&to)}
-\DoxyCodeLine{00046\ \{}
-\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#ifdef\ \_WIN32}}
-\DoxyCodeLine{00048\ \ \ \textcolor{keywordflow}{if}\ (!MoveFileExW(from.c\_str(),\ to.c\_str(),\ MOVEFILE\_REPLACE\_EXISTING))}
-\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordflow}{throw}\ std::filesystem::filesystem\_error(}
-\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}publish\ export"{}},}
-\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ from,}
-\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ to,}
-\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ std::error\_code(GetLastError(),\ std::system\_category()));}
-\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#else}}
-\DoxyCodeLine{00055\ \ \ std::filesystem::rename(from,\ to);}
-\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{00057\ \}}
-\DoxyCodeLine{00058\ \}\ \textcolor{comment}{//\ namespace\ hmap::streaming\_detail}}
+\DoxyCodeLine{00045\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_1_1streaming__detail_a8f04c8d2fd997265d340fa45091fd903}{publish}}(\textcolor{keyword}{const}\ std::filesystem::path\ \&from,}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::filesystem::path\ \&to)}
+\DoxyCodeLine{00047\ \{}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifdef\ \_WIN32}}
+\DoxyCodeLine{00049\ \ \ \textcolor{keywordflow}{if}\ (!MoveFileExW(from.c\_str(),\ to.c\_str(),\ MOVEFILE\_REPLACE\_EXISTING))}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordflow}{throw}\ std::filesystem::filesystem\_error(}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}publish\ export"{}},}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ from,}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ to,}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ std::error\_code(GetLastError(),\ std::system\_category()));}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00056\ \ \ std::filesystem::rename(from,\ to);}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00058\ \}}
+\DoxyCodeLine{00059\ \}\ \textcolor{comment}{//\ namespace\ hmap::streaming\_detail}}
 
 \end{DoxyCode}
