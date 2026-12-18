@@ -46,11 +46,11 @@ constexpr float sun_spread = 35.f;
 // Lit share of every cell of the meso level, cast shadows of the snow surface
 // with a soft edge, interpolated to the finest level. `drop` is the drop of a
 // sun ray per unit of horizontal distance, in heightmap units.
-Array lit_share(const std::vector<Array> &z_pyramid,
-                int                       l_meso,
-                const Array              &surface,
-                float                     sun_azimuth,
-                float                     drop)
+Array lit_share(const ArrayPyramid &z_pyramid,
+                int                 l_meso,
+                const Array        &surface,
+                float               sun_azimuth,
+                float               drop)
 {
   const Array meso_surface = surface.resample_to_shape_mean(
       z_pyramid[l_meso].shape);
@@ -78,7 +78,7 @@ Array lit_share(const std::vector<Array> &z_pyramid,
                                           0.f,
                                           1.f));
 
-  return snowpack_upsample(lit, z_pyramid, l_meso, 0);
+  return z_pyramid.upsample_to(lit, l_meso, 0);
 }
 
 // Insolation of the snow surface relative to open flat ground, per unit of
@@ -192,15 +192,15 @@ void ground_cover(const Array          &snow,
 
 } // namespace
 
-void snowpack_melt_fields(const std::vector<Array> &z_pyramid,
-                          int                       l_meso,
-                          const Array              &surface,
-                          float                     mu0,
-                          const SnowpackParams     &p,
-                          bool                      has_melting_map,
-                          Array                    &lit,
-                          Array                    &z_smooth,
-                          Array                    &line_noise)
+void snowpack_melt_fields(const ArrayPyramid   &z_pyramid,
+                          int                   l_meso,
+                          const Array          &surface,
+                          float                 mu0,
+                          const SnowpackParams &p,
+                          bool                  has_melting_map,
+                          Array                &lit,
+                          Array                &z_smooth,
+                          Array                &line_noise)
 {
   if (has_melting_map || !(p.melt_strength > 0.f)) return;
 
@@ -214,10 +214,10 @@ void snowpack_melt_fields(const std::vector<Array> &z_pyramid,
     lit = lit_share(z_pyramid, l_meso, surface, p.sun_azimuth, drop);
   }
 
-  const int l_relief = snowpack_level_fitting(z_pyramid, relief_dim);
+  const int l_relief = z_pyramid.level_fitting(relief_dim);
 
   if (l_relief > 0)
-    z_smooth = snowpack_upsample(z_pyramid[l_relief], z_pyramid, l_relief, 0);
+    z_smooth = z_pyramid.upsample_to(z_pyramid[l_relief], l_relief, 0);
 
   if (p.variability > 0.f)
   {
