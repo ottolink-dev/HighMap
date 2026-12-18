@@ -1,0 +1,318 @@
+diff --git a/code/Common/Exporter.cpp b/code/Common/Exporter.cpp
+index 7b71ce2..65f8a8b 100644
+--- a/code/Common/Exporter.cpp
++++ b/code/Common/Exporter.cpp
+@@ -362,6 +362,17 @@ const aiExportDataBlob* Exporter::ExportToBlob( const aiScene* pScene, const cha
+ // ------------------------------------------------------------------------------------------------
+ aiReturn Exporter::Export( const aiScene* pScene, const char* pFormatId, const char* pPath,
+         unsigned int pPreprocessing, const ExportProperties* pProperties) {
++    return ExportImpl(pScene, nullptr, pFormatId, pPath, pPreprocessing, pProperties);
++}
++
++aiReturn Exporter::ExportInPlace(aiScene* pScene, const char* pFormatId, const char* pPath,
++        unsigned int pPreprocessing, const ExportProperties* pProperties) {
++    return ExportImpl(pScene, pScene, pFormatId, pPath, pPreprocessing, pProperties);
++}
++
++aiReturn Exporter::ExportImpl(const aiScene* pScene, aiScene* mutableScene,
++        const char* pFormatId, const char* pPath, unsigned int pPreprocessing,
++        const ExportProperties* pProperties) {
+     ASSIMP_BEGIN_EXCEPTION_REGION();
+ 	ai_assert(nullptr != pimpl);
+     // when they create scenes from scratch, users will likely create them not in verbose
+@@ -377,14 +388,16 @@ aiReturn Exporter::Export( const aiScene* pScene, const char* pFormatId, const c
+         const Exporter::ExportFormatEntry& exp = pimpl->mExporters[i];
+         if (!strcmp(exp.mDescription.id,pFormatId)) {
+             try {
+-                // Always create a full copy of the scene. We might optimize this one day,
+-                // but for now it is the most pragmatic way.
+-                aiScene* scenecopy_tmp = nullptr;
+-                SceneCombiner::CopyScene(&scenecopy_tmp,pScene);
++                // Export preserves its const input; ExportInPlace explicitly allows
++                // preprocessing to mutate caller-owned, disposable scene storage.
++                std::unique_ptr<aiScene> scenecopy;
++                aiScene* workingScene = mutableScene;
++                if (!workingScene) {
++                    SceneCombiner::CopyScene(&workingScene, pScene);
++                    scenecopy.reset(workingScene);
++                }
+ 
+                 pimpl->mProgressHandler->UpdateFileWrite(1, 4);
+-
+-                std::unique_ptr<aiScene> scenecopy(scenecopy_tmp);
+                 const ScenePrivateData* const priv = ScenePriv(pScene);
+ 
+                 // steps that are not idempotent, i.e. we might need to run them again, usually to get back to the
+@@ -422,7 +435,7 @@ aiReturn Exporter::Export( const aiScene* pScene, const char* pFormatId, const c
+                         ASSIMP_LOG_DEBUG("export: Scene data not in verbose format, applying MakeVerboseFormat step first");
+ 
+                         MakeVerboseFormatProcess proc;
+-                        proc.Execute(scenecopy.get());
++                        proc.Execute(workingScene);
+ 
+                         if(!(exp.mEnforcePP & aiProcess_JoinIdenticalVertices)) {
+                             must_join_again = true;
+@@ -437,21 +450,21 @@ aiReturn Exporter::Export( const aiScene* pScene, const char* pFormatId, const c
+                     {
+                         FlipWindingOrderProcess step;
+                         if (step.IsActive(pp)) {
+-                            step.Execute(scenecopy.get());
++                            step.Execute(workingScene);
+                         }
+                     }
+ 
+                     {
+                         FlipUVsProcess step;
+                         if (step.IsActive(pp)) {
+-                            step.Execute(scenecopy.get());
++                            step.Execute(workingScene);
+                         }
+                     }
+ 
+                     {
+                         MakeLeftHandedProcess step;
+                         if (step.IsActive(pp)) {
+-                            step.Execute(scenecopy.get());
++                            step.Execute(workingScene);
+                         }
+                     }
+ 
+@@ -471,10 +484,10 @@ aiReturn Exporter::Export( const aiScene* pScene, const char* pFormatId, const c
+                             if (dynamic_cast<PretransformVertices*>(p) && exportPointCloud) {
+                                 continue;
+                             }
+-                            p->Execute(scenecopy.get());
++                            p->Execute(workingScene);
+                         }
+                     }
+-                    ScenePrivateData* const privOut = ScenePriv(scenecopy.get());
++                    ScenePrivateData* const privOut = ScenePriv(workingScene);
+                     ai_assert(nullptr != privOut);
+ 
+                     privOut->mPPStepsApplied |= pp;
+@@ -484,13 +497,13 @@ aiReturn Exporter::Export( const aiScene* pScene, const char* pFormatId, const c
+ 
+                 if(must_join_again) {
+                     JoinVerticesProcess proc;
+-                    proc.Execute(scenecopy.get());
++                    proc.Execute(workingScene);
+                 }
+ 
+                 ExportProperties emptyProperties;  // Never pass nullptr ExportProperties so Exporters don't have to worry.
+                 ExportProperties* pProp = pProperties ? (ExportProperties*)pProperties : &emptyProperties;
+         		pProp->SetPropertyBool("bJoinIdenticalVertices", pp & aiProcess_JoinIdenticalVertices);
+-                exp.mExportFunction(pPath,pimpl->mIOSystem.get(),scenecopy.get(), pProp);
++                exp.mExportFunction(pPath,pimpl->mIOSystem.get(),workingScene, pProp);
+ 
+                 pimpl->mProgressHandler->UpdateFileWrite(4, 4);
+             } catch (DeadlyExportError& err) {
+diff --git a/code/PostProcessing/JoinVerticesProcess.cpp b/code/PostProcessing/JoinVerticesProcess.cpp
+index 89c7c51..b8195d7 100644
+--- a/code/PostProcessing/JoinVerticesProcess.cpp
++++ b/code/PostProcessing/JoinVerticesProcess.cpp
+@@ -159,6 +159,22 @@ struct HashVertex {
+     }
+ };
+ 
++// Keep only indices into the unmodified source buffers. Vertex's full set of
++// eight UV/color slots is needed for comparisons, not for every resident key.
++struct HashVertexIndex {
++    const aiMesh* mesh;
++    size_t operator()(unsigned int index) const {
++        return HashVertex{}(Vertex(mesh, index));
++    }
++};
++
++struct CompareVertexIndices {
++    const aiMesh* mesh;
++    bool operator()(unsigned int a, unsigned int b) const {
++        return CompareVerticesAlmostEqual{}(Vertex(mesh, a), Vertex(mesh, b));
++    }
++};
++
+ template<class XMesh>
+ void updateXMeshVertices(XMesh *pMesh, std::vector<int> &uniqueVertices) {
+     // replace vertex data with the unique data sets
+@@ -266,8 +282,10 @@ int JoinVerticesProcess::ProcessMesh( aiMesh* pMesh, unsigned int meshIndex) {
+             uniqueAnimatedVertices[animMeshIndex].reserve(pMesh->mNumVertices);
+         }
+     }
+-    // a map that maps a vertex to its new index
+-    std::unordered_map<Vertex, int, HashVertex, CompareVerticesAlmostEqual> vertex2Index = {};
++    // Destroy the index lookup before replacing any buffers it references.
++    {
++    std::unordered_map<unsigned int, int, HashVertexIndex, CompareVertexIndices>
++        vertex2Index(0, HashVertexIndex{pMesh}, CompareVertexIndices{pMesh});
+     // we can not end up with more vertices than we started with
+     // Now check each vertex if it brings something new to the table
+     int newIndex = 0;
+@@ -276,14 +294,12 @@ int JoinVerticesProcess::ProcessMesh( aiMesh* pMesh, unsigned int meshIndex) {
+         if (!usedVertexIndicesMask[a]) {
+             continue;
+         }
+-        // collect the vertex data
+-        Vertex v(pMesh,a);
+-        // is the vertex already in the map?
+-        auto it = vertex2Index.find(v);
++        // Hash and compare against original mesh buffers without copying keys.
++        auto it = vertex2Index.find(a);
+         // if the vertex is not in the map then it is a new vertex add it.
+         if (it == vertex2Index.end()) {
+             // this is a new vertex give it a new index
+-            vertex2Index.emplace(v, newIndex);
++            vertex2Index.emplace(a, newIndex);
+             // keep track of its index and increment 1
+             replaceIndex[a] = newIndex++;
+             // add the vertex to the unique vertices
+@@ -300,6 +316,8 @@ int JoinVerticesProcess::ProcessMesh( aiMesh* pMesh, unsigned int meshIndex) {
+         }
+     }
+ 
++    }
++
+     if (!DefaultLogger::isNullLogger() && DefaultLogger::get()->getLogSeverity() == Logger::VERBOSE)    {
+         ASSIMP_LOG_VERBOSE_DEBUG(
+             "Mesh ",meshIndex,
+diff --git a/include/assimp/Exporter.hpp b/include/assimp/Exporter.hpp
+index 51a1765..ae6114c 100644
+--- a/include/assimp/Exporter.hpp
++++ b/include/assimp/Exporter.hpp
+@@ -233,6 +233,18 @@ public:
+     aiReturn Export(const aiScene *pScene, const std::string &pFormatId, const std::string &pPath,
+             unsigned int pPreprocessing = 0u, const ExportProperties *pProperties = nullptr);
+ 
++    // -------------------------------------------------------------------
++    /** Export using caller-owned mutable storage, without making a scene copy.
++     * The caller retains ownership and must keep the scene alive until return.
++     * Format-required preprocessing is unchanged and may replace mesh buffers,
++     * alter topology/materials, or otherwise mutate the scene, even on failure.
++     * Use only disposable scenes; do not pass an Importer's const scene through
++     * a cast. A scene obtained with GetOrphanedScene() may be used.
++     * All other arguments and error reporting have the same meaning as Export.
++     */
++    aiReturn ExportInPlace(aiScene *pScene, const char *pFormatId, const char *pPath,
++            unsigned int pPreprocessing = 0u, const ExportProperties *pProperties = nullptr);
++
+     // -------------------------------------------------------------------
+     /** Returns an error description of an error that occurred in #Export
+      *    or #ExportToBlob
+@@ -315,6 +327,11 @@ public:
+      *    has no effect.*/
+     void UnregisterExporter(const char *id);
+ 
++private:
++    aiReturn ExportImpl(const aiScene *pScene, aiScene *mutableScene,
++            const char *pFormatId, const char *pPath, unsigned int pPreprocessing,
++            const ExportProperties *pProperties);
++
+ protected:
+     // Just because we don't want you to know how we're hacking around.
+     ExporterPimpl *pimpl;
+diff --git a/test/unit/ImportExport/utExporter.cpp b/test/unit/ImportExport/utExporter.cpp
+index 4d7aaba..d3bab35 100644
+--- a/test/unit/ImportExport/utExporter.cpp
++++ b/test/unit/ImportExport/utExporter.cpp
+@@ -42,6 +42,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ 
+ #include <assimp/Exporter.hpp>
+ #include <assimp/ProgressHandler.hpp>
++#include <assimp/scene.h>
++#include <assimp/postprocess.h>
++#include <memory>
+ 
+ using namespace Assimp;
+ 
+@@ -102,4 +105,64 @@ TEST_F(ExporterTest, ExporterIdTest) {
+     EXPECT_EQ(nullptr, desc) << "More exporters than claimed";
+ }
+ 
++namespace {
++const aiScene* expectedExportScene = nullptr;
++bool expectExportCopy = false;
++bool exportCalled = false;
++void CheckExportScene(const char*, Assimp::IOSystem*, const aiScene* scene,
++        const Assimp::ExportProperties*) {
++    exportCalled = true;
++    EXPECT_EQ(scene != expectedExportScene, expectExportCopy);
++    ASSERT_EQ(scene->mNumMeshes, 1u);
++    EXPECT_FLOAT_EQ(scene->mMeshes[0]->mTextureCoords[0][0].y, 0.75f);
++}
++std::unique_ptr<aiScene> MakeExportScene() {
++    auto scene = std::make_unique<aiScene>();
++    scene->mRootNode = new aiNode();
++    scene->mRootNode->mNumMeshes = 1;
++    scene->mRootNode->mMeshes = new unsigned int[1]{0};
++    scene->mNumMeshes = 1;
++    scene->mMeshes = new aiMesh*[1]{new aiMesh()};
++    auto mesh = scene->mMeshes[0];
++    mesh->mNumVertices = 3;
++    mesh->mVertices = new aiVector3D[3]{{0,0,0}, {1,0,0}, {0,1,0}};
++    mesh->mTextureCoords[0] = new aiVector3D[3]{{0,0.25f,0}, {1,0,0}, {0,1,0}};
++    mesh->mNumUVComponents[0] = 2;
++    mesh->mNumFaces = 1;
++    mesh->mFaces = new aiFace[1];
++    mesh->mFaces[0].mNumIndices = 3;
++    mesh->mFaces[0].mIndices = new unsigned int[3]{0,1,2};
++    return scene;
++}
++}
++
++TEST(ExporterInPlace, RetainsOwnershipAndRequiredPreprocessing) {
++    Assimp::Exporter exporter;
++    auto scene = MakeExportScene();
++    expectedExportScene = scene.get();
++    expectExportCopy = false;
++    exportCalled = false;
++    ASSERT_EQ(AI_SUCCESS, exporter.RegisterExporter({"check", "test", "test",
++        CheckExportScene, aiProcess_FlipUVs}));
++    EXPECT_EQ(AI_SUCCESS, exporter.ExportInPlace(scene.get(), "check", "unused"));
++    EXPECT_TRUE(exportCalled);
++    EXPECT_FLOAT_EQ(scene->mMeshes[0]->mTextureCoords[0][0].y, 0.75f);
++    // Unknown format must not take ownership or invalidate the input.
++    EXPECT_EQ(AI_FAILURE, exporter.ExportInPlace(scene.get(), "unknown", "unused"));
++    EXPECT_EQ(scene->mMeshes[0]->mNumVertices, 3u);
++}
++
++TEST(ExporterInPlace, ConstExportStillCopiesAndPreservesInput) {
++    Assimp::Exporter exporter;
++    auto scene = MakeExportScene();
++    expectedExportScene = scene.get();
++    expectExportCopy = true;
++    exportCalled = false;
++    ASSERT_EQ(AI_SUCCESS, exporter.RegisterExporter({"check", "test", "test",
++        CheckExportScene, aiProcess_FlipUVs}));
++    EXPECT_EQ(AI_SUCCESS, exporter.Export(scene.get(), "check", "unused"));
++    EXPECT_TRUE(exportCalled);
++    EXPECT_FLOAT_EQ(scene->mMeshes[0]->mTextureCoords[0][0].y, 0.25f);
++}
++
+ #endif
+diff --git a/test/unit/utJoinVertices.cpp b/test/unit/utJoinVertices.cpp
+index c3d49ba..ced43b0 100644
+--- a/test/unit/utJoinVertices.cpp
++++ b/test/unit/utJoinVertices.cpp
+@@ -140,3 +140,24 @@ TEST_F(utJoinVertices, testProcess) {
+     }
+     EXPECT_EQ(150.f * 299.f * 3.f, fSum); // gaussian sum equation
+ }
++
++TEST_F(utJoinVertices, DistinguishesAllUVAndColorChannelsAndRemapsUnusedVertices) {
++    // The three copies of each position differ only in a late UV/color slot.
++    for (unsigned int c = 0; c < AI_MAX_NUMBER_OF_TEXTURECOORDS; ++c) {
++        if (!pcMesh->mTextureCoords[c]) pcMesh->mTextureCoords[c] = new aiVector3D[900];
++    }
++    for (unsigned int c = 0; c < AI_MAX_NUMBER_OF_COLOR_SETS; ++c) {
++        pcMesh->mColors[c] = new aiColor4D[900];
++    }
++    for (unsigned int i = 300; i < 600; ++i) pcMesh->mTextureCoords[7][i].x = 1;
++    for (unsigned int i = 600; i < 900; ++i) pcMesh->mColors[7][i].r = 1;
++    // Leave one vertex unused, without changing face count.
++    pcMesh->mFaces[0].mIndices[0] = 1;
++    piProcess->ProcessMesh(pcMesh, 0);
++    EXPECT_EQ(pcMesh->mNumVertices, 899u);
++    EXPECT_EQ(pcMesh->mFaces[0].mIndices[0], 0u);
++    EXPECT_EQ(pcMesh->mFaces[0].mIndices[1], 0u);
++    EXPECT_EQ(pcMesh->mFaces[299].mIndices[2], 898u);
++    EXPECT_FLOAT_EQ(pcMesh->mTextureCoords[7][299].x, 1.f);
++    EXPECT_FLOAT_EQ(pcMesh->mColors[7][599].r, 1.f);
++}

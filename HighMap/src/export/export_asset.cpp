@@ -31,7 +31,7 @@
 namespace hmap
 {
 
-void helper_build_mesh_masked(aiMesh      *p_mesh,
+bool helper_build_mesh_masked(aiMesh      *p_mesh,
                               const Array &array,
                               const Array &mask,
                               float        elevation_scaling,
@@ -53,6 +53,9 @@ void helper_build_mesh_masked(aiMesh      *p_mesh,
 
   {
     std::uint32_t n_vertices = count_non_zero(mask);
+    // Assimp formats cannot consistently represent an empty mesh. In
+    // particular CopyScene may shallow-copy zero-length buffers and double-free.
+    if (n_vertices == 0) return false;
 
     p_mesh->mVertices = new aiVector3D[n_vertices];
     p_mesh->mNumVertices = n_vertices;
@@ -123,6 +126,7 @@ void helper_build_mesh_masked(aiMesh      *p_mesh,
         }
       }
   }
+  return true;
 }
 
 void helper_build_mesh(aiMesh      *p_mesh,
@@ -346,7 +350,7 @@ bool export_asset(const std::string &fname,
                    asset_export_format_as_string.at(export_format)[0],
                    asset_export_format_as_string.at(export_format)[1]);
 
-  aiScene *p_scene = new aiScene();
+  auto p_scene = std::make_unique<aiScene>();
   aiMesh  *p_mesh = new aiMesh();
 
   // --- generate mesh
@@ -384,6 +388,10 @@ bool export_asset(const std::string &fname,
                     max_error,
                     fit_boundaries);
 
+  // ExportAsset writes triangle meshes, not point clouds. Reject empty
+  // selections before Assimp touches zero-length mesh/face buffers.
+  if (p_mesh->mNumFaces == 0) return false;
+
   // --- export
 
   Assimp::Exporter exporter;
@@ -395,16 +403,21 @@ bool export_asset(const std::string &fname,
   aiReturn err;
   {
     HMAP_PROFILE_ZONE("HighMap::export_asset.write");
-    err = exporter.Export(p_scene, format_id, fname + format_extension, 0);
+#ifdef HIGHMAP_ASSIMP_INPLACE_EXPORT
+    // The scene is disposable and exclusively owned here. Assimp still runs
+    // every required format conversion, directly on this owned storage.
+    err = exporter.ExportInPlace(p_scene.get(), format_id.c_str(),
+                                  (fname + format_extension).c_str(), 0);
+#else
+    err = exporter.Export(p_scene.get(), format_id, fname + format_extension, 0);
+#endif
   }
-
-  delete p_scene;
 
   if (err == aiReturn_SUCCESS)
     return true;
   else
   {
-    hmap::log::error("failed to export asset");
+    hmap::log::error("failed to export asset: {}", exporter.GetErrorString());
     return false;
   }
 }
@@ -425,7 +438,7 @@ bool export_asset(const std::string &fname,
                    asset_export_format_as_string.at(export_format)[0],
                    asset_export_format_as_string.at(export_format)[1]);
 
-  aiScene *p_scene = new aiScene();
+  auto p_scene = std::make_unique<aiScene>();
   aiMesh  *p_mesh = new aiMesh();
 
   // --- generate mesh
@@ -456,11 +469,13 @@ bool export_asset(const std::string &fname,
 
   // --- build mesh
 
-  helper_build_mesh_masked(p_mesh,
-                           array,
-                           mask,
-                           elevation_scaling,
-                           fit_boundaries);
+  if (!helper_build_mesh_masked(p_mesh, array, mask, elevation_scaling,
+                                 fit_boundaries))
+    return false;
+
+  // ExportAsset writes triangle meshes, not point clouds. Reject empty
+  // selections before Assimp touches zero-length mesh/face buffers.
+  if (p_mesh->mNumFaces == 0) return false;
 
   // --- export
 
@@ -473,16 +488,21 @@ bool export_asset(const std::string &fname,
   aiReturn err;
   {
     HMAP_PROFILE_ZONE("HighMap::export_asset.write");
-    err = exporter.Export(p_scene, format_id, fname + format_extension, 0);
+#ifdef HIGHMAP_ASSIMP_INPLACE_EXPORT
+    // The scene is disposable and exclusively owned here. Assimp still runs
+    // every required format conversion, directly on this owned storage.
+    err = exporter.ExportInPlace(p_scene.get(), format_id.c_str(),
+                                  (fname + format_extension).c_str(), 0);
+#else
+    err = exporter.Export(p_scene.get(), format_id, fname + format_extension, 0);
+#endif
   }
-
-  delete p_scene;
 
   if (err == aiReturn_SUCCESS)
     return true;
   else
   {
-    hmap::log::error("failed to export asset");
+    hmap::log::error("failed to export asset: {}", exporter.GetErrorString());
     return false;
   }
 

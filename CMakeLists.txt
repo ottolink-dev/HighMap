@@ -111,7 +111,7 @@ set(EXECUTABLE_OUTPUT_PATH ${CMAKE_BINARY_DIR}/bin)
 # -----------------------------------------------------------------------------
 
 find_package(GSL REQUIRED COMPONENTS gsl gslcblas)
-find_package(assimp REQUIRED)
+include(external/assimp.cmake)
 find_package(glm REQUIRED)
 find_package(OpenMP REQUIRED)
 if(HIGHMAP_ENABLE_OPENCV)
@@ -210,4 +210,9 @@ option(HIGHMAP_ENABLE_STREAM_TESTS
 if(HIGHMAP_ENABLE_STREAM_TESTS AND HIGHMAP_ENABLE_OPENCV)
   enable_testing()
   add_subdirectory(tests/stream_asset)
+endif()
+
+option(HIGHMAP_ENABLE_EXPORT_MEMORY_TESTS "Build export compatibility/memory probe" OFF)
+if(HIGHMAP_ENABLE_EXPORT_MEMORY_TESTS)
+  add_subdirectory(tests/export_memory)
 endif()
