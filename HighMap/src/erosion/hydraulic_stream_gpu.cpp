@@ -16,6 +16,7 @@
 #include "highmap/interpolate/interpolate_array.hpp"
 #include "highmap/local_metrics.hpp"
 #include "highmap/math/array.hpp"
+#include "highmap/multiscale/pyramid.hpp"
 #include "highmap/range.hpp"
 #include "highmap/virtual_array/tile_worker.hpp"
 
@@ -218,13 +219,8 @@ void hydraulic_stream_log_multiscale(Array        &z,
   if ((p_erosion_map != nullptr) || (p_deposition_map != nullptr)) z_bckp = z;
 
   // build halving pyramid ladder (coarsest first, final level == z.shape)
-  std::vector<glm::ivec2> ladder(nlevels);
-  for (int i = 0; i < nlevels; ++i)
-  {
-    int shift = nlevels - 1 - i;
-    ladder[i] = {std::max(2, z.shape.x >> shift),
-                 std::max(2, z.shape.y >> shift)};
-  }
+  std::vector<glm::ivec2> ladder = halving_shapes_n(z.shape, nlevels, 2, true);
+  nlevels = static_cast<int>(ladder.size());
 
   // iterate coarse-to-fine across resolution levels
   for (int i = 0; i < nlevels; ++i)

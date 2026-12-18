@@ -19,6 +19,7 @@
 #include "highmap/erosion/erosion_parameters.hpp"
 #include "highmap/erosion/hydraulic_erosion.hpp"
 #include "highmap/internal/validation.hpp"
+#include "highmap/multiscale/pyramid.hpp"
 #include "highmap/opencl/gpu_opencl.hpp"
 
 namespace hmap::gpu
@@ -315,13 +316,8 @@ void hydraulic_mcdonald_multiscale(Array                  &z,
   if (nlevels == 0) return;
 
   // halving ladder, coarsest first; final level == z.shape
-  std::vector<glm::ivec2> ladder(nlevels);
-  for (int i = 0; i < nlevels; ++i)
-  {
-    int shift = nlevels - 1 - i;
-    ladder[i] = {std::max(2, z.shape.x >> shift),
-                 std::max(2, z.shape.y >> shift)};
-  }
+  std::vector<glm::ivec2> ladder = halving_shapes_n(z.shape, nlevels, 2, true);
+  nlevels = (int)ladder.size();
 
   Array bed = z.resample_to_shape(ladder[0]);
   Array sed(ladder[0]), dis(ladder[0]), mx(ladder[0]), my(ladder[0]);

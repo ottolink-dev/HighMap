@@ -13,6 +13,7 @@
 #include "highmap/erosion/hydraulic_erosion.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/interpolate/interpolate_array.hpp"
+#include "highmap/multiscale/pyramid.hpp"
 #include "highmap/opencl/gpu_opencl.hpp"
 #include "highmap/operator.hpp"
 #include "highmap/range.hpp"
@@ -202,13 +203,8 @@ void hydraulic_particle_multiscale(Array                  &z,
   if ((p_erosion_map != nullptr) || (p_deposition_map != nullptr)) z_bckp = z;
 
   // Build halving pyramid ladder (coarsest first, final level == z.shape)
-  std::vector<glm::ivec2> ladder(nlevels);
-  for (int i = 0; i < nlevels; ++i)
-  {
-    int shift = nlevels - 1 - i;
-    ladder[i] = {std::max(2, z.shape.x >> shift),
-                 std::max(2, z.shape.y >> shift)};
-  }
+  std::vector<glm::ivec2> ladder = halving_shapes_n(z.shape, nlevels, 2, true);
+  nlevels = static_cast<int>(ladder.size());
 
   // Iterate coarse-to-fine across resolution levels
   for (int i = 0; i < nlevels; ++i)
