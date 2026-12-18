@@ -475,6 +475,21 @@ void rescale(Array &array, float scaling, float vref)
   }
 }
 
+Array scale_and_clamp(const Array &array, float scale, float vmin, float vmax)
+{
+  if (!validate_non_empty(array)) return Array();
+
+  Array out(array.shape);
+
+  parallel_transform(array.vector.begin(),
+                     array.vector.end(),
+                     out.vector.begin(),
+                     [scale, vmin, vmax](float x)
+                     { return std::clamp(x * scale, vmin, vmax); });
+
+  return out;
+}
+
 void normalize_and_clip(Array         &array,
                         float          multiplier,
                         bool           smooth_transition,

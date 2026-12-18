@@ -10,6 +10,85 @@
 
 using namespace hmap;
 
+TEST(TextureConstruct, UniformRgbColor)
+{
+  const glm::ivec2 shape = {4, 6};
+  const glm::vec3  color = {0.2f, 0.5f, 0.8f};
+
+  Texture tex(shape, color);
+
+  EXPECT_EQ(tex.shape, shape);
+  EXPECT_EQ(tex.num_channels(), 3);
+
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+    {
+      EXPECT_FLOAT_EQ(tex(i, j, 0), color.r);
+      EXPECT_FLOAT_EQ(tex(i, j, 1), color.g);
+      EXPECT_FLOAT_EQ(tex(i, j, 2), color.b);
+    }
+}
+
+TEST(SandColorize, CoverDepthAndProcesses)
+{
+  const glm::ivec2 shape = {8, 8};
+  const float      depth_ref = 0.01f;
+  const glm::vec3  sand_col = {0.86f, 0.74f, 0.52f};
+  const glm::vec3  ground_col = {0.38f, 0.31f, 0.25f};
+
+  // flat terrain: bare on left half, full sand cover on right half
+  Array z(shape, 0.f);
+  Array sand_depth(shape, 0.f);
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 4; i < shape.x; ++i)
+      sand_depth(i, j) = depth_ref;
+
+  Texture cover_tex = sand_colorize(z,
+                                    sand_depth,
+                                    depth_ref,
+                                    0.65f,
+                                    SDC_COVER,
+                                    nullptr,
+                                    nullptr,
+                                    sand_col,
+                                    ground_col);
+
+  EXPECT_EQ(cover_tex.shape, shape);
+  EXPECT_EQ(cover_tex.num_channels(), 4);
+  EXPECT_FLOAT_EQ(cover_tex(1, 4, 3), 1.f);
+  EXPECT_NEAR(cover_tex(1, 4, 0), ground_col.r, 1e-4f);
+  EXPECT_NEAR(cover_tex(6, 4, 0), sand_col.r, 1e-4f);
+
+  // depth mode uses ramp colors over sand
+  Texture depth_tex = sand_colorize(z, sand_depth, depth_ref, 0.65f, SDC_DEPTH);
+  EXPECT_EQ(depth_tex.num_channels(), 4);
+  EXPECT_GT(depth_tex(6, 4, 0), depth_tex(1, 4, 0));
+
+  // processes mode layers optional abrasion on bedrock and vegetation on both
+  Array abrasion(shape, 0.f);
+  Array vegetation(shape, 0.f);
+  abrasion(1, 4) = depth_ref;
+  vegetation(2, 4) = 1.f;
+  vegetation(6, 4) = 1.f;
+
+  Texture proc_tex = sand_colorize(z,
+                                   sand_depth,
+                                   depth_ref,
+                                   0.65f,
+                                   SDC_PROCESSES,
+                                   &abrasion,
+                                   &vegetation);
+
+  EXPECT_EQ(proc_tex.num_channels(), 4);
+  // abrasion tints bare ground toward blue
+  EXPECT_GT(proc_tex(1, 4, 2), proc_tex(1, 4, 0));
+  // vegetation tints bare ground toward green
+  EXPECT_GT(proc_tex(2, 4, 1), proc_tex(2, 4, 0));
+  // mismatched shapes return empty texture
+  EXPECT_TRUE(sand_colorize(z, Array({4, 4}, 0.f), depth_ref).is_empty());
+  EXPECT_TRUE(sand_colorize(Array(), sand_depth, depth_ref).is_empty());
+}
+
 TEST(TextureIO, PngRoundTripOrientationAndData)
 {
   glm::ivec2 shape = {16, 32};

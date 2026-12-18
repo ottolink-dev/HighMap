@@ -30,6 +30,16 @@ namespace hmap
 {
 
 /**
+ * @brief What hmap::sand_colorize shows.
+ */
+enum SandColoring : int
+{
+  SDC_COVER,     ///< Sand over the bare bedrock.
+  SDC_DEPTH,     ///< Sand thickness as a color ramp over the bare bedrock.
+  SDC_PROCESSES, ///< Slipfaces, bedrock abrasion and anchoring vegetation.
+};
+
+/**
  * @brief What hmap::snow_colorize shows.
  */
 enum SnowpackColoring : int
@@ -622,6 +632,70 @@ Texture mix_normal_map(const std::vector<const Array *> &nmap_base,
                        const std::vector<const Array *> &nmap_detail,
                        float                             detail_scaling,
                        NormalMapBlendingMethod           blending_method);
+
+/**
+ * @brief Color view of a sand layer or aeolian simulation, meant for
+ * inspection.
+ *
+ * @param  z            Total terrain elevation (bedrock + sand).
+ * @param  sand_depth   Sand thickness (e.g. `p_sediment_map` from
+ *                      hmap::aeolian_erosion).
+ * @param  coverage     Sand cover mask in [0, 1].
+ * @param  depth_ref    Reference sand thickness, used to scale color ramps.
+ * @param  repose_slope Repose slope of dry sand, rise over run (~tan(33°) =
+ *                      0.65).
+ * @param  coloring     What to show.
+ * @param  p_abrasion   Optional bedrock abrasion depth (initial - final
+ *                      bedrock, for SDC_PROCESSES).
+ * @param  p_vegetation Optional vegetation density mask in [0, 1] (for
+ *                      SDC_PROCESSES).
+ * @param  sand_color   Color of the sand.
+ * @param  ground_color Color of the bare bedrock.
+ * @param  region       Normalized UV-domain tile descriptor.
+ * @return              Opaque RGBA texture.
+ */
+Texture sand_colorize(const Array  &z,
+                      const Array  &sand_depth,
+                      const Array  &coverage,
+                      float         depth_ref,
+                      float         repose_slope = 0.65f,
+                      SandColoring  coloring = SDC_COVER,
+                      const Array  *p_abrasion = nullptr,
+                      const Array  *p_vegetation = nullptr,
+                      glm::vec3     sand_color = {0.86f, 0.74f, 0.52f},
+                      glm::vec3     ground_color = {0.38f, 0.31f, 0.25f},
+                      const UvTile &region = UvTile::dummy());
+
+/**
+ * @brief Color view of an aeolian simulation (derives ground cover from sand
+ * thickness).
+ *
+ * @param  z            Total terrain elevation (bedrock + sand).
+ * @param  sand_depth   Sand thickness (e.g. `p_sediment_map` from
+ *                      hmap::aeolian_erosion).
+ * @param  depth_ref    Reference sand thickness, used to scale cover and color
+ *                      ramps.
+ * @param  repose_slope Repose slope of dry sand, rise over run (~tan(33°) =
+ *                      0.65).
+ * @param  coloring     What to show.
+ * @param  p_abrasion   Optional bedrock abrasion depth (for SDC_PROCESSES).
+ * @param  p_vegetation Optional vegetation density mask in [0, 1] (for
+ *                      SDC_PROCESSES).
+ * @param  sand_color   Color of the sand.
+ * @param  ground_color Color of the bare bedrock.
+ * @param  region       Normalized UV-domain tile descriptor.
+ * @return              Opaque RGBA texture.
+ */
+Texture sand_colorize(const Array  &z,
+                      const Array  &sand_depth,
+                      float         depth_ref,
+                      float         repose_slope = 0.65f,
+                      SandColoring  coloring = SDC_COVER,
+                      const Array  *p_abrasion = nullptr,
+                      const Array  *p_vegetation = nullptr,
+                      glm::vec3     sand_color = {0.86f, 0.74f, 0.52f},
+                      glm::vec3     ground_color = {0.38f, 0.31f, 0.25f},
+                      const UvTile &region = UvTile::dummy());
 
 /**
  * @brief Adjust color by shading parameter t clamped to [0, 1].
