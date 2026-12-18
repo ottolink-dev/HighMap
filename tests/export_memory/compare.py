@@ -11,6 +11,32 @@ from pathlib import Path
 import subprocess
 
 
+def asset_hash(asset, fmt):
+    data = asset.read_bytes()
+    if fmt == 3:  # Assxml's comment-only creation timestamp.
+        data = re.sub(rb'^  (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) [^\n]+$',
+                      b'  <creation time>', data, flags=re.M)
+        data = re.sub(rb'^  Library version: [^\n]+$',
+                      b'  Library version: <build version>', data, flags=re.M)
+    if fmt == 9:  # GLB1: Git checkout vs tarball build metadata.
+        magic, version, length, json_size, kind = struct.unpack('<5I', data[:20])
+        if ((magic, version, kind) != (0x46546C67, 1, 0)
+                or len(data) not in (length, length + (-(20 + json_size) % 4))):
+            raise ValueError('Invalid GLB1 header: ' + str(asset))
+        document = json.loads(data[20:20 + json_size])
+        document['asset']['generator'] = '<build version>'
+        # Preserve every semantic JSON field and every binary
+        # payload byte. Only generator text and its alignment
+        # padding differ between Git and source-tarball builds.
+        body_start = (20 + json_size + 3) & ~3
+        data = (json.dumps(document, sort_keys=True).encode()
+                + b'\0' + data[body_start:])
+    if fmt == 14:  # STEP FILE_NAME header timestamp only.
+        data = re.sub(rb"(FILE_NAME\('asset.stp',')[^']*(')",
+                      rb"\1<creation time>\2", data)
+    return hashlib.sha256(data).hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--baseline', required=True)
@@ -50,28 +76,7 @@ def main():
                     for asset in folder.iterdir():
                         if not asset.name.startswith('asset.'):
                             continue
-                        data = asset.read_bytes()
-                        if fmt == 3:  # Assxml's comment-only creation timestamp.
-                            data = re.sub(rb'^  (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) [^\n]+$',
-                                          b'  <creation time>', data, flags=re.M)
-                            data = re.sub(rb'^  Library version: [^\n]+$',
-                                          b'  Library version: <build version>', data, flags=re.M)
-                        if fmt == 9:  # GLB1: Git checkout vs tarball build metadata.
-                            magic, version, length, json_size, kind = struct.unpack('<5I', data[:20])
-                            if (magic, version, length, kind) != (0x46546C67, 1, len(data), 0):
-                                raise ValueError('Invalid GLB1 header: ' + str(asset))
-                            document = json.loads(data[20:20 + json_size])
-                            document['asset']['generator'] = '<build version>'
-                            # Preserve every semantic JSON field and every binary
-                            # payload byte. Only generator text and its alignment
-                            # padding differ between Git and source-tarball builds.
-                            body_start = (20 + json_size + 3) & ~3
-                            data = (json.dumps(document, sort_keys=True).encode()
-                                    + b'\0' + data[body_start:])
-                        if fmt == 14:  # STEP FILE_NAME header timestamp only.
-                            data = re.sub(rb"(FILE_NAME\('asset.stp',')[^']*(')",
-                                          rb"\1<creation time>\2", data)
-                        hashes[asset.name] = hashlib.sha256(data).hexdigest()
+                        hashes[asset.name] = asset_hash(asset, fmt)
                     outputs.append(dict(exit=run.returncode, snapshot=snapshot, hashes=hashes))
                 a, b = outputs
                 same_bytes = bool(a['hashes']) and a['hashes'] == b['hashes']
