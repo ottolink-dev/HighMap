@@ -1,0 +1,215 @@
+\doxysection{hmap\+::Array\+Pyramid Struct Reference}
+\hypertarget{structhmap_1_1ArrayPyramid}{}\label{structhmap_1_1ArrayPyramid}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+
+
+Multiresolution pyramid of \doxylink{classhmap_1_1Array}{Array} levels, ordered finest-\/first.  
+
+
+
+
+{\ttfamily \#include $<$pyramid.\+hpp$>$}
+
+
+
+Collaboration diagram for hmap\+::Array\+Pyramid\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=197pt]{structhmap_1_1ArrayPyramid__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{structhmap_1_1ArrayPyramid_ad2213a9b221c534c6b04c3a93e265aaa}{empty}} () const
+\begin{DoxyCompactList}\small\item\em Return true if the pyramid has no levels. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structhmap_1_1ArrayPyramid_a0a3d03bcd8db88158b9d1fcc82e7742b}{size}} () const
+\begin{DoxyCompactList}\small\item\em Return the number of levels in the pyramid. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \& \mbox{\hyperlink{structhmap_1_1ArrayPyramid_a700f493c58e3e22113a9f6b5ae3a79a1}{operator\mbox{[}$\,$\mbox{]}}} (int level) const
+\begin{DoxyCompactList}\small\item\em Return a const reference to level {\ttfamily level} (0 = finest). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \& \mbox{\hyperlink{structhmap_1_1ArrayPyramid_a7d4575095939a9a00f75550309bc45b6}{operator\mbox{[}$\,$\mbox{]}}} (int level)
+\begin{DoxyCompactList}\small\item\em Return a mutable reference to level {\ttfamily level} (0 = finest). \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \& \mbox{\hyperlink{structhmap_1_1ArrayPyramid_a055db8d8c0d9ff11be4580971d68b98f}{finest}} () const
+\begin{DoxyCompactList}\small\item\em Return the finest (level 0) array. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \& \mbox{\hyperlink{structhmap_1_1ArrayPyramid_a067883aed55a267b13b92f5ed5722a78}{coarsest}} () const
+\begin{DoxyCompactList}\small\item\em Return the coarsest (last) array. \end{DoxyCompactList}\item 
+glm\+::ivec2 \mbox{\hyperlink{structhmap_1_1ArrayPyramid_a8f96e4a4ab85c6d546c3d4324af66d57}{shape}} (int level) const
+\begin{DoxyCompactList}\small\item\em Return the shape of level {\ttfamily level}. \end{DoxyCompactList}\item 
+std\+::vector$<$ glm\+::ivec2 $>$ \mbox{\hyperlink{structhmap_1_1ArrayPyramid_a28e74aabd44621722b7953a8c2f415c5}{shapes}} () const
+\begin{DoxyCompactList}\small\item\em Return the shapes of all levels, finest-\/first. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structhmap_1_1ArrayPyramid_a052bdc5e24eb0dcb259bab4c1c34a416}{level\+\_\+fitting}} (int max\+\_\+dim) const
+\begin{DoxyCompactList}\small\item\em Return the first level index whose largest dimension fits in {\ttfamily max\+\_\+dim}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{structhmap_1_1ArrayPyramid_ab8a95ea156815b4ae7aad600696fb07b}{upsample\+\_\+to}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, int from, int to) const
+\begin{DoxyCompactList}\small\item\em Upsample {\ttfamily array} step-\/by-\/step from level {\ttfamily from} to level {\ttfamily to}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} \mbox{\hyperlink{structhmap_1_1ArrayPyramid_a33877e6e80d87ca710116586387f954f}{build}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} base, int coarsest\+\_\+dim, \mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4e}{Pyramid\+Mode}} mode=\mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610}{Pyramid\+Mode\+::\+MEAN}}, int min\+\_\+side=16)
+\begin{DoxyCompactList}\small\item\em Build a pyramid by halving until {\ttfamily coarsest\+\_\+dim} or {\ttfamily min\+\_\+side}. \end{DoxyCompactList}\item 
+static \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} \mbox{\hyperlink{structhmap_1_1ArrayPyramid_acc44264059799a53ecba842bcc9b4b0a}{build\+\_\+matching}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} base, const std\+::vector$<$ glm\+::ivec2 $>$ \&\mbox{\hyperlink{structhmap_1_1ArrayPyramid_a28e74aabd44621722b7953a8c2f415c5}{shapes}}, \mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4e}{Pyramid\+Mode}} mode=\mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610}{Pyramid\+Mode\+::\+MEAN}})
+\begin{DoxyCompactList}\small\item\em Build a pyramid matching an explicit sequence of level shapes. \end{DoxyCompactList}\item 
+static \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} \mbox{\hyperlink{structhmap_1_1ArrayPyramid_a8e3973d317a9d63c0795a2252c0f1207}{build\+\_\+n\+\_\+levels}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} base, int n\+\_\+levels, \mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4e}{Pyramid\+Mode}} mode=\mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610}{Pyramid\+Mode\+::\+MEAN}}, int min\+\_\+side=2)
+\begin{DoxyCompactList}\small\item\em Build a pyramid with up to {\ttfamily n\+\_\+levels} halving levels. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \mbox{\hyperlink{structhmap_1_1ArrayPyramid_a6adef6ba7085592582f8da3d305f7135}{levels}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Multiresolution pyramid of \doxylink{classhmap_1_1Array}{Array} levels, ordered finest-\/first. 
+
+Level {\ttfamily 0} holds the finest (base) array, and each subsequent level halves the resolution down to the coarsest level at {\ttfamily \doxylink{structhmap_1_1ArrayPyramid_a0a3d03bcd8db88158b9d1fcc82e7742b}{size()} -\/ 1}. 
+
+\label{doc-func-members}
+\Hypertarget{structhmap_1_1ArrayPyramid_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structhmap_1_1ArrayPyramid_a33877e6e80d87ca710116586387f954f}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!build@{build}}
+\index{build@{build}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{build()}{build()}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_a33877e6e80d87ca710116586387f954f} 
+\mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} hmap\+::\+Array\+Pyramid\+::build (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}}}]{base}{, }\item[{int}]{coarsest\+\_\+dim}{, }\item[{\mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4e}{Pyramid\+Mode}}}]{mode}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610}{Pyramid\+Mode\+::\+MEAN}}}, }\item[{int}]{min\+\_\+side}{ = {\ttfamily 16}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Build a pyramid by halving until {\ttfamily coarsest\+\_\+dim} or {\ttfamily min\+\_\+side}. 
+
+\Hypertarget{structhmap_1_1ArrayPyramid_acc44264059799a53ecba842bcc9b4b0a}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!build\_matching@{build\_matching}}
+\index{build\_matching@{build\_matching}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{build\_matching()}{build\_matching()}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_acc44264059799a53ecba842bcc9b4b0a} 
+\mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} hmap\+::\+Array\+Pyramid\+::build\+\_\+matching (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}}}]{base}{, }\item[{const std\+::vector$<$ glm\+::ivec2 $>$ \&}]{shapes}{, }\item[{\mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4e}{Pyramid\+Mode}}}]{mode}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610}{Pyramid\+Mode\+::\+MEAN}}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Build a pyramid matching an explicit sequence of level shapes. 
+
+\Hypertarget{structhmap_1_1ArrayPyramid_a8e3973d317a9d63c0795a2252c0f1207}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!build\_n\_levels@{build\_n\_levels}}
+\index{build\_n\_levels@{build\_n\_levels}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{build\_n\_levels()}{build\_n\_levels()}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_a8e3973d317a9d63c0795a2252c0f1207} 
+\mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} hmap\+::\+Array\+Pyramid\+::build\+\_\+n\+\_\+levels (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}}}]{base}{, }\item[{int}]{n\+\_\+levels}{, }\item[{\mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4e}{Pyramid\+Mode}}}]{mode}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610}{Pyramid\+Mode\+::\+MEAN}}}, }\item[{int}]{min\+\_\+side}{ = {\ttfamily 2}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Build a pyramid with up to {\ttfamily n\+\_\+levels} halving levels. 
+
+\Hypertarget{structhmap_1_1ArrayPyramid_ad2213a9b221c534c6b04c3a93e265aaa}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!empty@{empty}}
+\index{empty@{empty}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_ad2213a9b221c534c6b04c3a93e265aaa} 
+bool hmap\+::\+Array\+Pyramid\+::empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Return true if the pyramid has no levels. 
+
+\Hypertarget{structhmap_1_1ArrayPyramid_a0a3d03bcd8db88158b9d1fcc82e7742b}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!size@{size}}
+\index{size@{size}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_a0a3d03bcd8db88158b9d1fcc82e7742b} 
+int hmap\+::\+Array\+Pyramid\+::size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Return the number of levels in the pyramid. 
+
+\Hypertarget{structhmap_1_1ArrayPyramid_a700f493c58e3e22113a9f6b5ae3a79a1}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!operator\mbox{[}\mbox{]}@{operator[]}}
+\index{operator\mbox{[}\mbox{]}@{operator[]}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_a700f493c58e3e22113a9f6b5ae3a79a1} 
+const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \& hmap\+::\+Array\+Pyramid\+::operator\mbox{[}$\,$\mbox{]} (\begin{DoxyParamCaption}\item[{int}]{level}{}\end{DoxyParamCaption}) const}
+
+
+
+Return a const reference to level {\ttfamily level} (0 = finest). 
+
+\Hypertarget{structhmap_1_1ArrayPyramid_a7d4575095939a9a00f75550309bc45b6}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!operator\mbox{[}\mbox{]}@{operator[]}}
+\index{operator\mbox{[}\mbox{]}@{operator[]}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_a7d4575095939a9a00f75550309bc45b6} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \& hmap\+::\+Array\+Pyramid\+::operator\mbox{[}$\,$\mbox{]} (\begin{DoxyParamCaption}\item[{int}]{level}{}\end{DoxyParamCaption})}
+
+
+
+Return a mutable reference to level {\ttfamily level} (0 = finest). 
+
+\Hypertarget{structhmap_1_1ArrayPyramid_a055db8d8c0d9ff11be4580971d68b98f}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!finest@{finest}}
+\index{finest@{finest}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{finest()}{finest()}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_a055db8d8c0d9ff11be4580971d68b98f} 
+const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \& hmap\+::\+Array\+Pyramid\+::finest (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Return the finest (level 0) array. 
+
+\Hypertarget{structhmap_1_1ArrayPyramid_a067883aed55a267b13b92f5ed5722a78}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!coarsest@{coarsest}}
+\index{coarsest@{coarsest}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{coarsest()}{coarsest()}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_a067883aed55a267b13b92f5ed5722a78} 
+const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \& hmap\+::\+Array\+Pyramid\+::coarsest (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Return the coarsest (last) array. 
+
+\Hypertarget{structhmap_1_1ArrayPyramid_a8f96e4a4ab85c6d546c3d4324af66d57}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!shape@{shape}}
+\index{shape@{shape}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{shape()}{shape()}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_a8f96e4a4ab85c6d546c3d4324af66d57} 
+glm\+::ivec2 hmap\+::\+Array\+Pyramid\+::shape (\begin{DoxyParamCaption}\item[{int}]{level}{}\end{DoxyParamCaption}) const}
+
+
+
+Return the shape of level {\ttfamily level}. 
+
+\Hypertarget{structhmap_1_1ArrayPyramid_a28e74aabd44621722b7953a8c2f415c5}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!shapes@{shapes}}
+\index{shapes@{shapes}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{shapes()}{shapes()}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_a28e74aabd44621722b7953a8c2f415c5} 
+std\+::vector$<$ glm\+::ivec2 $>$ hmap\+::\+Array\+Pyramid\+::shapes (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Return the shapes of all levels, finest-\/first. 
+
+\Hypertarget{structhmap_1_1ArrayPyramid_a052bdc5e24eb0dcb259bab4c1c34a416}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!level\_fitting@{level\_fitting}}
+\index{level\_fitting@{level\_fitting}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{level\_fitting()}{level\_fitting()}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_a052bdc5e24eb0dcb259bab4c1c34a416} 
+int hmap\+::\+Array\+Pyramid\+::level\+\_\+fitting (\begin{DoxyParamCaption}\item[{int}]{max\+\_\+dim}{}\end{DoxyParamCaption}) const}
+
+
+
+Return the first level index whose largest dimension fits in {\ttfamily max\+\_\+dim}. 
+
+\Hypertarget{structhmap_1_1ArrayPyramid_ab8a95ea156815b4ae7aad600696fb07b}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!upsample\_to@{upsample\_to}}
+\index{upsample\_to@{upsample\_to}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{upsample\_to()}{upsample\_to()}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_ab8a95ea156815b4ae7aad600696fb07b} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::\+Array\+Pyramid\+::upsample\+\_\+to (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{int}]{from}{, }\item[{int}]{to}{}\end{DoxyParamCaption}) const}
+
+
+
+Upsample {\ttfamily array} step-\/by-\/step from level {\ttfamily from} to level {\ttfamily to}. 
+
+
+
+\label{doc-variable-members}
+\Hypertarget{structhmap_1_1ArrayPyramid_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structhmap_1_1ArrayPyramid_a6adef6ba7085592582f8da3d305f7135}\index{hmap::ArrayPyramid@{hmap::ArrayPyramid}!levels@{levels}}
+\index{levels@{levels}!hmap::ArrayPyramid@{hmap::ArrayPyramid}}
+\doxysubsubsection{\texorpdfstring{levels}{levels}}
+{\footnotesize\ttfamily \label{structhmap_1_1ArrayPyramid_a6adef6ba7085592582f8da3d305f7135} 
+std\+::vector$<$\mbox{\hyperlink{classhmap_1_1Array}{Array}}$>$ hmap\+::\+Array\+Pyramid\+::levels}
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+High\+Map/include/highmap/multiscale/\mbox{\hyperlink{pyramid_8hpp}{pyramid.\+hpp}}\item 
+High\+Map/src/multiscale/\mbox{\hyperlink{pyramid_8cpp}{pyramid.\+cpp}}\end{DoxyCompactItemize}

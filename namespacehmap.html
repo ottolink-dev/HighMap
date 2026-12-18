@@ -272,6 +272,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class for performing curve interpolation on a set of points.  <a href="classhmap_1_1InterpolatorCurve.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ChebyshevEvaluator" id="r_ChebyshevEvaluator"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhmap_1_1ChebyshevEvaluator.html">ChebyshevEvaluator</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates a Chebyshev polynomial series using Clenshaw recurrence.  <a href="classhmap_1_1ChebyshevEvaluator.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ArrayPyramid" id="r_ArrayPyramid"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1ArrayPyramid.html">ArrayPyramid</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiresolution pyramid of <a class="el" href="classhmap_1_1Array.html">Array</a> levels, ordered finest-first.  <a href="structhmap_1_1ArrayPyramid.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ArrayControlFunction" id="r_ArrayControlFunction"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhmap_1_1ArrayControlFunction.html">ArrayControlFunction</a></td></tr>
 <tr class="memitem:XyControlFunction" id="r_XyControlFunction"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhmap_1_1XyControlFunction.html">XyControlFunction</a></td></tr>
 <tr class="memitem:PdfSampler" id="r_PdfSampler"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhmap_1_1PdfSampler.html">PdfSampler</a></td></tr>
@@ -709,6 +711,12 @@ Enumerations</h2></td></tr>
 <br />
  }</td></tr>
 <tr class="memdesc:a321149eda3417aa485a010c31267818c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Types of base morphology operators.  <a href="#a321149eda3417aa485a010c31267818c">More...</a><br /></td></tr>
+<tr class="memitem:a1cf4e1a8fcd7b68dafb904d5e8090f4e" id="r_a1cf4e1a8fcd7b68dafb904d5e8090f4e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1cf4e1a8fcd7b68dafb904d5e8090f4e">PyramidMode</a> : int { <a class="el" href="#a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610">MEAN</a>
+, <a class="el" href="#a1cf4e1a8fcd7b68dafb904d5e8090f4eaad6fddf718ad19b063e02fdd7e8e3e65">BILINEAR</a>
+, <a class="el" href="#a1cf4e1a8fcd7b68dafb904d5e8090f4eab0e18393c9d9190d969c6c48ace3d89c">BICUBIC</a>
+, <a class="el" href="#a1cf4e1a8fcd7b68dafb904d5e8090f4eaad135772d7cf93dd0ccf9d2474b34e6a">NEAREST</a>
+ }</td></tr>
+<tr class="memdesc:a1cf4e1a8fcd7b68dafb904d5e8090f4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resampling mode used when building an ArrayPyramid.  <a href="#a1cf4e1a8fcd7b68dafb904d5e8090f4e">More...</a><br /></td></tr>
 <tr class="memitem:a8e3756915e28aa80cec2190043cc8c2f" id="r_a8e3756915e28aa80cec2190043cc8c2f"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e3756915e28aa80cec2190043cc8c2f">VoronoiReturnType</a> : int { <br />
 &#160;&#160;<a class="el" href="#a8e3756915e28aa80cec2190043cc8c2fa3e5996ed4314058911435c50bc95e1c2">F1_SQUARED</a>
 , <a class="el" href="#a8e3756915e28aa80cec2190043cc8c2faaf0f73f1150aae0a8affdab8b5f38eca">F2_SQUARED</a>
@@ -2055,6 +2063,20 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <tr class="memdesc:a11ddd5ab1aa625db9419d9b65c0eaa64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the skeleton of a binary image using the Zhang-Suen skeletonization algorithm.  <br /></td></tr>
 <tr class="memitem:ab6f48535bafc0d06eef3abfd73a9cbe9" id="r_ab6f48535bafc0d06eef3abfd73a9cbe9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6f48535bafc0d06eef3abfd73a9cbe9">morphological_operators</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, int ir, <a class="el" href="#a321149eda3417aa485a010c31267818c">hmap::MorphologyOperation</a> operation, <a class="el" href="#a2ff2761f87976a24c39df7b6509576f1">MinMaxKernel</a> kernel_type=<a class="el" href="#a2ff2761f87976a24c39df7b6509576f1a290d4b81f4e2b47d86fd1b0170e9aab7">MinMaxKernel::DISK</a>)</td></tr>
 <tr class="memdesc:ab6f48535bafc0d06eef3abfd73a9cbe9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a morphological operation to the input array using a square kernel.  <br /></td></tr>
+<tr class="memitem:a80a6314a13f9ac37c2394d48f98a58cf" id="r_a80a6314a13f9ac37c2394d48f98a58cf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80a6314a13f9ac37c2394d48f98a58cf">downsample_mean_2x2</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array)</td></tr>
+<tr class="memdesc:a80a6314a13f9ac37c2394d48f98a58cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Downsample an array by a factor of 2 using a mass-conserving box average.  <br /></td></tr>
+<tr class="memitem:aef58ddf7eab4bce3635131475b097387" id="r_aef58ddf7eab4bce3635131475b097387"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classhmap_1_1Array.html">Array</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef58ddf7eab4bce3635131475b097387">downsample_optional</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_src, glm::ivec2 shape, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;storage)</td></tr>
+<tr class="memdesc:aef58ddf7eab4bce3635131475b097387"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resample an optional source array to <span class="tt">shape</span> if non-null and not already matching <span class="tt">shape</span>.  <br /></td></tr>
+<tr class="memitem:aa4aecc11aaf6da01a8935f969d326891" id="r_aa4aecc11aaf6da01a8935f969d326891"><td class="memItemLeft" align="right" valign="top">std::vector&lt; glm::ivec2 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4aecc11aaf6da01a8935f969d326891">halving_shapes</a> (glm::ivec2 base_shape, int coarsest_dim, int min_side=16)</td></tr>
+<tr class="memdesc:aa4aecc11aaf6da01a8935f969d326891"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate a finest-first sequence of halving shapes stopping when the largest dimension fits in <span class="tt">coarsest_dim</span> or the smallest drops below <span class="tt">min_side</span>.  <br /></td></tr>
+<tr class="memitem:a593b479086adff7784732469449ce6c0" id="r_a593b479086adff7784732469449ce6c0"><td class="memItemLeft" align="right" valign="top">std::vector&lt; glm::ivec2 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a593b479086adff7784732469449ce6c0">halving_shapes_n</a> (glm::ivec2 base_shape, int n_levels, int min_side=2, bool coarsest_first=false)</td></tr>
+<tr class="memdesc:a593b479086adff7784732469449ce6c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate a sequence of <span class="tt">n_levels</span> halving shapes, clamped to <span class="tt">min_side</span>.  <br /></td></tr>
+<tr class="memitem:a39c98a560e51e7353b24bc27b720c383" id="r_a39c98a560e51e7353b24bc27b720c383"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39c98a560e51e7353b24bc27b720c383">upsample_bilinear_centered</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;coarse, glm::ivec2 fine_shape, bool has_border_ring=false)</td></tr>
+<tr class="memdesc:a39c98a560e51e7353b24bc27b720c383"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell-centered bilinear upsampling from <span class="tt">coarse</span> to <span class="tt">fine_shape</span>.  <br /></td></tr>
+<tr class="memitem:a43cd3443f8b9c036a35c99ea555f89c4" id="r_a43cd3443f8b9c036a35c99ea555f89c4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43cd3443f8b9c036a35c99ea555f89c4">upsample_delta_warp</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;before, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;after, glm::ivec2 target_shape, float <a class="el" href="#a19148ad2a95f7ad5b05161e9a0f0f732">warp</a>, std::uint32_t seed, bool clamp_positive=true)</td></tr>
+<tr class="memdesc:a43cd3443f8b9c036a35c99ea555f89c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute a coarse-level change <span class="tt">before - after</span> and upsample it to <span class="tt">target_shape</span> with optional bicubic domain warping.  <br /></td></tr>
+<tr class="memitem:ab740e24430f68ff88d13c88a418a6e2a" id="r_ab740e24430f68ff88d13c88a418a6e2a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab740e24430f68ff88d13c88a418a6e2a">upsample_to_shapes</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, const std::vector&lt; glm::ivec2 &gt; &amp;shapes, int from, int to)</td></tr>
+<tr class="memdesc:ab740e24430f68ff88d13c88a418a6e2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Step-by-step bilinear upsampling of <span class="tt">array</span> from level <span class="tt">from</span> to level <span class="tt">to</span> along <span class="tt">shapes</span> (finest-first).  <br /></td></tr>
 <tr class="memitem:a8eb3b37f9c2d4832fa1e0645bc69ac22" id="r_a8eb3b37f9c2d4832fa1e0645bc69ac22"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8eb3b37f9c2d4832fa1e0645bc69ac22">init_openmp</a> (int num_threads=-1)</td></tr>
 <tr class="memitem:afaefd4e8848d0155162b24a1a67f9479" id="r_afaefd4e8848d0155162b24a1a67f9479"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afaefd4e8848d0155162b24a1a67f9479">log_openmp_info</a> ()</td></tr>
 <tr class="memitem:ae51dda5e070b01ad1a85b44d986f5003" id="r_ae51dda5e070b01ad1a85b44d986f5003"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae51dda5e070b01ad1a85b44d986f5003">add_kernel</a> (<a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;kernel, int i, int j)</td></tr>
@@ -2589,22 +2611,16 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <tr class="memitem:aa2c4a82ac72b15cac34f868be9743471" id="r_aa2c4a82ac72b15cac34f868be9743471"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2c4a82ac72b15cac34f868be9743471">compute_gradient_norm</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, float x_coeff[3], float y_coeff[3], float normalize_factor, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_dx=nullptr, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_dy=nullptr)</td></tr>
 <tr class="memitem:adf49f57057904aa72f86e2331ca93cfa" id="r_adf49f57057904aa72f86e2331ca93cfa"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf49f57057904aa72f86e2331ca93cfa">snowpack_cohesion_depth</a> (const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;p)</td></tr>
 <tr class="memdesc:adf49f57057904aa72f86e2331ca93cfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Depth scale of the cohesion: a slope <span class="tt">x</span> times the repose slope holds <span class="tt">c0 / (x - 1)^2</span> of snow.  <br /></td></tr>
-<tr class="memitem:afa334b1536273837d615eee472bec2ce" id="r_afa334b1536273837d615eee472bec2ce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa334b1536273837d615eee472bec2ce">snowpack_noise</a> (const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;pyramid, int level, float kw, int octaves, uint32_t seed)</td></tr>
-<tr class="memdesc:afa334b1536273837d615eee472bec2ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smooth irregularity: fractal Perlin noise with <span class="tt">kw</span> waves across the domain width, roughly in [-1, 1] (standard deviation about 0.3), computed on the level <span class="tt">level</span> of a pyramid and interpolated to its finest level.  <br /></td></tr>
-<tr class="memitem:a501c683a2d2aea075ceabf46aaa51b35" id="r_a501c683a2d2aea075ceabf46aaa51b35"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a501c683a2d2aea075ceabf46aaa51b35">snowpack_pyramid</a> (<a class="el" href="classhmap_1_1Array.html">Array</a> array, int n_levels)</td></tr>
-<tr class="memdesc:a501c683a2d2aea075ceabf46aaa51b35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolution pyramid of <span class="tt">n_levels</span> levels: <span class="tt">array</span>, then every level the mean of the previous one over cells twice as large (<a class="el" href="classhmap_1_1Array.html#a85edd01eae7a96496ed0bd88b14afba6" title="Return a resampled array of shape new_shape, every cell taking the mean of the array over the area it...">Array::resample_to_shape_mean</a>), which keeps the volume of snow.  <br /></td></tr>
-<tr class="memitem:aeba698b2a8c7a311fb0d5246065b35a6" id="r_aeba698b2a8c7a311fb0d5246065b35a6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeba698b2a8c7a311fb0d5246065b35a6">snowpack_level_fitting</a> (const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;pyramid, int dim)</td></tr>
-<tr class="memdesc:aeba698b2a8c7a311fb0d5246065b35a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the first level of a pyramid whose largest dimension fits in <span class="tt">dim</span>.  <br /></td></tr>
-<tr class="memitem:a822a8ae0878dba3843a30e3466ee7025" id="r_a822a8ae0878dba3843a30e3466ee7025"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a822a8ae0878dba3843a30e3466ee7025">snowpack_upsample</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;pyramid, int from, int to)</td></tr>
-<tr class="memdesc:a822a8ae0878dba3843a30e3466ee7025"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bilinear interpolation of an array given on the level <span class="tt">from</span> of a pyramid up to the finer level <span class="tt">to</span>, one level at a time: one interpolation over several levels would show the coarse cells.  <br /></td></tr>
+<tr class="memitem:ae95b23f21ed5c31aa87e1d1a11558355" id="r_ae95b23f21ed5c31aa87e1d1a11558355"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae95b23f21ed5c31aa87e1d1a11558355">snowpack_noise</a> (const <a class="el" href="structhmap_1_1ArrayPyramid.html">ArrayPyramid</a> &amp;pyramid, int level, float kw, int octaves, uint32_t seed)</td></tr>
+<tr class="memdesc:ae95b23f21ed5c31aa87e1d1a11558355"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smooth irregularity: fractal Perlin noise with <span class="tt">kw</span> waves across the domain width, roughly in [-1, 1] (standard deviation about 0.3), computed on the level <span class="tt">level</span> of a pyramid and interpolated to its finest level.  <br /></td></tr>
 <tr class="memitem:abb410f745441118ad2329e1732b0dca6" id="r_abb410f745441118ad2329e1732b0dca6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb410f745441118ad2329e1732b0dca6">snowpack_upsample_state</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z_coarse, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;snowfall_coarse, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z_fine, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;snowfall_fine, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;s_coarse, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;r_coarse, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;s_fine, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;r_fine, float mu0, float c0, const <a class="el" href="structhmap_1_1UvRect.html">UvRect</a> &amp;uv_rect=<a class="el" href="structhmap_1_1UvRect.html#a031dbc2efbe88f08444b62fd0d841a28">UvRect::unit</a>())</td></tr>
 <tr class="memdesc:abb410f745441118ad2329e1732b0dca6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snow depth and flowing snow of a level from the solution of the coarser one, the snow input being put back where the fine terrain can hold it without making or losing snow.  <br /></td></tr>
-<tr class="memitem:aa326b8d4d531a765995e7737a0c829cb" id="r_aa326b8d4d531a765995e7737a0c829cb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa326b8d4d531a765995e7737a0c829cb">snowpack_melt_fields</a> (const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;z_pyramid, int l_meso, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;surface, float mu0, const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;p, bool has_melting_map, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;lit, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z_smooth, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;line_noise)</td></tr>
-<tr class="memdesc:aa326b8d4d531a765995e7737a0c829cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smooth fields of the melt model, solved over the whole domain. The ones the parameters do not need are left empty.  <br /></td></tr>
+<tr class="memitem:a4c145b770733935fbb0ac0586663c5e9" id="r_a4c145b770733935fbb0ac0586663c5e9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c145b770733935fbb0ac0586663c5e9">snowpack_melt_fields</a> (const <a class="el" href="structhmap_1_1ArrayPyramid.html">ArrayPyramid</a> &amp;z_pyramid, int l_meso, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;surface, float mu0, const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;p, bool has_melting_map, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;lit, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z_smooth, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;line_noise)</td></tr>
+<tr class="memdesc:a4c145b770733935fbb0ac0586663c5e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smooth fields of the melt model, solved over the whole domain. The ones the parameters do not need are left empty.  <br /></td></tr>
 <tr class="memitem:a5e048d50968f0f0ce53d4a34d2dcb1ad" id="r_a5e048d50968f0f0ce53d4a34d2dcb1ad"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e048d50968f0f0ce53d4a34d2dcb1ad">snowpack_melt</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;surface, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;lit, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z_smooth, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;line_noise, float mu0, glm::vec2 zrange, const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;p, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_melting_map, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;snow, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_coverage, <a class="el" href="classhmap_1_1Array.html">Array</a> *p_melt, const <a class="el" href="structhmap_1_1UvRect.html">UvRect</a> &amp;uv_rect=<a class="el" href="structhmap_1_1UvRect.html#a031dbc2efbe88f08444b62fd0d841a28">UvRect::unit</a>())</td></tr>
 <tr class="memdesc:a5e048d50968f0f0ce53d4a34d2dcb1ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Melt the snowpack and compute its ground cover.  <br /></td></tr>
-<tr class="memitem:a102ad42c9182257796b8f77721ad3abe" id="r_a102ad42c9182257796b8f77721ad3abe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a102ad42c9182257796b8f77721ad3abe">snowpack_relax</a> (const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;z_pyramid, const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;snowfall_pyramid, float mu0, const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;p, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;snow, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;surface, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;flowing, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_start=nullptr, const <a class="el" href="structhmap_1_1UvRect.html">UvRect</a> &amp;uv_rect=<a class="el" href="structhmap_1_1UvRect.html#a031dbc2efbe88f08444b62fd0d841a28">UvRect::unit</a>())</td></tr>
-<tr class="memdesc:a102ad42c9182257796b8f77721ad3abe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solve gravity and settling on every level, from the coarsest one.  <br /></td></tr>
+<tr class="memitem:a4927c17d25480abeb581f13f100560f6" id="r_a4927c17d25480abeb581f13f100560f6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4927c17d25480abeb581f13f100560f6">snowpack_relax</a> (const <a class="el" href="structhmap_1_1ArrayPyramid.html">ArrayPyramid</a> &amp;z_pyramid, const <a class="el" href="structhmap_1_1ArrayPyramid.html">ArrayPyramid</a> &amp;snowfall_pyramid, float mu0, const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;p, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;snow, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;surface, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;flowing, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_start=nullptr, const <a class="el" href="structhmap_1_1UvRect.html">UvRect</a> &amp;uv_rect=<a class="el" href="structhmap_1_1UvRect.html#a031dbc2efbe88f08444b62fd0d841a28">UvRect::unit</a>())</td></tr>
+<tr class="memdesc:a4927c17d25480abeb581f13f100560f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solve gravity and settling on every level, from the coarsest one.  <br /></td></tr>
 <tr class="memitem:a176ab6c15340ba3c7344e662438ab683" id="r_a176ab6c15340ba3c7344e662438ab683"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a176ab6c15340ba3c7344e662438ab683">snowpack_runout</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;surface, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;flowing, float mu0, const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;p)</td></tr>
 <tr class="memdesc:a176ab6c15340ba3c7344e662438ab683"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deposit left by the snow still flowing at the end of the relaxation, solved over the whole domain on a grid of about <span class="tt"><a class="el" href="#ad5c516a1f732c3bda7ce7e88373b5700">snowpack_runout_dim</a></span> cells.  <br /></td></tr>
 <tr class="memitem:ad3c3ea25ae6fb05bd6f3caa2db26e009" id="r_ad3c3ea25ae6fb05bd6f3caa2db26e009"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3c3ea25ae6fb05bd6f3caa2db26e009">snowpack_domain_width</a> (const glm::ivec2 &amp;shape, const <a class="el" href="structhmap_1_1UvRect.html">UvRect</a> &amp;uv_rect)</td></tr>
@@ -3785,6 +3801,40 @@ Variables</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a321149eda3417aa485a010c31267818cae6ea35f492be86e8686ddcf0440aebba" name="a321149eda3417aa485a010c31267818cae6ea35f492be86e8686ddcf0440aebba"></a>MO_CLOSING_BY_RECONSTRUCTION&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a321149eda3417aa485a010c31267818caa6a0098d7d9f4eaae196f3f721464806" name="a321149eda3417aa485a010c31267818caa6a0098d7d9f4eaae196f3f721464806"></a>MO_OPENING_BY_RECONSTRUCTION&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a1cf4e1a8fcd7b68dafb904d5e8090f4e" name="a1cf4e1a8fcd7b68dafb904d5e8090f4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1cf4e1a8fcd7b68dafb904d5e8090f4e">&#9670;&#160;</a></span>PyramidMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a1cf4e1a8fcd7b68dafb904d5e8090f4e">hmap::PyramidMode</a> : int</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Resampling mode used when building an <a class="el" href="structhmap_1_1ArrayPyramid.html">ArrayPyramid</a>. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610" name="a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610"></a>MEAN&#160;</td><td class="fielddoc"><p>Progressive area-weighted box average (mass-conserving). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a1cf4e1a8fcd7b68dafb904d5e8090f4eaad6fddf718ad19b063e02fdd7e8e3e65" name="a1cf4e1a8fcd7b68dafb904d5e8090f4eaad6fddf718ad19b063e02fdd7e8e3e65"></a>BILINEAR&#160;</td><td class="fielddoc"><p>Bilinear resampling. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a1cf4e1a8fcd7b68dafb904d5e8090f4eab0e18393c9d9190d969c6c48ace3d89c" name="a1cf4e1a8fcd7b68dafb904d5e8090f4eab0e18393c9d9190d969c6c48ace3d89c"></a>BICUBIC&#160;</td><td class="fielddoc"><p>Bicubic resampling. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a1cf4e1a8fcd7b68dafb904d5e8090f4eaad135772d7cf93dd0ccf9d2474b34e6a" name="a1cf4e1a8fcd7b68dafb904d5e8090f4eaad135772d7cf93dd0ccf9d2474b34e6a"></a>NEAREST&#160;</td><td class="fielddoc"><p>Nearest-neighbor resampling. </p>
+</td></tr>
 </table>
 
 </div>
@@ -13477,9 +13527,9 @@ additional_depth)</span>.</li>
 <div class="line"> </div>
 <div class="line">  erosion_map.to_png(<span class="stringliteral">&quot;ex_hydraulic_stream1.png&quot;</span>, <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369afd0b9cd53cbae62c25ef686ba527d143">hmap::Cmap::INFERNO</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_1_1gpu_html_a4d3af5c9b4e93ddbf5bcc37ea41c6df4"><div class="ttname"><a href="namespacehmap_1_1gpu.html#a4d3af5c9b4e93ddbf5bcc37ea41c6df4">hmap::gpu::hydraulic_stream_log_multiscale</a></div><div class="ttdeci">void hydraulic_stream_log_multiscale(Array &amp;z, float c_erosion, float talus_ref, int levels=3, int deposition_ir=32, float deposition_scale_ratio=1.f, float gradient_power=0.8f, float gradient_scaling_ratio=1.f, int gradient_prefilter_ir=16, float saturation_ratio=1.f, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, Array *p_flow_map=nullptr, float mix=1.f, float warp=0.35f, std::uint32_t seed=1)</div><div class="ttdoc">See hmap::hydraulic_stream_log_multiscale.</div><div class="ttdef"><b>Definition</b> hydraulic_stream_gpu.cpp:190</div></div>
-<div class="ttc" id="anamespacehmap_1_1gpu_html_ac453b718c9bf142a8b4966c505ddde13"><div class="ttname"><a href="namespacehmap_1_1gpu.html#ac453b718c9bf142a8b4966c505ddde13">hmap::gpu::hydraulic_stream_log</a></div><div class="ttdeci">void hydraulic_stream_log(Array &amp;z, float c_erosion, float talus_ref, int deposition_ir=32, float deposition_scale_ratio=1.f, float gradient_power=0.8f, float gradient_scaling_ratio=1.f, int gradient_prefilter_ir=16, float saturation_ratio=1.f, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, Array *p_flow_map=nullptr)</div><div class="ttdoc">See hmap::hydraulic_stream_log.</div><div class="ttdef"><b>Definition</b> hydraulic_stream_gpu.cpp:25</div></div>
-<div class="ttc" id="anamespacehmap_html_a8a85dd8e3a7211f2c2440038d6a10ce8"><div class="ttname"><a href="#a8a85dd8e3a7211f2c2440038d6a10ce8">hmap::hydraulic_stream</a></div><div class="ttdeci">void hydraulic_stream(Array &amp;z, float c_erosion, float talus_ref, const Array *p_bedrock=nullptr, const Array *p_moisture_map=nullptr, Array *p_erosion_map=nullptr, int ir=1, float clipping_ratio=10.f)</div><div class="ttdoc">Apply hydraulic erosion based on a flow accumulation map.</div><div class="ttdef"><b>Definition</b> hydraulic_stream.cpp:26</div></div>
+<div class="ttc" id="anamespacehmap_1_1gpu_html_a4d3af5c9b4e93ddbf5bcc37ea41c6df4"><div class="ttname"><a href="namespacehmap_1_1gpu.html#a4d3af5c9b4e93ddbf5bcc37ea41c6df4">hmap::gpu::hydraulic_stream_log_multiscale</a></div><div class="ttdeci">void hydraulic_stream_log_multiscale(Array &amp;z, float c_erosion, float talus_ref, int levels=3, int deposition_ir=32, float deposition_scale_ratio=1.f, float gradient_power=0.8f, float gradient_scaling_ratio=1.f, int gradient_prefilter_ir=16, float saturation_ratio=1.f, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, Array *p_flow_map=nullptr, float mix=1.f, float warp=0.35f, std::uint32_t seed=1)</div><div class="ttdoc">See hmap::hydraulic_stream_log_multiscale.</div><div class="ttdef"><b>Definition</b> hydraulic_stream_gpu.cpp:191</div></div>
+<div class="ttc" id="anamespacehmap_1_1gpu_html_ac453b718c9bf142a8b4966c505ddde13"><div class="ttname"><a href="namespacehmap_1_1gpu.html#ac453b718c9bf142a8b4966c505ddde13">hmap::gpu::hydraulic_stream_log</a></div><div class="ttdeci">void hydraulic_stream_log(Array &amp;z, float c_erosion, float talus_ref, int deposition_ir=32, float deposition_scale_ratio=1.f, float gradient_power=0.8f, float gradient_scaling_ratio=1.f, int gradient_prefilter_ir=16, float saturation_ratio=1.f, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, Array *p_flow_map=nullptr)</div><div class="ttdoc">See hmap::hydraulic_stream_log.</div><div class="ttdef"><b>Definition</b> hydraulic_stream_gpu.cpp:26</div></div>
+<div class="ttc" id="anamespacehmap_html_a8a85dd8e3a7211f2c2440038d6a10ce8"><div class="ttname"><a href="#a8a85dd8e3a7211f2c2440038d6a10ce8">hmap::hydraulic_stream</a></div><div class="ttdeci">void hydraulic_stream(Array &amp;z, float c_erosion, float talus_ref, const Array *p_bedrock=nullptr, const Array *p_moisture_map=nullptr, Array *p_erosion_map=nullptr, int ir=1, float clipping_ratio=10.f)</div><div class="ttdoc">Apply hydraulic erosion based on a flow accumulation map.</div><div class="ttdef"><b>Definition</b> hydraulic_stream.cpp:27</div></div>
 <div class="ttc" id="anamespacehmap_html_aa7ab501bae56bac2236a74ade5cd34a4"><div class="ttname"><a href="#aa7ab501bae56bac2236a74ade5cd34a4">hmap::local_min</a></div><div class="ttdeci">Array local_min(const Array &amp;array, int ir)</div><div class="ttdoc">Return the local minima based on a maximum filter with a square kernel.</div><div class="ttdef"><b>Definition</b> local_metrics.cpp:134</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_hydraulic_stream0.png" alt=""/>
@@ -14782,8 +14832,8 @@ additional_depth)</span>.</li>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9">hmap::Cmap::TERRAIN</a>,</div>
 <div class="line">                          <span class="keyword">true</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_1_1gpu_html_a4f810f2fc8d07817fd3dd6e13df3fac2"><div class="ttname"><a href="namespacehmap_1_1gpu.html#a4f810f2fc8d07817fd3dd6e13df3fac2">hmap::gpu::hydraulic_particle_multiscale</a></div><div class="ttdeci">void hydraulic_particle_multiscale(Array &amp;z, std::uint32_t seed, const std::vector&lt; int &gt; &amp;steps_per_level={4, 2, 1}, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float particles_ratio=0.5f, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, float mix=1.f, float warp=0.35f)</div><div class="ttdoc">Multiscale particle-based hydraulic erosion cascade.</div><div class="ttdef"><b>Definition</b> hydraulic_particle.cpp:170</div></div>
-<div class="ttc" id="anamespacehmap_1_1gpu_html_a76acb93bf5aed29444816b7a03202f94"><div class="ttname"><a href="namespacehmap_1_1gpu.html#a76acb93bf5aed29444816b7a03202f94">hmap::gpu::hydraulic_particle</a></div><div class="ttdeci">void hydraulic_particle(Array &amp;z, int nparticles, std::uint32_t seed, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, int iterations=1)</div><div class="ttdoc">Simulates hydraulic erosion on a heightmap using particle-based flow.</div><div class="ttdef"><b>Definition</b> hydraulic_particle.cpp:23</div></div>
+<div class="ttc" id="anamespacehmap_1_1gpu_html_a4f810f2fc8d07817fd3dd6e13df3fac2"><div class="ttname"><a href="namespacehmap_1_1gpu.html#a4f810f2fc8d07817fd3dd6e13df3fac2">hmap::gpu::hydraulic_particle_multiscale</a></div><div class="ttdeci">void hydraulic_particle_multiscale(Array &amp;z, std::uint32_t seed, const std::vector&lt; int &gt; &amp;steps_per_level={4, 2, 1}, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float particles_ratio=0.5f, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, float mix=1.f, float warp=0.35f)</div><div class="ttdoc">Multiscale particle-based hydraulic erosion cascade.</div><div class="ttdef"><b>Definition</b> hydraulic_particle.cpp:171</div></div>
+<div class="ttc" id="anamespacehmap_1_1gpu_html_a76acb93bf5aed29444816b7a03202f94"><div class="ttname"><a href="namespacehmap_1_1gpu.html#a76acb93bf5aed29444816b7a03202f94">hmap::gpu::hydraulic_particle</a></div><div class="ttdeci">void hydraulic_particle(Array &amp;z, int nparticles, std::uint32_t seed, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, int iterations=1)</div><div class="ttdoc">Simulates hydraulic erosion on a heightmap using particle-based flow.</div><div class="ttdef"><b>Definition</b> hydraulic_particle.cpp:24</div></div>
 <div class="ttc" id="anamespacehmap_html_a55542a66f890ef9ecf5f82af2c23a0cfa71a3d57896b6c2d066433962e74e8961"><div class="ttname"><a href="#a55542a66f890ef9ecf5f82af2c23a0cfa71a3d57896b6c2d066433962e74e8961">hmap::PRIM_CONE_SMOOTH</a></div><div class="ttdeci">@ PRIM_CONE_SMOOTH</div><div class="ttdef"><b>Definition</b> functions.hpp:27</div></div>
 <div class="ttc" id="anamespacehmap_html_ae80026143790cc7a8f0dd1f4c7bc8e24"><div class="ttname"><a href="#ae80026143790cc7a8f0dd1f4c7bc8e24">hmap::generate_bedrock</a></div><div class="ttdeci">Array generate_bedrock(const Array &amp;z, float elevation_strength, float slope_strength, float slope_limit, float zmin=0.f, float zmax=-1.f)</div><div class="ttdoc">Generates a modified bedrock heightmap from an input elevation array.</div><div class="ttdef"><b>Definition</b> generate_bedrock.cpp:12</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
@@ -14928,7 +14978,7 @@ additional_depth)</span>.</li>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a7b0c1711fe9d99ae8bb573e099ddd5c8"><div class="ttname"><a href="#a7b0c1711fe9d99ae8bb573e099ddd5c8">hmap::hydraulic_mise</a></div><div class="ttdeci">void hydraulic_mise(Array &amp;z, const MiseParams &amp;params=MiseParams(), const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_outlet=nullptr, Array *p_sediment=nullptr, Array *p_flow=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr)</div><div class="ttdoc">Simulates multiscale implicit stream-power hydraulic erosion (MISE).</div><div class="ttdef"><b>Definition</b> hydraulic_mise.cpp:455</div></div>
+<div class="ttc" id="anamespacehmap_html_a7b0c1711fe9d99ae8bb573e099ddd5c8"><div class="ttname"><a href="#a7b0c1711fe9d99ae8bb573e099ddd5c8">hmap::hydraulic_mise</a></div><div class="ttdeci">void hydraulic_mise(Array &amp;z, const MiseParams &amp;params=MiseParams(), const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_outlet=nullptr, Array *p_sediment=nullptr, Array *p_flow=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr)</div><div class="ttdoc">Simulates multiscale implicit stream-power hydraulic erosion (MISE).</div><div class="ttdef"><b>Definition</b> hydraulic_mise.cpp:456</div></div>
 <div class="ttc" id="astructhmap_1_1MiseParams_html"><div class="ttname"><a href="structhmap_1_1MiseParams.html">hmap::MiseParams</a></div><div class="ttdoc">Parameters for the MISE (Multiscale Implicit Stream-power Erosion) solver.</div><div class="ttdef"><b>Definition</b> erosion_parameters.hpp:19</div></div>
 <div class="ttc" id="astructhmap_1_1MiseParams_html_a022506912199ad2fe033d6277097ba95"><div class="ttname"><a href="structhmap_1_1MiseParams.html#a022506912199ad2fe033d6277097ba95">hmap::MiseParams::strength</a></div><div class="ttdeci">float strength</div><div class="ttdef"><b>Definition</b> erosion_parameters.hpp:22</div></div>
 <div class="ttc" id="astructhmap_1_1MiseParams_html_a356f5adb117f44de2077df80a0b7aef7"><div class="ttname"><a href="structhmap_1_1MiseParams.html#a356f5adb117f44de2077df80a0b7aef7">hmap::MiseParams::area_exp</a></div><div class="ttdeci">float area_exp</div><div class="ttdef"><b>Definition</b> erosion_parameters.hpp:23</div></div>
@@ -32764,7 +32814,7 @@ Transport for Terrain Erosion Simulation" (N. McDonald, G. Cordonnier), <a href=
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_ae4d7cc3cb0193ba9c9964c21daf4b016"><div class="ttname"><a href="#ae4d7cc3cb0193ba9c9964c21daf4b016">hmap::snowpack</a></div><div class="ttdeci">Array snowpack(const Array &amp;z, const SnowpackParams &amp;params={}, const Array *p_depth_map=nullptr, const Array *p_melting_map=nullptr, Array *p_coverage=nullptr, Array *p_wind=nullptr, Array *p_avalanche=nullptr, Array *p_melt=nullptr, float *p_repose_slope=nullptr)</div><div class="ttdoc">Compute the snowpack resting on a terrain.</div><div class="ttdef"><b>Definition</b> snowpack.cpp:385</div></div>
+<div class="ttc" id="anamespacehmap_html_ae4d7cc3cb0193ba9c9964c21daf4b016"><div class="ttname"><a href="#ae4d7cc3cb0193ba9c9964c21daf4b016">hmap::snowpack</a></div><div class="ttdeci">Array snowpack(const Array &amp;z, const SnowpackParams &amp;params={}, const Array *p_depth_map=nullptr, const Array *p_melting_map=nullptr, Array *p_coverage=nullptr, Array *p_wind=nullptr, Array *p_avalanche=nullptr, Array *p_melt=nullptr, float *p_repose_slope=nullptr)</div><div class="ttdoc">Compute the snowpack resting on a terrain.</div><div class="ttdef"><b>Definition</b> snowpack.cpp:368</div></div>
 <div class="ttc" id="astructhmap_1_1SnowpackParams_html"><div class="ttname"><a href="structhmap_1_1SnowpackParams.html">hmap::SnowpackParams</a></div><div class="ttdoc">Parameters for the multiresolution snowpack solver.</div><div class="ttdef"><b>Definition</b> snowpack_parameters.hpp:25</div></div>
 <div class="ttc" id="astructhmap_1_1SnowpackParams_html_a41836d042c746197a72dd97958c640ab"><div class="ttname"><a href="structhmap_1_1SnowpackParams.html#a41836d042c746197a72dd97958c640ab">hmap::SnowpackParams::wind_strength</a></div><div class="ttdeci">float wind_strength</div><div class="ttdef"><b>Definition</b> snowpack_parameters.hpp:56</div></div>
 <div class="ttc" id="astructhmap_1_1SnowpackParams_html_a4f8ebecd70551d8bfc4c68187bd10645"><div class="ttname"><a href="structhmap_1_1SnowpackParams.html#a4f8ebecd70551d8bfc4c68187bd10645">hmap::SnowpackParams::melt_strength</a></div><div class="ttdeci">float melt_strength</div><div class="ttdef"><b>Definition</b> snowpack_parameters.hpp:62</div></div>
@@ -42421,6 +42471,228 @@ f_1 f_2}}{1 + \alpha} \]
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a> Resulting array after applying the operation. </dd></dl>
+
+</div>
+</div>
+<a id="a80a6314a13f9ac37c2394d48f98a58cf" name="a80a6314a13f9ac37c2394d48f98a58cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80a6314a13f9ac37c2394d48f98a58cf">&#9670;&#160;</a></span>downsample_mean_2x2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::downsample_mean_2x2 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>array</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Downsample an array by a factor of 2 using a mass-conserving box average. </p>
+<p>Uses a fast 2x2 block average when both dimensions are even, and falls back to <a class="el" href="classhmap_1_1Array.html#a85edd01eae7a96496ed0bd88b14afba6">Array::resample_to_shape_mean</a> on odd dimensions to preserve the global mean across the domain. </p>
+
+</div>
+</div>
+<a id="aef58ddf7eab4bce3635131475b097387" name="aef58ddf7eab4bce3635131475b097387"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef58ddf7eab4bce3635131475b097387">&#9670;&#160;</a></span>downsample_optional()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classhmap_1_1Array.html">Array</a> * hmap::downsample_optional </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_src</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::ivec2</td>          <td class="paramname"><span class="paramname"><em>shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>storage</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resample an optional source array to <span class="tt">shape</span> if non-null and not already matching <span class="tt">shape</span>. </p>
+<p>Returns <span class="tt">nullptr</span> when <span class="tt">p_src</span> is null, <span class="tt">p_src</span> directly when its shape already matches <span class="tt">shape</span>, or <span class="tt">&amp;storage</span> after resampling into <span class="tt">storage</span>. </p>
+
+</div>
+</div>
+<a id="aa4aecc11aaf6da01a8935f969d326891" name="aa4aecc11aaf6da01a8935f969d326891"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4aecc11aaf6da01a8935f969d326891">&#9670;&#160;</a></span>halving_shapes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; glm::ivec2 &gt; hmap::halving_shapes </td>
+          <td>(</td>
+          <td class="paramtype">glm::ivec2</td>          <td class="paramname"><span class="paramname"><em>base_shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>coarsest_dim</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>min_side</em></span><span class="paramdefsep"> = </span><span class="paramdefval">16</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Generate a finest-first sequence of halving shapes stopping when the largest dimension fits in <span class="tt">coarsest_dim</span> or the smallest drops below <span class="tt">min_side</span>. </p>
+
+</div>
+</div>
+<a id="a593b479086adff7784732469449ce6c0" name="a593b479086adff7784732469449ce6c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a593b479086adff7784732469449ce6c0">&#9670;&#160;</a></span>halving_shapes_n()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; glm::ivec2 &gt; hmap::halving_shapes_n </td>
+          <td>(</td>
+          <td class="paramtype">glm::ivec2</td>          <td class="paramname"><span class="paramname"><em>base_shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n_levels</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>min_side</em></span><span class="paramdefsep"> = </span><span class="paramdefval">2</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>coarsest_first</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Generate a sequence of <span class="tt">n_levels</span> halving shapes, clamped to <span class="tt">min_side</span>. </p>
+
+</div>
+</div>
+<a id="a39c98a560e51e7353b24bc27b720c383" name="a39c98a560e51e7353b24bc27b720c383"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39c98a560e51e7353b24bc27b720c383">&#9670;&#160;</a></span>upsample_bilinear_centered()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::upsample_bilinear_centered </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>coarse</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::ivec2</td>          <td class="paramname"><span class="paramname"><em>fine_shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>has_border_ring</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cell-centered bilinear upsampling from <span class="tt">coarse</span> to <span class="tt">fine_shape</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">coarse</td><td>Coarse source array. </td></tr>
+    <tr><td class="paramname">fine_shape</td><td>Target fine shape. </td></tr>
+    <tr><td class="paramname">has_border_ring</td><td>If true, strips a 1-cell border ring from <span class="tt">coarse</span> before upsampling. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a43cd3443f8b9c036a35c99ea555f89c4" name="a43cd3443f8b9c036a35c99ea555f89c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43cd3443f8b9c036a35c99ea555f89c4">&#9670;&#160;</a></span>upsample_delta_warp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::upsample_delta_warp </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>before</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>after</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::ivec2</td>          <td class="paramname"><span class="paramname"><em>target_shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>warp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t</td>          <td class="paramname"><span class="paramname"><em>seed</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>clamp_positive</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compute a coarse-level change <span class="tt">before - after</span> and upsample it to <span class="tt">target_shape</span> with optional bicubic domain warping. </p>
+
+</div>
+</div>
+<a id="ab740e24430f68ff88d13c88a418a6e2a" name="ab740e24430f68ff88d13c88a418a6e2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab740e24430f68ff88d13c88a418a6e2a">&#9670;&#160;</a></span>upsample_to_shapes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::upsample_to_shapes </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>array</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; glm::ivec2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>shapes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Step-by-step bilinear upsampling of <span class="tt">array</span> from level <span class="tt">from</span> to level <span class="tt">to</span> along <span class="tt">shapes</span> (finest-first). </p>
 
 </div>
 </div>
@@ -55599,7 +55871,7 @@ off" values that fall below the threshold, which can be useful for filtering out
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
 <div class="ttc" id="aclasshmap_1_1Timer_html_a5bc931885a549c561740f39cea91dd5f"><div class="ttname"><a href="classhmap_1_1Timer.html#a5bc931885a549c561740f39cea91dd5f">hmap::Timer::Dump</a></div><div class="ttdeci">static void Dump()</div><div class="ttdoc">Dumps the timing information for all recorded events to the console.</div><div class="ttdef"><b>Definition</b> timer.cpp:69</div></div>
-<div class="ttc" id="anamespacehmap_html_a7c174527ef9ac7c595ad65514dc00756"><div class="ttname"><a href="#a7c174527ef9ac7c595ad65514dc00756">hmap::find_path_multiscale</a></div><div class="ttdeci">void find_path_multiscale(const Array &amp;z, glm::ivec2 ij_start, glm::ivec2 ij_end, std::vector&lt; int &gt; &amp;i_path, std::vector&lt; int &gt; &amp;j_path, int n_levels=3, int corridor_radius=4, float corridor_decay=1.f, float elevation_ratio=0.1f, float distance_exponent=2.f, float upward_penalization=0.1f, const Array *p_mask_nogo=nullptr, bool use_astar=false, bool smooth_path=false)</div><div class="ttdoc">Finds a shortest path on a 2D grid using a fast coarse-to-fine multiscale approach.</div><div class="ttdef"><b>Definition</b> find_path_multiscale.cpp:225</div></div>
+<div class="ttc" id="anamespacehmap_html_a7c174527ef9ac7c595ad65514dc00756"><div class="ttname"><a href="#a7c174527ef9ac7c595ad65514dc00756">hmap::find_path_multiscale</a></div><div class="ttdeci">void find_path_multiscale(const Array &amp;z, glm::ivec2 ij_start, glm::ivec2 ij_end, std::vector&lt; int &gt; &amp;i_path, std::vector&lt; int &gt; &amp;j_path, int n_levels=3, int corridor_radius=4, float corridor_decay=1.f, float elevation_ratio=0.1f, float distance_exponent=2.f, float upward_penalization=0.1f, const Array *p_mask_nogo=nullptr, bool use_astar=false, bool smooth_path=false)</div><div class="ttdoc">Finds a shortest path on a 2D grid using a fast coarse-to-fine multiscale approach.</div><div class="ttdef"><b>Definition</b> find_path_multiscale.cpp:226</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_find_path_multiscale.png" alt=""/>
 </div>
@@ -61816,8 +62088,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="afa334b1536273837d615eee472bec2ce" name="afa334b1536273837d615eee472bec2ce"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afa334b1536273837d615eee472bec2ce">&#9670;&#160;</a></span>snowpack_noise()</h2>
+<a id="ae95b23f21ed5c31aa87e1d1a11558355" name="ae95b23f21ed5c31aa87e1d1a11558355"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae95b23f21ed5c31aa87e1d1a11558355">&#9670;&#160;</a></span>snowpack_noise()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -61825,7 +62097,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::snowpack_noise </td>
           <td>(</td>
-          <td class="paramtype">const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>pyramid</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1ArrayPyramid.html">ArrayPyramid</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>pyramid</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -61851,85 +62123,6 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>Smooth irregularity: fractal Perlin noise with <span class="tt">kw</span> waves across the domain width, roughly in [-1, 1] (standard deviation about 0.3), computed on the level <span class="tt">level</span> of a pyramid and interpolated to its finest level. </p>
-
-</div>
-</div>
-<a id="a501c683a2d2aea075ceabf46aaa51b35" name="a501c683a2d2aea075ceabf46aaa51b35"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a501c683a2d2aea075ceabf46aaa51b35">&#9670;&#160;</a></span>snowpack_pyramid()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; hmap::snowpack_pyramid </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classhmap_1_1Array.html">Array</a></td>          <td class="paramname"><span class="paramname"><em>array</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n_levels</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Resolution pyramid of <span class="tt">n_levels</span> levels: <span class="tt">array</span>, then every level the mean of the previous one over cells twice as large (<a class="el" href="classhmap_1_1Array.html#a85edd01eae7a96496ed0bd88b14afba6" title="Return a resampled array of shape new_shape, every cell taking the mean of the array over the area it...">Array::resample_to_shape_mean</a>), which keeps the volume of snow. </p>
-
-</div>
-</div>
-<a id="aeba698b2a8c7a311fb0d5246065b35a6" name="aeba698b2a8c7a311fb0d5246065b35a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeba698b2a8c7a311fb0d5246065b35a6">&#9670;&#160;</a></span>snowpack_level_fitting()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int hmap::snowpack_level_fitting </td>
-          <td>(</td>
-          <td class="paramtype">const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>pyramid</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>dim</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Index of the first level of a pyramid whose largest dimension fits in <span class="tt">dim</span>. </p>
-
-</div>
-</div>
-<a id="a822a8ae0878dba3843a30e3466ee7025" name="a822a8ae0878dba3843a30e3466ee7025"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a822a8ae0878dba3843a30e3466ee7025">&#9670;&#160;</a></span>snowpack_upsample()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::snowpack_upsample </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>array</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>pyramid</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Bilinear interpolation of an array given on the level <span class="tt">from</span> of a pyramid up to the finer level <span class="tt">to</span>, one level at a time: one interpolation over several levels would show the coarse cells. </p>
 
 </div>
 </div>
@@ -62017,8 +62210,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="aa326b8d4d531a765995e7737a0c829cb" name="aa326b8d4d531a765995e7737a0c829cb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa326b8d4d531a765995e7737a0c829cb">&#9670;&#160;</a></span>snowpack_melt_fields()</h2>
+<a id="a4c145b770733935fbb0ac0586663c5e9" name="a4c145b770733935fbb0ac0586663c5e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c145b770733935fbb0ac0586663c5e9">&#9670;&#160;</a></span>snowpack_melt_fields()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -62026,7 +62219,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="memname">void hmap::snowpack_melt_fields </td>
           <td>(</td>
-          <td class="paramtype">const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>z_pyramid</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1ArrayPyramid.html">ArrayPyramid</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z_pyramid</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -62168,9 +62361,9 @@ template&lt;typename T&gt; </div>
   <table class="params">
     <tr><td class="paramname">z</td><td>Terrain. </td></tr>
     <tr><td class="paramname">surface</td><td>Snow surface. </td></tr>
-    <tr><td class="paramname">lit</td><td>Lit share, from <span class="tt"><a class="el" href="#aa326b8d4d531a765995e7737a0c829cb" title="Smooth fields of the melt model, solved over the whole domain. The ones the parameters do not need ar...">snowpack_melt_fields</a></span>. </td></tr>
-    <tr><td class="paramname">z_smooth</td><td>Smooth terrain, from <span class="tt"><a class="el" href="#aa326b8d4d531a765995e7737a0c829cb" title="Smooth fields of the melt model, solved over the whole domain. The ones the parameters do not need ar...">snowpack_melt_fields</a></span>. </td></tr>
-    <tr><td class="paramname">line_noise</td><td>Snowline noise, from <span class="tt"><a class="el" href="#aa326b8d4d531a765995e7737a0c829cb" title="Smooth fields of the melt model, solved over the whole domain. The ones the parameters do not need ar...">snowpack_melt_fields</a></span>. </td></tr>
+    <tr><td class="paramname">lit</td><td>Lit share, from <span class="tt"><a class="el" href="#a4c145b770733935fbb0ac0586663c5e9" title="Smooth fields of the melt model, solved over the whole domain. The ones the parameters do not need ar...">snowpack_melt_fields</a></span>. </td></tr>
+    <tr><td class="paramname">z_smooth</td><td>Smooth terrain, from <span class="tt"><a class="el" href="#a4c145b770733935fbb0ac0586663c5e9" title="Smooth fields of the melt model, solved over the whole domain. The ones the parameters do not need ar...">snowpack_melt_fields</a></span>. </td></tr>
+    <tr><td class="paramname">line_noise</td><td>Snowline noise, from <span class="tt"><a class="el" href="#a4c145b770733935fbb0ac0586663c5e9" title="Smooth fields of the melt model, solved over the whole domain. The ones the parameters do not need ar...">snowpack_melt_fields</a></span>. </td></tr>
     <tr><td class="paramname">mu0</td><td>Repose slope. </td></tr>
     <tr><td class="paramname">zrange</td><td>Elevation range the snowline refers to. </td></tr>
     <tr><td class="paramname">p</td><td>Parameters. </td></tr>
@@ -62185,8 +62378,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="a102ad42c9182257796b8f77721ad3abe" name="a102ad42c9182257796b8f77721ad3abe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a102ad42c9182257796b8f77721ad3abe">&#9670;&#160;</a></span>snowpack_relax()</h2>
+<a id="a4927c17d25480abeb581f13f100560f6" name="a4927c17d25480abeb581f13f100560f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4927c17d25480abeb581f13f100560f6">&#9670;&#160;</a></span>snowpack_relax()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -62194,12 +62387,12 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="memname">void hmap::snowpack_relax </td>
           <td>(</td>
-          <td class="paramtype">const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>z_pyramid</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1ArrayPyramid.html">ArrayPyramid</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z_pyramid</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>snowfall_pyramid</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1ArrayPyramid.html">ArrayPyramid</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>snowfall_pyramid</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

@@ -202,6 +202,8 @@ class \mbox{\hyperlink{classhmap_1_1InterpolatorCurve}{Interpolator\+Curve}}
 \begin{DoxyCompactList}\small\item\em Class for performing curve interpolation on a set of points. \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{classhmap_1_1ChebyshevEvaluator}{Chebyshev\+Evaluator}}
 \begin{DoxyCompactList}\small\item\em Evaluates a Chebyshev polynomial series using Clenshaw recurrence. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}}
+\begin{DoxyCompactList}\small\item\em Multiresolution pyramid of \doxylink{classhmap_1_1Array}{Array} levels, ordered finest-\/first. \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{classhmap_1_1ArrayControlFunction}{Array\+Control\+Function}}
 \item 
 class \mbox{\hyperlink{classhmap_1_1XyControlFunction}{Xy\+Control\+Function}}
@@ -642,6 +644,12 @@ enum \mbox{\hyperlink{namespacehmap_a321149eda3417aa485a010c31267818c}{Morpholog
 , \mbox{\hyperlink{namespacehmap_a321149eda3417aa485a010c31267818caa6a0098d7d9f4eaae196f3f721464806}{MO\+\_\+\+OPENING\+\_\+\+BY\+\_\+\+RECONSTRUCTION}}
  \}
 \begin{DoxyCompactList}\small\item\em Types of base morphology operators. \end{DoxyCompactList}\item 
+enum class \mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4e}{Pyramid\+Mode}} \+: int \{ \mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610}{MEAN}}
+, \mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4eaad6fddf718ad19b063e02fdd7e8e3e65}{BILINEAR}}
+, \mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4eab0e18393c9d9190d969c6c48ace3d89c}{BICUBIC}}
+, \mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4eaad135772d7cf93dd0ccf9d2474b34e6a}{NEAREST}}
+ \}
+\begin{DoxyCompactList}\small\item\em Resampling mode used when building an Array\+Pyramid. \end{DoxyCompactList}\item 
 enum \mbox{\hyperlink{namespacehmap_a8e3756915e28aa80cec2190043cc8c2f}{Voronoi\+Return\+Type}} \+: int \{ \newline
 \mbox{\hyperlink{namespacehmap_a8e3756915e28aa80cec2190043cc8c2fa3e5996ed4314058911435c50bc95e1c2}{F1\+\_\+\+SQUARED}}
 , \mbox{\hyperlink{namespacehmap_a8e3756915e28aa80cec2190043cc8c2faaf0f73f1150aae0a8affdab8b5f38eca}{F2\+\_\+\+SQUARED}}
@@ -2012,6 +2020,20 @@ void \mbox{\hyperlink{namespacehmap_adff494af7c8bf4db7f3e6fddd3261793}{flood\+\_
 \begin{DoxyCompactList}\small\item\em Computes the skeleton of a binary image using the Zhang-\/\+Suen skeletonization algorithm. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_ab6f48535bafc0d06eef3abfd73a9cbe9}{morphological\+\_\+operators}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, int ir, \mbox{\hyperlink{namespacehmap_a321149eda3417aa485a010c31267818c}{hmap\+::\+Morphology\+Operation}} operation, \mbox{\hyperlink{namespacehmap_a2ff2761f87976a24c39df7b6509576f1}{Min\+Max\+Kernel}} kernel\+\_\+type=\mbox{\hyperlink{namespacehmap_a2ff2761f87976a24c39df7b6509576f1a290d4b81f4e2b47d86fd1b0170e9aab7}{Min\+Max\+Kernel\+::\+DISK}})
 \begin{DoxyCompactList}\small\item\em Apply a morphological operation to the input array using a square kernel. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a80a6314a13f9ac37c2394d48f98a58cf}{downsample\+\_\+mean\+\_\+2x2}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array)
+\begin{DoxyCompactList}\small\item\em Downsample an array by a factor of 2 using a mass-\/conserving box average. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespacehmap_aef58ddf7eab4bce3635131475b097387}{downsample\+\_\+optional}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+src, glm\+::ivec2 shape, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&storage)
+\begin{DoxyCompactList}\small\item\em Resample an optional source array to {\ttfamily shape} if non-\/null and not already matching {\ttfamily shape}. \end{DoxyCompactList}\item 
+std\+::vector$<$ glm\+::ivec2 $>$ \mbox{\hyperlink{namespacehmap_aa4aecc11aaf6da01a8935f969d326891}{halving\+\_\+shapes}} (glm\+::ivec2 base\+\_\+shape, int coarsest\+\_\+dim, int min\+\_\+side=16)
+\begin{DoxyCompactList}\small\item\em Generate a finest-\/first sequence of halving shapes stopping when the largest dimension fits in {\ttfamily coarsest\+\_\+dim} or the smallest drops below {\ttfamily min\+\_\+side}. \end{DoxyCompactList}\item 
+std\+::vector$<$ glm\+::ivec2 $>$ \mbox{\hyperlink{namespacehmap_a593b479086adff7784732469449ce6c0}{halving\+\_\+shapes\+\_\+n}} (glm\+::ivec2 base\+\_\+shape, int n\+\_\+levels, int min\+\_\+side=2, bool coarsest\+\_\+first=false)
+\begin{DoxyCompactList}\small\item\em Generate a sequence of {\ttfamily n\+\_\+levels} halving shapes, clamped to {\ttfamily min\+\_\+side}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a39c98a560e51e7353b24bc27b720c383}{upsample\+\_\+bilinear\+\_\+centered}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&coarse, glm\+::ivec2 fine\+\_\+shape, bool has\+\_\+border\+\_\+ring=false)
+\begin{DoxyCompactList}\small\item\em Cell-\/centered bilinear upsampling from {\ttfamily coarse} to {\ttfamily fine\+\_\+shape}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a43cd3443f8b9c036a35c99ea555f89c4}{upsample\+\_\+delta\+\_\+warp}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&before, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&after, glm\+::ivec2 target\+\_\+shape, float \mbox{\hyperlink{namespacehmap_a19148ad2a95f7ad5b05161e9a0f0f732}{warp}}, std\+::uint32\+\_\+t seed, bool clamp\+\_\+positive=true)
+\begin{DoxyCompactList}\small\item\em Compute a coarse-\/level change {\ttfamily before -\/ after} and upsample it to {\ttfamily target\+\_\+shape} with optional bicubic domain warping. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_ab740e24430f68ff88d13c88a418a6e2a}{upsample\+\_\+to\+\_\+shapes}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const std\+::vector$<$ glm\+::ivec2 $>$ \&shapes, int from, int to)
+\begin{DoxyCompactList}\small\item\em Step-\/by-\/step bilinear upsampling of {\ttfamily array} from level {\ttfamily from} to level {\ttfamily to} along {\ttfamily shapes} (finest-\/first). \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{namespacehmap_a8eb3b37f9c2d4832fa1e0645bc69ac22}{init\+\_\+openmp}} (int num\+\_\+threads=-\/1)
 \item 
 void \mbox{\hyperlink{namespacehmap_afaefd4e8848d0155162b24a1a67f9479}{log\+\_\+openmp\+\_\+info}} ()
@@ -2588,21 +2610,15 @@ void \mbox{\hyperlink{namespacehmap_ad97b6a0082efd4063f7839c95a51b294}{compute\+
 \item 
 float \mbox{\hyperlink{namespacehmap_adf49f57057904aa72f86e2331ca93cfa}{snowpack\+\_\+cohesion\+\_\+depth}} (const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&p)
 \begin{DoxyCompactList}\small\item\em Depth scale of the cohesion\+: a slope {\ttfamily x} times the repose slope holds {\ttfamily c0 / (x -\/ 1)\texorpdfstring{$^\wedge$}{\string^}2} of snow. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_afa334b1536273837d615eee472bec2ce}{snowpack\+\_\+noise}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&pyramid, int level, float kw, int octaves, uint32\+\_\+t seed)
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_ae95b23f21ed5c31aa87e1d1a11558355}{snowpack\+\_\+noise}} (const \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} \&pyramid, int level, float kw, int octaves, uint32\+\_\+t seed)
 \begin{DoxyCompactList}\small\item\em Smooth irregularity\+: fractal Perlin noise with {\ttfamily kw} waves across the domain width, roughly in \mbox{[}-\/1, 1\mbox{]} (standard deviation about 0.\+3), computed on the level {\ttfamily level} of a pyramid and interpolated to its finest level. \end{DoxyCompactList}\item 
-std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \mbox{\hyperlink{namespacehmap_a501c683a2d2aea075ceabf46aaa51b35}{snowpack\+\_\+pyramid}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} array, int n\+\_\+levels)
-\begin{DoxyCompactList}\small\item\em Resolution pyramid of {\ttfamily n\+\_\+levels} levels\+: {\ttfamily array}, then every level the mean of the previous one over cells twice as large (\doxylink{classhmap_1_1Array_a85edd01eae7a96496ed0bd88b14afba6}{Array\+::resample\+\_\+to\+\_\+shape\+\_\+mean}), which keeps the volume of snow. \end{DoxyCompactList}\item 
-int \mbox{\hyperlink{namespacehmap_aeba698b2a8c7a311fb0d5246065b35a6}{snowpack\+\_\+level\+\_\+fitting}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&pyramid, int dim)
-\begin{DoxyCompactList}\small\item\em Index of the first level of a pyramid whose largest dimension fits in {\ttfamily dim}. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a822a8ae0878dba3843a30e3466ee7025}{snowpack\+\_\+upsample}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&pyramid, int from, int to)
-\begin{DoxyCompactList}\small\item\em Bilinear interpolation of an array given on the level {\ttfamily from} of a pyramid up to the finer level {\ttfamily to}, one level at a time\+: one interpolation over several levels would show the coarse cells. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_abb410f745441118ad2329e1732b0dca6}{snowpack\+\_\+upsample\+\_\+state}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z\+\_\+coarse, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snowfall\+\_\+coarse, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z\+\_\+fine, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snowfall\+\_\+fine, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&s\+\_\+coarse, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&r\+\_\+coarse, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&s\+\_\+fine, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&r\+\_\+fine, float mu0, float c0, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}())
 \begin{DoxyCompactList}\small\item\em Snow depth and flowing snow of a level from the solution of the coarser one, the snow input being put back where the fine terrain can hold it without making or losing snow. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{namespacehmap_aa326b8d4d531a765995e7737a0c829cb}{snowpack\+\_\+melt\+\_\+fields}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&z\+\_\+pyramid, int l\+\_\+meso, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&surface, float mu0, const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&p, bool has\+\_\+melting\+\_\+map, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&lit, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z\+\_\+smooth, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&line\+\_\+noise)
+void \mbox{\hyperlink{namespacehmap_a4c145b770733935fbb0ac0586663c5e9}{snowpack\+\_\+melt\+\_\+fields}} (const \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} \&z\+\_\+pyramid, int l\+\_\+meso, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&surface, float mu0, const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&p, bool has\+\_\+melting\+\_\+map, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&lit, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z\+\_\+smooth, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&line\+\_\+noise)
 \begin{DoxyCompactList}\small\item\em Smooth fields of the melt model, solved over the whole domain. The ones the parameters do not need are left empty. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a5e048d50968f0f0ce53d4a34d2dcb1ad}{snowpack\+\_\+melt}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&surface, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&lit, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z\+\_\+smooth, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&line\+\_\+noise, float mu0, glm\+::vec2 zrange, const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&p, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+melting\+\_\+map, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snow, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+coverage, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+melt, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}())
 \begin{DoxyCompactList}\small\item\em Melt the snowpack and compute its ground cover. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{namespacehmap_a102ad42c9182257796b8f77721ad3abe}{snowpack\+\_\+relax}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&z\+\_\+pyramid, const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&snowfall\+\_\+pyramid, float mu0, const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&p, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snow, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&surface, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&flowing, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+start=nullptr, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}())
+void \mbox{\hyperlink{namespacehmap_a4927c17d25480abeb581f13f100560f6}{snowpack\+\_\+relax}} (const \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} \&z\+\_\+pyramid, const \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} \&snowfall\+\_\+pyramid, float mu0, const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&p, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&snow, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&surface, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&flowing, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+start=nullptr, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}())
 \begin{DoxyCompactList}\small\item\em Solve gravity and settling on every level, from the coarsest one. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a176ab6c15340ba3c7344e662438ab683}{snowpack\+\_\+runout}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&surface, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&flowing, float mu0, const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&p)
 \begin{DoxyCompactList}\small\item\em Deposit left by the snow still flowing at the end of the relaxation, solved over the whole domain on a grid of about {\ttfamily \doxylink{namespacehmap_ad5c516a1f732c3bda7ce7e88373b5700}{snowpack\+\_\+runout\+\_\+dim}} cells. \end{DoxyCompactList}\item 
@@ -4001,6 +4017,34 @@ MO\+\_\+\+CLOSING\+\_\+\+BY\+\_\+\+RECONSTRUCTION&\\
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{MO\_OPENING\_BY\_RECONSTRUCTION@{MO\_OPENING\_BY\_RECONSTRUCTION}!hmap@{hmap}}\index{hmap@{hmap}!MO\_OPENING\_BY\_RECONSTRUCTION@{MO\_OPENING\_BY\_RECONSTRUCTION}}}\Hypertarget{namespacehmap_a321149eda3417aa485a010c31267818caa6a0098d7d9f4eaae196f3f721464806}\label{namespacehmap_a321149eda3417aa485a010c31267818caa6a0098d7d9f4eaae196f3f721464806} 
 MO\+\_\+\+OPENING\+\_\+\+BY\+\_\+\+RECONSTRUCTION&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4e}\index{hmap@{hmap}!PyramidMode@{PyramidMode}}
+\index{PyramidMode@{PyramidMode}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{PyramidMode}{PyramidMode}}
+{\footnotesize\ttfamily \label{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4e} 
+enum class \mbox{\hyperlink{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4e}{hmap\+::\+Pyramid\+Mode}} \+: int\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Resampling mode used when building an \doxylink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MEAN@{MEAN}!hmap@{hmap}}\index{hmap@{hmap}!MEAN@{MEAN}}}\Hypertarget{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610}\label{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610} 
+MEAN&Progressive area-\/weighted box average (mass-\/conserving). \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BILINEAR@{BILINEAR}!hmap@{hmap}}\index{hmap@{hmap}!BILINEAR@{BILINEAR}}}\Hypertarget{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4eaad6fddf718ad19b063e02fdd7e8e3e65}\label{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4eaad6fddf718ad19b063e02fdd7e8e3e65} 
+BILINEAR&Bilinear resampling. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BICUBIC@{BICUBIC}!hmap@{hmap}}\index{hmap@{hmap}!BICUBIC@{BICUBIC}}}\Hypertarget{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4eab0e18393c9d9190d969c6c48ace3d89c}\label{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4eab0e18393c9d9190d969c6c48ace3d89c} 
+BICUBIC&Bicubic resampling. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NEAREST@{NEAREST}!hmap@{hmap}}\index{hmap@{hmap}!NEAREST@{NEAREST}}}\Hypertarget{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4eaad135772d7cf93dd0ccf9d2474b34e6a}\label{namespacehmap_a1cf4e1a8fcd7b68dafb904d5e8090f4eaad135772d7cf93dd0ccf9d2474b34e6a} 
+NEAREST&Nearest-\/neighbor resampling. \\
 \hline
 
 \end{DoxyEnumFields}
@@ -28691,6 +28735,85 @@ Dispatches to the selected morphological operator (e.\+g. erosion, dilation, ope
 \begin{DoxyReturn}{Returns}
 \doxylink{classhmap_1_1Array}{Array} Resulting array after applying the operation. 
 \end{DoxyReturn}
+\Hypertarget{namespacehmap_a80a6314a13f9ac37c2394d48f98a58cf}\index{hmap@{hmap}!downsample\_mean\_2x2@{downsample\_mean\_2x2}}
+\index{downsample\_mean\_2x2@{downsample\_mean\_2x2}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{downsample\_mean\_2x2()}{downsample\_mean\_2x2()}}
+{\footnotesize\ttfamily \label{namespacehmap_a80a6314a13f9ac37c2394d48f98a58cf} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::downsample\+\_\+mean\+\_\+2x2 (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{}\end{DoxyParamCaption})}
+
+
+
+Downsample an array by a factor of 2 using a mass-\/conserving box average. 
+
+Uses a fast 2x2 block average when both dimensions are even, and falls back to \doxylink{classhmap_1_1Array_a85edd01eae7a96496ed0bd88b14afba6}{Array\+::resample\+\_\+to\+\_\+shape\+\_\+mean} on odd dimensions to preserve the global mean across the domain. \Hypertarget{namespacehmap_aef58ddf7eab4bce3635131475b097387}\index{hmap@{hmap}!downsample\_optional@{downsample\_optional}}
+\index{downsample\_optional@{downsample\_optional}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{downsample\_optional()}{downsample\_optional()}}
+{\footnotesize\ttfamily \label{namespacehmap_aef58ddf7eab4bce3635131475b097387} 
+const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} hmap\+::downsample\+\_\+optional (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+src}{, }\item[{glm\+::ivec2}]{shape}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{storage}{}\end{DoxyParamCaption})}
+
+
+
+Resample an optional source array to {\ttfamily shape} if non-\/null and not already matching {\ttfamily shape}. 
+
+Returns {\ttfamily nullptr} when {\ttfamily p\+\_\+src} is null, {\ttfamily p\+\_\+src} directly when its shape already matches {\ttfamily shape}, or {\ttfamily \&storage} after resampling into {\ttfamily storage}. \Hypertarget{namespacehmap_aa4aecc11aaf6da01a8935f969d326891}\index{hmap@{hmap}!halving\_shapes@{halving\_shapes}}
+\index{halving\_shapes@{halving\_shapes}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{halving\_shapes()}{halving\_shapes()}}
+{\footnotesize\ttfamily \label{namespacehmap_aa4aecc11aaf6da01a8935f969d326891} 
+std\+::vector$<$ glm\+::ivec2 $>$ hmap\+::halving\+\_\+shapes (\begin{DoxyParamCaption}\item[{glm\+::ivec2}]{base\+\_\+shape}{, }\item[{int}]{coarsest\+\_\+dim}{, }\item[{int}]{min\+\_\+side}{ = {\ttfamily 16}}\end{DoxyParamCaption})}
+
+
+
+Generate a finest-\/first sequence of halving shapes stopping when the largest dimension fits in {\ttfamily coarsest\+\_\+dim} or the smallest drops below {\ttfamily min\+\_\+side}. 
+
+\Hypertarget{namespacehmap_a593b479086adff7784732469449ce6c0}\index{hmap@{hmap}!halving\_shapes\_n@{halving\_shapes\_n}}
+\index{halving\_shapes\_n@{halving\_shapes\_n}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{halving\_shapes\_n()}{halving\_shapes\_n()}}
+{\footnotesize\ttfamily \label{namespacehmap_a593b479086adff7784732469449ce6c0} 
+std\+::vector$<$ glm\+::ivec2 $>$ hmap\+::halving\+\_\+shapes\+\_\+n (\begin{DoxyParamCaption}\item[{glm\+::ivec2}]{base\+\_\+shape}{, }\item[{int}]{n\+\_\+levels}{, }\item[{int}]{min\+\_\+side}{ = {\ttfamily 2}, }\item[{bool}]{coarsest\+\_\+first}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+
+
+
+Generate a sequence of {\ttfamily n\+\_\+levels} halving shapes, clamped to {\ttfamily min\+\_\+side}. 
+
+\Hypertarget{namespacehmap_a39c98a560e51e7353b24bc27b720c383}\index{hmap@{hmap}!upsample\_bilinear\_centered@{upsample\_bilinear\_centered}}
+\index{upsample\_bilinear\_centered@{upsample\_bilinear\_centered}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{upsample\_bilinear\_centered()}{upsample\_bilinear\_centered()}}
+{\footnotesize\ttfamily \label{namespacehmap_a39c98a560e51e7353b24bc27b720c383} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::upsample\+\_\+bilinear\+\_\+centered (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{coarse}{, }\item[{glm\+::ivec2}]{fine\+\_\+shape}{, }\item[{bool}]{has\+\_\+border\+\_\+ring}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+
+
+
+Cell-\/centered bilinear upsampling from {\ttfamily coarse} to {\ttfamily fine\+\_\+shape}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em coarse} & Coarse source array. \\
+\hline
+{\em fine\+\_\+shape} & Target fine shape. \\
+\hline
+{\em has\+\_\+border\+\_\+ring} & If true, strips a 1-\/cell border ring from {\ttfamily coarse} before upsampling. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{namespacehmap_a43cd3443f8b9c036a35c99ea555f89c4}\index{hmap@{hmap}!upsample\_delta\_warp@{upsample\_delta\_warp}}
+\index{upsample\_delta\_warp@{upsample\_delta\_warp}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{upsample\_delta\_warp()}{upsample\_delta\_warp()}}
+{\footnotesize\ttfamily \label{namespacehmap_a43cd3443f8b9c036a35c99ea555f89c4} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::upsample\+\_\+delta\+\_\+warp (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{before}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{after}{, }\item[{glm\+::ivec2}]{target\+\_\+shape}{, }\item[{float}]{warp}{, }\item[{std\+::uint32\+\_\+t}]{seed}{, }\item[{bool}]{clamp\+\_\+positive}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+
+
+Compute a coarse-\/level change {\ttfamily before -\/ after} and upsample it to {\ttfamily target\+\_\+shape} with optional bicubic domain warping. 
+
+\Hypertarget{namespacehmap_ab740e24430f68ff88d13c88a418a6e2a}\index{hmap@{hmap}!upsample\_to\_shapes@{upsample\_to\_shapes}}
+\index{upsample\_to\_shapes@{upsample\_to\_shapes}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{upsample\_to\_shapes()}{upsample\_to\_shapes()}}
+{\footnotesize\ttfamily \label{namespacehmap_ab740e24430f68ff88d13c88a418a6e2a} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::upsample\+\_\+to\+\_\+shapes (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{const std\+::vector$<$ glm\+::ivec2 $>$ \&}]{shapes}{, }\item[{int}]{from}{, }\item[{int}]{to}{}\end{DoxyParamCaption})}
+
+
+
+Step-\/by-\/step bilinear upsampling of {\ttfamily array} from level {\ttfamily from} to level {\ttfamily to} along {\ttfamily shapes} (finest-\/first). 
+
 \Hypertarget{namespacehmap_a8eb3b37f9c2d4832fa1e0645bc69ac22}\index{hmap@{hmap}!init\_openmp@{init\_openmp}}
 \index{init\_openmp@{init\_openmp}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{init\_openmp()}{init\_openmp()}}
@@ -40294,45 +40417,15 @@ float hmap\+::snowpack\+\_\+cohesion\+\_\+depth (\begin{DoxyParamCaption}\item[{
 
 Depth scale of the cohesion\+: a slope {\ttfamily x} times the repose slope holds {\ttfamily c0 / (x -\/ 1)\texorpdfstring{$^\wedge$}{\string^}2} of snow. 
 
-\Hypertarget{namespacehmap_afa334b1536273837d615eee472bec2ce}\index{hmap@{hmap}!snowpack\_noise@{snowpack\_noise}}
+\Hypertarget{namespacehmap_ae95b23f21ed5c31aa87e1d1a11558355}\index{hmap@{hmap}!snowpack\_noise@{snowpack\_noise}}
 \index{snowpack\_noise@{snowpack\_noise}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{snowpack\_noise()}{snowpack\_noise()}}
-{\footnotesize\ttfamily \label{namespacehmap_afa334b1536273837d615eee472bec2ce} 
-\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::snowpack\+\_\+noise (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&}]{pyramid}{, }\item[{int}]{level}{, }\item[{float}]{kw}{, }\item[{int}]{octaves}{, }\item[{uint32\+\_\+t}]{seed}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespacehmap_ae95b23f21ed5c31aa87e1d1a11558355} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::snowpack\+\_\+noise (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} \&}]{pyramid}{, }\item[{int}]{level}{, }\item[{float}]{kw}{, }\item[{int}]{octaves}{, }\item[{uint32\+\_\+t}]{seed}{}\end{DoxyParamCaption})}
 
 
 
 Smooth irregularity\+: fractal Perlin noise with {\ttfamily kw} waves across the domain width, roughly in \mbox{[}-\/1, 1\mbox{]} (standard deviation about 0.\+3), computed on the level {\ttfamily level} of a pyramid and interpolated to its finest level. 
-
-\Hypertarget{namespacehmap_a501c683a2d2aea075ceabf46aaa51b35}\index{hmap@{hmap}!snowpack\_pyramid@{snowpack\_pyramid}}
-\index{snowpack\_pyramid@{snowpack\_pyramid}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{snowpack\_pyramid()}{snowpack\_pyramid()}}
-{\footnotesize\ttfamily \label{namespacehmap_a501c683a2d2aea075ceabf46aaa51b35} 
-std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ hmap\+::snowpack\+\_\+pyramid (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}}}]{array}{, }\item[{int}]{n\+\_\+levels}{}\end{DoxyParamCaption})}
-
-
-
-Resolution pyramid of {\ttfamily n\+\_\+levels} levels\+: {\ttfamily array}, then every level the mean of the previous one over cells twice as large (\doxylink{classhmap_1_1Array_a85edd01eae7a96496ed0bd88b14afba6}{Array\+::resample\+\_\+to\+\_\+shape\+\_\+mean}), which keeps the volume of snow. 
-
-\Hypertarget{namespacehmap_aeba698b2a8c7a311fb0d5246065b35a6}\index{hmap@{hmap}!snowpack\_level\_fitting@{snowpack\_level\_fitting}}
-\index{snowpack\_level\_fitting@{snowpack\_level\_fitting}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{snowpack\_level\_fitting()}{snowpack\_level\_fitting()}}
-{\footnotesize\ttfamily \label{namespacehmap_aeba698b2a8c7a311fb0d5246065b35a6} 
-int hmap\+::snowpack\+\_\+level\+\_\+fitting (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&}]{pyramid}{, }\item[{int}]{dim}{}\end{DoxyParamCaption})}
-
-
-
-Index of the first level of a pyramid whose largest dimension fits in {\ttfamily dim}. 
-
-\Hypertarget{namespacehmap_a822a8ae0878dba3843a30e3466ee7025}\index{hmap@{hmap}!snowpack\_upsample@{snowpack\_upsample}}
-\index{snowpack\_upsample@{snowpack\_upsample}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{snowpack\_upsample()}{snowpack\_upsample()}}
-{\footnotesize\ttfamily \label{namespacehmap_a822a8ae0878dba3843a30e3466ee7025} 
-\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::snowpack\+\_\+upsample (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&}]{pyramid}{, }\item[{int}]{from}{, }\item[{int}]{to}{}\end{DoxyParamCaption})}
-
-
-
-Bilinear interpolation of an array given on the level {\ttfamily from} of a pyramid up to the finer level {\ttfamily to}, one level at a time\+: one interpolation over several levels would show the coarse cells. 
 
 \Hypertarget{namespacehmap_abb410f745441118ad2329e1732b0dca6}\index{hmap@{hmap}!snowpack\_upsample\_state@{snowpack\_upsample\_state}}
 \index{snowpack\_upsample\_state@{snowpack\_upsample\_state}!hmap@{hmap}}
@@ -40369,11 +40462,11 @@ Snow depth and flowing snow of a level from the solution of the coarser one, the
 {\em uv\+\_\+rect} & Part of the domain covered by the arrays. \\
 \hline
 \end{DoxyParams}
-\Hypertarget{namespacehmap_aa326b8d4d531a765995e7737a0c829cb}\index{hmap@{hmap}!snowpack\_melt\_fields@{snowpack\_melt\_fields}}
+\Hypertarget{namespacehmap_a4c145b770733935fbb0ac0586663c5e9}\index{hmap@{hmap}!snowpack\_melt\_fields@{snowpack\_melt\_fields}}
 \index{snowpack\_melt\_fields@{snowpack\_melt\_fields}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{snowpack\_melt\_fields()}{snowpack\_melt\_fields()}}
-{\footnotesize\ttfamily \label{namespacehmap_aa326b8d4d531a765995e7737a0c829cb} 
-void hmap\+::snowpack\+\_\+melt\+\_\+fields (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&}]{z\+\_\+pyramid}{, }\item[{int}]{l\+\_\+meso}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{surface}{, }\item[{float}]{mu0}{, }\item[{const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&}]{p}{, }\item[{bool}]{has\+\_\+melting\+\_\+map}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{lit}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z\+\_\+smooth}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{line\+\_\+noise}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespacehmap_a4c145b770733935fbb0ac0586663c5e9} 
+void hmap\+::snowpack\+\_\+melt\+\_\+fields (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} \&}]{z\+\_\+pyramid}{, }\item[{int}]{l\+\_\+meso}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{surface}{, }\item[{float}]{mu0}{, }\item[{const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&}]{p}{, }\item[{bool}]{has\+\_\+melting\+\_\+map}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{lit}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z\+\_\+smooth}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{line\+\_\+noise}{}\end{DoxyParamCaption})}
 
 
 
@@ -40416,11 +40509,11 @@ Melt the snowpack and compute its ground cover.
 \hline
 {\em surface} & Snow surface. \\
 \hline
-{\em lit} & Lit share, from {\ttfamily \doxylink{namespacehmap_aa326b8d4d531a765995e7737a0c829cb}{snowpack\+\_\+melt\+\_\+fields}}. \\
+{\em lit} & Lit share, from {\ttfamily \doxylink{namespacehmap_a4c145b770733935fbb0ac0586663c5e9}{snowpack\+\_\+melt\+\_\+fields}}. \\
 \hline
-{\em z\+\_\+smooth} & Smooth terrain, from {\ttfamily \doxylink{namespacehmap_aa326b8d4d531a765995e7737a0c829cb}{snowpack\+\_\+melt\+\_\+fields}}. \\
+{\em z\+\_\+smooth} & Smooth terrain, from {\ttfamily \doxylink{namespacehmap_a4c145b770733935fbb0ac0586663c5e9}{snowpack\+\_\+melt\+\_\+fields}}. \\
 \hline
-{\em line\+\_\+noise} & Snowline noise, from {\ttfamily \doxylink{namespacehmap_aa326b8d4d531a765995e7737a0c829cb}{snowpack\+\_\+melt\+\_\+fields}}. \\
+{\em line\+\_\+noise} & Snowline noise, from {\ttfamily \doxylink{namespacehmap_a4c145b770733935fbb0ac0586663c5e9}{snowpack\+\_\+melt\+\_\+fields}}. \\
 \hline
 {\em mu0} & Repose slope. \\
 \hline
@@ -40439,11 +40532,11 @@ Melt the snowpack and compute its ground cover.
 {\em uv\+\_\+rect} & Part of the domain covered by the arrays. \\
 \hline
 \end{DoxyParams}
-\Hypertarget{namespacehmap_a102ad42c9182257796b8f77721ad3abe}\index{hmap@{hmap}!snowpack\_relax@{snowpack\_relax}}
+\Hypertarget{namespacehmap_a4927c17d25480abeb581f13f100560f6}\index{hmap@{hmap}!snowpack\_relax@{snowpack\_relax}}
 \index{snowpack\_relax@{snowpack\_relax}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{snowpack\_relax()}{snowpack\_relax()}}
-{\footnotesize\ttfamily \label{namespacehmap_a102ad42c9182257796b8f77721ad3abe} 
-void hmap\+::snowpack\+\_\+relax (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&}]{z\+\_\+pyramid}{, }\item[{const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Array}{Array}} $>$ \&}]{snowfall\+\_\+pyramid}{, }\item[{float}]{mu0}{, }\item[{const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&}]{p}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{snow}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{surface}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{flowing}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+start}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}()}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespacehmap_a4927c17d25480abeb581f13f100560f6} 
+void hmap\+::snowpack\+\_\+relax (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} \&}]{z\+\_\+pyramid}{, }\item[{const \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}} \&}]{snowfall\+\_\+pyramid}{, }\item[{float}]{mu0}{, }\item[{const \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}} \&}]{p}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{snow}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{surface}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{flowing}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+start}{ = {\ttfamily nullptr}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}()}}\end{DoxyParamCaption})}
 
 
 

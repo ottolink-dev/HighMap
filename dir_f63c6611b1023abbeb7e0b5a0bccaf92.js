@@ -26,6 +26,7 @@ var dir_f63c6611b1023abbeb7e0b5a0bccaf92 =
     [ "local_metrics", "dir_3e1df0ea8e89544400c11ff37b916f18.html", "dir_3e1df0ea8e89544400c11ff37b916f18" ],
     [ "math", "dir_3fff8e57683f346a5b9ac4f0c61c9931.html", "dir_3fff8e57683f346a5b9ac4f0c61c9931" ],
     [ "morphology", "dir_6e375fef8169f9dfb42b397d57678e79.html", "dir_6e375fef8169f9dfb42b397d57678e79" ],
+    [ "multiscale", "dir_8ec6da466271af6faf10594ea35abcfe.html", "dir_8ec6da466271af6faf10594ea35abcfe" ],
     [ "opencl", "dir_b2cc613306c6bdad4a66e4cf8ae6775a.html", "dir_b2cc613306c6bdad4a66e4cf8ae6775a" ],
     [ "openmp", "dir_6aa7d1044acc45fe3c709a8e34773f94.html", "dir_6aa7d1044acc45fe3c709a8e34773f94" ],
     [ "operator", "dir_9a51bbdebcf80687f6531d96614427fc.html", "dir_9a51bbdebcf80687f6531d96614427fc" ],

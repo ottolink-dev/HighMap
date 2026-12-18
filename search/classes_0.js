@@ -5,5 +5,6 @@ var searchData=
   ['array_2',['Array',['../classhmap_1_1Array.html',1,'hmap']]],
   ['arraycontrolfunction_3',['ArrayControlFunction',['../classhmap_1_1ArrayControlFunction.html',1,'hmap']]],
   ['arrayfunction_4',['ArrayFunction',['../classhmap_1_1ArrayFunction.html',1,'hmap']]],
-  ['assertresults_5',['AssertResults',['../structhmap_1_1AssertResults.html',1,'hmap']]]
+  ['arraypyramid_5',['ArrayPyramid',['../structhmap_1_1ArrayPyramid.html',1,'hmap']]],
+  ['assertresults_6',['AssertResults',['../structhmap_1_1AssertResults.html',1,'hmap']]]
 ];

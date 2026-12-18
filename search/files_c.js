@@ -15,5 +15,6 @@ var searchData=
   ['mountain_5fstump_2ecpp_12',['mountain_stump.cpp',['../mountain__stump_8cpp.html',1,'']]],
   ['mountain_5ftibesti_2ecpp_13',['mountain_tibesti.cpp',['../mountain__tibesti_8cpp.html',1,'']]],
   ['mudslide_2ecpp_14',['mudslide.cpp',['../mudslide_8cpp.html',1,'']]],
-  ['multisteps_2ecpp_15',['multisteps.cpp',['../multisteps_8cpp.html',1,'']]]
+  ['multiscale_2ehpp_15',['multiscale.hpp',['../multiscale_8hpp.html',1,'']]],
+  ['multisteps_2ecpp_16',['multisteps.cpp',['../multisteps_8cpp.html',1,'']]]
 ];

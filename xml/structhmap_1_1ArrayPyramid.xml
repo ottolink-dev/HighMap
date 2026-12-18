@@ -1,0 +1,347 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structhmap_1_1ArrayPyramid" kind="struct" language="C++" prot="public">
+    <compoundname>hmap::ArrayPyramid</compoundname>
+    <includes refid="pyramid_8hpp" local="no">pyramid.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structhmap_1_1ArrayPyramid_1a6adef6ba7085592582f8da3d305f7135" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt;</type>
+        <definition>std::vector&lt;Array&gt; hmap::ArrayPyramid::levels</definition>
+        <argsstring></argsstring>
+        <name>levels</name>
+        <qualifiedname>hmap::ArrayPyramid::levels</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="46" column="15" bodyfile="HighMap/include/highmap/multiscale/pyramid.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1a33877e6e80d87ca710116586387f954f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1ArrayPyramid" kindref="compound">ArrayPyramid</ref></type>
+        <definition>ArrayPyramid hmap::ArrayPyramid::build</definition>
+        <argsstring>(Array base, int coarsest_dim, PyramidMode mode=PyramidMode::MEAN, int min_side=16)</argsstring>
+        <name>build</name>
+        <qualifiedname>hmap::ArrayPyramid::build</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+          <declname>base</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>coarsest_dim</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacehmap_1a1cf4e1a8fcd7b68dafb904d5e8090f4e" kindref="member">PyramidMode</ref></type>
+          <declname>mode</declname>
+          <defval><ref refid="namespacehmap_1a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610" kindref="member">PyramidMode::MEAN</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>min_side</declname>
+          <defval>16</defval>
+        </param>
+        <briefdescription>
+<para>Build a pyramid by halving until <computeroutput>coarsest_dim</computeroutput> or <computeroutput>min_side</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="49" column="23" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="41" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1acc44264059799a53ecba842bcc9b4b0a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1ArrayPyramid" kindref="compound">ArrayPyramid</ref></type>
+        <definition>ArrayPyramid hmap::ArrayPyramid::build_matching</definition>
+        <argsstring>(Array base, const std::vector&lt; glm::ivec2 &gt; &amp;shapes, PyramidMode mode=PyramidMode::MEAN)</argsstring>
+        <name>build_matching</name>
+        <qualifiedname>hmap::ArrayPyramid::build_matching</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+          <declname>base</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; glm::ivec2 &gt; &amp;</type>
+          <declname>shapes</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacehmap_1a1cf4e1a8fcd7b68dafb904d5e8090f4e" kindref="member">PyramidMode</ref></type>
+          <declname>mode</declname>
+          <defval><ref refid="namespacehmap_1a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610" kindref="member">PyramidMode::MEAN</ref></defval>
+        </param>
+        <briefdescription>
+<para>Build a pyramid matching an explicit sequence of level shapes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="55" column="23" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="54" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1a8e3973d317a9d63c0795a2252c0f1207" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1ArrayPyramid" kindref="compound">ArrayPyramid</ref></type>
+        <definition>ArrayPyramid hmap::ArrayPyramid::build_n_levels</definition>
+        <argsstring>(Array base, int n_levels, PyramidMode mode=PyramidMode::MEAN, int min_side=2)</argsstring>
+        <name>build_n_levels</name>
+        <qualifiedname>hmap::ArrayPyramid::build_n_levels</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+          <declname>base</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>n_levels</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacehmap_1a1cf4e1a8fcd7b68dafb904d5e8090f4e" kindref="member">PyramidMode</ref></type>
+          <declname>mode</declname>
+          <defval><ref refid="namespacehmap_1a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610" kindref="member">PyramidMode::MEAN</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>min_side</declname>
+          <defval>2</defval>
+        </param>
+        <briefdescription>
+<para>Build a pyramid with up to <computeroutput>n_levels</computeroutput> halving levels. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="60" column="23" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="74" bodyend="86"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1ad2213a9b221c534c6b04c3a93e265aaa" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool hmap::ArrayPyramid::empty</definition>
+        <argsstring>() const</argsstring>
+        <name>empty</name>
+        <qualifiedname>hmap::ArrayPyramid::empty</qualifiedname>
+        <briefdescription>
+<para>Return true if the pyramid has no levels. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="66" column="8" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="93" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1a0a3d03bcd8db88158b9d1fcc82e7742b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int hmap::ArrayPyramid::size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>hmap::ArrayPyramid::size</qualifiedname>
+        <briefdescription>
+<para>Return the number of levels in the pyramid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="69" column="7" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="141" bodyend="144"/>
+      </memberdef>
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1a700f493c58e3e22113a9f6b5ae3a79a1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+        <definition>const Array &amp; hmap::ArrayPyramid::operator[]</definition>
+        <argsstring>(int level) const</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>hmap::ArrayPyramid::operator[]</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>level</declname>
+        </param>
+        <briefdescription>
+<para>Return a const reference to level <computeroutput>level</computeroutput> (0 = finest). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="72" column="15" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="120" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1a7d4575095939a9a00f75550309bc45b6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+        <definition>Array &amp; hmap::ArrayPyramid::operator[]</definition>
+        <argsstring>(int level)</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>hmap::ArrayPyramid::operator[]</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>level</declname>
+        </param>
+        <briefdescription>
+<para>Return a mutable reference to level <computeroutput>level</computeroutput> (0 = finest). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="75" column="9" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="115" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1a055db8d8c0d9ff11be4580971d68b98f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+        <definition>const Array &amp; hmap::ArrayPyramid::finest</definition>
+        <argsstring>() const</argsstring>
+        <name>finest</name>
+        <qualifiedname>hmap::ArrayPyramid::finest</qualifiedname>
+        <briefdescription>
+<para>Return the finest (level 0) array. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="78" column="15" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="98" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1a067883aed55a267b13b92f5ed5722a78" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+        <definition>const Array &amp; hmap::ArrayPyramid::coarsest</definition>
+        <argsstring>() const</argsstring>
+        <name>coarsest</name>
+        <qualifiedname>hmap::ArrayPyramid::coarsest</qualifiedname>
+        <briefdescription>
+<para>Return the coarsest (last) array. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="81" column="15" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="88" bodyend="91"/>
+      </memberdef>
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1a8f96e4a4ab85c6d546c3d4324af66d57" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>glm::ivec2</type>
+        <definition>glm::ivec2 hmap::ArrayPyramid::shape</definition>
+        <argsstring>(int level) const</argsstring>
+        <name>shape</name>
+        <qualifiedname>hmap::ArrayPyramid::shape</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>level</declname>
+        </param>
+        <briefdescription>
+<para>Return the shape of level <computeroutput>level</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="84" column="14" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="125" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1a28e74aabd44621722b7953a8c2f415c5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; glm::ivec2 &gt;</type>
+        <definition>std::vector&lt; glm::ivec2 &gt; hmap::ArrayPyramid::shapes</definition>
+        <argsstring>() const</argsstring>
+        <name>shapes</name>
+        <qualifiedname>hmap::ArrayPyramid::shapes</qualifiedname>
+        <briefdescription>
+<para>Return the shapes of all levels, finest-first. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="87" column="15" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="130" bodyend="139"/>
+      </memberdef>
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1a052bdc5e24eb0dcb259bab4c1c34a416" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int hmap::ArrayPyramid::level_fitting</definition>
+        <argsstring>(int max_dim) const</argsstring>
+        <name>level_fitting</name>
+        <qualifiedname>hmap::ArrayPyramid::level_fitting</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>max_dim</declname>
+        </param>
+        <briefdescription>
+<para>Return the first level index whose largest dimension fits in <computeroutput>max_dim</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="90" column="7" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="103" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="structhmap_1_1ArrayPyramid_1ab8a95ea156815b4ae7aad600696fb07b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::ArrayPyramid::upsample_to</definition>
+        <argsstring>(const Array &amp;array, int from, int to) const</argsstring>
+        <name>upsample_to</name>
+        <qualifiedname>hmap::ArrayPyramid::upsample_to</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>array</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>to</declname>
+        </param>
+        <briefdescription>
+<para>Upsample <computeroutput>array</computeroutput> step-by-step from level <computeroutput>from</computeroutput> to level <computeroutput>to</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="93" column="9" bodyfile="HighMap/src/multiscale/pyramid.cpp" bodystart="146" bodyend="154"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Multiresolution pyramid of <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> levels, ordered finest-first. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Level <computeroutput>0</computeroutput> holds the finest (base) array, and each subsequent level halves the resolution down to the coarsest level at <computeroutput><ref refid="structhmap_1_1ArrayPyramid_1a0a3d03bcd8db88158b9d1fcc82e7742b" kindref="member">size()</ref> - 1</computeroutput>. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>hmap::Array</label>
+        <link refid="classhmap_1_1Array"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>vector</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>hmap::ArrayPyramid</label>
+        <link refid="structhmap_1_1ArrayPyramid"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>levels</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>std::vector&lt; float &gt;</label>
+      </node>
+      <node id="2">
+        <label>std::vector&lt; hmap::Array &gt;</label>
+        <childnode refid="3" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="HighMap/include/highmap/multiscale/pyramid.hpp" line="44" column="1" bodyfile="HighMap/include/highmap/multiscale/pyramid.hpp" bodystart="45" bodyend="94"/>
+    <listofallmembers>
+      <member refid="structhmap_1_1ArrayPyramid_1a33877e6e80d87ca710116586387f954f" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>build</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1acc44264059799a53ecba842bcc9b4b0a" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>build_matching</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1a8e3973d317a9d63c0795a2252c0f1207" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>build_n_levels</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1a067883aed55a267b13b92f5ed5722a78" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>coarsest</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1ad2213a9b221c534c6b04c3a93e265aaa" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>empty</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1a055db8d8c0d9ff11be4580971d68b98f" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>finest</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1a052bdc5e24eb0dcb259bab4c1c34a416" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>level_fitting</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1a6adef6ba7085592582f8da3d305f7135" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>levels</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1a700f493c58e3e22113a9f6b5ae3a79a1" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>operator[]</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1a7d4575095939a9a00f75550309bc45b6" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>operator[]</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1a8f96e4a4ab85c6d546c3d4324af66d57" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>shape</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1a28e74aabd44621722b7953a8c2f415c5" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>shapes</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1a0a3d03bcd8db88158b9d1fcc82e7742b" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>size</name></member>
+      <member refid="structhmap_1_1ArrayPyramid_1ab8a95ea156815b4ae7aad600696fb07b" prot="public" virt="non-virtual"><scope>hmap::ArrayPyramid</scope><name>upsample_to</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,24 @@
+\doxysection{High\+Map/src/multiscale/pyramid.cpp File Reference}
+\hypertarget{pyramid_8cpp}{}\label{pyramid_8cpp}\index{HighMap/src/multiscale/pyramid.cpp@{HighMap/src/multiscale/pyramid.cpp}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacehmap}{hmap}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a80a6314a13f9ac37c2394d48f98a58cf}{hmap\+::downsample\+\_\+mean\+\_\+2x2}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array)
+\begin{DoxyCompactList}\small\item\em Downsample an array by a factor of 2 using a mass-\/conserving box average. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespacehmap_aef58ddf7eab4bce3635131475b097387}{hmap\+::downsample\+\_\+optional}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+src, glm\+::ivec2 shape, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&storage)
+\begin{DoxyCompactList}\small\item\em Resample an optional source array to {\ttfamily shape} if non-\/null and not already matching {\ttfamily shape}. \end{DoxyCompactList}\item 
+std\+::vector$<$ glm\+::ivec2 $>$ \mbox{\hyperlink{namespacehmap_aa4aecc11aaf6da01a8935f969d326891}{hmap\+::halving\+\_\+shapes}} (glm\+::ivec2 base\+\_\+shape, int coarsest\+\_\+dim, int min\+\_\+side=16)
+\begin{DoxyCompactList}\small\item\em Generate a finest-\/first sequence of halving shapes stopping when the largest dimension fits in {\ttfamily coarsest\+\_\+dim} or the smallest drops below {\ttfamily min\+\_\+side}. \end{DoxyCompactList}\item 
+std\+::vector$<$ glm\+::ivec2 $>$ \mbox{\hyperlink{namespacehmap_a593b479086adff7784732469449ce6c0}{hmap\+::halving\+\_\+shapes\+\_\+n}} (glm\+::ivec2 base\+\_\+shape, int n\+\_\+levels, int min\+\_\+side=2, bool coarsest\+\_\+first=false)
+\begin{DoxyCompactList}\small\item\em Generate a sequence of {\ttfamily n\+\_\+levels} halving shapes, clamped to {\ttfamily min\+\_\+side}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a39c98a560e51e7353b24bc27b720c383}{hmap\+::upsample\+\_\+bilinear\+\_\+centered}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&coarse, glm\+::ivec2 fine\+\_\+shape, bool has\+\_\+border\+\_\+ring=false)
+\begin{DoxyCompactList}\small\item\em Cell-\/centered bilinear upsampling from {\ttfamily coarse} to {\ttfamily fine\+\_\+shape}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a43cd3443f8b9c036a35c99ea555f89c4}{hmap\+::upsample\+\_\+delta\+\_\+warp}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&before, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&after, glm\+::ivec2 target\+\_\+shape, float \mbox{\hyperlink{namespacehmap_a19148ad2a95f7ad5b05161e9a0f0f732}{warp}}, std\+::uint32\+\_\+t seed, bool clamp\+\_\+positive=true)
+\begin{DoxyCompactList}\small\item\em Compute a coarse-\/level change {\ttfamily before -\/ after} and upsample it to {\ttfamily target\+\_\+shape} with optional bicubic domain warping. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_ab740e24430f68ff88d13c88a418a6e2a}{hmap\+::upsample\+\_\+to\+\_\+shapes}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const std\+::vector$<$ glm\+::ivec2 $>$ \&shapes, int from, int to)
+\begin{DoxyCompactList}\small\item\em Step-\/by-\/step bilinear upsampling of {\ttfamily array} from level {\ttfamily from} to level {\ttfamily to} along {\ttfamily shapes} (finest-\/first). \end{DoxyCompactList}\end{DoxyCompactItemize}

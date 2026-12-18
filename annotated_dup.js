@@ -116,6 +116,7 @@ var annotated_dup =
       [ "NaturalNeighborInterpolator", "classhmap_1_1NaturalNeighborInterpolator.html", "classhmap_1_1NaturalNeighborInterpolator" ],
       [ "InterpolatorCurve", "classhmap_1_1InterpolatorCurve.html", "classhmap_1_1InterpolatorCurve" ],
       [ "ChebyshevEvaluator", "classhmap_1_1ChebyshevEvaluator.html", "classhmap_1_1ChebyshevEvaluator" ],
+      [ "ArrayPyramid", "structhmap_1_1ArrayPyramid.html", "structhmap_1_1ArrayPyramid" ],
       [ "ArrayControlFunction", "classhmap_1_1ArrayControlFunction.html", "classhmap_1_1ArrayControlFunction" ],
       [ "XyControlFunction", "classhmap_1_1XyControlFunction.html", "classhmap_1_1XyControlFunction" ],
       [ "PdfSampler", "classhmap_1_1PdfSampler.html", "classhmap_1_1PdfSampler" ],

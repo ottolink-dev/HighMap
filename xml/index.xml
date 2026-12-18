@@ -137,6 +137,22 @@
     <member refid="classhmap_1_1ArrayFunction_1a22fab5551b294f851c55511655dc2026" kind="function"><name>ArrayFunction</name></member>
     <member refid="classhmap_1_1ArrayFunction_1aaf17df22412deb22894418924ce0a137" kind="function"><name>set_array</name></member>
   </compound>
+  <compound refid="structhmap_1_1ArrayPyramid" kind="struct"><name>hmap::ArrayPyramid</name>
+    <member refid="structhmap_1_1ArrayPyramid_1a6adef6ba7085592582f8da3d305f7135" kind="variable"><name>levels</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1a33877e6e80d87ca710116586387f954f" kind="function"><name>build</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1acc44264059799a53ecba842bcc9b4b0a" kind="function"><name>build_matching</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1a8e3973d317a9d63c0795a2252c0f1207" kind="function"><name>build_n_levels</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1ad2213a9b221c534c6b04c3a93e265aaa" kind="function"><name>empty</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1a0a3d03bcd8db88158b9d1fcc82e7742b" kind="function"><name>size</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1a700f493c58e3e22113a9f6b5ae3a79a1" kind="function"><name>operator[]</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1a7d4575095939a9a00f75550309bc45b6" kind="function"><name>operator[]</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1a055db8d8c0d9ff11be4580971d68b98f" kind="function"><name>finest</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1a067883aed55a267b13b92f5ed5722a78" kind="function"><name>coarsest</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1a8f96e4a4ab85c6d546c3d4324af66d57" kind="function"><name>shape</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1a28e74aabd44621722b7953a8c2f415c5" kind="function"><name>shapes</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1a052bdc5e24eb0dcb259bab4c1c34a416" kind="function"><name>level_fitting</name></member>
+    <member refid="structhmap_1_1ArrayPyramid_1ab8a95ea156815b4ae7aad600696fb07b" kind="function"><name>upsample_to</name></member>
+  </compound>
   <compound refid="structhmap_1_1AssertResults" kind="struct"><name>hmap::AssertResults</name>
     <member refid="structhmap_1_1AssertResults_1a6cf92a095426d2effa78d2e3113d5cca" kind="variable"><name>msg</name></member>
     <member refid="structhmap_1_1AssertResults_1a826a44abf2d5591d84715126be8f354b" kind="variable"><name>diff</name></member>
@@ -2478,6 +2494,11 @@
     <member refid="namespacehmap_1a321149eda3417aa485a010c31267818ca1f833f1ccefa8fd3387d614d6092688e" kind="enumvalue"><name>MO_LAPLACIAN</name></member>
     <member refid="namespacehmap_1a321149eda3417aa485a010c31267818cae6ea35f492be86e8686ddcf0440aebba" kind="enumvalue"><name>MO_CLOSING_BY_RECONSTRUCTION</name></member>
     <member refid="namespacehmap_1a321149eda3417aa485a010c31267818caa6a0098d7d9f4eaae196f3f721464806" kind="enumvalue"><name>MO_OPENING_BY_RECONSTRUCTION</name></member>
+    <member refid="namespacehmap_1a1cf4e1a8fcd7b68dafb904d5e8090f4e" kind="enum"><name>PyramidMode</name></member>
+    <member refid="namespacehmap_1a1cf4e1a8fcd7b68dafb904d5e8090f4ea4ea6d1161ea24d7599365f574aff6610" kind="enumvalue"><name>MEAN</name></member>
+    <member refid="namespacehmap_1a1cf4e1a8fcd7b68dafb904d5e8090f4eaad6fddf718ad19b063e02fdd7e8e3e65" kind="enumvalue"><name>BILINEAR</name></member>
+    <member refid="namespacehmap_1a1cf4e1a8fcd7b68dafb904d5e8090f4eab0e18393c9d9190d969c6c48ace3d89c" kind="enumvalue"><name>BICUBIC</name></member>
+    <member refid="namespacehmap_1a1cf4e1a8fcd7b68dafb904d5e8090f4eaad135772d7cf93dd0ccf9d2474b34e6a" kind="enumvalue"><name>NEAREST</name></member>
     <member refid="namespacehmap_1a8e3756915e28aa80cec2190043cc8c2f" kind="enum"><name>VoronoiReturnType</name></member>
     <member refid="namespacehmap_1a8e3756915e28aa80cec2190043cc8c2fa3e5996ed4314058911435c50bc95e1c2" kind="enumvalue"><name>F1_SQUARED</name></member>
     <member refid="namespacehmap_1a8e3756915e28aa80cec2190043cc8c2faaf0f73f1150aae0a8affdab8b5f38eca" kind="enumvalue"><name>F2_SQUARED</name></member>
@@ -3195,6 +3216,13 @@
     <member refid="namespacehmap_1ad4ab7bb38b3ea37fa912190251c1ed76" kind="function"><name>signed_distance_transform</name></member>
     <member refid="namespacehmap_1a11ddd5ab1aa625db9419d9b65c0eaa64" kind="function"><name>skeleton</name></member>
     <member refid="namespacehmap_1ab6f48535bafc0d06eef3abfd73a9cbe9" kind="function"><name>morphological_operators</name></member>
+    <member refid="namespacehmap_1a80a6314a13f9ac37c2394d48f98a58cf" kind="function"><name>downsample_mean_2x2</name></member>
+    <member refid="namespacehmap_1aef58ddf7eab4bce3635131475b097387" kind="function"><name>downsample_optional</name></member>
+    <member refid="namespacehmap_1aa4aecc11aaf6da01a8935f969d326891" kind="function"><name>halving_shapes</name></member>
+    <member refid="namespacehmap_1a593b479086adff7784732469449ce6c0" kind="function"><name>halving_shapes_n</name></member>
+    <member refid="namespacehmap_1a39c98a560e51e7353b24bc27b720c383" kind="function"><name>upsample_bilinear_centered</name></member>
+    <member refid="namespacehmap_1a43cd3443f8b9c036a35c99ea555f89c4" kind="function"><name>upsample_delta_warp</name></member>
+    <member refid="namespacehmap_1ab740e24430f68ff88d13c88a418a6e2a" kind="function"><name>upsample_to_shapes</name></member>
     <member refid="namespacehmap_1a8eb3b37f9c2d4832fa1e0645bc69ac22" kind="function"><name>init_openmp</name></member>
     <member refid="namespacehmap_1afaefd4e8848d0155162b24a1a67f9479" kind="function"><name>log_openmp_info</name></member>
     <member refid="namespacehmap_1ae51dda5e070b01ad1a85b44d986f5003" kind="function"><name>add_kernel</name></member>
@@ -3484,14 +3512,11 @@
     <member refid="namespacehmap_1ad97b6a0082efd4063f7839c95a51b294" kind="function"><name>compute_gradient</name></member>
     <member refid="namespacehmap_1aa2c4a82ac72b15cac34f868be9743471" kind="function"><name>compute_gradient_norm</name></member>
     <member refid="namespacehmap_1adf49f57057904aa72f86e2331ca93cfa" kind="function"><name>snowpack_cohesion_depth</name></member>
-    <member refid="namespacehmap_1afa334b1536273837d615eee472bec2ce" kind="function"><name>snowpack_noise</name></member>
-    <member refid="namespacehmap_1a501c683a2d2aea075ceabf46aaa51b35" kind="function"><name>snowpack_pyramid</name></member>
-    <member refid="namespacehmap_1aeba698b2a8c7a311fb0d5246065b35a6" kind="function"><name>snowpack_level_fitting</name></member>
-    <member refid="namespacehmap_1a822a8ae0878dba3843a30e3466ee7025" kind="function"><name>snowpack_upsample</name></member>
+    <member refid="namespacehmap_1ae95b23f21ed5c31aa87e1d1a11558355" kind="function"><name>snowpack_noise</name></member>
     <member refid="namespacehmap_1abb410f745441118ad2329e1732b0dca6" kind="function"><name>snowpack_upsample_state</name></member>
-    <member refid="namespacehmap_1aa326b8d4d531a765995e7737a0c829cb" kind="function"><name>snowpack_melt_fields</name></member>
+    <member refid="namespacehmap_1a4c145b770733935fbb0ac0586663c5e9" kind="function"><name>snowpack_melt_fields</name></member>
     <member refid="namespacehmap_1a5e048d50968f0f0ce53d4a34d2dcb1ad" kind="function"><name>snowpack_melt</name></member>
-    <member refid="namespacehmap_1a102ad42c9182257796b8f77721ad3abe" kind="function"><name>snowpack_relax</name></member>
+    <member refid="namespacehmap_1a4927c17d25480abeb581f13f100560f6" kind="function"><name>snowpack_relax</name></member>
     <member refid="namespacehmap_1a176ab6c15340ba3c7344e662438ab683" kind="function"><name>snowpack_runout</name></member>
     <member refid="namespacehmap_1ad3c3ea25ae6fb05bd6f3caa2db26e009" kind="function"><name>snowpack_domain_width</name></member>
     <member refid="namespacehmap_1a13e17028a41795cc0633d4f433dd6427" kind="function"><name>snowpack_holding_depth</name></member>
@@ -3558,6 +3583,8 @@
   <compound refid="namespacehmap_1_1_0d152374027365003110117055357371144000331347367066" kind="namespace"><name>hmap::@152374027365003110117055357371144000331347367066</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d162041036135224134146026120343113254372323202306" kind="namespace"><name>hmap::@162041036135224134146026120343113254372323202306</name>
+  </compound>
+  <compound refid="namespacehmap_1_1_0d164060070124265014272136034145360337130030311142" kind="namespace"><name>hmap::@164060070124265014272136034145360337130030311142</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d171213212167262312176373336036143362005144313202" kind="namespace"><name>hmap::@171213212167262312176373336036143362005144313202</name>
   </compound>
@@ -4205,6 +4232,10 @@
   </compound>
   <compound refid="morphology_8hpp" kind="file"><name>morphology.hpp</name>
   </compound>
+  <compound refid="multiscale_8hpp" kind="file"><name>multiscale.hpp</name>
+  </compound>
+  <compound refid="pyramid_8hpp" kind="file"><name>pyramid.hpp</name>
+  </compound>
   <compound refid="gpu__opencl_8hpp" kind="file"><name>gpu_opencl.hpp</name>
   </compound>
   <compound refid="openmp_8hpp" kind="file"><name>openmp.hpp</name>
@@ -4789,6 +4820,8 @@
   <compound refid="signed__curvature__from__distance_8cpp" kind="file"><name>signed_curvature_from_distance.cpp</name>
   </compound>
   <compound refid="wrapper_8cpp" kind="file"><name>wrapper.cpp</name>
+  </compound>
+  <compound refid="pyramid_8cpp" kind="file"><name>pyramid.cpp</name>
   </compound>
   <compound refid="gpu__opencl_8cpp" kind="file"><name>gpu_opencl.cpp</name>
   </compound>
@@ -5803,6 +5836,14 @@
     <member refid="test__point_8cpp_1a14d34cf371d9e38f988ce5eb6fe98605" kind="function"><name>TEST</name></member>
     <member refid="test__point_8cpp_1a2ea583b8533161fdaa4eee8194e18853" kind="function"><name>TEST</name></member>
   </compound>
+  <compound refid="test__pyramid_8cpp" kind="file"><name>test_pyramid.cpp</name>
+    <member refid="test__pyramid_8cpp_1adb618daa66cc75ee5960c1baab697e84" kind="function"><name>TEST</name></member>
+    <member refid="test__pyramid_8cpp_1afaddf646e2d81d7f48cb12521eaf0c27" kind="function"><name>TEST</name></member>
+    <member refid="test__pyramid_8cpp_1a93e76076c3b9e90ea7ef05c3b9300c3f" kind="function"><name>TEST</name></member>
+    <member refid="test__pyramid_8cpp_1a19467028cfb00dfe220903b259551835" kind="function"><name>TEST</name></member>
+    <member refid="test__pyramid_8cpp_1ac034651367c83ea74f16c2bac744cbc6" kind="function"><name>TEST</name></member>
+    <member refid="test__pyramid_8cpp_1aadd920dc357a9b29eb70043c3ad8e63b" kind="function"><name>TEST</name></member>
+  </compound>
   <compound refid="test__quad__surface_8cpp" kind="file"><name>test_quad_surface.cpp</name>
     <member refid="test__quad__surface_8cpp_1ac10dc49058fc80e363d35e9cba3475b3" kind="function"><name>TEST</name></member>
     <member refid="test__quad__surface_8cpp_1a4b4c44a7e7d4256c9a64facb15c82866" kind="function"><name>TEST</name></member>
@@ -6335,6 +6376,10 @@
   <compound refid="dir_3fff8e57683f346a5b9ac4f0c61c9931" kind="dir"><name>HighMap/src/math</name>
   </compound>
   <compound refid="dir_6e375fef8169f9dfb42b397d57678e79" kind="dir"><name>HighMap/src/morphology</name>
+  </compound>
+  <compound refid="dir_0bbe76a3bf266ee6a809b4127139d936" kind="dir"><name>HighMap/include/highmap/multiscale</name>
+  </compound>
+  <compound refid="dir_8ec6da466271af6faf10594ea35abcfe" kind="dir"><name>HighMap/src/multiscale</name>
   </compound>
   <compound refid="dir_e47ebac3a1b43abbbafa1ff9f643dddd" kind="dir"><name>HighMap/include/highmap/opencl</name>
   </compound>

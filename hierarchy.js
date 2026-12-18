@@ -4,6 +4,7 @@ var hierarchy =
     [ "hmap::AffineTransform2D", "structhmap_1_1AffineTransform2D.html", null ],
     [ "hmap::Array", "classhmap_1_1Array.html", null ],
     [ "hmap::ArrayFunction", "classhmap_1_1ArrayFunction.html", null ],
+    [ "hmap::ArrayPyramid", "structhmap_1_1ArrayPyramid.html", null ],
     [ "hmap::AssertResults", "structhmap_1_1AssertResults.html", null ],
     [ "hmap::BBox2D", "structhmap_1_1BBox2D.html", null ],
     [ "hmap::Biome", "structhmap_1_1Biome.html", null ],
