@@ -1732,6 +1732,7 @@
     <member refid="classhmap_1_1Texture_1a649f727ad9179105abf080f3c041268a" kind="function"><name>Texture</name></member>
     <member refid="classhmap_1_1Texture_1ae8d74de374796b37947edd323d18fd8f" kind="function"><name>Texture</name></member>
     <member refid="classhmap_1_1Texture_1a7a16744f5dc3c95639142662390a74f6" kind="function"><name>Texture</name></member>
+    <member refid="classhmap_1_1Texture_1a88b54c91f4ca4c6e347f53c70a752cb5" kind="function"><name>Texture</name></member>
     <member refid="classhmap_1_1Texture_1a15525ba0f255ea4fdecadd930321cdea" kind="function"><name>Texture</name></member>
     <member refid="classhmap_1_1Texture_1ad74db1445dd8b2c0199bbadde6c51ce8" kind="function"><name>Texture</name></member>
     <member refid="classhmap_1_1Texture_1a1d19a3058884b5b558ffe5935f332fa1" kind="function"><name>Texture</name></member>
@@ -2277,6 +2278,10 @@
     <member refid="namespacehmap_1a22e54d4ecd4b37d658c1d9ac9531377dafd4730784e44686f7abf9a80e9d4b78f" kind="enumvalue"><name>ELP_FLAT</name></member>
     <member refid="namespacehmap_1a22e54d4ecd4b37d658c1d9ac9531377daf9b3bb1e76572464d8a6a413d9f12cef" kind="enumvalue"><name>ELP_DECREASING</name></member>
     <member refid="namespacehmap_1a22e54d4ecd4b37d658c1d9ac9531377dab5d3567f29e73ff4a65b0ac46f55d1a3" kind="enumvalue"><name>ELP_INCREASING</name></member>
+    <member refid="namespacehmap_1aba3a2b69d16590850d2a23096e3c976e" kind="enum"><name>SandColoring</name></member>
+    <member refid="namespacehmap_1aba3a2b69d16590850d2a23096e3c976eaa012216d1cfe708a1e9382db94ff8b99" kind="enumvalue"><name>SDC_COVER</name></member>
+    <member refid="namespacehmap_1aba3a2b69d16590850d2a23096e3c976ea16c2d4e1b1bc971f494826b1fee73ae9" kind="enumvalue"><name>SDC_DEPTH</name></member>
+    <member refid="namespacehmap_1aba3a2b69d16590850d2a23096e3c976ea505f370398bff60c551bbb8d15a6870f" kind="enumvalue"><name>SDC_PROCESSES</name></member>
     <member refid="namespacehmap_1ac9a3c2db7272855f66b36ab4278ea70a" kind="enum"><name>SnowpackColoring</name></member>
     <member refid="namespacehmap_1ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad" kind="enumvalue"><name>SPC_COVER</name></member>
     <member refid="namespacehmap_1ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9" kind="enumvalue"><name>SPC_DEPTH</name></member>
@@ -2675,6 +2680,8 @@
     <member refid="namespacehmap_1a7afbf122a0a23aac85c4e82ad621946e" kind="function"><name>mix</name></member>
     <member refid="namespacehmap_1a5421f279cef2873c17b26c610a7fd87a" kind="function"><name>mix_normal_map</name></member>
     <member refid="namespacehmap_1ad004d2a88b14c57b450710ff7aa0d2c9" kind="function"><name>mix_normal_map</name></member>
+    <member refid="namespacehmap_1a4a5456d1a1d4f5bd496c66de27a561f0" kind="function"><name>sand_colorize</name></member>
+    <member refid="namespacehmap_1a0322383d80fd53944c173630ecf08b3e" kind="function"><name>sand_colorize</name></member>
     <member refid="namespacehmap_1a54eb8ce4196d73517024dbe2af5af81b" kind="function"><name>shade_color</name></member>
     <member refid="namespacehmap_1a473177c74de27a056808d861d35eb1f3" kind="function"><name>shade_color</name></member>
     <member refid="namespacehmap_1aa26e98751bbe16f0223c8c117a35ec6e" kind="function"><name>shade_topographic_residual</name></member>
@@ -3332,6 +3339,7 @@
     <member refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kind="function"><name>remap</name></member>
     <member refid="namespacehmap_1a5822bf67b9f3c0dcad0525f1d4c4805d" kind="function"><name>remap</name></member>
     <member refid="namespacehmap_1ac126773f7c7af2364cfb4d7a6922ed96" kind="function"><name>rescale</name></member>
+    <member refid="namespacehmap_1a63adb2b3f8277898d845fb0466b8b843" kind="function"><name>scale_and_clamp</name></member>
     <member refid="namespacehmap_1ad0b236f6ba6c79e39064dc55cceaa33e" kind="function"><name>normalize_and_clip</name></member>
     <member refid="namespacehmap_1a8563414bbbec0c8c61ddad2fd3a358aa" kind="function"><name>merge_scatter_fields</name></member>
     <member refid="namespacehmap_1ab4941c3560b97ab54bf8590dd2696222" kind="function"><name>merge_scatter_fields</name></member>
@@ -3619,8 +3627,6 @@
   <compound refid="namespacehmap_1_1_0d307254075350223106125257356345366344127273120120" kind="namespace"><name>hmap::@307254075350223106125257356345366344127273120120</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d326076146236074035141243031117261037324376321053" kind="namespace"><name>hmap::@326076146236074035141243031117261037324376321053</name>
-  </compound>
-  <compound refid="namespacehmap_1_1_0d335312326016253337351165022257061335135017147334" kind="namespace"><name>hmap::@335312326016253337351165022257061335135017147334</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d344260074276132213062236000023152070372107226217" kind="namespace"><name>hmap::@344260074276132213062236000023152070372107226217</name>
   </compound>
@@ -4178,11 +4184,11 @@
   </compound>
   <compound refid="gradient_8hpp" kind="file"><name>gradient.hpp</name>
   </compound>
+  <compound refid="flow__graph_8hpp" kind="file"><name>flow_graph.hpp</name>
+  </compound>
   <compound refid="hydrology_8hpp" kind="file"><name>hydrology.hpp</name>
   </compound>
   <compound refid="hydrology_2hydrology_8hpp" kind="file"><name>hydrology.hpp</name>
-  </compound>
-  <compound refid="flow__graph_8hpp" kind="file"><name>flow_graph.hpp</name>
   </compound>
   <compound refid="snowpack__parameters_8hpp" kind="file"><name>snowpack_parameters.hpp</name>
   </compound>
@@ -4292,29 +4298,29 @@
   </compound>
   <compound refid="texture_8hpp" kind="file"><name>texture.hpp</name>
   </compound>
+  <compound refid="transform_8hpp" kind="file"><name>transform.hpp</name>
+  </compound>
+  <compound refid="transform_2transform_8hpp" kind="file"><name>transform.hpp</name>
+  </compound>
   <compound refid="advection__particle_8hpp" kind="file"><name>advection_particle.hpp</name>
   </compound>
   <compound refid="terrain__alignment_8hpp" kind="file"><name>terrain_alignment.hpp</name>
   </compound>
   <compound refid="texture__transform_8hpp" kind="file"><name>texture_transform.hpp</name>
   </compound>
-  <compound refid="transform_8hpp" kind="file"><name>transform.hpp</name>
-  </compound>
-  <compound refid="transform_2transform_8hpp" kind="file"><name>transform.hpp</name>
-  </compound>
   <compound refid="warp_8hpp" kind="file"><name>warp.hpp</name>
   </compound>
   <compound refid="vectors_8hpp" kind="file"><name>vectors.hpp</name>
+  </compound>
+  <compound refid="virtual__array_8hpp" kind="file"><name>virtual_array.hpp</name>
+  </compound>
+  <compound refid="virtual__array_2virtual__array_8hpp" kind="file"><name>virtual_array.hpp</name>
   </compound>
   <compound refid="communicator_8hpp" kind="file"><name>communicator.hpp</name>
   </compound>
   <compound refid="tile__storage_8hpp" kind="file"><name>tile_storage.hpp</name>
   </compound>
   <compound refid="tile__worker_8hpp" kind="file"><name>tile_worker.hpp</name>
-  </compound>
-  <compound refid="virtual__array_8hpp" kind="file"><name>virtual_array.hpp</name>
-  </compound>
-  <compound refid="virtual__array_2virtual__array_8hpp" kind="file"><name>virtual_array.hpp</name>
   </compound>
   <compound refid="virtual__array_8inl" kind="file"><name>virtual_array.inl</name>
     <member refid="virtual__array_8inl_1ab533899554e393dbefccf9a5602faa39" kind="function"><name>for_each_tile</name></member>
@@ -4438,6 +4444,8 @@
   <compound refid="colorize_8cpp" kind="file"><name>colorize.cpp</name>
   </compound>
   <compound refid="mix_8cpp" kind="file"><name>mix.cpp</name>
+  </compound>
+  <compound refid="sand__colorize_8cpp" kind="file"><name>sand_colorize.cpp</name>
   </compound>
   <compound refid="terrain__texture_8cpp" kind="file"><name>terrain_texture.cpp</name>
   </compound>
@@ -5888,6 +5896,7 @@
     <member refid="test__range_8cpp_1a83800fe321e3ee89fc5891f1b405b727" kind="function"><name>TEST</name></member>
     <member refid="test__range_8cpp_1a777604b1fbc3e78370199c872c44fa8e" kind="function"><name>TEST</name></member>
     <member refid="test__range_8cpp_1ad340867ffd9f7729edf3868aa7b1f3ce" kind="function"><name>TEST</name></member>
+    <member refid="test__range_8cpp_1a95abaaa08900d993fb2fe71ad4dfb5fc" kind="function"><name>TEST</name></member>
   </compound>
   <compound refid="test__recast_8cpp" kind="file"><name>test_recast.cpp</name>
     <member refid="test__recast_8cpp_1a76e57d66497f40741e9027e31ad676b9" kind="function"><name>TEST</name></member>
@@ -6103,6 +6112,8 @@
     <member refid="test__terrain__tri__mesh_8cpp_1adcf8714d1378952213b3151088a57be6" kind="function"><name>TEST</name></member>
   </compound>
   <compound refid="test__texture_8cpp" kind="file"><name>test_texture.cpp</name>
+    <member refid="test__texture_8cpp_1a6cac761674021de8b5bbe804713a9e4b" kind="function"><name>TEST</name></member>
+    <member refid="test__texture_8cpp_1a9a29e73c518f68dfef97f18d643f159d" kind="function"><name>TEST</name></member>
     <member refid="test__texture_8cpp_1a4405a808cd5494737bc748a446d31c55" kind="function"><name>TEST</name></member>
     <member refid="test__texture_8cpp_1aeb82a4f8fba7e0397af21d7883eec5bc" kind="function"><name>TEST</name></member>
     <member refid="test__texture_8cpp_1ace0164d5571b05ec652985e6833139e5" kind="function"><name>TEST</name></member>

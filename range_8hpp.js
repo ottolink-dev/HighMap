@@ -32,5 +32,6 @@ var range_8hpp =
     [ "hmap::remap", "namespacehmap.html#a262e6495cb2d02598f36a2b46114b2b4", null ],
     [ "hmap::remap", "namespacehmap.html#a5822bf67b9f3c0dcad0525f1d4c4805d", null ],
     [ "hmap::rescale", "namespacehmap.html#ac126773f7c7af2364cfb4d7a6922ed96", null ],
+    [ "hmap::scale_and_clamp", "namespacehmap.html#a63adb2b3f8277898d845fb0466b8b843", null ],
     [ "hmap::normalize_and_clip", "namespacehmap.html#ad0b236f6ba6c79e39064dc55cceaa33e", null ]
 ];

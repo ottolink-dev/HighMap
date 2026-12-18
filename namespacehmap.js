@@ -208,6 +208,11 @@ var namespacehmap =
       [ "ELP_DECREASING", "namespacehmap.html#a22e54d4ecd4b37d658c1d9ac9531377daf9b3bb1e76572464d8a6a413d9f12cef", null ],
       [ "ELP_INCREASING", "namespacehmap.html#a22e54d4ecd4b37d658c1d9ac9531377dab5d3567f29e73ff4a65b0ac46f55d1a3", null ]
     ] ],
+    [ "SandColoring", "namespacehmap.html#aba3a2b69d16590850d2a23096e3c976e", [
+      [ "SDC_COVER", "namespacehmap.html#aba3a2b69d16590850d2a23096e3c976eaa012216d1cfe708a1e9382db94ff8b99", null ],
+      [ "SDC_DEPTH", "namespacehmap.html#aba3a2b69d16590850d2a23096e3c976ea16c2d4e1b1bc971f494826b1fee73ae9", null ],
+      [ "SDC_PROCESSES", "namespacehmap.html#aba3a2b69d16590850d2a23096e3c976ea505f370398bff60c551bbb8d15a6870f", null ]
+    ] ],
     [ "SnowpackColoring", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70a", [
       [ "SPC_COVER", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad", null ],
       [ "SPC_DEPTH", "namespacehmap.html#ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9", null ],
@@ -631,6 +636,8 @@ var namespacehmap =
     [ "mix", "namespacehmap.html#a7afbf122a0a23aac85c4e82ad621946e", null ],
     [ "mix_normal_map", "namespacehmap.html#a5421f279cef2873c17b26c610a7fd87a", null ],
     [ "mix_normal_map", "namespacehmap.html#ad004d2a88b14c57b450710ff7aa0d2c9", null ],
+    [ "sand_colorize", "namespacehmap.html#a4a5456d1a1d4f5bd496c66de27a561f0", null ],
+    [ "sand_colorize", "namespacehmap.html#a0322383d80fd53944c173630ecf08b3e", null ],
     [ "shade_color", "namespacehmap.html#a54eb8ce4196d73517024dbe2af5af81b", null ],
     [ "shade_color", "namespacehmap.html#a473177c74de27a056808d861d35eb1f3", null ],
     [ "shade_topographic_residual", "namespacehmap.html#aa26e98751bbe16f0223c8c117a35ec6e", null ],
@@ -1288,6 +1295,7 @@ var namespacehmap =
     [ "remap", "namespacehmap.html#a262e6495cb2d02598f36a2b46114b2b4", null ],
     [ "remap", "namespacehmap.html#a5822bf67b9f3c0dcad0525f1d4c4805d", null ],
     [ "rescale", "namespacehmap.html#ac126773f7c7af2364cfb4d7a6922ed96", null ],
+    [ "scale_and_clamp", "namespacehmap.html#a63adb2b3f8277898d845fb0466b8b843", null ],
     [ "normalize_and_clip", "namespacehmap.html#ad0b236f6ba6c79e39064dc55cceaa33e", null ],
     [ "merge_scatter_fields", "namespacehmap.html#a8563414bbbec0c8c61ddad2fd3a358aa", null ],
     [ "merge_scatter_fields", "namespacehmap.html#ab4941c3560b97ab54bf8590dd2696222", null ],

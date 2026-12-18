@@ -402,6 +402,25 @@
         </inbodydescription>
         <location file="tests/src/test_range.cpp" line="234" column="1" bodyfile="tests/src/test_range.cpp" bodystart="234" bodyend="265"/>
       </memberdef>
+      <memberdef kind="function" id="test__range_8cpp_1a95abaaa08900d993fb2fe71ad4dfb5fc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>TEST</definition>
+        <argsstring>(RangeScaleAndClamp, DefaultAndCustomBounds)</argsstring>
+        <name>TEST</name>
+        <param>
+          <type>RangeScaleAndClamp</type>
+        </param>
+        <param>
+          <type>DefaultAndCustomBounds</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="tests/src/test_range.cpp" line="267" column="1" bodyfile="tests/src/test_range.cpp" bodystart="267" bodyend="290"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
@@ -673,6 +692,31 @@
 <codeline lineno="263"><highlight class="normal"><sp/><sp/><sp/><sp/>value<sp/>=<sp/><ref refid="namespacehmap_1a374c6a8ff3d27e854a254139435c5d8d" kindref="member">clamp_min_smooth</ref>(value,<sp/>0.f,<sp/>0.f);</highlight></codeline>
 <codeline lineno="264"><highlight class="normal"><sp/><sp/>check(a,<sp/>{0.f,<sp/>0.f,<sp/>0.5f,<sp/>1.f,<sp/>2.f});</highlight></codeline>
 <codeline lineno="265"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"></highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><ref refid="namespacehmap_1a918b37acd00e44d57629937ccbdaf676" kindref="member">TEST</ref>(RangeScaleAndClamp,<sp/>DefaultAndCustomBounds)</highlight></codeline>
+<codeline lineno="268"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>input<sp/>=<sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref>({{-1.f,<sp/>0.f,<sp/>0.25f,<sp/>1.f}});</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"></highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>unit<sp/>=<sp/><ref refid="namespacehmap_1a63adb2b3f8277898d845fb0466b8b843" kindref="member">scale_and_clamp</ref>(input,<sp/>2.f);</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(unit(0,<sp/>0),<sp/>0.f);</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(unit(0,<sp/>1),<sp/>0.f);</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(unit(0,<sp/>2),<sp/>0.5f);</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(unit(0,<sp/>3),<sp/>1.f);</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"></highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>negative_scale<sp/>=<sp/><ref refid="namespacehmap_1a63adb2b3f8277898d845fb0466b8b843" kindref="member">scale_and_clamp</ref>(input,<sp/>-2.f);</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(negative_scale(0,<sp/>0),<sp/>1.f);</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(negative_scale(0,<sp/>1),<sp/>0.f);</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(negative_scale(0,<sp/>2),<sp/>0.f);</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(negative_scale(0,<sp/>3),<sp/>0.f);</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"></highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>custom<sp/>=<sp/><ref refid="namespacehmap_1a63adb2b3f8277898d845fb0466b8b843" kindref="member">scale_and_clamp</ref>(input,<sp/>2.f,<sp/>-1.f,<sp/>0.8f);</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(custom(0,<sp/>0),<sp/>-1.f);</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(custom(0,<sp/>1),<sp/>0.f);</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(custom(0,<sp/>2),<sp/>0.5f);</highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(custom(0,<sp/>3),<sp/>0.8f);</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"></highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/>EXPECT_EQ(<ref refid="namespacehmap_1a63adb2b3f8277898d845fb0466b8b843" kindref="member">scale_and_clamp</ref>(<ref refid="classhmap_1_1Array" kindref="compound">Array</ref>(),<sp/>2.f).size(),<sp/>0);</highlight></codeline>
+<codeline lineno="290"><highlight class="normal">}</highlight></codeline>
     </programlisting>
     <location file="tests/src/test_range.cpp"/>
   </compounddef>

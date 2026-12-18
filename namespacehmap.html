@@ -413,6 +413,11 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a22e54d4ecd4b37d658c1d9ac9531377daf9b3bb1e76572464d8a6a413d9f12cef">ELP_DECREASING</a>
 , <a class="el" href="#a22e54d4ecd4b37d658c1d9ac9531377dab5d3567f29e73ff4a65b0ac46f55d1a3">ELP_INCREASING</a>
  }</td></tr>
+<tr class="memitem:aba3a2b69d16590850d2a23096e3c976e" id="r_aba3a2b69d16590850d2a23096e3c976e"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba3a2b69d16590850d2a23096e3c976e">SandColoring</a> : int { <a class="el" href="#aba3a2b69d16590850d2a23096e3c976eaa012216d1cfe708a1e9382db94ff8b99">SDC_COVER</a>
+, <a class="el" href="#aba3a2b69d16590850d2a23096e3c976ea16c2d4e1b1bc971f494826b1fee73ae9">SDC_DEPTH</a>
+, <a class="el" href="#aba3a2b69d16590850d2a23096e3c976ea505f370398bff60c551bbb8d15a6870f">SDC_PROCESSES</a>
+ }</td></tr>
+<tr class="memdesc:aba3a2b69d16590850d2a23096e3c976e"><td class="mdescLeft">&#160;</td><td class="mdescRight">What <a class="el" href="#a4a5456d1a1d4f5bd496c66de27a561f0" title="Color view of a sand layer or aeolian simulation, meant for inspection.">hmap::sand_colorize</a> shows.  <a href="#aba3a2b69d16590850d2a23096e3c976e">More...</a><br /></td></tr>
 <tr class="memitem:ac9a3c2db7272855f66b36ab4278ea70a" id="r_ac9a3c2db7272855f66b36ab4278ea70a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70a">SnowpackColoring</a> : int { <a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70aaf4d480e8a584599f307d1b7480450bad">SPC_COVER</a>
 , <a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70aa4894ff6d960da14d42ab23caf245f9c9">SPC_DEPTH</a>
 , <a class="el" href="#ac9a3c2db7272855f66b36ab4278ea70aaa423e441561397d53a6b3877d60a7fcf">SPC_PROCESSES</a>
@@ -1009,6 +1014,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a5421f279cef2873c17b26c610a7fd87a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blend two normal maps into a single output normal map.  <br /></td></tr>
 <tr class="memitem:ad004d2a88b14c57b450710ff7aa0d2c9" id="r_ad004d2a88b14c57b450710ff7aa0d2c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Texture.html">Texture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad004d2a88b14c57b450710ff7aa0d2c9">mix_normal_map</a> (const std::vector&lt; const <a class="el" href="classhmap_1_1Array.html">Array</a> * &gt; &amp;nmap_base, const std::vector&lt; const <a class="el" href="classhmap_1_1Array.html">Array</a> * &gt; &amp;nmap_detail, float detail_scaling, <a class="el" href="#abc952321c99ec11d60b4037e3d27db9b">NormalMapBlendingMethod</a> blending_method)</td></tr>
 <tr class="memdesc:ad004d2a88b14c57b450710ff7aa0d2c9"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="#a5421f279cef2873c17b26c610a7fd87a" title="Blend two normal maps into a single output normal map.">mix_normal_map()</a> on channels given as arrays (base: 3 or 4 channels, the fourth one being the alpha; detail: at least 3), without first copying them into textures.  <br /></td></tr>
+<tr class="memitem:a4a5456d1a1d4f5bd496c66de27a561f0" id="r_a4a5456d1a1d4f5bd496c66de27a561f0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Texture.html">Texture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a5456d1a1d4f5bd496c66de27a561f0">sand_colorize</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;sand_depth, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;coverage, float depth_ref, float repose_slope=0.65<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, <a class="el" href="#aba3a2b69d16590850d2a23096e3c976e">SandColoring</a> coloring=<a class="el" href="#aba3a2b69d16590850d2a23096e3c976eaa012216d1cfe708a1e9382db94ff8b99">SDC_COVER</a>, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_abrasion=nullptr, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_vegetation=nullptr, glm::vec3 sand_color={0.86<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.74<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.52<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>}, glm::vec3 ground_color={0.38<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.31<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.25<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>}, const <a class="el" href="structhmap_1_1UvTile.html">UvTile</a> &amp;region=<a class="el" href="structhmap_1_1UvTile.html#a3a8878fea7b8e8885ab62c31fcc0d4ac">UvTile::dummy</a>())</td></tr>
+<tr class="memdesc:a4a5456d1a1d4f5bd496c66de27a561f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color view of a sand layer or aeolian simulation, meant for inspection.  <br /></td></tr>
+<tr class="memitem:a0322383d80fd53944c173630ecf08b3e" id="r_a0322383d80fd53944c173630ecf08b3e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Texture.html">Texture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0322383d80fd53944c173630ecf08b3e">sand_colorize</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;sand_depth, float depth_ref, float repose_slope=0.65<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, <a class="el" href="#aba3a2b69d16590850d2a23096e3c976e">SandColoring</a> coloring=<a class="el" href="#aba3a2b69d16590850d2a23096e3c976eaa012216d1cfe708a1e9382db94ff8b99">SDC_COVER</a>, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_abrasion=nullptr, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_vegetation=nullptr, glm::vec3 sand_color={0.86<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.74<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.52<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>}, glm::vec3 ground_color={0.38<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.31<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.25<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>}, const <a class="el" href="structhmap_1_1UvTile.html">UvTile</a> &amp;region=<a class="el" href="structhmap_1_1UvTile.html#a3a8878fea7b8e8885ab62c31fcc0d4ac">UvTile::dummy</a>())</td></tr>
+<tr class="memdesc:a0322383d80fd53944c173630ecf08b3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color view of an aeolian simulation (derives ground cover from sand thickness).  <br /></td></tr>
 <tr class="memitem:a54eb8ce4196d73517024dbe2af5af81b" id="r_a54eb8ce4196d73517024dbe2af5af81b"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54eb8ce4196d73517024dbe2af5af81b">shade_color</a> (const glm::vec3 &amp;color, float t)</td></tr>
 <tr class="memdesc:a54eb8ce4196d73517024dbe2af5af81b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adjust color by shading parameter t clamped to [0, 1].  <br /></td></tr>
 <tr class="memitem:a473177c74de27a056808d861d35eb1f3" id="r_a473177c74de27a056808d861d35eb1f3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a473177c74de27a056808d861d35eb1f3">shade_color</a> (<a class="el" href="classhmap_1_1Texture.html">Texture</a> &amp;tex, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;factor)</td></tr>
@@ -2289,6 +2298,8 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <tr class="memdesc:a5822bf67b9f3c0dcad0525f1d4c4805d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remap array elements from a starting range to a target range (default range).  <br /></td></tr>
 <tr class="memitem:ac126773f7c7af2364cfb4d7a6922ed96" id="r_ac126773f7c7af2364cfb4d7a6922ed96"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac126773f7c7af2364cfb4d7a6922ed96">rescale</a> (<a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, float scaling, float vref=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>)</td></tr>
 <tr class="memdesc:ac126773f7c7af2364cfb4d7a6922ed96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remap array elements from a starting range to a target range.  <br /></td></tr>
+<tr class="memitem:a63adb2b3f8277898d845fb0466b8b843" id="r_a63adb2b3f8277898d845fb0466b8b843"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63adb2b3f8277898d845fb0466b8b843">scale_and_clamp</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, float <a class="el" href="#a7e352e19687bc236a6360e56ec92251e">scale</a>, float vmin=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float vmax=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>)</td></tr>
+<tr class="memdesc:a63adb2b3f8277898d845fb0466b8b843"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a copy of an array scaled by a factor and clamped to a range.  <br /></td></tr>
 <tr class="memitem:ad0b236f6ba6c79e39064dc55cceaa33e" id="r_ad0b236f6ba6c79e39064dc55cceaa33e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0b236f6ba6c79e39064dc55cceaa33e">normalize_and_clip</a> (<a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, float multiplier=2.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, bool smooth_transition=true, bool range_01=false, <a class="el" href="classhmap_1_1ICommunicator.html">ICommunicator</a> &amp;comm=<a class="el" href="classhmap_1_1SingleArrayComm.html#a4cc8e4cdcf75624d4dbf641f4da8435a">SingleArrayComm::instance</a>())</td></tr>
 <tr class="memdesc:ad0b236f6ba6c79e39064dc55cceaa33e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Normalize an array around its mean and clip values.  <br /></td></tr>
 <tr class="memitem:a8563414bbbec0c8c61ddad2fd3a358aa" id="r_a8563414bbbec0c8c61ddad2fd3a358aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1ScatterField.html">ScatterField</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8563414bbbec0c8c61ddad2fd3a358aa">merge_scatter_fields</a> (const std::vector&lt; <a class="el" href="classhmap_1_1ScatterField.html">ScatterField</a> &gt; &amp;fields, bool merge_by_class=true)</td></tr>
@@ -2893,6 +2904,30 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="a22e54d4ecd4b37d658c1d9ac9531377dafd4730784e44686f7abf9a80e9d4b78f" name="a22e54d4ecd4b37d658c1d9ac9531377dafd4730784e44686f7abf9a80e9d4b78f"></a>ELP_FLAT&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a22e54d4ecd4b37d658c1d9ac9531377daf9b3bb1e76572464d8a6a413d9f12cef" name="a22e54d4ecd4b37d658c1d9ac9531377daf9b3bb1e76572464d8a6a413d9f12cef"></a>ELP_DECREASING&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a22e54d4ecd4b37d658c1d9ac9531377dab5d3567f29e73ff4a65b0ac46f55d1a3" name="a22e54d4ecd4b37d658c1d9ac9531377dab5d3567f29e73ff4a65b0ac46f55d1a3"></a>ELP_INCREASING&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="aba3a2b69d16590850d2a23096e3c976e" name="aba3a2b69d16590850d2a23096e3c976e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba3a2b69d16590850d2a23096e3c976e">&#9670;&#160;</a></span>SandColoring</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#aba3a2b69d16590850d2a23096e3c976e">hmap::SandColoring</a> : int</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>What <a class="el" href="#a4a5456d1a1d4f5bd496c66de27a561f0" title="Color view of a sand layer or aeolian simulation, meant for inspection.">hmap::sand_colorize</a> shows. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aba3a2b69d16590850d2a23096e3c976eaa012216d1cfe708a1e9382db94ff8b99" name="aba3a2b69d16590850d2a23096e3c976eaa012216d1cfe708a1e9382db94ff8b99"></a>SDC_COVER&#160;</td><td class="fielddoc"><p>Sand over the bare bedrock. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aba3a2b69d16590850d2a23096e3c976ea16c2d4e1b1bc971f494826b1fee73ae9" name="aba3a2b69d16590850d2a23096e3c976ea16c2d4e1b1bc971f494826b1fee73ae9"></a>SDC_DEPTH&#160;</td><td class="fielddoc"><p>Sand thickness as a color ramp over the bare bedrock. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aba3a2b69d16590850d2a23096e3c976ea505f370398bff60c551bbb8d15a6870f" name="aba3a2b69d16590850d2a23096e3c976ea505f370398bff60c551bbb8d15a6870f"></a>SDC_PROCESSES&#160;</td><td class="fielddoc"><p>Slipfaces, bedrock abrasion and anchoring vegetation. </p>
+</td></tr>
 </table>
 
 </div>
@@ -10027,9 +10062,9 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="ttc" id="aclasshmap_1_1Texture_html"><div class="ttname"><a href="classhmap_1_1Texture.html">hmap::Texture</a></div><div class="ttdoc">A class to represent a multi-channel texture using planar hmap::Array storage.</div><div class="ttdef"><b>Definition</b> texture.hpp:37</div></div>
 <div class="ttc" id="anamespacehmap_html_a7634a1bb2505ae11370c431b0b1fd9ea"><div class="ttname"><a href="#a7634a1bb2505ae11370c431b0b1fd9ea">hmap::color_adjust</a></div><div class="ttdeci">void color_adjust(Array &amp;r, Array &amp;g, Array &amp;b, ColorAdjust param, glm::ivec2 dither_seed)</div><div class="ttdoc">Apply color correction and tonemapping to RGB arrays.</div><div class="ttdef"><b>Definition</b> color_adjust.cpp:44</div></div>
 <div class="ttc" id="anamespacehmap_html_a829cc9b8788f9387bcfd7be724b86f14"><div class="ttname"><a href="#a829cc9b8788f9387bcfd7be724b86f14">hmap::colorize</a></div><div class="ttdeci">Texture colorize(const Array &amp;array, float vmin, float vmax, int cmap, bool hillshading, bool reverse=false, const Array *p_noise=nullptr)</div><div class="ttdoc">Apply colorization to an array.</div><div class="ttdef"><b>Definition</b> colorize.cpp:119</div></div>
-<div class="ttc" id="astructhmap_1_1ColorAdjust_html"><div class="ttname"><a href="structhmap_1_1ColorAdjust.html">hmap::ColorAdjust</a></div><div class="ttdef"><b>Definition</b> colorize.hpp:79</div></div>
-<div class="ttc" id="astructhmap_1_1ColorAdjust_html_a22890080427433e2c75ad3f15d3fc2b8"><div class="ttname"><a href="structhmap_1_1ColorAdjust.html#a22890080427433e2c75ad3f15d3fc2b8">hmap::ColorAdjust::saturation</a></div><div class="ttdeci">float saturation</div><div class="ttdef"><b>Definition</b> colorize.hpp:84</div></div>
-<div class="ttc" id="astructhmap_1_1ColorAdjust_html_a9d4b1c3d2a6af81d3d5c61491782a74d"><div class="ttname"><a href="structhmap_1_1ColorAdjust.html#a9d4b1c3d2a6af81d3d5c61491782a74d">hmap::ColorAdjust::contrast</a></div><div class="ttdeci">float contrast</div><div class="ttdef"><b>Definition</b> colorize.hpp:83</div></div>
+<div class="ttc" id="astructhmap_1_1ColorAdjust_html"><div class="ttname"><a href="structhmap_1_1ColorAdjust.html">hmap::ColorAdjust</a></div><div class="ttdef"><b>Definition</b> colorize.hpp:89</div></div>
+<div class="ttc" id="astructhmap_1_1ColorAdjust_html_a22890080427433e2c75ad3f15d3fc2b8"><div class="ttname"><a href="structhmap_1_1ColorAdjust.html#a22890080427433e2c75ad3f15d3fc2b8">hmap::ColorAdjust::saturation</a></div><div class="ttdeci">float saturation</div><div class="ttdef"><b>Definition</b> colorize.hpp:94</div></div>
+<div class="ttc" id="astructhmap_1_1ColorAdjust_html_a9d4b1c3d2a6af81d3d5c61491782a74d"><div class="ttname"><a href="structhmap_1_1ColorAdjust.html#a9d4b1c3d2a6af81d3d5c61491782a74d">hmap::ColorAdjust::contrast</a></div><div class="ttdeci">float contrast</div><div class="ttdef"><b>Definition</b> colorize.hpp:93</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_color_adjust.png" alt=""/>
 </div>
@@ -10285,8 +10320,8 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">  lum.<a class="code hl_function" href="classhmap_1_1Array.html#a6059ab180f26a5580f6b271b78836ce4">to_png_grayscale</a>(<span class="stringliteral">&quot;ex_texture_luminance.png&quot;</span>);</div>
 <div class="line">}</div>
 <div class="ttc" id="aclasshmap_1_1Array_html_a6059ab180f26a5580f6b271b78836ce4"><div class="ttname"><a href="classhmap_1_1Array.html#a6059ab180f26a5580f6b271b78836ce4">hmap::Array::to_png_grayscale</a></div><div class="ttdeci">void to_png_grayscale(const std::string &amp;fname, int depth=0, float vmin=0.f, float vmax=0.f) const</div><div class="ttdoc">Export the array as a grayscale PNG image file with specified bit depth.</div><div class="ttdef"><b>Definition</b> io.cpp:146</div></div>
-<div class="ttc" id="aclasshmap_1_1Texture_html_a8459decef6432076cc6f307d8719f012"><div class="ttname"><a href="classhmap_1_1Texture.html#a8459decef6432076cc6f307d8719f012">hmap::Texture::to_png</a></div><div class="ttdeci">void to_png(const std::string &amp;fname, int depth=CV_8U) const</div><div class="ttdoc">Saves the Texture as an image file (e.g. PNG).</div><div class="ttdef"><b>Definition</b> texture.cpp:256</div></div>
-<div class="ttc" id="anamespacehmap_html_ad3b2ee0d951dd1116cc489ab96600c0fadb442265791dc4c41e19aa2d350bd15d"><div class="ttname"><a href="#ad3b2ee0d951dd1116cc489ab96600c0fadb442265791dc4c41e19aa2d350bd15d">hmap::MM_LINEAR</a></div><div class="ttdeci">@ MM_LINEAR</div><div class="ttdoc">Linear RGB mixing.</div><div class="ttdef"><b>Definition</b> colorize.hpp:56</div></div>
+<div class="ttc" id="aclasshmap_1_1Texture_html_a8459decef6432076cc6f307d8719f012"><div class="ttname"><a href="classhmap_1_1Texture.html#a8459decef6432076cc6f307d8719f012">hmap::Texture::to_png</a></div><div class="ttdeci">void to_png(const std::string &amp;fname, int depth=CV_8U) const</div><div class="ttdoc">Saves the Texture as an image file (e.g. PNG).</div><div class="ttdef"><b>Definition</b> texture.cpp:263</div></div>
+<div class="ttc" id="anamespacehmap_html_ad3b2ee0d951dd1116cc489ab96600c0fadb442265791dc4c41e19aa2d350bd15d"><div class="ttname"><a href="#ad3b2ee0d951dd1116cc489ab96600c0fadb442265791dc4c41e19aa2d350bd15d">hmap::MM_LINEAR</a></div><div class="ttdeci">@ MM_LINEAR</div><div class="ttdoc">Linear RGB mixing.</div><div class="ttdef"><b>Definition</b> colorize.hpp:66</div></div>
 <div class="ttc" id="anamespacehmap_html_ad5894053c042e2076fbbc7003bf69451"><div class="ttname"><a href="#ad5894053c042e2076fbbc7003bf69451">hmap::mix</a></div><div class="ttdeci">Texture mix(const Texture &amp;tex1, const Texture &amp;tex2, MixMethod method=MM_SQRT_AVG)</div><div class="ttdoc">Mix two textures into an output texture.</div><div class="ttdef"><b>Definition</b> mix.cpp:93</div></div>
 <div class="ttc" id="anamespacehmap_html_af57ba0aebe498d0b79b91159d7e600b5"><div class="ttname"><a href="#af57ba0aebe498d0b79b91159d7e600b5">hmap::luminance</a></div><div class="ttdeci">Array luminance(const Texture &amp;tex)</div><div class="ttdoc">Compute luminance from a Texture.</div><div class="ttdef"><b>Definition</b> colorize.cpp:845</div></div>
 </div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="test__texture_8cpp.html">tests/src/test_texture.cpp</a> (TextureColorize.CustomColormapAndOperations) </dd></dl>
@@ -10862,8 +10897,8 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_ad3b2ee0d951dd1116cc489ab96600c0fa1f0467ead0c69d25b41b6838f330902e"><div class="ttname"><a href="#ad3b2ee0d951dd1116cc489ab96600c0fa1f0467ead0c69d25b41b6838f330902e">hmap::MM_MIXBOX</a></div><div class="ttdeci">@ MM_MIXBOX</div><div class="ttdoc">Physical pigment-based mixing (Mixbox).</div><div class="ttdef"><b>Definition</b> colorize.hpp:58</div></div>
-<div class="ttc" id="anamespacehmap_html_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9"><div class="ttname"><a href="#ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9">hmap::MM_SQRT_AVG</a></div><div class="ttdeci">@ MM_SQRT_AVG</div><div class="ttdoc">Square-root average mixing.</div><div class="ttdef"><b>Definition</b> colorize.hpp:57</div></div>
+<div class="ttc" id="anamespacehmap_html_ad3b2ee0d951dd1116cc489ab96600c0fa1f0467ead0c69d25b41b6838f330902e"><div class="ttname"><a href="#ad3b2ee0d951dd1116cc489ab96600c0fa1f0467ead0c69d25b41b6838f330902e">hmap::MM_MIXBOX</a></div><div class="ttdeci">@ MM_MIXBOX</div><div class="ttdoc">Physical pigment-based mixing (Mixbox).</div><div class="ttdef"><b>Definition</b> colorize.hpp:68</div></div>
+<div class="ttc" id="anamespacehmap_html_ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9"><div class="ttname"><a href="#ad3b2ee0d951dd1116cc489ab96600c0fa87c04d9fc25c1a1408df6899b50a96b9">hmap::MM_SQRT_AVG</a></div><div class="ttdeci">@ MM_SQRT_AVG</div><div class="ttdoc">Square-root average mixing.</div><div class="ttdef"><b>Definition</b> colorize.hpp:67</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_mixbox_linear.png" alt=""/>
 </div>
@@ -11275,6 +11310,170 @@ spacing</span> at their farthest interior point, or sink by the same amount when
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Blended <a class="el" href="classhmap_1_1Texture.html" title="A class to represent a multi-channel texture using planar hmap::Array storage.">Texture</a> normal map. </dd></dl>
+
+</div>
+</div>
+<a id="a4a5456d1a1d4f5bd496c66de27a561f0" name="a4a5456d1a1d4f5bd496c66de27a561f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a5456d1a1d4f5bd496c66de27a561f0">&#9670;&#160;</a></span>sand_colorize() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Texture.html">Texture</a> hmap::sand_colorize </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>sand_depth</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>coverage</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>depth_ref</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>repose_slope</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.65<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aba3a2b69d16590850d2a23096e3c976e">SandColoring</a></td>          <td class="paramname"><span class="paramname"><em>coloring</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#aba3a2b69d16590850d2a23096e3c976eaa012216d1cfe708a1e9382db94ff8b99">SDC_COVER</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_abrasion</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_vegetation</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>sand_color</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{0.86<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>,&#160;0.74<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>,&#160;0.52<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>ground_color</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{0.38<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>,&#160;0.31<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>,&#160;0.25<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1UvTile.html">UvTile</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>region</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structhmap_1_1UvTile.html#a3a8878fea7b8e8885ab62c31fcc0d4ac">UvTile::dummy</a>()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Color view of a sand layer or aeolian simulation, meant for inspection. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">z</td><td>Total terrain elevation (bedrock + sand). </td></tr>
+    <tr><td class="paramname">sand_depth</td><td>Sand thickness (e.g. <span class="tt">p_sediment_map</span> from <a class="el" href="#ad7665d5cdc91b045c5b95db5497e24e8" title="Simulates wind-driven aeolian terrain erosion, sand transport, and dune dynamics on GPU.">hmap::aeolian_erosion</a>). </td></tr>
+    <tr><td class="paramname">coverage</td><td>Sand cover mask in [0, 1]. </td></tr>
+    <tr><td class="paramname">depth_ref</td><td>Reference sand thickness, used to scale color ramps. </td></tr>
+    <tr><td class="paramname">repose_slope</td><td>Repose slope of dry sand, rise over run (~tan(33°) = 0.65). </td></tr>
+    <tr><td class="paramname">coloring</td><td>What to show. </td></tr>
+    <tr><td class="paramname">p_abrasion</td><td>Optional bedrock abrasion depth (initial - final bedrock, for SDC_PROCESSES). </td></tr>
+    <tr><td class="paramname">p_vegetation</td><td>Optional vegetation density mask in [0, 1] (for SDC_PROCESSES). </td></tr>
+    <tr><td class="paramname">sand_color</td><td>Color of the sand. </td></tr>
+    <tr><td class="paramname">ground_color</td><td>Color of the bare bedrock. </td></tr>
+    <tr><td class="paramname">region</td><td>Normalized UV-domain tile descriptor. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Opaque RGBA texture. </dd></dl>
+
+</div>
+</div>
+<a id="a0322383d80fd53944c173630ecf08b3e" name="a0322383d80fd53944c173630ecf08b3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0322383d80fd53944c173630ecf08b3e">&#9670;&#160;</a></span>sand_colorize() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Texture.html">Texture</a> hmap::sand_colorize </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>sand_depth</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>depth_ref</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>repose_slope</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.65<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aba3a2b69d16590850d2a23096e3c976e">SandColoring</a></td>          <td class="paramname"><span class="paramname"><em>coloring</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#aba3a2b69d16590850d2a23096e3c976eaa012216d1cfe708a1e9382db94ff8b99">SDC_COVER</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_abrasion</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_vegetation</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>sand_color</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{0.86<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>,&#160;0.74<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>,&#160;0.52<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>ground_color</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{0.38<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>,&#160;0.31<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>,&#160;0.25<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1UvTile.html">UvTile</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>region</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structhmap_1_1UvTile.html#a3a8878fea7b8e8885ab62c31fcc0d4ac">UvTile::dummy</a>()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Color view of an aeolian simulation (derives ground cover from sand thickness). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">z</td><td>Total terrain elevation (bedrock + sand). </td></tr>
+    <tr><td class="paramname">sand_depth</td><td>Sand thickness (e.g. <span class="tt">p_sediment_map</span> from <a class="el" href="#ad7665d5cdc91b045c5b95db5497e24e8" title="Simulates wind-driven aeolian terrain erosion, sand transport, and dune dynamics on GPU.">hmap::aeolian_erosion</a>). </td></tr>
+    <tr><td class="paramname">depth_ref</td><td>Reference sand thickness, used to scale cover and color ramps. </td></tr>
+    <tr><td class="paramname">repose_slope</td><td>Repose slope of dry sand, rise over run (~tan(33°) = 0.65). </td></tr>
+    <tr><td class="paramname">coloring</td><td>What to show. </td></tr>
+    <tr><td class="paramname">p_abrasion</td><td>Optional bedrock abrasion depth (for SDC_PROCESSES). </td></tr>
+    <tr><td class="paramname">p_vegetation</td><td>Optional vegetation density mask in [0, 1] (for SDC_PROCESSES). </td></tr>
+    <tr><td class="paramname">sand_color</td><td>Color of the sand. </td></tr>
+    <tr><td class="paramname">ground_color</td><td>Color of the bare bedrock. </td></tr>
+    <tr><td class="paramname">region</td><td>Normalized UV-domain tile descriptor. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Opaque RGBA texture. </dd></dl>
 
 </div>
 </div>
@@ -12132,6 +12331,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">float</span> smax = 0.01f;</div>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z_bumps = bed_bumps + <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a>(shape, smax);</div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> sed_bumps;</div>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_function" href="#ad7665d5cdc91b045c5b95db5497e24e8">hmap::aeolian_erosion</a>(z_bumps,</div>
 <div class="line">                        steps,</div>
@@ -12140,7 +12340,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">                        <span class="comment">/* p_bedrock */</span> &amp;bed_bumps,</div>
 <div class="line">                        <span class="comment">/* p_vegetation */</span> <span class="keyword">nullptr</span>,</div>
 <div class="line">                        <span class="comment">/* p_abrasion_mask */</span> <span class="keyword">nullptr</span>,</div>
-<div class="line">                        <span class="comment">/* p_sediment_map */</span> <span class="keyword">nullptr</span>,</div>
+<div class="line">                        <span class="comment">/* p_sediment_map */</span> &amp;sed_bumps,</div>
 <div class="line">                        <span class="comment">/* p_bedrock_map */</span> <span class="keyword">nullptr</span>,</div>
 <div class="line">                        <span class="comment">/* cell_size */</span> -1.f,</div>
 <div class="line">                        <span class="comment">/* matter_to_move */</span> smax / 50.f,</div>
@@ -12153,7 +12353,14 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">                        <span class="comment">/* repose_rate */</span> 0.35f);</div>
 <div class="line"> </div>
 <div class="line">  bed_bumps.<a class="code hl_function" href="classhmap_1_1Array.html#a00b8f7462c1e22b1da8a67ec62d4c8c8">dump</a>(<span class="stringliteral">&quot;z.png&quot;</span>);</div>
-<div class="line">  (z_bumps - bed_bumps).dump(<span class="stringliteral">&quot;s.png&quot;</span>);</div>
+<div class="line">  sed_bumps.<a class="code hl_function" href="classhmap_1_1Array.html#a00b8f7462c1e22b1da8a67ec62d4c8c8">dump</a>(<span class="stringliteral">&quot;s.png&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Texture.html">hmap::Texture</a> sand_tex = <a class="code hl_function" href="#a4a5456d1a1d4f5bd496c66de27a561f0">hmap::sand_colorize</a>(z_bumps,</div>
+<div class="line">                                               sed_bumps,</div>
+<div class="line">                                               smax,</div>
+<div class="line">                                               0.65f,</div>
+<div class="line">                                               <a class="code hl_enumvalue" href="#aba3a2b69d16590850d2a23096e3c976ea16c2d4e1b1bc971f494826b1fee73ae9">hmap::SDC_DEPTH</a>);</div>
+<div class="line">  sand_tex.<a class="code hl_function" href="classhmap_1_1Texture.html#a8459decef6432076cc6f307d8719f012">to_png</a>(<span class="stringliteral">&quot;ex_aeolian_erosion_sand.png&quot;</span>);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// --- 3. Barchan dunes (higher wind speed with lower sand supply)</span></div>
 <div class="line"> </div>
@@ -12219,6 +12426,8 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;ex_aeolian_erosion successfully executed.&quot;</span> &lt;&lt; std::endl;</div>
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
+<div class="ttc" id="anamespacehmap_html_a4a5456d1a1d4f5bd496c66de27a561f0"><div class="ttname"><a href="#a4a5456d1a1d4f5bd496c66de27a561f0">hmap::sand_colorize</a></div><div class="ttdeci">Texture sand_colorize(const Array &amp;z, const Array &amp;sand_depth, const Array &amp;coverage, float depth_ref, float repose_slope=0.65f, SandColoring coloring=SDC_COVER, const Array *p_abrasion=nullptr, const Array *p_vegetation=nullptr, glm::vec3 sand_color={0.86f, 0.74f, 0.52f}, glm::vec3 ground_color={0.38f, 0.31f, 0.25f}, const UvTile &amp;region=UvTile::dummy())</div><div class="ttdoc">Color view of a sand layer or aeolian simulation, meant for inspection.</div><div class="ttdef"><b>Definition</b> sand_colorize.cpp:18</div></div>
+<div class="ttc" id="anamespacehmap_html_aba3a2b69d16590850d2a23096e3c976ea16c2d4e1b1bc971f494826b1fee73ae9"><div class="ttname"><a href="#aba3a2b69d16590850d2a23096e3c976ea16c2d4e1b1bc971f494826b1fee73ae9">hmap::SDC_DEPTH</a></div><div class="ttdeci">@ SDC_DEPTH</div><div class="ttdoc">Sand thickness as a color ramp over the bare bedrock.</div><div class="ttdef"><b>Definition</b> colorize.hpp:38</div></div>
 <div class="ttc" id="anamespacehmap_html_ad7665d5cdc91b045c5b95db5497e24e8"><div class="ttname"><a href="#ad7665d5cdc91b045c5b95db5497e24e8">hmap::aeolian_erosion</a></div><div class="ttdeci">void aeolian_erosion(Array &amp;z, int steps=300, std::uint32_t seed=1337u, glm::vec2 wind={3.f, 0.f}, const Array *p_bedrock=nullptr, const Array *p_vegetation=nullptr, const Array *p_abrasion_mask=nullptr, Array *p_sediment_map=nullptr, Array *p_bedrock_map=nullptr, float cell_size=-1.f, float matter_to_move=0.001f, int samples_per_step=0, float sand_repose_angle=33.f, float shadow_angle_min=5.f, float shadow_angle_max=15.f, float max_shadow_dist=12.f, float abrasion_rate=0.f, float repose_rate=0.35f, int sync_interval=0, const UvTile &amp;region=UvTile::dummy(), ICommunicator &amp;comm=SingleArrayComm::instance(), int shadow_map_interval=1, int repose_interval=2)</div><div class="ttdoc">Simulates wind-driven aeolian terrain erosion, sand transport, and dune dynamics on GPU.</div><div class="ttdef"><b>Definition</b> aeolian_erosion.cpp:24</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_aeolian_erosion.png" alt=""/>
@@ -52012,6 +52221,50 @@ off" values that fall below the threshold, which can be useful for filtering out
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a63adb2b3f8277898d845fb0466b8b843" name="a63adb2b3f8277898d845fb0466b8b843"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63adb2b3f8277898d845fb0466b8b843">&#9670;&#160;</a></span>scale_and_clamp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::scale_and_clamp </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>array</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>scale</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>vmin</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>vmax</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return a copy of an array scaled by a factor and clamped to a range. </p>
+<p>Each element is computed as <span class="tt">std::clamp(x * scale, vmin, vmax)</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">array</td><td>Input array. </td></tr>
+    <tr><td class="paramname">scale</td><td>Multiplicative factor applied before clamping. </td></tr>
+    <tr><td class="paramname">vmin</td><td>Lower bound of the clamping range (default is 0). </td></tr>
+    <tr><td class="paramname">vmax</td><td>Upper bound of the clamping range (default is 1). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a> Scaled and clamped copy of <span class="tt">array</span>. </dd></dl>
 
 </div>
 </div>

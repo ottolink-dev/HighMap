@@ -1,5 +1,15 @@
 var NAVTREEINDEX19 =
 {
+"solve__poisson__variable__gpu_8cpp.html":[22,0,1,1,18,5],
+"sparse__max__convolution_8cpp.html":[22,0,1,1,9,2],
+"species_8hpp.html":[22,0,1,0,0,22,1,3],
+"species_8hpp_source.html":[22,0,1,0,0,22,1,3],
+"spectral__equalizer_8cpp.html":[22,0,1,1,15,16],
+"stamping_8cpp.html":[22,0,1,1,2,7],
+"statistics_8cpp.html":[22,0,1,1,39,3],
+"statistics_8hpp.html":[22,0,1,0,0,60],
+"statistics_8hpp_source.html":[22,0,1,0,0,60],
+"stitching__helpers_8cpp.html":[22,0,1,1,29,4],
 "strata_8cpp.html":[22,0,1,1,12,25],
 "strata__erosion_8hpp.html":[22,0,1,0,0,5,7],
 "strata__erosion_8hpp_source.html":[22,0,1,0,0,5,7],
@@ -239,15 +249,5 @@ var NAVTREEINDEX19 =
 "structhmap_1_1ConcurrentTileScope.html":[20,0,0,120],
 "structhmap_1_1ConcurrentTileScope.html":[21,0,0,118],
 "structhmap_1_1ConcurrentTileScope.html#a42636c78ce4457f07f9644c8cbe52c5f":[20,0,0,120,2],
-"structhmap_1_1ConcurrentTileScope.html#a42636c78ce4457f07f9644c8cbe52c5f":[21,0,0,118,2],
-"structhmap_1_1ConcurrentTileScope.html#ac9ca3ff33150d7e48e551b54ddea8285":[20,0,0,120,3],
-"structhmap_1_1ConcurrentTileScope.html#ac9ca3ff33150d7e48e551b54ddea8285":[21,0,0,118,3],
-"structhmap_1_1ConcurrentTileScope.html#adec15e0c7155ce2bacaf583fe32363e6":[20,0,0,120,0],
-"structhmap_1_1ConcurrentTileScope.html#adec15e0c7155ce2bacaf583fe32363e6":[21,0,0,118,0],
-"structhmap_1_1ConcurrentTileScope.html#adfc4d7c495cda49a0109f3ba20da4e4b":[20,0,0,120,1],
-"structhmap_1_1ConcurrentTileScope.html#adfc4d7c495cda49a0109f3ba20da4e4b":[21,0,0,118,1],
-"structhmap_1_1DeformationConstraint.html":[20,0,0,13],
-"structhmap_1_1DeformationConstraint.html":[21,0,0,11],
-"structhmap_1_1DeformationConstraint.html#a745bd7aee21aacf0ef756e777aa8df9d":[20,0,0,13,2],
-"structhmap_1_1DeformationConstraint.html#a745bd7aee21aacf0ef756e777aa8df9d":[21,0,0,11,2]
+"structhmap_1_1ConcurrentTileScope.html#a42636c78ce4457f07f9644c8cbe52c5f":[21,0,0,118,2]
 };
