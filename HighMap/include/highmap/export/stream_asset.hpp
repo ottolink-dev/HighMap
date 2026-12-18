@@ -1,9 +1,10 @@
 #pragma once
-#include "highmap/colorize.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
 #include <string>
+
+#include "highmap/colorize.hpp"
 namespace hmap
 {
 struct VirtualArray;
@@ -46,7 +47,8 @@ struct StreamImageStats
 // Throws before replacing the destination if the bound is not achievable.
 // Heights must be finite in [-1,1]. Masks are not supported. A zero elevation
 // scale produces a flat mesh. GLB's 32-bit length limit is enforced.
-// Source storage keeps its existing policy; use disk-backed inputs to bound RAM.
+// Source storage keeps its existing policy; use disk-backed inputs to bound
+// RAM.
 // Disk spools, a sparse 4*width*height border table, and output coexist until
 // publication. Texture references must be readable relative paths.
 StreamExportStats export_asset_streamed(const VirtualArray &,
@@ -56,13 +58,14 @@ StreamImageStats  write_stream_color_png(const VirtualTexture &,
                                          const std::filesystem::path &,
                                          bool flip_x = false,
                                          bool flip_y = false);
-StreamImageStats  write_stream_normal_png(const VirtualArray &,
-                                          const std::filesystem::path &,
-                                          bool                    flip_x = false,
-                                          bool                    flip_y = false,
-                                          const VirtualTexture   *detail = nullptr,
-                                          float                   detail_scale = 1.f,
-                                          NormalMapBlendingMethod blend = NMAP_LINEAR);
+StreamImageStats  write_stream_normal_png(
+     const VirtualArray &,
+     const std::filesystem::path &,
+     bool                    flip_x = false,
+     bool                    flip_y = false,
+     const VirtualTexture   *detail = nullptr,
+     float                   detail_scale = 1.f,
+     NormalMapBlendingMethod blend = NMAP_LINEAR);
 // Stages the mesh and its PNG sidecars before publishing any output. Roll back
 // ordinary publication errors; not a crash-durable multi-file transaction.
 StreamExportStats export_asset_streamed_bundle(

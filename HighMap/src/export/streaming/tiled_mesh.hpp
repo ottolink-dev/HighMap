@@ -31,11 +31,13 @@ using Sample = std::function<float(int, int)>;
 using Sink = std::function<void(const TileMesh &)>;
 // Source heights must be finite and normalized to [-1,1]. The original float
 // candidate arithmetic is retained; tests allow 1e-6 reconstruction roundoff.
-// Source must be deterministic and thread-safe for workers>1. Callback is serialized;
-// delivery order is unspecified for workers>1. Retaining results is sink-owned memory.
-// Throws on invalid options, nonfinite/out-of-range heights, source/sink exceptions.
-// Previously delivered tiles are not rolled back on failure; sink owns cleanup.
+// Source must be deterministic and thread-safe for workers>1. Callback is
+// serialized; delivery order is unspecified for workers>1. Retaining results is
+// sink-owned memory. Throws on invalid options, nonfinite/out-of-range heights,
+// source/sink exceptions. Previously delivered tiles are not rolled back on
+// failure; sink owns cleanup.
 void triangulate_tiled(const Options &, const Sample &, const Sink &);
-// Original corner-seeded hmm run, for whole-map comparison. Ignores tile_cells/workers.
+// Original corner-seeded hmm run, for whole-map comparison. Ignores
+// tile_cells/workers.
 TileMesh triangulate_legacy(const Options &, const Sample &);
 } // namespace hmap::streaming_detail

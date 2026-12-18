@@ -28,30 +28,32 @@ namespace hmap
 // clang-format off
 enum class PyramidMode : int
 {
-  MEAN,     ///< Progressive area-weighted box average (mass-conserving).
-  BILINEAR, ///< Bilinear resampling.
-  BICUBIC,  ///< Bicubic resampling.
-  NEAREST   ///< Nearest-neighbor resampling.
+	MEAN,     ///< Progressive area-weighted box average (mass-conserving).
+	BILINEAR, ///< Bilinear resampling.
+	BICUBIC,  ///< Bicubic resampling.
+	NEAREST   ///< Nearest-neighbor resampling.
 };
 // clang-format on
 
 /**
  * @brief Multiresolution pyramid of @ref Array levels, ordered finest-first.
  *
- * Level `0` holds the finest (base) array, and each subsequent level halves
- * the resolution down to the coarsest level at `size() - 1`.
+ * Level `0` holds the finest (base) array, and each subsequent level halves the
+ * resolution down to the coarsest level at `size() - 1`.
  */
 struct ArrayPyramid
 {
   std::vector<Array> levels;
 
-  /// @brief Build a pyramid by halving until `coarsest_dim` or `min_side`.
+  /// @brief Build a pyramid by halving until `coarsest_dim` or
+  // `min_side`.
   static ArrayPyramid build(Array       base,
                             int         coarsest_dim,
                             PyramidMode mode = PyramidMode::MEAN,
                             int         min_side = 16);
 
-  /// @brief Build a pyramid matching an explicit sequence of level shapes.
+  /// @brief Build a pyramid matching an explicit sequence of level
+  // shapes.
   static ArrayPyramid build_matching(Array                          base,
                                      const std::vector<glm::ivec2> &shapes,
                                      PyramidMode mode = PyramidMode::MEAN);
@@ -86,10 +88,12 @@ struct ArrayPyramid
   /// @brief Return the shapes of all levels, finest-first.
   std::vector<glm::ivec2> shapes() const;
 
-  /// @brief Return the first level index whose largest dimension fits in `max_dim`.
+  /// @brief Return the first level index whose largest dimension fits in
+  // `max_dim`.
   int level_fitting(int max_dim) const;
 
-  /// @brief Upsample `array` step-by-step from level `from` to level `to`.
+  /// @brief Upsample `array` step-by-step from level `from` to level
+  // `to`.
   Array upsample_to(const Array &array, int from, int to) const;
 };
 
@@ -156,8 +160,8 @@ Array upsample_delta_warp(const Array  &before,
                           bool          clamp_positive = true);
 
 /**
- * @brief Step-by-step bilinear upsampling of `array` from level `from` to
- * level `to` along `shapes` (finest-first).
+ * @brief Step-by-step bilinear upsampling of `array` from level `from` to level
+ * `to` along `shapes` (finest-first).
  */
 Array upsample_to_shapes(const Array                   &array,
                          const std::vector<glm::ivec2> &shapes,

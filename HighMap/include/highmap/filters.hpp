@@ -2573,7 +2573,8 @@ Array jagged(const Array  &array,
  *
  * @param  array         Input array to be filtered.
  * @param  kw            Frequency / wave numbers for Voronoi cells.
- * @param  amp           Initial amplitude of the bubble dome elevation (default:
+ * @param  amp           Initial amplitude of the bubble dome elevation
+ *                       (default:
  *                       0.1f).
  * @param  seed          Seed for random jitter of Voronoi cell centers.
  * @param  octaves       Number of fBm octaves (default: 8).
@@ -2628,7 +2629,8 @@ Array jagged_fbm(const Array  &array,
  *
  * @param  array         Input array to be filtered.
  * @param  kw            Isotropic frequency / wave number for Voronoi cells.
- * @param  amp           Initial amplitude of the bubble dome elevation (default:
+ * @param  amp           Initial amplitude of the bubble dome elevation
+ *                       (default:
  *                       0.1f).
  * @param  seed          Seed for random jitter of Voronoi cell centers.
  * @param  octaves       Number of fBm octaves (default: 8).

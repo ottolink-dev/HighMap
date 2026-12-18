@@ -1704,8 +1704,7 @@ Path flow_stream(const ComputeMode       &cm,
                  bool                     truncate_at_intersection = false);
 
 /**
- * @brief Computes the snowpack resting on a tiled terrain, see
- * hmap::snowpack.
+ * @brief Computes the snowpack resting on a tiled terrain, see hmap::snowpack.
  *
  * Up to the cut-off resolution the snowpack is solved at once over the whole
  * domain. Above it, the coarse levels are solved over the whole domain, the

@@ -19,8 +19,8 @@ struct Workspace
     std::random_device random;
     for (unsigned attempt = 0; attempt < 64; ++attempt)
     {
-      auto candidate = parent / (".highmap-stream-" + std::to_string(random()) + "-" +
-                                 std::to_string(random()));
+      auto candidate = parent / (".highmap-stream-" + std::to_string(random()) +
+                                 "-" + std::to_string(random()));
       std::error_code error;
       if (std::filesystem::create_directory(candidate, error))
       {
@@ -42,7 +42,8 @@ struct Workspace
     std::filesystem::remove_all(path, error);
   }
 };
-inline void publish(const std::filesystem::path &from, const std::filesystem::path &to)
+inline void publish(const std::filesystem::path &from,
+                    const std::filesystem::path &to)
 {
 #ifdef _WIN32
   if (!MoveFileExW(from.c_str(), to.c_str(), MOVEFILE_REPLACE_EXISTING))

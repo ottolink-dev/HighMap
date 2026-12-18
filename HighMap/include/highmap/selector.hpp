@@ -507,23 +507,21 @@ Array select_cavities(const Array   &array,
  * @brief Computes a soil–flow selection map based on terrain gradient, river
  * mask, and smoothing parameters.
  *
- * @param  z                       Input heightmap.
- * @param  ir_gradient             Radius used for the morphological gradient.
- * @param  gradient_weight         Weight applied to the gradient magnitude.
- * @param  talus_ref               Reference talus value for river extraction;
- *                                 defaults to 1.f / z.shape.x if <= 0.
- * @param  clipping_ratio          Clipping ratio used in the river selection
- *                                 step.
- * @param  flow_gamma              Gamma correction exponent applied to the
- *                                 river mask; 1.0 disables correction.
- * @param  k_smooth                Smoothing parameter for the maximum blending.
- * @param  normalize               If true, normalize and clip output to [0, 1]
- *                                 using standard deviation with a smooth
- *                                 transition.
- * @param  comm                    Communicator for collective normalization.
+ * @param  z               Input heightmap.
+ * @param  ir_gradient     Radius used for the morphological gradient.
+ * @param  gradient_weight Weight applied to the gradient magnitude.
+ * @param  talus_ref       Reference talus value for river extraction;
+ *                         defaults to 1.f / z.shape.x if <= 0.
+ * @param  clipping_ratio  Clipping ratio used in the river selection step.
+ * @param  flow_gamma      Gamma correction exponent applied to the river mask;
+ *                         1.0 disables correction.
+ * @param  k_smooth        Smoothing parameter for the maximum blending.
+ * @param  normalize       If true, normalize and clip output to [0, 1] using
+ *                         standard deviation with a smooth transition.
+ * @param  comm            Communicator for collective normalization.
  *
- * @return                         A 2D Array representing the final soil-flow
- *                                 selection mask.
+ * @return                 A 2D Array representing the final soil-flow selection
+ *                         mask.
  *
  * **Example**
  * @include ex_select_soil_weathered.cpp

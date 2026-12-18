@@ -205,7 +205,8 @@ if(HIGHMAP_ENABLE_BENCHMARKS)
   add_subdirectory(benchmarks)
 endif()
 
-option(HIGHMAP_ENABLE_STREAM_TESTS "Build bounded asset export regression tests" OFF)
+option(HIGHMAP_ENABLE_STREAM_TESTS
+       "Build bounded asset export regression tests" OFF)
 if(HIGHMAP_ENABLE_STREAM_TESTS AND HIGHMAP_ENABLE_OPENCV)
   enable_testing()
   add_subdirectory(tests/stream_asset)
