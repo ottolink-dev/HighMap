@@ -116,3 +116,7 @@ if(HIGHMAP_ENABLE_OPENCV)
   find_package(PNG REQUIRED)
   target_link_libraries(highmap PUBLIC PNG::PNG)
 endif()
+
+if(HIGHMAP_USE_PATCHED_ASSIMP)
+  target_compile_definitions(highmap PRIVATE HIGHMAP_ASSIMP_INPLACE_EXPORT)
+endif()

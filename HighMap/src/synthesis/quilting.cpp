@@ -11,6 +11,7 @@
 
 #include "highmap/array.hpp"
 #include "highmap/array/execution.hpp"
+#include "highmap/internal/patch_map.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/math/core.hpp"
 #include "highmap/operator.hpp"
@@ -24,77 +25,31 @@ namespace hmap
 namespace
 {
 
-// A patch of get_random_patch kept as a map to the cells of its source array
-// instead of a copy: the cell (i, j) of the patch is the cell (i0 + ai i + bi
-// j, j0 + aj i + bj j) of the array
-struct PatchMap
+// Share the exact overlap calculation with wrappers choosing crop coverage.
+glm::ivec2 quilting_patch_shape(const std::vector<const Array *> &sources,
+                                glm::ivec2                        base,
+                                float                             overlap)
 {
-  int i0 = 0, ai = 1, bi = 0;
-  int j0 = 0, aj = 0, bj = 1;
+  overlap = std::max(0.f, overlap);
+  glm::ivec2 patch = {int(base.x * (1.f + overlap)),
+                      int(base.y * (1.f + overlap))};
+  for (const auto *source : sources)
+    patch = glm::min(patch, source->shape);
+  return glm::max(patch, base);
+}
 
-  // the patch P becomes P'(i, j) = P(u0 + ui i + uj j, v0 + vi i + vj j)
-  void compose(int u0, int ui, int uj, int v0, int vi, int vj)
-  {
-    const PatchMap m = *this;
-
-    this->i0 = m.i0 + m.ai * u0 + m.bi * v0;
-    this->ai = m.ai * ui + m.bi * vi;
-    this->bi = m.ai * uj + m.bi * vj;
-    this->j0 = m.j0 + m.aj * u0 + m.bj * v0;
-    this->aj = m.aj * ui + m.bj * vi;
-    this->bj = m.aj * uj + m.bj * vj;
-  }
-
-  float operator()(const Array &array, int i, int j) const
-  {
-    return array(this->i0 + this->ai * i + this->bi * j,
-                 this->j0 + this->aj * i + this->bj * j);
-  }
-};
-
-// get_random_patch without the copies: the same random draws in the same
-// order and the same transformations
-PatchMap draw_random_patch(const Array  &array,
-                           glm::ivec2    patch_shape,
-                           std::mt19937 &gen,
-                           bool          patch_flip,
-                           bool          patch_rotate,
-                           bool          patch_transpose)
+glm::ivec2 tiling_for_crop(const std::vector<const Array *> &sources,
+                           glm::ivec2                        shape,
+                           glm::ivec2                        base,
+                           float                             overlap)
 {
-  int pw = std::min(patch_shape.x, array.shape.x);
-  int ph = std::min(patch_shape.y, array.shape.y);
-
-  std::uniform_int_distribution<int> dis_i(0, std::max(0, array.shape.x - pw));
-  std::uniform_int_distribution<int> dis_j(0, std::max(0, array.shape.y - ph));
-  std::uniform_int_distribution<int> dis_rot(0, 3);
-  std::bernoulli_distribution        dis_bool(0.5);
-
-  PatchMap m;
-  m.i0 = dis_i(gen);
-  m.j0 = dis_j(gen);
-
-  bool do_flip = patch_flip && dis_bool(gen);
-  int  rot_steps = patch_rotate ? dis_rot(gen) : 0;
-
-  // drawn but not applied, as in helper_flip_rot_transpose (transpose
-  // returns a new array there)
-  if (patch_transpose) (void)dis_bool(gen);
-
-  // flip_lr, then for a square patch rot90 (transpose then flip_ud), rot180
-  // (flip_lr then flip_ud) or rot270 (transpose then flip_lr)
-  if (do_flip) m.compose(pw - 1, -1, 0, 0, 0, 1);
-
-  if (pw == ph)
-  {
-    if (rot_steps == 1)
-      m.compose(pw - 1, 0, -1, 0, 1, 0);
-    else if (rot_steps == 2)
-      m.compose(pw - 1, -1, 0, pw - 1, 0, -1);
-    else if (rot_steps == 3)
-      m.compose(0, 0, 1, pw - 1, -1, 0);
-  }
-
-  return m;
+  const auto extra = quilting_patch_shape(sources, base, overlap) - base;
+  auto       tiling = shape / base;
+  // Keep the historical count and RNG sequence whenever the overlap already
+  // covers the remainder. Only incomplete crops need one additional tile.
+  if (tiling.x * base.x + extra.x < shape.x) ++tiling.x;
+  if (tiling.y * base.y + extra.y < shape.y) ++tiling.y;
+  return glm::max(tiling, glm::ivec2(1));
 }
 
 // patch written to the columns i1 to i1 + patch_shape.x - 1 of the strip, its
@@ -176,21 +131,9 @@ Array quilting(const std::vector<const Array *> &p_arrays,
 
   std::uniform_int_distribution<int> dis_a(0, (int)p_arrays.size() - 1);
 
-  overlap = std::max(0.f, overlap);
-
-  glm::ivec2 patch_shape = {(int)(patch_base_shape.x * (1.f + overlap)),
-                            (int)(patch_base_shape.y * (1.f + overlap))};
-
-  // keep size under control across all input arrays
-  for (const auto *p : p_arrays)
-  {
-    patch_shape.x = std::min(patch_shape.x, p->shape.x);
-    patch_shape.y = std::min(patch_shape.y, p->shape.y);
-  }
-
-  // ensure patch is at least patch_base_shape
-  patch_shape.x = std::max(patch_shape.x, patch_base_shape.x);
-  patch_shape.y = std::max(patch_shape.y, patch_base_shape.y);
+  const glm::ivec2 patch_shape = quilting_patch_shape(p_arrays,
+                                                      patch_base_shape,
+                                                      overlap);
 
   glm::ivec2 noverlap = {patch_shape.x - patch_base_shape.x,
                          patch_shape.y - patch_base_shape.y};
@@ -231,13 +174,16 @@ Array quilting(const std::vector<const Array *> &p_arrays,
       int array_idx = dis_a(gen);
       if (!secondary_arrays.empty()) patch_generators.push_back(gen);
 
-      const Array   &src = *p_arrays[array_idx];
+      const Array &src = *p_arrays[array_idx];
+      // transpose is drawn but not applied to preserve historical quilting
+      // output
       const PatchMap patch = draw_random_patch(src,
                                                patch_shape,
                                                gen,
                                                patch_flip,
                                                patch_rotate,
-                                               patch_transpose);
+                                               patch_transpose,
+                                               false);
 
       if (it > 0 && noverlap.x > 0)
       {
@@ -292,14 +238,17 @@ Array quilting(const std::vector<const Array *> &p_arrays,
 
       for (int it = 0; it < tiling.x; it++)
       {
-        int            i1 = it * patch_base_shape.x;
-        std::mt19937   patch_gen = patch_generators[it];
+        int          i1 = it * patch_base_shape.x;
+        std::mt19937 patch_gen = patch_generators[it];
+        // transpose is drawn but not applied to preserve historical quilting
+        // output
         const PatchMap patch = draw_random_patch(src,
                                                  patch_shape,
                                                  patch_gen,
                                                  patch_flip,
                                                  patch_rotate,
-                                                 patch_transpose);
+                                                 patch_transpose,
+                                                 false);
 
         write_patch(strip,
                     src,
@@ -337,9 +286,10 @@ Array quilting_blend(const std::vector<const Array *> &p_arrays,
 
   glm::ivec2 shape = p_arrays.back()->shape;
 
-  glm::ivec2 tiling = glm::ivec2(
-      (int)(std::ceil(shape.x / patch_base_shape.x)),
-      (int)(std::ceil(shape.y / patch_base_shape.y)));
+  const auto tiling = tiling_for_crop(p_arrays,
+                                      shape,
+                                      patch_base_shape,
+                                      overlap);
 
   Array array_out = quilting(p_arrays,
                              patch_base_shape,
@@ -435,9 +385,10 @@ Array quilting_expand(const Array         &array,
         (int)(array.shape.x * expansion_ratio),
         (int)(array.shape.y * expansion_ratio));
 
-    glm::ivec2 tiling = glm::ivec2(
-        (int)(std::ceil(expanded_shape.x / patch_base_shape.x)),
-        (int)(std::ceil(expanded_shape.y / patch_base_shape.y)));
+    const auto tiling = tiling_for_crop({&array},
+                                        expanded_shape,
+                                        patch_base_shape,
+                                        overlap);
 
     std::vector<const Array *> input = {&array};
 
@@ -479,9 +430,10 @@ Array quilting_shuffle(const Array         &array,
   for (const auto *p : secondary_arrays)
     if (!p || !validate_non_empty(*p)) return Array();
 
-  glm::ivec2 tiling = glm::ivec2(
-      (int)(std::ceil(array.shape.x / patch_base_shape.x)),
-      (int)(std::ceil(array.shape.y / patch_base_shape.y)));
+  const auto tiling = tiling_for_crop({&array},
+                                      array.shape,
+                                      patch_base_shape,
+                                      overlap);
 
   std::vector<const Array *> input = {&array};
 

@@ -34,6 +34,7 @@ PatchMap draw_random_patch(const Array  &array,
                            std::mt19937 &gen,
                            bool          patch_flip = false,
                            bool          patch_rotate = false,
-                           bool          patch_transpose = false);
+                           bool          patch_transpose = false,
+                           bool          apply_transpose = true);
 
 } // namespace hmap

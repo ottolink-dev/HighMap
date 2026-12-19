@@ -185,6 +185,11 @@ Array quilting(const std::vector<const Array *> &p_arrays,
  *                            smoothing.
  * @return                    Array Resulting synthesized heightmap.
  *
+ * @note Non-divisible dimensions are covered before cropping. Existing tile
+ * counts are retained when their clamped overlap already covers the crop, so
+ * previously valid seeded outputs are preserved. Undersized quilts gain the
+ * missing tile row/column; their output was previously empty.
+ *
  * **Example**
  * @include ex_quilting.cpp
  *
@@ -231,6 +236,11 @@ Array quilting_blend(const std::vector<const Array *> &p_arrays,
  *                            smoothing.
  * @return                    Array Resulting synthesized heightmap.
  *
+ * @note Non-divisible dimensions are covered before cropping. Existing tile
+ * counts are retained when their clamped overlap already covers the crop, so
+ * previously valid seeded outputs are preserved. Undersized quilts gain the
+ * missing tile row/column; their output was previously empty.
+ *
  * **Example**
  * @include ex_quilting.cpp
  *
@@ -275,6 +285,11 @@ Array quilting_expand(const Array         &array,
  *                            smoothing.
  * @return                    Array Resulting synthesized heightmap with
  *                            reshuffled patches.
+ *
+ * @note Non-divisible dimensions are covered before cropping. Existing tile
+ * counts are retained when their clamped overlap already covers the crop, so
+ * previously valid seeded outputs are preserved. Undersized quilts gain the
+ * missing tile row/column; their output was previously empty.
  *
  * **Example**
  * @include ex_quilting.cpp
