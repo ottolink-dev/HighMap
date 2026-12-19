@@ -40,7 +40,8 @@ PatchMap draw_random_patch(const Array  &array,
                            std::mt19937 &gen,
                            bool          patch_flip,
                            bool          patch_rotate,
-                           bool          patch_transpose)
+                           bool          patch_transpose,
+                           bool          apply_transpose)
 {
   int pw = std::min(patch_shape.x, array.shape.x);
   int ph = std::min(patch_shape.y, array.shape.y);
@@ -69,7 +70,7 @@ PatchMap draw_random_patch(const Array  &array,
     else if (rot_steps == 3)
       m.compose(0, 0, 1, pw - 1, -1, 0);
 
-    if (do_transpose) m.compose(0, 0, 1, 0, 1, 0);
+    if (apply_transpose && do_transpose) m.compose(0, 0, 1, 0, 1, 0);
   }
 
   return m;
