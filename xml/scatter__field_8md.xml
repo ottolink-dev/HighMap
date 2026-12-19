@@ -28,14 +28,17 @@
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>class<sp/>ScatterField<sp/>{</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>#std::vector~ScatterItem~<sp/>items</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+size()<sp/>size_t</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+get_items()<sp/>vector~ScatterItem~</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+filter_by_class(class_id)<sp/>ScatterField</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+get_bbox()<sp/>BBox2D</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+get_class_ids()<sp/>vector~uint32_t~</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+prune_collisions(min_distance_factor)</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+densify(target_count,<sp/>seed)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+prune_collisions()</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+prune_collisions(other)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+resolve_collisions(...)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+densify(default_radius)</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+to_density_map(shape,<sp/>...,<sp/>region,<sp/>comm)<sp/>Array</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+set_elevation_from_terrain(terrain)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+set_elevation_from_terrain(elevation,<sp/>uv_rect)</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+to_heightmap(shape,<sp/>shape_type,<sp/>...)<sp/>Array</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+to_string()<sp/>string</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>class<sp/>Tree<sp/>{</highlight></codeline>
@@ -53,8 +56,8 @@
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>class<sp/>Forest<sp/>{</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+get_trees()<sp/>vector~Tree~</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+filter_by_species(species_id)<sp/>Forest</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+prune_unviable(species,<sp/>prune_collisions)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+to_string()<sp/>string</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>class<sp/>Rock<sp/>{</highlight></codeline>
@@ -71,8 +74,10 @@
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>class<sp/>RockField<sp/>{</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+get_rocks()<sp/>vector~Rock~</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+filter_by_material(class_id)<sp/>RockField</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+apply_power_law_distribution(...)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+apply_slope_sorting(...)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+simulate_physics(...)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+to_string()<sp/>string</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>ScatterItem<sp/>&lt;|--<sp/>Tree<sp/>:<sp/>alias</highlight></codeline>
@@ -115,13 +120,13 @@
 <codeline></codeline>
 <codeline><highlight class="normal">###<sp/>Flora<sp/>Subsystem<sp/>(`Forest`)</highlight></codeline>
 <codeline><highlight class="normal">`Forest`<sp/>models<sp/>vegetation<sp/>and<sp/>tree<sp/>distributions.</highlight></codeline>
-<codeline><highlight class="normal">-<sp/>**Seeding**:<sp/>`seed_forest_density`<sp/>and<sp/>`seed_forest_species`<sp/>populate<sp/>`Forest`<sp/>instances<sp/>using<sp/>environmental<sp/>suitability<sp/>rasters<sp/>(slope,<sp/>elevation,<sp/>moisture)<sp/>and<sp/>species<sp/>weights.</highlight></codeline>
-<codeline><highlight class="normal">-<sp/>**Simulation**:<sp/>Biological<sp/>competition<sp/>is<sp/>simulated<sp/>via<sp/>`grow_forest_competition`<sp/>and<sp/>`simulate_forest_cycle`,<sp/>which<sp/>iterate<sp/>through<sp/>the<sp/>`Tree`<sp/>instances<sp/>and<sp/>adjust<sp/>radii<sp/>or<sp/>eliminate<sp/>suppressed<sp/>individuals<sp/>based<sp/>on<sp/>canopy<sp/>overlap.</highlight></codeline>
+<codeline><highlight class="normal">-<sp/>**Seeding**:<sp/>`build_tree_density`,<sp/>`seed_forest_clusters`,<sp/>and<sp/>`seed_forest_kmeans`<sp/>populate<sp/>`Forest`<sp/>instances<sp/>using<sp/>environmental<sp/>suitability<sp/>rasters<sp/>(slope,<sp/>elevation,<sp/>aspect,<sp/>moisture),<sp/>exclusion<sp/>masks,<sp/>and<sp/>species<sp/>definitions.</highlight></codeline>
+<codeline><highlight class="normal">-<sp/>**Simulation**:<sp/>Biological<sp/>competition<sp/>is<sp/>simulated<sp/>via<sp/>`grow_forest_competition_nn`,<sp/>`grow_forest_competition_voronoi`,<sp/>`grow_forest_iterative`,<sp/>`grow_forest_soft_core`,<sp/>and<sp/>`Forest::prune_unviable`,<sp/>which<sp/>adjust<sp/>tree<sp/>radii<sp/>or<sp/>eliminate<sp/>suppressed<sp/>individuals<sp/>based<sp/>on<sp/>neighbor<sp/>proximity,<sp/>Voronoi<sp/>territory,<sp/>canopy<sp/>overlap,<sp/>or<sp/>soft-core<sp/>repulsion.</highlight></codeline>
 <codeline></codeline>
 <codeline><highlight class="normal">###<sp/>Rocks<sp/>Subsystem<sp/>(`RockField`)</highlight></codeline>
 <codeline><highlight class="normal">`RockField`<sp/>models<sp/>talus<sp/>slopes,<sp/>scree<sp/>fields,<sp/>and<sp/>boulder<sp/>deposits.</highlight></codeline>
-<codeline><highlight class="normal">-<sp/>**Seeding**:<sp/>`seed_rocks_talus`<sp/>and<sp/>`seed_rocks_distribution`<sp/>generate<sp/>rocks<sp/>following<sp/>Pareto<sp/>power-law<sp/>distributions,<sp/>where<sp/>small<sp/>rocks<sp/>outnumber<sp/>large<sp/>boulders<sp/>according<sp/>to<sp/>`power_law_alpha`.</highlight></codeline>
-<codeline><highlight class="normal">-<sp/>**Simulation**:<sp/>Geomorphological<sp/>sorting<sp/>via<sp/>`simulate_rock_sorting`<sp/>sorts<sp/>items<sp/>downslope<sp/>according<sp/>to<sp/>gravitational<sp/>energy<sp/>and<sp/>substrate<sp/>friction,<sp/>adjusting<sp/>spatial<sp/>distribution<sp/>based<sp/>on<sp/>terrain<sp/>gradient.</highlight></codeline>
+<codeline><highlight class="normal">-<sp/>**Seeding**:<sp/>`seed_rock_field`<sp/>and<sp/>`place_rocks_procedural`<sp/>generate<sp/>rocks<sp/>following<sp/>bounded<sp/>Pareto<sp/>size<sp/>distributions<sp/>($P(R<sp/>\ge<sp/>r)<sp/>\propto<sp/>r^{-\alpha}$)<sp/>configured<sp/>by<sp/>`power_law_alpha`,<sp/>`radius_min`,<sp/>and<sp/>`radius_max`.</highlight></codeline>
+<codeline><highlight class="normal">-<sp/>**Sorting<sp/>&amp;<sp/>Simulation**:<sp/>`apply_slope_sorting`<sp/>correlates<sp/>rock<sp/>sizes<sp/>with<sp/>local<sp/>slope<sp/>gradient,<sp/>while<sp/>`simulate_rock_trajectories`<sp/>and<sp/>`simulate_rock_emission`<sp/>simulate<sp/>downhill<sp/>rolling<sp/>and<sp/>bouncing<sp/>on<sp/>GPU.</highlight></codeline>
 <codeline></codeline>
 <codeline><highlight class="normal">##<sp/>4.<sp/>Converting<sp/>to<sp/>Raster<sp/>Fields</highlight></codeline>
 <codeline></codeline>

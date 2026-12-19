@@ -26,14 +26,16 @@ Collaboration diagram for hmap\+::Species\+Lookup\+:
 \item 
 \mbox{\hyperlink{structhmap_1_1Species}{Species}} \mbox{\hyperlink{structhmap_1_1SpeciesLookup_ac03ce9b6b9784eadcdc1717302b9bd70}{get}} (const \mbox{\hyperlink{namespacehmap_a527656b2ec2ff9bbc343a996ea62070e}{Tree}} \&tree) const
 \item 
-float \mbox{\hyperlink{structhmap_1_1SpeciesLookup_a53a65231e6afe2a5714426ba3d1339bf}{get\+\_\+alpha}} (const \mbox{\hyperlink{structhmap_1_1Species}{Species}} \&sp\+\_\+i, size\+\_\+t s\+\_\+j, const \mbox{\hyperlink{structhmap_1_1InteractionMatrix}{Interaction\+Matrix}} \&matrix) const
+float \mbox{\hyperlink{structhmap_1_1SpeciesLookup_abefd423fe27b6def3baa3555269e1b3e}{get\+\_\+alpha}} (const \mbox{\hyperlink{structhmap_1_1Species}{Species}} \&sp\+\_\+i, uint32\+\_\+t other\+\_\+id, const \mbox{\hyperlink{structhmap_1_1InteractionMatrix}{Interaction\+Matrix}} \&matrix) const
+\item 
+size\+\_\+t \mbox{\hyperlink{structhmap_1_1SpeciesLookup_a32a2e309ff0b5504fb9c4a75e496f044}{matrix\+\_\+index}} (uint32\+\_\+t class\+\_\+id) const
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 std\+::unordered\+\_\+map$<$ uint32\+\_\+t, \mbox{\hyperlink{structhmap_1_1Species}{Species}} $>$ \mbox{\hyperlink{structhmap_1_1SpeciesLookup_a7e23964d24d7f40a71e0471a6329f21a}{map}}
 \item 
-const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1Species}{Species}} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structhmap_1_1SpeciesLookup_a0cdecbd556760fea134bd78adec3c90c}{list}} = nullptr
+std\+::unordered\+\_\+map$<$ uint32\+\_\+t, size\+\_\+t $>$ \mbox{\hyperlink{structhmap_1_1SpeciesLookup_a2b572dd892a2ae2b66cc4f4ba45b2f9f}{id\+\_\+to\+\_\+index}}
 \end{DoxyCompactItemize}
 
 
@@ -60,11 +62,17 @@ hmap\+::\+Species\+Lookup\+::\+Species\+Lookup (\begin{DoxyParamCaption}\item[{c
 {\footnotesize\ttfamily \label{structhmap_1_1SpeciesLookup_ac03ce9b6b9784eadcdc1717302b9bd70} 
 \mbox{\hyperlink{structhmap_1_1Species}{Species}} hmap\+::\+Species\+Lookup\+::get (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacehmap_a527656b2ec2ff9bbc343a996ea62070e}{Tree}} \&}]{tree}{}\end{DoxyParamCaption}) const}
 
-\Hypertarget{structhmap_1_1SpeciesLookup_a53a65231e6afe2a5714426ba3d1339bf}\index{hmap::SpeciesLookup@{hmap::SpeciesLookup}!get\_alpha@{get\_alpha}}
+\Hypertarget{structhmap_1_1SpeciesLookup_abefd423fe27b6def3baa3555269e1b3e}\index{hmap::SpeciesLookup@{hmap::SpeciesLookup}!get\_alpha@{get\_alpha}}
 \index{get\_alpha@{get\_alpha}!hmap::SpeciesLookup@{hmap::SpeciesLookup}}
 \doxysubsubsection{\texorpdfstring{get\_alpha()}{get\_alpha()}}
-{\footnotesize\ttfamily \label{structhmap_1_1SpeciesLookup_a53a65231e6afe2a5714426ba3d1339bf} 
-float hmap\+::\+Species\+Lookup\+::get\+\_\+alpha (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1Species}{Species}} \&}]{sp\+\_\+i}{, }\item[{size\+\_\+t}]{s\+\_\+j}{, }\item[{const \mbox{\hyperlink{structhmap_1_1InteractionMatrix}{Interaction\+Matrix}} \&}]{matrix}{}\end{DoxyParamCaption}) const}
+{\footnotesize\ttfamily \label{structhmap_1_1SpeciesLookup_abefd423fe27b6def3baa3555269e1b3e} 
+float hmap\+::\+Species\+Lookup\+::get\+\_\+alpha (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1Species}{Species}} \&}]{sp\+\_\+i}{, }\item[{uint32\+\_\+t}]{other\+\_\+id}{, }\item[{const \mbox{\hyperlink{structhmap_1_1InteractionMatrix}{Interaction\+Matrix}} \&}]{matrix}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{structhmap_1_1SpeciesLookup_a32a2e309ff0b5504fb9c4a75e496f044}\index{hmap::SpeciesLookup@{hmap::SpeciesLookup}!matrix\_index@{matrix\_index}}
+\index{matrix\_index@{matrix\_index}!hmap::SpeciesLookup@{hmap::SpeciesLookup}}
+\doxysubsubsection{\texorpdfstring{matrix\_index()}{matrix\_index()}}
+{\footnotesize\ttfamily \label{structhmap_1_1SpeciesLookup_a32a2e309ff0b5504fb9c4a75e496f044} 
+size\+\_\+t hmap\+::\+Species\+Lookup\+::matrix\+\_\+index (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{class\+\_\+id}{}\end{DoxyParamCaption}) const}
 
 
 
@@ -77,11 +85,11 @@ float hmap\+::\+Species\+Lookup\+::get\+\_\+alpha (\begin{DoxyParamCaption}\item
 {\footnotesize\ttfamily \label{structhmap_1_1SpeciesLookup_a7e23964d24d7f40a71e0471a6329f21a} 
 std\+::unordered\+\_\+map$<$uint32\+\_\+t, \mbox{\hyperlink{structhmap_1_1Species}{Species}}$>$ hmap\+::\+Species\+Lookup\+::map}
 
-\Hypertarget{structhmap_1_1SpeciesLookup_a0cdecbd556760fea134bd78adec3c90c}\index{hmap::SpeciesLookup@{hmap::SpeciesLookup}!list@{list}}
-\index{list@{list}!hmap::SpeciesLookup@{hmap::SpeciesLookup}}
-\doxysubsubsection{\texorpdfstring{list}{list}}
-{\footnotesize\ttfamily \label{structhmap_1_1SpeciesLookup_a0cdecbd556760fea134bd78adec3c90c} 
-const std\+::vector$<$\mbox{\hyperlink{structhmap_1_1Species}{Species}}$>$\texorpdfstring{$\ast$}{*} hmap\+::\+Species\+Lookup\+::list = nullptr}
+\Hypertarget{structhmap_1_1SpeciesLookup_a2b572dd892a2ae2b66cc4f4ba45b2f9f}\index{hmap::SpeciesLookup@{hmap::SpeciesLookup}!id\_to\_index@{id\_to\_index}}
+\index{id\_to\_index@{id\_to\_index}!hmap::SpeciesLookup@{hmap::SpeciesLookup}}
+\doxysubsubsection{\texorpdfstring{id\_to\_index}{id\_to\_index}}
+{\footnotesize\ttfamily \label{structhmap_1_1SpeciesLookup_a2b572dd892a2ae2b66cc4f4ba45b2f9f} 
+std\+::unordered\+\_\+map$<$uint32\+\_\+t, size\+\_\+t$>$ hmap\+::\+Species\+Lookup\+::id\+\_\+to\+\_\+index}
 
 
 

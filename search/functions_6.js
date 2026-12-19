@@ -31,7 +31,7 @@ var searchData=
   ['geomorphons_28',['geomorphons',['../namespacehmap.html#aa60fa2d3f02d1e064b520fa1623200d0',1,'hmap']]],
   ['get_29',['get',['../structhmap_1_1VirtualArray.html#a9d0e859ae542634ecb9446f5c2fc7bb9',1,'hmap::VirtualArray::get()'],['../structhmap_1_1InteractionMatrix.html#a27bf16b58ba7ab1d5cd2056cc2ece7bc',1,'hmap::InteractionMatrix::get()'],['../structhmap_1_1SpeciesLookup.html#ac03ce9b6b9784eadcdc1717302b9bd70',1,'hmap::SpeciesLookup::get()']]],
   ['get_5faccumulated_5fvalue_30',['get_accumulated_value',['../classhmap_1_1SequentialTileComm.html#ab3b94315afcf0dfb93777c9a22f23a57',1,'hmap::SequentialTileComm']]],
-  ['get_5falpha_31',['get_alpha',['../structhmap_1_1SpeciesLookup.html#a53a65231e6afe2a5714426ba3d1339bf',1,'hmap::SpeciesLookup']]],
+  ['get_5falpha_31',['get_alpha',['../structhmap_1_1SpeciesLookup.html#abefd423fe27b6def3baa3555269e1b3e',1,'hmap::SpeciesLookup']]],
   ['get_5farc_5flength_32',['get_arc_length',['../classhmap_1_1Path.html#a0ef4a309bc181ea182c0b7a75c8fdae7',1,'hmap::Path']]],
   ['get_5farrays_33',['get_arrays',['../classhmap_1_1VirtualTexture.html#aef2c4583c0f5cc97123cbd95375c0747',1,'hmap::VirtualTexture']]],
   ['get_5fbbox_34',['get_bbox',['../classhmap_1_1Cloud.html#a83cdd672de32fa1b364ade65b9ede6df',1,'hmap::Cloud::get_bbox()'],['../classhmap_1_1InverseSampler2D.html#ab96bb062c25c4b1b147e649307cda763',1,'hmap::InverseSampler2D::get_bbox()'],['../classhmap_1_1ScatterField.html#ab9165b03396269d72dad33f14e19b740',1,'hmap::ScatterField::get_bbox()'],['../classhmap_1_1TerrainTriMesh.html#abe70758d6b941cbca110db0ac66f167c',1,'hmap::TerrainTriMesh::get_bbox()']]],
@@ -132,8 +132,8 @@ var searchData=
   ['gradient_5fy_129',['gradient_y',['../namespacehmap.html#a8dbef7ccc1936646831eb5a24db58d81',1,'hmap::gradient_y(const Array &amp;array)'],['../namespacehmap.html#a6032811e40d11b8957dc48d98711acf9',1,'hmap::gradient_y(const Array &amp;array, Array &amp;dy)']]],
   ['graph_130',['Graph',['../classhmap_1_1Graph.html#a797c61ded419bf16cd47dd20728bf918',1,'hmap::Graph::Graph()=default'],['../classhmap_1_1Graph.html#af7cd4377270d4e0dd90e7c8793351191',1,'hmap::Graph::Graph(Cloud cloud)'],['../classhmap_1_1Graph.html#a0ff744b8d48139b49e7dae7c7d4e7a18',1,'hmap::Graph::Graph(std::vector&lt; Point &gt; points)'],['../classhmap_1_1Graph.html#a6d56f1e42407c74f2cf097b7a9b05d7b',1,'hmap::Graph::Graph(std::vector&lt; float &gt; x, std::vector&lt; float &gt; y)']]],
   ['grid_5fxy_5fvector_131',['grid_xy_vector',['../namespacehmap.html#a57b89562f029929de78a7c274e95731f',1,'hmap']]],
-  ['grow_5fforest_5fcompetition_5fnn_132',['grow_forest_competition_nn',['../namespacehmap.html#af3586ede746fd5b974f46bd380be27f7',1,'hmap']]],
-  ['grow_5fforest_5fcompetition_5fvoronoi_133',['grow_forest_competition_voronoi',['../namespacehmap.html#a63d76b7a93cc74693f051008505e85a0',1,'hmap']]],
-  ['grow_5fforest_5fiterative_134',['grow_forest_iterative',['../namespacehmap.html#ac1ef851b5f9d1bfbf93b5d391af85cde',1,'hmap']]],
-  ['grow_5fforest_5fsoft_5fcore_135',['grow_forest_soft_core',['../namespacehmap.html#ad9ba5b804dd6b07d43780db0a310a462',1,'hmap']]]
+  ['grow_5fforest_5fcompetition_5fnn_132',['grow_forest_competition_nn',['../namespacehmap.html#a259b42b8a272ea55015b6c1fc73a8840',1,'hmap']]],
+  ['grow_5fforest_5fcompetition_5fvoronoi_133',['grow_forest_competition_voronoi',['../namespacehmap.html#a23bc4fb01881aa60af221e8f57ab8441',1,'hmap']]],
+  ['grow_5fforest_5fiterative_134',['grow_forest_iterative',['../namespacehmap.html#ac4d010938d9a065d8fea1aab83df1264',1,'hmap']]],
+  ['grow_5fforest_5fsoft_5fcore_135',['grow_forest_soft_core',['../namespacehmap.html#a3aaf46d7d56d38ac87aa0e76e9ac3ac7',1,'hmap']]]
 ];

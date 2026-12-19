@@ -1,0 +1,207 @@
+\doxysection{rock\+\_\+internal.\+hpp}
+\hypertarget{rock__internal_8hpp_source}{}\label{rock__internal_8hpp_source}\index{HighMap/src/world/rocks/rock\_internal.hpp@{HighMap/src/world/rocks/rock\_internal.hpp}}
+\mbox{\hyperlink{rock__internal_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2026\ Otto\ Link.\ Distributed\ under\ the\ terms\ of\ the\ GNU\ General}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Public\ License.\ The\ full\ license\ is\ in\ the\ file\ LICENSE,\ distributed\ with}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ this\ software.\ */}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <cstddef>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{array_8hpp}{highmap/array.hpp}}"{}}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{communicator__interface_8hpp}{highmap/core/communicator\_interface.hpp}}"{}}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{validation_8hpp}{highmap/internal/validation.hpp}}"{}}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{scatter__field_8hpp}{highmap/scatter/scatter\_field.hpp}}"{}}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{bbox2d_8hpp}{highmap/spatial/bbox2d.hpp}}"{}}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{uv__rect_8hpp}{highmap/spatial/uv\_rect.hpp}}"{}}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{uv__tile_8hpp}{highmap/spatial/uv\_tile.hpp}}"{}}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{rock__seeding_8hpp}{highmap/world/rocks/rock\_seeding.hpp}}"{}}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap_1_1rocks__internal}{hmap::rocks\_internal}}}
+\DoxyCodeLine{00028\ \{}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext}{RockSeedingContext}}}
+\DoxyCodeLine{00031\ \{}
+\DoxyCodeLine{00032\ \ \ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\ \ \ \mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_aae2dd737e9146f856e88d56336bc76d2}{local\_bbox}}\ =\ \mbox{\hyperlink{structhmap_1_1BBox2D_a774922e6b45626ab401057f33b8fbeda}{BBox2D::unit}}();}
+\DoxyCodeLine{00033\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a549f50302ff026df1e16803951b5eeca}{effective\_density}}\ =\ \{\};}
+\DoxyCodeLine{00034\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a0ff712a6eebf4d9c2ff70c9381d55f31}{local\_rock\_count}}\ =\ 0;}
+\DoxyCodeLine{00035\ \ \ uint32\_t\ \mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a68f8767a95d52c5ffdf6c8d9993b8f4a}{local\_seed}}\ =\ 0;}
+\DoxyCodeLine{00036\ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a3de3bdf4a02edcb8f629673ffbb04fd9}{valid}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00037\ \};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacehmap_1_1rocks__internal_aa3c342b3559139496c551f162152cb76}{has\_array\_input}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&array)}
+\DoxyCodeLine{00040\ \{}
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordflow}{return}\ !array.\mbox{\hyperlink{classhmap_1_1Array_af586ddce153ac93df48a6d26609d7264}{vector}}.empty()\ ||\ array.\mbox{\hyperlink{classhmap_1_1Array_a9ee3e85888021b80660357e73f35a5ea}{shape}}.x\ >\ 0\ ||\ array.\mbox{\hyperlink{classhmap_1_1Array_a9ee3e85888021b80660357e73f35a5ea}{shape}}.y\ >\ 0;}
+\DoxyCodeLine{00042\ \}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{keyword}{inline}\ uint32\_t\ \mbox{\hyperlink{namespacehmap_1_1rocks__internal_a77b6647a73d55204288c8b909937f01d}{mix\_seed}}(uint32\_t\ seed,\ uint32\_t\ salt)}
+\DoxyCodeLine{00045\ \{}
+\DoxyCodeLine{00046\ \ \ uint32\_t\ x\ =\ seed\ \string^\ (salt\ *\ 0x9e3779b9u\ +\ 0x85ebca6bu);}
+\DoxyCodeLine{00047\ \ \ x\ =\ (x\ \string^\ 61u)\ \string^\ (x\ >>\ 16);}
+\DoxyCodeLine{00048\ \ \ x\ *=\ 9u;}
+\DoxyCodeLine{00049\ \ \ x\ \string^=\ (x\ >>\ 4);}
+\DoxyCodeLine{00050\ \ \ x\ *=\ 0x27d4eb2du;}
+\DoxyCodeLine{00051\ \ \ x\ \string^=\ (x\ >>\ 15);}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \textcolor{keywordflow}{return}\ x;}
+\DoxyCodeLine{00054\ \}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext}{RockSeedingContext}}\ \mbox{\hyperlink{namespacehmap_1_1rocks__internal_af0239f03b027021da0929ad586e68714}{prepare\_rock\_seeding}}(\textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ rock\_count,}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&density,}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&exclusion,}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1RockSeedingOptions}{RockSeedingOptions}}\ \&options,}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \ \ \ \ \ \ \ \ \ \ \ \ \&region,}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}}\ \ \ \ \ \ \ \ \ \ \ \ \&comm)}
+\DoxyCodeLine{00062\ \{}
+\DoxyCodeLine{00063\ \ \ \mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext}{RockSeedingContext}}\ ctx;}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \textcolor{keywordflow}{if}\ (rock\_count\ ==\ 0\ ||\ !\mbox{\hyperlink{namespacehmap_ada207723c327adabe73af8554e48e5bd}{validate\_non\_empty}}(density))\ \textcolor{keywordflow}{return}\ ctx;}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ width\ =\ options.\mbox{\hyperlink{structhmap_1_1RockSeedingOptions_a6c9979a463481e58a87d526fab3c6ce9}{bbox}}.\mbox{\hyperlink{structhmap_1_1BBox2D_ab3dcdc0361f06887176b194706ce9e9c}{max}}.x\ -\/\ options.\mbox{\hyperlink{structhmap_1_1RockSeedingOptions_a6c9979a463481e58a87d526fab3c6ce9}{bbox}}.\mbox{\hyperlink{structhmap_1_1BBox2D_a6dd17e2fe5d53c1fd281b0d8c5dcb222}{min}}.x;}
+\DoxyCodeLine{00068\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ height\ =\ options.\mbox{\hyperlink{structhmap_1_1RockSeedingOptions_a6c9979a463481e58a87d526fab3c6ce9}{bbox}}.\mbox{\hyperlink{structhmap_1_1BBox2D_ab3dcdc0361f06887176b194706ce9e9c}{max}}.y\ -\/\ options.\mbox{\hyperlink{structhmap_1_1RockSeedingOptions_a6c9979a463481e58a87d526fab3c6ce9}{bbox}}.\mbox{\hyperlink{structhmap_1_1BBox2D_a6dd17e2fe5d53c1fd281b0d8c5dcb222}{min}}.y;}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \textcolor{keywordflow}{if}\ (width\ <=\ 1e-\/7f\ ||\ height\ <=\ 1e-\/7f)\ \textcolor{keywordflow}{return}\ ctx;}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ ctx.\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_aae2dd737e9146f856e88d56336bc76d2}{local\_bbox}}\ =\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}(options.\mbox{\hyperlink{structhmap_1_1RockSeedingOptions_a6c9979a463481e58a87d526fab3c6ce9}{bbox}}.\mbox{\hyperlink{structhmap_1_1BBox2D_a6dd17e2fe5d53c1fd281b0d8c5dcb222}{min}}.x\ +\ region.\mbox{\hyperlink{structhmap_1_1UvTile_a38af59e7cc83a6cefa585a250981fe40}{uv\_rect}}.\mbox{\hyperlink{structhmap_1_1UvRect_adb9a056372d073436246475913156e4f}{u\_min}}\ *\ width,}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ options.\mbox{\hyperlink{structhmap_1_1RockSeedingOptions_a6c9979a463481e58a87d526fab3c6ce9}{bbox}}.\mbox{\hyperlink{structhmap_1_1BBox2D_a6dd17e2fe5d53c1fd281b0d8c5dcb222}{min}}.x\ +\ region.\mbox{\hyperlink{structhmap_1_1UvTile_a38af59e7cc83a6cefa585a250981fe40}{uv\_rect}}.\mbox{\hyperlink{structhmap_1_1UvRect_a0bbe4d1c5a752c17181b70aceb93b163}{u\_max}}\ *\ width,}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ options.\mbox{\hyperlink{structhmap_1_1RockSeedingOptions_a6c9979a463481e58a87d526fab3c6ce9}{bbox}}.\mbox{\hyperlink{structhmap_1_1BBox2D_a6dd17e2fe5d53c1fd281b0d8c5dcb222}{min}}.y\ +\ region.\mbox{\hyperlink{structhmap_1_1UvTile_a38af59e7cc83a6cefa585a250981fe40}{uv\_rect}}.\mbox{\hyperlink{structhmap_1_1UvRect_adf8360c4f8676845a0343f9dce4f478b}{v\_min}}\ *\ height,}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ options.\mbox{\hyperlink{structhmap_1_1RockSeedingOptions_a6c9979a463481e58a87d526fab3c6ce9}{bbox}}.\mbox{\hyperlink{structhmap_1_1BBox2D_a6dd17e2fe5d53c1fd281b0d8c5dcb222}{min}}.y\ +\ region.\mbox{\hyperlink{structhmap_1_1UvTile_a38af59e7cc83a6cefa585a250981fe40}{uv\_rect}}.\mbox{\hyperlink{structhmap_1_1UvRect_a8e2b2929bbeeaf4a9905bd046f5b993e}{v\_max}}\ *\ height);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \textcolor{comment}{//\ modulate\ density\ by\ exclusion\ map\ once\ for\ both\ quota\ and\ sampling}}
+\DoxyCodeLine{00078\ \ \ ctx.\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a549f50302ff026df1e16803951b5eeca}{effective\_density}}\ =\ density;}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{namespacehmap_1_1rocks__internal_aa3c342b3559139496c551f162152cb76}{has\_array\_input}}(exclusion))}
+\DoxyCodeLine{00081\ \ \ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacehmap_ada207723c327adabe73af8554e48e5bd}{validate\_non\_empty}}(exclusion)\ ||}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ !\mbox{\hyperlink{namespacehmap_aacc13f5eefdd40efc6fc2e7ef1750c68}{validate\_same\_shape}}(density,\ exclusion))}
+\DoxyCodeLine{00084\ \ \ \ \ \{}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ctx;}
+\DoxyCodeLine{00086\ \ \ \ \ \}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ ctx.\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a549f50302ff026df1e16803951b5eeca}{effective\_density}}.\mbox{\hyperlink{classhmap_1_1Array_af586ddce153ac93df48a6d26609d7264}{vector}}.size();\ ++i)}
+\DoxyCodeLine{00089\ \ \ \ \ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (exclusion.\mbox{\hyperlink{classhmap_1_1Array_af586ddce153ac93df48a6d26609d7264}{vector}}[i]\ >\ options.\mbox{\hyperlink{structhmap_1_1RockSeedingOptions_abecc375b17d2457502038b70f96128c3}{exclusion\_threshold}})}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ ctx.\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a549f50302ff026df1e16803951b5eeca}{effective\_density}}.\mbox{\hyperlink{classhmap_1_1Array_af586ddce153ac93df48a6d26609d7264}{vector}}[i]\ =\ 0.0f;}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00094\ \ \ \ \ \}}
+\DoxyCodeLine{00095\ \ \ \}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \textcolor{comment}{//\ clamp\ negative\ densities\ to\ match\ InverseSampler2D\ and\ avoid\ signed\ wrap}}
+\DoxyCodeLine{00098\ \ \ \textcolor{keywordtype}{float}\ local\_sum\ =\ 0.0f;}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{float}\ v\ :\ ctx.\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a549f50302ff026df1e16803951b5eeca}{effective\_density}}.\mbox{\hyperlink{classhmap_1_1Array_af586ddce153ac93df48a6d26609d7264}{vector}})}
+\DoxyCodeLine{00101\ \ \ \{}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordflow}{if}\ (v\ >\ 0.0f)\ local\_sum\ +=\ v;}
+\DoxyCodeLine{00103\ \ \ \}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ total\_sum\ =\ comm.\mbox{\hyperlink{classhmap_1_1ICommunicator_a4443ebbbdd4ace883125829842c047d2}{all\_reduce}}(local\_sum,\ \mbox{\hyperlink{namespacehmap_a53ddf39f16d1bda499b7fce512478e9faa0ec87054b5e5b7847d0d8780a01a3d5}{ReduceOp::Sum}});}
+\DoxyCodeLine{00106\ \ \ \textcolor{keywordflow}{if}\ (total\_sum\ <=\ 1e-\/7f)\ \textcolor{keywordflow}{return}\ ctx;}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ ctx.\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a0ff712a6eebf4d9c2ff70c9381d55f31}{local\_rock\_count}}\ =\ rock\_count;}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \ \ \textcolor{keywordflow}{if}\ (comm.\mbox{\hyperlink{classhmap_1_1ICommunicator_a9b01f0bca5a0d7a08e07742828e22dd3}{size}}()\ >\ 1)}
+\DoxyCodeLine{00111\ \ \ \{}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ ratio\ =\ std::clamp(local\_sum\ /\ total\_sum,\ 0.0f,\ 1.0f);}
+\DoxyCodeLine{00113\ \ \ \ \ ctx.\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a0ff712a6eebf4d9c2ff70c9381d55f31}{local\_rock\_count}}\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ std::round(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{float}\textcolor{keyword}{>}(rock\_count)\ *\ ratio));}
+\DoxyCodeLine{00115\ \ \ \}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \textcolor{keywordflow}{if}\ (ctx.\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a0ff712a6eebf4d9c2ff70c9381d55f31}{local\_rock\_count}}\ ==\ 0)\ \textcolor{keywordflow}{return}\ ctx;}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ ctx.\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a68f8767a95d52c5ffdf6c8d9993b8f4a}{local\_seed}}\ =\ (comm.\mbox{\hyperlink{classhmap_1_1ICommunicator_a9b01f0bca5a0d7a08e07742828e22dd3}{size}}()\ >\ 1)}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ?\ options.\mbox{\hyperlink{structhmap_1_1RockSeedingOptions_abd5f9bec8368c3669a6803a84a8d3720}{seed}}\ +\ \textcolor{keyword}{static\_cast<}uint32\_t\textcolor{keyword}{>}(comm.\mbox{\hyperlink{classhmap_1_1ICommunicator_a79f3d5872fcfd5d05f117ac4f97c4544}{rank}}())}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ options.\mbox{\hyperlink{structhmap_1_1RockSeedingOptions_abd5f9bec8368c3669a6803a84a8d3720}{seed}};}
+\DoxyCodeLine{00122\ \ \ ctx.\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext_a3de3bdf4a02edcb8f629673ffbb04fd9}{valid}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \textcolor{keywordflow}{return}\ ctx;}
+\DoxyCodeLine{00125\ \}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacehmap_1_1rocks__internal_a5e6faffda0a16e950541bb2403c806b5}{filter\_excluded\_rocks}}(\mbox{\hyperlink{classhmap_1_1ScatterField}{ScatterField}}\ \&field,}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \&exclusion,}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ exclusion\_threshold,}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\ \&local\_bbox)}
+\DoxyCodeLine{00131\ \{}
+\DoxyCodeLine{00132\ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacehmap_1_1rocks__internal_aa3c342b3559139496c551f162152cb76}{has\_array\_input}}(exclusion)\ ||\ field.\mbox{\hyperlink{classhmap_1_1ScatterField_ade407dc456f3f8df88e8127489c76301}{empty}}())\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvRect}{UvRect}}\ uv\_rect\ =\ \mbox{\hyperlink{structhmap_1_1UvRect_a72688e2c144037e6a2902740e67d5cb8}{UvRect::from\_bbox2d}}(local\_bbox);}
+\DoxyCodeLine{00135\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \ \ \ nx\ =\ exclusion.\mbox{\hyperlink{classhmap_1_1Array_a9ee3e85888021b80660357e73f35a5ea}{shape}}.x;}
+\DoxyCodeLine{00136\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \ \ \ ny\ =\ exclusion.\mbox{\hyperlink{classhmap_1_1Array_a9ee3e85888021b80660357e73f35a5ea}{shape}}.y;}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \mbox{\hyperlink{classhmap_1_1ScatterField}{ScatterField}}\ retained;}
+\DoxyCodeLine{00139\ \ \ retained.\mbox{\hyperlink{classhmap_1_1ScatterField_ad4986df1aa3dff53929c88f0d5b26d33}{reserve}}(field.\mbox{\hyperlink{classhmap_1_1ScatterField_aa80bb3a0f7545eb41a468b6ac4d1f84e}{size}}());}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \&item\ :\ field)}
+\DoxyCodeLine{00142\ \ \ \{}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keyword}{const}\ glm::vec2\ uv\ =\ uv\_rect.\mbox{\hyperlink{structhmap_1_1UvRect_a1099c7073e06fd5342ca64a50df35e6e}{normalize}}(item.position.x,\ item.position.y);}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ i\ =\ std::clamp(}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(std::lround(uv.x\ *\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{float}\textcolor{keyword}{>}(nx\ -\/\ 1))),}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ 0,}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ nx\ -\/\ 1);}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ j\ =\ std::clamp(}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(std::lround(uv.y\ *\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{float}\textcolor{keyword}{>}(ny\ -\/\ 1))),}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ 0,}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ ny\ -\/\ 1);}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordflow}{if}\ (exclusion(i,\ j)\ <=\ exclusion\_threshold)}
+\DoxyCodeLine{00154\ \ \ \ \ \{}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ retained.\mbox{\hyperlink{classhmap_1_1ScatterField_aff098f62a339deb2a51854d081f96af9}{push\_back}}(item);}
+\DoxyCodeLine{00156\ \ \ \ \ \}}
+\DoxyCodeLine{00157\ \ \ \}}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \ \ field\ =\ std::move(retained);}
+\DoxyCodeLine{00160\ \}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacehmap_1_1rocks__internal_a2c84adea874eb08d8265894911a85d47}{sanitize\_radius\_bounds}}(\textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_ad1eb8e81ef31a0e0bc7a5bd093c3aefc}{r\_min}},}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_aa8f3fda9e1dd32c7b8011c7f2b9cbc55}{r\_max}},}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \&out\_min,}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \&out\_max)}
+\DoxyCodeLine{00166\ \{}
+\DoxyCodeLine{00167\ \ \ \textcolor{keywordflow}{if}\ (!std::isfinite(\mbox{\hyperlink{namespacehmap_ad1eb8e81ef31a0e0bc7a5bd093c3aefc}{r\_min}})\ ||\ !std::isfinite(\mbox{\hyperlink{namespacehmap_aa8f3fda9e1dd32c7b8011c7f2b9cbc55}{r\_max}}))\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \ \ \textcolor{keywordtype}{float}\ r0\ =\ std::min(\mbox{\hyperlink{namespacehmap_ad1eb8e81ef31a0e0bc7a5bd093c3aefc}{r\_min}},\ \mbox{\hyperlink{namespacehmap_aa8f3fda9e1dd32c7b8011c7f2b9cbc55}{r\_max}});}
+\DoxyCodeLine{00170\ \ \ \textcolor{keywordtype}{float}\ r1\ =\ std::max(\mbox{\hyperlink{namespacehmap_ad1eb8e81ef31a0e0bc7a5bd093c3aefc}{r\_min}},\ \mbox{\hyperlink{namespacehmap_aa8f3fda9e1dd32c7b8011c7f2b9cbc55}{r\_max}});}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \ \ \textcolor{keywordflow}{if}\ (r0\ <=\ 0.0f)\ r0\ =\ 1e-\/4f;}
+\DoxyCodeLine{00173\ \ \ \textcolor{keywordflow}{if}\ (r1\ <\ r0)\ r1\ =\ r0;}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \ \ out\_min\ =\ r0;}
+\DoxyCodeLine{00176\ \ \ out\_max\ =\ r1;}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00178\ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00179\ \}}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ \textcolor{comment}{//\ samples\ from\ bounded\ Pareto\ with\ survival\ P(R\ >=\ r)\ \string~\ r\string^-\/alpha\ in\ [r0,\ r1]}}
+\DoxyCodeLine{00182\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_1_1rocks__internal_a52cea3533e33518dad4b2d9c38c03592}{sample\_bounded\_pareto}}(\textcolor{keywordtype}{float}\ r0,\ \textcolor{keywordtype}{float}\ r1,\ \textcolor{keywordtype}{float}\ alpha,\ \textcolor{keywordtype}{float}\ u)}
+\DoxyCodeLine{00183\ \{}
+\DoxyCodeLine{00184\ \ \ \textcolor{keywordflow}{if}\ (r1\ <=\ r0)\ \textcolor{keywordflow}{return}\ r0;}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ d0\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}(r0);}
+\DoxyCodeLine{00187\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ d1\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}(r1);}
+\DoxyCodeLine{00188\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ du\ =\ std::clamp(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}(u),\ 0.0,\ 1.0);}
+\DoxyCodeLine{00189\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ log\_ratio\ =\ std::log(d1\ /\ d0);}
+\DoxyCodeLine{00190\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ beta\ =\ std::max(0.0,\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}(alpha));}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \ \ \textcolor{keywordflow}{if}\ (beta\ <=\ 1e-\/4)}
+\DoxyCodeLine{00193\ \ \ \{}
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{comment}{//\ log-\/uniform\ fallback\ when\ alpha\ approaches\ 0}}
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{float}\textcolor{keyword}{>}(std::clamp(d0\ *\ std::exp(du\ *\ log\_ratio),\ d0,\ d1));}
+\DoxyCodeLine{00196\ \ \ \}}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00198\ \ \ \textcolor{comment}{//\ numerically\ stable\ form:\ never\ overflows\ even\ for\ large\ alpha\ or\ tiny\ r0}}
+\DoxyCodeLine{00199\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ q\ =\ std::exp(-\/beta\ *\ log\_ratio);}
+\DoxyCodeLine{00200\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ term\ =\ std::max(1e-\/300,\ 1.0\ -\/\ du\ *\ (1.0\ -\/\ q));}
+\DoxyCodeLine{00201\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ radius\ =\ d0\ *\ std::exp(-\/std::log(term)\ /\ beta);}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{float}\textcolor{keyword}{>}(std::clamp(radius,\ d0,\ d1));}
+\DoxyCodeLine{00204\ \}}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \}\ \textcolor{comment}{//\ namespace\ hmap::rocks\_internal}}
+
+\end{DoxyCode}

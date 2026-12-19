@@ -30,5 +30,16 @@ var test__scatter_8cpp =
     [ "TEST", "test__scatter_8cpp.html#a31744e42ff24d931319e3bddb2d9ef12", null ],
     [ "TEST", "test__scatter_8cpp.html#abd8e9b3abbd22026be212923de320608", null ],
     [ "TEST", "test__scatter_8cpp.html#a09222bcee0640971f83cf90d74ed9299", null ],
-    [ "TEST", "test__scatter_8cpp.html#a0f2699b4eaa739cd2da43e68e2d04328", null ]
+    [ "TEST", "test__scatter_8cpp.html#a0f2699b4eaa739cd2da43e68e2d04328", null ],
+    [ "TEST", "test__scatter_8cpp.html#a8434c5b06397beb28bee7f5e6c2e1b82", null ],
+    [ "TEST", "test__scatter_8cpp.html#ab25d65c1748f902ef3bc400d6a10081d", null ],
+    [ "TEST", "test__scatter_8cpp.html#a08510c109570e8c90d5c9f4a4dcd8f58", null ],
+    [ "TEST", "test__scatter_8cpp.html#a4617834f8dae5187366e60ee605c6c2e", null ],
+    [ "TEST", "test__scatter_8cpp.html#a28bf122f3f3c5515274a764e66edb734", null ],
+    [ "TEST", "test__scatter_8cpp.html#ae7aa6372468d13fc84e725855778b1a9", null ],
+    [ "TEST", "test__scatter_8cpp.html#aec5af5c954d9dcdbfe239d799b2da0c3", null ],
+    [ "TEST", "test__scatter_8cpp.html#a7d43db85660afc48aae4099cf38f0117", null ],
+    [ "TEST", "test__scatter_8cpp.html#ada87b39a76c44b0bd25ff8c3625305e2", null ],
+    [ "TEST", "test__scatter_8cpp.html#aa90869f0492d8f57b07eb91de17cc740", null ],
+    [ "TEST", "test__scatter_8cpp.html#abfd76aee233aa89bfbead5e3dfa923ff", null ]
 ];

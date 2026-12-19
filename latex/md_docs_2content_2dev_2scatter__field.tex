@@ -21,14 +21,17 @@ The architecture decouples lightweight instance storage from domain descriptors 
 \DoxyCodeLine{\ \ \ \ class\ ScatterField\ \{}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \#std::vector\string~ScatterItem\string~\ items}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ +size()\ size\_t}
-\DoxyCodeLine{\ \ \ \ \ \ \ \ +get\_items()\ vector\string~ScatterItem\string~}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ +filter\_by\_class(class\_id)\ ScatterField}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +get\_bbox()\ BBox2D}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ +get\_class\_ids()\ vector\string~uint32\_t\string~}
-\DoxyCodeLine{\ \ \ \ \ \ \ \ +prune\_collisions(min\_distance\_factor)}
-\DoxyCodeLine{\ \ \ \ \ \ \ \ +densify(target\_count,\ seed)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +prune\_collisions()}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +prune\_collisions(other)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +resolve\_collisions(...)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +densify(default\_radius)}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ +to\_density\_map(shape,\ ...,\ region,\ comm)\ Array}
-\DoxyCodeLine{\ \ \ \ \ \ \ \ +set\_elevation\_from\_terrain(terrain)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +set\_elevation\_from\_terrain(elevation,\ uv\_rect)}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ +to\_heightmap(shape,\ shape\_type,\ ...)\ Array}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +to\_string()\ string}
 \DoxyCodeLine{\ \ \ \ \}}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \ \ class\ Tree\ \{}
@@ -46,8 +49,8 @@ The architecture decouples lightweight instance storage from domain descriptors 
 \DoxyCodeLine{\ \ \ \ \}}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \ \ class\ Forest\ \{}
-\DoxyCodeLine{\ \ \ \ \ \ \ \ +get\_trees()\ vector\string~Tree\string~}
-\DoxyCodeLine{\ \ \ \ \ \ \ \ +filter\_by\_species(species\_id)\ Forest}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +prune\_unviable(species,\ prune\_collisions)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +to\_string()\ string}
 \DoxyCodeLine{\ \ \ \ \}}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \ \ class\ Rock\ \{}
@@ -64,8 +67,10 @@ The architecture decouples lightweight instance storage from domain descriptors 
 \DoxyCodeLine{\ \ \ \ \}}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \ \ class\ RockField\ \{}
-\DoxyCodeLine{\ \ \ \ \ \ \ \ +get\_rocks()\ vector\string~Rock\string~}
-\DoxyCodeLine{\ \ \ \ \ \ \ \ +filter\_by\_material(class\_id)\ RockField}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +apply\_power\_law\_distribution(...)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +apply\_slope\_sorting(...)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +simulate\_physics(...)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +to\_string()\ string}
 \DoxyCodeLine{\ \ \ \ \}}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \ \ ScatterItem\ <|-\/-\/\ Tree\ :\ alias}
@@ -107,13 +112,13 @@ Simulation algorithms take instance fields alongside descriptor arrays. This kee
 \hypertarget{md_docs_2content_2dev_2scatter__field_autotoc_md91}{}\doxysubsection{\texorpdfstring{Flora Subsystem ({\ttfamily Forest})}{Flora Subsystem ({\ttfamily Forest})}}\label{md_docs_2content_2dev_2scatter__field_autotoc_md91}
 {\ttfamily Forest} models vegetation and tree distributions.
 \begin{DoxyItemize}
-\item {\bfseries{Seeding}}\+: {\ttfamily seed\+\_\+forest\+\_\+density} and {\ttfamily seed\+\_\+forest\+\_\+species} populate {\ttfamily Forest} instances using environmental suitability rasters (slope, elevation, moisture) and species weights.
-\item {\bfseries{Simulation}}\+: Biological competition is simulated via {\ttfamily grow\+\_\+forest\+\_\+competition} and {\ttfamily simulate\+\_\+forest\+\_\+cycle}, which iterate through the {\ttfamily Tree} instances and adjust radii or eliminate suppressed individuals based on canopy overlap.
+\item {\bfseries{Seeding}}\+: {\ttfamily build\+\_\+tree\+\_\+density}, {\ttfamily seed\+\_\+forest\+\_\+clusters}, and {\ttfamily seed\+\_\+forest\+\_\+kmeans} populate {\ttfamily Forest} instances using environmental suitability rasters (slope, elevation, aspect, moisture), exclusion masks, and species definitions.
+\item {\bfseries{Simulation}}\+: Biological competition is simulated via {\ttfamily grow\+\_\+forest\+\_\+competition\+\_\+nn}, {\ttfamily grow\+\_\+forest\+\_\+competition\+\_\+voronoi}, {\ttfamily grow\+\_\+forest\+\_\+iterative}, {\ttfamily grow\+\_\+forest\+\_\+soft\+\_\+core}, and {\ttfamily Forest\+::prune\+\_\+unviable}, which adjust tree radii or eliminate suppressed individuals based on neighbor proximity, Voronoi territory, canopy overlap, or soft-\/core repulsion.
 \end{DoxyItemize}\hypertarget{md_docs_2content_2dev_2scatter__field_autotoc_md92}{}\doxysubsection{\texorpdfstring{Rocks Subsystem ({\ttfamily Rock\+Field})}{Rocks Subsystem ({\ttfamily Rock\+Field})}}\label{md_docs_2content_2dev_2scatter__field_autotoc_md92}
 {\ttfamily Rock\+Field} models talus slopes, scree fields, and boulder deposits.
 \begin{DoxyItemize}
-\item {\bfseries{Seeding}}\+: {\ttfamily seed\+\_\+rocks\+\_\+talus} and {\ttfamily seed\+\_\+rocks\+\_\+distribution} generate rocks following Pareto power-\/law distributions, where small rocks outnumber large boulders according to {\ttfamily power\+\_\+law\+\_\+alpha}.
-\item {\bfseries{Simulation}}\+: Geomorphological sorting via {\ttfamily simulate\+\_\+rock\+\_\+sorting} sorts items downslope according to gravitational energy and substrate friction, adjusting spatial distribution based on terrain gradient.
+\item {\bfseries{Seeding}}\+: {\ttfamily seed\+\_\+rock\+\_\+field} and {\ttfamily place\+\_\+rocks\+\_\+procedural} generate rocks following bounded Pareto size distributions (\$P(R \textbackslash{}ge r) \textbackslash{}propto r\texorpdfstring{$^\wedge$}{\string^}\{-\/\textbackslash{}alpha\}\$) configured by {\ttfamily power\+\_\+law\+\_\+alpha}, {\ttfamily radius\+\_\+min}, and {\ttfamily radius\+\_\+max}.
+\item {\bfseries{Sorting \& Simulation}}\+: {\ttfamily apply\+\_\+slope\+\_\+sorting} correlates rock sizes with local slope gradient, while {\ttfamily simulate\+\_\+rock\+\_\+trajectories} and {\ttfamily simulate\+\_\+rock\+\_\+emission} simulate downhill rolling and bouncing on GPU.
 \end{DoxyItemize}\hypertarget{md_docs_2content_2dev_2scatter__field_autotoc_md93}{}\doxysection{\texorpdfstring{4. Converting to Raster Fields}{4. Converting to Raster Fields}}\label{md_docs_2content_2dev_2scatter__field_autotoc_md93}
 A {\ttfamily Scatter\+Field} (and by extension {\ttfamily Forest} or {\ttfamily Rock\+Field}) can be rasterized back into the elevation domain\+:
 \begin{DoxyItemize}

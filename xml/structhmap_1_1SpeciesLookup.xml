@@ -16,22 +16,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="351" column="22" bodyfile="HighMap/include/highmap/world/flora/forest_growth.hpp" bodystart="351" bodyend="-1"/>
+        <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="341" column="22" bodyfile="HighMap/include/highmap/world/flora/forest_growth.hpp" bodystart="341" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structhmap_1_1SpeciesLookup_1a0cdecbd556760fea134bd78adec3c90c" prot="public" static="no" mutable="no">
-        <type>const std::vector&lt; <ref refid="structhmap_1_1Species" kindref="compound">Species</ref> &gt; *</type>
-        <definition>const std::vector&lt;Species&gt;* hmap::SpeciesLookup::list</definition>
+      <memberdef kind="variable" id="structhmap_1_1SpeciesLookup_1a2b572dd892a2ae2b66cc4f4ba45b2f9f" prot="public" static="no" mutable="no">
+        <type>std::unordered_map&lt; uint32_t, size_t &gt;</type>
+        <definition>std::unordered_map&lt;uint32_t, size_t&gt; hmap::SpeciesLookup::id_to_index</definition>
         <argsstring></argsstring>
-        <name>list</name>
-        <qualifiedname>hmap::SpeciesLookup::list</qualifiedname>
-        <initializer>= nullptr</initializer>
+        <name>id_to_index</name>
+        <qualifiedname>hmap::SpeciesLookup::id_to_index</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="352" column="31" bodyfile="HighMap/include/highmap/world/flora/forest_growth.hpp" bodystart="352" bodyend="-1"/>
+        <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="342" column="23" bodyfile="HighMap/include/highmap/world/flora/forest_growth.hpp" bodystart="342" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -51,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="354" column="12" bodyfile="HighMap/src/world/flora/flora_utils.cpp" bodystart="49" bodyend="56"/>
+        <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="344" column="12" bodyfile="HighMap/src/world/flora/flora_utils.cpp" bodystart="45" bodyend="53"/>
       </memberdef>
       <memberdef kind="function" id="structhmap_1_1SpeciesLookup_1ac03ce9b6b9784eadcdc1717302b9bd70" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structhmap_1_1Species" kindref="compound">Species</ref></type>
@@ -69,12 +68,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="356" column="11" bodyfile="HighMap/src/world/flora/flora_utils.cpp" bodystart="58" bodyend="70"/>
+        <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="346" column="11" bodyfile="HighMap/src/world/flora/flora_utils.cpp" bodystart="55" bodyend="61"/>
       </memberdef>
-      <memberdef kind="function" id="structhmap_1_1SpeciesLookup_1a53a65231e6afe2a5714426ba3d1339bf" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="structhmap_1_1SpeciesLookup_1abefd423fe27b6def3baa3555269e1b3e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
         <definition>float hmap::SpeciesLookup::get_alpha</definition>
-        <argsstring>(const Species &amp;sp_i, size_t s_j, const InteractionMatrix &amp;matrix) const</argsstring>
+        <argsstring>(const Species &amp;sp_i, uint32_t other_id, const InteractionMatrix &amp;matrix) const</argsstring>
         <name>get_alpha</name>
         <qualifiedname>hmap::SpeciesLookup::get_alpha</qualifiedname>
         <param>
@@ -82,8 +81,8 @@
           <declname>sp_i</declname>
         </param>
         <param>
-          <type>size_t</type>
-          <declname>s_j</declname>
+          <type>uint32_t</type>
+          <declname>other_id</declname>
         </param>
         <param>
           <type>const <ref refid="structhmap_1_1InteractionMatrix" kindref="compound">InteractionMatrix</ref> &amp;</type>
@@ -95,7 +94,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="358" column="9" bodyfile="HighMap/src/world/flora/flora_utils.cpp" bodystart="72" bodyend="82"/>
+        <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="348" column="9" bodyfile="HighMap/src/world/flora/flora_utils.cpp" bodystart="63" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="structhmap_1_1SpeciesLookup_1a32a2e309ff0b5504fb9c4a75e496f044" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t hmap::SpeciesLookup::matrix_index</definition>
+        <argsstring>(uint32_t class_id) const</argsstring>
+        <name>matrix_index</name>
+        <qualifiedname>hmap::SpeciesLookup::matrix_index</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>class_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="352" column="10" bodyfile="HighMap/src/world/flora/flora_utils.cpp" bodystart="82" bodyend="89"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -118,7 +135,7 @@
           <edgelabel>map</edgelabel>
         </childnode>
         <childnode refid="6" relation="usage">
-          <edgelabel>list</edgelabel>
+          <edgelabel>id_to_index</edgelabel>
         </childnode>
       </node>
       <node id="5">
@@ -136,18 +153,16 @@
         </childnode>
       </node>
       <node id="6">
-        <label>std::vector&lt; hmap::Species &gt;</label>
-        <childnode refid="3" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
+        <label>std::unordered_map&lt; uint32_t, size_t &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="349" column="1" bodyfile="HighMap/include/highmap/world/flora/forest_growth.hpp" bodystart="350" bodyend="361"/>
+    <location file="HighMap/include/highmap/world/flora/forest_growth.hpp" line="339" column="1" bodyfile="HighMap/include/highmap/world/flora/forest_growth.hpp" bodystart="340" bodyend="353"/>
     <listofallmembers>
       <member refid="structhmap_1_1SpeciesLookup_1ac03ce9b6b9784eadcdc1717302b9bd70" prot="public" virt="non-virtual"><scope>hmap::SpeciesLookup</scope><name>get</name></member>
-      <member refid="structhmap_1_1SpeciesLookup_1a53a65231e6afe2a5714426ba3d1339bf" prot="public" virt="non-virtual"><scope>hmap::SpeciesLookup</scope><name>get_alpha</name></member>
-      <member refid="structhmap_1_1SpeciesLookup_1a0cdecbd556760fea134bd78adec3c90c" prot="public" virt="non-virtual"><scope>hmap::SpeciesLookup</scope><name>list</name></member>
+      <member refid="structhmap_1_1SpeciesLookup_1abefd423fe27b6def3baa3555269e1b3e" prot="public" virt="non-virtual"><scope>hmap::SpeciesLookup</scope><name>get_alpha</name></member>
+      <member refid="structhmap_1_1SpeciesLookup_1a2b572dd892a2ae2b66cc4f4ba45b2f9f" prot="public" virt="non-virtual"><scope>hmap::SpeciesLookup</scope><name>id_to_index</name></member>
       <member refid="structhmap_1_1SpeciesLookup_1a7e23964d24d7f40a71e0471a6329f21a" prot="public" virt="non-virtual"><scope>hmap::SpeciesLookup</scope><name>map</name></member>
+      <member refid="structhmap_1_1SpeciesLookup_1a32a2e309ff0b5504fb9c4a75e496f044" prot="public" virt="non-virtual"><scope>hmap::SpeciesLookup</scope><name>matrix_index</name></member>
       <member refid="structhmap_1_1SpeciesLookup_1af4b39dcb497f91388c5fb8141ec26c94" prot="public" virt="non-virtual"><scope>hmap::SpeciesLookup</scope><name>SpeciesLookup</name></member>
     </listofallmembers>
   </compounddef>

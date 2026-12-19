@@ -34,12 +34,20 @@ Collaboration diagram for hmap\+::Scatter\+Field\+:
 \item 
 \mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} ()=default
 \begin{DoxyCompactList}\small\item\em Default constructor initializing an empty field. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classhmap_1_1ScatterField_afc9a8bc4033c871a56dea328bba35db1}{Scatter\+Field}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1ScatterItem}{Scatter\+Item}} $>$ \&\mbox{\hyperlink{classhmap_1_1ScatterField_aeb89e13a2a22fc06a08bc02e0fdcaa61}{items}})
+\mbox{\hyperlink{classhmap_1_1ScatterField_a58b7929d586a16d65017c8d6bc91cf77}{Scatter\+Field}} (const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1ScatterItem}{Scatter\+Item}} $>$ \&items\+\_\+in)
 \begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classhmap_1_1ScatterField}{Scatter\+Field} from a vector of items. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classhmap_1_1ScatterField_a8a4727edd5fc3072d5cc16d5f6290505}{Scatter\+Field}} (std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1ScatterItem}{Scatter\+Item}} $>$ \&\&\mbox{\hyperlink{classhmap_1_1ScatterField_aeb89e13a2a22fc06a08bc02e0fdcaa61}{items}}) noexcept
+\mbox{\hyperlink{classhmap_1_1ScatterField_acbfda8d2331426a9a7a5118b4c92e89f}{Scatter\+Field}} (std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1ScatterItem}{Scatter\+Item}} $>$ \&\&items\+\_\+in) noexcept
 \begin{DoxyCompactList}\small\item\em Move-\/constructs a \doxylink{classhmap_1_1ScatterField}{Scatter\+Field} from a vector of items. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1ScatterField_a170394cfa16a33a357cf5eb1d2c91c11}{Scatter\+Field}} (const \mbox{\hyperlink{classhmap_1_1Cloud}{Cloud}} \&cloud, uint32\+\_\+t class\+\_\+id=0, float default\+\_\+radius=HMAP\+\_\+\+DEFAULT\+\_\+\+SCATTER\+\_\+\+RADIUS)
 \begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classhmap_1_1ScatterField}{Scatter\+Field} from a \doxylink{classhmap_1_1Cloud}{Cloud} of 2D points. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1ScatterField_ae284601e718843874be4f1574f42983b}{Scatter\+Field}} (const Scatter\+Field \&)=default
+\item 
+\mbox{\hyperlink{classhmap_1_1ScatterField_a9dcb79f9940ef473350489a2d166bffa}{Scatter\+Field}} (Scatter\+Field \&\&) noexcept=default
+\item 
+\mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \& \mbox{\hyperlink{classhmap_1_1ScatterField_a82b5f72f520ff234fccc2b330ed462da}{operator=}} (const \mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \&)=default
+\item 
+\mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \& \mbox{\hyperlink{classhmap_1_1ScatterField_a6e7e465c6e890aa922654e2f9d4d5045}{operator=}} (\mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \&\&) noexcept=default
+\item 
 virtual \mbox{\hyperlink{classhmap_1_1ScatterField_a8f1783e7c61d4b691146a219371fb337}{\texorpdfstring{$\sim$}{\string~}\+Scatter\+Field}} ()=default
 \item 
 \mbox{\hyperlink{classhmap_1_1ScatterItem}{Scatter\+Item}} \& \mbox{\hyperlink{classhmap_1_1ScatterField_a9a88b00b0685cb1f9e05ac3f473225cd}{at}} (size\+\_\+t index)
@@ -106,38 +114,38 @@ std\+::vector$<$ float $>$ \mbox{\hyperlink{classhmap_1_1ScatterField_a179c591df
 \begin{DoxyCompactList}\small\item\em Extracts the y-\/coordinate of all items. \end{DoxyCompactList}\item 
 std\+::vector$<$ float $>$ \mbox{\hyperlink{classhmap_1_1ScatterField_a9866c13b2ea3f3eacd4d80f044f53904}{get\+\_\+z}} () const
 \begin{DoxyCompactList}\small\item\em Extracts the z-\/coordinate (elevation) of all items. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classhmap_1_1ScatterField_a671b3445e16f8238c7e557f6defbce5f}{pack\+\_\+interstitial}} (size\+\_\+t count, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&density=\{\}, float \mbox{\hyperlink{namespacehmap_ad1eb8e81ef31a0e0bc7a5bd093c3aefc}{r\+\_\+min}}=5e-\/4\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float \mbox{\hyperlink{namespacehmap_aa8f3fda9e1dd32c7b8011c7f2b9cbc55}{r\+\_\+max}}=2e-\/3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, uint32\+\_\+t class\+\_\+id=0, uint32\+\_\+t seed=0, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}())
+\begin{DoxyCompactList}\small\item\em Packs smaller interstitial items in the voids between existing larger items without displacing existing items. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classhmap_1_1ScatterField_a8b4d33715bbae66a08b9581bd93e0903}{perturb\+\_\+positions}} (float dx, float dy=0.\+0f, uint32\+\_\+t seed=0)
 \begin{DoxyCompactList}\small\item\em Slightly perturbs the 2D (x, y) coordinates of scatter items. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classhmap_1_1ScatterField_ab98ae7bf2cf224d16b591c7113edf95a}{pack\+\_\+interstitial}} (size\+\_\+t count, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&density=\{\}, float \mbox{\hyperlink{namespacehmap_ad1eb8e81ef31a0e0bc7a5bd093c3aefc}{r\+\_\+min}}=5e-\/4\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float \mbox{\hyperlink{namespacehmap_aa8f3fda9e1dd32c7b8011c7f2b9cbc55}{r\+\_\+max}}=2e-\/3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, uint32\+\_\+t class\+\_\+id=0, uint32\+\_\+t seed=0, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\{0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\})
-\begin{DoxyCompactList}\small\item\em Packs smaller interstitial items in the voids between existing larger items without displacing existing items. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classhmap_1_1ScatterField_a30da51038658e175679c4f3454310a22}{prune\+\_\+by\+\_\+field\+\_\+value}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&field\+\_\+values, glm\+::vec2 value\+\_\+range, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}())
+\begin{DoxyCompactList}\small\item\em Prunes items whose sampled value in the given field falls outside the specified range. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classhmap_1_1ScatterField_a2c5b4cc3f66be3ac58dbbb4d0fc9ffdd}{prune\+\_\+collisions}} ()
 \begin{DoxyCompactList}\small\item\em Resolves overlapping items by discarding smaller items in collision. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classhmap_1_1ScatterField_ae2eb863c4cd700836a85b4cf09f04a35}{prune\+\_\+collisions}} (const \mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \&other)
 \begin{DoxyCompactList}\small\item\em Prunes items in this field that overlap with (fall within the influence radius of) items in another field. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classhmap_1_1ScatterField_af00e4a2949e873ecd7cfcd2f30b4db76}{prune\+\_\+density}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&density\+\_\+mask, float target\+\_\+ratio=0.\+8\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, uint32\+\_\+t seed=0, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\{0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\})
+void \mbox{\hyperlink{classhmap_1_1ScatterField_a7d58277c01b707ccf5b61e754bcc2a2a}{prune\+\_\+density}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&density\+\_\+mask, float target\+\_\+ratio=0.\+8\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, uint32\+\_\+t seed=0, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}())
 \begin{DoxyCompactList}\small\item\em Prunes items in the field using density-\/based acceptance sampling modulated to reach an approximate target retention ratio. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classhmap_1_1ScatterField_a02a826e756bf49692e9ac6527c5882a7}{prune\+\_\+by\+\_\+field\+\_\+value}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&field\+\_\+values, glm\+::vec2 value\+\_\+range, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\{0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\})
-\begin{DoxyCompactList}\small\item\em Prunes items whose sampled value in the given field falls outside the specified range. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classhmap_1_1ScatterField_a86565a4632900420e6a22762bab7b597}{regularize\+\_\+positions}} (size\+\_\+t k\+\_\+neighbors=8, float step\+\_\+size=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, size\+\_\+t iterations=10)
 \begin{DoxyCompactList}\small\item\em Relaxes/regularizes item positions using k-\/nearest neighbor repulsion. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classhmap_1_1ScatterField_aa97bb7dc10919eebaa875018068ebbe4}{reinforce\+\_\+class\+\_\+clusters}} (size\+\_\+t iterations=2, size\+\_\+t k\+\_\+neighbors=4, bool include\+\_\+self=true)
 \begin{DoxyCompactList}\small\item\em Reinforces spatial clustering of classes by iteratively assigning each item the dominant class among its nearest neighbors. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classhmap_1_1ScatterField_acbd1ac9b264b98e5ebbc25d9b2c104b6}{resolve\+\_\+collisions}} (size\+\_\+t iterations=20, float tolerance=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float step\+\_\+size=2., size\+\_\+t triangulation\+\_\+substep=5)
-\begin{DoxyCompactList}\small\item\em Resolves overlapping items by iteratively moving colliding items apart using Delaunay triangulation neighborhood and repulsive relaxation. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classhmap_1_1ScatterField_ab9b5e791fc1e17881072ea8253216bc3}{resolve\+\_\+collisions}} (const \mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \&other, size\+\_\+t iterations=20, float tolerance=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float step\+\_\+size=2.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, size\+\_\+t triangulation\+\_\+substep=5)
-\begin{DoxyCompactList}\small\item\em Resolves collisions with another static \doxylink{classhmap_1_1ScatterField}{Scatter\+Field} by pushing items in this field away from colliding items in the other field, using joint Delaunay triangulation neighborhood and repulsive relaxation. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classhmap_1_1ScatterField_a41a62413c3434cc46136aef56c810144}{set\+\_\+elevation\+\_\+from\+\_\+terrain}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&elevation, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\{0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\})
+void \mbox{\hyperlink{classhmap_1_1ScatterField_a98daeb41ad4f30e0915da5a0a085f176}{resolve\+\_\+collisions}} (size\+\_\+t iterations=20, float tolerance=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float step\+\_\+size=0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, size\+\_\+t triangulation\+\_\+substep=5)
+\begin{DoxyCompactList}\small\item\em Resolves overlapping items by iteratively moving colliding items apart using a spatial hash grid neighborhood and repulsive relaxation. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classhmap_1_1ScatterField_a448232167119b281af00b715f30d500b}{resolve\+\_\+collisions}} (const \mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \&other, size\+\_\+t iterations=20, float tolerance=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float step\+\_\+size=0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, size\+\_\+t triangulation\+\_\+substep=5)
+\begin{DoxyCompactList}\small\item\em Resolves collisions with another static \doxylink{classhmap_1_1ScatterField}{Scatter\+Field} by pushing items in this field away from colliding items in the other field, using a spatial hash grid neighborhood and repulsive relaxation. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classhmap_1_1ScatterField_aa09c95e93b74294b438c6a0da1e64fd4}{set\+\_\+elevation\+\_\+from\+\_\+terrain}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&elevation, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}())
 \begin{DoxyCompactList}\small\item\em Sets the elevation (z-\/coordinate) of all items by sampling a terrain heightmap. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classhmap_1_1ScatterField_aea3394fe15e737f15f1cca806009f19c}{shuffle\+\_\+classes}} (float ratio=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, size\+\_\+t k\+\_\+neighbors=4, uint32\+\_\+t seed=0)
-\begin{DoxyCompactList}\small\item\em Randomly shuffles class identifiers between neighboring items. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Randomly swaps class identifiers and radii between neighboring items of differing classes. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Cloud}{Cloud}} \mbox{\hyperlink{classhmap_1_1ScatterField_a2c0c29725aed25aacb9fd51466e5f637}{to\+\_\+cloud}} () const
 \begin{DoxyCompactList}\small\item\em Converts the field into a \doxylink{classhmap_1_1Cloud}{Cloud} of 2D points (x, y) with value set to radius. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{classhmap_1_1ScatterField_ad2aa04d19b9d6af9ee17af9c832f5607}{to\+\_\+density\+\_\+map}} (glm\+::ivec2 shape, float sigma=0.\+0f, std\+::optional$<$ uint32\+\_\+t $>$ class\+\_\+id=std\+::nullopt, bool weighted\+\_\+by\+\_\+area=false, const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region=\mbox{\hyperlink{structhmap_1_1UvTile_a3a8878fea7b8e8885ab62c31fcc0d4ac}{Uv\+Tile\+::dummy}}(), \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}()) const
+void \mbox{\hyperlink{classhmap_1_1ScatterField_a4cf0ddf4c16900b485b580643cceb3d7}{to\+\_\+csv}} (const std\+::string \&fname) const
+\begin{DoxyCompactList}\small\item\em Exports the items to a CSV file (x, y, z, class\+\_\+id, radius). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{classhmap_1_1ScatterField_a1a989ac9ddc44856728f6d40aea99920}{to\+\_\+density\+\_\+map}} (glm\+::ivec2 shape, float sigma=0.\+0f, std\+::optional$<$ uint32\+\_\+t $>$ class\+\_\+id=std\+::nullopt, bool weighted\+\_\+by\+\_\+area=false, const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region=\mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{Uv\+Tile\+::unit}}(), \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm=\mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}()) const
 \begin{DoxyCompactList}\small\item\em Exports the local density map of the field as a 2D \doxylink{classhmap_1_1Array}{Array} using 2D Kernel Density Estimation (Gaussian splatting / KDE). \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{classhmap_1_1ScatterField_a39ff256c690a2119d656fc2e38fb1875}{to\+\_\+heightmap}} (glm\+::ivec2 shape, \mbox{\hyperlink{namespacehmap_a1074c818c371781872a62a556c98b3d3}{Scatter\+Shape}} shape\+\_\+type=\mbox{\hyperlink{namespacehmap_a1074c818c371781872a62a556c98b3d3a4430687d407bf19b6b643880bc6e2fa3}{SCATTER\+\_\+\+SHAPE\+\_\+\+DISK}}, float height\+\_\+radius\+\_\+ratio=1.\+0f, std\+::optional$<$ uint32\+\_\+t $>$ class\+\_\+id=std\+::nullopt, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+rock\+\_\+map=nullptr, uint32\+\_\+t seed=0, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}()) const
 \begin{DoxyCompactList}\small\item\em Converts the scatter field into a heightmap by representing each scattered object as a local elevation increase on GPU. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classhmap_1_1ScatterField_a4cf0ddf4c16900b485b580643cceb3d7}{to\+\_\+csv}} (const std\+::string \&fname) const
-\begin{DoxyCompactList}\small\item\em Exports the items to a CSV file (x, y, z, class\+\_\+id, radius). \end{DoxyCompactList}\item 
 std\+::vector$<$ uint8\+\_\+t $>$ \mbox{\hyperlink{classhmap_1_1ScatterField_ad80802daca8c3fae41b4b59ab5db9eca}{to\+\_\+img\+\_\+8bit}} (glm\+::ivec2 shape, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&background=\{\}, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}(), bool flip\+\_\+y=false) const
 \begin{DoxyCompactList}\small\item\em Renders the scatter field to an 8-\/bit RGB image buffer. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classhmap_1_1ScatterField_a82f35fac538be48ff677c97099234b7f}{to\+\_\+ply}} (const std\+::string \&fname) const
@@ -146,11 +154,16 @@ void \mbox{\hyperlink{classhmap_1_1ScatterField_adc438b2d177210003d39f86989b2e6e
 \begin{DoxyCompactList}\small\item\em Exports a visual representation of the scatter field as a PNG image. \end{DoxyCompactList}\item 
 virtual std\+::string \mbox{\hyperlink{classhmap_1_1ScatterField_aece4b7ce3a6d09279928b0468fb55efb}{to\+\_\+string}} () const
 \begin{DoxyCompactList}\small\item\em Returns a multi-\/line formatted summary string of the scatter field. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{classhmap_1_1ScatterField_a5a0d17eed8bd01d646f0254cc7853b38}{format\+\_\+summary}} (const std\+::string \&title, const std\+::string \&item\+\_\+label, const std\+::string \&class\+\_\+label) const
+\end{DoxyCompactItemize}
 \doxysubsubsection*{Protected Attributes}
 \begin{DoxyCompactItemize}
 \item 
 std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1ScatterItem}{Scatter\+Item}} $>$ \mbox{\hyperlink{classhmap_1_1ScatterField_aeb89e13a2a22fc06a08bc02e0fdcaa61}{items}} = \{\}
-\begin{DoxyCompactList}\small\item\em List of scatter item instances. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em list of scatter item instances \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -161,7 +174,7 @@ Container and processor for spatial \doxylink{classhmap_1_1ScatterItem}{Scatter\
 \doxysubsection{Constructor \& Destructor Documentation}
 \Hypertarget{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}\index{hmap::ScatterField@{hmap::ScatterField}!ScatterField@{ScatterField}}
 \index{ScatterField@{ScatterField}!hmap::ScatterField@{hmap::ScatterField}}
-\doxysubsubsection{\texorpdfstring{ScatterField()}{ScatterField()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+\doxysubsubsection{\texorpdfstring{ScatterField()}{ScatterField()}\hspace{0.1cm}{\footnotesize\ttfamily [1/6]}}
 {\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668} 
 hmap\+::\+Scatter\+Field\+::\+Scatter\+Field (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
 
@@ -169,11 +182,11 @@ hmap\+::\+Scatter\+Field\+::\+Scatter\+Field (\begin{DoxyParamCaption}{}{}\end{D
 
 Default constructor initializing an empty field. 
 
-\Hypertarget{classhmap_1_1ScatterField_afc9a8bc4033c871a56dea328bba35db1}\index{hmap::ScatterField@{hmap::ScatterField}!ScatterField@{ScatterField}}
+\Hypertarget{classhmap_1_1ScatterField_a58b7929d586a16d65017c8d6bc91cf77}\index{hmap::ScatterField@{hmap::ScatterField}!ScatterField@{ScatterField}}
 \index{ScatterField@{ScatterField}!hmap::ScatterField@{hmap::ScatterField}}
-\doxysubsubsection{\texorpdfstring{ScatterField()}{ScatterField()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
-{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_afc9a8bc4033c871a56dea328bba35db1} 
-hmap\+::\+Scatter\+Field\+::\+Scatter\+Field (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1ScatterItem}{Scatter\+Item}} $>$ \&}]{items}{}\end{DoxyParamCaption})}
+\doxysubsubsection{\texorpdfstring{ScatterField()}{ScatterField()}\hspace{0.1cm}{\footnotesize\ttfamily [2/6]}}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a58b7929d586a16d65017c8d6bc91cf77} 
+hmap\+::\+Scatter\+Field\+::\+Scatter\+Field (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1ScatterItem}{Scatter\+Item}} $>$ \&}]{items\+\_\+in}{}\end{DoxyParamCaption})}
 
 
 
@@ -181,14 +194,14 @@ Constructs a \doxylink{classhmap_1_1ScatterField}{Scatter\+Field} from a vector 
 
 
 \begin{DoxyParams}{Parameters}
-{\em items} & Vector of \doxylink{classhmap_1_1ScatterItem}{Scatter\+Item} instances. \\
+{\em items\+\_\+in} & Vector of \doxylink{classhmap_1_1ScatterItem}{Scatter\+Item} instances. \\
 \hline
 \end{DoxyParams}
-\Hypertarget{classhmap_1_1ScatterField_a8a4727edd5fc3072d5cc16d5f6290505}\index{hmap::ScatterField@{hmap::ScatterField}!ScatterField@{ScatterField}}
+\Hypertarget{classhmap_1_1ScatterField_acbfda8d2331426a9a7a5118b4c92e89f}\index{hmap::ScatterField@{hmap::ScatterField}!ScatterField@{ScatterField}}
 \index{ScatterField@{ScatterField}!hmap::ScatterField@{hmap::ScatterField}}
-\doxysubsubsection{\texorpdfstring{ScatterField()}{ScatterField()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
-{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a8a4727edd5fc3072d5cc16d5f6290505} 
-hmap\+::\+Scatter\+Field\+::\+Scatter\+Field (\begin{DoxyParamCaption}\item[{std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1ScatterItem}{Scatter\+Item}} $>$ \&\&}]{items}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+\doxysubsubsection{\texorpdfstring{ScatterField()}{ScatterField()}\hspace{0.1cm}{\footnotesize\ttfamily [3/6]}}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_acbfda8d2331426a9a7a5118b4c92e89f} 
+hmap\+::\+Scatter\+Field\+::\+Scatter\+Field (\begin{DoxyParamCaption}\item[{std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1ScatterItem}{Scatter\+Item}} $>$ \&\&}]{items\+\_\+in}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
 
 
 
@@ -196,12 +209,12 @@ Move-\/constructs a \doxylink{classhmap_1_1ScatterField}{Scatter\+Field} from a 
 
 
 \begin{DoxyParams}{Parameters}
-{\em items} & Rvalue vector of \doxylink{classhmap_1_1ScatterItem}{Scatter\+Item} instances. \\
+{\em items\+\_\+in} & Rvalue vector of \doxylink{classhmap_1_1ScatterItem}{Scatter\+Item} instances. \\
 \hline
 \end{DoxyParams}
 \Hypertarget{classhmap_1_1ScatterField_a170394cfa16a33a357cf5eb1d2c91c11}\index{hmap::ScatterField@{hmap::ScatterField}!ScatterField@{ScatterField}}
 \index{ScatterField@{ScatterField}!hmap::ScatterField@{hmap::ScatterField}}
-\doxysubsubsection{\texorpdfstring{ScatterField()}{ScatterField()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+\doxysubsubsection{\texorpdfstring{ScatterField()}{ScatterField()}\hspace{0.1cm}{\footnotesize\ttfamily [4/6]}}
 {\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a170394cfa16a33a357cf5eb1d2c91c11} 
 hmap\+::\+Scatter\+Field\+::\+Scatter\+Field (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Cloud}{Cloud}} \&}]{cloud}{, }\item[{uint32\+\_\+t}]{class\+\_\+id}{ = {\ttfamily 0}, }\item[{float}]{default\+\_\+radius}{ = {\ttfamily HMAP\+\_\+DEFAULT\+\_\+SCATTER\+\_\+RADIUS}}\end{DoxyParamCaption})}
 
@@ -209,7 +222,7 @@ hmap\+::\+Scatter\+Field\+::\+Scatter\+Field (\begin{DoxyParamCaption}\item[{con
 
 Constructs a \doxylink{classhmap_1_1ScatterField}{Scatter\+Field} from a \doxylink{classhmap_1_1Cloud}{Cloud} of 2D points. 
 
-If a point\textquotesingle{}s value {\ttfamily v} is non-\/zero, it is used as the item\textquotesingle{}s radius; otherwise {\ttfamily default\+\_\+radius} is assigned.
+If a point\textquotesingle{}s value {\ttfamily v} is strictly positive (\texorpdfstring{$>$}{>} 1e-\/6), it is used as the item\textquotesingle{}s radius; otherwise {\ttfamily default\+\_\+radius} is assigned.
 
 
 \begin{DoxyParams}{Parameters}
@@ -217,9 +230,21 @@ If a point\textquotesingle{}s value {\ttfamily v} is non-\/zero, it is used as t
 \hline
 {\em class\+\_\+id} & Class identifier assigned to all imported items. \\
 \hline
-{\em default\+\_\+radius} & Default radius assigned if point value is 0. \\
+{\em default\+\_\+radius} & Default radius assigned if point value is \texorpdfstring{$<$}{<}= 1e-\/6. \\
 \hline
 \end{DoxyParams}
+\Hypertarget{classhmap_1_1ScatterField_ae284601e718843874be4f1574f42983b}\index{hmap::ScatterField@{hmap::ScatterField}!ScatterField@{ScatterField}}
+\index{ScatterField@{ScatterField}!hmap::ScatterField@{hmap::ScatterField}}
+\doxysubsubsection{\texorpdfstring{ScatterField()}{ScatterField()}\hspace{0.1cm}{\footnotesize\ttfamily [5/6]}}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_ae284601e718843874be4f1574f42983b} 
+hmap\+::\+Scatter\+Field\+::\+Scatter\+Field (\begin{DoxyParamCaption}\item[{const Scatter\+Field \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+\Hypertarget{classhmap_1_1ScatterField_a9dcb79f9940ef473350489a2d166bffa}\index{hmap::ScatterField@{hmap::ScatterField}!ScatterField@{ScatterField}}
+\index{ScatterField@{ScatterField}!hmap::ScatterField@{hmap::ScatterField}}
+\doxysubsubsection{\texorpdfstring{ScatterField()}{ScatterField()}\hspace{0.1cm}{\footnotesize\ttfamily [6/6]}}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a9dcb79f9940ef473350489a2d166bffa} 
+hmap\+::\+Scatter\+Field\+::\+Scatter\+Field (\begin{DoxyParamCaption}\item[{Scatter\+Field \&\&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}, {\ttfamily [noexcept]}}
+
 \Hypertarget{classhmap_1_1ScatterField_a8f1783e7c61d4b691146a219371fb337}\index{hmap::ScatterField@{hmap::ScatterField}!````~ScatterField@{\texorpdfstring{$\sim$}{\string~}ScatterField}}
 \index{````~ScatterField@{\texorpdfstring{$\sim$}{\string~}ScatterField}!hmap::ScatterField@{hmap::ScatterField}}
 \doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}ScatterField()}{\string~ScatterField()}}
@@ -231,6 +256,18 @@ virtual hmap\+::\+Scatter\+Field\+::\texorpdfstring{$\sim$}{\string~}\+Scatter\+
 \label{doc-func-members}
 \Hypertarget{classhmap_1_1ScatterField_doc-func-members}
 \doxysubsection{Member Function Documentation}
+\Hypertarget{classhmap_1_1ScatterField_a82b5f72f520ff234fccc2b330ed462da}\index{hmap::ScatterField@{hmap::ScatterField}!operator=@{operator=}}
+\index{operator=@{operator=}!hmap::ScatterField@{hmap::ScatterField}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a82b5f72f520ff234fccc2b330ed462da} 
+\mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \& hmap\+::\+Scatter\+Field\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+\Hypertarget{classhmap_1_1ScatterField_a6e7e465c6e890aa922654e2f9d4d5045}\index{hmap::ScatterField@{hmap::ScatterField}!operator=@{operator=}}
+\index{operator=@{operator=}!hmap::ScatterField@{hmap::ScatterField}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a6e7e465c6e890aa922654e2f9d4d5045} 
+\mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \& hmap\+::\+Scatter\+Field\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \&\&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}, {\ttfamily [noexcept]}}
+
 \Hypertarget{classhmap_1_1ScatterField_a9a88b00b0685cb1f9e05ac3f473225cd}\index{hmap::ScatterField@{hmap::ScatterField}!at@{at}}
 \index{at@{at}!hmap::ScatterField@{hmap::ScatterField}}
 \doxysubsubsection{\texorpdfstring{at()}{at()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
@@ -420,7 +457,7 @@ Returns a new \doxylink{classhmap_1_1ScatterField}{Scatter\+Field} containing on
 Computes the 2D bounding box enclosing all item positions. 
 
 \begin{DoxyReturn}{Returns}
-glm\+::vec4 Bounding box as \{xmin, xmax, ymin, ymax\}. 
+\doxylink{structhmap_1_1BBox2D}{BBox2D} Bounding box as \{min, max\}. Returns \doxylink{structhmap_1_1BBox2D_a774922e6b45626ab401057f33b8fbeda}{BBox2\+D\+::unit()} if empty. 
 \end{DoxyReturn}
 \Hypertarget{classhmap_1_1ScatterField_a6986cbcbb06270fb702291c5831bda03}\index{hmap::ScatterField@{hmap::ScatterField}!get\_class\_ids@{get\_class\_ids}}
 \index{get\_class\_ids@{get\_class\_ids}!hmap::ScatterField@{hmap::ScatterField}}
@@ -487,30 +524,11 @@ Extracts the z-\/coordinate (elevation) of all items.
 \begin{DoxyReturn}{Returns}
 std\+::vector$<$float$>$ Vector of z-\/coordinates. 
 \end{DoxyReturn}
-\Hypertarget{classhmap_1_1ScatterField_a8b4d33715bbae66a08b9581bd93e0903}\index{hmap::ScatterField@{hmap::ScatterField}!perturb\_positions@{perturb\_positions}}
-\index{perturb\_positions@{perturb\_positions}!hmap::ScatterField@{hmap::ScatterField}}
-\doxysubsubsection{\texorpdfstring{perturb\_positions()}{perturb\_positions()}}
-{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a8b4d33715bbae66a08b9581bd93e0903} 
-void hmap\+::\+Scatter\+Field\+::perturb\+\_\+positions (\begin{DoxyParamCaption}\item[{float}]{dx}{, }\item[{float}]{dy}{ = {\ttfamily 0.0f}, }\item[{uint32\+\_\+t}]{seed}{ = {\ttfamily 0}}\end{DoxyParamCaption})}
-
-
-
-Slightly perturbs the 2D (x, y) coordinates of scatter items. 
-
-
-\begin{DoxyParams}{Parameters}
-{\em dx} & Maximum displacement along the x-\/axis. \\
-\hline
-{\em dy} & Maximum displacement along the y-\/axis (defaults to 0.\+0). \\
-\hline
-{\em seed} & Random seed for reproducibility. \\
-\hline
-\end{DoxyParams}
-\Hypertarget{classhmap_1_1ScatterField_ab98ae7bf2cf224d16b591c7113edf95a}\index{hmap::ScatterField@{hmap::ScatterField}!pack\_interstitial@{pack\_interstitial}}
+\Hypertarget{classhmap_1_1ScatterField_a671b3445e16f8238c7e557f6defbce5f}\index{hmap::ScatterField@{hmap::ScatterField}!pack\_interstitial@{pack\_interstitial}}
 \index{pack\_interstitial@{pack\_interstitial}!hmap::ScatterField@{hmap::ScatterField}}
 \doxysubsubsection{\texorpdfstring{pack\_interstitial()}{pack\_interstitial()}}
-{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_ab98ae7bf2cf224d16b591c7113edf95a} 
-void hmap\+::\+Scatter\+Field\+::pack\+\_\+interstitial (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{count}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{density}{ = {\ttfamily \{\}}, }\item[{float}]{r\+\_\+min}{ = {\ttfamily 5e-\/4\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{r\+\_\+max}{ = {\ttfamily 2e-\/3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{uint32\+\_\+t}]{class\+\_\+id}{ = {\ttfamily 0}, }\item[{uint32\+\_\+t}]{seed}{ = {\ttfamily 0}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \{0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a671b3445e16f8238c7e557f6defbce5f} 
+void hmap\+::\+Scatter\+Field\+::pack\+\_\+interstitial (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{count}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{density}{ = {\ttfamily \{\}}, }\item[{float}]{r\+\_\+min}{ = {\ttfamily 5e-\/4\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{r\+\_\+max}{ = {\ttfamily 2e-\/3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{uint32\+\_\+t}]{class\+\_\+id}{ = {\ttfamily 0}, }\item[{uint32\+\_\+t}]{seed}{ = {\ttfamily 0}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}()}}\end{DoxyParamCaption})}
 
 
 
@@ -530,7 +548,45 @@ Packs smaller interstitial items in the voids between existing larger items with
 \hline
 {\em seed} & Random seed for candidate sampling. \\
 \hline
-{\em bbox} & Domain bounding box \{xmin, xmax, ymin, ymax\}. \\
+{\em uv\+\_\+rect} & Domain rectangle \{u\+\_\+min, u\+\_\+max, v\+\_\+min, v\+\_\+max\}. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classhmap_1_1ScatterField_a8b4d33715bbae66a08b9581bd93e0903}\index{hmap::ScatterField@{hmap::ScatterField}!perturb\_positions@{perturb\_positions}}
+\index{perturb\_positions@{perturb\_positions}!hmap::ScatterField@{hmap::ScatterField}}
+\doxysubsubsection{\texorpdfstring{perturb\_positions()}{perturb\_positions()}}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a8b4d33715bbae66a08b9581bd93e0903} 
+void hmap\+::\+Scatter\+Field\+::perturb\+\_\+positions (\begin{DoxyParamCaption}\item[{float}]{dx}{, }\item[{float}]{dy}{ = {\ttfamily 0.0f}, }\item[{uint32\+\_\+t}]{seed}{ = {\ttfamily 0}}\end{DoxyParamCaption})}
+
+
+
+Slightly perturbs the 2D (x, y) coordinates of scatter items. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em dx} & Maximum displacement along the x-\/axis. \\
+\hline
+{\em dy} & Maximum displacement along the y-\/axis (defaults to 0.\+0). \\
+\hline
+{\em seed} & Random seed for reproducibility. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classhmap_1_1ScatterField_a30da51038658e175679c4f3454310a22}\index{hmap::ScatterField@{hmap::ScatterField}!prune\_by\_field\_value@{prune\_by\_field\_value}}
+\index{prune\_by\_field\_value@{prune\_by\_field\_value}!hmap::ScatterField@{hmap::ScatterField}}
+\doxysubsubsection{\texorpdfstring{prune\_by\_field\_value()}{prune\_by\_field\_value()}}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a30da51038658e175679c4f3454310a22} 
+void hmap\+::\+Scatter\+Field\+::prune\+\_\+by\+\_\+field\+\_\+value (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{field\+\_\+values}{, }\item[{glm\+::vec2}]{value\+\_\+range}{, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}()}}\end{DoxyParamCaption})}
+
+
+
+Prunes items whose sampled value in the given field falls outside the specified range. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em field\+\_\+values} & Scalar field array. \\
+\hline
+{\em value\+\_\+range} & Valid value range \mbox{[}min, max\mbox{]}. \\
+\hline
+{\em uv\+\_\+rect} & Domain rectangle defining the extent of the field array. \\
 \hline
 \end{DoxyParams}
 \Hypertarget{classhmap_1_1ScatterField_a2c5b4cc3f66be3ac58dbbb4d0fc9ffdd}\index{hmap::ScatterField@{hmap::ScatterField}!prune\_collisions@{prune\_collisions}}
@@ -560,11 +616,11 @@ The other field remains constant and unmodified. For each item in this field, if
 {\em other} & Const reference to the reference \doxylink{classhmap_1_1ScatterField}{Scatter\+Field} (e.\+g. rocks).\\
 \hline
 \end{DoxyParams}
-This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. \Hypertarget{classhmap_1_1ScatterField_af00e4a2949e873ecd7cfcd2f30b4db76}\index{hmap::ScatterField@{hmap::ScatterField}!prune\_density@{prune\_density}}
+This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. \Hypertarget{classhmap_1_1ScatterField_a7d58277c01b707ccf5b61e754bcc2a2a}\index{hmap::ScatterField@{hmap::ScatterField}!prune\_density@{prune\_density}}
 \index{prune\_density@{prune\_density}!hmap::ScatterField@{hmap::ScatterField}}
 \doxysubsubsection{\texorpdfstring{prune\_density()}{prune\_density()}}
-{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_af00e4a2949e873ecd7cfcd2f30b4db76} 
-void hmap\+::\+Scatter\+Field\+::prune\+\_\+density (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{density\+\_\+mask}{, }\item[{float}]{target\+\_\+ratio}{ = {\ttfamily 0.8\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{uint32\+\_\+t}]{seed}{ = {\ttfamily 0}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \{0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a7d58277c01b707ccf5b61e754bcc2a2a} 
+void hmap\+::\+Scatter\+Field\+::prune\+\_\+density (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{density\+\_\+mask}{, }\item[{float}]{target\+\_\+ratio}{ = {\ttfamily 0.8\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{uint32\+\_\+t}]{seed}{ = {\ttfamily 0}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}()}}\end{DoxyParamCaption})}
 
 
 
@@ -578,26 +634,7 @@ Prunes items in the field using density-\/based acceptance sampling modulated to
 \hline
 {\em seed} & Random seed for reproducible pruning. \\
 \hline
-{\em bbox} & Bounding box defining the domain of the density mask. \\
-\hline
-\end{DoxyParams}
-\Hypertarget{classhmap_1_1ScatterField_a02a826e756bf49692e9ac6527c5882a7}\index{hmap::ScatterField@{hmap::ScatterField}!prune\_by\_field\_value@{prune\_by\_field\_value}}
-\index{prune\_by\_field\_value@{prune\_by\_field\_value}!hmap::ScatterField@{hmap::ScatterField}}
-\doxysubsubsection{\texorpdfstring{prune\_by\_field\_value()}{prune\_by\_field\_value()}}
-{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a02a826e756bf49692e9ac6527c5882a7} 
-void hmap\+::\+Scatter\+Field\+::prune\+\_\+by\+\_\+field\+\_\+value (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{field\+\_\+values}{, }\item[{glm\+::vec2}]{value\+\_\+range}{, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \{0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}}}\end{DoxyParamCaption})}
-
-
-
-Prunes items whose sampled value in the given field falls outside the specified range. 
-
-
-\begin{DoxyParams}{Parameters}
-{\em field\+\_\+values} & Scalar field array. \\
-\hline
-{\em value\+\_\+range} & Valid value range \mbox{[}min, max\mbox{]}. \\
-\hline
-{\em uv\+\_\+rect} & Bounding box defining the domain of the field array. \\
+{\em uv\+\_\+rect} & Domain rectangle defining the extent of the density mask. \\
 \hline
 \end{DoxyParams}
 \Hypertarget{classhmap_1_1ScatterField_a86565a4632900420e6a22762bab7b597}\index{hmap::ScatterField@{hmap::ScatterField}!regularize\_positions@{regularize\_positions}}
@@ -640,15 +677,15 @@ Reinforces spatial clustering of classes by iteratively assigning each item the 
 {\em include\+\_\+self} & If true, considers the item\textquotesingle{}s own current class in the majority vote. \\
 \hline
 \end{DoxyParams}
-\Hypertarget{classhmap_1_1ScatterField_acbd1ac9b264b98e5ebbc25d9b2c104b6}\index{hmap::ScatterField@{hmap::ScatterField}!resolve\_collisions@{resolve\_collisions}}
+\Hypertarget{classhmap_1_1ScatterField_a98daeb41ad4f30e0915da5a0a085f176}\index{hmap::ScatterField@{hmap::ScatterField}!resolve\_collisions@{resolve\_collisions}}
 \index{resolve\_collisions@{resolve\_collisions}!hmap::ScatterField@{hmap::ScatterField}}
 \doxysubsubsection{\texorpdfstring{resolve\_collisions()}{resolve\_collisions()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
-{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_acbd1ac9b264b98e5ebbc25d9b2c104b6} 
-void hmap\+::\+Scatter\+Field\+::resolve\+\_\+collisions (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{iterations}{ = {\ttfamily 20}, }\item[{float}]{tolerance}{ = {\ttfamily 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{step\+\_\+size}{ = {\ttfamily 2.}, }\item[{size\+\_\+t}]{triangulation\+\_\+substep}{ = {\ttfamily 5}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a98daeb41ad4f30e0915da5a0a085f176} 
+void hmap\+::\+Scatter\+Field\+::resolve\+\_\+collisions (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{iterations}{ = {\ttfamily 20}, }\item[{float}]{tolerance}{ = {\ttfamily 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{step\+\_\+size}{ = {\ttfamily 0.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{size\+\_\+t}]{triangulation\+\_\+substep}{ = {\ttfamily 5}}\end{DoxyParamCaption})}
 
 
 
-Resolves overlapping items by iteratively moving colliding items apart using Delaunay triangulation neighborhood and repulsive relaxation. 
+Resolves overlapping items by iteratively moving colliding items apart using a spatial hash grid neighborhood and repulsive relaxation. 
 
 Preserves item count and overall distribution while moving items until overlap is resolved or max iterations are reached.
 
@@ -660,18 +697,18 @@ Preserves item count and overall distribution while moving items until overlap i
 \hline
 {\em step\+\_\+size} & Relaxation step size / movement rate. \\
 \hline
-{\em triangulation\+\_\+substep} & Frequency (in iterations) to recompute the Delaunay triangulation. \\
+{\em triangulation\+\_\+substep} & Frequency (in iterations) to refresh the spatial neighborhood edge list (kept for API compatibility). \\
 \hline
 \end{DoxyParams}
-\Hypertarget{classhmap_1_1ScatterField_ab9b5e791fc1e17881072ea8253216bc3}\index{hmap::ScatterField@{hmap::ScatterField}!resolve\_collisions@{resolve\_collisions}}
+\Hypertarget{classhmap_1_1ScatterField_a448232167119b281af00b715f30d500b}\index{hmap::ScatterField@{hmap::ScatterField}!resolve\_collisions@{resolve\_collisions}}
 \index{resolve\_collisions@{resolve\_collisions}!hmap::ScatterField@{hmap::ScatterField}}
 \doxysubsubsection{\texorpdfstring{resolve\_collisions()}{resolve\_collisions()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
-{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_ab9b5e791fc1e17881072ea8253216bc3} 
-void hmap\+::\+Scatter\+Field\+::resolve\+\_\+collisions (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \&}]{other}{, }\item[{size\+\_\+t}]{iterations}{ = {\ttfamily 20}, }\item[{float}]{tolerance}{ = {\ttfamily 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{step\+\_\+size}{ = {\ttfamily 2.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{size\+\_\+t}]{triangulation\+\_\+substep}{ = {\ttfamily 5}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a448232167119b281af00b715f30d500b} 
+void hmap\+::\+Scatter\+Field\+::resolve\+\_\+collisions (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1ScatterField_a8e8259ebbeb921b06caff233a9d54668}{Scatter\+Field}} \&}]{other}{, }\item[{size\+\_\+t}]{iterations}{ = {\ttfamily 20}, }\item[{float}]{tolerance}{ = {\ttfamily 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{step\+\_\+size}{ = {\ttfamily 0.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{size\+\_\+t}]{triangulation\+\_\+substep}{ = {\ttfamily 5}}\end{DoxyParamCaption})}
 
 
 
-Resolves collisions with another static \doxylink{classhmap_1_1ScatterField}{Scatter\+Field} by pushing items in this field away from colliding items in the other field, using joint Delaunay triangulation neighborhood and repulsive relaxation. 
+Resolves collisions with another static \doxylink{classhmap_1_1ScatterField}{Scatter\+Field} by pushing items in this field away from colliding items in the other field, using a spatial hash grid neighborhood and repulsive relaxation. 
 
 The other field remains constant and unmodified.
 
@@ -685,14 +722,14 @@ The other field remains constant and unmodified.
 \hline
 {\em step\+\_\+size} & Relaxation step size. \\
 \hline
-{\em triangulation\+\_\+substep} & Frequency (in iterations) to recompute the Delaunay triangulation.\\
+{\em triangulation\+\_\+substep} & Frequency (in iterations) to refresh the spatial neighborhood edge list (kept for API compatibility).\\
 \hline
 \end{DoxyParams}
-This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. \Hypertarget{classhmap_1_1ScatterField_a41a62413c3434cc46136aef56c810144}\index{hmap::ScatterField@{hmap::ScatterField}!set\_elevation\_from\_terrain@{set\_elevation\_from\_terrain}}
+This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. \Hypertarget{classhmap_1_1ScatterField_aa09c95e93b74294b438c6a0da1e64fd4}\index{hmap::ScatterField@{hmap::ScatterField}!set\_elevation\_from\_terrain@{set\_elevation\_from\_terrain}}
 \index{set\_elevation\_from\_terrain@{set\_elevation\_from\_terrain}!hmap::ScatterField@{hmap::ScatterField}}
 \doxysubsubsection{\texorpdfstring{set\_elevation\_from\_terrain()}{set\_elevation\_from\_terrain()}}
-{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a41a62413c3434cc46136aef56c810144} 
-void hmap\+::\+Scatter\+Field\+::set\+\_\+elevation\+\_\+from\+\_\+terrain (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{elevation}{, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \{0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_aa09c95e93b74294b438c6a0da1e64fd4} 
+void hmap\+::\+Scatter\+Field\+::set\+\_\+elevation\+\_\+from\+\_\+terrain (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{elevation}{, }\item[{const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&}]{uv\+\_\+rect}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}()}}\end{DoxyParamCaption})}
 
 
 
@@ -702,7 +739,7 @@ Sets the elevation (z-\/coordinate) of all items by sampling a terrain heightmap
 \begin{DoxyParams}{Parameters}
 {\em elevation} & Terrain heightmap array. \\
 \hline
-{\em bbox} & Bounding box defining the domain of the elevation array. \\
+{\em uv\+\_\+rect} & Domain rectangle defining the extent of the elevation array. \\
 \hline
 \end{DoxyParams}
 \Hypertarget{classhmap_1_1ScatterField_aea3394fe15e737f15f1cca806009f19c}\index{hmap::ScatterField@{hmap::ScatterField}!shuffle\_classes@{shuffle\_classes}}
@@ -713,7 +750,9 @@ void hmap\+::\+Scatter\+Field\+::shuffle\+\_\+classes (\begin{DoxyParamCaption}\
 
 
 
-Randomly shuffles class identifiers between neighboring items. 
+Randomly swaps class identifiers and radii between neighboring items of differing classes. 
+
+Swapping radii alongside class identifiers preserves class-\/characteristic sizing, though it can introduce new overlaps if item radii differ.
 
 
 \begin{DoxyParams}{Parameters}
@@ -737,11 +776,26 @@ Converts the field into a \doxylink{classhmap_1_1Cloud}{Cloud} of 2D points (x, 
 \begin{DoxyReturn}{Returns}
 \doxylink{classhmap_1_1Cloud}{Cloud} \doxylink{classhmap_1_1Point}{Point} cloud representation. 
 \end{DoxyReturn}
-\Hypertarget{classhmap_1_1ScatterField_ad2aa04d19b9d6af9ee17af9c832f5607}\index{hmap::ScatterField@{hmap::ScatterField}!to\_density\_map@{to\_density\_map}}
+\Hypertarget{classhmap_1_1ScatterField_a4cf0ddf4c16900b485b580643cceb3d7}\index{hmap::ScatterField@{hmap::ScatterField}!to\_csv@{to\_csv}}
+\index{to\_csv@{to\_csv}!hmap::ScatterField@{hmap::ScatterField}}
+\doxysubsubsection{\texorpdfstring{to\_csv()}{to\_csv()}}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a4cf0ddf4c16900b485b580643cceb3d7} 
+void hmap\+::\+Scatter\+Field\+::to\+\_\+csv (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{fname}{}\end{DoxyParamCaption}) const}
+
+
+
+Exports the items to a CSV file (x, y, z, class\+\_\+id, radius). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fname} & Output file path. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classhmap_1_1ScatterField_a1a989ac9ddc44856728f6d40aea99920}\index{hmap::ScatterField@{hmap::ScatterField}!to\_density\_map@{to\_density\_map}}
 \index{to\_density\_map@{to\_density\_map}!hmap::ScatterField@{hmap::ScatterField}}
 \doxysubsubsection{\texorpdfstring{to\_density\_map()}{to\_density\_map()}}
-{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_ad2aa04d19b9d6af9ee17af9c832f5607} 
-\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::\+Scatter\+Field\+::to\+\_\+density\+\_\+map (\begin{DoxyParamCaption}\item[{glm\+::ivec2}]{shape}{, }\item[{float}]{sigma}{ = {\ttfamily 0.0f}, }\item[{std\+::optional$<$ uint32\+\_\+t $>$}]{class\+\_\+id}{ = {\ttfamily std\+:\+:nullopt}, }\item[{bool}]{weighted\+\_\+by\+\_\+area}{ = {\ttfamily false}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvTile_a3a8878fea7b8e8885ab62c31fcc0d4ac}{Uv\+Tile\+::dummy}}()}, }\item[{\mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&}]{comm}{ = {\ttfamily \mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}()}}\end{DoxyParamCaption}) const}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a1a989ac9ddc44856728f6d40aea99920} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::\+Scatter\+Field\+::to\+\_\+density\+\_\+map (\begin{DoxyParamCaption}\item[{glm\+::ivec2}]{shape}{, }\item[{float}]{sigma}{ = {\ttfamily 0.0f}, }\item[{std\+::optional$<$ uint32\+\_\+t $>$}]{class\+\_\+id}{ = {\ttfamily std\+:\+:nullopt}, }\item[{bool}]{weighted\+\_\+by\+\_\+area}{ = {\ttfamily false}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{Uv\+Tile\+::unit}}()}, }\item[{\mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&}]{comm}{ = {\ttfamily \mbox{\hyperlink{classhmap_1_1SingleArrayComm_a4cc8e4cdcf75624d4dbf641f4da8435a}{Single\+Array\+Comm\+::instance}}()}}\end{DoxyParamCaption}) const}
 
 
 
@@ -789,27 +843,12 @@ Converts the scatter field into a heightmap by representing each scattered objec
 \hline
 {\em seed} & Random seed for procedural shape variation (e.\+g. polygon). \\
 \hline
-{\em bbox} & Domain bounding box \{xmin, xmax, ymin, ymax\}. \\
+{\em uv\+\_\+rect} & Domain rectangle \{u\+\_\+min, u\+\_\+max, v\+\_\+min, v\+\_\+max\}. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
 \doxylink{classhmap_1_1Array}{Array} 2D heightmap array containing accumulated elevations. 
 \end{DoxyReturn}
-\Hypertarget{classhmap_1_1ScatterField_a4cf0ddf4c16900b485b580643cceb3d7}\index{hmap::ScatterField@{hmap::ScatterField}!to\_csv@{to\_csv}}
-\index{to\_csv@{to\_csv}!hmap::ScatterField@{hmap::ScatterField}}
-\doxysubsubsection{\texorpdfstring{to\_csv()}{to\_csv()}}
-{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a4cf0ddf4c16900b485b580643cceb3d7} 
-void hmap\+::\+Scatter\+Field\+::to\+\_\+csv (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{fname}{}\end{DoxyParamCaption}) const}
-
-
-
-Exports the items to a CSV file (x, y, z, class\+\_\+id, radius). 
-
-
-\begin{DoxyParams}{Parameters}
-{\em fname} & Output file path. \\
-\hline
-\end{DoxyParams}
 \Hypertarget{classhmap_1_1ScatterField_ad80802daca8c3fae41b4b59ab5db9eca}\index{hmap::ScatterField@{hmap::ScatterField}!to\_img\_8bit@{to\_img\_8bit}}
 \index{to\_img\_8bit@{to\_img\_8bit}!hmap::ScatterField@{hmap::ScatterField}}
 \doxysubsubsection{\texorpdfstring{to\_img\_8bit()}{to\_img\_8bit()}}
@@ -826,7 +865,7 @@ Renders the scatter field to an 8-\/bit RGB image buffer.
 \hline
 {\em background} & Optional background terrain array. \\
 \hline
-{\em bbox} & Bounding box \{xmin, xmax, ymin, ymax\} of the domain. \\
+{\em uv\+\_\+rect} & Domain rectangle \{u\+\_\+min, u\+\_\+max, v\+\_\+min, v\+\_\+max\}. \\
 \hline
 {\em flip\+\_\+y} & If true, row 0 is top (screen/image space). If false, row 0 is bottom (Cartesian domain space). \\
 \hline
@@ -867,7 +906,7 @@ Exports a visual representation of the scatter field as a PNG image.
 \hline
 {\em background} & Optional background terrain array. \\
 \hline
-{\em bbox} & Bounding box \{xmin, xmax, ymin, ymax\} of the domain. \\
+{\em uv\+\_\+rect} & Domain rectangle \{u\+\_\+min, u\+\_\+max, v\+\_\+min, v\+\_\+max\}. \\
 \hline
 \end{DoxyParams}
 \Hypertarget{classhmap_1_1ScatterField_aece4b7ce3a6d09279928b0468fb55efb}\index{hmap::ScatterField@{hmap::ScatterField}!to\_string@{to\_string}}
@@ -887,6 +926,12 @@ std\+::string Pretty-\/printed summary.
 
 Reimplemented in \mbox{\hyperlink{classhmap_1_1Forest_a952b0170e1d9bea94bc43cf6619d75c6}{hmap\+::\+Forest}}, and \mbox{\hyperlink{classhmap_1_1RockField_ab05996c590e4e7037dd3583da7c9359a}{hmap\+::\+Rock\+Field}}.
 
+\Hypertarget{classhmap_1_1ScatterField_a5a0d17eed8bd01d646f0254cc7853b38}\index{hmap::ScatterField@{hmap::ScatterField}!format\_summary@{format\_summary}}
+\index{format\_summary@{format\_summary}!hmap::ScatterField@{hmap::ScatterField}}
+\doxysubsubsection{\texorpdfstring{format\_summary()}{format\_summary()}}
+{\footnotesize\ttfamily \label{classhmap_1_1ScatterField_a5a0d17eed8bd01d646f0254cc7853b38} 
+std\+::string hmap\+::\+Scatter\+Field\+::format\+\_\+summary (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{title}{, }\item[{const std\+::string \&}]{item\+\_\+label}{, }\item[{const std\+::string \&}]{class\+\_\+label}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}}
+
 
 
 \label{doc-variable-members}
@@ -900,7 +945,7 @@ std\+::vector$<$\mbox{\hyperlink{classhmap_1_1ScatterItem}{Scatter\+Item}}$>$ hm
 
 
 
-List of scatter item instances. 
+list of scatter item instances 
 
 
 

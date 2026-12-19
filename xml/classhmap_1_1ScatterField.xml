@@ -14,13 +14,13 @@
         <qualifiedname>hmap::ScatterField::items</qualifiedname>
         <initializer>= {}</initializer>
         <briefdescription>
-<para>List of scatter item instances. </para>
+<para>list of scatter item instances </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="508" column="15" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="508" bodyend="508"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="524" column="15" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="524" bodyend="524"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -37,17 +37,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="54" column="3"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="57" column="3"/>
       </memberdef>
-      <memberdef kind="function" id="classhmap_1_1ScatterField_1afc9a8bc4033c871a56dea328bba35db1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a58b7929d586a16d65017c8d6bc91cf77" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>hmap::ScatterField::ScatterField</definition>
-        <argsstring>(const std::vector&lt; ScatterItem &gt; &amp;items)</argsstring>
+        <argsstring>(const std::vector&lt; ScatterItem &gt; &amp;items_in)</argsstring>
         <name>ScatterField</name>
         <qualifiedname>hmap::ScatterField::ScatterField</qualifiedname>
         <param>
           <type>const std::vector&lt; <ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> &gt; &amp;</type>
-          <declname>items</declname>
+          <declname>items_in</declname>
         </param>
         <briefdescription>
 <para>Constructs a <ref refid="classhmap_1_1ScatterField" kindref="compound">ScatterField</ref> from a vector of items. </para>
@@ -55,7 +55,7 @@
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>items</parametername>
+<parametername>items_in</parametername>
 </parameternamelist>
 <parameterdescription>
 <para>Vector of <ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> instances. </para>
@@ -66,17 +66,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="60" column="3" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="85" bodyend="87"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="63" column="3" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="516" bodyend="519"/>
       </memberdef>
-      <memberdef kind="function" id="classhmap_1_1ScatterField_1a8a4727edd5fc3072d5cc16d5f6290505" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1acbfda8d2331426a9a7a5118b4c92e89f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>hmap::ScatterField::ScatterField</definition>
-        <argsstring>(std::vector&lt; ScatterItem &gt; &amp;&amp;items) noexcept</argsstring>
+        <argsstring>(std::vector&lt; ScatterItem &gt; &amp;&amp;items_in) noexcept</argsstring>
         <name>ScatterField</name>
         <qualifiedname>hmap::ScatterField::ScatterField</qualifiedname>
         <param>
           <type>std::vector&lt; <ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> &gt; &amp;&amp;</type>
-          <declname>items</declname>
+          <declname>items_in</declname>
         </param>
         <briefdescription>
 <para>Move-constructs a <ref refid="classhmap_1_1ScatterField" kindref="compound">ScatterField</ref> from a vector of items. </para>
@@ -84,7 +84,7 @@
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>items</parametername>
+<parametername>items_in</parametername>
 </parameternamelist>
 <parameterdescription>
 <para>Rvalue vector of <ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> instances. </para>
@@ -95,7 +95,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="66" column="3" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="89" bodyend="92"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="69" column="3" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="521" bodyend="524"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a170394cfa16a33a357cf5eb1d2c91c11" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -121,7 +121,7 @@
 <para>Constructs a <ref refid="classhmap_1_1ScatterField" kindref="compound">ScatterField</ref> from a <ref refid="classhmap_1_1Cloud" kindref="compound">Cloud</ref> of 2D points. </para>
         </briefdescription>
         <detaileddescription>
-<para>If a point&apos;s value <computeroutput>v</computeroutput> is non-zero, it is used as the item&apos;s radius; otherwise <computeroutput>default_radius</computeroutput> is assigned.</para>
+<para>If a point&apos;s value <computeroutput>v</computeroutput> is strictly positive (&gt; 1e-6), it is used as the item&apos;s radius; otherwise <computeroutput>default_radius</computeroutput> is assigned.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>cloud</parametername>
@@ -143,7 +143,7 @@
 <parametername>default_radius</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Default radius assigned if point value is 0. </para>
+<para>Default radius assigned if point value is &lt;= 1e-6. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -151,7 +151,75 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="78" column="3" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="94" bodyend="104"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="81" column="3" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="526" bodyend="537"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1ae284601e718843874be4f1574f42983b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>hmap::ScatterField::ScatterField</definition>
+        <argsstring>(const ScatterField &amp;)=default</argsstring>
+        <name>ScatterField</name>
+        <qualifiedname>hmap::ScatterField::ScatterField</qualifiedname>
+        <param>
+          <type>const ScatterField &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="85" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a9dcb79f9940ef473350489a2d166bffa" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>hmap::ScatterField::ScatterField</definition>
+        <argsstring>(ScatterField &amp;&amp;) noexcept=default</argsstring>
+        <name>ScatterField</name>
+        <qualifiedname>hmap::ScatterField::ScatterField</qualifiedname>
+        <param>
+          <type>ScatterField &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="86" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a82b5f72f520ff234fccc2b330ed462da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1ScatterField_1a8e8259ebbeb921b06caff233a9d54668" kindref="member">ScatterField</ref> &amp;</type>
+        <definition>ScatterField &amp; hmap::ScatterField::operator=</definition>
+        <argsstring>(const ScatterField &amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>hmap::ScatterField::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1ScatterField_1a8e8259ebbeb921b06caff233a9d54668" kindref="member">ScatterField</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="87" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a6e7e465c6e890aa922654e2f9d4d5045" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classhmap_1_1ScatterField_1a8e8259ebbeb921b06caff233a9d54668" kindref="member">ScatterField</ref> &amp;</type>
+        <definition>ScatterField &amp; hmap::ScatterField::operator=</definition>
+        <argsstring>(ScatterField &amp;&amp;) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>hmap::ScatterField::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1ScatterField_1a8e8259ebbeb921b06caff233a9d54668" kindref="member">ScatterField</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="88" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a8f1783e7c61d4b691146a219371fb337" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -165,7 +233,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="82" column="11"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="90" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a9a88b00b0685cb1f9e05ac3f473225cd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> &amp;</type>
@@ -183,7 +251,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="88" column="21" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="110" bodyend="115"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="94" column="21" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="541" bodyend="544"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a4eaa960005fa7b6168df87b7ae3191b8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const <ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> &amp;</type>
@@ -201,7 +269,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="89" column="21" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="117" bodyend="122"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="95" column="21" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="546" bodyend="549"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1afe2b8545ceb345ef8de1b7aed05191b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> &amp;</type>
@@ -215,7 +283,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="91" column="21" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="124" bodyend="127"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="97" column="21" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="551" bodyend="554"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a7c80447fb56419149c47b8ab7b77c9d9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const <ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> &amp;</type>
@@ -229,7 +297,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="92" column="21" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="129" bodyend="132"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="98" column="21" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="556" bodyend="559"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a2637ec15a0bfe617e2ace4dc5298bf9a" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>auto</type>
@@ -243,7 +311,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="94" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="94" bodyend="97"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="100" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="100" bodyend="103"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1ac3d0e74497c234b78450b65164c723de" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>auto</type>
@@ -257,7 +325,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="98" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="98" bodyend="101"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="104" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="104" bodyend="107"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1aa5519518eacf3f4801f376eac6d2951f" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>auto</type>
@@ -271,7 +339,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="102" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="102" bodyend="105"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="108" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="108" bodyend="111"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a4b0b89b201933ba38fca49778708a6fe" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>size_t</type>
@@ -285,7 +353,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="107" column="10" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="107" bodyend="110"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="113" column="10" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="113" bodyend="116"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a04d542bc448fbf535e9f7b67d068dcc9" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -299,7 +367,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="111" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="111" bodyend="114"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="117" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="117" bodyend="120"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a43f56bdc80d317b8aa0a456c05363033" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> *</type>
@@ -313,7 +381,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="116" column="15" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="116" bodyend="119"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="122" column="15" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="122" bodyend="125"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1aa5cc94dd2526613f4d8f1a7db128e3c0" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>const <ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> *</type>
@@ -327,7 +395,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="120" column="21" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="120" bodyend="123"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="126" column="21" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="126" bodyend="129"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a6d9ee56cb8b7228c59b415810aca274b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -352,7 +420,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="125" column="27" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="125" bodyend="128"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="131" column="27" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="131" bodyend="134"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1ade407dc456f3f8df88e8127489c76301" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -366,7 +434,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="130" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="130" bodyend="133"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="136" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="136" bodyend="139"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1aa062e1d1650e6992bb4a86711c4b82a4" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>auto</type>
@@ -380,7 +448,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="135" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="135" bodyend="138"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="141" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="141" bodyend="144"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a30a00c4e646f6a36110cb638f1850564" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>auto</type>
@@ -394,7 +462,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="139" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="139" bodyend="142"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="145" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="145" bodyend="148"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a7587df0d7260fe78143a38156a95a054" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>auto</type>
@@ -408,7 +476,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="143" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="143" bodyend="146"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="149" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="149" bodyend="152"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1ae3eaa626c3d98a542059589c785bed98" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> &amp;</type>
@@ -422,7 +490,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="148" column="21" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="134" bodyend="137"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="154" column="21" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="561" bodyend="564"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a6c14d17b251be666bbb20a797210894a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const <ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> &amp;</type>
@@ -436,7 +504,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="149" column="21" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="139" bodyend="142"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="155" column="21" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="566" bodyend="569"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a45a0d931bdd6b41c8460710a473b5b6a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> &amp;</type>
@@ -454,7 +522,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="151" column="15" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="151" bodyend="154"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="157" column="15" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="157" bodyend="160"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1aba0c37d045d2414ba58e3f1a70bfe2ea" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classhmap_1_1ScatterItem" kindref="compound">ScatterItem</ref> &amp;</type>
@@ -472,7 +540,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="155" column="21" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="155" bodyend="158"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="161" column="21" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="161" bodyend="164"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1aff098f62a339deb2a51854d081f96af9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -490,7 +558,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="160" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="160" bodyend="163"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="166" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="166" bodyend="169"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a9e68b639b48f05831094a0742450e863" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -508,7 +576,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="164" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="164" bodyend="167"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="170" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="170" bodyend="173"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1ad4986df1aa3dff53929c88f0d5b26d33" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -526,7 +594,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="169" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="169" bodyend="172"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="175" column="8" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="175" bodyend="178"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1aa80bb3a0f7545eb41a468b6ac4d1f84e" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>size_t</type>
@@ -540,7 +608,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="173" column="10" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="173" bodyend="176"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="179" column="10" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="179" bodyend="182"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1afd608e431a4890a76467c204d4611a7c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -570,7 +638,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="188" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="148" bodyend="220"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="192" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="628" bodyend="727"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a84622401a1cac4c1f37c8b7c7705004c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1ScatterField_1a8e8259ebbeb921b06caff233a9d54668" kindref="member">ScatterField</ref></type>
@@ -601,7 +669,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="196" column="16" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="222" bodyend="230"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="200" column="16" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="729" bodyend="739"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1ab9165b03396269d72dad33f14e19b740" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structhmap_1_1BBox2D" kindref="compound">BBox2D</ref></type>
@@ -613,13 +681,13 @@
 <para>Computes the 2D bounding box enclosing all item positions. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>glm::vec4 Bounding box as {xmin, xmax, ymin, ymax}. </para>
+<para><simplesect kind="return"><para><ref refid="structhmap_1_1BBox2D" kindref="compound">BBox2D</ref> Bounding box as {min, max}. Returns <ref refid="structhmap_1_1BBox2D_1a774922e6b45626ab401057f33b8fbeda" kindref="member">BBox2D::unit()</ref> if empty. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="202" column="10" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="232" bodyend="250"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="206" column="10" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="741" bodyend="760"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a6986cbcbb06270fb702291c5831bda03" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; uint32_t &gt;</type>
@@ -637,7 +705,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="209" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="252" bodyend="259"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="213" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="762" bodyend="777"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a6eca82a69151dfaba15ef895918bf7dc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; float &gt;</type>
@@ -655,7 +723,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="215" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="261" bodyend="268"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="219" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="779" bodyend="790"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1ac41168040f8d2d54d29e27b8fd9c3b3d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; float &gt;</type>
@@ -673,7 +741,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="221" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="270" bodyend="277"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="225" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="792" bodyend="803"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a179c591df6c7a1c3f47183f30cfc57ea" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; float &gt;</type>
@@ -691,7 +759,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="227" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="279" bodyend="286"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="231" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="805" bodyend="816"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a9866c13b2ea3f3eacd4d80f044f53904" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; float &gt;</type>
@@ -709,67 +777,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="233" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="288" bodyend="295"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="237" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="818" bodyend="829"/>
       </memberdef>
-      <memberdef kind="function" id="classhmap_1_1ScatterField_1a8b4d33715bbae66a08b9581bd93e0903" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void hmap::ScatterField::perturb_positions</definition>
-        <argsstring>(float dx, float dy=0.0f, uint32_t seed=0)</argsstring>
-        <name>perturb_positions</name>
-        <qualifiedname>hmap::ScatterField::perturb_positions</qualifiedname>
-        <param>
-          <type>float</type>
-          <declname>dx</declname>
-        </param>
-        <param>
-          <type>float</type>
-          <declname>dy</declname>
-          <defval>0.0f</defval>
-        </param>
-        <param>
-          <type>uint32_t</type>
-          <declname>seed</declname>
-          <defval>0</defval>
-        </param>
-        <briefdescription>
-<para>Slightly perturbs the 2D (x, y) coordinates of scatter items. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>dx</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Maximum displacement along the x-axis. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>dy</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Maximum displacement along the y-axis (defaults to 0.0). </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>seed</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Random seed for reproducibility. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="242" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="297" bodyend="307"/>
-      </memberdef>
-      <memberdef kind="function" id="classhmap_1_1ScatterField_1ab98ae7bf2cf224d16b591c7113edf95a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a671b3445e16f8238c7e557f6defbce5f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::ScatterField::pack_interstitial</definition>
-        <argsstring>(size_t count, const Array &amp;density={}, float r_min=5e-4f, float r_max=2e-3f, uint32_t class_id=0, uint32_t seed=0, const UvRect &amp;uv_rect={0.f, 1.f, 0.f, 1.f})</argsstring>
+        <argsstring>(size_t count, const Array &amp;density={}, float r_min=5e-4f, float r_max=2e-3f, uint32_t class_id=0, uint32_t seed=0, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>pack_interstitial</name>
         <qualifiedname>hmap::ScatterField::pack_interstitial</qualifiedname>
         <param>
@@ -804,7 +817,7 @@
         <param>
           <type>const <ref refid="structhmap_1_1UvRect" kindref="compound">UvRect</ref> &amp;</type>
           <declname>uv_rect</declname>
-          <defval>{0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>}</defval>
+          <defval><ref refid="structhmap_1_1UvRect_1a031dbc2efbe88f08444b62fd0d841a28" kindref="member">UvRect::unit</ref>()</defval>
         </param>
         <briefdescription>
 <para>Packs smaller interstitial items in the voids between existing larger items without displacing existing items. </para>
@@ -860,10 +873,10 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>bbox</parametername>
+<parametername>uv_rect</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Domain bounding box {xmin, xmax, ymin, ymax}. </para>
+<para>Domain rectangle {u_min, u_max, v_min, v_max}. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -871,7 +884,116 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="257" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="309" bodyend="443"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="252" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="831" bodyend="981"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a8b4d33715bbae66a08b9581bd93e0903" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::ScatterField::perturb_positions</definition>
+        <argsstring>(float dx, float dy=0.0f, uint32_t seed=0)</argsstring>
+        <name>perturb_positions</name>
+        <qualifiedname>hmap::ScatterField::perturb_positions</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>dx</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>dy</declname>
+          <defval>0.0f</defval>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>seed</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>Slightly perturbs the 2D (x, y) coordinates of scatter items. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Maximum displacement along the x-axis. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>dy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Maximum displacement along the y-axis (defaults to 0.0). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Random seed for reproducibility. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="267" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="983" bodyend="993"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a30da51038658e175679c4f3454310a22" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::ScatterField::prune_by_field_value</definition>
+        <argsstring>(const Array &amp;field_values, glm::vec2 value_range, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <name>prune_by_field_value</name>
+        <qualifiedname>hmap::ScatterField::prune_by_field_value</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>field_values</declname>
+        </param>
+        <param>
+          <type>glm::vec2</type>
+          <declname>value_range</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvRect" kindref="compound">UvRect</ref> &amp;</type>
+          <declname>uv_rect</declname>
+          <defval><ref refid="structhmap_1_1UvRect_1a031dbc2efbe88f08444b62fd0d841a28" kindref="member">UvRect::unit</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>Prunes items whose sampled value in the given field falls outside the specified range. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>field_values</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar field array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value_range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Valid value range [min, max]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>uv_rect</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Domain rectangle defining the extent of the field array. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="277" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="995" bodyend="1021"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a2c5b4cc3f66be3ac58dbbb4d0fc9ffdd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -886,7 +1008,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="268" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="445" bodyend="523"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="284" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1023" bodyend="1083"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1ae2eb863c4cd700836a85b4cf09f04a35" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -916,12 +1038,12 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="282" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="525" bodyend="608"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="298" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1085" bodyend="1152"/>
       </memberdef>
-      <memberdef kind="function" id="classhmap_1_1ScatterField_1af00e4a2949e873ecd7cfcd2f30b4db76" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a7d58277c01b707ccf5b61e754bcc2a2a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::ScatterField::prune_density</definition>
-        <argsstring>(const Array &amp;density_mask, float target_ratio=0.8f, uint32_t seed=0, const UvRect &amp;uv_rect={0.f, 1.f, 0.f, 1.f})</argsstring>
+        <argsstring>(const Array &amp;density_mask, float target_ratio=0.8f, uint32_t seed=0, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>prune_density</name>
         <qualifiedname>hmap::ScatterField::prune_density</qualifiedname>
         <param>
@@ -941,7 +1063,7 @@ This is an overloaded member function, provided for convenience. It differs from
         <param>
           <type>const <ref refid="structhmap_1_1UvRect" kindref="compound">UvRect</ref> &amp;</type>
           <declname>uv_rect</declname>
-          <defval>{0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>}</defval>
+          <defval><ref refid="structhmap_1_1UvRect_1a031dbc2efbe88f08444b62fd0d841a28" kindref="member">UvRect::unit</ref>()</defval>
         </param>
         <briefdescription>
 <para>Prunes items in the field using density-based acceptance sampling modulated to reach an approximate target retention ratio. </para>
@@ -973,64 +1095,10 @@ This is an overloaded member function, provided for convenience. It differs from
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>bbox</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Bounding box defining the domain of the density mask. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="294" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="648" bodyend="773"/>
-      </memberdef>
-      <memberdef kind="function" id="classhmap_1_1ScatterField_1a02a826e756bf49692e9ac6527c5882a7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void hmap::ScatterField::prune_by_field_value</definition>
-        <argsstring>(const Array &amp;field_values, glm::vec2 value_range, const UvRect &amp;uv_rect={0.f, 1.f, 0.f, 1.f})</argsstring>
-        <name>prune_by_field_value</name>
-        <qualifiedname>hmap::ScatterField::prune_by_field_value</qualifiedname>
-        <param>
-          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
-          <declname>field_values</declname>
-        </param>
-        <param>
-          <type>glm::vec2</type>
-          <declname>value_range</declname>
-        </param>
-        <param>
-          <type>const <ref refid="structhmap_1_1UvRect" kindref="compound">UvRect</ref> &amp;</type>
-          <declname>uv_rect</declname>
-          <defval>{0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>}</defval>
-        </param>
-        <briefdescription>
-<para>Prunes items whose sampled value in the given field falls outside the specified range. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>field_values</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Scalar field array. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>value_range</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Valid value range [min, max]. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
 <parametername>uv_rect</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Bounding box defining the domain of the field array. </para>
+<para>Domain rectangle defining the extent of the density mask. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1038,7 +1106,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="307" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="610" bodyend="646"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="311" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1154" bodyend="1276"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a86565a4632900420e6a22762bab7b597" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1095,7 +1163,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="322" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="775" bodyend="795"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="327" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1278" bodyend="1293"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1aa97bb7dc10919eebaa875018068ebbe4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1151,12 +1219,12 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="335" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="797" bodyend="864"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="340" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1295" bodyend="1356"/>
       </memberdef>
-      <memberdef kind="function" id="classhmap_1_1ScatterField_1acbd1ac9b264b98e5ebbc25d9b2c104b6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a98daeb41ad4f30e0915da5a0a085f176" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::ScatterField::resolve_collisions</definition>
-        <argsstring>(size_t iterations=20, float tolerance=0.f, float step_size=2., size_t triangulation_substep=5)</argsstring>
+        <argsstring>(size_t iterations=20, float tolerance=0.f, float step_size=0.5f, size_t triangulation_substep=5)</argsstring>
         <name>resolve_collisions</name>
         <qualifiedname>hmap::ScatterField::resolve_collisions</qualifiedname>
         <param>
@@ -1172,7 +1240,7 @@ This is an overloaded member function, provided for convenience. It differs from
         <param>
           <type>float</type>
           <declname>step_size</declname>
-          <defval>2.</defval>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
           <type>size_t</type>
@@ -1180,7 +1248,7 @@ This is an overloaded member function, provided for convenience. It differs from
           <defval>5</defval>
         </param>
         <briefdescription>
-<para>Resolves overlapping items by iteratively moving colliding items apart using Delaunay triangulation neighborhood and repulsive relaxation. </para>
+<para>Resolves overlapping items by iteratively moving colliding items apart using a spatial hash grid neighborhood and repulsive relaxation. </para>
         </briefdescription>
         <detaileddescription>
 <para>Preserves item count and overall distribution while moving items until overlap is resolved or max iterations are reached.</para>
@@ -1213,7 +1281,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <parametername>triangulation_substep</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Frequency (in iterations) to recompute the Delaunay triangulation. </para>
+<para>Frequency (in iterations) to refresh the spatial neighborhood edge list (kept for API compatibility). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1221,12 +1289,12 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="353" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="866" bodyend="986"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="359" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1358" bodyend="1420"/>
       </memberdef>
-      <memberdef kind="function" id="classhmap_1_1ScatterField_1ab9b5e791fc1e17881072ea8253216bc3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a448232167119b281af00b715f30d500b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::ScatterField::resolve_collisions</definition>
-        <argsstring>(const ScatterField &amp;other, size_t iterations=20, float tolerance=0.f, float step_size=2.f, size_t triangulation_substep=5)</argsstring>
+        <argsstring>(const ScatterField &amp;other, size_t iterations=20, float tolerance=0.f, float step_size=0.5f, size_t triangulation_substep=5)</argsstring>
         <name>resolve_collisions</name>
         <qualifiedname>hmap::ScatterField::resolve_collisions</qualifiedname>
         <param>
@@ -1246,7 +1314,7 @@ This is an overloaded member function, provided for convenience. It differs from
         <param>
           <type>float</type>
           <declname>step_size</declname>
-          <defval>2.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
           <type>size_t</type>
@@ -1254,7 +1322,7 @@ This is an overloaded member function, provided for convenience. It differs from
           <defval>5</defval>
         </param>
         <briefdescription>
-<para>Resolves collisions with another static <ref refid="classhmap_1_1ScatterField" kindref="compound">ScatterField</ref> by pushing items in this field away from colliding items in the other field, using joint Delaunay triangulation neighborhood and repulsive relaxation. </para>
+<para>Resolves collisions with another static <ref refid="classhmap_1_1ScatterField" kindref="compound">ScatterField</ref> by pushing items in this field away from colliding items in the other field, using a spatial hash grid neighborhood and repulsive relaxation. </para>
         </briefdescription>
         <detaileddescription>
 <para>The other field remains constant and unmodified.</para>
@@ -1295,7 +1363,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <parametername>triangulation_substep</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Frequency (in iterations) to recompute the Delaunay triangulation.</para>
+<para>Frequency (in iterations) to refresh the spatial neighborhood edge list (kept for API compatibility).</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1303,12 +1371,12 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="374" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="988" bodyend="1137"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="381" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1422" bodyend="1497"/>
       </memberdef>
-      <memberdef kind="function" id="classhmap_1_1ScatterField_1a41a62413c3434cc46136aef56c810144" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1aa09c95e93b74294b438c6a0da1e64fd4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::ScatterField::set_elevation_from_terrain</definition>
-        <argsstring>(const Array &amp;elevation, const UvRect &amp;uv_rect={0.f, 1.f, 0.f, 1.f})</argsstring>
+        <argsstring>(const Array &amp;elevation, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>set_elevation_from_terrain</name>
         <qualifiedname>hmap::ScatterField::set_elevation_from_terrain</qualifiedname>
         <param>
@@ -1318,7 +1386,7 @@ This is an overloaded member function, provided for convenience. It differs from
         <param>
           <type>const <ref refid="structhmap_1_1UvRect" kindref="compound">UvRect</ref> &amp;</type>
           <declname>uv_rect</declname>
-          <defval>{0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>, 1.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref>}</defval>
+          <defval><ref refid="structhmap_1_1UvRect_1a031dbc2efbe88f08444b62fd0d841a28" kindref="member">UvRect::unit</ref>()</defval>
         </param>
         <briefdescription>
 <para>Sets the elevation (z-coordinate) of all items by sampling a terrain heightmap. </para>
@@ -1334,10 +1402,10 @@ This is an overloaded member function, provided for convenience. It differs from
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>bbox</parametername>
+<parametername>uv_rect</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Bounding box defining the domain of the elevation array. </para>
+<para>Domain rectangle defining the extent of the elevation array. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1345,7 +1413,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="387" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1139" bodyend="1169"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="395" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1499" bodyend="1516"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1aea3394fe15e737f15f1cca806009f19c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1369,9 +1437,10 @@ This is an overloaded member function, provided for convenience. It differs from
           <defval>0</defval>
         </param>
         <briefdescription>
-<para>Randomly shuffles class identifiers between neighboring items. </para>
+<para>Randomly swaps class identifiers and radii between neighboring items of differing classes. </para>
         </briefdescription>
         <detaileddescription>
+<para>Swapping radii alongside class identifiers preserves class-characteristic sizing, though it can introduce new overlaps if item radii differ.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>ratio</parametername>
@@ -1401,7 +1470,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="398" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1171" bodyend="1228"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="410" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1518" bodyend="1568"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a2c0c29725aed25aacb9fd51466e5f637" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Cloud" kindref="compound">Cloud</ref></type>
@@ -1419,12 +1488,41 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="407" column="9" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1230" bodyend="1237"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="419" column="9" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1570" bodyend="1581"/>
       </memberdef>
-      <memberdef kind="function" id="classhmap_1_1ScatterField_1ad2aa04d19b9d6af9ee17af9c832f5607" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a4cf0ddf4c16900b485b580643cceb3d7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::ScatterField::to_csv</definition>
+        <argsstring>(const std::string &amp;fname) const</argsstring>
+        <name>to_csv</name>
+        <qualifiedname>hmap::ScatterField::to_csv</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>fname</declname>
+        </param>
+        <briefdescription>
+<para>Exports the items to a CSV file (x, y, z, class_id, radius). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fname</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Output file path. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="425" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1583" bodyend="1605"/>
+      </memberdef>
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a1a989ac9ddc44856728f6d40aea99920" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::ScatterField::to_density_map</definition>
-        <argsstring>(glm::ivec2 shape, float sigma=0.0f, std::optional&lt; uint32_t &gt; class_id=std::nullopt, bool weighted_by_area=false, const UvTile &amp;region=UvTile::dummy(), ICommunicator &amp;comm=SingleArrayComm::instance()) const</argsstring>
+        <argsstring>(glm::ivec2 shape, float sigma=0.0f, std::optional&lt; uint32_t &gt; class_id=std::nullopt, bool weighted_by_area=false, const UvTile &amp;region=UvTile::unit(), ICommunicator &amp;comm=SingleArrayComm::instance()) const</argsstring>
         <name>to_density_map</name>
         <qualifiedname>hmap::ScatterField::to_density_map</qualifiedname>
         <param>
@@ -1449,7 +1547,7 @@ This is an overloaded member function, provided for convenience. It differs from
         <param>
           <type>const <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> &amp;</type>
           <declname>region</declname>
-          <defval><ref refid="structhmap_1_1UvTile_1a3a8878fea7b8e8885ab62c31fcc0d4ac" kindref="member">UvTile::dummy</ref>()</defval>
+          <defval><ref refid="structhmap_1_1UvTile_1acac98391a9428457ac4d8f3cca886c4e" kindref="member">UvTile::unit</ref>()</defval>
         </param>
         <param>
           <type><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> &amp;</type>
@@ -1515,7 +1613,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="426" column="9" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1254" bodyend="1356"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="444" column="9" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1607" bodyend="1726"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a39ff256c690a2119d656fc2e38fb1875" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -1611,10 +1709,10 @@ This is an overloaded member function, provided for convenience. It differs from
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>bbox</parametername>
+<parametername>uv_rect</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Domain bounding box {xmin, xmax, ymin, ymax}. </para>
+<para>Domain rectangle {u_min, u_max, v_min, v_max}. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1624,36 +1722,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="451" column="9" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1358" bodyend="1621"/>
-      </memberdef>
-      <memberdef kind="function" id="classhmap_1_1ScatterField_1a4cf0ddf4c16900b485b580643cceb3d7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void hmap::ScatterField::to_csv</definition>
-        <argsstring>(const std::string &amp;fname) const</argsstring>
-        <name>to_csv</name>
-        <qualifiedname>hmap::ScatterField::to_csv</qualifiedname>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>fname</declname>
-        </param>
-        <briefdescription>
-<para>Exports the items to a CSV file (x, y, z, class_id, radius). </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>fname</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Output file path. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="463" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1239" bodyend="1252"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="469" column="9" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1728" bodyend="1991"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1ad80802daca8c3fae41b4b59ab5db9eca" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; uint8_t &gt;</type>
@@ -1702,10 +1771,10 @@ This is an overloaded member function, provided for convenience. It differs from
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>bbox</parametername>
+<parametername>uv_rect</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Bounding box {xmin, xmax, ymin, ymax} of the domain. </para>
+<para>Domain rectangle {u_min, u_max, v_min, v_max}. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1723,7 +1792,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="476" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1715" bodyend="1736"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="488" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1993" bodyend="2015"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1a82f35fac538be48ff677c97099234b7f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1752,7 +1821,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="486" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1738" bodyend="1769"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="498" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="2017" bodyend="2048"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1adc438b2d177210003d39f86989b2e6e6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1808,10 +1877,10 @@ This is an overloaded member function, provided for convenience. It differs from
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>bbox</parametername>
+<parametername>uv_rect</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Bounding box {xmin, xmax, ymin, ymax} of the domain. </para>
+<para>Domain rectangle {u_min, u_max, v_min, v_max}. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1819,7 +1888,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="496" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1771" bodyend="1779"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="508" column="8" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="2050" bodyend="2062"/>
       </memberdef>
       <memberdef kind="function" id="classhmap_1_1ScatterField_1aece4b7ce3a6d09279928b0468fb55efb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::string</type>
@@ -1839,7 +1908,35 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="505" column="23" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="1781" bodyend="1820"/>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="517" column="23" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="2064" bodyend="2067"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classhmap_1_1ScatterField_1a5a0d17eed8bd01d646f0254cc7853b38" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string hmap::ScatterField::format_summary</definition>
+        <argsstring>(const std::string &amp;title, const std::string &amp;item_label, const std::string &amp;class_label) const</argsstring>
+        <name>format_summary</name>
+        <qualifiedname>hmap::ScatterField::format_summary</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>title</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>item_label</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>class_label</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="520" column="15" bodyfile="HighMap/src/scatter/scatter_field.cpp" bodystart="573" bodyend="624"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1884,7 +1981,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="44" column="1" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="45" bodyend="509"/>
+    <location file="HighMap/include/highmap/scatter/scatter_field.hpp" line="49" column="1" bodyfile="HighMap/include/highmap/scatter/scatter_field.hpp" bodystart="50" bodyend="525"/>
     <listofallmembers>
       <member refid="classhmap_1_1ScatterField_1a9a88b00b0685cb1f9e05ac3f473225cd" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>at</name></member>
       <member refid="classhmap_1_1ScatterField_1a4eaa960005fa7b6168df87b7ae3191b8" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>at</name></member>
@@ -1904,6 +2001,7 @@ This is an overloaded member function, provided for convenience. It differs from
       <member refid="classhmap_1_1ScatterField_1aa062e1d1650e6992bb4a86711c4b82a4" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>end</name></member>
       <member refid="classhmap_1_1ScatterField_1a30a00c4e646f6a36110cb638f1850564" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>end</name></member>
       <member refid="classhmap_1_1ScatterField_1a84622401a1cac4c1f37c8b7c7705004c" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>filter_by_class</name></member>
+      <member refid="classhmap_1_1ScatterField_1a5a0d17eed8bd01d646f0254cc7853b38" prot="protected" virt="non-virtual"><scope>hmap::ScatterField</scope><name>format_summary</name></member>
       <member refid="classhmap_1_1ScatterField_1ae3eaa626c3d98a542059589c785bed98" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>front</name></member>
       <member refid="classhmap_1_1ScatterField_1a6c14d17b251be666bbb20a797210894a" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>front</name></member>
       <member refid="classhmap_1_1ScatterField_1ab9165b03396269d72dad33f14e19b740" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>get_bbox</name></member>
@@ -1913,31 +2011,35 @@ This is an overloaded member function, provided for convenience. It differs from
       <member refid="classhmap_1_1ScatterField_1a179c591df6c7a1c3f47183f30cfc57ea" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>get_y</name></member>
       <member refid="classhmap_1_1ScatterField_1a9866c13b2ea3f3eacd4d80f044f53904" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>get_z</name></member>
       <member refid="classhmap_1_1ScatterField_1aeb89e13a2a22fc06a08bc02e0fdcaa61" prot="protected" virt="non-virtual"><scope>hmap::ScatterField</scope><name>items</name></member>
+      <member refid="classhmap_1_1ScatterField_1a82b5f72f520ff234fccc2b330ed462da" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>operator=</name></member>
+      <member refid="classhmap_1_1ScatterField_1a6e7e465c6e890aa922654e2f9d4d5045" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>operator=</name></member>
       <member refid="classhmap_1_1ScatterField_1a45a0d931bdd6b41c8460710a473b5b6a" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>operator[]</name></member>
       <member refid="classhmap_1_1ScatterField_1aba0c37d045d2414ba58e3f1a70bfe2ea" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>operator[]</name></member>
-      <member refid="classhmap_1_1ScatterField_1ab98ae7bf2cf224d16b591c7113edf95a" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>pack_interstitial</name></member>
+      <member refid="classhmap_1_1ScatterField_1a671b3445e16f8238c7e557f6defbce5f" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>pack_interstitial</name></member>
       <member refid="classhmap_1_1ScatterField_1a8b4d33715bbae66a08b9581bd93e0903" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>perturb_positions</name></member>
-      <member refid="classhmap_1_1ScatterField_1a02a826e756bf49692e9ac6527c5882a7" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>prune_by_field_value</name></member>
+      <member refid="classhmap_1_1ScatterField_1a30da51038658e175679c4f3454310a22" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>prune_by_field_value</name></member>
       <member refid="classhmap_1_1ScatterField_1a2c5b4cc3f66be3ac58dbbb4d0fc9ffdd" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>prune_collisions</name></member>
       <member refid="classhmap_1_1ScatterField_1ae2eb863c4cd700836a85b4cf09f04a35" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>prune_collisions</name></member>
-      <member refid="classhmap_1_1ScatterField_1af00e4a2949e873ecd7cfcd2f30b4db76" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>prune_density</name></member>
+      <member refid="classhmap_1_1ScatterField_1a7d58277c01b707ccf5b61e754bcc2a2a" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>prune_density</name></member>
       <member refid="classhmap_1_1ScatterField_1aff098f62a339deb2a51854d081f96af9" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>push_back</name></member>
       <member refid="classhmap_1_1ScatterField_1a9e68b639b48f05831094a0742450e863" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>push_back</name></member>
       <member refid="classhmap_1_1ScatterField_1a86565a4632900420e6a22762bab7b597" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>regularize_positions</name></member>
       <member refid="classhmap_1_1ScatterField_1aa97bb7dc10919eebaa875018068ebbe4" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>reinforce_class_clusters</name></member>
       <member refid="classhmap_1_1ScatterField_1ad4986df1aa3dff53929c88f0d5b26d33" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>reserve</name></member>
-      <member refid="classhmap_1_1ScatterField_1acbd1ac9b264b98e5ebbc25d9b2c104b6" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>resolve_collisions</name></member>
-      <member refid="classhmap_1_1ScatterField_1ab9b5e791fc1e17881072ea8253216bc3" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>resolve_collisions</name></member>
+      <member refid="classhmap_1_1ScatterField_1a98daeb41ad4f30e0915da5a0a085f176" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>resolve_collisions</name></member>
+      <member refid="classhmap_1_1ScatterField_1a448232167119b281af00b715f30d500b" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>resolve_collisions</name></member>
       <member refid="classhmap_1_1ScatterField_1a8e8259ebbeb921b06caff233a9d54668" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>ScatterField</name></member>
-      <member refid="classhmap_1_1ScatterField_1afc9a8bc4033c871a56dea328bba35db1" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>ScatterField</name></member>
-      <member refid="classhmap_1_1ScatterField_1a8a4727edd5fc3072d5cc16d5f6290505" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>ScatterField</name></member>
+      <member refid="classhmap_1_1ScatterField_1a58b7929d586a16d65017c8d6bc91cf77" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>ScatterField</name></member>
+      <member refid="classhmap_1_1ScatterField_1acbfda8d2331426a9a7a5118b4c92e89f" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>ScatterField</name></member>
       <member refid="classhmap_1_1ScatterField_1a170394cfa16a33a357cf5eb1d2c91c11" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>ScatterField</name></member>
-      <member refid="classhmap_1_1ScatterField_1a41a62413c3434cc46136aef56c810144" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>set_elevation_from_terrain</name></member>
+      <member refid="classhmap_1_1ScatterField_1ae284601e718843874be4f1574f42983b" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>ScatterField</name></member>
+      <member refid="classhmap_1_1ScatterField_1a9dcb79f9940ef473350489a2d166bffa" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>ScatterField</name></member>
+      <member refid="classhmap_1_1ScatterField_1aa09c95e93b74294b438c6a0da1e64fd4" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>set_elevation_from_terrain</name></member>
       <member refid="classhmap_1_1ScatterField_1aea3394fe15e737f15f1cca806009f19c" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>shuffle_classes</name></member>
       <member refid="classhmap_1_1ScatterField_1aa80bb3a0f7545eb41a468b6ac4d1f84e" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>size</name></member>
       <member refid="classhmap_1_1ScatterField_1a2c0c29725aed25aacb9fd51466e5f637" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>to_cloud</name></member>
       <member refid="classhmap_1_1ScatterField_1a4cf0ddf4c16900b485b580643cceb3d7" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>to_csv</name></member>
-      <member refid="classhmap_1_1ScatterField_1ad2aa04d19b9d6af9ee17af9c832f5607" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>to_density_map</name></member>
+      <member refid="classhmap_1_1ScatterField_1a1a989ac9ddc44856728f6d40aea99920" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>to_density_map</name></member>
       <member refid="classhmap_1_1ScatterField_1a39ff256c690a2119d656fc2e38fb1875" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>to_heightmap</name></member>
       <member refid="classhmap_1_1ScatterField_1ad80802daca8c3fae41b4b59ab5db9eca" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>to_img_8bit</name></member>
       <member refid="classhmap_1_1ScatterField_1a82f35fac538be48ff677c97099234b7f" prot="public" virt="non-virtual"><scope>hmap::ScatterField</scope><name>to_ply</name></member>

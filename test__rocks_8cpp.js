@@ -21,5 +21,8 @@ var test__rocks_8cpp =
     [ "TEST", "test__rocks_8cpp.html#a1aa1823df1180fbf7eb9a19d07981796", null ],
     [ "TEST", "test__rocks_8cpp.html#a16ef6520a8648b446f1acd22fcbf4a4d", null ],
     [ "TEST", "test__rocks_8cpp.html#aedfa5aad3c5d53ff7b109bcc4d22b9b3", null ],
-    [ "TEST", "test__rocks_8cpp.html#ae3012e285f372d797461a86fe9421f80", null ]
+    [ "TEST", "test__rocks_8cpp.html#ae3012e285f372d797461a86fe9421f80", null ],
+    [ "TEST", "test__rocks_8cpp.html#a853be0ec04acdd4d6082e716562a71e2", null ],
+    [ "TEST", "test__rocks_8cpp.html#adf99437101ddc587f794154a3e4f45e7", null ],
+    [ "TEST", "test__rocks_8cpp.html#a6c7a1f4612beae19d95232f09a661d6c", null ]
 ];

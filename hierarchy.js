@@ -37,8 +37,10 @@ var hierarchy =
     [ "hmap::TerrainTriMesh::Edge", "structhmap_1_1TerrainTriMesh_1_1Edge.html", null ],
     [ "hmap::TerrainTriMesh::EdgeHash", "structhmap_1_1TerrainTriMesh_1_1EdgeHash.html", null ],
     [ "hmap::FieldFunction&lt; BaseFn &gt;", "classhmap_1_1FieldFunction.html", null ],
+    [ "hmap::flora_internal::FloraSpatialHashGrid2D", "classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D.html", null ],
     [ "hmap::FlowGraph", "structhmap_1_1FlowGraph.html", null ],
     [ "hmap::ForestScaleSampler", "structhmap_1_1ForestScaleSampler.html", null ],
+    [ "hmap::flora_internal::ForestSeedingContext", "structhmap_1_1flora__internal_1_1ForestSeedingContext.html", null ],
     [ "hmap::ForestSeedingOptions", "structhmap_1_1ForestSeedingOptions.html", null ],
     [ "hmap::log::format_string_with_loc&lt; Args &gt;", "structhmap_1_1log_1_1format__string__with__loc.html", null ],
     [ "hmap::GaussianPulseFunction", "classhmap_1_1GaussianPulseFunction.html", null ],
@@ -121,6 +123,7 @@ var hierarchy =
     [ "hmap::RectangleFunction", "classhmap_1_1RectangleFunction.html", null ],
     [ "hmap::RiftFunction", "classhmap_1_1RiftFunction.html", null ],
     [ "hmap::RockDistribution", "structhmap_1_1RockDistribution.html", null ],
+    [ "hmap::rocks_internal::RockSeedingContext", "structhmap_1_1rocks__internal_1_1RockSeedingContext.html", null ],
     [ "hmap::RockSeedingOptions", "structhmap_1_1RockSeedingOptions.html", null ],
     [ "hmap::RockSimulationOptions", "structhmap_1_1RockSimulationOptions.html", null ],
     [ "hmap::ScatterField", "classhmap_1_1ScatterField.html", [

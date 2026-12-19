@@ -25,6 +25,13 @@ var annotated_dup =
           [ "Triangulator", "classhmap_1_1detail_1_1tiled_1_1Triangulator.html", "classhmap_1_1detail_1_1tiled_1_1Triangulator" ]
         ] ]
       ] ],
+      [ "flora_internal", "namespacehmap_1_1flora__internal.html", [
+        [ "ForestSeedingContext", "structhmap_1_1flora__internal_1_1ForestSeedingContext.html", "structhmap_1_1flora__internal_1_1ForestSeedingContext" ],
+        [ "FloraSpatialHashGrid2D", "classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D.html", "classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D" ]
+      ] ],
+      [ "rocks_internal", "namespacehmap_1_1rocks__internal.html", [
+        [ "RockSeedingContext", "structhmap_1_1rocks__internal_1_1RockSeedingContext.html", "structhmap_1_1rocks__internal_1_1RockSeedingContext" ]
+      ] ],
       [ "IVec2Hash", "structhmap_1_1IVec2Hash.html", "structhmap_1_1IVec2Hash" ],
       [ "IVec2Eq", "structhmap_1_1IVec2Eq.html", "structhmap_1_1IVec2Eq" ],
       [ "IVec4Hash", "structhmap_1_1IVec4Hash.html", "structhmap_1_1IVec4Hash" ],

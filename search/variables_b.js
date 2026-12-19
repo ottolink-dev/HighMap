@@ -18,8 +18,11 @@ var searchData=
   ['levels_15',['levels',['../structhmap_1_1ArrayPyramid.html#a6adef6ba7085592582f8da3d305f7135',1,'hmap::ArrayPyramid']]],
   ['lip_5fdecay_16',['lip_decay',['../classhmap_1_1CraterFunction.html#a63b0e7af7d92d3090e32a4b31d9e69c2',1,'hmap::CraterFunction']]],
   ['lip_5fheight_5fratio_17',['lip_height_ratio',['../classhmap_1_1CraterFunction.html#af2b79780902a1088c500476267163cbe',1,'hmap::CraterFunction']]],
-  ['list_18',['list',['../structhmap_1_1SpeciesLookup.html#a0cdecbd556760fea134bd78adec3c90c',1,'hmap::SpeciesLookup']]],
-  ['loc_19',['loc',['../structhmap_1_1log_1_1format__string__with__loc.html#ab3a11e4b6aabb05b776944e597250bdd',1,'hmap::log::format_string_with_loc']]],
-  ['lrate_20',['lrate',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a9d7d3bf7812591411cbb92a28f30f540',1,'hmap::gpu::McDonaldParams::PhysicalParams']]],
-  ['lru_5fit_21',['lru_it',['../structhmap_1_1LruTileEntry.html#a4b419114b2a041fe2e303cf6dbea4c39',1,'hmap::LruTileEntry']]]
+  ['loc_18',['loc',['../structhmap_1_1log_1_1format__string__with__loc.html#ab3a11e4b6aabb05b776944e597250bdd',1,'hmap::log::format_string_with_loc']]],
+  ['local_5fbbox_19',['local_bbox',['../structhmap_1_1flora__internal_1_1ForestSeedingContext.html#a621d4f2a1a6daafdac404ac5d755d70b',1,'hmap::flora_internal::ForestSeedingContext::local_bbox'],['../structhmap_1_1rocks__internal_1_1RockSeedingContext.html#aae2dd737e9146f856e88d56336bc76d2',1,'hmap::rocks_internal::RockSeedingContext::local_bbox']]],
+  ['local_5frock_5fcount_20',['local_rock_count',['../structhmap_1_1rocks__internal_1_1RockSeedingContext.html#a0ff712a6eebf4d9c2ff70c9381d55f31',1,'hmap::rocks_internal::RockSeedingContext']]],
+  ['local_5fseed_21',['local_seed',['../structhmap_1_1flora__internal_1_1ForestSeedingContext.html#a54f4493856a0f54e7c6efaa6663f8755',1,'hmap::flora_internal::ForestSeedingContext::local_seed'],['../structhmap_1_1rocks__internal_1_1RockSeedingContext.html#a68f8767a95d52c5ffdf6c8d9993b8f4a',1,'hmap::rocks_internal::RockSeedingContext::local_seed']]],
+  ['local_5ftree_5fcount_22',['local_tree_count',['../structhmap_1_1flora__internal_1_1ForestSeedingContext.html#a35b3dce9bd02f688981c9b72b9f65b2b',1,'hmap::flora_internal::ForestSeedingContext']]],
+  ['lrate_23',['lrate',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a9d7d3bf7812591411cbb92a28f30f540',1,'hmap::gpu::McDonaldParams::PhysicalParams']]],
+  ['lru_5fit_24',['lru_it',['../structhmap_1_1LruTileEntry.html#a4b419114b2a041fe2e303cf6dbea4c39',1,'hmap::LruTileEntry']]]
 ];

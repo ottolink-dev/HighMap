@@ -567,6 +567,17 @@
     <member refid="classhmap_1_1FieldFunction_1a189b2d18cc74249c3c3184186cf9fa49" kind="function"><name>set_yr</name></member>
     <member refid="classhmap_1_1FieldFunction_1a6be35e9ce09ffc09d2901a4c3f847c90" kind="function"><name>set_zr</name></member>
   </compound>
+  <compound refid="classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D" kind="class"><name>hmap::flora_internal::FloraSpatialHashGrid2D</name>
+    <member refid="classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D_1ad803b63eda7472cf8842a5d83bc0aea3" kind="variable"><name>cell_size_</name></member>
+    <member refid="classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D_1a791ac8a35c25b312892ab83b11d21f44" kind="variable"><name>origin_</name></member>
+    <member refid="classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D_1a07a84c383ace87257f36730774ed179c" kind="variable"><name>cells_</name></member>
+    <member refid="classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D_1ad4780090fb0bd72d589110e646186d8a" kind="variable"><name>overflow_</name></member>
+    <member refid="classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D_1a7527ec51f05543a6cbdb7869576a2872" kind="function"><name>FloraSpatialHashGrid2D</name></member>
+    <member refid="classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D_1a694e925a099a231c6e40869aab8c3ae0" kind="function"><name>insert</name></member>
+    <member refid="classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D_1ab95f0c6373747ebd795813391ae1d93b" kind="function"><name>for_each_neighbor</name></member>
+    <member refid="classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D_1ac39e1a8fabb343109c87188b256b1b0c" kind="function"><name>make_key</name></member>
+    <member refid="classhmap_1_1flora__internal_1_1FloraSpatialHashGrid2D_1a5946c4f821a5de186174aa3dbb00b9f0" kind="function"><name>try_compute_cell</name></member>
+  </compound>
   <compound refid="structhmap_1_1FlowGraph" kind="struct"><name>hmap::FlowGraph</name>
     <member refid="structhmap_1_1FlowGraph_1adf81c4ba5945da940cfccafd3c1a9896" kind="variable"><name>nx</name></member>
     <member refid="structhmap_1_1FlowGraph_1a193c9bdb7a7072815ab67d463550773a" kind="variable"><name>ny</name></member>
@@ -612,13 +623,20 @@
   </compound>
   <compound refid="structhmap_1_1ForestScaleSampler" kind="struct"><name>hmap::ForestScaleSampler</name>
     <member refid="structhmap_1_1ForestScaleSampler_1ad4f8dd5bb78fd7cd1013c61a13cc8f04" kind="variable"><name>scale_array</name></member>
-    <member refid="structhmap_1_1ForestScaleSampler_1a380e42bbc9c1cde916ee1a8cc5b9ecbb" kind="variable"><name>bbox</name></member>
+    <member refid="structhmap_1_1ForestScaleSampler_1a501c618d6fa2ece4bafdb1d6a88d689e" kind="variable"><name>bbox</name></member>
     <member refid="structhmap_1_1ForestScaleSampler_1a1df5b468312e12c0231a886268158907" kind="variable"><name>strength</name></member>
     <member refid="structhmap_1_1ForestScaleSampler_1a5b52199da1105ede4c35127216826394" kind="variable"><name>bbox_dx</name></member>
     <member refid="structhmap_1_1ForestScaleSampler_1a97788d3f9626dafe95907209d15f56b4" kind="variable"><name>bbox_dy</name></member>
     <member refid="structhmap_1_1ForestScaleSampler_1ab0f487da4890a5e22f38a55b41003bb6" kind="variable"><name>active</name></member>
     <member refid="structhmap_1_1ForestScaleSampler_1aeb6d11068365974b8ef3fcf2623a7def" kind="function"><name>ForestScaleSampler</name></member>
     <member refid="structhmap_1_1ForestScaleSampler_1ae74f404036eca9f6613ab9b148a4661a" kind="function"><name>sample</name></member>
+  </compound>
+  <compound refid="structhmap_1_1flora__internal_1_1ForestSeedingContext" kind="struct"><name>hmap::flora_internal::ForestSeedingContext</name>
+    <member refid="structhmap_1_1flora__internal_1_1ForestSeedingContext_1a621d4f2a1a6daafdac404ac5d755d70b" kind="variable"><name>local_bbox</name></member>
+    <member refid="structhmap_1_1flora__internal_1_1ForestSeedingContext_1a57233ebe8e16654ff97595607f185ca7" kind="variable"><name>effective_density</name></member>
+    <member refid="structhmap_1_1flora__internal_1_1ForestSeedingContext_1a35b3dce9bd02f688981c9b72b9f65b2b" kind="variable"><name>local_tree_count</name></member>
+    <member refid="structhmap_1_1flora__internal_1_1ForestSeedingContext_1a54f4493856a0f54e7c6efaa6663f8755" kind="variable"><name>local_seed</name></member>
+    <member refid="structhmap_1_1flora__internal_1_1ForestSeedingContext_1a2aeff92f34c10e4901a8efd8b55bc86d" kind="variable"><name>valid</name></member>
   </compound>
   <compound refid="structhmap_1_1ForestSeedingOptions" kind="struct"><name>hmap::ForestSeedingOptions</name>
     <member refid="structhmap_1_1ForestSeedingOptions_1abf1652f1c022ef02d031c72d75098206" kind="variable"><name>bbox</name></member>
@@ -1354,9 +1372,16 @@
     <member refid="classhmap_1_1RockField_1a73a8fc7a0f44e1b074b20bd4c3d8ead3" kind="function"><name>RockField</name></member>
     <member refid="classhmap_1_1RockField_1a78e864f7a4907e3e3766fc6d4571a880" kind="function"><name>apply_power_law_distribution</name></member>
     <member refid="classhmap_1_1RockField_1abb9120a9ba5a3185602732a31966b748" kind="function"><name>apply_power_law_distribution</name></member>
-    <member refid="classhmap_1_1RockField_1ab5c7c48700dcb80a86857c36c2b43463" kind="function"><name>apply_slope_sorting</name></member>
+    <member refid="classhmap_1_1RockField_1a6896f3da3f6cc21f623ddbfc322726e3" kind="function"><name>apply_slope_sorting</name></member>
     <member refid="classhmap_1_1RockField_1ac16a000a470cd7e8cffb007eee3afc68" kind="function"><name>simulate_physics</name></member>
     <member refid="classhmap_1_1RockField_1ab05996c590e4e7037dd3583da7c9359a" kind="function"><name>to_string</name></member>
+  </compound>
+  <compound refid="structhmap_1_1rocks__internal_1_1RockSeedingContext" kind="struct"><name>hmap::rocks_internal::RockSeedingContext</name>
+    <member refid="structhmap_1_1rocks__internal_1_1RockSeedingContext_1aae2dd737e9146f856e88d56336bc76d2" kind="variable"><name>local_bbox</name></member>
+    <member refid="structhmap_1_1rocks__internal_1_1RockSeedingContext_1a549f50302ff026df1e16803951b5eeca" kind="variable"><name>effective_density</name></member>
+    <member refid="structhmap_1_1rocks__internal_1_1RockSeedingContext_1a0ff712a6eebf4d9c2ff70c9381d55f31" kind="variable"><name>local_rock_count</name></member>
+    <member refid="structhmap_1_1rocks__internal_1_1RockSeedingContext_1a68f8767a95d52c5ffdf6c8d9993b8f4a" kind="variable"><name>local_seed</name></member>
+    <member refid="structhmap_1_1rocks__internal_1_1RockSeedingContext_1a3de3bdf4a02edcb8f629673ffbb04fd9" kind="variable"><name>valid</name></member>
   </compound>
   <compound refid="structhmap_1_1RockSeedingOptions" kind="struct"><name>hmap::RockSeedingOptions</name>
     <member refid="structhmap_1_1RockSeedingOptions_1a6c9979a463481e58a87d526fab3c6ce9" kind="variable"><name>bbox</name></member>
@@ -1380,9 +1405,13 @@
   <compound refid="classhmap_1_1ScatterField" kind="class"><name>hmap::ScatterField</name>
     <member refid="classhmap_1_1ScatterField_1aeb89e13a2a22fc06a08bc02e0fdcaa61" kind="variable"><name>items</name></member>
     <member refid="classhmap_1_1ScatterField_1a8e8259ebbeb921b06caff233a9d54668" kind="function"><name>ScatterField</name></member>
-    <member refid="classhmap_1_1ScatterField_1afc9a8bc4033c871a56dea328bba35db1" kind="function"><name>ScatterField</name></member>
-    <member refid="classhmap_1_1ScatterField_1a8a4727edd5fc3072d5cc16d5f6290505" kind="function"><name>ScatterField</name></member>
+    <member refid="classhmap_1_1ScatterField_1a58b7929d586a16d65017c8d6bc91cf77" kind="function"><name>ScatterField</name></member>
+    <member refid="classhmap_1_1ScatterField_1acbfda8d2331426a9a7a5118b4c92e89f" kind="function"><name>ScatterField</name></member>
     <member refid="classhmap_1_1ScatterField_1a170394cfa16a33a357cf5eb1d2c91c11" kind="function"><name>ScatterField</name></member>
+    <member refid="classhmap_1_1ScatterField_1ae284601e718843874be4f1574f42983b" kind="function"><name>ScatterField</name></member>
+    <member refid="classhmap_1_1ScatterField_1a9dcb79f9940ef473350489a2d166bffa" kind="function"><name>ScatterField</name></member>
+    <member refid="classhmap_1_1ScatterField_1a82b5f72f520ff234fccc2b330ed462da" kind="function"><name>operator=</name></member>
+    <member refid="classhmap_1_1ScatterField_1a6e7e465c6e890aa922654e2f9d4d5045" kind="function"><name>operator=</name></member>
     <member refid="classhmap_1_1ScatterField_1a8f1783e7c61d4b691146a219371fb337" kind="function"><name>~ScatterField</name></member>
     <member refid="classhmap_1_1ScatterField_1a9a88b00b0685cb1f9e05ac3f473225cd" kind="function"><name>at</name></member>
     <member refid="classhmap_1_1ScatterField_1a4eaa960005fa7b6168df87b7ae3191b8" kind="function"><name>at</name></member>
@@ -1416,26 +1445,27 @@
     <member refid="classhmap_1_1ScatterField_1ac41168040f8d2d54d29e27b8fd9c3b3d" kind="function"><name>get_x</name></member>
     <member refid="classhmap_1_1ScatterField_1a179c591df6c7a1c3f47183f30cfc57ea" kind="function"><name>get_y</name></member>
     <member refid="classhmap_1_1ScatterField_1a9866c13b2ea3f3eacd4d80f044f53904" kind="function"><name>get_z</name></member>
+    <member refid="classhmap_1_1ScatterField_1a671b3445e16f8238c7e557f6defbce5f" kind="function"><name>pack_interstitial</name></member>
     <member refid="classhmap_1_1ScatterField_1a8b4d33715bbae66a08b9581bd93e0903" kind="function"><name>perturb_positions</name></member>
-    <member refid="classhmap_1_1ScatterField_1ab98ae7bf2cf224d16b591c7113edf95a" kind="function"><name>pack_interstitial</name></member>
+    <member refid="classhmap_1_1ScatterField_1a30da51038658e175679c4f3454310a22" kind="function"><name>prune_by_field_value</name></member>
     <member refid="classhmap_1_1ScatterField_1a2c5b4cc3f66be3ac58dbbb4d0fc9ffdd" kind="function"><name>prune_collisions</name></member>
     <member refid="classhmap_1_1ScatterField_1ae2eb863c4cd700836a85b4cf09f04a35" kind="function"><name>prune_collisions</name></member>
-    <member refid="classhmap_1_1ScatterField_1af00e4a2949e873ecd7cfcd2f30b4db76" kind="function"><name>prune_density</name></member>
-    <member refid="classhmap_1_1ScatterField_1a02a826e756bf49692e9ac6527c5882a7" kind="function"><name>prune_by_field_value</name></member>
+    <member refid="classhmap_1_1ScatterField_1a7d58277c01b707ccf5b61e754bcc2a2a" kind="function"><name>prune_density</name></member>
     <member refid="classhmap_1_1ScatterField_1a86565a4632900420e6a22762bab7b597" kind="function"><name>regularize_positions</name></member>
     <member refid="classhmap_1_1ScatterField_1aa97bb7dc10919eebaa875018068ebbe4" kind="function"><name>reinforce_class_clusters</name></member>
-    <member refid="classhmap_1_1ScatterField_1acbd1ac9b264b98e5ebbc25d9b2c104b6" kind="function"><name>resolve_collisions</name></member>
-    <member refid="classhmap_1_1ScatterField_1ab9b5e791fc1e17881072ea8253216bc3" kind="function"><name>resolve_collisions</name></member>
-    <member refid="classhmap_1_1ScatterField_1a41a62413c3434cc46136aef56c810144" kind="function"><name>set_elevation_from_terrain</name></member>
+    <member refid="classhmap_1_1ScatterField_1a98daeb41ad4f30e0915da5a0a085f176" kind="function"><name>resolve_collisions</name></member>
+    <member refid="classhmap_1_1ScatterField_1a448232167119b281af00b715f30d500b" kind="function"><name>resolve_collisions</name></member>
+    <member refid="classhmap_1_1ScatterField_1aa09c95e93b74294b438c6a0da1e64fd4" kind="function"><name>set_elevation_from_terrain</name></member>
     <member refid="classhmap_1_1ScatterField_1aea3394fe15e737f15f1cca806009f19c" kind="function"><name>shuffle_classes</name></member>
     <member refid="classhmap_1_1ScatterField_1a2c0c29725aed25aacb9fd51466e5f637" kind="function"><name>to_cloud</name></member>
-    <member refid="classhmap_1_1ScatterField_1ad2aa04d19b9d6af9ee17af9c832f5607" kind="function"><name>to_density_map</name></member>
-    <member refid="classhmap_1_1ScatterField_1a39ff256c690a2119d656fc2e38fb1875" kind="function"><name>to_heightmap</name></member>
     <member refid="classhmap_1_1ScatterField_1a4cf0ddf4c16900b485b580643cceb3d7" kind="function"><name>to_csv</name></member>
+    <member refid="classhmap_1_1ScatterField_1a1a989ac9ddc44856728f6d40aea99920" kind="function"><name>to_density_map</name></member>
+    <member refid="classhmap_1_1ScatterField_1a39ff256c690a2119d656fc2e38fb1875" kind="function"><name>to_heightmap</name></member>
     <member refid="classhmap_1_1ScatterField_1ad80802daca8c3fae41b4b59ab5db9eca" kind="function"><name>to_img_8bit</name></member>
     <member refid="classhmap_1_1ScatterField_1a82f35fac538be48ff677c97099234b7f" kind="function"><name>to_ply</name></member>
     <member refid="classhmap_1_1ScatterField_1adc438b2d177210003d39f86989b2e6e6" kind="function"><name>to_png</name></member>
     <member refid="classhmap_1_1ScatterField_1aece4b7ce3a6d09279928b0468fb55efb" kind="function"><name>to_string</name></member>
+    <member refid="classhmap_1_1ScatterField_1a5a0d17eed8bd01d646f0254cc7853b38" kind="function"><name>format_summary</name></member>
   </compound>
   <compound refid="classhmap_1_1ScatterItem" kind="class"><name>hmap::ScatterItem</name>
     <member refid="classhmap_1_1ScatterItem_1a06e26e80e8403b235906da165ff5b74e" kind="variable"><name>position</name></member>
@@ -1586,10 +1616,11 @@
   </compound>
   <compound refid="structhmap_1_1SpeciesLookup" kind="struct"><name>hmap::SpeciesLookup</name>
     <member refid="structhmap_1_1SpeciesLookup_1a7e23964d24d7f40a71e0471a6329f21a" kind="variable"><name>map</name></member>
-    <member refid="structhmap_1_1SpeciesLookup_1a0cdecbd556760fea134bd78adec3c90c" kind="variable"><name>list</name></member>
+    <member refid="structhmap_1_1SpeciesLookup_1a2b572dd892a2ae2b66cc4f4ba45b2f9f" kind="variable"><name>id_to_index</name></member>
     <member refid="structhmap_1_1SpeciesLookup_1af4b39dcb497f91388c5fb8141ec26c94" kind="function"><name>SpeciesLookup</name></member>
     <member refid="structhmap_1_1SpeciesLookup_1ac03ce9b6b9784eadcdc1717302b9bd70" kind="function"><name>get</name></member>
-    <member refid="structhmap_1_1SpeciesLookup_1a53a65231e6afe2a5714426ba3d1339bf" kind="function"><name>get_alpha</name></member>
+    <member refid="structhmap_1_1SpeciesLookup_1abefd423fe27b6def3baa3555269e1b3e" kind="function"><name>get_alpha</name></member>
+    <member refid="structhmap_1_1SpeciesLookup_1a32a2e309ff0b5504fb9c4a75e496f044" kind="function"><name>matrix_index</name></member>
   </compound>
   <compound refid="classhmap_1_1StepFunction" kind="class"><name>hmap::StepFunction</name>
     <member refid="classhmap_1_1StepFunction_1a2efa383846e13460470ea6dcedf3b9f2" kind="variable"><name>angle</name></member>
@@ -3347,7 +3378,7 @@
     <member refid="namespacehmap_1a63adb2b3f8277898d845fb0466b8b843" kind="function"><name>scale_and_clamp</name></member>
     <member refid="namespacehmap_1ad0b236f6ba6c79e39064dc55cceaa33e" kind="function"><name>normalize_and_clip</name></member>
     <member refid="namespacehmap_1a8563414bbbec0c8c61ddad2fd3a358aa" kind="function"><name>merge_scatter_fields</name></member>
-    <member refid="namespacehmap_1ab4941c3560b97ab54bf8590dd2696222" kind="function"><name>merge_scatter_fields</name></member>
+    <member refid="namespacehmap_1a22b4a6209f279931fa969fa151fdc235" kind="function"><name>merge_scatter_fields</name></member>
     <member refid="namespacehmap_1ad07e82273feb6a9b2c6f498ee6c581e0" kind="function"><name>scatter_field_to_heightmap</name></member>
     <member refid="namespacehmap_1a61e1b066b8da6d1227758bbb40510548" kind="function"><name>seed_scatter_clusters</name></member>
     <member refid="namespacehmap_1a51e492fb8f06ce5b1ed0759d2e50d5d4" kind="function"><name>seed_scatter_kmeans</name></member>
@@ -3484,13 +3515,13 @@
     <member refid="namespacehmap_1af3e986f6ae2229a794cfc0fee081614c" kind="function"><name>for_each_tile</name></member>
     <member refid="namespacehmap_1a6bbca26bba2f2faac320f59df0ae8d8a" kind="function"><name>for_each_pixel</name></member>
     <member refid="namespacehmap_1a6ebf76bf33ea49a0db0321b5877d9ec0" kind="function"><name>mix</name></member>
-    <member refid="namespacehmap_1af3586ede746fd5b974f46bd380be27f7" kind="function"><name>grow_forest_competition_nn</name></member>
-    <member refid="namespacehmap_1a63d76b7a93cc74693f051008505e85a0" kind="function"><name>grow_forest_competition_voronoi</name></member>
-    <member refid="namespacehmap_1ac1ef851b5f9d1bfbf93b5d391af85cde" kind="function"><name>grow_forest_iterative</name></member>
-    <member refid="namespacehmap_1ad9ba5b804dd6b07d43780db0a310a462" kind="function"><name>grow_forest_soft_core</name></member>
+    <member refid="namespacehmap_1a259b42b8a272ea55015b6c1fc73a8840" kind="function"><name>grow_forest_competition_nn</name></member>
+    <member refid="namespacehmap_1a23bc4fb01881aa60af221e8f57ab8441" kind="function"><name>grow_forest_competition_voronoi</name></member>
+    <member refid="namespacehmap_1ac4d010938d9a065d8fea1aab83df1264" kind="function"><name>grow_forest_iterative</name></member>
+    <member refid="namespacehmap_1a3aaf46d7d56d38ac87aa0e76e9ac3ac7" kind="function"><name>grow_forest_soft_core</name></member>
     <member refid="namespacehmap_1ae7c74f46c267db50e3c562eebb118e27" kind="function"><name>build_tree_density</name></member>
-    <member refid="namespacehmap_1a23ef52b2c995ff7b77d66858608a89a7" kind="function"><name>seed_forest_clusters</name></member>
-    <member refid="namespacehmap_1a17e69fb55212e170d87c8eb35266035d" kind="function"><name>seed_forest_kmeans</name></member>
+    <member refid="namespacehmap_1a2e9a57fd2ff2b70797219341d8c45c72" kind="function"><name>seed_forest_clusters</name></member>
+    <member refid="namespacehmap_1a2e066cdb82809b596299595944dafe43" kind="function"><name>seed_forest_kmeans</name></member>
     <member refid="namespacehmap_1a61ebf75aad8e4c97f6b2b07088a8fe27" kind="function"><name>generate_network_alpha_model</name></member>
     <member refid="namespacehmap_1ae7eff449f05f96d535be5bd9c57dbfb5" kind="function"><name>build_rock_density</name></member>
     <member refid="namespacehmap_1a771c94915dadf72f567d56ba51fa91c2" kind="function"><name>place_rocks_procedural</name></member>
@@ -3543,8 +3574,6 @@
     <member refid="namespacehmap_1a2c98f2116e221df5f6684a7546bb233f" kind="function"><name>helper_thinning</name></member>
     <member refid="namespacehmap_1a38823c416595a4cbc4f1d13914f1185f" kind="function"><name>helper_crater_radial_function</name></member>
     <member refid="namespacehmap_1a5b2d0ee0d1e8c28cf6ff39fc2b54433b" kind="function"><name>helper_crater_profile</name></member>
-    <member refid="namespacehmap_1ac1c18c8a45119cc1d8bfa4daf4d35c06" kind="function"><name>get_scatter_class_color</name></member>
-    <member refid="namespacehmap_1a8edb5b520b9356046a5d991118908d2d" kind="function"><name>render_scatter_field_mat</name></member>
     <member refid="namespacehmap_1aed9491c87a175e07ff614dfa3ad8b4f4" kind="function"><name>helper_pick_lowest</name></member>
     <member refid="namespacehmap_1a0a359831aea68622813f65f4a989a75a" kind="function"><name>count_neighbors_to_fill</name></member>
     <member refid="namespacehmap_1aa7538088dbfe576e77ccbe14e9a6c9d7" kind="function"><name>cmp_queue</name></member>
@@ -3601,6 +3630,8 @@
   <compound refid="namespacehmap_1_1_0d164060070124265014272136034145360337130030311142" kind="namespace"><name>hmap::@164060070124265014272136034145360337130030311142</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d171213212167262312176373336036143362005144313202" kind="namespace"><name>hmap::@171213212167262312176373336036143362005144313202</name>
+  </compound>
+  <compound refid="namespacehmap_1_1_0d200134060350056225221353001015360353055166116046" kind="namespace"><name>hmap::@200134060350056225221353001015360353055166116046</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d204306042136117352234075213163220141366240025314" kind="namespace"><name>hmap::@204306042136117352234075213163220141366240025314</name>
   </compound>
@@ -3661,6 +3692,14 @@
   <compound refid="namespacehmap_1_1detail" kind="namespace"><name>hmap::detail</name>
   </compound>
   <compound refid="namespacehmap_1_1detail_1_1tiled" kind="namespace"><name>hmap::detail::tiled</name>
+  </compound>
+  <compound refid="namespacehmap_1_1flora__internal" kind="namespace"><name>hmap::flora_internal</name>
+    <member refid="namespacehmap_1_1flora__internal_1ab7c73f7b2e634643d16cc5e9ababc23e" kind="function"><name>has_array_input</name></member>
+    <member refid="namespacehmap_1_1flora__internal_1a16ed29d794e6552b3fb148a4471d6e25" kind="function"><name>clamp_tree_radius</name></member>
+    <member refid="namespacehmap_1_1flora__internal_1a3179d6db42415b474c74529d4da07f1e" kind="function"><name>clamp_forest_radii</name></member>
+    <member refid="namespacehmap_1_1flora__internal_1ac1a0ce7fb6922e7a9b5bc09ea3c098f3" kind="function"><name>filter_excluded_trees</name></member>
+    <member refid="namespacehmap_1_1flora__internal_1a343596b1c5826208b032d18eee447055" kind="function"><name>prepare_forest_seeding</name></member>
+    <member refid="namespacehmap_1_1flora__internal_1a8c97430ea885c155f4a404c0ec805c92" kind="function"><name>to_ps_points_2d</name></member>
   </compound>
   <compound refid="namespacehmap_1_1gpu" kind="namespace"><name>hmap::gpu</name>
     <member refid="namespacehmap_1_1gpu_1ab0737b29664736928a86f0755493895f" kind="enum"><name>LocalMetrics</name></member>
@@ -4014,6 +4053,14 @@
     <member refid="namespacehmap_1_1neighborhood_1a6b1a4665bde6beaf3b96d40d027083a7" kind="variable"><name>D8_FLOW</name></member>
     <member refid="namespacehmap_1_1neighborhood_1a185f583368e9047630b2a788d2bcb02c" kind="variable"><name>DINF_8</name></member>
     <member refid="namespacehmap_1_1neighborhood_1a15866a380d109861d405904760c17264" kind="variable"><name>GEOMORPHON_8</name></member>
+  </compound>
+  <compound refid="namespacehmap_1_1rocks__internal" kind="namespace"><name>hmap::rocks_internal</name>
+    <member refid="namespacehmap_1_1rocks__internal_1aa3c342b3559139496c551f162152cb76" kind="function"><name>has_array_input</name></member>
+    <member refid="namespacehmap_1_1rocks__internal_1a77b6647a73d55204288c8b909937f01d" kind="function"><name>mix_seed</name></member>
+    <member refid="namespacehmap_1_1rocks__internal_1af0239f03b027021da0929ad586e68714" kind="function"><name>prepare_rock_seeding</name></member>
+    <member refid="namespacehmap_1_1rocks__internal_1a5e6faffda0a16e950541bb2403c806b5" kind="function"><name>filter_excluded_rocks</name></member>
+    <member refid="namespacehmap_1_1rocks__internal_1a2c84adea874eb08d8265894911a85d47" kind="function"><name>sanitize_radius_bounds</name></member>
+    <member refid="namespacehmap_1_1rocks__internal_1a52cea3533e33518dad4b2d9c38c03592" kind="function"><name>sample_bounded_pareto</name></member>
   </compound>
   <compound refid="namespacehmap_1_1streaming__detail" kind="namespace"><name>hmap::streaming_detail</name>
     <member refid="namespacehmap_1_1streaming__detail_1a1cef5d1b5540b630f7ffe0144c6d2d81" kind="typedef"><name>Sample</name></member>
@@ -5035,6 +5082,8 @@
   </compound>
   <compound refid="biome__lut_8cpp" kind="file"><name>biome_lut.cpp</name>
   </compound>
+  <compound refid="flora__internal_8hpp" kind="file"><name>flora_internal.hpp</name>
+  </compound>
   <compound refid="flora__utils_8cpp" kind="file"><name>flora_utils.cpp</name>
   </compound>
   <compound refid="forest_8cpp" kind="file"><name>forest.cpp</name>
@@ -5056,6 +5105,8 @@
   <compound refid="alpha__model_8cpp" kind="file"><name>alpha_model.cpp</name>
   </compound>
   <compound refid="rock__field_8cpp" kind="file"><name>rock_field.cpp</name>
+  </compound>
+  <compound refid="rock__internal_8hpp" kind="file"><name>rock_internal.hpp</name>
   </compound>
   <compound refid="rock__procedural_8cpp" kind="file"><name>rock_procedural.cpp</name>
   </compound>
@@ -5437,6 +5488,15 @@
     <member refid="test__flora_8cpp_1a70a82d256af61ad9a58771f9b2560a63" kind="function"><name>TEST</name></member>
     <member refid="test__flora_8cpp_1ac656352266d460fdf245be7952f368ec" kind="function"><name>TEST</name></member>
     <member refid="test__flora_8cpp_1a4a1d0f0e0a80f4491699da07da29e54b" kind="function"><name>TEST</name></member>
+    <member refid="test__flora_8cpp_1ae476e1059b51b00e7a5c121629a59893" kind="function"><name>TEST</name></member>
+    <member refid="test__flora_8cpp_1a7bb1e2b5f048d1666bf5afa4cb11fbb1" kind="function"><name>TEST</name></member>
+    <member refid="test__flora_8cpp_1a5a06353ca5803b1fa5899fd51d6336d1" kind="function"><name>TEST</name></member>
+    <member refid="test__flora_8cpp_1a5c4009c353b7f127c48409f1835a5993" kind="function"><name>TEST</name></member>
+    <member refid="test__flora_8cpp_1a8ec8195774041b88561660087b517350" kind="function"><name>TEST</name></member>
+    <member refid="test__flora_8cpp_1a2e6c01d3dbd6d956779015c2f15188ec" kind="function"><name>TEST</name></member>
+    <member refid="test__flora_8cpp_1a28ac200fd12867803d167b8d9820f08a" kind="function"><name>TEST</name></member>
+    <member refid="test__flora_8cpp_1afa24300f27c0c0219e4fbe6d6258fa53" kind="function"><name>TEST</name></member>
+    <member refid="test__flora_8cpp_1a3d4918240967991d0d8c86fb1cdd4bc2" kind="function"><name>TEST</name></member>
   </compound>
   <compound refid="test__flow__fixing_8cpp" kind="file"><name>test_flow_fixing.cpp</name>
     <member refid="test__flow__fixing_8cpp_1aa86d061a27567f4108f6dc475e9698fe" kind="function"><name>TEST</name></member>
@@ -5988,6 +6048,9 @@
     <member refid="test__rocks_8cpp_1a16ef6520a8648b446f1acd22fcbf4a4d" kind="function"><name>TEST</name></member>
     <member refid="test__rocks_8cpp_1aedfa5aad3c5d53ff7b109bcc4d22b9b3" kind="function"><name>TEST</name></member>
     <member refid="test__rocks_8cpp_1ae3012e285f372d797461a86fe9421f80" kind="function"><name>TEST</name></member>
+    <member refid="test__rocks_8cpp_1a853be0ec04acdd4d6082e716562a71e2" kind="function"><name>TEST</name></member>
+    <member refid="test__rocks_8cpp_1adf99437101ddc587f794154a3e4f45e7" kind="function"><name>TEST</name></member>
+    <member refid="test__rocks_8cpp_1a6c7a1f4612beae19d95232f09a661d6c" kind="function"><name>TEST</name></member>
   </compound>
   <compound refid="test__saturate_8cpp" kind="file"><name>test_saturate.cpp</name>
     <member refid="test__saturate_8cpp_1a20a613f35fe7628a3b711e40709abeed" kind="function"><name>TEST</name></member>
@@ -6035,6 +6098,17 @@
     <member refid="test__scatter_8cpp_1abd8e9b3abbd22026be212923de320608" kind="function"><name>TEST</name></member>
     <member refid="test__scatter_8cpp_1a09222bcee0640971f83cf90d74ed9299" kind="function"><name>TEST</name></member>
     <member refid="test__scatter_8cpp_1a0f2699b4eaa739cd2da43e68e2d04328" kind="function"><name>TEST</name></member>
+    <member refid="test__scatter_8cpp_1a8434c5b06397beb28bee7f5e6c2e1b82" kind="function"><name>TEST</name></member>
+    <member refid="test__scatter_8cpp_1ab25d65c1748f902ef3bc400d6a10081d" kind="function"><name>TEST</name></member>
+    <member refid="test__scatter_8cpp_1a08510c109570e8c90d5c9f4a4dcd8f58" kind="function"><name>TEST</name></member>
+    <member refid="test__scatter_8cpp_1a4617834f8dae5187366e60ee605c6c2e" kind="function"><name>TEST</name></member>
+    <member refid="test__scatter_8cpp_1a28bf122f3f3c5515274a764e66edb734" kind="function"><name>TEST</name></member>
+    <member refid="test__scatter_8cpp_1ae7aa6372468d13fc84e725855778b1a9" kind="function"><name>TEST</name></member>
+    <member refid="test__scatter_8cpp_1aec5af5c954d9dcdbfe239d799b2da0c3" kind="function"><name>TEST</name></member>
+    <member refid="test__scatter_8cpp_1a7d43db85660afc48aae4099cf38f0117" kind="function"><name>TEST</name></member>
+    <member refid="test__scatter_8cpp_1ada87b39a76c44b0bd25ff8c3625305e2" kind="function"><name>TEST</name></member>
+    <member refid="test__scatter_8cpp_1aa90869f0492d8f57b07eb91de17cc740" kind="function"><name>TEST</name></member>
+    <member refid="test__scatter_8cpp_1abfd76aee233aa89bfbead5e3dfa923ff" kind="function"><name>TEST</name></member>
   </compound>
   <compound refid="test__select__angle_8cpp" kind="file"><name>test_select_angle.cpp</name>
     <member refid="test__select__angle_8cpp_1af96e654c57308ae5ce21c393eea75e28" kind="function"><name>TEST</name></member>

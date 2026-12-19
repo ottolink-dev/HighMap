@@ -115,14 +115,17 @@ $(function(){initNavTree('md_docs_2content_2dev_2scatter__field.html','',''); })
 <div class="line">    class ScatterField {</div>
 <div class="line">        #std::vector~ScatterItem~ items</div>
 <div class="line">        +size() size_t</div>
-<div class="line">        +get_items() vector~ScatterItem~</div>
 <div class="line">        +filter_by_class(class_id) ScatterField</div>
+<div class="line">        +get_bbox() BBox2D</div>
 <div class="line">        +get_class_ids() vector~uint32_t~</div>
-<div class="line">        +prune_collisions(min_distance_factor)</div>
-<div class="line">        +densify(target_count, seed)</div>
+<div class="line">        +prune_collisions()</div>
+<div class="line">        +prune_collisions(other)</div>
+<div class="line">        +resolve_collisions(...)</div>
+<div class="line">        +densify(default_radius)</div>
 <div class="line">        +to_density_map(shape, ..., region, comm) Array</div>
-<div class="line">        +set_elevation_from_terrain(terrain)</div>
+<div class="line">        +set_elevation_from_terrain(elevation, uv_rect)</div>
 <div class="line">        +to_heightmap(shape, shape_type, ...) Array</div>
+<div class="line">        +to_string() string</div>
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    class Tree {</div>
@@ -140,8 +143,8 @@ $(function(){initNavTree('md_docs_2content_2dev_2scatter__field.html','',''); })
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    class Forest {</div>
-<div class="line">        +get_trees() vector~Tree~</div>
-<div class="line">        +filter_by_species(species_id) Forest</div>
+<div class="line">        +prune_unviable(species, prune_collisions)</div>
+<div class="line">        +to_string() string</div>
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    class Rock {</div>
@@ -158,8 +161,10 @@ $(function(){initNavTree('md_docs_2content_2dev_2scatter__field.html','',''); })
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    class RockField {</div>
-<div class="line">        +get_rocks() vector~Rock~</div>
-<div class="line">        +filter_by_material(class_id) RockField</div>
+<div class="line">        +apply_power_law_distribution(...)</div>
+<div class="line">        +apply_slope_sorting(...)</div>
+<div class="line">        +simulate_physics(...)</div>
+<div class="line">        +to_string() string</div>
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    ScatterItem &lt;|-- Tree : alias</div>
@@ -201,14 +206,14 @@ Descriptor Separation</h2>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
 Flora Subsystem (<span class="tt">Forest</span>)</h2>
 <p><span class="tt">Forest</span> models vegetation and tree distributions.</p><ul>
-<li><b>Seeding</b>: <span class="tt">seed_forest_density</span> and <span class="tt">seed_forest_species</span> populate <span class="tt">Forest</span> instances using environmental suitability rasters (slope, elevation, moisture) and species weights.</li>
-<li><b>Simulation</b>: Biological competition is simulated via <span class="tt">grow_forest_competition</span> and <span class="tt">simulate_forest_cycle</span>, which iterate through the <span class="tt">Tree</span> instances and adjust radii or eliminate suppressed individuals based on canopy overlap.</li>
+<li><b>Seeding</b>: <span class="tt">build_tree_density</span>, <span class="tt">seed_forest_clusters</span>, and <span class="tt">seed_forest_kmeans</span> populate <span class="tt">Forest</span> instances using environmental suitability rasters (slope, elevation, aspect, moisture), exclusion masks, and species definitions.</li>
+<li><b>Simulation</b>: Biological competition is simulated via <span class="tt">grow_forest_competition_nn</span>, <span class="tt">grow_forest_competition_voronoi</span>, <span class="tt">grow_forest_iterative</span>, <span class="tt">grow_forest_soft_core</span>, and <span class="tt">Forest::prune_unviable</span>, which adjust tree radii or eliminate suppressed individuals based on neighbor proximity, Voronoi territory, canopy overlap, or soft-core repulsion.</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
 Rocks Subsystem (<span class="tt">RockField</span>)</h2>
 <p><span class="tt">RockField</span> models talus slopes, scree fields, and boulder deposits.</p><ul>
-<li><b>Seeding</b>: <span class="tt">seed_rocks_talus</span> and <span class="tt">seed_rocks_distribution</span> generate rocks following Pareto power-law distributions, where small rocks outnumber large boulders according to <span class="tt">power_law_alpha</span>.</li>
-<li><b>Simulation</b>: Geomorphological sorting via <span class="tt">simulate_rock_sorting</span> sorts items downslope according to gravitational energy and substrate friction, adjusting spatial distribution based on terrain gradient.</li>
+<li><b>Seeding</b>: <span class="tt">seed_rock_field</span> and <span class="tt">place_rocks_procedural</span> generate rocks following bounded Pareto size distributions ($P(R \ge r) \propto r^{-\alpha}$) configured by <span class="tt">power_law_alpha</span>, <span class="tt">radius_min</span>, and <span class="tt">radius_max</span>.</li>
+<li><b>Sorting &amp; Simulation</b>: <span class="tt">apply_slope_sorting</span> correlates rock sizes with local slope gradient, while <span class="tt">simulate_rock_trajectories</span> and <span class="tt">simulate_rock_emission</span> simulate downhill rolling and bouncing on GPU.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
 4. Converting to Raster Fields</h1>

@@ -1,0 +1,63 @@
+\doxysection{hmap\+::rocks\+\_\+internal Namespace Reference}
+\hypertarget{namespacehmap_1_1rocks__internal}{}\label{namespacehmap_1_1rocks__internal}\index{hmap::rocks\_internal@{hmap::rocks\_internal}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext}{Rock\+Seeding\+Context}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{namespacehmap_1_1rocks__internal_aa3c342b3559139496c551f162152cb76}{has\+\_\+array\+\_\+input}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array)
+\item 
+uint32\+\_\+t \mbox{\hyperlink{namespacehmap_1_1rocks__internal_a77b6647a73d55204288c8b909937f01d}{mix\+\_\+seed}} (uint32\+\_\+t seed, uint32\+\_\+t salt)
+\item 
+\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext}{Rock\+Seeding\+Context}} \mbox{\hyperlink{namespacehmap_1_1rocks__internal_af0239f03b027021da0929ad586e68714}{prepare\+\_\+rock\+\_\+seeding}} (size\+\_\+t rock\+\_\+count, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&density, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&exclusion, const \mbox{\hyperlink{structhmap_1_1RockSeedingOptions}{Rock\+Seeding\+Options}} \&options, const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region, \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&comm)
+\item 
+void \mbox{\hyperlink{namespacehmap_1_1rocks__internal_a5e6faffda0a16e950541bb2403c806b5}{filter\+\_\+excluded\+\_\+rocks}} (\mbox{\hyperlink{classhmap_1_1ScatterField}{Scatter\+Field}} \&field, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&exclusion, float exclusion\+\_\+threshold, const \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}} \&local\+\_\+bbox)
+\item 
+bool \mbox{\hyperlink{namespacehmap_1_1rocks__internal_a2c84adea874eb08d8265894911a85d47}{sanitize\+\_\+radius\+\_\+bounds}} (float \mbox{\hyperlink{namespacehmap_ad1eb8e81ef31a0e0bc7a5bd093c3aefc}{r\+\_\+min}}, float \mbox{\hyperlink{namespacehmap_aa8f3fda9e1dd32c7b8011c7f2b9cbc55}{r\+\_\+max}}, float \&out\+\_\+min, float \&out\+\_\+max)
+\item 
+float \mbox{\hyperlink{namespacehmap_1_1rocks__internal_a52cea3533e33518dad4b2d9c38c03592}{sample\+\_\+bounded\+\_\+pareto}} (float r0, float r1, float alpha, float u)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{namespacehmap_1_1rocks__internal_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacehmap_1_1rocks__internal_aa3c342b3559139496c551f162152cb76}\index{hmap::rocks\_internal@{hmap::rocks\_internal}!has\_array\_input@{has\_array\_input}}
+\index{has\_array\_input@{has\_array\_input}!hmap::rocks\_internal@{hmap::rocks\_internal}}
+\doxysubsubsection{\texorpdfstring{has\_array\_input()}{has\_array\_input()}}
+{\footnotesize\ttfamily \label{namespacehmap_1_1rocks__internal_aa3c342b3559139496c551f162152cb76} 
+bool hmap\+::rocks\+\_\+internal\+::has\+\_\+array\+\_\+input (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespacehmap_1_1rocks__internal_a77b6647a73d55204288c8b909937f01d}\index{hmap::rocks\_internal@{hmap::rocks\_internal}!mix\_seed@{mix\_seed}}
+\index{mix\_seed@{mix\_seed}!hmap::rocks\_internal@{hmap::rocks\_internal}}
+\doxysubsubsection{\texorpdfstring{mix\_seed()}{mix\_seed()}}
+{\footnotesize\ttfamily \label{namespacehmap_1_1rocks__internal_a77b6647a73d55204288c8b909937f01d} 
+uint32\+\_\+t hmap\+::rocks\+\_\+internal\+::mix\+\_\+seed (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{seed}{, }\item[{uint32\+\_\+t}]{salt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespacehmap_1_1rocks__internal_af0239f03b027021da0929ad586e68714}\index{hmap::rocks\_internal@{hmap::rocks\_internal}!prepare\_rock\_seeding@{prepare\_rock\_seeding}}
+\index{prepare\_rock\_seeding@{prepare\_rock\_seeding}!hmap::rocks\_internal@{hmap::rocks\_internal}}
+\doxysubsubsection{\texorpdfstring{prepare\_rock\_seeding()}{prepare\_rock\_seeding()}}
+{\footnotesize\ttfamily \label{namespacehmap_1_1rocks__internal_af0239f03b027021da0929ad586e68714} 
+\mbox{\hyperlink{structhmap_1_1rocks__internal_1_1RockSeedingContext}{Rock\+Seeding\+Context}} hmap\+::rocks\+\_\+internal\+::prepare\+\_\+rock\+\_\+seeding (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{rock\+\_\+count}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{density}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{exclusion}{, }\item[{const \mbox{\hyperlink{structhmap_1_1RockSeedingOptions}{Rock\+Seeding\+Options}} \&}]{options}{, }\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{, }\item[{\mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}} \&}]{comm}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespacehmap_1_1rocks__internal_a5e6faffda0a16e950541bb2403c806b5}\index{hmap::rocks\_internal@{hmap::rocks\_internal}!filter\_excluded\_rocks@{filter\_excluded\_rocks}}
+\index{filter\_excluded\_rocks@{filter\_excluded\_rocks}!hmap::rocks\_internal@{hmap::rocks\_internal}}
+\doxysubsubsection{\texorpdfstring{filter\_excluded\_rocks()}{filter\_excluded\_rocks()}}
+{\footnotesize\ttfamily \label{namespacehmap_1_1rocks__internal_a5e6faffda0a16e950541bb2403c806b5} 
+void hmap\+::rocks\+\_\+internal\+::filter\+\_\+excluded\+\_\+rocks (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1ScatterField}{Scatter\+Field}} \&}]{field}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{exclusion}{, }\item[{float}]{exclusion\+\_\+threshold}{, }\item[{const \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}} \&}]{local\+\_\+bbox}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespacehmap_1_1rocks__internal_a2c84adea874eb08d8265894911a85d47}\index{hmap::rocks\_internal@{hmap::rocks\_internal}!sanitize\_radius\_bounds@{sanitize\_radius\_bounds}}
+\index{sanitize\_radius\_bounds@{sanitize\_radius\_bounds}!hmap::rocks\_internal@{hmap::rocks\_internal}}
+\doxysubsubsection{\texorpdfstring{sanitize\_radius\_bounds()}{sanitize\_radius\_bounds()}}
+{\footnotesize\ttfamily \label{namespacehmap_1_1rocks__internal_a2c84adea874eb08d8265894911a85d47} 
+bool hmap\+::rocks\+\_\+internal\+::sanitize\+\_\+radius\+\_\+bounds (\begin{DoxyParamCaption}\item[{float}]{r\+\_\+min}{, }\item[{float}]{r\+\_\+max}{, }\item[{float \&}]{out\+\_\+min}{, }\item[{float \&}]{out\+\_\+max}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespacehmap_1_1rocks__internal_a52cea3533e33518dad4b2d9c38c03592}\index{hmap::rocks\_internal@{hmap::rocks\_internal}!sample\_bounded\_pareto@{sample\_bounded\_pareto}}
+\index{sample\_bounded\_pareto@{sample\_bounded\_pareto}!hmap::rocks\_internal@{hmap::rocks\_internal}}
+\doxysubsubsection{\texorpdfstring{sample\_bounded\_pareto()}{sample\_bounded\_pareto()}}
+{\footnotesize\ttfamily \label{namespacehmap_1_1rocks__internal_a52cea3533e33518dad4b2d9c38c03592} 
+float hmap\+::rocks\+\_\+internal\+::sample\+\_\+bounded\+\_\+pareto (\begin{DoxyParamCaption}\item[{float}]{r0}{, }\item[{float}]{r1}{, }\item[{float}]{alpha}{, }\item[{float}]{u}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
