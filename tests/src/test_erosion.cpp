@@ -751,6 +751,54 @@ TEST(AeolianErosionGPU, BasicExecutionAndConservation)
     }
 }
 
+TEST(AeolianErosionGPU, AbrasionDepthIsBounded)
+{
+  hmap::gpu::init_opencl();
+
+  glm::ivec2 shape = {64, 64};
+  Array      bed0(shape, 0.5f);
+  Array      z = bed0 + Array(shape, 0.005f);
+  Array      sed(shape);
+  Array      bed(shape);
+
+  const float max_abrasion_depth = 0.02f;
+
+  aeolian_erosion(z,
+                  80,
+                  42u,
+                  {4.f, 0.f},
+                  &bed0,
+                  nullptr,
+                  nullptr,
+                  &sed,
+                  &bed,
+                  /* cell_size */ 1.f / shape.x,
+                  /* matter_to_move */ 0.001f,
+                  shape.x * shape.y,
+                  33.f,
+                  5.f,
+                  15.f,
+                  10.f,
+                  /* abrasion_rate */ 0.05f,
+                  /* repose_rate */ 0.35f,
+                  /* sync_interval */ 0,
+                  UvTile::dummy(),
+                  SingleArrayComm::instance(),
+                  /* shadow_map_interval */ 1,
+                  /* repose_interval */ 2,
+                  max_abrasion_depth);
+
+  for (int j = 0; j < z.shape.y; j++)
+    for (int i = 0; i < z.shape.x; i++)
+    {
+      EXPECT_FALSE(std::isnan(z(i, j)));
+      EXPECT_FALSE(std::isinf(z(i, j)));
+      EXPECT_GE(sed(i, j), 0.f);
+      EXPECT_GE(bed(i, j), bed0(i, j) - max_abrasion_depth - 1e-6f);
+      EXPECT_LE(bed(i, j), bed0(i, j) + 1e-6f);
+    }
+}
+
 TEST(AeolianErosionGPU, TiledDistributedExecution)
 {
   hmap::gpu::init_opencl();

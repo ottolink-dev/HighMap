@@ -13,6 +13,53 @@ R""(
 
 // --- Helpers
 
+inline bool atomic_take_if_available(volatile global float *addr,
+                                     const float            amount)
+{
+  union
+  {
+    unsigned int u;
+    float        f;
+  } prev, next;
+
+  do
+  {
+    prev.f = *addr;
+    if (prev.f < amount) return false;
+    next.f = prev.f - amount;
+  } while (atomic_cmpxchg((volatile global unsigned int *)addr,
+                          prev.u,
+                          next.u) != prev.u);
+
+  return true;
+}
+
+inline float atomic_sub_clamped_floor(volatile global float *addr,
+                                      const float            amount,
+                                      const float            floor_val)
+{
+  union
+  {
+    unsigned int u;
+    float        f;
+  } prev, next;
+
+  float taken = 0.f;
+
+  do
+  {
+    prev.f = *addr;
+    float target = max(floor_val, prev.f - amount);
+    taken = prev.f - target;
+    if (taken <= 0.f) return 0.f;
+    next.f = target;
+  } while (atomic_cmpxchg((volatile global unsigned int *)addr,
+                          prev.u,
+                          next.u) != prev.u);
+
+  return taken;
+}
+
 inline float helper_aeolian_height(global const float *bedrock,
                                    global const float *sediment,
                                    int                 i,
@@ -171,6 +218,7 @@ void kernel aeolian_shadow_map(global const float *bedrock,
 // --- Main saltation & abrasion kernel
 
 void kernel aeolian_transport(global float       *bedrock,
+                              global const float *bedrock_init,
                               global float       *sediment,
                               global const float *vegetation,
                               global const float *abrasion_mask,
@@ -181,12 +229,14 @@ void kernel aeolian_transport(global float       *bedrock,
                               const uint          step,
                               const float         wind_x,
                               const float         wind_y,
+                              const float         wind_speed_ref,
                               const float         matter_to_move,
                               const float         cell_size,
                               const float         tan_shadow_min,
                               const float         tan_shadow_max,
                               const float         max_shadow_dist,
                               const float         abrasion_rate,
+                              const float         max_abrasion_depth,
                               const int           has_vegetation,
                               const int           has_abrasion_mask,
                               const int           use_shadow_map,
@@ -302,24 +352,7 @@ R""(
 
     int dest_idx = linear_index(dest_i, dest_j, nx);
 
-    // Bedrock abrasion: happens when saltating sand impacts exposed bedrock
-    if (abrasion_rate > 0.f && sediment[dest_idx] < 0.5f * matter_to_move)
-    {
-      if (rand(&rng) < 0.25f)
-      {
-        float rock_susceptibility = 1.f;
-        if (has_abrasion_mask != 0)
-          rock_susceptibility = abrasion_mask[dest_idx];
-
-        float veg_prot = (has_vegetation != 0) ? vegetation[dest_idx] : 0.f;
-        float abr = abrasion_rate * rock_susceptibility * (1.f - veg_prot) *
-                    length(eff_wind);
-        if (abr > 0.f) bedrock[dest_idx] -= abr;
-      }
-    }
-
-    // Deposition probability test
-    float p = rand(&rng);
+    // Shadow check at destination (used by both abrasion and deposition)
     float dest_shadow = 0.f;
 
     if (use_shadow_map != 0)
@@ -341,6 +374,38 @@ R""(
                                                 tan_shadow_max,
                                                 max_shadow_dist);
 
+    // Bedrock abrasion: happens when saltating sand impacts exposed bedrock
+    if (abrasion_rate > 0.f && max_abrasion_depth > 0.f &&
+        sediment[dest_idx] < 0.5f * matter_to_move)
+    {
+      if (rand(&rng) < 0.25f)
+      {
+        float b0 = bedrock_init[dest_idx];
+        float floor_val = b0 - max_abrasion_depth;
+        float eroded = max(0.f, b0 - bedrock[dest_idx]);
+        float remaining = max_abrasion_depth - eroded;
+
+        if (remaining > 0.f)
+        {
+          float rock_susceptibility = 1.f;
+          if (has_abrasion_mask != 0)
+            rock_susceptibility = abrasion_mask[dest_idx];
+
+          float veg_prot = (has_vegetation != 0) ? vegetation[dest_idx] : 0.f;
+          float depth_factor = remaining / max_abrasion_depth;
+          float abr = abrasion_rate * rock_susceptibility * (1.f - veg_prot) *
+                      (1.f - dest_shadow) * depth_factor * wind_speed_ref *
+                      wind_speedup;
+
+          if (abr > 0.f)
+            atomic_sub_clamped_floor(&bedrock[dest_idx], abr, floor_val);
+        }
+      }
+    }
+
+    // Deposition probability test
+    float p = rand(&rng);
+
     float veg_dest = (has_vegetation != 0) ? vegetation[dest_idx] : 0.f;
     float dep_threshold = (sediment[dest_idx] > 0.f) ? (0.6f + 0.4f * veg_dest)
                                                      : (0.4f + 0.6f * veg_dest);
@@ -357,8 +422,8 @@ R""(
 
   if (dest_idx != start_idx)
   {
-    sediment[start_idx] -= matter_to_move;
-    sediment[dest_idx] += matter_to_move;
+    if (atomic_take_if_available(&sediment[start_idx], matter_to_move))
+      atomic_add_float(&sediment[dest_idx], matter_to_move);
   }
 }
 
@@ -383,12 +448,6 @@ void kernel aeolian_stabilize_sediment(global const float *bedrock,
   float b_c = bedrock[idx];
   float h_c = b_c + s_c;
 
-  if (s_c <= 0.f)
-  {
-    sed_out[idx] = s_c;
-    return;
-  }
-
   // D8 neighbor offsets and physical distances
   int   di[8] = {-1, 1, 0, 0, -1, 1, -1, 1};
   int   dj[8] = {0, 0, -1, 1, -1, -1, 1, 1};
@@ -402,37 +461,41 @@ void kernel aeolian_stabilize_sediment(global const float *bedrock,
                    1.41421356f * cell_size};
 
   // 1. Calculate outflow to neighbors that exceed angle of repose
-  float excess[8];
-  float excess_sum = 0.f;
-  float excess_max = 0.f;
-
-  for (int k = 0; k < 8; ++k)
-  {
-    int ni = (i + di[k] % nx + nx) % nx;
-    int nj = (j + dj[k] % ny + ny) % ny;
-
-    int   n_idx = linear_index(ni, nj, nx);
-    float h_n = bedrock[n_idx] + sed_in[n_idx];
-    float dh = h_c - h_n;
-    float slope = dh / dist[k];
-
-    if (slope > tan_repose)
-    {
-      float e = (slope - tan_repose) * dist[k];
-      excess[k] = e;
-      excess_sum += e;
-      excess_max = max(excess_max, e);
-    }
-    else
-    {
-      excess[k] = 0.f;
-    }
-  }
-
   float outflow = 0.f;
-  if (excess_sum > 0.f)
+
+  if (s_c > 0.f)
   {
-    outflow = min(s_c, rate * 0.5f * excess_max);
+    float excess[8];
+    float excess_sum = 0.f;
+    float excess_max = 0.f;
+
+    for (int k = 0; k < 8; ++k)
+    {
+      int ni = (i + di[k] % nx + nx) % nx;
+      int nj = (j + dj[k] % ny + ny) % ny;
+
+      int   n_idx = linear_index(ni, nj, nx);
+      float h_n = bedrock[n_idx] + sed_in[n_idx];
+      float dh = h_c - h_n;
+      float slope = dh / dist[k];
+
+      if (slope > tan_repose)
+      {
+        float e = (slope - tan_repose) * dist[k];
+        excess[k] = e;
+        excess_sum += e;
+        excess_max = max(excess_max, e);
+      }
+      else
+      {
+        excess[k] = 0.f;
+      }
+    }
+
+    if (excess_sum > 0.f)
+    {
+      outflow = min(s_c, rate * 0.5f * excess_max);
+    }
   }
 
   // 2. Calculate inflow from neighbors
@@ -484,6 +547,6 @@ void kernel aeolian_stabilize_sediment(global const float *bedrock,
     }
   }
 
-  sed_out[idx] = max(0.f, s_c - outflow + inflow);
+  sed_out[idx] = max(0.f, s_c) - outflow + inflow;
 }
 )""

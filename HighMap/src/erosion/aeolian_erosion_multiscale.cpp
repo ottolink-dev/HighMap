@@ -37,7 +37,8 @@ void aeolian_erosion_multiscale(Array        &z,
                                 float         coarse_fraction,
                                 int           min_level_size,
                                 int           shadow_map_interval,
-                                int           repose_interval)
+                                int           repose_interval,
+                                float         max_abrasion_depth)
 {
   if (!validate_non_empty(z)) return;
   if (p_bedrock && !validate_same_shape(z, *p_bedrock)) return;
@@ -52,6 +53,8 @@ void aeolian_erosion_multiscale(Array        &z,
 
   Array bed(shape, 0.f);
   if (p_bedrock) bed = *p_bedrock;
+
+  Array bed_init = bed;
 
   Array sed = z - bed;
   clamp_min(sed, 0.f);
@@ -127,11 +130,16 @@ void aeolian_erosion_multiscale(Array        &z,
                       UvTile::dummy(),
                       SingleArrayComm::instance(),
                       shadow_map_interval,
-                      repose_interval);
+                      repose_interval,
+                      max_abrasion_depth);
 
       laplace(sed, /* sigma */ 0.125f, /* iterations */ 1);
       if (abrasion_rate > 0.f)
+      {
         laplace(bed, /* sigma */ 0.125f, /* iterations */ 1);
+        if (max_abrasion_depth > 0.f)
+          bed = maximum(bed, bed_init - max_abrasion_depth);
+      }
 
       continue;
     }
@@ -178,7 +186,8 @@ void aeolian_erosion_multiscale(Array        &z,
                     UvTile::dummy(),
                     SingleArrayComm::instance(),
                     shadow_map_interval,
-                    repose_interval);
+                    repose_interval,
+                    max_abrasion_depth);
 
     laplace(sed_l, /* sigma */ 0.125f, /* iterations */ 1);
     if (abrasion_rate > 0.f)
@@ -194,6 +203,8 @@ void aeolian_erosion_multiscale(Array        &z,
     {
       Array d_bed = (bed_l - bed_l0).resample_to_shape(shape);
       bed += d_bed;
+      if (max_abrasion_depth > 0.f)
+        bed = maximum(bed, bed_init - max_abrasion_depth);
     }
   }
 

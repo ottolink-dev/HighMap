@@ -77,6 +77,9 @@ class ICommunicator;
  *                            keeps the exact per-walker ray-marching.
  * @param repose_interval     Number of simulation steps between angle-of-repose
  *                            stabilization passes.
+ * @param max_abrasion_depth  Maximum total bedrock depth that can be abraded
+ *                            below the initial bedrock elevation (in height
+ *                            units). 0 disables bedrock abrasion.
  *
  * **Example**
  * @include ex_aeolian_erosion.cpp
@@ -106,7 +109,8 @@ void aeolian_erosion(Array         &z,
                      const UvTile  &region = UvTile::dummy(),
                      ICommunicator &comm = SingleArrayComm::instance(),
                      int            shadow_map_interval = 1,
-                     int            repose_interval = 2);
+                     int            repose_interval = 2,
+                     float          max_abrasion_depth = 0.02f);
 
 /**
  * @brief Multiscale (coarse-to-fine) variant of hmap::aeolian_erosion.
@@ -146,6 +150,7 @@ void aeolian_erosion(Array         &z,
  *                            that would be smaller are dropped).
  * @param shadow_map_interval See hmap::aeolian_erosion (0 = exact shadows).
  * @param repose_interval     See hmap::aeolian_erosion.
+ * @param max_abrasion_depth  See hmap::aeolian_erosion.
  */
 void aeolian_erosion_multiscale(Array        &z,
                                 int           steps = 300,
@@ -168,6 +173,7 @@ void aeolian_erosion_multiscale(Array        &z,
                                 float         coarse_fraction = 0.7f,
                                 int           min_level_size = 64,
                                 int           shadow_map_interval = 1,
-                                int           repose_interval = 2);
+                                int           repose_interval = 2,
+                                float         max_abrasion_depth = 0.02f);
 
 } // namespace hmap
