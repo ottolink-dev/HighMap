@@ -4,11 +4,13 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <random>
 #include <utility>
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/core/communicator_interface.hpp"
 #include "highmap/filters.hpp"
 #include "highmap/gradient.hpp"
 #include "highmap/internal/validation.hpp"
@@ -18,17 +20,17 @@
 #include "highmap/scatter/scatter_field.hpp"
 #include "highmap/scatter/scatter_seeding.hpp"
 #include "highmap/selector.hpp"
-#include "highmap/virtual_array/virtual_array.hpp"
+#include "highmap/spatial/uv_rect.hpp"
 #include "highmap/world/rocks/rock_field.hpp"
 #include "highmap/world/rocks/rock_procedural.hpp"
 #include "highmap/world/rocks/rock_seeding.hpp"
 
+#include "rock_internal.hpp"
+
 namespace hmap
 {
 
-// ============================================================================
-//  Procedural Rock Placement Functions (Alphabetically Sorted)
-// ============================================================================
+// --- Procedural rock placement functions
 
 Array build_rock_density(const Array  &heightmap,
                          float         max_slope,
@@ -46,9 +48,10 @@ Array build_rock_density(const Array  &heightmap,
 {
   if (!validate_non_empty(heightmap)) return Array();
 
-  // --- Bulkify Filter (to eliminate micro-depressions & guide flow)
+  // --- Bulkify filter to eliminate micro-depressions and guide flow
 
   Array z_work;
+
   if (bulkify_amp > 0.f)
   {
     z_work = bulkify(heightmap,
@@ -57,41 +60,44 @@ Array build_rock_density(const Array  &heightmap,
                      nullptr,
                      nullptr,
                      {0.5f, 0.5f},
-                     UvRect::from_vec4(bbox.to_vec4()));
+                     UvRect::from_bbox2d(bbox));
   }
   else
   {
     z_work = heightmap;
   }
 
-  // --- Elevation Criterion (prefer valleys & low elevation)
+  // --- Elevation criterion (prefer valleys and low elevation)
 
   Array cz;
+
   if (weight_elev > 0.f)
   {
     cz = -z_work;
     remap(cz);
   }
 
-  // --- Slope Criterion (penalize steep slopes)
+  // --- Slope criterion (penalize steep slopes)
 
   Array cg;
+
   if (weight_slope > 0.f)
   {
     Array slope = gradient_norm(z_work);
     cg = 1.0f - threshold_smooth(slope, 0.f, max_slope);
   }
 
-  // --- River Bed / Drainage Criterion
+  // --- River bed / drainage criterion
 
   Array cr;
+
   if (weight_rivers > 0.f)
   {
     cr = select_rivers(z_work, river_talus_ref, river_clipping_ratio);
     remap(cr);
   }
 
-  // --- Combine Density Layers
+  // --- Combine density layers
 
   std::vector<const Array *> layers;
   std::vector<float>         weights;
@@ -114,19 +120,21 @@ Array build_rock_density(const Array  &heightmap,
     weights.push_back(weight_rivers);
   }
 
-  bool has_secondary = !secondary_density.vector.empty() ||
-                       secondary_density.shape.x > 0;
-  if (has_secondary && weight_secondary > 0.f)
+  if (rocks_internal::has_array_input(secondary_density) &&
+      weight_secondary > 0.f)
   {
     if (!validate_non_empty(secondary_density) ||
         !validate_same_shape(heightmap, secondary_density))
+    {
       return Array();
+    }
 
     layers.push_back(&secondary_density);
     weights.push_back(weight_secondary);
   }
 
   Array density;
+
   if (layers.empty())
   {
     density = Array(heightmap.shape, 1.0f);
@@ -136,15 +144,15 @@ Array build_rock_density(const Array  &heightmap,
     density = build_density_log(layers, weights);
   }
 
-  // --- Exclusion Mask
+  // --- Exclusion mask
 
-  bool has_exclusion = !exclusion_mask.vector.empty() ||
-                       exclusion_mask.shape.x > 0;
-  if (has_exclusion)
+  if (rocks_internal::has_array_input(exclusion_mask))
   {
     if (!validate_non_empty(exclusion_mask) ||
         !validate_same_shape(heightmap, exclusion_mask))
+    {
       return Array();
+    }
 
     for (size_t i = 0; i < density.vector.size(); ++i)
     {
@@ -174,25 +182,17 @@ RockField place_rocks_procedural(size_t       rock_count,
 {
   if (rock_count == 0 || !validate_non_empty(elevation)) return RockField();
 
-  float width = options.bbox.max.x - options.bbox.min.x;
-  float height = options.bbox.max.y - options.bbox.min.y;
-  if (width <= 1e-7f || height <= 1e-7f) return RockField();
-
-  BBox2D local_bbox(options.bbox.min.x + region.uv_rect.u_min * width,
-                    options.bbox.min.x + region.uv_rect.u_max * width,
-                    options.bbox.min.y + region.uv_rect.v_min * height,
-                    options.bbox.min.y + region.uv_rect.v_max * height);
-
-  // --- Density map: use user density if supplied, otherwise flat density equal
-  // to 1
-
+  // use user density if supplied, otherwise flat density equal to 1
   Array target_density;
-  bool  has_density = !density.vector.empty() || density.shape.x > 0;
-  if (has_density)
+
+  if (rocks_internal::has_array_input(density))
   {
     if (!validate_non_empty(density) ||
         !validate_same_shape(elevation, density))
+    {
       return RockField();
+    }
+
     target_density = density;
   }
   else
@@ -200,79 +200,76 @@ RockField place_rocks_procedural(size_t       rock_count,
     target_density = Array(elevation.shape, 1.0f);
   }
 
-  // --- Modulate density by exclusion map for collective quota calculation
-
-  Array effective_density = target_density;
-  bool  has_exclusion = !exclusion.vector.empty() || exclusion.shape.x > 0;
-  if (has_exclusion)
+  if (rocks_internal::has_array_input(exclusion) &&
+      (!validate_non_empty(exclusion) ||
+       !validate_same_shape(elevation, exclusion)))
   {
-    if (!validate_non_empty(exclusion) ||
-        !validate_same_shape(elevation, exclusion))
-      return RockField();
-
-    for (int j = 0; j < effective_density.shape.y; ++j)
-      for (int i = 0; i < effective_density.shape.x; ++i)
-      {
-        if (exclusion(i, j) > options.exclusion_threshold)
-          effective_density(i, j) = 0.0f;
-      }
+    return RockField();
   }
 
-  // --- Collective density reduction & local rock quota
+  const auto ctx = rocks_internal::prepare_rock_seeding(rock_count,
+                                                        target_density,
+                                                        exclusion,
+                                                        options,
+                                                        region,
+                                                        comm);
+  if (!ctx.valid) return RockField();
 
-  float local_sum = effective_density.sum();
-  float total_sum = comm.all_reduce(local_sum, ReduceOp::Sum);
-  if (total_sum <= 1e-7f) return RockField();
+  // --- Normalized elevation and optional slope
 
-  size_t local_rock_count = rock_count;
-  if (comm.size() > 1)
+  const Array z_norm = threshold_smooth(elevation, min_elev, max_elev);
+  const float clamped_slope_weight = std::clamp(size_slope_weight, 0.f, 1.f);
+  Array       slope;
+
+  if (clamped_slope_weight > 0.f)
   {
-    local_rock_count = static_cast<size_t>(
-        std::round(static_cast<float>(rock_count) * (local_sum / total_sum)));
+    slope = threshold_smooth(gradient_norm(elevation), 0.f, max_slope);
   }
-  if (local_rock_count == 0) return RockField();
-
-  uint32_t local_seed = (comm.size() > 1)
-                            ? options.seed + static_cast<uint32_t>(comm.rank())
-                            : options.seed;
-
-  // --- Normalized elevation and slope
-
-  Array z_norm = threshold_smooth(elevation, min_elev, max_elev);
-
-  Array slope = gradient_norm(elevation);
-  slope = threshold_smooth(slope, 0.f, max_slope);
 
   // --- Sample positions
 
   ScatterSeedingOptions scatter_opts;
-  scatter_opts.bbox = local_bbox;
-  scatter_opts.seed = local_seed;
+  scatter_opts.bbox = ctx.local_bbox;
+  scatter_opts.seed = ctx.local_seed;
   scatter_opts.exclusion_threshold = options.exclusion_threshold;
   scatter_opts.default_radius = options.distribution.radius_min;
 
+  // effective_density is already exclusion-masked, so pass an empty exclusion
   ScatterField field = seed_scatter_clusters(1,
-                                             local_rock_count,
-                                             target_density,
-                                             exclusion,
+                                             ctx.local_rock_count,
+                                             ctx.effective_density,
+                                             {},
                                              0.05f,
                                              8,
                                              scatter_opts);
 
+  rocks_internal::filter_excluded_rocks(field,
+                                        exclusion,
+                                        options.exclusion_threshold,
+                                        ctx.local_bbox);
+
   RockField rock_field(std::move(field));
 
-  // --- Elevation-driven radius: bounded power-law whose upper bound
-  // --- grows when the elevation decreases
+  // --- Elevation-driven bounded Pareto radius sampling
 
-  const float radius_min = std::max(options.distribution.radius_min, 1e-9f);
-  const float radius_max = std::max(radius_min,
-                                    options.distribution.radius_max);
-  const float alpha = std::max(options.distribution.power_law_alpha, 1e-3f);
+  float radius_min = 0.0f;
+  float radius_max = 0.0f;
 
-  std::mt19937                          gen(local_seed);
+  if (!rocks_internal::sanitize_radius_bounds(options.distribution.radius_min,
+                                              options.distribution.radius_max,
+                                              radius_min,
+                                              radius_max))
+  {
+    return RockField();
+  }
+
+  const float alpha = std::max(options.distribution.power_law_alpha, 0.f);
+
+  // decorrelate radius sampling from position sampling
+  std::mt19937 gen(rocks_internal::mix_seed(ctx.local_seed, 1u));
   std::uniform_real_distribution<float> dis(0.f, 1.f);
 
-  const UvRect local_uv_rect = UvRect::from_vec4(local_bbox.to_vec4());
+  const UvRect local_uv_rect = UvRect::from_bbox2d(ctx.local_bbox);
 
   for (auto &rock : rock_field)
   {
@@ -285,25 +282,24 @@ RockField place_rocks_procedural(size_t       rock_count,
                                0.f,
                                1.f);
 
-    // steep slopes reduce the maximum rock size
-    const float s = slope.get_value_bilinear(rock.position.x,
-                                             rock.position.y,
-                                             local_uv_rect);
+    float slope_factor = 1.f;
 
-    const float slope_factor = 1.f -
-                               std::clamp(size_slope_weight, 0.f, 1.f) * s;
+    if (clamped_slope_weight > 0.f)
+    {
+      // steep slopes reduce the maximum rock size
+      const float s = slope.get_value_bilinear(rock.position.x,
+                                               rock.position.y,
+                                               local_uv_rect);
+      slope_factor = 1.f - clamped_slope_weight * s;
+    }
 
     const float local_radius_max = radius_min +
                                    t * slope_factor * (radius_max - radius_min);
 
-    // inverse transform sampling of P(R >= r) ~ r^-alpha on
-    // [radius_min, local_radius_max]
-    const float a_min = std::pow(radius_min, -alpha);
-    const float a_max = std::pow(local_radius_max, -alpha);
-    const float radius = std::pow(a_min - dis(gen) * (a_min - a_max),
-                                  -1.f / alpha);
-
-    rock.radius = std::clamp(radius, radius_min, local_radius_max);
+    rock.radius = rocks_internal::sample_bounded_pareto(radius_min,
+                                                        local_radius_max,
+                                                        alpha,
+                                                        dis(gen));
     rock.class_id = options.distribution.class_id;
     rock.position.z = elevation.get_value_bilinear(rock.position.x,
                                                    rock.position.y,

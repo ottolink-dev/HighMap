@@ -11,17 +11,16 @@
 #include <cstddef>
 
 #include "highmap/array.hpp"
+#include "highmap/core/communicator_interface.hpp"
+#include "highmap/spatial/bbox2d.hpp"
 #include "highmap/spatial/uv_tile.hpp"
-#include "highmap/virtual_array/communicator.hpp"
 #include "highmap/world/rocks/rock_field.hpp"
 #include "highmap/world/rocks/rock_seeding.hpp"
 
 namespace hmap
 {
 
-// ============================================================================
-//  Procedural Rock Placement Functions (Alphabetically Sorted)
-// ============================================================================
+// --- Procedural rock placement functions
 
 /**
  * @brief Computes a probability density map in [0, 1] for rock placement based
@@ -65,15 +64,18 @@ Array build_rock_density(const Array  &heightmap,
                          const BBox2D &bbox = BBox2D{});
 
 /**
- * @brief Places rocks procedurally on a terrain, without physical simulation.
+ * @brief Places rocks procedurally on a terrain, without physical simulation
+ * or collision pruning.
  *
  * Positions are sampled from a density map (defaults to a flat density equal to
  * 1 if none is provided). Rock radii are drawn from a bounded power-law
- * (Pareto) distribution between radius_min and a local maximum radius that
- * grows toward radius_max as the elevation decreases: high areas only hold
- * small rocks, whereas low areas hold both small and large rocks (the size
- * distribution broadens when lowering altitude). Steep slopes further reduce
- * the maximum rock size.
+ * (Pareto) distribution $P(R \ge r) \propto r^{-\alpha}$ between radius_min and
+ * a local maximum radius that grows toward radius_max as the elevation
+ * decreases: high areas only hold small rocks, whereas low areas hold both
+ * small and large rocks. Steep slopes (computed in pixel-space via
+ * `gradient_norm`) further reduce the maximum rock size. Call
+ * `RockField::prune_collisions()` afterward if non-overlapping rocks are
+ * required.
  *
  * @param  rock_count              Target number of rocks.
  * @param  elevation               Terrain elevation heightmap.
@@ -81,8 +83,8 @@ Array build_rock_density(const Array  &heightmap,
  *                                 elevation.
  * @param  max_elev                Elevation mapped to 1 in the normalized
  *                                 elevation.
- * @param  max_slope               Talus threshold above which rock size is
- *                                 attenuated.
+ * @param  max_slope               Pixel-space gradient threshold above which
+ *                                 rock size is attenuated.
  * @param  density                 Optional user density map (if empty, defaults
  *                                 to uniform flat density of 1).
  * @param  exclusion               Optional exclusion map (same shape as

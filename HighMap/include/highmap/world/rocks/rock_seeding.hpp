@@ -10,13 +10,13 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <vector>
 
 #include <glm/glm.hpp>
 
 #include "highmap/array.hpp"
+#include "highmap/core/communicator_interface.hpp"
+#include "highmap/spatial/bbox2d.hpp"
 #include "highmap/spatial/uv_tile.hpp"
-#include "highmap/virtual_array/communicator.hpp"
 #include "highmap/world/rocks/rock_distribution.hpp"
 #include "highmap/world/rocks/rock_field.hpp"
 
@@ -35,9 +35,7 @@ struct RockSeedingOptions
   RockDistribution distribution = {}; ///< Rock size & power-law distribution traits.
 };
 
-// ============================================================================
-//  Rock Seeding Functions (Alphabetically Sorted)
-// ============================================================================
+// --- Rock seeding functions
 
 /**
  * @brief Seeds a general rock/boulder field using inverse density transform

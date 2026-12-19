@@ -31,9 +31,7 @@ namespace hmap
 class RockField : public ScatterField
 {
 public:
-  // ==========================================================================
-  //  Constructors
-  // ==========================================================================
+  // --- Constructors
 
   /**
    * @brief Default constructor initializing an empty rock field.
@@ -75,18 +73,17 @@ public:
             uint32_t     class_id = 0,
             float        default_radius = HMAP_DEFAULT_ROCK_RADIUS);
 
-  // ==========================================================================
-  //  Rock-Specific Operations
-  // ==========================================================================
+  // --- Rock-specific operations
 
   /**
    * @brief Applies a heavy-tailed power-law (Pareto) radius distribution to all
    * rocks.
    *
-   * Radii are sampled according to the probability density $P(R \ge r) \propto
+   * Radii are sampled according to the survival function $P(R \ge r) \propto
    * r^{-\alpha}$, bounded within $[r_{\min}, r_{\max}]$.
    *
-   * @param alpha Power-law exponent (e.g. 2.0).
+   * @param alpha Pareto survival exponent (e.g. 2.0; 0 falls back to
+   *              log-uniform).
    * @param r_min Minimum rock radius.
    * @param r_max Maximum rock radius.
    * @param seed  Random seed for sampling.
@@ -99,6 +96,8 @@ public:
   /**
    * @brief Applies a power-law radius distribution according to a
    * RockDistribution definition.
+   *
+   * Modifies radii only; existing item `class_id` values are preserved.
    *
    * @param dist RockDistribution parameters.
    * @param seed Random seed for sampling.
@@ -121,7 +120,7 @@ public:
    */
   void apply_slope_sorting(const Array  &slope,
                            float         sorting_strength = 1.0f,
-                           const BBox2D &bbox = BBox2D{});
+                           const BBox2D &bbox = BBox2D::unit());
 
   /**
    * @brief Simulates physical movement (sliding, rolling, bouncing, and

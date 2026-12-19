@@ -116,8 +116,8 @@ Simulation algorithms take instance fields alongside descriptor arrays. This kee
 
 ### Rocks Subsystem (`RockField`)
 `RockField` models talus slopes, scree fields, and boulder deposits.
-- **Seeding**: `seed_rocks_talus` and `seed_rocks_distribution` generate rocks following Pareto power-law distributions, where small rocks outnumber large boulders according to `power_law_alpha`.
-- **Simulation**: Geomorphological sorting via `simulate_rock_sorting` sorts items downslope according to gravitational energy and substrate friction, adjusting spatial distribution based on terrain gradient.
+- **Seeding**: `seed_rock_field` and `place_rocks_procedural` generate rocks following bounded Pareto size distributions ($P(R \ge r) \propto r^{-\alpha}$) configured by `power_law_alpha`, `radius_min`, and `radius_max`.
+- **Sorting & Simulation**: `apply_slope_sorting` correlates rock sizes with local slope gradient, while `simulate_rock_trajectories` and `simulate_rock_emission` simulate downhill rolling and bouncing on GPU.
 
 ## 4. Converting to Raster Fields
 

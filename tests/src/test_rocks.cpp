@@ -70,7 +70,7 @@ TEST(RockFieldTest, SlopeSorting)
       slope(i, j) = static_cast<float>(i) * 0.1f;
 
   RockField field;
-  // Place rocks along x with identical initial radius
+  // place rocks along x with radii increasing with slope
   for (int i = 0; i < 10; ++i)
   {
     field.push_back(Rock(glm::vec3(static_cast<float>(i), 0.5f, 0.f),
@@ -81,9 +81,17 @@ TEST(RockFieldTest, SlopeSorting)
   BBox2D bbox(0.f, 9.f, 0.f, 9.f);
   field.apply_slope_sorting(slope, 1.0f, bbox);
 
-  // Rock at low slope (x=0) should have larger radius than rock at high slope
-  // (x=9)
+  // radii must now be monotonically non-increasing as slope increases
+  for (size_t i = 1; i < field.size(); ++i)
+  {
+    EXPECT_GE(field[i - 1].radius, field[i].radius - 1e-6f);
+  }
   EXPECT_GT(field.front().radius, field.back().radius);
+
+  // degenerate bbox is a no-op
+  const float before_front = field.front().radius;
+  field.apply_slope_sorting(slope, 1.0f, BBox2D(0.f, 0.f, 0.f, 9.f));
+  EXPECT_FLOAT_EQ(field.front().radius, before_front);
 }
 
 TEST(RockFieldTest, InterstitialPacking)
@@ -113,7 +121,6 @@ TEST(RockFieldTest, InterstitialPacking)
 TEST(RockFieldTest, Seeding)
 {
   Array density({32, 32}, 1.0f);
-  Array slope({32, 32}, 0.5f);
 
   RockSeedingOptions opts;
   opts.seed = 123;
@@ -122,6 +129,11 @@ TEST(RockFieldTest, Seeding)
   RockField field = seed_rock_field(50, density, {}, opts);
   EXPECT_GT(field.size(), 0u);
   EXPECT_LE(field.size(), 50u);
+
+  for (const auto &rock : field)
+  {
+    EXPECT_EQ(rock.class_id, 1u);
+  }
 }
 
 TEST(RockFieldTest, VirtualArraySeeding)
@@ -177,6 +189,7 @@ TEST(RockFieldTest, VirtualArraySeeding)
 
   for (const auto &rock : field)
   {
+    EXPECT_EQ(rock.class_id, 1u);
     EXPECT_GE(rock.position.x, 0.0f);
     EXPECT_LE(rock.position.x, 100.0f);
     EXPECT_GE(rock.position.y, 0.0f);
@@ -264,13 +277,15 @@ TEST(RockFieldTest, TiledNonTiledComparison)
 
   for (const auto &rock : tiled)
   {
+    EXPECT_EQ(rock.class_id, 1u);
     EXPECT_GE(rock.position.x, bbox.min.x);
     EXPECT_LE(rock.position.x, bbox.max.x);
     EXPECT_GE(rock.position.y, bbox.min.y);
     EXPECT_LE(rock.position.y, bbox.max.y);
     EXPECT_GE(rock.radius, 0.5f);
     EXPECT_LE(rock.radius, 2.0f);
-    EXPECT_FALSE(rock.position.x >= 50.0f && rock.position.y >= 50.0f);
+    EXPECT_FALSE(rock.position.x >= 50.0f && rock.position.y >= 50.0f)
+        << "pos=(" << rock.position.x << ", " << rock.position.y << ")";
   }
 }
 
@@ -533,6 +548,15 @@ TEST(RockProceduralTest, DeterministicAndBounded)
   EXPECT_GT(a.size(), 0u);
   EXPECT_LE(a.size(), 300u);
   EXPECT_EQ(a.size(), b.size());
+
+  for (size_t i = 0; i < a.size(); ++i)
+  {
+    EXPECT_FLOAT_EQ(a[i].position.x, b[i].position.x);
+    EXPECT_FLOAT_EQ(a[i].position.y, b[i].position.y);
+    EXPECT_FLOAT_EQ(a[i].position.z, b[i].position.z);
+    EXPECT_FLOAT_EQ(a[i].radius, b[i].radius);
+    EXPECT_EQ(a[i].class_id, b[i].class_id);
+  }
 }
 
 TEST(RockProceduralTest, SizeBroadensAtLowElevation)
@@ -898,7 +922,8 @@ TEST(RockProceduralTest, TiledNonTiledComparison)
     EXPECT_NEAR(rock.position.z, 0.4f, 1e-4f);
     EXPECT_GE(rock.radius, 0.5f);
     EXPECT_LE(rock.radius, 2.0f);
-    EXPECT_FALSE(rock.position.x >= 50.0f && rock.position.y >= 50.0f);
+    EXPECT_FALSE(rock.position.x >= 50.0f && rock.position.y >= 50.0f)
+        << "pos=(" << rock.position.x << ", " << rock.position.y << ")";
   }
 }
 
@@ -940,4 +965,119 @@ TEST(RockDensityTest, TiledBoundingBox)
   EXPECT_EQ(d_tile2.shape.x, 32);
   EXPECT_FALSE(d_tile1.vector.empty());
   EXPECT_FALSE(d_tile2.vector.empty());
+}
+
+TEST(RockFieldTest, PowerLawDistributionEdgeCases)
+{
+  RockField field;
+
+  for (int i = 0; i < 50; ++i)
+  {
+    field.push_back(Rock(glm::vec3(float(i) * 0.01f, 0.f, 0.f), 0u, 0.01f));
+  }
+
+  // alpha == 0 uses log-uniform fallback
+  field.apply_power_law_distribution(0.0f, 0.01f, 1.0f, 42u);
+
+  for (const auto &rock : field)
+  {
+    EXPECT_TRUE(std::isfinite(rock.radius));
+    EXPECT_GE(rock.radius, 0.01f);
+    EXPECT_LE(rock.radius, 1.0f);
+  }
+
+  // very large alpha and small r_min must not overflow to NaN
+  field.apply_power_law_distribution(20.0f, 1e-4f, 1.0f, 42u);
+
+  for (const auto &rock : field)
+  {
+    EXPECT_TRUE(std::isfinite(rock.radius));
+    EXPECT_GE(rock.radius, 1e-4f);
+    EXPECT_LE(rock.radius, 1.0f);
+  }
+
+  // equal bounds assign exact constant radius
+  field.apply_power_law_distribution(2.0f, 0.05f, 0.05f, 42u);
+
+  for (const auto &rock : field)
+  {
+    EXPECT_FLOAT_EQ(rock.radius, 0.05f);
+  }
+
+  // reversed bounds are sanitized instead of breaking
+  field.apply_power_law_distribution(2.0f, 0.2f, 0.02f, 42u);
+
+  for (const auto &rock : field)
+  {
+    EXPECT_GE(rock.radius, 0.02f);
+    EXPECT_LE(rock.radius, 0.2f);
+  }
+}
+
+TEST(RockFieldTest, SeedingNegativeDensityNoWraparound)
+{
+  Array density({16, 16}, -1.0f);
+  density(0, 0) = 1.0f;
+
+  RockSeedingOptions opts;
+  opts.seed = 99u;
+  opts.distribution = RockDistribution(2u, 0.01f, 0.05f, 2.0f);
+
+  RockField field = seed_rock_field(10, density, {}, opts);
+  EXPECT_LE(field.size(), 10u);
+
+  for (const auto &rock : field)
+  {
+    EXPECT_EQ(rock.class_id, 2u);
+  }
+}
+
+TEST(RockSimulationTest, EdgeCasesAndFrictionMap)
+{
+  Array     single({1, 1}, 0.25f);
+  RockField field;
+  field.push_back(Rock(glm::vec3(0.5f, 0.5f, 0.0f), 0u, 0.02f));
+
+  // max_steps == 0 leaves rock untouched
+  RockSimulationOptions opts;
+  opts.max_steps = 0;
+  RockField unchanged = simulate_rock_trajectories(field,
+                                                   single,
+                                                   nullptr,
+                                                   opts);
+  ASSERT_EQ(unchanged.size(), 1u);
+  EXPECT_FLOAT_EQ(unchanged[0].position.z, 0.0f);
+
+  // 1x1 elevation and friction map must not read out of bounds
+  Array friction({1, 1}, 0.5f);
+  opts.max_steps = 10;
+  RockField single_res = simulate_rock_trajectories(field,
+                                                    single,
+                                                    &friction,
+                                                    opts);
+  ASSERT_EQ(single_res.size(), 1u);
+  EXPECT_NEAR(single_res[0].position.z, 0.27f, 1e-4f);
+
+  // spawn_fraction == 1.0f still spawns the last rock
+  Array slope(glm::ivec2(32, 32));
+
+  for (int j = 0; j < 32; ++j)
+  {
+    for (int i = 0; i < 32; ++i)
+    {
+      slope(i, j) = 1.0f - static_cast<float>(i) / 31.0f;
+    }
+  }
+
+  RockField multi;
+  multi.push_back(Rock(glm::vec3(0.1f, 0.3f, 0.0f), 0u, 0.02f));
+  multi.push_back(Rock(glm::vec3(0.1f, 0.7f, 0.0f), 0u, 0.02f));
+
+  opts.max_steps = 50;
+  opts.soil_friction = 0.05f;
+  opts.spawn_fraction = 1.0f;
+  multi.simulate_physics(slope, nullptr, opts);
+
+  ASSERT_EQ(multi.size(), 2u);
+  EXPECT_GT(multi[1].position.x, 0.1f);
 }

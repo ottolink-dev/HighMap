@@ -18,15 +18,51 @@ inline float rock_helper_sample_height(global const float *z,
                                        float               u,
                                        float               v)
 {
-  if (i >= nx - 1) i = nx - 2;
-  if (j >= ny - 1) j = ny - 2;
-  if (i < 0) i = 0;
-  if (j < 0) j = 0;
+  if (nx == 1)
+  {
+    i = 0;
+    u = 0.0f;
+  }
+  else
+  {
+    if (i >= nx - 1)
+    {
+      i = nx - 2;
+      u = 1.0f;
+    }
+    if (i < 0)
+    {
+      i = 0;
+      u = 0.0f;
+    }
+  }
+
+  if (ny == 1)
+  {
+    j = 0;
+    v = 0.0f;
+  }
+  else
+  {
+    if (j >= ny - 1)
+    {
+      j = ny - 2;
+      v = 1.0f;
+    }
+    if (j < 0)
+    {
+      j = 0;
+      v = 0.0f;
+    }
+  }
+
+  int ip = (nx > 1) ? i + 1 : 0;
+  int jp = (ny > 1) ? j + 1 : 0;
 
   float f00 = z[linear_index(i, j, nx)];
-  float f10 = z[linear_index(i + 1, j, nx)];
-  float f01 = z[linear_index(i, j + 1, nx)];
-  float f11 = z[linear_index(i + 1, j + 1, nx)];
+  float f10 = z[linear_index(ip, j, nx)];
+  float f01 = z[linear_index(i, jp, nx)];
+  float f11 = z[linear_index(ip, jp, nx)];
 
   float a10 = f10 - f00;
   float a01 = f01 - f00;
@@ -44,21 +80,59 @@ inline float2 rock_helper_sample_gradient(global const float *z,
                                           float               v,
                                           float4              bbox)
 {
-  if (i >= nx - 1) i = nx - 2;
-  if (j >= ny - 1) j = ny - 2;
-  if (i < 0) i = 0;
-  if (j < 0) j = 0;
+  if (nx <= 1 && ny <= 1) return (float2)(0.0f, 0.0f);
+
+  if (nx == 1)
+  {
+    i = 0;
+    u = 0.0f;
+  }
+  else
+  {
+    if (i >= nx - 1)
+    {
+      i = nx - 2;
+      u = 1.0f;
+    }
+    if (i < 0)
+    {
+      i = 0;
+      u = 0.0f;
+    }
+  }
+
+  if (ny == 1)
+  {
+    j = 0;
+    v = 0.0f;
+  }
+  else
+  {
+    if (j >= ny - 1)
+    {
+      j = ny - 2;
+      v = 1.0f;
+    }
+    if (j < 0)
+    {
+      j = 0;
+      v = 0.0f;
+    }
+  }
+
+  int ip = (nx > 1) ? i + 1 : 0;
+  int jp = (ny > 1) ? j + 1 : 0;
 
   float f00 = z[linear_index(i, j, nx)];
-  float f10 = z[linear_index(i + 1, j, nx)];
-  float f01 = z[linear_index(i, j + 1, nx)];
-  float f11 = z[linear_index(i + 1, j + 1, nx)];
+  float f10 = z[linear_index(ip, j, nx)];
+  float f01 = z[linear_index(i, jp, nx)];
+  float f11 = z[linear_index(ip, jp, nx)];
 
   float a11 = f11 - f10 - f01 + f00;
-  float df_du = (f10 - f00) + a11 * v;
-  float df_dv = (f01 - f00) + a11 * u;
+  float df_du = (nx > 1) ? ((f10 - f00) + a11 * v) : 0.0f;
+  float df_dv = (ny > 1) ? ((f01 - f00) + a11 * u) : 0.0f;
 
-  // Scale slope by domain bounding box (slope = 1 => 1 unit elevation rise
+  // scale slope by domain bounding box (slope = 1 => 1 unit elevation rise
   // across domain)
   float dom_w = bbox.y - bbox.x;
   float dom_h = bbox.w - bbox.z;
@@ -118,13 +192,12 @@ kernel void rock_simulate_physics(global float4       *pos_rad,
 
   float dom_w = bbox.y - bbox.x;
   float dom_h = bbox.w - bbox.z;
-
-  int  total_cells = grid_cells_x * grid_cells_y;
-  uint rng_state = wang_hash((uint)rock_idx + seed * 1999u + 1u);
+  if (dom_w <= 1e-7f || dom_h <= 1e-7f || dt <= 0.0f) return;
+  (void)seed;
 
   for (int step = 0; step < max_steps; ++step)
   {
-    // Progressive spawn: wait until rock's assigned spawn_step
+    // progressive spawn: wait until rock's assigned spawn_step
     if (step < rock_spawn_step)
     {
       sc.x = ROCK_STATUS_UNSPAWNED;
@@ -135,14 +208,12 @@ kernel void rock_simulate_physics(global float4       *pos_rad,
       sc.x = ROCK_STATUS_ACTIVE;
     }
 
-    // Check if rock is out of domain bounds
+    // check if rock is out of domain bounds
     if (pos.x < bbox.x || pos.x > bbox.y || pos.y < bbox.z || pos.y > bbox.w)
     {
       if (respawn_out_of_bounds != 0)
       {
-        rng_state = wang_hash(rng_state + (uint)step * 104729u);
-        uint   random_rock_idx = rng_state % (uint)num_rocks;
-        float4 ip = init_pos_rad[random_rock_idx];
+        float4 ip = init_pos_rad[rock_idx];
         pos = (float2)(ip.x, ip.y);
         vel = (float2)(0.0f, 0.0f);
         sc.x = ROCK_STATUS_ACTIVE;
@@ -197,15 +268,15 @@ kernel void rock_simulate_physics(global float4       *pos_rad,
     }
     else
     {
-      // Static rolling resistance threshold
-      if (a_grav_mag <= mu_soil * g_n)
+      // static friction threshold including rolling resistance
+      if (a_grav_mag <= mu_eff * g_n || a_grav_mag <= 1e-7f)
       {
         vel = (float2)(0.0f, 0.0f);
         accel = (float2)(0.0f, 0.0f);
       }
       else
       {
-        accel = a_grav - (mu_soil * g_n) * (a_grav / a_grav_mag);
+        accel = a_grav - (mu_eff * g_n) * (a_grav / a_grav_mag);
       }
     }
 
@@ -271,11 +342,24 @@ kernel void rock_simulate_physics(global float4       *pos_rad,
               float  min_dist = radius + other_radius;
               float  min_dist_sq = min_dist * min_dist;
 
-              if (dist_sq < min_dist_sq && dist_sq > 1e-12f)
+              if (dist_sq < min_dist_sq)
               {
-                float  dist = sqrt(dist_sq);
-                float2 n = delta / dist;
-                float  overlap = min_dist - dist;
+                float  dist = 0.0f;
+                float2 n;
+
+                if (dist_sq > 1e-12f)
+                {
+                  dist = sqrt(dist_sq);
+                  n = delta / dist;
+                }
+                else
+                {
+                  float angle = (float)((rock_idx + other_idx) % 360) *
+                                (M_PI_F / 180.0f);
+                  n = (float2)(cos(angle), sin(angle));
+                }
+
+                float overlap = min_dist - dist;
 
                 // Position relaxation: push apart so rocks do not overlap
                 pos += 2.f * overlap * n;
@@ -306,9 +390,9 @@ kernel void rock_simulate_physics(global float4       *pos_rad,
       }
     }
 
-    // Check resting state on gentle slope / flat
+    // check resting state on gentle slope / flat
     v_speed = length(vel);
-    if (v_speed < min_velocity && a_grav_mag <= mu_soil * g_n)
+    if (v_speed < min_velocity && a_grav_mag <= mu_eff * g_n)
     {
       vel = (float2)(0.0f, 0.0f);
       sc.x = ROCK_STATUS_RESTING;

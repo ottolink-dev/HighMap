@@ -11,9 +11,8 @@
 #include <cstddef>
 #include <cstdint>
 
-#include <glm/glm.hpp>
-
 #include "highmap/array.hpp"
+#include "highmap/spatial/bbox2d.hpp"
 #include "highmap/world/rocks/rock_distribution.hpp"
 
 namespace hmap
@@ -35,16 +34,13 @@ struct RockSimulationOptions
   float  soil_friction = 0.55f;         ///< Coulomb friction coefficient mu.
   float  rolling_resistance = 0.05f;    ///< Rolling resistance coefficient.
   float  inter_rock_restitution = 0.9f; ///< Restitution between colliding rocks.
-  float min_velocity = 0.01f;           ///< Resting threshold speed.
-  bool  respawn_out_of_bounds = false;  ///< Whether to respawn out-of-bounds rocks at initial position.
-  float spawn_fraction = 0.5f;          ///< Fraction of max_steps over which rocks
-  ///< progressively spawn (0.0 = all at start).
-  uint32_t seed = 0; ///< Random seed.
+  float    min_velocity = 0.01f;         ///< Resting threshold speed.
+  bool     respawn_out_of_bounds = false; ///< Respawn out-of-bounds rocks at initial position.
+  float    spawn_fraction = 0.5f;        ///< Fraction of max_steps over which rocks progressively spawn (0 = all at start).
+  uint32_t seed = 0;                     ///< Random seed.
 };
 
-// ============================================================================
-//  Rock Simulation Functions (Alphabetically Sorted)
-// ============================================================================
+// --- Rock simulation functions
 
 /**
  * @brief Emits rocks from a spatial emission density map and simulates their
@@ -72,12 +68,15 @@ RockField simulate_rock_emission(size_t       rock_count,
  * inter-rock collision avoidance) for an existing RockField across terrain on
  * GPU.
  *
+ * Rocks whose initial elevation satisfies `|z| < 1e-5` are snapped onto the
+ * sampled terrain surface (`h + r`). Requires an initialized OpenCL device; if
+ * unavailable, logs a warning and returns @p rocks unchanged.
+ *
  * @param  rocks          Input rock field with initial positions.
  * @param  elevation      Terrain elevation heightmap.
  * @param  p_friction_map Optional soil friction map.
  * @param  options        Simulation options.
- * @return                RockField     Updated rock field with resting
- *                        positions.
+ * @return                RockField Updated rock field with resting positions.
  */
 RockField simulate_rock_trajectories(const RockField &rocks,
                                      const Array     &elevation,
