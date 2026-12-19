@@ -249,8 +249,8 @@ var NAVTREEINDEX =
 "md_docs_2content_2dev_2hydraulic__stream__log.html#autotoc_md57",
 "namespacehmap.html#a20cb460ecf96e4608610b5ab9fe8f1b0",
 "namespacehmap.html#a46a5e09cd5db9de358dd50a590215294",
-"namespacehmap.html#a7cc136b364cf8b8ade4d83120fac3521",
-"namespacehmap.html#ab7bb73f6a918ffc68129e3a861080efd",
+"namespacehmap.html#a7c7d934cc5a3a5e1a6f17c09a0e1e51f",
+"namespacehmap.html#ab79c564a249c41caec3367b3d82ebdbf",
 "namespacehmap.html#adaea0522457a624472e5e233ce87e558",
 "namespacehmap_1_1gpu.html#a4f3b7213ac62e6774a7fd1d9ceebb53a",
 "namespacehmap_1_1neighborhood.html#a6b1a4665bde6beaf3b96d40d027083a7",
@@ -261,10 +261,10 @@ var NAVTREEINDEX =
 "structhmap_1_1TerrainTriMesh_1_1Edge.html#a6a47d9f0ff2b4ae570e1d110d920b48f",
 "structhmap_1_1VirtualArray.html#ac6e25f58944e813be9da550257a33a52",
 "test__blending_8cpp.html#ab5084afe31ee72d4373c3ce160b3a04f",
-"test__flora_8cpp.html#a40084cac5485318cd2cfa747c5d11d2e",
-"test__math_8cpp.html#a9fc620259a1c8b36546aa3513b316e31",
-"test__rocks_8cpp.html#aaee64c8193c76b9fbc7926d2a74f0d49",
-"thermal__erosion_8hpp_source.html"
+"test__flora_8cpp.html#a197dcbcccf6a5be2e68fda3fc44df2d3",
+"test__math_8cpp.html#a9e3a0fe46371f8f5d3b1bd431aca88cb",
+"test__rocks_8cpp.html#aaa10c97c10d9641076e4bdbfc44fefb1",
+"thermal__erosion_8hpp.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';
