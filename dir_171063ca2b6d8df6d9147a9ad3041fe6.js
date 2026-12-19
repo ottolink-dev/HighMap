@@ -75,6 +75,7 @@ var dir_171063ca2b6d8df6d9147a9ad3041fe6 =
     [ "test_pyramid.cpp", "test__pyramid_8cpp.html", "test__pyramid_8cpp" ],
     [ "test_quad_surface.cpp", "test__quad__surface_8cpp.html", "test__quad__surface_8cpp" ],
     [ "test_quilting.cpp", "test__quilting_8cpp.html", "test__quilting_8cpp" ],
+    [ "test_quilting_coverage.cpp", "test__quilting__coverage_8cpp.html", null ],
     [ "test_range.cpp", "test__range_8cpp.html", "test__range_8cpp" ],
     [ "test_recast.cpp", "test__recast_8cpp.html", "test__recast_8cpp" ],
     [ "test_remap.cpp", "test__remap_8cpp.html", "test__remap_8cpp" ],

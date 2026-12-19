@@ -16,7 +16,7 @@ var searchData=
   ['helper_5fbind_5foptional_5fbuffer_13',['helper_bind_optional_buffer',['../namespacehmap_1_1gpu.html#aae6131a978635eb515958f41584bcbfc',1,'hmap::gpu']]],
   ['helper_5fbind_5foptional_5fbuffers_14',['helper_bind_optional_buffers',['../namespacehmap_1_1gpu.html#a27b70c333fc5550bcca1b96dcb0116fb',1,'hmap::gpu']]],
   ['helper_5fbuild_5fmesh_15',['helper_build_mesh',['../namespacehmap.html#aec2b0c4bc7a299e0506e3568715c38a8',1,'hmap']]],
-  ['helper_5fbuild_5fmesh_5fmasked_16',['helper_build_mesh_masked',['../namespacehmap.html#ac56df1dc268d53f122abc88ae8f9b124',1,'hmap']]],
+  ['helper_5fbuild_5fmesh_5fmasked_16',['helper_build_mesh_masked',['../namespacehmap.html#a24257b767467c9646e4043b1566dce7a',1,'hmap']]],
   ['helper_5fbuild_5fpath_17',['helper_build_path',['../namespacehmap.html#acb8406087111cf178e5721b45b995db4',1,'hmap']]],
   ['helper_5fcompute_5ftile_5fbounds_18',['helper_compute_tile_bounds',['../namespacehmap.html#af0767f033501ba4d10fc09be32833520',1,'hmap']]],
   ['helper_5fcrater_5fprofile_19',['helper_crater_profile',['../namespacehmap.html#a5b2d0ee0d1e8c28cf6ff39fc2b54433b',1,'hmap']]],

@@ -45,7 +45,7 @@ var searchData=
   ['divide_42',['divide',['../classhmap_1_1Path.html#a8650db137a1b4ecccf05cfd0fd7d320b',1,'hmap::Path']]],
   ['downsample_5fmean_5f2x2_43',['downsample_mean_2x2',['../namespacehmap.html#a80a6314a13f9ac37c2394d48f98a58cf',1,'hmap']]],
   ['downsample_5foptional_44',['downsample_optional',['../namespacehmap.html#aef58ddf7eab4bce3635131475b097387',1,'hmap']]],
-  ['draw_5frandom_5fpatch_45',['draw_random_patch',['../namespacehmap.html#a96b52bee6f3403d40f0a0d695a70a8a8',1,'hmap']]],
+  ['draw_5frandom_5fpatch_45',['draw_random_patch',['../namespacehmap.html#a0c9524ea6c9e8eeacd7628c1cc4dbead',1,'hmap']]],
   ['dummy_46',['dummy',['../structhmap_1_1UvTile.html#a3a8878fea7b8e8885ab62c31fcc0d4ac',1,'hmap::UvTile']]],
   ['dump_47',['Dump',['../classhmap_1_1Timer.html#a5bc931885a549c561740f39cea91dd5f',1,'hmap::Timer']]],
   ['dump_48',['dump',['../classhmap_1_1Array.html#a00b8f7462c1e22b1da8a67ec62d4c8c8',1,'hmap::Array::dump()'],['../structhmap_1_1Recorder.html#ac5bd6628a256636229047bbc12ced680',1,'hmap::Recorder::dump()']]],

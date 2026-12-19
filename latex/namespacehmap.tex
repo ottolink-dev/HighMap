@@ -1641,7 +1641,7 @@ void \mbox{\hyperlink{namespacehmap_a8198f43613e6d5926a01fd7e44444094}{print\+\_
 \item 
 void \mbox{\hyperlink{namespacehmap_aa162bbea6fc85aa1403204af49364230}{dump\+\_\+visual\+\_\+check}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const std\+::string \&fname="{}check.\+png"{})
 \item 
-\mbox{\hyperlink{structhmap_1_1PatchMap}{Patch\+Map}} \mbox{\hyperlink{namespacehmap_a96b52bee6f3403d40f0a0d695a70a8a8}{draw\+\_\+random\+\_\+patch}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, glm\+::ivec2 patch\+\_\+shape, std\+::mt19937 \&gen, bool patch\+\_\+flip=false, bool patch\+\_\+rotate=false, bool patch\+\_\+transpose=false)
+\mbox{\hyperlink{structhmap_1_1PatchMap}{Patch\+Map}} \mbox{\hyperlink{namespacehmap_a0c9524ea6c9e8eeacd7628c1cc4dbead}{draw\+\_\+random\+\_\+patch}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, glm\+::ivec2 patch\+\_\+shape, std\+::mt19937 \&gen, bool patch\+\_\+flip=false, bool patch\+\_\+rotate=false, bool patch\+\_\+transpose=false, bool apply\+\_\+transpose=true)
 \item 
 uint32\+\_\+t \mbox{\hyperlink{namespacehmap_a90fb3243b59c59c38bc18477b38bf3ca}{float\+\_\+key}} (float \mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
 \item 
@@ -2597,7 +2597,7 @@ void \mbox{\hyperlink{namespacehmap_a242e8cd55310e967e93d609cdd5a2ae7}{thermal\+
 \item 
 void \mbox{\hyperlink{namespacehmap_ac93b43769361236ba4726a43fa5d9546}{thermal\+\_\+schott}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const float talus, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+mask, int iterations, float intensity)
 \item 
-void \mbox{\hyperlink{namespacehmap_ac56df1dc268d53f122abc88ae8f9b124}{helper\+\_\+build\+\_\+mesh\+\_\+masked}} (ai\+Mesh \texorpdfstring{$\ast$}{*}p\+\_\+mesh, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&mask, float elevation\+\_\+scaling, bool fit\+\_\+boundaries)
+bool \mbox{\hyperlink{namespacehmap_a24257b767467c9646e4043b1566dce7a}{helper\+\_\+build\+\_\+mesh\+\_\+masked}} (ai\+Mesh \texorpdfstring{$\ast$}{*}p\+\_\+mesh, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&mask, float elevation\+\_\+scaling, bool fit\+\_\+boundaries)
 \item 
 void \mbox{\hyperlink{namespacehmap_aec2b0c4bc7a299e0506e3568715c38a8}{helper\+\_\+build\+\_\+mesh}} (ai\+Mesh \texorpdfstring{$\ast$}{*}p\+\_\+mesh, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, \mbox{\hyperlink{namespacehmap_ac81a92060b89699c4eb9826495d87250}{Mesh\+Type}} mesh\+\_\+type, float elevation\+\_\+scaling, float max\+\_\+error, bool fit\+\_\+boundaries)
 \item 
@@ -22793,11 +22793,11 @@ void hmap\+::print\+\_\+array (\begin{DoxyParamCaption}\item[{const \mbox{\hyper
 {\footnotesize\ttfamily \label{namespacehmap_aa162bbea6fc85aa1403204af49364230} 
 void hmap\+::dump\+\_\+visual\+\_\+check (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{const std\+::string \&}]{fname}{ = {\ttfamily "{}check.png"{}}}\end{DoxyParamCaption})}
 
-\Hypertarget{namespacehmap_a96b52bee6f3403d40f0a0d695a70a8a8}\index{hmap@{hmap}!draw\_random\_patch@{draw\_random\_patch}}
+\Hypertarget{namespacehmap_a0c9524ea6c9e8eeacd7628c1cc4dbead}\index{hmap@{hmap}!draw\_random\_patch@{draw\_random\_patch}}
 \index{draw\_random\_patch@{draw\_random\_patch}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{draw\_random\_patch()}{draw\_random\_patch()}}
-{\footnotesize\ttfamily \label{namespacehmap_a96b52bee6f3403d40f0a0d695a70a8a8} 
-\mbox{\hyperlink{structhmap_1_1PatchMap}{Patch\+Map}} hmap\+::draw\+\_\+random\+\_\+patch (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{glm\+::ivec2}]{patch\+\_\+shape}{, }\item[{std\+::mt19937 \&}]{gen}{, }\item[{bool}]{patch\+\_\+flip}{ = {\ttfamily false}, }\item[{bool}]{patch\+\_\+rotate}{ = {\ttfamily false}, }\item[{bool}]{patch\+\_\+transpose}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespacehmap_a0c9524ea6c9e8eeacd7628c1cc4dbead} 
+\mbox{\hyperlink{structhmap_1_1PatchMap}{Patch\+Map}} hmap\+::draw\+\_\+random\+\_\+patch (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{glm\+::ivec2}]{patch\+\_\+shape}{, }\item[{std\+::mt19937 \&}]{gen}{, }\item[{bool}]{patch\+\_\+flip}{ = {\ttfamily false}, }\item[{bool}]{patch\+\_\+rotate}{ = {\ttfamily false}, }\item[{bool}]{patch\+\_\+transpose}{ = {\ttfamily false}, }\item[{bool}]{apply\+\_\+transpose}{ = {\ttfamily true}}\end{DoxyParamCaption})}
 
 \Hypertarget{namespacehmap_a90fb3243b59c59c38bc18477b38bf3ca}\index{hmap@{hmap}!float\_key@{float\_key}}
 \index{float\_key@{float\_key}!hmap@{hmap}}
@@ -37931,6 +37931,9 @@ This function creates a new heightmap by stitching patches from a set of input h
 \begin{DoxyReturn}{Returns}
 \doxylink{classhmap_1_1Array}{Array} Resulting synthesized heightmap.
 \end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Non-\/divisible dimensions are covered before cropping. Existing tile counts are retained when their clamped overlap already covers the crop, so previously valid seeded outputs are preserved. Undersized quilts gain the missing tile row/column; their output was previously empty.
+\end{DoxyNote}
 {\bfseries{Example}} 
 \begin{DoxyCodeInclude}{0}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{highmap_8hpp}{highmap.hpp}}"{}}}
@@ -38094,6 +38097,9 @@ This function generates a larger heightmap by expanding the input heightmap and 
 \begin{DoxyReturn}{Returns}
 \doxylink{classhmap_1_1Array}{Array} Resulting synthesized heightmap.
 \end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Non-\/divisible dimensions are covered before cropping. Existing tile counts are retained when their clamped overlap already covers the crop, so previously valid seeded outputs are preserved. Undersized quilts gain the missing tile row/column; their output was previously empty.
+\end{DoxyNote}
 {\bfseries{Example}} 
 \begin{DoxyCodeInclude}{0}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{highmap_8hpp}{highmap.hpp}}"{}}}
@@ -38253,6 +38259,9 @@ This function generates a new heightmap by reshuffling patches of the input heig
 \begin{DoxyReturn}{Returns}
 \doxylink{classhmap_1_1Array}{Array} Resulting synthesized heightmap with reshuffled patches.
 \end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Non-\/divisible dimensions are covered before cropping. Existing tile counts are retained when their clamped overlap already covers the crop, so previously valid seeded outputs are preserved. Undersized quilts gain the missing tile row/column; their output was previously empty.
+\end{DoxyNote}
 {\bfseries{Example}} 
 \begin{DoxyCodeInclude}{0}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{highmap_8hpp}{highmap.hpp}}"{}}}
@@ -40484,11 +40493,11 @@ void hmap\+::thermal\+\_\+schott (\begin{DoxyParamCaption}\item[{\mbox{\hyperlin
 {\footnotesize\ttfamily \label{namespacehmap_ac93b43769361236ba4726a43fa5d9546} 
 void hmap\+::thermal\+\_\+schott (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z}{, }\item[{const float}]{talus}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+mask}{, }\item[{int}]{iterations}{, }\item[{float}]{intensity}{}\end{DoxyParamCaption})}
 
-\Hypertarget{namespacehmap_ac56df1dc268d53f122abc88ae8f9b124}\index{hmap@{hmap}!helper\_build\_mesh\_masked@{helper\_build\_mesh\_masked}}
+\Hypertarget{namespacehmap_a24257b767467c9646e4043b1566dce7a}\index{hmap@{hmap}!helper\_build\_mesh\_masked@{helper\_build\_mesh\_masked}}
 \index{helper\_build\_mesh\_masked@{helper\_build\_mesh\_masked}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{helper\_build\_mesh\_masked()}{helper\_build\_mesh\_masked()}}
-{\footnotesize\ttfamily \label{namespacehmap_ac56df1dc268d53f122abc88ae8f9b124} 
-void hmap\+::helper\+\_\+build\+\_\+mesh\+\_\+masked (\begin{DoxyParamCaption}\item[{ai\+Mesh \texorpdfstring{$\ast$}{*}}]{p\+\_\+mesh}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{mask}{, }\item[{float}]{elevation\+\_\+scaling}{, }\item[{bool}]{fit\+\_\+boundaries}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespacehmap_a24257b767467c9646e4043b1566dce7a} 
+bool hmap\+::helper\+\_\+build\+\_\+mesh\+\_\+masked (\begin{DoxyParamCaption}\item[{ai\+Mesh \texorpdfstring{$\ast$}{*}}]{p\+\_\+mesh}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{mask}{, }\item[{float}]{elevation\+\_\+scaling}{, }\item[{bool}]{fit\+\_\+boundaries}{}\end{DoxyParamCaption})}
 
 \Hypertarget{namespacehmap_aec2b0c4bc7a299e0506e3568715c38a8}\index{hmap@{hmap}!helper\_build\_mesh@{helper\_build\_mesh}}
 \index{helper\_build\_mesh@{helper\_build\_mesh}!hmap@{hmap}}
