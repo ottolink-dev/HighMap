@@ -1,5 +1,6 @@
 var NAVTREEINDEX18 =
 {
+"namespacehmap_1_1neighborhood.html#a3b2652490f6e51df8fa1de6215d86b20":[20,0,0,2,3],
 "namespacehmap_1_1neighborhood.html#a6b1a4665bde6beaf3b96d40d027083a7":[20,0,0,2,4],
 "namespacehmap_1_1neighborhood.html#aaf79b79d8bf33769e641a751c317a3e0":[20,0,0,2,2],
 "namespacehmap_1_1streaming__detail.html":[20,0,0,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX18 =
 "snowpack__relaxation_8cpp.html":[22,0,1,1,19,0,4],
 "snowpack__solver_8hpp.html":[22,0,1,1,19,0,5],
 "snowpack__solver_8hpp_source.html":[22,0,1,1,19,0,5],
-"snowpack__wind_8cpp.html":[22,0,1,1,19,0,6],
-"solve__poisson__gauss__seidel_8cpp.html":[22,0,1,1,18,4]
+"snowpack__wind_8cpp.html":[22,0,1,1,19,0,6]
 };

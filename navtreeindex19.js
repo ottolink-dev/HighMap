@@ -1,5 +1,6 @@
 var NAVTREEINDEX19 =
 {
+"solve__poisson__gauss__seidel_8cpp.html":[22,0,1,1,18,4],
 "solve__poisson__variable__gpu_8cpp.html":[22,0,1,1,18,5],
 "sparse__max__convolution_8cpp.html":[22,0,1,1,9,2],
 "species_8hpp.html":[22,0,1,0,0,22,1,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX19 =
 "structhmap_1_1ComputeMode.html#ae57651b6dc8b188e4781cf3aa6735253":[21,0,0,119,1],
 "structhmap_1_1ConcurrentTileScope.html":[20,0,0,120],
 "structhmap_1_1ConcurrentTileScope.html":[21,0,0,118],
-"structhmap_1_1ConcurrentTileScope.html#a42636c78ce4457f07f9644c8cbe52c5f":[20,0,0,120,2],
-"structhmap_1_1ConcurrentTileScope.html#a42636c78ce4457f07f9644c8cbe52c5f":[21,0,0,118,2]
+"structhmap_1_1ConcurrentTileScope.html#a42636c78ce4457f07f9644c8cbe52c5f":[20,0,0,120,2]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX23 =
 {
+"structhmap_1_1TerrainTriMesh_1_1Edge.html#a05d85dd3a216e3de27fee89c72d3650a":[21,0,0,107,0,1],
 "structhmap_1_1TerrainTriMesh_1_1Edge.html#a6a47d9f0ff2b4ae570e1d110d920b48f":[20,0,0,109,0,0],
 "structhmap_1_1TerrainTriMesh_1_1Edge.html#a6a47d9f0ff2b4ae570e1d110d920b48f":[21,0,0,107,0,0],
 "structhmap_1_1TerrainTriMesh_1_1Edge.html#a73341f8d9c9398b96e078037ddd01c52":[20,0,0,109,0,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX23 =
 "structhmap_1_1VirtualArray.html#ab685dda55aa7c9797d2a77e5d75d66c4":[21,0,0,120,13],
 "structhmap_1_1VirtualArray.html#ac46202fbde3f529ab290f38e73b529d6":[20,0,0,122,43],
 "structhmap_1_1VirtualArray.html#ac46202fbde3f529ab290f38e73b529d6":[21,0,0,120,43],
-"structhmap_1_1VirtualArray.html#ac67dd8407b579ec8e8dced6cf45faa7e":[20,0,0,122,21],
-"structhmap_1_1VirtualArray.html#ac67dd8407b579ec8e8dced6cf45faa7e":[21,0,0,120,21]
+"structhmap_1_1VirtualArray.html#ac67dd8407b579ec8e8dced6cf45faa7e":[20,0,0,122,21]
 };

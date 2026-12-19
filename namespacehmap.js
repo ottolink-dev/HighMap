@@ -966,6 +966,7 @@ var namespacehmap =
     [ "flow_fixing_mst_paths", "namespacehmap.html#a397d5d081862e6eca1551acfe0198624", null ],
     [ "flow_fixing_mst_paths", "namespacehmap.html#ab0fe57b3afd4499d08c362d8acd5f6f9", null ],
     [ "flow_fixing_mst_triangulated", "namespacehmap.html#a5fbbe4a3db33c7783faa794c3051ddb4", null ],
+    [ "flow_fixing_priority_flood", "namespacehmap.html#af731b0894d185dd1b761b00b381dadcf", null ],
     [ "flow_stream", "namespacehmap.html#a4cbd6dd7622a26e446901e1608cc3a87", null ],
     [ "flow_stream", "namespacehmap.html#a73c8de9d1feb25ccd5400352662c19dc", null ],
     [ "flow_stream", "namespacehmap.html#a8ec1a8c4669cf56b6f9213102e719d3f", null ],

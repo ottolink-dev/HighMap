@@ -1653,6 +1653,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ab0fe57b3afd4499d08c362d8acd5f6f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes river flow paths resolving depressions via Minimum Spanning <a class="el" href="#a527656b2ec2ff9bbc343a996ea62070e" title="Represents a single tree instance.">Tree</a> (MST) on a triangular mesh generated from a heightmap.  <br /></td></tr>
 <tr class="memitem:a5fbbe4a3db33c7783faa794c3051ddb4" id="r_a5fbbe4a3db33c7783faa794c3051ddb4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fbbe4a3db33c7783faa794c3051ddb4">flow_fixing_mst_triangulated</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, size_t control_points_count=2048, std::uint32_t seed=0, float riverbed_talus=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float elevation_ratio=0.95<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float distance_exponent=2.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float upward_penalization=0.1<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float minimum_depth=1e-4<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float merging_distance=8.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, <a class="el" href="#a2affc745bc33b7555352665745741f90">RadialProfile</a> radial_profile=<a class="el" href="#a2affc745bc33b7555352665745741f90acedc11502bd1441e893fdc5a699b6d59">RadialProfile::RP_SMOOTHSTEP_UPPER</a>, float radial_profile_parameter=2.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_noise_r=nullptr)</td></tr>
 <tr class="memdesc:a5fbbe4a3db33c7783faa794c3051ddb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves flow sinks on a heightmap by computing an MST on a triangular mesh and carving the resulting river paths with trenching.  <br /></td></tr>
+<tr class="memitem:af731b0894d185dd1b761b00b381dadcf" id="r_af731b0894d185dd1b761b00b381dadcf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af731b0894d185dd1b761b00b381dadcf">flow_fixing_priority_flood</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, float riverbed_talus=1e-4<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float carve_ratio=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, bool order_depressions=false, bool <a class="el" href="#a70e5aa1009c3de1d301e0a8994dd8b03">carve_riverbed</a>=false, float talus_riverbank=0.05<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float shoulder_height=0.02<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_noise_r=nullptr, const std::uint8_t *p_outlets=nullptr)</td></tr>
+<tr class="memdesc:af731b0894d185dd1b761b00b381dadcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ensures every non-outlet cell has a strictly descending 8-neighbor flow path to a domain boundary (or custom outlet mask).  <br /></td></tr>
 <tr class="memitem:a4cbd6dd7622a26e446901e1608cc3a87" id="r_a4cbd6dd7622a26e446901e1608cc3a87"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Path.html">Path</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4cbd6dd7622a26e446901e1608cc3a87">flow_stream</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, const glm::ivec2 ij_start, const float elevation_ratio=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const float distance_exponent=2.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const float upward_penalization=100.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const std::vector&lt; <a class="el" href="classhmap_1_1Path.html">Path</a> &gt; &amp;existing_streams={}, const int valley_radius=2, const float valley_factor=0.35<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const bool truncate_at_intersection=false)</td></tr>
 <tr class="memdesc:a4cbd6dd7622a26e446901e1608cc3a87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the optimal flow path from a starting point to the boundary of a given elevation array.  <br /></td></tr>
 <tr class="memitem:a73c8de9d1feb25ccd5400352662c19dc" id="r_a73c8de9d1feb25ccd5400352662c19dc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Path.html">Path</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73c8de9d1feb25ccd5400352662c19dc">flow_stream</a> (const <a class="el" href="classhmap_1_1TerrainTriMesh.html">TerrainTriMesh</a> &amp;mesh, size_t start_vertex_index, float elevation_ratio=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float distance_exponent=2.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float upward_penalization=100.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, bool favor_domain_center=false, const std::vector&lt; <a class="el" href="classhmap_1_1Path.html">Path</a> &gt; &amp;existing_streams={}, float valley_radius=0.02<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float valley_factor=0.35<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, bool truncate_at_intersection=false)</td></tr>
@@ -32135,6 +32137,80 @@ Transport for Terrain Erosion Simulation" (N. McDonald, G. Cordonnier), <a href=
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Carved elevation array with unbroken flow paths. </dd></dl>
+
+</div>
+</div>
+<a id="af731b0894d185dd1b761b00b381dadcf" name="af731b0894d185dd1b761b00b381dadcf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af731b0894d185dd1b761b00b381dadcf">&#9670;&#160;</a></span>flow_fixing_priority_flood()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::flow_fixing_priority_flood </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>riverbed_talus</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1e-4<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>carve_ratio</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>order_depressions</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>carve_riverbed</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>talus_riverbank</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.05<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>shoulder_height</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.02<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_noise_r</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::uint8_t *</td>          <td class="paramname"><span class="paramname"><em>p_outlets</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ensures every non-outlet cell has a strictly descending 8-neighbor flow path to a domain boundary (or custom outlet mask). </p>
+<p>Uses a single-pass exact Priority-Flood with a monotone radix heap to build a spanning forest rooted at the outlets, enforces strict monotonicity by carving (<span class="tt">carve_ratio = 1</span>), filling (<span class="tt">carve_ratio = 0</span>), or blending both solutions, and optionally widens carved channels with a strictly-increasing bank relaxation that preserves the drainage guarantee.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">z</td><td>Input elevation array. </td></tr>
+    <tr><td class="paramname">riverbed_talus</td><td>Minimum slope enforced along flow-tree edges. </td></tr>
+    <tr><td class="paramname">carve_ratio</td><td>Blend between pure fill (<span class="tt">0.f</span>) and pure breach carving (<span class="tt">1.f</span>). </td></tr>
+    <tr><td class="paramname">order_depressions</td><td>Use a min-heap inside depressions instead of a FIFO queue so internal paths follow low valley floors. </td></tr>
+    <tr><td class="paramname">carve_riverbed</td><td>Whether to widen carved channels with a monotonic bank-relaxation pass. </td></tr>
+    <tr><td class="paramname">talus_riverbank</td><td>Target riverbank slope for channel widening. </td></tr>
+    <tr><td class="paramname">shoulder_height</td><td>Vertical height scale over which riverbank slope tapers smoothly toward untouched terrain (<span class="tt">0.f</span> for constant linear talus walls). </td></tr>
+    <tr><td class="paramname">p_noise_r</td><td>Optional noise array modulating riverbank slope. </td></tr>
+    <tr><td class="paramname">p_outlets</td><td>Optional binary outlet mask (row-major <span class="tt">nx * ny</span>, x-fastest). When <span class="tt">nullptr</span>, all border cells act as outlets. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a> with guaranteed unbroken flow paths. </dd></dl>
 
 </div>
 </div>

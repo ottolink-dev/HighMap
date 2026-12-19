@@ -252,19 +252,19 @@ var NAVTREEINDEX =
 "namespacehmap.html#a7c7d934cc5a3a5e1a6f17c09a0e1e51f",
 "namespacehmap.html#ab79c564a249c41caec3367b3d82ebdbf",
 "namespacehmap.html#adaea0522457a624472e5e233ce87e558",
-"namespacehmap_1_1gpu.html#a4f3b7213ac62e6774a7fd1d9ceebb53a",
-"namespacehmap_1_1neighborhood.html#a6b1a4665bde6beaf3b96d40d027083a7",
-"solve__poisson__variable__gpu_8cpp.html",
-"structhmap_1_1ConcurrentTileScope.html#ac9ca3ff33150d7e48e551b54ddea8285",
-"structhmap_1_1MiseParams.html",
-"structhmap_1_1ScopedTimer.html#a2f3f39b91f3e0313debb9de8398b6194",
-"structhmap_1_1TerrainTriMesh_1_1Edge.html#a6a47d9f0ff2b4ae570e1d110d920b48f",
-"structhmap_1_1VirtualArray.html#ac6e25f58944e813be9da550257a33a52",
-"test__blending_8cpp.html#ab5084afe31ee72d4373c3ce160b3a04f",
-"test__flora_8cpp.html#a197dcbcccf6a5be2e68fda3fc44df2d3",
-"test__math_8cpp.html#a9e3a0fe46371f8f5d3b1bd431aca88cb",
-"test__rocks_8cpp.html#aaa10c97c10d9641076e4bdbfc44fefb1",
-"thermal__erosion_8hpp.html"
+"namespacehmap_1_1gpu.html#a4e8be6889c281171b841805b17b42b7f",
+"namespacehmap_1_1neighborhood.html#a3b2652490f6e51df8fa1de6215d86b20",
+"solve__poisson__gauss__seidel_8cpp.html",
+"structhmap_1_1ConcurrentTileScope.html#a42636c78ce4457f07f9644c8cbe52c5f",
+"structhmap_1_1Mat.html#aa469721a9114946e5346e95029a5f5dd",
+"structhmap_1_1ScopedTimer.html",
+"structhmap_1_1TerrainTriMesh_1_1Edge.html#a05d85dd3a216e3de27fee89c72d3650a",
+"structhmap_1_1VirtualArray.html#ac67dd8407b579ec8e8dced6cf45faa7e",
+"test__blending_8cpp.html#aa9dd9e39ae3d02e2719501e0197be39a",
+"test__flora_8cpp.html#a11174fed8be9baf8fad360c0877f02cb",
+"test__math_8cpp.html#a7b1f71f6f6471c3be8890161a817e2fe",
+"test__rocks_8cpp.html#a47e24d0c091fa58e05b7c17e585426e6",
+"texture_8cpp.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

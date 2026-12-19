@@ -1,5 +1,6 @@
 var NAVTREEINDEX22 =
 {
+"structhmap_1_1ScopedTimer.html":[21,0,0,91],
 "structhmap_1_1ScopedTimer.html#a2f3f39b91f3e0313debb9de8398b6194":[20,0,0,93,1],
 "structhmap_1_1ScopedTimer.html#a2f3f39b91f3e0313debb9de8398b6194":[21,0,0,91,1],
 "structhmap_1_1ScopedTimer.html#ad41ee35a3544e14dbef17fe6fafd0024":[20,0,0,93,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX22 =
 "structhmap_1_1TerrainTextureParams.html#afd4d1c04553909a31b2dfbb164ecb7c6":[21,0,0,14,5],
 "structhmap_1_1TerrainTriMesh_1_1Edge.html":[20,0,0,109,0],
 "structhmap_1_1TerrainTriMesh_1_1Edge.html":[21,0,0,107,0],
-"structhmap_1_1TerrainTriMesh_1_1Edge.html#a05d85dd3a216e3de27fee89c72d3650a":[20,0,0,109,0,1],
-"structhmap_1_1TerrainTriMesh_1_1Edge.html#a05d85dd3a216e3de27fee89c72d3650a":[21,0,0,107,0,1]
+"structhmap_1_1TerrainTriMesh_1_1Edge.html#a05d85dd3a216e3de27fee89c72d3650a":[20,0,0,109,0,1]
 };

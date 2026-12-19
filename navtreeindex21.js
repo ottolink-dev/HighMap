@@ -1,5 +1,6 @@
 var NAVTREEINDEX21 =
 {
+"structhmap_1_1Mat.html#aa469721a9114946e5346e95029a5f5dd":[21,0,0,9,0],
 "structhmap_1_1MiseParams.html":[20,0,0,21],
 "structhmap_1_1MiseParams.html":[21,0,0,19],
 "structhmap_1_1MiseParams.html#a022506912199ad2fe033d6277097ba95":[20,0,0,21,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX21 =
 "structhmap_1_1ScatterSeedingOptions.html#acde123c9a6543999f9f9c42fe9e73164":[21,0,0,102,4],
 "structhmap_1_1ScatterSeedingOptions.html#af01f5113d6c658e21a0a3a5978c2e329":[20,0,0,104,0],
 "structhmap_1_1ScatterSeedingOptions.html#af01f5113d6c658e21a0a3a5978c2e329":[21,0,0,102,0],
-"structhmap_1_1ScopedTimer.html":[20,0,0,93],
-"structhmap_1_1ScopedTimer.html":[21,0,0,91]
+"structhmap_1_1ScopedTimer.html":[20,0,0,93]
 };
