@@ -108,9 +108,13 @@ set(STREAM_SOURCES
 if(MSVC)
   set_source_files_properties(${STREAM_SOURCES} PROPERTIES COMPILE_OPTIONS
                                                            /fp:precise)
+  set_source_files_properties(src/scatter/scatter_field.cpp
+                              PROPERTIES COMPILE_OPTIONS /fp:precise)
 else()
   set_source_files_properties(${STREAM_SOURCES} PROPERTIES COMPILE_OPTIONS
                                                            -fno-fast-math)
+  set_source_files_properties(src/scatter/scatter_field.cpp
+                              PROPERTIES COMPILE_OPTIONS -fno-fast-math)
 endif()
 if(HIGHMAP_ENABLE_OPENCV)
   find_package(PNG REQUIRED)

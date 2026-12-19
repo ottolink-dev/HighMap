@@ -19,14 +19,17 @@ classDiagram
     class ScatterField {
         #std::vector~ScatterItem~ items
         +size() size_t
-        +get_items() vector~ScatterItem~
         +filter_by_class(class_id) ScatterField
+        +get_bbox() BBox2D
         +get_class_ids() vector~uint32_t~
-        +prune_collisions(min_distance_factor)
-        +densify(target_count, seed)
+        +prune_collisions()
+        +prune_collisions(other)
+        +resolve_collisions(...)
+        +densify(default_radius)
         +to_density_map(shape, ..., region, comm) Array
-        +set_elevation_from_terrain(terrain)
+        +set_elevation_from_terrain(elevation, uv_rect)
         +to_heightmap(shape, shape_type, ...) Array
+        +to_string() string
     }
 
     class Tree {
@@ -44,8 +47,8 @@ classDiagram
     }
 
     class Forest {
-        +get_trees() vector~Tree~
-        +filter_by_species(species_id) Forest
+        +prune_unviable(species, prune_collisions)
+        +to_string() string
     }
 
     class Rock {
@@ -62,8 +65,10 @@ classDiagram
     }
 
     class RockField {
-        +get_rocks() vector~Rock~
-        +filter_by_material(class_id) RockField
+        +apply_power_law_distribution(...)
+        +apply_slope_sorting(...)
+        +simulate_physics(...)
+        +to_string() string
     }
 
     ScatterItem <|-- Tree : alias

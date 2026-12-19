@@ -4,11 +4,8 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
-#include <iomanip>
-#include <locale>
-#include <map>
-#include <sstream>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -21,8 +18,6 @@
 #include "highmap/world/flora/forest.hpp"
 #include "highmap/world/flora/species.hpp"
 #include "highmap/world/flora/tree.hpp"
-
-#include <unordered_map>
 
 namespace hmap
 {
@@ -130,45 +125,7 @@ void Forest::prune_unviable(const std::vector<Species> &species,
 
 std::string Forest::to_string() const
 {
-  std::ostringstream ss;
-  ss.imbue(std::locale("C"));
-
-  const BBox2D &bbox = get_bbox();
-
-  // count trees and collect average radius per species
-  std::map<uint32_t, size_t> species_counts;
-  std::map<uint32_t, float>  species_radii_sum;
-  for (const auto &tree : items)
-  {
-    species_counts[tree.class_id]++;
-    species_radii_sum[tree.class_id] += tree.radius;
-  }
-
-  ss << "Forest Infos\n";
-  ss << "--------------------------------\n";
-  ss << " total trees : " << items.size() << "\n";
-  ss << " species count : " << species_counts.size() << "\n";
-  ss << " bbox : {" << bbox.min.x << ", " << bbox.max.x << ", " << bbox.min.y
-     << ", " << bbox.max.y << "}\n";
-
-  if (!species_counts.empty())
-  {
-    ss << " species breakdown :\n";
-    for (const auto &[sp_id, count] : species_counts)
-    {
-      float avg_r = (count > 0) ? (species_radii_sum[sp_id] / float(count))
-                                : 0.f;
-      float pct = (items.empty())
-                      ? 0.f
-                      : (100.f * float(count) / float(items.size()));
-      ss << "   - species " << sp_id << ": " << count << " trees ("
-         << std::fixed << std::setprecision(1) << pct << "%, avg radius "
-         << std::setprecision(4) << avg_r << ")\n";
-    }
-  }
-  ss << "--------------------------------";
-
-  return ss.str();
+  return format_summary("Forest", "trees", "species");
 }
 
 } // namespace hmap

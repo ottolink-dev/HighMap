@@ -6,13 +6,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
-#include <iomanip>
-#include <locale>
-#include <map>
-#include <memory>
 #include <numeric>
 #include <random>
-#include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
@@ -20,17 +15,12 @@
 #include "highmap/array.hpp"
 #include "highmap/functions.hpp"
 #include "highmap/geometry/cloud.hpp"
-#include "highmap/geometry/inverse_sampler_2d.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/scatter/scatter_field.hpp"
-#include "highmap/scatter/scatter_item.hpp"
 #include "highmap/world/rocks/rock.hpp"
 #include "highmap/world/rocks/rock_distribution.hpp"
 #include "highmap/world/rocks/rock_field.hpp"
 #include "highmap/world/rocks/rock_simulation.hpp"
-
-#include <format>
-#include <unordered_map>
 
 namespace hmap
 {
@@ -173,43 +163,7 @@ void RockField::simulate_physics(const Array                 &elevation,
 
 std::string RockField::to_string() const
 {
-  std::ostringstream ss;
-  ss.imbue(std::locale("C"));
-
-  const BBox2D &bbox = get_bbox();
-
-  std::map<uint32_t, size_t> rock_counts;
-  std::map<uint32_t, float>  rock_radii_sum;
-  for (const auto &rock : items)
-  {
-    rock_counts[rock.class_id]++;
-    rock_radii_sum[rock.class_id] += rock.radius;
-  }
-
-  ss << "RockField Infos\n";
-  ss << "--------------------------------\n";
-  ss << " total rocks : " << items.size() << "\n";
-  ss << " rock classes count : " << rock_counts.size() << "\n";
-  ss << " bbox : {" << bbox.min.x << ", " << bbox.max.x << ", " << bbox.min.y
-     << ", " << bbox.max.y << "}\n";
-
-  if (!rock_counts.empty())
-  {
-    ss << " rock classes breakdown :\n";
-    for (const auto &[r_id, count] : rock_counts)
-    {
-      float avg_r = (count > 0) ? (rock_radii_sum[r_id] / float(count)) : 0.f;
-      float pct = (items.empty())
-                      ? 0.f
-                      : (100.f * float(count) / float(items.size()));
-      ss << "   - rock class " << r_id << ": " << count << " rocks ("
-         << std::fixed << std::setprecision(1) << pct << "%, avg radius "
-         << std::setprecision(4) << avg_r << ")\n";
-    }
-  }
-  ss << "--------------------------------";
-
-  return ss.str();
+  return format_summary("RockField", "rocks", "rock class");
 }
 
 } // namespace hmap

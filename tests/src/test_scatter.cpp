@@ -877,3 +877,228 @@ TEST(ScatterFieldTest, ToPly)
   file.close();
   std::filesystem::remove(fname);
 }
+
+TEST(ScatterFieldTest, MoveTransfersOwnership)
+{
+  ScatterField field;
+  field.push_back(ScatterItem(0.1f, 0.2f, 0.0f, 1u, 0.05f));
+  field.push_back(ScatterItem(0.3f, 0.4f, 0.0f, 2u, 0.08f));
+
+  const ScatterItem *orig_ptr = field.data();
+  ScatterField       moved(std::move(field));
+
+  EXPECT_EQ(moved.size(), 2u);
+  EXPECT_EQ(moved.data(), orig_ptr);
+  EXPECT_TRUE(field.empty());
+}
+
+TEST(ScatterFieldTest, CloudNegativeRadiusUsesDefault)
+{
+  Cloud cloud;
+  cloud.push_back(Point(0.2f, 0.3f, -2.0f));
+  cloud.push_back(Point(0.4f, 0.5f, 0.0f));
+  cloud.push_back(Point(0.6f, 0.7f, 1.5f));
+
+  ScatterField field(cloud, 3u, 0.25f);
+  ASSERT_EQ(field.size(), 3u);
+  EXPECT_FLOAT_EQ(field[0].radius, 0.25f);
+  EXPECT_FLOAT_EQ(field[1].radius, 0.25f);
+  EXPECT_FLOAT_EQ(field[2].radius, 1.5f);
+}
+
+TEST(ScatterFieldTest, DensifyCollinearAndOutlier)
+{
+  ScatterField collinear;
+  collinear.push_back(ScatterItem(0.0f, 0.0f, 0.0f, 0u, 0.1f));
+  collinear.push_back(ScatterItem(1.0f, 0.0f, 0.0f, 0u, 0.1f));
+  collinear.push_back(ScatterItem(2.0f, 0.0f, 0.0f, 0u, 0.1f));
+  EXPECT_NO_THROW(collinear.densify(0.05f));
+  EXPECT_EQ(collinear.size(), 3u);
+
+  ScatterField skinny;
+  skinny.push_back(ScatterItem(0.0f, 0.0f, 0.0f, 0u, 0.1f));
+  skinny.push_back(ScatterItem(1.0f, 0.0f, 0.0f, 0u, 0.1f));
+  skinny.push_back(ScatterItem(0.5f, 1e-4f, 0.0f, 0u, 0.1f));
+  skinny.densify(0.05f);
+  // circumcenter of the very skinny triangle lies far outside the margin
+  EXPECT_EQ(skinny.size(), 3u);
+}
+
+TEST(ScatterFieldTest, NegativeRadiiDoNotFalseCollide)
+{
+  ScatterField field;
+  field.push_back(ScatterItem(0.0f, 0.0f, 0.0f, 0u, -2.0f));
+  field.push_back(ScatterItem(0.5f, 0.0f, 0.0f, 0u, -3.0f));
+
+  field.prune_collisions();
+  EXPECT_EQ(field.size(), 2u);
+
+  field.resolve_collisions(10, 0.0f);
+  EXPECT_FLOAT_EQ(field[0].position.x, 0.0f);
+  EXPECT_FLOAT_EQ(field[1].position.x, 0.5f);
+}
+
+TEST(ScatterFieldTest, PackInterstitialEdgeCases)
+{
+  ScatterField field;
+  field.push_back(ScatterItem(0.5f, 0.5f, 0.0f, 0u, 0.2f));
+
+  // reversed radii are swapped instead of triggering UB
+  field.pack_interstitial(10, {}, 0.02f, 0.01f, 1u, 7, UvRect::unit());
+  EXPECT_GT(field.size(), 1u);
+
+  // non-positive max radius is a no-op
+  const size_t before_neg = field.size();
+  field.pack_interstitial(10, {}, -0.02f, -0.01f, 1u, 7, UvRect::unit());
+  EXPECT_EQ(field.size(), before_neg);
+
+  // zero-height uv_rect falls back to field bbox or exits safely
+  ScatterField single;
+  single.push_back(ScatterItem(0.5f, 0.5f, 0.0f, 0u, 0.1f));
+  single.pack_interstitial(5,
+                           {},
+                           0.01f,
+                           0.02f,
+                           1u,
+                           7,
+                           UvRect(0.f, 1.f, 0.5f, 0.5f));
+  EXPECT_EQ(single.size(), 1u);
+}
+
+TEST(ScatterFieldTest, SamplingEdgeCasesAndSingleDimArrays)
+{
+  Array single({1, 1}, 0.2f);
+  Array strip_x({4, 1}, 0.8f);
+  Array strip_y({1, 4}, 0.8f);
+
+  ScatterField field;
+  // slightly below u_min=0: must NOT extrapolate into [0, 1]
+  field.push_back(ScatterItem(-0.05f, 0.5f, 42.0f, 0u, 0.1f));
+  // inside [0, 1]
+  field.push_back(ScatterItem(0.5f, 0.5f, 42.0f, 0u, 0.1f));
+
+  field.set_elevation_from_terrain(single, UvRect::unit());
+  EXPECT_FLOAT_EQ(field[0].position.z, 42.0f);
+  EXPECT_FLOAT_EQ(field[1].position.z, 0.2f);
+
+  field.set_elevation_from_terrain(strip_x, UvRect::unit());
+  EXPECT_FLOAT_EQ(field[0].position.z, 42.0f);
+  EXPECT_FLOAT_EQ(field[1].position.z, 0.8f);
+
+  field.set_elevation_from_terrain(strip_y, UvRect::unit());
+  EXPECT_FLOAT_EQ(field[1].position.z, 0.8f);
+
+  // prune_by_field_value keeps the out-of-bounds item and prunes the inside one
+  field.prune_by_field_value(single, {0.5f, 1.0f}, UvRect::unit());
+  ASSERT_EQ(field.size(), 1u);
+  EXPECT_FLOAT_EQ(field[0].position.x, -0.05f);
+}
+
+TEST(ScatterFieldTest, PruneDensityAboveOneAndSingleDim)
+{
+  ScatterField field;
+  for (int i = 0; i < 100; ++i)
+  {
+    field.push_back(ScatterItem(0.5f, 0.5f, 0.0f, 0u, 0.01f));
+  }
+
+  Array high_mask({1, 1}, 5.0f);
+  field.prune_density(high_mask, 0.5f, 42, UvRect::unit());
+  EXPECT_GT(field.size(), 30u);
+  EXPECT_LT(field.size(), 70u);
+
+  // degenerate uv_rect is a safe no-op
+  const size_t before = field.size();
+  field.prune_density(high_mask, 0.5f, 42, UvRect(0.5f, 0.5f, 0.f, 1.f));
+  EXPECT_EQ(field.size(), before);
+}
+
+TEST(ScatterFieldTest, ResolveCollisionsHeterogeneousAndSelfAlias)
+{
+  ScatterField field;
+  // large item and smaller item overlapping with extra neighbors between them
+  field.push_back(ScatterItem(0.0f, 0.0f, 0.0f, 0u, 2.0f));
+  field.push_back(ScatterItem(0.5f, 0.0f, 0.0f, 1u, 0.5f));
+  field.push_back(ScatterItem(0.25f, 0.1f, 0.0f, 2u, 0.1f));
+  field.push_back(ScatterItem(0.25f, -0.1f, 0.0f, 3u, 0.1f));
+
+  // default step_size
+  field.resolve_collisions(50, 0.0f);
+
+  for (size_t i = 0; i < field.size(); ++i)
+  {
+    for (size_t j = i + 1; j < field.size(); ++j)
+    {
+      const float dx = field[i].position.x - field[j].position.x;
+      const float dy = field[i].position.y - field[j].position.y;
+      const float dist = std::sqrt(dx * dx + dy * dy);
+      const float min_dist = field[i].radius + field[j].radius;
+      EXPECT_GE(dist, min_dist - 1e-2f);
+    }
+  }
+
+  // self-aliasing delegates to self-resolve without wiping items
+  field.resolve_collisions(field, 5, 0.0f);
+  EXPECT_EQ(field.size(), 4u);
+
+  // tolerance >= 1.0 returns cleanly
+  field.resolve_collisions(10, 1.0f);
+  EXPECT_EQ(field.size(), 4u);
+}
+
+TEST(ScatterFieldTest, ToDensityMapSingleDimAndInvalidRect)
+{
+  ScatterField field;
+  field.push_back(ScatterItem(0.5f, 0.5f, 0.0f, 0u, 0.1f));
+
+  for (glm::ivec2 shape :
+       {glm::ivec2{1, 1}, glm::ivec2{1, 8}, glm::ivec2{8, 1}})
+  {
+    Array d = field.to_density_map(shape);
+    EXPECT_EQ(d.shape, shape);
+    for (float v : d.vector)
+    {
+      EXPECT_TRUE(std::isfinite(v));
+    }
+  }
+
+  UvTile bad_region(UvRect(0.5f, 0.5f, 0.0f, 1.0f));
+  Array  d_bad = field.to_density_map({8, 8}, 0.0f, std::nullopt, false, bad_region);
+  EXPECT_FLOAT_EQ(d_bad.max(), 0.0f);
+}
+
+TEST(ScatterFieldTest, ToHeightmapHighClassIdAndNegativeRatio)
+{
+  constexpr uint32_t k_high_class = 0x80000001u;
+
+  ScatterField field;
+  field.push_back(ScatterItem(0.25f, 0.25f, 0.0f, 0u, 0.1f));
+  field.push_back(ScatterItem(0.75f, 0.75f, 0.0f, k_high_class, 0.1f));
+
+  glm::ivec2 shape = {64, 64};
+  Array      hmap = field.to_heightmap(shape,
+                                  SCATTER_SHAPE_DISK,
+                                  1.0f,
+                                  std::make_optional<uint32_t>(k_high_class));
+
+  EXPECT_FLOAT_EQ(hmap(16, 16), 0.0f);
+  EXPECT_GT(hmap(48, 48), 0.05f);
+
+  Array rock_map;
+  Array hmap_neg = field.to_heightmap(shape,
+                                      SCATTER_SHAPE_DISK,
+                                      -1.0f,
+                                      std::nullopt,
+                                      &rock_map);
+  EXPECT_FLOAT_EQ(hmap_neg.max(), 0.0f);
+  EXPECT_FLOAT_EQ(rock_map.max(), 0.0f);
+}
+
+TEST(ScatterFieldTest, ToCsvInvalidPathAndEmptyToString)
+{
+  ScatterField empty_field;
+  EXPECT_NE(empty_field.to_string().find("(empty)"), std::string::npos);
+
+  EXPECT_NO_THROW(
+      empty_field.to_csv("/nonexistent_dir_highmap_test/scatter.csv"));
+}

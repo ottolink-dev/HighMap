@@ -237,21 +237,34 @@ float Array::get_value_bicubic_at(int i, int j, float u, float v) const
 
 float Array::get_value_bilinear_at(int i, int j, float u, float v) const
 {
-  if (i == this->shape.x - 1)
+  if (this->shape.x == 1)
+  {
+    i = 0;
+    u = 0.f;
+  }
+  else if (i == this->shape.x - 1)
   {
     i = this->shape.x - 2;
     u = 1.f;
   }
 
-  if (j == this->shape.y - 1)
+  if (this->shape.y == 1)
+  {
+    j = 0;
+    v = 0.f;
+  }
+  else if (j == this->shape.y - 1)
   {
     j = this->shape.y - 2;
     v = 1.f;
   }
 
-  float a10 = (*this)(i + 1, j) - (*this)(i, j);
-  float a01 = (*this)(i, j + 1) - (*this)(i, j);
-  float a11 = (*this)(i + 1, j + 1) - (*this)(i + 1, j) - (*this)(i, j + 1) +
+  const int ip = (this->shape.x > 1) ? i + 1 : 0;
+  const int jp = (this->shape.y > 1) ? j + 1 : 0;
+
+  float a10 = (*this)(ip, j) - (*this)(i, j);
+  float a01 = (*this)(i, jp) - (*this)(i, j);
+  float a11 = (*this)(ip, jp) - (*this)(ip, j) - (*this)(i, jp) +
               (*this)(i, j);
 
   return (*this)(i, j) + a10 * u + a01 * v + a11 * u * v;

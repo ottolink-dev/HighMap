@@ -14,18 +14,20 @@ void kernel scatter_to_heightmap(global float       *heightmap,
                                  const int           shape_type,
                                  const float         height_radius_ratio,
                                  const uint          seed,
-                                 const int           filter_class,
+                                 const int           has_filter,
+                                 const uint          filter_class,
                                  const int           has_rock_map)
 {
   int item_id = get_global_id(0);
   if (item_id >= num_items) return;
 
+  if (height_radius_ratio < 0.0f) return;
+
   uint item_class = items_class[item_id];
-  if (filter_class >= 0 && item_class != (uint)filter_class) return;
+  if (has_filter != 0 && item_class != filter_class) return;
 
   float cx = items_pos_rad[item_id * 4 + 0];
   float cy = items_pos_rad[item_id * 4 + 1];
-  float cz = items_pos_rad[item_id * 4 + 2];
   float radius = items_pos_rad[item_id * 4 + 3];
 
   if (radius <= 0.0f) return;
@@ -66,7 +68,12 @@ void kernel scatter_to_heightmap(global float       *heightmap,
 
     for (int k = 0; k < n_verts; ++k)
     {
-      thetas[k] = base_rot + (2.0f * M_PI_F * (float)k) / (float)n_verts;
+      float angle = base_rot + (2.0f * M_PI_F * (float)k) / (float)n_verts;
+      while (angle < 0.0f)
+        angle += 2.0f * M_PI_F;
+      while (angle >= 2.0f * M_PI_F)
+        angle -= 2.0f * M_PI_F;
+      thetas[k] = angle;
       r_verts[k] = radius * (0.65f + 0.35f * rand(&rng));
     }
   }
@@ -126,14 +133,6 @@ void kernel scatter_to_heightmap(global float       *heightmap,
             int   next_k = (k + 1) % n_verts;
             float t1 = thetas[k];
             float t2 = thetas[next_k];
-            while (t1 < 0.0f)
-              t1 += 2.0f * M_PI_F;
-            while (t1 >= 2.0f * M_PI_F)
-              t1 -= 2.0f * M_PI_F;
-            while (t2 < 0.0f)
-              t2 += 2.0f * M_PI_F;
-            while (t2 >= 2.0f * M_PI_F)
-              t2 -= 2.0f * M_PI_F;
 
             bool in_sector = (t1 < t2) ? (phi >= t1 && phi <= t2)
                                        : (phi >= t1 || phi <= t2);
