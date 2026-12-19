@@ -702,6 +702,44 @@ Array flow_fixing_mst_triangulated(
     const Array  *p_noise_r = nullptr);
 
 /**
+ * @brief Ensures every non-outlet cell has a strictly descending 8-neighbor
+ * flow path to a domain boundary (or custom outlet mask).
+ *
+ * Uses a single-pass exact Priority-Flood with a monotone radix heap to build a
+ * spanning forest rooted at the outlets, enforces strict monotonicity by
+ * carving (`carve_ratio = 1`), filling (`carve_ratio = 0`), or blending both
+ * solutions, and optionally widens carved channels with a strictly-increasing
+ * bank relaxation that preserves the drainage guarantee.
+ *
+ * @param  z                 Input elevation array.
+ * @param  riverbed_talus    Minimum slope enforced along flow-tree edges.
+ * @param  carve_ratio       Blend between pure fill (`0.f`) and pure breach
+ *                           carving (`1.f`).
+ * @param  order_depressions Use a min-heap inside depressions instead of a FIFO
+ *                           queue so internal paths follow low valley floors.
+ * @param  carve_riverbed    Whether to widen carved channels with a monotonic
+ *                           bank-relaxation pass.
+ * @param  talus_riverbank   Target riverbank slope for channel widening.
+ * @param  shoulder_height   Vertical height scale over which riverbank slope
+ *                           tapers smoothly toward untouched terrain (`0.f` for
+ *                           constant linear talus walls).
+ * @param  p_noise_r         Optional noise array modulating riverbank slope.
+ * @param  p_outlets         Optional binary outlet mask (row-major `nx * ny`,
+ *                           x-fastest). When `nullptr`, all border cells act as
+ *                           outlets.
+ * @return                   Array with guaranteed unbroken flow paths.
+ */
+Array flow_fixing_priority_flood(const Array        &z,
+                                 float               riverbed_talus = 1e-4f,
+                                 float               carve_ratio = 1.f,
+                                 bool                order_depressions = false,
+                                 bool                carve_riverbed = false,
+                                 float               talus_riverbank = 0.05f,
+                                 float               shoulder_height = 0.02f,
+                                 const Array        *p_noise_r = nullptr,
+                                 const std::uint8_t *p_outlets = nullptr);
+
+/**
  * @brief Computes the optimal flow path from a starting point to the boundary
  * of a given elevation array.
  *
