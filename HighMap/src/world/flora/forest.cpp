@@ -5,26 +5,24 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
-#include <unordered_map>
 #include <utility>
 #include <vector>
 
 #include "point_sampler/metrics.hpp"
-#include "point_sampler/point.hpp"
 
 #include "highmap/geometry/cloud.hpp"
 #include "highmap/scatter/scatter_field.hpp"
-#include "highmap/scatter/scatter_item.hpp"
 #include "highmap/world/flora/forest.hpp"
+#include "highmap/world/flora/forest_growth.hpp"
 #include "highmap/world/flora/species.hpp"
 #include "highmap/world/flora/tree.hpp"
+
+#include "flora_internal.hpp"
 
 namespace hmap
 {
 
-// ==========================================================================
-//  Constructors
-// ==========================================================================
+// --- Constructors
 
 Forest::Forest(const std::vector<Tree> &trees) : ScatterField(trees)
 {
@@ -53,64 +51,37 @@ void Forest::prune_unviable(const std::vector<Species> &species,
 {
   if (items.size() < 2) return;
 
-  // --- Map Species Definitions for Fast Lookup
+  // --- Map species definitions for fast lookup
 
-  std::unordered_map<uint32_t, Species> species_map;
-  for (const auto &sp : species)
-  {
-    species_map[sp.id] = sp;
-  }
+  const SpeciesLookup lookup(species);
 
-  auto get_species_traits = [&](const Tree &tree) -> Species
-  {
-    size_t s_i = tree.class_id;
-    auto   it = species_map.find(tree.class_id);
-    if (it != species_map.end())
-    {
-      return it->second;
-    }
-    if (s_i < species.size())
-    {
-      return species[s_i];
-    }
-    return Species(tree.class_id, tree.radius);
-  };
+  // --- KD-tree nearest neighbor query
 
-  // --- KD-Tree Nearest Neighbor Query
+  const auto points = flora_internal::to_ps_points_2d(items);
+  const auto neighbors_idx = ps::nearest_neighbors_indices(points, 1);
 
-  std::vector<ps::Point<float, 2>> points;
-  points.reserve(items.size());
-  for (const auto &tree : items)
-  {
-    points.push_back({tree.position.x, tree.position.y});
-  }
-
-  auto neighbors_idx = ps::nearest_neighbors_indices(points, 1);
-
-  // --- Check Minimum Radius / Viability
+  // --- Check minimum radius / viability
 
   std::vector<Tree> viable;
   viable.reserve(items.size());
 
   for (size_t i = 0; i < items.size(); ++i)
   {
-    const Tree &tree = items[i];
-    Species     sp_i = get_species_traits(tree);
+    const Tree   &tree = items[i];
+    const Species sp_i = lookup.get(tree);
 
-    size_t neighbor_idx = neighbors_idx[i].empty() ? i : neighbors_idx[i][0];
-    const Tree &neighbor_tree = items[neighbor_idx];
+    const size_t neighbor_idx = neighbors_idx[i].empty() ? i
+                                                         : neighbors_idx[i][0];
+    const Tree  &neighbor_tree = items[neighbor_idx];
 
-    float dx = tree.position.x - neighbor_tree.position.x;
-    float dy = tree.position.y - neighbor_tree.position.y;
-    float d_nn = std::sqrt(dx * dx + dy * dy);
+    const float dx = tree.position.x - neighbor_tree.position.x;
+    const float dy = tree.position.y - neighbor_tree.position.y;
+    const float d_nn = std::sqrt(dx * dx + dy * dy);
 
-    float r_est = sp_i.competition_factor * d_nn;
+    const float r_est = sp_i.competition_factor * d_nn;
 
     // cull choked plants that cannot meet species radius_min
-    if (r_est < sp_i.radius_min)
-    {
-      continue;
-    }
+    if (r_est < sp_i.radius_min) continue;
 
     viable.push_back(tree);
   }

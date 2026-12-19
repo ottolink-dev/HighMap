@@ -10,16 +10,14 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <unordered_map>
 #include <vector>
 
-#include <glm/glm.hpp>
-
 #include "highmap/array.hpp"
+#include "highmap/spatial/bbox2d.hpp"
 #include "highmap/spatial/uv_tile.hpp"
 #include "highmap/world/flora/forest.hpp"
 #include "highmap/world/flora/species.hpp"
-
-#include <unordered_map>
 
 namespace hmap
 {
@@ -34,9 +32,7 @@ struct InteractionMatrix
   size_t             size = 0;    ///< Number of species (matrix dimension).
   std::vector<float> values = {}; ///< Row-major matrix elements.
 
-  // ==========================================================================
-  //  Constructors
-  // ==========================================================================
+  // --- Constructors
 
   InteractionMatrix() = default;
 
@@ -48,9 +44,7 @@ struct InteractionMatrix
    */
   explicit InteractionMatrix(size_t num_species, float default_val = 0.0f);
 
-  // ==========================================================================
-  //  Accessors & Mutators
-  // ==========================================================================
+  // --- Accessors & mutators
 
   /**
    * @brief Fills the entire matrix with a constant value.
@@ -82,9 +76,7 @@ struct InteractionMatrix
    */
   void set_symmetric(size_t s1, size_t s2, float value);
 
-  // ==========================================================================
-  //  Factory Methods
-  // ==========================================================================
+  // --- Factory methods
 
   /**
    * @brief Creates a matrix with specified diagonal values and constant
@@ -153,9 +145,7 @@ struct InteractionMatrix
   static InteractionMatrix uniform(size_t num_species, float val);
 };
 
-// ============================================================================
-//  Growth & Thinning Functions (Alphabetically Sorted)
-// ============================================================================
+// --- Growth and thinning functions
 
 /**
  * @brief Adjusts tree radii based on nearest-neighbor distances and species
@@ -199,7 +189,7 @@ Forest grow_forest_competition_nn(
     const Array                &max_radius_scale = {},
     float                       max_radius_scale_strength = 1.0f,
     bool                        prune_unviable = true,
-    const BBox2D               &bbox = BBox2D{});
+    const BBox2D               &bbox = BBox2D::unit());
 
 /**
  * @brief Adjusts tree radii based on Voronoi cell areas and species competition
@@ -246,7 +236,7 @@ Forest grow_forest_competition_voronoi(
     const Array                &max_radius_scale = {},
     float                       max_radius_scale_strength = 1.0f,
     bool                        prune_unviable = true,
-    const BBox2D               &bbox = BBox2D{});
+    const BBox2D               &bbox = BBox2D::unit());
 
 /**
  * @brief Simulates iterative plant growth with neighborhood competition and
@@ -284,7 +274,7 @@ Forest grow_forest_iterative(const Forest               &forest,
                              const Array             &max_radius_scale = {},
                              float         max_radius_scale_strength = 1.0f,
                              bool          prune_unviable = true,
-                             const BBox2D &bbox = BBox2D{},
+                             const BBox2D &bbox = BBox2D::unit(),
                              const UvTile &region = UvTile::unit());
 
 /**
@@ -319,7 +309,7 @@ Forest grow_forest_soft_core(const Forest               &forest,
                              const Array             &max_radius_scale = {},
                              float         max_radius_scale_strength = 1.0f,
                              uint32_t      seed = 0,
-                             const BBox2D &bbox = BBox2D{});
+                             const BBox2D &bbox = BBox2D::unit());
 
 /**
  * @struct ForestScaleSampler
@@ -328,12 +318,12 @@ Forest grow_forest_soft_core(const Forest               &forest,
  */
 struct ForestScaleSampler
 {
-  const Array  *scale_array = nullptr;
-  const BBox2D &bbox = BBox2D{};
-  float         strength = 1.0f;
-  float         bbox_dx = 1.0f;
-  float         bbox_dy = 1.0f;
-  bool          active = false;
+  const Array *scale_array = nullptr;
+  BBox2D       bbox = BBox2D::unit();
+  float        strength = 1.0f;
+  float        bbox_dx = 1.0f;
+  float        bbox_dy = 1.0f;
+  bool         active = false;
 
   ForestScaleSampler(const Array  &array,
                      float         strength_factor,
@@ -349,15 +339,17 @@ struct ForestScaleSampler
 struct SpeciesLookup
 {
   std::unordered_map<uint32_t, Species> map;
-  const std::vector<Species>           *list = nullptr;
+  std::unordered_map<uint32_t, size_t>  id_to_index;
 
   explicit SpeciesLookup(const std::vector<Species> &species);
 
   Species get(const Tree &tree) const;
 
   float get_alpha(const Species           &sp_i,
-                  size_t                   s_j,
+                  uint32_t                 other_id,
                   const InteractionMatrix &matrix) const;
+
+  size_t matrix_index(uint32_t class_id) const;
 };
 
 } // namespace hmap

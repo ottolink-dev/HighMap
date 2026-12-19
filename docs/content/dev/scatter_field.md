@@ -111,8 +111,8 @@ Simulation algorithms take instance fields alongside descriptor arrays. This kee
 
 ### Flora Subsystem (`Forest`)
 `Forest` models vegetation and tree distributions.
-- **Seeding**: `seed_forest_density` and `seed_forest_species` populate `Forest` instances using environmental suitability rasters (slope, elevation, moisture) and species weights.
-- **Simulation**: Biological competition is simulated via `grow_forest_competition` and `simulate_forest_cycle`, which iterate through the `Tree` instances and adjust radii or eliminate suppressed individuals based on canopy overlap.
+- **Seeding**: `build_tree_density`, `seed_forest_clusters`, and `seed_forest_kmeans` populate `Forest` instances using environmental suitability rasters (slope, elevation, aspect, moisture), exclusion masks, and species definitions.
+- **Simulation**: Biological competition is simulated via `grow_forest_competition_nn`, `grow_forest_competition_voronoi`, `grow_forest_iterative`, `grow_forest_soft_core`, and `Forest::prune_unviable`, which adjust tree radii or eliminate suppressed individuals based on neighbor proximity, Voronoi territory, canopy overlap, or soft-core repulsion.
 
 ### Rocks Subsystem (`RockField`)
 `RockField` models talus slopes, scree fields, and boulder deposits.

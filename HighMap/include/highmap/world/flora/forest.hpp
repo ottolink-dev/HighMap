@@ -26,9 +26,7 @@ namespace hmap
 class Forest : public ScatterField
 {
 public:
-  // ==========================================================================
-  //  Constructors
-  // ==========================================================================
+  // --- Constructors
 
   /**
    * @brief Default constructor initializing an empty forest.
@@ -64,7 +62,7 @@ public:
    *
    * @param cloud          Input point cloud.
    * @param species_id     Species identifier assigned to all imported trees.
-   * @param default_radius Default radius assigned if point value is 0.
+   * @param default_radius Default radius assigned if point value is <= 1e-6.
    */
   Forest(const Cloud &cloud,
          uint32_t     species_id = 0,

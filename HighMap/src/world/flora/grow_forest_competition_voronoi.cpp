@@ -4,18 +4,20 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <exception>
+#include <numbers>
 #include <utility>
 #include <vector>
 
 #include "highmap/array.hpp"
 #include "highmap/math/core.hpp"
-#include "highmap/scatter/scatter_field.hpp"
-#include "highmap/scatter/scatter_item.hpp"
 #include "highmap/terrain_tri_mesh.hpp"
 #include "highmap/world/flora/forest.hpp"
 #include "highmap/world/flora/forest_growth.hpp"
 #include "highmap/world/flora/species.hpp"
 #include "highmap/world/flora/tree.hpp"
+
+#include "flora_internal.hpp"
 
 namespace hmap
 {
@@ -31,87 +33,89 @@ Forest grow_forest_competition_voronoi(
 {
   if (forest.empty()) return Forest();
 
-  ForestScaleSampler sampler(max_radius_scale, max_radius_scale_strength, bbox);
-  SpeciesLookup      lookup(species);
+  const ForestScaleSampler sampler(max_radius_scale,
+                                   max_radius_scale_strength,
+                                   bbox);
+  const SpeciesLookup      lookup(species);
 
-  // if fewer than 3 trees, triangulate cannot form triangles -> fallback to
-  // species clamping
+  // if fewer than 3 trees, triangulation cannot form triangles
   if (forest.size() < 3)
   {
-    std::vector<Tree> result;
-    result.reserve(forest.size());
-    for (const auto &t : forest)
-    {
-      Species sp_i = lookup.get(t);
-      float   s = sampler.sample(t.position.x, t.position.y);
-      float   r_max_eff = lerp(sp_i.radius_min, sp_i.radius_max, s);
-      Tree    grown_tree = t;
-      grown_tree.radius = std::clamp(t.radius, sp_i.radius_min, r_max_eff);
-      result.push_back(grown_tree);
-    }
-    return Forest(std::move(result));
+    return flora_internal::clamp_forest_radii(forest, lookup, sampler);
   }
 
-  // --- Build 3D Points for Delaunay Triangulation (TerrainTriMesh)
+  // --- Build 3D points for Delaunay triangulation (TerrainTriMesh)
 
   std::vector<glm::vec3> points;
   points.reserve(forest.size());
+
   for (const auto &tree : forest)
   {
+    if (!std::isfinite(tree.position.x) || !std::isfinite(tree.position.y))
+    {
+      return flora_internal::clamp_forest_radii(forest, lookup, sampler);
+    }
+
     points.push_back(glm::vec3(tree.position.x, tree.position.y, 0.0f));
   }
 
-  TerrainTriMesh     mesh(points);
-  std::vector<float> vertex_areas = mesh.get_vertex_areas(false);
+  std::vector<float> vertex_areas;
+  bool               triangulation_failed = false;
 
-  // If mesh failed to produce any triangles (e.g. collinear points)
-  if (mesh.get_triangles().empty() || vertex_areas.size() != forest.size())
+  try
   {
-    std::vector<Tree> result;
-    result.reserve(forest.size());
-    for (const auto &t : forest)
+    const TerrainTriMesh mesh(points);
+
+    if (mesh.get_triangles().empty())
     {
-      Species sp_i = lookup.get(t);
-      float   s = sampler.sample(t.position.x, t.position.y);
-      float   r_max_eff = lerp(sp_i.radius_min, sp_i.radius_max, s);
-      Tree    grown_tree = t;
-      grown_tree.radius = std::clamp(t.radius, sp_i.radius_min, r_max_eff);
-      result.push_back(grown_tree);
+      triangulation_failed = true;
     }
-    return Forest(std::move(result));
+    else
+    {
+      vertex_areas = mesh.get_vertex_areas(false);
+    }
+  }
+  catch (const std::exception &)
+  {
+    triangulation_failed = true;
   }
 
-  // --- Compute Potential Growing Space & Radii
+  if (triangulation_failed || vertex_areas.size() != forest.size())
+  {
+    return flora_internal::clamp_forest_radii(forest, lookup, sampler);
+  }
+
+  // --- Compute potential growing space and radii
 
   std::vector<Tree> result;
   result.reserve(forest.size());
 
-  const float inv_pi = 1.0f / static_cast<float>(M_PI);
+  const float inv_pi = 1.0f / std::numbers::pi_v<float>;
 
   for (size_t i = 0; i < forest.size(); ++i)
   {
-    const Tree &tree = forest[i];
-    Species     sp_i = lookup.get(tree);
+    const Tree   &tree = forest[i];
+    const Species sp_i = lookup.get(tree);
 
     // determine species competition factor alpha
-    float alpha = lookup.get_alpha(sp_i, sp_i.id, competition_matrix);
+    const float alpha = lookup.get_alpha(sp_i, sp_i.id, competition_matrix);
 
     // territory area and unconstrained equivalent radius
-    float area_i = std::max(0.0f, vertex_areas[i]);
-    float r_raw = std::sqrt(area_i * inv_pi);
+    const float area_i = std::isfinite(vertex_areas[i])
+                             ? std::max(0.0f, vertex_areas[i])
+                             : 0.0f;
+    const float r_raw = std::sqrt(area_i * inv_pi);
 
     // scale max_radius locally if array is provided
-    float s = sampler.sample(tree.position.x, tree.position.y);
-    float r_max_eff = lerp(sp_i.radius_min, sp_i.radius_max, s);
+    const float s = sampler.sample(tree.position.x, tree.position.y);
+    const float r_max_eff = std::max(sp_i.radius_min,
+                                     lerp(sp_i.radius_min, sp_i.radius_max, s));
 
     // estimated crown radius
-    float r_est = alpha * r_raw;
+    const float r_est = alpha * r_raw;
 
-    // check viability
-    if (prune_unviable && r_est < sp_i.radius_min)
-    {
-      continue; // cull choked plant
-    }
+    // cull choked plant
+    if (prune_unviable && r_est < sp_i.radius_min) continue;
 
     Tree grown_tree = tree;
     grown_tree.radius = std::clamp(r_est, sp_i.radius_min, r_max_eff);
@@ -120,7 +124,8 @@ Forest grow_forest_competition_voronoi(
 
   Forest grown_forest(std::move(result));
 
-  if (prune_unviable) grown_forest.prune_unviable(species, true);
+  // avoid re-pruning Voronoi-viable trees with the nearest-neighbor heuristic
+  if (prune_unviable) grown_forest.prune_collisions();
 
   return grown_forest;
 }

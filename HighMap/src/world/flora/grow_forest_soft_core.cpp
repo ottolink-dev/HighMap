@@ -11,15 +11,13 @@
 #include <vector>
 
 #include "highmap/array.hpp"
-#include "highmap/internal/validation.hpp"
 #include "highmap/math/core.hpp"
-#include "highmap/scatter/scatter_field.hpp"
 #include "highmap/world/flora/forest.hpp"
 #include "highmap/world/flora/forest_growth.hpp"
 #include "highmap/world/flora/species.hpp"
 #include "highmap/world/flora/tree.hpp"
 
-#include <unordered_map>
+#include "flora_internal.hpp"
 
 namespace hmap
 {
@@ -36,10 +34,12 @@ Forest grow_forest_soft_core(const Forest               &forest,
 {
   if (forest.empty()) return Forest();
 
-  ForestScaleSampler sampler(max_radius_scale, max_radius_scale_strength, bbox);
-  SpeciesLookup      lookup(species);
+  const ForestScaleSampler sampler(max_radius_scale,
+                                   max_radius_scale_strength,
+                                   bbox);
+  const SpeciesLookup      lookup(species);
 
-  size_t max_target = (target_count == 0) ? forest.size() : target_count;
+  const size_t max_target = (target_count == 0) ? forest.size() : target_count;
 
   // build interaction distances matrix if empty from species
   InteractionMatrix eff_repulsion_dist = repulsion_distances;
@@ -51,7 +51,7 @@ Forest grow_forest_soft_core(const Forest               &forest,
   InteractionMatrix eff_repulsion_str = repulsion_strengths;
   if (eff_repulsion_str.size == 0)
   {
-    size_t num_sp = std::max<size_t>(1, species.size());
+    const size_t num_sp = std::max<size_t>(1, species.size());
     eff_repulsion_str = InteractionMatrix::uniform(num_sp, 1.0f);
   }
 
@@ -88,92 +88,71 @@ Forest grow_forest_soft_core(const Forest               &forest,
             indices.end(),
             [&](size_t a, size_t b) { return priorities[a] < priorities[b]; });
 
-  auto assign_final_radius = [&](const Tree &t) -> Tree
-  {
-    Tree    res = t;
-    Species sp_i = lookup.get(t);
-    float   s = sampler.sample(t.position.x, t.position.y);
-    float   r_max_eff = lerp(sp_i.radius_min, sp_i.radius_max, s);
-    res.radius = std::clamp(t.radius, sp_i.radius_min, r_max_eff);
-    return res;
-  };
-
   if (max_r <= 1e-6f)
   {
     std::vector<Tree> accepted;
-    accepted.reserve(std::min(max_target, forest.size()));
-    for (size_t i = 0; i < std::min(max_target, indices.size()); ++i)
+    const size_t      limit = std::min(max_target, indices.size());
+    accepted.reserve(limit);
+
+    for (size_t i = 0; i < limit; ++i)
     {
-      accepted.push_back(assign_final_radius(forest[indices[i]]));
+      accepted.push_back(
+          flora_internal::clamp_tree_radius(forest[indices[i]],
+                                            lookup,
+                                            sampler));
     }
+
     return Forest(std::move(accepted));
   }
 
-  // --- Spatial Hash Grid for Neighbor Lookup
+  // --- Spatial hash grid for neighbor lookup
 
-  float                                            cell_size = max_r;
-  std::unordered_map<int64_t, std::vector<size_t>> grid;
-
-  auto compute_cell = [&](float x, float y) -> std::pair<int, int>
-  {
-    int gx = static_cast<int>(std::floor((x - bbox.min.x) / cell_size));
-    int gy = static_cast<int>(std::floor((y - bbox.min.y) / cell_size));
-    return {gx, gy};
-  };
-
-  auto make_key = [](int gx, int gy) -> int64_t
-  {
-    return (static_cast<int64_t>(gx) << 32) ^
-           (static_cast<int64_t>(gy) & 0xFFFFFFFF);
-  };
+  // 3x3 search covers distances up to 3 * max_r when cell_size = 3 * max_r
+  flora_internal::FloraSpatialHashGrid2D grid(3.0f * max_r, bbox.min);
 
   std::vector<Tree> accepted;
   accepted.reserve(std::min(max_target, forest.size()));
 
   for (size_t idx : indices)
   {
-    const Tree &p = forest[idx];
-    auto [gx, gy] = compute_cell(p.position.x, p.position.y);
+    const Tree  &p = forest[idx];
+    const size_t p_idx = lookup.matrix_index(p.class_id);
 
     float survival_prob = 1.0f;
 
-    for (int dy = -1; dy <= 1; ++dy)
-    {
-      for (int dx = -1; dx <= 1; ++dx)
-      {
-        int64_t key = make_key(gx + dx, gy + dy);
-        auto    it = grid.find(key);
-        if (it == grid.end()) continue;
-
-        for (size_t accepted_idx : it->second)
+    grid.for_each_neighbor(
+        p.position.x,
+        p.position.y,
+        [&](size_t accepted_idx)
         {
           const Tree &q = accepted[accepted_idx];
 
-          float dist_sq = (p.position.x - q.position.x) *
-                              (p.position.x - q.position.x) +
-                          (p.position.y - q.position.y) *
-                              (p.position.y - q.position.y);
+          const float dx = p.position.x - q.position.x;
+          const float dy = p.position.y - q.position.y;
+          const float dist_sq = dx * dx + dy * dy;
 
-          float r = eff_repulsion_dist.get(p.class_id, q.class_id);
-          float theta = eff_repulsion_str.get(p.class_id, q.class_id);
+          const size_t q_idx = lookup.matrix_index(q.class_id);
+          const float  r = eff_repulsion_dist.get(p_idx, q_idx);
+          const float  theta = eff_repulsion_str.get(p_idx, q_idx);
 
           if (r > 1e-6f && theta > 1e-6f)
           {
-            float r_sq = r * r;
+            const float r_sq = r * r;
+
             if (dist_sq < 9.0f * r_sq)
             {
-              float factor = 1.0f - theta * std::exp(-dist_sq / r_sq);
+              const float factor = 1.0f - theta * std::exp(-dist_sq / r_sq);
               survival_prob *= std::max(0.0f, factor);
             }
           }
-        }
-      }
-    }
+
+          return true;
+        });
 
     if (dist_uni(rng) < survival_prob)
     {
-      accepted.push_back(assign_final_radius(p));
-      grid[make_key(gx, gy)].push_back(accepted.size() - 1);
+      accepted.push_back(flora_internal::clamp_tree_radius(p, lookup, sampler));
+      grid.insert(p.position.x, p.position.y, accepted.size() - 1);
 
       if (accepted.size() >= max_target) break;
     }

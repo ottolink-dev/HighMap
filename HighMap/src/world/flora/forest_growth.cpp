@@ -2,21 +2,19 @@
    Public License. The full license is in the file LICENSE, distributed with
    this software. */
 #include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <random>
 #include <vector>
 
-#include "highmap/internal/validation.hpp"
 #include "highmap/world/flora/forest_growth.hpp"
 #include "highmap/world/flora/species.hpp"
 
 namespace hmap
 {
 
-// ============================================================================
-//  InteractionMatrix Implementation
-// ============================================================================
+// --- InteractionMatrix implementation
 
 InteractionMatrix::InteractionMatrix(size_t num_species, float default_val)
     : size(num_species), values(num_species * num_species, default_val)
@@ -95,9 +93,9 @@ InteractionMatrix InteractionMatrix::random(size_t   num_species,
                                             bool     symmetric)
 {
   InteractionMatrix                     mat(num_species);
+  const float                           offset = std::abs(random_offset);
   std::mt19937                          rng(seed);
-  std::uniform_real_distribution<float> dist(1.0f - random_offset,
-                                             1.0f + random_offset);
+  std::uniform_real_distribution<float> dist(1.0f - offset, 1.0f + offset);
 
   if (symmetric)
   {

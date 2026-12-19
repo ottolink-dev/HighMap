@@ -1,4 +1,6 @@
 #include <cmath>
+#include <filesystem>
+#include <fstream>
 #include <vector>
 
 #include <glm/glm.hpp>
@@ -252,6 +254,8 @@ TEST(ForestTest, ToCsv)
   EXPECT_NE(line1.find("1.5"), std::string::npos);
   EXPECT_NE(line1.find("2.5"), std::string::npos);
   EXPECT_NE(line2.find("6.0"), std::string::npos);
+
+  std::filesystem::remove(csv_path);
 }
 
 TEST(ForestTest, PruneDensity)
@@ -261,7 +265,7 @@ TEST(ForestTest, PruneDensity)
     forest.push_back(Tree(0.5f, 0.5f, 0.f, 0u, 1.0f));
 
   // ratio 0.0 -> all pruned
-  Array mask({10, 10}, 0.5f);
+  Array mask(glm::ivec2(10, 10), 0.5f);
   forest.prune_density(mask, 0.0f, 42);
   EXPECT_EQ(forest.size(), 0u);
   EXPECT_TRUE(forest.empty());
@@ -295,13 +299,16 @@ TEST(ForestTest, ToPng)
   f1.close();
 
   // with background array
-  Array       bg({128, 128}, 0.5f);
+  Array       bg(glm::ivec2(128, 128), 0.5f);
   std::string png_with_bg = "test_forest_with_bg.png";
   forest.to_png(png_with_bg, {256, 256}, bg);
 
   std::ifstream f2(png_with_bg, std::ios::binary);
   EXPECT_TRUE(f2.is_open());
   f2.close();
+
+  std::filesystem::remove(png_no_bg);
+  std::filesystem::remove(png_with_bg);
 }
 
 TEST(ForestTest, ShuffleClasses)
@@ -357,8 +364,8 @@ TEST(ForestTest, PruneUnviable)
 
 TEST(ForestSeedingTest, SeedForestClustersWithRejection)
 {
-  Array density({64, 64}, 1.0f);
-  Array exclusion({64, 64}, 0.0f);
+  Array density(glm::ivec2(64, 64), 1.0f);
+  Array exclusion(glm::ivec2(64, 64), 0.0f);
 
   ForestSeedingOptions options;
   options.seed = 1234;
@@ -375,4 +382,242 @@ TEST(ForestSeedingTest, SeedForestClustersWithRejection)
                                   options);
 
   EXPECT_EQ(f.size(), tree_count);
+}
+
+// --- Audit Regression Tests
+
+TEST(SpeciesTest, ConstructorSanitizesInvalidValues)
+{
+  const Species inverted(7u, 1.0f, -2.0f, 0.8f, 0.4f, 0.5f);
+  EXPECT_FLOAT_EQ(inverted.weight, 0.0f);
+  EXPECT_FLOAT_EQ(inverted.radius_min, 0.8f);
+  EXPECT_FLOAT_EQ(inverted.radius_max, 0.8f);
+
+  const Species negative(8u, -3.0f, 1.0f, -1.0f, -1.0f, 0.4f);
+  EXPECT_FLOAT_EQ(negative.radius, 0.0f);
+  EXPECT_FLOAT_EQ(negative.radius_min, 0.0f);
+  EXPECT_FLOAT_EQ(negative.radius_max, 0.0f);
+}
+
+TEST(InteractionMatrixTest, RandomHandlesNegativeOffset)
+{
+  const InteractionMatrix mat = InteractionMatrix::random(3, 42, -0.25f, true);
+  ASSERT_EQ(mat.size, 3u);
+
+  for (size_t i = 0; i < 3; ++i)
+  {
+    for (size_t j = 0; j < 3; ++j)
+    {
+      EXPECT_GE(mat.get(i, j), 0.75f);
+      EXPECT_LE(mat.get(i, j), 1.25f);
+    }
+  }
+}
+
+TEST(ForestGrowthTest, ScaleSamplerOwnsTemporaryBbox)
+{
+  Array scale(glm::ivec2(4, 4), 0.0f);
+  for (int j = 0; j < 4; ++j)
+  {
+    for (int i = 0; i < 4; ++i)
+    {
+      scale(i, j) = static_cast<float>(i) / 3.0f;
+    }
+  }
+
+  // construct with a temporary BBox2D to verify value storage
+  ForestScaleSampler sampler(scale, 1.0f, BBox2D(10.0f, 20.0f, 30.0f, 40.0f));
+
+  EXPECT_TRUE(float_eq(sampler.sample(10.0f, 35.0f), 0.0f, 1e-4f));
+  EXPECT_TRUE(float_eq(sampler.sample(20.0f, 35.0f), 1.0f, 1e-4f));
+  EXPECT_TRUE(float_eq(sampler.sample(15.0f, 35.0f), 0.5f, 1e-4f));
+}
+
+TEST(ForestGrowthTest, SoftCoreRepelsBeyondOneMaxRadius)
+{
+  // trees sit in old cell_size = max_r cells (0, 0) and (3, 0) at dist = 2.01
+  Forest forest;
+  forest.push_back(Tree(0.995f, 0.5f, 0.0f, 0u, 0.2f));
+  forest.push_back(Tree(3.005f, 0.5f, 0.0f, 0u, 0.2f));
+
+  const std::vector<Species> species = {
+      Species(0u, 0.2f, 1.0f, 0.1f, 0.5f, 0.4f)};
+  const InteractionMatrix dist = InteractionMatrix::uniform(1, 1.0f);
+  const InteractionMatrix strength = InteractionMatrix::uniform(1, 1.0f);
+  const BBox2D            bbox(0.0f, 10.0f, 0.0f, 10.0f);
+
+  size_t thinned_count = 0;
+
+  for (uint32_t seed = 0; seed < 600; ++seed)
+  {
+    const Forest out = grow_forest_soft_core(forest,
+                                             species,
+                                             dist,
+                                             strength,
+                                             0,
+                                             {},
+                                             1.0f,
+                                             seed,
+                                             bbox);
+    if (out.size() < 2u) thinned_count++;
+  }
+
+  EXPECT_GT(thinned_count, 0u);
+}
+
+TEST(ForestGrowthTest, VoronoiCollinearDoesNotThrow)
+{
+  Forest forest;
+  forest.push_back(Tree(0.0f, 0.0f, 0.0f, 0u, 0.5f));
+  forest.push_back(Tree(1.0f, 0.0f, 0.0f, 0u, 0.5f));
+  forest.push_back(Tree(2.0f, 0.0f, 0.0f, 0u, 0.5f));
+
+  const std::vector<Species> species = {
+      Species(0u, 0.2f, 1.0f, 0.1f, 0.3f, 0.4f)};
+
+  Forest out;
+  EXPECT_NO_THROW(out = grow_forest_competition_voronoi(forest, species));
+  ASSERT_EQ(out.size(), 3u);
+
+  for (const auto &tree : out)
+  {
+    EXPECT_TRUE(float_eq(tree.radius, 0.3f));
+  }
+}
+
+TEST(ForestGrowthTest, VoronoiPreservesViableCloseNeighbors)
+{
+  Forest forest;
+  forest.push_back(Tree(0.0f, 0.0f, 0.0f, 0u, 0.1f));
+  forest.push_back(Tree(10.0f, 0.0f, 0.0f, 0u, 0.1f));
+  forest.push_back(Tree(0.0f, 10.0f, 0.0f, 0u, 0.1f));
+  forest.push_back(Tree(10.0f, 10.0f, 0.0f, 0u, 0.1f));
+  forest.push_back(Tree(5.0f, 5.0f, 0.0f, 0u, 0.1f));
+  forest.push_back(Tree(5.3f, 5.0f, 0.0f, 0u, 0.1f));
+
+  // NN heuristic gives 0.2 * 0.3 = 0.06 < 0.1, whereas Voronoi areas are large
+  const std::vector<Species> species = {
+      Species(0u, 0.1f, 1.0f, 0.1f, 0.14f, 0.2f)};
+
+  const Forest out = grow_forest_competition_voronoi(forest,
+                                                     species,
+                                                     {},
+                                                     {},
+                                                     1.0f,
+                                                     true);
+  EXPECT_EQ(out.size(), 6u);
+}
+
+TEST(ForestGrowthTest, IterativeZeroIterationsConsistent)
+{
+  const std::vector<Species> species = {
+      Species(0u, 0.5f, 1.0f, 0.2f, 0.8f, 0.4f)};
+
+  Forest single;
+  single.push_back(Tree(1.0f, 1.0f, 0.0f, 0u, 2.5f));
+  const Forest out_single = grow_forest_iterative(single, species, 0, 0.2f);
+  ASSERT_EQ(out_single.size(), 1u);
+  EXPECT_TRUE(float_eq(out_single[0].radius, 2.5f));
+
+  Forest pair;
+  pair.push_back(Tree(0.0f, 0.0f, 0.0f, 0u, 2.5f));
+  pair.push_back(Tree(0.01f, 0.0f, 0.0f, 0u, 2.5f));
+  const Forest out_pair = grow_forest_iterative(pair, species, 0, 0.2f);
+  ASSERT_EQ(out_pair.size(), 2u);
+  EXPECT_TRUE(float_eq(out_pair[0].radius, 2.5f));
+  EXPECT_TRUE(float_eq(out_pair[1].radius, 2.5f));
+}
+
+TEST(ForestGrowthTest, NonContiguousSpeciesIds)
+{
+  const std::vector<Species> species = {
+      Species(10u, 0.5f, 1.0f, 0.9f, 1.5f, 0.5f),
+      Species(20u, 0.5f, 1.0f, 0.8f, 1.5f, 0.5f),
+  };
+
+  // prune_unviable must not fall back to species[0] for unknown class_id 0
+  // (species[0] has radius_min=0.9 which would prune trees at dist=0.5, while
+  // unknown Species(0u, 0.02f) has radius_min=0.01 and survives)
+  Forest prune_forest;
+  prune_forest.push_back(Tree(0.0f, 0.0f, 0.0f, 0u, 0.02f));
+  prune_forest.push_back(Tree(0.5f, 0.0f, 0.0f, 0u, 0.02f));
+  prune_forest.push_back(Tree(10.0f, 0.0f, 0.0f, 20u, 0.5f));
+  prune_forest.prune_unviable(species, false);
+  ASSERT_EQ(prune_forest.size(), 3u);
+  EXPECT_EQ(prune_forest[0].class_id, 0u);
+  EXPECT_EQ(prune_forest[1].class_id, 0u);
+  EXPECT_EQ(prune_forest[2].class_id, 20u);
+
+  // grow_forest_competition_nn uses matrix index instead of raw class_id
+  InteractionMatrix comp(2, 0.5f);
+  comp.set(0, 1, 1.2f);
+  Forest nn_forest;
+  nn_forest.push_back(Tree(0.0f, 0.0f, 0.0f, 10u, 0.5f));
+  nn_forest.push_back(Tree(1.0f, 0.0f, 0.0f, 20u, 0.5f));
+  const Forest nn_out = grow_forest_competition_nn(nn_forest,
+                                                   species,
+                                                   comp,
+                                                   {},
+                                                   1.0f,
+                                                   false);
+  ASSERT_EQ(nn_out.size(), 2u);
+  EXPECT_TRUE(float_eq(nn_out[0].radius, 1.2f));
+
+  // grow_forest_soft_core uses matrix index instead of raw class_id
+  Forest sc_input;
+  sc_input.push_back(Tree(0.5f, 0.5f, 0.0f, 10u, 0.5f));
+  sc_input.push_back(Tree(0.5f, 0.5f, 0.0f, 20u, 0.5f));
+  const InteractionMatrix rep_dist = InteractionMatrix::uniform(2, 10.0f);
+  const InteractionMatrix rep_str = InteractionMatrix::uniform(2, 1.0f);
+  const Forest            sc_out = grow_forest_soft_core(sc_input,
+                                              species,
+                                              rep_dist,
+                                              rep_str,
+                                              0,
+                                              {},
+                                              1.0f,
+                                              42,
+                                              BBox2D(0.0f, 2.0f, 0.0f, 2.0f));
+  EXPECT_EQ(sc_out.size(), 1u);
+
+  // seed_forest_clusters preserves custom Species::id values
+  Array                density(glm::ivec2(32, 32), 1.0f);
+  ForestSeedingOptions opts;
+  opts.seed = 7;
+  opts.species = species;
+  const Forest seeded = seed_forest_clusters(2, 20, density, {}, 0.05f, 4, opts);
+  ASSERT_EQ(seeded.size(), 20u);
+
+  for (const auto &tree : seeded)
+  {
+    EXPECT_TRUE(tree.class_id == 10u || tree.class_id == 20u);
+  }
+}
+
+TEST(ForestSeedingTest, NegativeDensityAndZeroWeightSpecies)
+{
+  Array density(glm::ivec2(16, 16), -1.0f);
+  density(8, 8) = 1.0f;
+
+  // negative cells must not cancel positive density or wrap tree quotas
+  ForestSeedingOptions opts;
+  opts.seed = 11;
+  opts.species = {
+      Species(0u, 0.1f, 0.0f),
+      Species(1u, 0.1f, 1.0f),
+      Species(2u, 0.1f, 1.0f),
+  };
+
+  const Forest clustered = seed_forest_clusters(3,
+                                                11,
+                                                density,
+                                                {},
+                                                0.05f,
+                                                4,
+                                                opts);
+  ASSERT_EQ(clustered.size(), 11u);
+  EXPECT_EQ(clustered.filter_by_class(0u).size(), 0u);
+
+  const Forest kmeans = seed_forest_kmeans(3, 12, density, {}, 0.0f, 3, opts);
+  EXPECT_EQ(kmeans.size(), 12u);
 }

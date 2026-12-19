@@ -8,16 +8,15 @@
 #include <vector>
 
 #include "point_sampler/metrics.hpp"
-#include "point_sampler/point.hpp"
 
 #include "highmap/array.hpp"
 #include "highmap/math/core.hpp"
-#include "highmap/scatter/scatter_field.hpp"
-#include "highmap/scatter/scatter_item.hpp"
 #include "highmap/world/flora/forest.hpp"
 #include "highmap/world/flora/forest_growth.hpp"
 #include "highmap/world/flora/species.hpp"
 #include "highmap/world/flora/tree.hpp"
+
+#include "flora_internal.hpp"
 
 namespace hmap
 {
@@ -32,64 +31,55 @@ Forest grow_forest_competition_nn(const Forest               &forest,
 {
   if (forest.empty()) return Forest();
 
-  ForestScaleSampler sampler(max_radius_scale, max_radius_scale_strength, bbox);
-  SpeciesLookup      lookup(species);
+  const ForestScaleSampler sampler(max_radius_scale,
+                                   max_radius_scale_strength,
+                                   bbox);
+  const SpeciesLookup      lookup(species);
 
   // if only 1 tree, clamp according to its species if available
   if (forest.size() == 1)
   {
-    Tree    t = forest[0];
-    Species sp_i = lookup.get(t);
-    float   s = sampler.sample(t.position.x, t.position.y);
-    float   r_max_eff = lerp(sp_i.radius_min, sp_i.radius_max, s);
-    t.radius = std::clamp(t.radius, sp_i.radius_min, r_max_eff);
-    return Forest(std::vector<Tree>{t});
+    return Forest(std::vector<Tree>{
+        flora_internal::clamp_tree_radius(forest[0], lookup, sampler)});
   }
 
-  // --- Build 2D Point List for Nearest Neighbor Query
+  // --- Build 2D point list for nearest neighbor query
 
-  std::vector<ps::Point<float, 2>> points;
-  points.reserve(forest.size());
-  for (const auto &tree : forest)
-  {
-    points.push_back({tree.position.x, tree.position.y});
-  }
-
-  auto neighbors_idx = ps::nearest_neighbors_indices(points, 1);
+  const auto points = flora_internal::to_ps_points_2d(forest);
+  const auto neighbors_idx = ps::nearest_neighbors_indices(points, 1);
 
   std::vector<Tree> result;
   result.reserve(forest.size());
 
   for (size_t i = 0; i < forest.size(); ++i)
   {
-    const Tree &tree = forest[i];
-    Species     sp_i = lookup.get(tree);
+    const Tree   &tree = forest[i];
+    const Species sp_i = lookup.get(tree);
 
     // find distance to closest neighbor
-    size_t neighbor_idx = neighbors_idx[i].empty() ? i : neighbors_idx[i][0];
-    const Tree &neighbor_tree = forest[neighbor_idx];
+    const size_t neighbor_idx = neighbors_idx[i].empty() ? i
+                                                         : neighbors_idx[i][0];
+    const Tree  &neighbor_tree = forest[neighbor_idx];
 
-    float dx = tree.position.x - neighbor_tree.position.x;
-    float dy = tree.position.y - neighbor_tree.position.y;
-    float d_nn = std::sqrt(dx * dx + dy * dy);
+    const float dx = tree.position.x - neighbor_tree.position.x;
+    const float dy = tree.position.y - neighbor_tree.position.y;
+    const float d_nn = std::sqrt(dx * dx + dy * dy);
 
     // determine pairwise competition factor alpha
-    float alpha = lookup.get_alpha(sp_i,
-                                   neighbor_tree.class_id,
-                                   competition_matrix);
+    const float alpha = lookup.get_alpha(sp_i,
+                                         neighbor_tree.class_id,
+                                         competition_matrix);
 
     // scale max_radius locally if array is provided
-    float s = sampler.sample(tree.position.x, tree.position.y);
-    float r_max_eff = lerp(sp_i.radius_min, sp_i.radius_max, s);
+    const float s = sampler.sample(tree.position.x, tree.position.y);
+    const float r_max_eff = std::max(sp_i.radius_min,
+                                     lerp(sp_i.radius_min, sp_i.radius_max, s));
 
     // estimated crown radius
-    float r_est = alpha * d_nn;
+    const float r_est = alpha * d_nn;
 
-    // check viability
-    if (prune_unviable && r_est < sp_i.radius_min)
-    {
-      continue; // cull choked plant
-    }
+    // cull choked plant
+    if (prune_unviable && r_est < sp_i.radius_min) continue;
 
     Tree grown_tree = tree;
     grown_tree.radius = std::clamp(r_est, sp_i.radius_min, r_max_eff);

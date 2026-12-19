@@ -110,6 +110,9 @@ if(MSVC)
                                                            /fp:precise)
   set_source_files_properties(
       src/scatter/scatter_field.cpp
+      src/terrain_tri_mesh/terrain_tri_mesh.cpp
+      src/world/flora/grow_forest_competition_voronoi.cpp
+      src/world/flora/grow_forest_soft_core.cpp
       src/world/rocks/rock_field.cpp
       src/world/rocks/rock_simulation.cpp
       PROPERTIES COMPILE_OPTIONS /fp:precise)
@@ -118,6 +121,9 @@ else()
                                                            -fno-fast-math)
   set_source_files_properties(
       src/scatter/scatter_field.cpp
+      src/terrain_tri_mesh/terrain_tri_mesh.cpp
+      src/world/flora/grow_forest_competition_voronoi.cpp
+      src/world/flora/grow_forest_soft_core.cpp
       src/world/rocks/rock_field.cpp
       src/world/rocks/rock_simulation.cpp
       PROPERTIES COMPILE_OPTIONS -fno-fast-math)

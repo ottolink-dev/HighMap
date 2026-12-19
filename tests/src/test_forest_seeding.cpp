@@ -4,6 +4,7 @@
 #include <glm/glm.hpp>
 
 #include "highmap/array.hpp"
+#include "highmap/virtual_array/virtual_array.hpp"
 #include "highmap/world/flora.hpp"
 
 #include <gtest/gtest.h>

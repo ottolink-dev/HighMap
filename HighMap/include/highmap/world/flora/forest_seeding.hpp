@@ -15,9 +15,9 @@
 #include <glm/glm.hpp>
 
 #include "highmap/array.hpp"
+#include "highmap/core/communicator_interface.hpp"
+#include "highmap/spatial/bbox2d.hpp"
 #include "highmap/spatial/uv_tile.hpp"
-#include "highmap/virtual_array/communicator.hpp"
-#include "highmap/virtual_array/virtual_array.hpp"
 #include "highmap/world/flora/forest.hpp"
 #include "highmap/world/flora/species.hpp"
 
@@ -30,15 +30,13 @@ namespace hmap
  */
 struct ForestSeedingOptions
 {
-  BBox2D bbox = BBox2D{};             ///< Bounding box {xmin, xmax, ymin, ymax}.
+  BBox2D bbox = BBox2D::unit();       ///< Domain bounding box.
   uint32_t seed = 0;                  ///< Random number generator seed.
   float    exclusion_threshold = 0.f; ///< Threshold for exclusion map masking.
   std::vector<Species> species = {};  ///< Optional Species definitions.
 };
 
-// ============================================================================
-//  Seeding Functions (Alphabetically Sorted)
-// ============================================================================
+// --- Seeding functions
 
 /**
  * @brief Computes an environmental suitability criteria map in [0, 1]
@@ -108,7 +106,7 @@ Array build_tree_density(const Array &heightmap,
 Forest seed_forest_clusters(size_t                      species_count,
                             size_t                      tree_count,
                             const Array                &density,
-                            const Array                &exclusion,
+                            const Array                &exclusion = {},
                             float                       cluster_spread = 0.05f,
                             size_t                      points_per_cluster = 8,
                             const ForestSeedingOptions &options = {},
@@ -140,7 +138,7 @@ Forest seed_forest_clusters(size_t                      species_count,
 Forest seed_forest_kmeans(size_t                      species_count,
                           size_t                      tree_count,
                           const Array                &density,
-                          const Array                &exclusion,
+                          const Array                &exclusion = {},
                           float                       cluster_randomness = 0.0f,
                           size_t                      k_neighbors = 4,
                           const ForestSeedingOptions &options = {},

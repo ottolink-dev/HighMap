@@ -2,13 +2,12 @@
    Public License. The full license is in the file LICENSE, distributed with
    this software. */
 #include <algorithm>
-#include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <numeric>
 #include <random>
-#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -25,18 +24,17 @@
 #include "highmap/math/array.hpp"
 #include "highmap/range.hpp"
 #include "highmap/selector.hpp"
-#include "highmap/virtual_array/virtual_array.hpp"
 #include "highmap/world/flora/forest.hpp"
 #include "highmap/world/flora/forest_seeding.hpp"
 #include "highmap/world/flora/species.hpp"
 #include "highmap/world/flora/tree.hpp"
 
+#include "flora_internal.hpp"
+
 namespace hmap
 {
 
-// ============================================================================
-//  Seeding Functions (Alphabetically Sorted)
-// ============================================================================
+// --- Seeding functions
 
 Array build_tree_density(const Array &heightmap,
                          float        min_elev,
@@ -58,21 +56,29 @@ Array build_tree_density(const Array &heightmap,
   // validate inputs
   if (!validate_non_empty(heightmap)) return Array();
 
-  // --- Elevation Criterion
+  // --- Elevation criterion
 
-  Array cz = select_range(heightmap, min_elev, max_elev, elev_transition_width);
+  Array cz;
+  if (weight_elev > 0.0f)
+  {
+    cz = select_range(heightmap, min_elev, max_elev, elev_transition_width);
+  }
 
-  // --- Talus / Slope Criterion
+  // --- Talus / slope criterion
 
-  Array gn = gradient_norm(heightmap);
-  Array cg = 1.0f - threshold_smooth(gn, min_talus, max_talus);
+  Array cg;
+  if (weight_talus > 0.0f)
+  {
+    const Array gn = gradient_norm(heightmap);
+    cg = 1.0f - threshold_smooth(gn, min_talus, max_talus);
+  }
 
-  // --- Aspect Angle Criterion
+  // --- Aspect angle criterion
 
   Array ca;
   if (weight_angle > 0.0f) ca = select_angle(heightmap, angle, angle_width);
 
-  // --- Topographic Wetness Index Criterion
+  // --- Topographic wetness index criterion
 
   Array cw;
   if (weight_twi > 0.0f)
@@ -81,7 +87,7 @@ Array build_tree_density(const Array &heightmap,
     remap(cw);
   }
 
-  // --- Combine Density Layers
+  // --- Combine density layers
 
   std::vector<const Array *> layers;
   std::vector<float>         weights;
@@ -110,41 +116,40 @@ Array build_tree_density(const Array &heightmap,
     weights.push_back(weight_twi);
   }
 
-  bool has_secondary = !secondary_density.vector.empty() ||
-                       secondary_density.shape.x > 0;
-  if (has_secondary && weight_secondary > 0.0f)
+  if (flora_internal::has_array_input(secondary_density) &&
+      weight_secondary > 0.0f)
   {
     if (!validate_non_empty(secondary_density) ||
         !validate_same_shape(heightmap, secondary_density))
+    {
       return Array();
+    }
 
     layers.push_back(&secondary_density);
     weights.push_back(weight_secondary);
   }
 
   // failsafe if all weights are zero
-  Array density;
+  Array density = layers.empty() ? Array(heightmap.shape, 1.0f)
+                                 : build_density_linear(layers, weights);
 
-  if (layers.empty())
-    density = Array(heightmap.shape, 1.0f);
-  else
-    density = build_density_linear(layers, weights);
+  // --- Exclusion mask
 
-  // --- Exclusion Mask
-
-  bool has_exclusion = !exclusion_mask.vector.empty() ||
-                       exclusion_mask.shape.x > 0;
-  if (has_exclusion)
+  if (flora_internal::has_array_input(exclusion_mask))
   {
     if (!validate_non_empty(exclusion_mask) ||
         !validate_same_shape(heightmap, exclusion_mask))
+    {
       return Array();
+    }
 
-    for (int j = 0; j < density.shape.y; ++j)
-      for (int i = 0; i < density.shape.x; ++i)
+    for (size_t i = 0; i < density.vector.size(); ++i)
+    {
+      if (exclusion_mask.vector[i] > exclusion_threshold)
       {
-        if (exclusion_mask(i, j) > exclusion_threshold) density(i, j) = 0.0f;
+        density.vector[i] = 0.0f;
       }
+    }
   }
 
   return density;
@@ -160,161 +165,147 @@ Forest seed_forest_clusters(size_t                      species_count,
                             const UvTile               &region,
                             ICommunicator              &comm)
 {
-  // validate inputs
-  if (species_count == 0 || tree_count == 0 || points_per_cluster == 0 ||
-      !validate_non_empty(density))
-    return Forest();
+  if (points_per_cluster == 0) return Forest();
 
-  float width = options.bbox.max.x - options.bbox.min.x;
-  float height = options.bbox.max.y - options.bbox.min.y;
-  if (width <= 1e-7f || height <= 1e-7f) return Forest();
+  const auto ctx = flora_internal::prepare_forest_seeding(species_count,
+                                                          tree_count,
+                                                          density,
+                                                          exclusion,
+                                                          options,
+                                                          region,
+                                                          comm);
+  if (!ctx.valid) return Forest();
 
-  BBox2D local_bbox(options.bbox.min.x + region.uv_rect.u_min * width,
-                    options.bbox.min.x + region.uv_rect.u_max * width,
-                    options.bbox.min.y + region.uv_rect.v_min * height,
-                    options.bbox.min.y + region.uv_rect.v_max * height);
-
-  // --- Modulate Density by Exclusion Map
-
-  Array effective_density = density;
-  bool  has_exclusion = !exclusion.vector.empty() || exclusion.shape.x > 0;
-
-  if (has_exclusion)
-  {
-    if (!validate_non_empty(exclusion) ||
-        !validate_same_shape(density, exclusion))
-      return Forest();
-
-    for (int j = 0; j < density.shape.y; ++j)
-      for (int i = 0; i < density.shape.x; ++i)
-      {
-        if (exclusion(i, j) > options.exclusion_threshold)
-          effective_density(i, j) = 0.0f;
-      }
-  }
-
-  // --- Collective Density Reduction & Local Tree Quota
-
-  float local_sum = effective_density.sum();
-  float total_sum = comm.all_reduce(local_sum, ReduceOp::Sum);
-  if (total_sum <= 1e-7f) return Forest();
-
-  size_t local_tree_count = tree_count;
-  if (comm.size() > 1)
-  {
-    local_tree_count = static_cast<size_t>(
-        std::round(static_cast<float>(tree_count) * (local_sum / total_sum)));
-  }
-  if (local_tree_count == 0) return Forest();
-
-  uint32_t local_seed = (comm.size() > 1)
-                            ? (options.seed +
-                               static_cast<uint32_t>(comm.rank()) * 1999u + 17u)
-                            : options.seed;
-
-  InverseSampler2D sampler(effective_density, local_seed, local_bbox);
+  InverseSampler2D sampler(ctx.effective_density,
+                           ctx.local_seed,
+                           ctx.local_bbox);
   if (sampler.get_total_weight() <= 1e-7f) return Forest();
 
-  // --- Determine Species Quotas
-
-  std::vector<float> effective_weights;
-  std::vector<float> effective_radii;
-
-  if (!options.species.empty())
-  {
-    effective_weights.reserve(options.species.size());
-    effective_radii.reserve(options.species.size());
-    for (const auto &sp : options.species)
-    {
-      effective_weights.push_back(sp.weight);
-      effective_radii.push_back(sp.radius);
-    }
-  }
+  // --- Determine species quotas
 
   std::vector<size_t> species_tree_counts(species_count, 0);
-  if (effective_weights.size() == species_count)
-  {
-    float total_w = 0.0f;
-    for (float w : effective_weights)
-      total_w += std::max(0.0f, w);
 
-    if (total_w > 1e-6f)
+  if (options.species.size() == species_count)
+  {
+    float  total_w = 0.0f;
+    size_t adjust_idx = species_count;
+
+    for (size_t s = 0; s < species_count; ++s)
+    {
+      const float w = std::max(0.0f, options.species[s].weight);
+
+      if (w > 0.0f && adjust_idx == species_count) adjust_idx = s;
+      total_w += w;
+    }
+
+    if (total_w > 1e-6f && adjust_idx < species_count)
     {
       size_t allocated = 0;
+
       for (size_t s = 0; s < species_count; ++s)
       {
-        float norm_w = std::max(0.0f, effective_weights[s]) / total_w;
+        const float norm_w = std::max(0.0f, options.species[s].weight) /
+                             total_w;
         species_tree_counts[s] = static_cast<size_t>(
-            std::round(static_cast<float>(local_tree_count) * norm_w));
+            std::round(static_cast<float>(ctx.local_tree_count) * norm_w));
         allocated += species_tree_counts[s];
       }
 
-      // adjust difference due to rounding
-      if (allocated < local_tree_count)
-        species_tree_counts[0] += (local_tree_count - allocated);
-      else if (allocated > local_tree_count &&
-               species_tree_counts[0] >= (allocated - local_tree_count))
-        species_tree_counts[0] -= (allocated - local_tree_count);
+      // adjust rounding difference on positive-weight species
+      if (allocated < ctx.local_tree_count)
+      {
+        species_tree_counts[adjust_idx] += (ctx.local_tree_count - allocated);
+      }
+      else if (allocated > ctx.local_tree_count)
+      {
+        size_t excess = allocated - ctx.local_tree_count;
+
+        const size_t first_take = std::min(excess,
+                                           species_tree_counts[adjust_idx]);
+        species_tree_counts[adjust_idx] -= first_take;
+        excess -= first_take;
+
+        for (size_t s = 0; s < species_count && excess > 0; ++s)
+        {
+          if (s == adjust_idx) continue;
+
+          const size_t take = std::min(excess, species_tree_counts[s]);
+          species_tree_counts[s] -= take;
+          excess -= take;
+        }
+      }
     }
   }
   else
   {
-    size_t base_count = local_tree_count / species_count;
-    size_t remainder = local_tree_count % species_count;
+    const size_t base_count = ctx.local_tree_count / species_count;
+    const size_t remainder = ctx.local_tree_count % species_count;
+
     for (size_t s = 0; s < species_count; ++s)
+    {
       species_tree_counts[s] = base_count + (s < remainder ? 1 : 0);
+    }
   }
 
-  // --- Generate Clusters per Species
+  // --- Generate clusters per species
 
   std::vector<Tree> candidate_trees;
-  candidate_trees.reserve(local_tree_count);
+  candidate_trees.reserve(ctx.local_tree_count);
 
   for (size_t s = 0; s < species_count; ++s)
   {
-    if (species_tree_counts[s] == 0) continue;
+    const size_t target_s = species_tree_counts[s];
+    if (target_s == 0) continue;
 
-    size_t target_s = species_tree_counts[s];
-    size_t cluster_count = std::max<size_t>(
+    const size_t cluster_count = std::max<size_t>(
         1,
         (target_s + points_per_cluster - 1) / points_per_cluster);
 
-    auto parent_samples = sampler.sample(cluster_count);
+    const auto parent_samples = sampler.sample(cluster_count);
 
-    float default_radius = (s < effective_radii.size())
-                               ? effective_radii[s]
-                               : HMAP_DEFAULT_TREE_RADIUS;
+    const uint32_t species_id = (s < options.species.size())
+                                    ? options.species[s].id
+                                    : static_cast<uint32_t>(s);
+    const float    default_radius = (s < options.species.size())
+                                        ? options.species[s].radius
+                                        : HMAP_DEFAULT_TREE_RADIUS;
 
     size_t count_for_s = 0;
+
     for (size_t c = 0; c < cluster_count && count_for_s < target_s; ++c)
     {
-      float cx = parent_samples[0][c];
-      float cy = parent_samples[1][c];
+      const float cx = parent_samples[0][c];
+      const float cy = parent_samples[1][c];
 
-      size_t pts_to_sample = std::min(points_per_cluster,
-                                      target_s - count_for_s);
+      const size_t pts_to_sample = std::min(points_per_cluster,
+                                            target_s - count_for_s);
       if (pts_to_sample == 0) break;
 
-      BBox2D cluster_bbox(cx - cluster_spread,
-                          cx + cluster_spread,
-                          cy - cluster_spread,
-                          cy + cluster_spread);
+      const BBox2D cluster_bbox(cx - cluster_spread,
+                                cx + cluster_spread,
+                                cy - cluster_spread,
+                                cy + cluster_spread);
 
       for (size_t k = 0; k < pts_to_sample; ++k)
       {
-        glm::vec2 pt = sampler.sample(cluster_bbox);
+        const glm::vec2 pt = sampler.sample(cluster_bbox);
+
         candidate_trees.emplace_back(pt.x,
                                      pt.y,
                                      0.0f,
-                                     static_cast<uint32_t>(s),
+                                     species_id,
                                      default_radius);
         count_for_s++;
       }
     }
   }
 
-  Forest forest(std::move(candidate_trees));
-  return forest;
+  flora_internal::filter_excluded_trees(candidate_trees,
+                                        exclusion,
+                                        options.exclusion_threshold,
+                                        ctx.local_bbox);
+
+  return Forest(std::move(candidate_trees));
 }
 
 Forest seed_forest_kmeans(size_t                      species_count,
@@ -327,93 +318,46 @@ Forest seed_forest_kmeans(size_t                      species_count,
                           const UvTile               &region,
                           ICommunicator              &comm)
 {
-  // validate inputs
-  if (species_count == 0 || tree_count == 0 || !validate_non_empty(density))
-    return Forest();
+  const auto ctx = flora_internal::prepare_forest_seeding(species_count,
+                                                          tree_count,
+                                                          density,
+                                                          exclusion,
+                                                          options,
+                                                          region,
+                                                          comm);
+  if (!ctx.valid) return Forest();
 
-  float width = options.bbox.max.x - options.bbox.min.x;
-  float height = options.bbox.max.y - options.bbox.min.y;
-  if (width <= 1e-7f || height <= 1e-7f) return Forest();
-
-  BBox2D local_bbox(options.bbox.min.x + region.uv_rect.u_min * width,
-                    options.bbox.min.x + region.uv_rect.u_max * width,
-                    options.bbox.min.y + region.uv_rect.v_min * height,
-                    options.bbox.min.y + region.uv_rect.v_max * height);
-
-  // --- Modulate Density by Exclusion Map
-
-  Array effective_density = density;
-  bool  has_exclusion = !exclusion.vector.empty() || exclusion.shape.x > 0;
-
-  if (has_exclusion)
-  {
-    if (!validate_non_empty(exclusion) ||
-        !validate_same_shape(density, exclusion))
-      return Forest();
-
-    for (int j = 0; j < density.shape.y; ++j)
-      for (int i = 0; i < density.shape.x; ++i)
-      {
-        if (exclusion(i, j) > options.exclusion_threshold)
-          effective_density(i, j) = 0.0f;
-      }
-  }
-
-  // --- Collective Density Reduction & Local Tree Quota
-
-  float local_sum = effective_density.sum();
-  float total_sum = comm.all_reduce(local_sum, ReduceOp::Sum);
-  if (total_sum <= 1e-7f) return Forest();
-
-  size_t local_tree_count = tree_count;
-  if (comm.size() > 1)
-  {
-    local_tree_count = static_cast<size_t>(
-        std::round(static_cast<float>(tree_count) * (local_sum / total_sum)));
-  }
-  if (local_tree_count == 0) return Forest();
-
-  uint32_t local_seed = (comm.size() > 1)
-                            ? (options.seed +
-                               static_cast<uint32_t>(comm.rank()) * 1999u + 17u)
-                            : options.seed;
-
-  InverseSampler2D sampler(effective_density, local_seed, local_bbox);
+  InverseSampler2D sampler(ctx.effective_density,
+                           ctx.local_seed,
+                           ctx.local_bbox);
   if (sampler.get_total_weight() <= 1e-7f) return Forest();
 
-  // --- Sample Coordinates Using 2D Inverse Sampling
+  // --- Sample coordinates using 2D inverse sampling
 
-  std::vector<float> effective_radii;
-  if (!options.species.empty())
-  {
-    effective_radii.reserve(options.species.size());
-    for (const auto &sp : options.species)
-      effective_radii.push_back(sp.radius);
-  }
-
-  // generate candidate point positions based on the 2d probability density
-  auto   samples = sampler.sample(local_tree_count);
-  size_t actual_count = samples[0].size();
+  const auto   samples = sampler.sample(ctx.local_tree_count);
+  const size_t actual_count = samples[0].size();
   if (actual_count == 0) return Forest();
 
-  // --- Cluster and Tag Species
+  // --- Cluster and tag species
 
   std::vector<Tree> candidate_trees;
   candidate_trees.reserve(actual_count);
 
   if (species_count == 1 || actual_count == 1)
   {
-    // single species: assign all sampled points to species 0
-    float default_radius = (!effective_radii.empty())
-                               ? effective_radii[0]
-                               : HMAP_DEFAULT_TREE_RADIUS;
+    const uint32_t species_id = (!options.species.empty())
+                                    ? options.species[0].id
+                                    : 0u;
+    const float    default_radius = (!options.species.empty())
+                                        ? options.species[0].radius
+                                        : HMAP_DEFAULT_TREE_RADIUS;
 
     for (size_t i = 0; i < actual_count; ++i)
     {
       candidate_trees.emplace_back(samples[0][i],
                                    samples[1][i],
                                    0.0f,
-                                   0u,
+                                   species_id,
                                    default_radius);
     }
   }
@@ -422,6 +366,7 @@ Forest seed_forest_kmeans(size_t                      species_count,
     // construct point list for spatial neighbor analysis
     std::vector<ps::Point<float, 2>> points;
     points.reserve(actual_count);
+
     for (size_t i = 0; i < actual_count; ++i)
     {
       points.push_back(ps::Point<float, 2>({samples[0][i], samples[1][i]}));
@@ -433,31 +378,42 @@ Forest seed_forest_kmeans(size_t                      species_count,
     // (dmin) and average distance (davg) to nearest neighbors. this
     // characterizes whether a point is in a dense cluster core, transition
     // zone, or isolated. note that species abundance emerges from cluster
-    // geometry and options.species_weights is not taken into account.
-    size_t safe_k_neighbors = std::min(std::max<size_t>(1, k_neighbors),
-                                       actual_count - 1);
+    // geometry and Species::weight is not taken into account.
+    const size_t safe_k_neighbors = std::min(std::max<size_t>(1, k_neighbors),
+                                             actual_count - 1);
 
-    auto idx = ps::nearest_neighbors_indices(points, safe_k_neighbors);
+    const auto idx = ps::nearest_neighbors_indices(points, safe_k_neighbors);
 
     std::vector<float> dist_min;
     std::vector<float> dist_avg;
     dist_min.reserve(idx.size());
     dist_avg.reserve(idx.size());
 
-    float min_dmin = 1e9f, max_dmin = 0.f;
-    float min_davg = 1e9f, max_davg = 0.f;
+    float min_dmin = std::numeric_limits<float>::infinity();
+    float max_dmin = 0.0f;
+    float min_davg = std::numeric_limits<float>::infinity();
+    float max_davg = 0.0f;
 
     for (size_t k = 0; k < idx.size(); ++k)
     {
-      float  dmin = 1e9f;
-      float  davg = 0.f;
-      size_t n_nbrs = idx[k].size();
+      float        dmin = std::numeric_limits<float>::infinity();
+      float        davg = 0.0f;
+      const size_t n_nbrs = idx[k].size();
 
       for (size_t r = 0; r < n_nbrs; ++r)
       {
-        float dist = ps::distance_squared(points[k], points[idx[k][r]]);
+        const float dist = ps::distance_squared(points[k], points[idx[k][r]]);
         dmin = std::min(dist, dmin);
         davg += dist;
+      }
+
+      if (n_nbrs > 0)
+      {
+        davg /= static_cast<float>(n_nbrs);
+      }
+      else
+      {
+        dmin = 0.0f;
       }
 
       dist_min.push_back(dmin);
@@ -470,15 +426,15 @@ Forest seed_forest_kmeans(size_t                      species_count,
     }
 
     // add scalable random component in [0, 1] to features if requested
-    float rand_amount = std::clamp(cluster_randomness, 0.0f, 1.0f);
+    const float rand_amount = std::clamp(cluster_randomness, 0.0f, 1.0f);
 
     if (rand_amount > 0.0f)
     {
-      std::mt19937                          rng(local_seed + 1);
+      std::mt19937                          rng(ctx.local_seed + 1);
       std::uniform_real_distribution<float> dist_uni(-0.5f, 0.5f);
 
-      float span_min = std::max(1e-6f, max_dmin - min_dmin);
-      float span_avg = std::max(1e-6f, max_davg - min_davg);
+      const float span_min = std::max(1e-6f, max_dmin - min_dmin);
+      const float span_avg = std::max(1e-6f, max_davg - min_davg);
 
       for (size_t k = 0; k < idx.size(); ++k)
       {
@@ -488,12 +444,12 @@ Forest seed_forest_kmeans(size_t                      species_count,
     }
 
     // merge [dmin, davg] into 2d feature points for k-means partitioning
-    std::vector<ps::Point<float, 2>> data = ps::merge_by_dimension<float, 2>(
-        {dist_min, dist_avg});
+    const std::vector<ps::Point<float, 2>> data =
+        ps::merge_by_dimension<float, 2>({dist_min, dist_avg});
 
     // cluster points in the compactness feature space (data is normalized
     // internally)
-    size_t k_clusters = std::min(species_count, actual_count);
+    const size_t k_clusters = std::min(species_count, actual_count);
     auto [centroids, labels] = ps::kmeans_clustering(data, k_clusters);
 
     // establish correspondence between cluster compactness and species radii:
@@ -501,13 +457,12 @@ Forest seed_forest_kmeans(size_t                      species_count,
     // correspond to species with smaller radii, while clusters with larger
     // neighbor distances (sparse areas) correspond to species with larger
     // radii.
-    std::vector<uint32_t> cluster_to_species(k_clusters);
-    for (size_t c = 0; c < k_clusters; ++c)
-    {
-      cluster_to_species[c] = static_cast<uint32_t>(c);
-    }
+    std::vector<size_t> cluster_to_species_idx(k_clusters);
+    std::iota(cluster_to_species_idx.begin(),
+              cluster_to_species_idx.end(),
+              0);
 
-    if (!effective_radii.empty() && effective_radii.size() == k_clusters)
+    if (!options.species.empty() && options.species.size() == species_count)
     {
       // sort cluster indices by centroid distance in compactness feature space
       std::vector<size_t> cluster_order(k_clusters);
@@ -516,38 +471,38 @@ Forest seed_forest_kmeans(size_t                      species_count,
                 cluster_order.end(),
                 [&centroids](size_t a, size_t b)
                 {
-                  float norm_a = centroids[a][0] + centroids[a][1];
-                  float norm_b = centroids[b][0] + centroids[b][1];
+                  const float norm_a = centroids[a][0] + centroids[a][1];
+                  const float norm_b = centroids[b][0] + centroids[b][1];
                   return norm_a < norm_b;
                 });
 
-      // sort available species indices by their radii ascending
-      size_t num_species = std::min(species_count, effective_radii.size());
-      std::vector<size_t> species_order(num_species);
+      // sort species indices by their radii ascending
+      std::vector<size_t> species_order(species_count);
       std::iota(species_order.begin(), species_order.end(), 0);
       std::sort(species_order.begin(),
                 species_order.end(),
-                [&effective_radii](size_t a, size_t b)
-                { return effective_radii[a] < effective_radii[b]; });
+                [&options](size_t a, size_t b)
+                { return options.species[a].radius < options.species[b].radius; });
 
       for (size_t rank = 0; rank < k_clusters; ++rank)
       {
-        size_t c_idx = cluster_order[rank];
-        size_t sp_idx = (rank < num_species) ? species_order[rank] : rank;
-        cluster_to_species[c_idx] = static_cast<uint32_t>(sp_idx);
+        cluster_to_species_idx[cluster_order[rank]] = species_order[rank];
       }
     }
 
     // populate tree objects with assigned species tags and radii
     for (size_t i = 0; i < actual_count; ++i)
     {
-      size_t   cluster_id = labels[i];
-      uint32_t species_id = (cluster_id < cluster_to_species.size())
-                                ? cluster_to_species[cluster_id]
-                                : static_cast<uint32_t>(cluster_id);
-      float    radius = (species_id < effective_radii.size())
-                            ? effective_radii[species_id]
-                            : HMAP_DEFAULT_TREE_RADIUS;
+      const size_t   cluster_id = labels[i];
+      const size_t   sp_idx = (cluster_id < cluster_to_species_idx.size())
+                                  ? cluster_to_species_idx[cluster_id]
+                                  : cluster_id;
+      const uint32_t species_id = (sp_idx < options.species.size())
+                                      ? options.species[sp_idx].id
+                                      : static_cast<uint32_t>(sp_idx);
+      const float    radius = (sp_idx < options.species.size())
+                                  ? options.species[sp_idx].radius
+                                  : HMAP_DEFAULT_TREE_RADIUS;
 
       candidate_trees.emplace_back(samples[0][i],
                                    samples[1][i],
@@ -557,8 +512,12 @@ Forest seed_forest_kmeans(size_t                      species_count,
     }
   }
 
-  Forest forest(std::move(candidate_trees));
-  return forest;
+  flora_internal::filter_excluded_trees(candidate_trees,
+                                        exclusion,
+                                        options.exclusion_threshold,
+                                        ctx.local_bbox);
+
+  return Forest(std::move(candidate_trees));
 }
 
 } // namespace hmap

@@ -8,6 +8,7 @@
  */
 #pragma once
 
+#include <algorithm>
 #include <cstdint>
 #include <string>
 
@@ -41,12 +42,15 @@ struct Species
           const std::string &name = "")
       : id(id),
         name(name),
-        radius(radius),
-        weight(weight),
-        radius_min((radius_min >= 0.0f) ? radius_min : 0.5f * radius),
-        radius_max((radius_max >= 0.0f) ? radius_max : 1.5f * radius),
+        radius(std::max(0.0f, radius)),
+        weight(std::max(0.0f, weight)),
         competition_factor(competition_factor)
   {
+    const float raw_min = (radius_min >= 0.0f) ? radius_min : 0.5f * this->radius;
+    const float raw_max = (radius_max >= 0.0f) ? radius_max : 1.5f * this->radius;
+
+    this->radius_min = std::max(0.0f, raw_min);
+    this->radius_max = std::max(this->radius_min, raw_max);
   }
 };
 
