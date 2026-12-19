@@ -40,7 +40,7 @@ Texture sand_colorize(const Array  &z,
   // --- Color palette
 
   // depth ramp: pale dusting, warm ochre, deep amber, dark rust beyond 4x ref
-  const std::vector<float>     ramp_positions = {0.f, 1.f / 3.f, 2.f / 3.f, 1.f};
+  const std::vector<float> ramp_positions = {0.f, 1.f / 3.f, 2.f / 3.f, 1.f};
   const std::vector<glm::vec3> ramp_colors = {{0.96f, 0.90f, 0.70f},
                                               {0.89f, 0.68f, 0.32f},
                                               {0.76f, 0.40f, 0.16f},
@@ -66,12 +66,8 @@ Texture sand_colorize(const Array  &z,
 
   const glm::vec3 base = (coloring == SDC_COVER) ? ground_color
                                                  : neutral_ground;
-  Texture         ground = colorize(steep,
-                                    0.f,
-                                    1.f,
-                                    {0.f, 1.f},
-                                    {base, 0.65f * base});
-  Texture         sand;
+  Texture ground = colorize(steep, 0.f, 1.f, {0.f, 1.f}, {base, 0.65f * base});
+  Texture sand;
 
   // --- Coloring modes
 
