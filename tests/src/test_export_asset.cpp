@@ -284,7 +284,7 @@ TEST(ExportAsset, MasksWithoutTrianglesAreRejectedBeforeCreatingAnyOutput)
 {
   const Array elevation(glm::ivec2(17, 11), 0.5f);
   const Array empty_mask(glm::ivec2(17, 11), 0.f);
-  Array isolated_mask = empty_mask;
+  Array       isolated_mask = empty_mask;
   isolated_mask(8, 5) = 1.f;
   const auto folder = std::filesystem::temp_directory_path() /
                       "highmap_empty_mask_export";
@@ -293,11 +293,19 @@ TEST(ExportAsset, MasksWithoutTrianglesAreRejectedBeforeCreatingAnyOutput)
     for (bool fit : {false, true})
     {
       const auto name = folder / (std::to_string(int(format)) + "_" +
-                                   std::to_string(fit));
-      for (const auto *mask : {&empty_mask, static_cast<const Array *>(&isolated_mask)})
-        EXPECT_FALSE(export_asset(name.string(), elevation, *mask, format,
-                                   0.2f, "", "", fit));
-      EXPECT_FALSE(std::filesystem::exists(name.string() + "." + description[2]));
+                                  std::to_string(fit));
+      for (const auto *mask :
+           {&empty_mask, static_cast<const Array *>(&isolated_mask)})
+        EXPECT_FALSE(export_asset(name.string(),
+                                  elevation,
+                                  *mask,
+                                  format,
+                                  0.2f,
+                                  "",
+                                  "",
+                                  fit));
+      EXPECT_FALSE(
+          std::filesystem::exists(name.string() + "." + description[2]));
     }
   std::filesystem::remove(folder);
 }

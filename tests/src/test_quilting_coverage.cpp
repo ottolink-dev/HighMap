@@ -71,7 +71,8 @@ TEST_P(QuiltingCoverage, WrappersCoverRequestedCropAndSecondaryChannels)
   for (float ratio : {1.f, 1.5f, 2.f})
     for (bool keep_shape : {false, true})
     {
-      SCOPED_TRACE(testing::Message() << "ratio=" << ratio << " keep=" << keep_shape);
+      SCOPED_TRACE(testing::Message()
+                   << "ratio=" << ratio << " keep=" << keep_shape);
       second = input;
       const auto       expanded = hmap::quilting_expand(input,
                                                   ratio,
@@ -92,11 +93,12 @@ TEST_P(QuiltingCoverage, WrappersCoverRequestedCropAndSecondaryChannels)
     }
 }
 
-INSTANTIATE_TEST_SUITE_P(Rectangular,
-                         QuiltingCoverage,
-                         testing::Combine(testing::Range(0, 4),
-                                          testing::Values(0.f, 0.01f, 0.2f, 0.5f, 2.f),
-                                          testing::Bool()));
+INSTANTIATE_TEST_SUITE_P(
+    Rectangular,
+    QuiltingCoverage,
+    testing::Combine(testing::Range(0, 4),
+                     testing::Values(0.f, 0.01f, 0.2f, 0.5f, 2.f),
+                     testing::Bool()));
 
 TEST(QuiltingCoverageCompatibility, RetainsAlreadyCoveringLegacyTileCounts)
 {
@@ -162,7 +164,10 @@ TEST(QuiltingCoverage, BlendUsesOverlapClampedToSmallestSource)
   const auto target = source({37, 29});
   // Nominal overlap is large, but only one cell per axis is available in the
   // small source. Coverage must use that actual overlap, not the requested one.
-  const auto result = hmap::quilting_blend({&small, &target}, {12, 8}, 2.f, 123);
+  const auto result = hmap::quilting_blend({&small, &target},
+                                           {12, 8},
+                                           2.f,
+                                           123);
   check_output(result, target.shape);
 }
 } // namespace

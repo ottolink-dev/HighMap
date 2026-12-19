@@ -264,8 +264,7 @@ float Array::get_value_bilinear_at(int i, int j, float u, float v) const
 
   float a10 = (*this)(ip, j) - (*this)(i, j);
   float a01 = (*this)(i, jp) - (*this)(i, j);
-  float a11 = (*this)(ip, jp) - (*this)(ip, j) - (*this)(i, jp) +
-              (*this)(i, j);
+  float a11 = (*this)(ip, jp) - (*this)(ip, j) - (*this)(i, jp) + (*this)(i, j);
 
   return (*this)(i, j) + a10 * u + a01 * v + a11 * u * v;
 }

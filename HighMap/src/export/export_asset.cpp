@@ -54,7 +54,8 @@ bool helper_build_mesh_masked(aiMesh      *p_mesh,
   {
     std::uint32_t n_vertices = count_non_zero(mask);
     // Assimp formats cannot consistently represent an empty mesh. In
-    // particular CopyScene may shallow-copy zero-length buffers and double-free.
+    // particular CopyScene may shallow-copy zero-length buffers and
+    // double-free.
     if (n_vertices == 0) return false;
 
     p_mesh->mVertices = new aiVector3D[n_vertices];
@@ -382,8 +383,8 @@ bool export_asset(const std::string &fname,
                    asset_export_format_as_string.at(export_format)[0],
                    asset_export_format_as_string.at(export_format)[1]);
 
-  auto p_scene = std::make_unique<aiScene>();
-  aiMesh  *p_mesh = new aiMesh();
+  auto    p_scene = std::make_unique<aiScene>();
+  aiMesh *p_mesh = new aiMesh();
 
   // --- generate mesh
 
@@ -445,8 +446,8 @@ bool export_asset(const std::string &fname,
                    asset_export_format_as_string.at(export_format)[0],
                    asset_export_format_as_string.at(export_format)[1]);
 
-  auto p_scene = std::make_unique<aiScene>();
-  aiMesh  *p_mesh = new aiMesh();
+  auto    p_scene = std::make_unique<aiScene>();
+  aiMesh *p_mesh = new aiMesh();
 
   // --- generate mesh
 
@@ -476,8 +477,11 @@ bool export_asset(const std::string &fname,
 
   // --- build mesh
 
-  if (!helper_build_mesh_masked(p_mesh, array, mask, elevation_scaling,
-                                 fit_boundaries))
+  if (!helper_build_mesh_masked(p_mesh,
+                                array,
+                                mask,
+                                elevation_scaling,
+                                fit_boundaries))
     return false;
 
   // ExportAsset writes triangle meshes, not point clouds. Reject empty

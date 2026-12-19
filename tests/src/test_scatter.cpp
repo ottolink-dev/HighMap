@@ -1063,7 +1063,11 @@ TEST(ScatterFieldTest, ToDensityMapSingleDimAndInvalidRect)
   }
 
   UvTile bad_region(UvRect(0.5f, 0.5f, 0.0f, 1.0f));
-  Array  d_bad = field.to_density_map({8, 8}, 0.0f, std::nullopt, false, bad_region);
+  Array  d_bad = field.to_density_map({8, 8},
+                                     0.0f,
+                                     std::nullopt,
+                                     false,
+                                     bad_region);
   EXPECT_FLOAT_EQ(d_bad.max(), 0.0f);
 }
 

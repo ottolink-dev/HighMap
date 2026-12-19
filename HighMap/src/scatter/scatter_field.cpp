@@ -11,14 +11,12 @@
 #include <limits>
 #include <locale>
 #include <map>
-#include <numbers>
 #include <numeric>
 #include <optional>
 #include <random>
 #include <sstream>
 #include <string>
 #include <type_traits>
-#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -45,6 +43,9 @@
 #include "highmap/range.hpp"
 #include "highmap/scatter/scatter_field.hpp"
 #include "highmap/scatter/scatter_item.hpp"
+
+#include <numbers>
+#include <unordered_map>
 
 namespace hmap
 {
@@ -306,8 +307,8 @@ static cv::Scalar get_scatter_class_color(uint32_t class_id)
 
   // golden ratio hue rotation for arbitrary class counts
   const float hue = std::fmod(static_cast<float>(class_id) * 137.508f, 180.0f);
-  cv::Mat     hsv(1, 1, CV_8UC3, cv::Scalar(static_cast<uint8_t>(hue), 220, 240));
-  cv::Mat     bgr;
+  cv::Mat hsv(1, 1, CV_8UC3, cv::Scalar(static_cast<uint8_t>(hue), 220, 240));
+  cv::Mat bgr;
   cv::cvtColor(hsv, bgr, cv::COLOR_HSV2BGR);
 
   const cv::Vec3b vec = bgr.at<cv::Vec3b>(0, 0);
@@ -318,7 +319,7 @@ static bool is_valid_pixel_coord(float value, int &out)
 {
   if (!std::isfinite(value)) return false;
 
-  const float rounded = std::round(value);
+  const float     rounded = std::round(value);
   constexpr float k_min = static_cast<float>(std::numeric_limits<int>::min() /
                                              2);
   constexpr float k_max = static_cast<float>(std::numeric_limits<int>::max() /
@@ -342,12 +343,11 @@ static cv::Mat render_scatter_field_mat(const std::vector<ScatterItem> &items,
 
   if (width <= 1e-7f || height <= 1e-7f)
   {
-    hmap::log::warn(
-        "Invalid uv_rect for scatter rendering ({}, {}, {}, {})",
-        uv_rect.u_min,
-        uv_rect.u_max,
-        uv_rect.v_min,
-        uv_rect.v_max);
+    hmap::log::warn("Invalid uv_rect for scatter rendering ({}, {}, {}, {})",
+                    uv_rect.u_min,
+                    uv_rect.u_max,
+                    uv_rect.v_min,
+                    uv_rect.v_max);
     return {};
   }
 
@@ -632,7 +632,7 @@ void ScatterField::densify(float default_radius)
   // --- Prepare 2D coordinates for Delaunay triangulation
 
   const BBox2D bbox = get_bbox();
-  const float  span = std::max(bbox.max.x - bbox.min.x, bbox.max.y - bbox.min.y);
+  const float span = std::max(bbox.max.x - bbox.min.x, bbox.max.y - bbox.min.y);
   const double margin = std::max(1.0, static_cast<double>(span));
   const double min_x = static_cast<double>(bbox.min.x) - margin;
   const double max_x = static_cast<double>(bbox.max.x) + margin;
@@ -918,10 +918,10 @@ void ScatterField::pack_interstitial(size_t        count,
   }
 
   constexpr size_t k_attempts_per_item = 20;
-  const size_t     max_attempts =
-      (count > std::numeric_limits<size_t>::max() / k_attempts_per_item)
-          ? std::numeric_limits<size_t>::max()
-          : count * k_attempts_per_item;
+  const size_t     max_attempts = (count > std::numeric_limits<size_t>::max() /
+                                           k_attempts_per_item)
+                                      ? std::numeric_limits<size_t>::max()
+                                      : count * k_attempts_per_item;
 
   size_t accepted = 0;
 
@@ -1003,21 +1003,21 @@ void ScatterField::prune_by_field_value(const Array  &field_values,
 
   if (std::abs(dx) < 1e-7f || std::abs(dy) < 1e-7f) return;
 
-  std::erase_if(
-      items,
-      [&](const ScatterItem &item)
-      {
-        if (!uv_rect.contains(item.position.x, item.position.y))
-        {
-          return false;
-        }
+  std::erase_if(items,
+                [&](const ScatterItem &item)
+                {
+                  if (!uv_rect.contains(item.position.x, item.position.y))
+                  {
+                    return false;
+                  }
 
-        const float val = field_values.get_value_bilinear(item.position.x,
-                                                          item.position.y,
-                                                          uv_rect);
+                  const float val = field_values.get_value_bilinear(
+                      item.position.x,
+                      item.position.y,
+                      uv_rect);
 
-        return val < value_range.x || val > value_range.y;
-      });
+                  return val < value_range.x || val > value_range.y;
+                });
 }
 
 void ScatterField::prune_collisions()
@@ -1181,9 +1181,10 @@ void ScatterField::prune_density(const Array  &density_mask,
 
   if (r_target <= 1e-6f)
   {
-    std::erase_if(items,
-                  [&](const ScatterItem &item)
-                  { return uv_rect.contains(item.position.x, item.position.y); });
+    std::erase_if(
+        items,
+        [&](const ScatterItem &item)
+        { return uv_rect.contains(item.position.x, item.position.y); });
     return;
   }
 
@@ -1245,9 +1246,9 @@ void ScatterField::prune_density(const Array  &density_mask,
   std::uniform_real_distribution<float> dis(0.0f, 1.0f);
 
   std::vector<ScatterItem> retained;
-  retained.reserve(items.size() - nb_inside +
-                   static_cast<size_t>(
-                       std::ceil(r_target * static_cast<float>(nb_inside))));
+  retained.reserve(
+      items.size() - nb_inside +
+      static_cast<size_t>(std::ceil(r_target * static_cast<float>(nb_inside))));
 
   size_t k = 0;
 
@@ -1396,7 +1397,7 @@ void ScatterField::resolve_collisions(size_t iterations,
       {
         had_collision = true;
 
-        float dist = std::sqrt(dist_sq);
+        float           dist = std::sqrt(dist_sq);
         const glm::vec2 dir = separation_direction(dx, dy, dist, i, j, iter);
         if (dist <= 1e-6f) dist = 0.0f;
 
@@ -1470,7 +1471,7 @@ void ScatterField::resolve_collisions(const ScatterField &other,
       {
         had_collision = true;
 
-        float dist = std::sqrt(dist_sq);
+        float           dist = std::sqrt(dist_sq);
         const glm::vec2 dir = separation_direction(dx,
                                                    dy,
                                                    dist,
@@ -1746,9 +1747,9 @@ Array ScatterField::to_heightmap(glm::ivec2              shape,
 
   if (items.empty() || height_radius_ratio < 0.0f) return Array(shape, 0.0f);
 
-  const int   num_items = static_cast<int>(items.size());
-  Array       heightmap(shape, 0.0f);
-  const int   has_filter = class_id.has_value() ? 1 : 0;
+  const int      num_items = static_cast<int>(items.size());
+  Array          heightmap(shape, 0.0f);
+  const int      has_filter = class_id.has_value() ? 1 : 0;
   const uint32_t filter_class = class_id.value_or(0u);
 
   std::vector<float>    pos_rad(num_items * 4, 0.0f);
