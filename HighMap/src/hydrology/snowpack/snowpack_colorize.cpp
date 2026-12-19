@@ -100,10 +100,7 @@ Texture snow_colorize(const Array     &z,
                  Texture(shape, melted_color),
                  0.8f * melted,
                  MM_LINEAR);
-    ground = mix(ground,
-                 Texture(shape, release_color),
-                 0.8f * shed,
-                 MM_LINEAR);
+    ground = mix(ground, Texture(shape, release_color), 0.8f * shed, MM_LINEAR);
   }
   else
   {
