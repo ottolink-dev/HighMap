@@ -334,6 +334,38 @@ HeightmapMesh build_mesh(const Array &array,
   return out;
 }
 
+static bool run_export(aiScene           *p_scene,
+                       const std::string &fname,
+                       AssetExportFormat  export_format)
+{
+  Assimp::Exporter exporter;
+
+  std::string format_id = asset_export_format_as_string.at(export_format)[1];
+  std::string format_extension = "." + asset_export_format_as_string.at(
+                                           export_format)[2];
+  std::string output_fname = fname + format_extension;
+
+  aiReturn err;
+  {
+    HMAP_PROFILE_ZONE("HighMap::export_asset.write");
+#ifdef HIGHMAP_ASSIMP_INPLACE_EXPORT
+    // the scene is disposable and exclusively owned here; assimp still runs
+    // every required format conversion directly on this owned storage
+    err = exporter.ExportInPlace(p_scene,
+                                 format_id.c_str(),
+                                 output_fname.c_str(),
+                                 0);
+#else
+    err = exporter.Export(p_scene, format_id, output_fname, 0);
+#endif
+  }
+
+  if (err == aiReturn_SUCCESS) return true;
+
+  hmap::log::error("failed to export asset: {}", exporter.GetErrorString());
+  return false;
+}
+
 bool export_asset(const std::string &fname,
                   const Array       &array,
                   MeshType           mesh_type,
@@ -394,32 +426,7 @@ bool export_asset(const std::string &fname,
 
   // --- export
 
-  Assimp::Exporter exporter;
-
-  std::string format_id = asset_export_format_as_string.at(export_format)[1];
-  std::string format_extension = "." + asset_export_format_as_string.at(
-                                           export_format)[2];
-
-  aiReturn err;
-  {
-    HMAP_PROFILE_ZONE("HighMap::export_asset.write");
-#ifdef HIGHMAP_ASSIMP_INPLACE_EXPORT
-    // The scene is disposable and exclusively owned here. Assimp still runs
-    // every required format conversion, directly on this owned storage.
-    err = exporter.ExportInPlace(p_scene.get(), format_id.c_str(),
-                                  (fname + format_extension).c_str(), 0);
-#else
-    err = exporter.Export(p_scene.get(), format_id, fname + format_extension, 0);
-#endif
-  }
-
-  if (err == aiReturn_SUCCESS)
-    return true;
-  else
-  {
-    hmap::log::error("failed to export asset: {}", exporter.GetErrorString());
-    return false;
-  }
+  return run_export(p_scene.get(), fname, export_format);
 }
 
 bool export_asset(const std::string &fname,
@@ -479,34 +486,7 @@ bool export_asset(const std::string &fname,
 
   // --- export
 
-  Assimp::Exporter exporter;
-
-  std::string format_id = asset_export_format_as_string.at(export_format)[1];
-  std::string format_extension = "." + asset_export_format_as_string.at(
-                                           export_format)[2];
-
-  aiReturn err;
-  {
-    HMAP_PROFILE_ZONE("HighMap::export_asset.write");
-#ifdef HIGHMAP_ASSIMP_INPLACE_EXPORT
-    // The scene is disposable and exclusively owned here. Assimp still runs
-    // every required format conversion, directly on this owned storage.
-    err = exporter.ExportInPlace(p_scene.get(), format_id.c_str(),
-                                  (fname + format_extension).c_str(), 0);
-#else
-    err = exporter.Export(p_scene.get(), format_id, fname + format_extension, 0);
-#endif
-  }
-
-  if (err == aiReturn_SUCCESS)
-    return true;
-  else
-  {
-    hmap::log::error("failed to export asset: {}", exporter.GetErrorString());
-    return false;
-  }
-
-  return true;
+  return run_export(p_scene.get(), fname, export_format);
 }
 
 } // namespace hmap
