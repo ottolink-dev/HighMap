@@ -1,3 +1,9 @@
+#include <filesystem>
+#include <utility>
+
+#include <opencv2/core.hpp>
+#include <opencv2/imgcodecs.hpp>
+
 #include "highmap/colormaps.hpp"
 #include "highmap/internal/assert.hpp"
 #include "highmap/virtual_array/virtual_texture.hpp"
@@ -425,5 +431,293 @@ TEST(VirtualTextureTest, MixNormalMapTiledMatchesNonTiled)
   {
     Array result = va_out.channel(c).to_array(cm);
     EXPECT_TRUE(assert_almost_equal(result, expected.channel(c), 1e-5f));
+  }
+}
+
+TEST(VirtualTextureTest, DefaultAndInvalidConstructionGuards)
+{
+  ComputeMode cm{.mode = ForEachMode::VA_SEQUENTIAL};
+
+  VirtualTexture empty_vt;
+  EXPECT_TRUE(empty_vt.empty());
+  EXPECT_EQ(empty_vt.channels(), 0);
+  EXPECT_EQ(empty_vt.live_tile_count(), 0u);
+  EXPECT_EQ(empty_vt.live_memory_bytes(), 0u);
+  EXPECT_TRUE(empty_vt.to_raw(cm).empty());
+  EXPECT_TRUE(empty_vt.to_img_8bit({16, 16}, cm).empty());
+
+  int calls = 0;
+  for_each_tile(
+      empty_vt,
+      [&](std::vector<Array *> &, const UvTile &) { ++calls; },
+      cm);
+  for_each_pixel(
+      empty_vt,
+      [&](std::vector<float> &, int, int, const UvTile &) { ++calls; },
+      cm);
+  EXPECT_EQ(calls, 0);
+
+  VirtualTexture zero_ch({16, 16}, {8, 8}, 0, 0, StorageMode::VA_RAM);
+  EXPECT_TRUE(zero_ch.empty());
+
+  VirtualTexture neg_ch({16, 16}, {8, 8}, 0, -2, StorageMode::VA_RAM);
+  EXPECT_TRUE(neg_ch.empty());
+
+  VirtualTexture null_proto({16, 16}, {8, 8}, 0, 3, nullptr);
+  EXPECT_EQ(null_proto.channels(), 3);
+  null_proto.fill(0.5f, cm);
+  null_proto.fill(-1, 1.f, cm);
+  null_proto.fill(99, 1.f, cm);
+  EXPECT_FLOAT_EQ(null_proto.channel(0).mean(cm), 0.5f);
+  EXPECT_FLOAT_EQ(null_proto.channel(1).mean(cm), 0.5f);
+  EXPECT_FLOAT_EQ(null_proto.channel(2).mean(cm), 0.5f);
+}
+
+TEST(VirtualTextureTest, CopyFromConstAndEmptyDataFlag)
+{
+  const glm::ivec2 shape{32, 32};
+  const glm::ivec2 tile_shape{16, 16};
+  ComputeMode      cm{.mode = ForEachMode::VA_SEQUENTIAL};
+
+  for (auto mode : {StorageMode::VA_RAM, StorageMode::VA_DISK_LRU_STREAM})
+  {
+    VirtualTexture src(shape, tile_shape, 2, 3, mode);
+    src.fill(0.75f, cm);
+
+    VirtualTexture dst_empty;
+    dst_empty.copy_from(std::as_const(src), cm, false);
+    EXPECT_EQ(dst_empty.live_tile_count(), 0u);
+    for (int c = 0; c < 3; ++c)
+      EXPECT_FLOAT_EQ(dst_empty.channel(c).mean(cm), 0.f);
+
+    VirtualTexture dst_full;
+    dst_full.copy_from(std::as_const(src), cm, true);
+    for (int c = 0; c < 3; ++c)
+      EXPECT_FLOAT_EQ(dst_full.channel(c).mean(cm), 0.75f);
+
+    src.fill(0.1f, cm);
+    for (int c = 0; c < 3; ++c)
+      EXPECT_FLOAT_EQ(dst_full.channel(c).mean(cm), 0.75f);
+  }
+}
+
+TEST(VirtualTextureTest, ToRawMatchesTexture)
+{
+  const glm::ivec2 shape{32, 24};
+  const glm::ivec2 tile_shape{16, 12};
+
+  for (int nch : {3, 4})
+  {
+    Texture src(shape, nch);
+    for (int j = 0; j < shape.y; ++j)
+      for (int i = 0; i < shape.x; ++i)
+        for (int c = 0; c < nch; ++c)
+          src.channel(c)(i, j) = float(i + j * 2 + c * 100) / 100.f;
+
+    std::vector<const Array *> ptrs;
+    for (int c = 0; c < nch; ++c)
+      ptrs.push_back(&src.channel(c));
+
+    for (auto storage : {StorageMode::VA_RAM, StorageMode::VA_DISK_LRU_STREAM})
+    {
+      VirtualTexture vt(shape, tile_shape, 2, nch, storage);
+      vt.from_arrays(ptrs, {.mode = ForEachMode::VA_SEQUENTIAL});
+
+      for (auto mode : {ForEachMode::VA_SEQUENTIAL,
+                        ForEachMode::VA_DISTRIBUTED,
+                        ForEachMode::VA_SINGLE_ARRAY})
+      {
+        ComputeMode cm{.mode = mode};
+        for (bool flip_y : {false, true})
+        {
+          std::vector<float> got = vt.to_raw(cm, flip_y);
+          ASSERT_EQ(got.size(),
+                    static_cast<size_t>(shape.x) * shape.y * nch);
+
+          size_t idx = 0;
+          for (int j = 0; j < shape.y; ++j)
+          {
+            const int sy = flip_y ? (shape.y - 1 - j) : j;
+            for (int i = 0; i < shape.x; ++i)
+              for (int c = 0; c < nch; ++c)
+                EXPECT_FLOAT_EQ(got[idx++], src(i, sy, c));
+          }
+        }
+      }
+    }
+  }
+}
+
+TEST(VirtualTextureTest, ToImg8BitMatchesTexture)
+{
+  const glm::ivec2 shape{32, 24};
+  const glm::ivec2 tile_shape{16, 12};
+
+  for (int nch : {3, 4})
+  {
+    Texture src(shape, nch);
+    for (int j = 0; j < shape.y; ++j)
+      for (int i = 0; i < shape.x; ++i)
+        for (int c = 0; c < nch; ++c)
+          src.channel(c)(i, j) = -0.2f +
+                                 1.4f * float(i + j + c * 3) /
+                                     float(shape.x + shape.y + 12);
+
+    std::vector<const Array *> ptrs;
+    for (int c = 0; c < nch; ++c)
+      ptrs.push_back(&src.channel(c));
+
+    for (auto storage : {StorageMode::VA_RAM, StorageMode::VA_DISK_LRU_STREAM})
+    {
+      VirtualTexture vt(shape, tile_shape, 2, nch, storage);
+      vt.from_arrays(ptrs, {.mode = ForEachMode::VA_SEQUENTIAL});
+
+      for (glm::ivec2 img_shape : {shape, glm::ivec2{20, 15}, glm::ivec2{50, 40}})
+      {
+        for (auto mode : {ForEachMode::VA_SEQUENTIAL,
+                          ForEachMode::VA_DISTRIBUTED,
+                          ForEachMode::VA_SINGLE_ARRAY})
+        {
+          ComputeMode cm{.mode = mode};
+          for (bool flip_y : {false, true})
+          {
+            std::vector<uint8_t> got = vt.to_img_8bit(img_shape, cm, flip_y);
+            std::vector<uint8_t> ref = vt.to_texture(img_shape, cm)
+                                           .to_img_8bit(flip_y);
+            EXPECT_EQ(got, ref);
+          }
+        }
+      }
+    }
+  }
+}
+
+TEST(VirtualTextureTest, ToPngMatchesTexture)
+{
+  const glm::ivec2 shape{32, 24};
+  const glm::ivec2 tile_shape{16, 12};
+  ComputeMode      cm{.mode = ForEachMode::VA_DISTRIBUTED};
+
+  const std::filesystem::path tmp_dir = std::filesystem::temp_directory_path();
+  const std::string           path_vt = (tmp_dir / "hm_vt_test_vt.png").string();
+  const std::string           path_ref = (tmp_dir / "hm_vt_test_ref.png")
+                                   .string();
+
+  for (int nch : {3, 4})
+  {
+    Texture src(shape, nch);
+    for (int j = 0; j < shape.y; ++j)
+      for (int i = 0; i < shape.x; ++i)
+        for (int c = 0; c < nch; ++c)
+          src.channel(c)(i, j) = float((i * 7 + j * 13 + c * 29) % 101) /
+                                 100.f;
+
+    std::vector<const Array *> ptrs;
+    for (int c = 0; c < nch; ++c)
+      ptrs.push_back(&src.channel(c));
+
+    VirtualTexture vt(shape, tile_shape, 2, nch, StorageMode::VA_RAM);
+    vt.from_arrays(ptrs, cm);
+
+    for (glm::ivec2 img_shape : {shape, glm::ivec2{20, 15}})
+    {
+      for (int depth : {CV_8U, CV_16U})
+      {
+        vt.to_png(img_shape, path_vt, cm, depth);
+        vt.to_texture(img_shape, cm).to_png(path_ref, depth);
+
+        cv::Mat img_vt = cv::imread(path_vt, cv::IMREAD_UNCHANGED);
+        cv::Mat img_ref = cv::imread(path_ref, cv::IMREAD_UNCHANGED);
+
+        ASSERT_FALSE(img_vt.empty());
+        ASSERT_EQ(img_vt.size(), img_ref.size());
+        ASSERT_EQ(img_vt.type(), img_ref.type());
+
+        cv::Mat diff;
+        cv::absdiff(img_vt, img_ref, diff);
+        std::vector<cv::Mat> chs;
+        cv::split(diff, chs);
+        for (const auto &ch : chs)
+          EXPECT_EQ(cv::countNonZero(ch), 0);
+      }
+    }
+  }
+
+  std::filesystem::remove(path_vt);
+  std::filesystem::remove(path_ref);
+}
+
+TEST(VirtualTextureTest, ConvertTextureChannelsEdgeCases)
+{
+  const glm::ivec2 shape{32, 32};
+  const glm::ivec2 tile_shape{16, 16};
+  ComputeMode      cm_seq{.mode = ForEachMode::VA_SEQUENTIAL};
+
+  // 0-channel source -> 3 channels filled
+  VirtualTexture empty_src;
+  VirtualTexture filled = convert_texture_channels(empty_src, 3, 0.5f, cm_seq);
+  EXPECT_EQ(filled.channels(), 3);
+
+  // 3 -> 1 and 4 -> 3
+  VirtualTexture vt4(shape, tile_shape, 2, 4, StorageMode::VA_DISK_LRU_STREAM);
+  vt4.fill(0, 0.1f, cm_seq);
+  vt4.fill(1, 0.2f, cm_seq);
+  vt4.fill(2, 0.3f, cm_seq);
+  vt4.fill(3, 0.4f, cm_seq);
+
+  ComputeMode    cm_sa{.mode = ForEachMode::VA_SINGLE_ARRAY, .stride = 2};
+  VirtualTexture vt3 = convert_texture_channels(vt4, 3, 1.f, cm_sa);
+  EXPECT_EQ(vt3.channels(), 3);
+  EXPECT_FLOAT_EQ(vt3.channel(0).mean(cm_seq), 0.1f);
+  EXPECT_FLOAT_EQ(vt3.channel(1).mean(cm_seq), 0.2f);
+  EXPECT_FLOAT_EQ(vt3.channel(2).mean(cm_seq), 0.3f);
+
+  VirtualTexture vt1 = convert_texture_channels(vt3, 1, 1.f, cm_seq);
+  EXPECT_EQ(vt1.channels(), 1);
+  EXPECT_FLOAT_EQ(vt1.channel(0).mean(cm_seq), 0.1f);
+}
+
+TEST(VirtualTextureTest, ForEachTileConstCommunicatorAndForEachPixel)
+{
+  const glm::ivec2 shape{32, 32};
+  const glm::ivec2 tile_shape{16, 16};
+  VirtualTexture   vt(shape, tile_shape, 0, 3, StorageMode::VA_RAM);
+  ComputeMode      cm_init{.mode = ForEachMode::VA_SEQUENTIAL};
+  vt.fill(1.0f, cm_init);
+
+  for_each_pixel(
+      vt,
+      [](std::vector<float> &px, int, int, const UvTile &)
+      {
+        px[0] *= 2.0f;
+        px[1] *= 3.0f;
+        px[2] *= 4.0f;
+      },
+      cm_init);
+
+  double check_sum = 0.0;
+  for_each_pixel(
+      std::as_const(vt),
+      [&](const std::vector<float> &px, int, int, const UvTile &)
+      { check_sum += px[0] + px[1] + px[2]; },
+      cm_init);
+  EXPECT_DOUBLE_EQ(check_sum, 9.0 * 32.0 * 32.0);
+
+  for (auto mode : {ForEachMode::VA_SEQUENTIAL, ForEachMode::VA_DISTRIBUTED})
+  {
+    ComputeMode cm{.mode = mode};
+    float       global_sum = 0.f;
+    for_each_tile(
+        std::as_const(vt),
+        [&](const std::vector<const Array *> &in,
+            const UvTile &,
+            ICommunicator &comm)
+        {
+          float local_s = in[0]->sum();
+          float total_s = comm.all_reduce(local_s, ReduceOp::Sum);
+          if (comm.rank() == 0) global_sum = total_s;
+        },
+        cm);
+    EXPECT_FLOAT_EQ(global_sum, 2.0f * 32.f * 32.f);
   }
 }
