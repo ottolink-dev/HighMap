@@ -33,8 +33,10 @@ void VirtualArray::inverse(const ComputeMode &cm)
              const UvTile &)
       {
         hmap::Array *pa_out = p_arrays_out[0];
-        *pa_out *= -1.f;
-        *pa_out += hmax;
+        parallel_transform(pa_out->vector.begin(),
+                           pa_out->vector.end(),
+                           pa_out->vector.begin(),
+                           [hmax](float x) { return hmax - x; });
       },
       cm_tiled);
 
@@ -188,14 +190,18 @@ glm::vec2 VirtualArray::range_percentile(float              p_low,
   const int   max_bin = static_cast<int>(bins) - 1;
 
   // global and per-tile histograms
+  const bool                       direct_hist = (cm_tiled.mode ==
+                            ForEachMode::VA_SEQUENTIAL);
   std::vector<size_t>              global_hist(bins, 0);
-  std::vector<std::vector<size_t>> hist_per_tile(nt.x * nt.y,
-                                                 std::vector<size_t>(bins, 0));
+  std::vector<std::vector<size_t>> hist_per_tile;
+
+  if (!direct_hist)
+    hist_per_tile.assign(nt.x * nt.y, std::vector<size_t>(bins, 0));
 
   auto lambda = [&](const Array &tile, const UvTile &region)
   {
-    int   tile_idx = region.linear_index();
-    auto &hist = hist_per_tile[tile_idx];
+    auto &hist = direct_hist ? global_hist
+                             : hist_per_tile[region.linear_index()];
 
     // sum over the inner cells only to avoid double count
     const glm::ivec4 &h = region.halo;
@@ -216,10 +222,13 @@ glm::vec2 VirtualArray::range_percentile(float              p_low,
   for_each_tile(*this, lambda, cm_tiled);
 
   // reduce
-  for (const auto &hist : hist_per_tile)
+  if (!direct_hist)
   {
-    for (size_t i = 0; i < bins; ++i)
-      global_hist[i] += hist[i];
+    for (const auto &hist : hist_per_tile)
+    {
+      for (size_t i = 0; i < bins; ++i)
+        global_hist[i] += hist[i];
+    }
   }
 
   // percentile extraction

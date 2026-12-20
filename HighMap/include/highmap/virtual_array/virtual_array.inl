@@ -693,13 +693,39 @@ void single_array_compute(const TileAccess &access, Func &&func, int stride = 1)
       return va->to_array(cm_local).resample_to_shape(shape_wrk);
     };
 
-    for (auto *va : access.inputs)
-      arrays_in.push_back(gather(va));
+    struct GatheredRef
+    {
+      const VirtualArray *va;
+      bool                is_input;
+      size_t              index;
+    };
+    std::vector<GatheredRef> gathered;
+    gathered.reserve(access.inputs.size() + access.outputs.size());
+
+    auto gather_dedup = [&](const VirtualArray *va, bool is_input, size_t idx)
+    {
+      if (!va) return Array();
+
+      for (const auto &ref : gathered)
+      {
+        if (ref.va == va)
+        {
+          // Preserve independent snapshots without re-reading/resampling
+          return ref.is_input ? arrays_in[ref.index] : arrays_out[ref.index];
+        }
+      }
+
+      gathered.push_back({va, is_input, idx});
+      return gather(va);
+    };
+
+    for (size_t i = 0; i < access.inputs.size(); ++i)
+      arrays_in.push_back(gather_dedup(access.inputs[i], true, i));
 
     // Outputs are independent snapshots too: callbacks may read their existing
     // values, and an output may alias an input or another output slot.
-    for (auto *va : access.outputs)
-      arrays_out.push_back(gather(va));
+    for (size_t i = 0; i < access.outputs.size(); ++i)
+      arrays_out.push_back(gather_dedup(access.outputs[i], false, i));
   }
   // create pointer vector for user func
   std::vector<const Array *> in_tiles;
@@ -740,16 +766,28 @@ void single_array_compute(const TileAccess &access, Func &&func, int stride = 1)
 
   {
     HMAP_PROFILE_ZONE("HighMap::single_array.scatter");
-    // copy back to VirtualArrays (only outputs do not need to update const
-    // inputs)
+    // copy back to VirtualArrays (only outputs; last occurrence wins)
     for (size_t i = 0; i < access.outputs.size(); ++i)
-      if (access.outputs[i])
+    {
+      if (!access.outputs[i]) continue;
+
+      bool overwritten_later = false;
+      for (size_t k = i + 1; k < access.outputs.size(); ++k)
       {
-        if (shape_wrk != ref_va->shape)
-          access.outputs[i]->from_array_bicubic(arrays_out[i], cm_local);
-        else
-          access.outputs[i]->from_array(arrays_out[i], cm_local);
+        if (access.outputs[k] == access.outputs[i])
+        {
+          overwritten_later = true;
+          break;
+        }
       }
+
+      if (overwritten_later) continue;
+
+      if (shape_wrk != ref_va->shape)
+        access.outputs[i]->from_array_bicubic(arrays_out[i], cm_local);
+      else
+        access.outputs[i]->from_array(arrays_out[i], cm_local);
+    }
   }
 }
 
