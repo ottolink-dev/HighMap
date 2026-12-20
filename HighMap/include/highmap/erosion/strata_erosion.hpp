@@ -11,6 +11,86 @@
 
 #include <cfloat>
 
+namespace hmap
+{
+
+/**
+ * @brief Apply terrain-driven fault-block uplift/subsidence using drainage
+ * basin segmentation.
+ *
+ * Segments the heightmap (or its inverted counterpart) into macro-basins via
+ * @ref FlowGraph seeded at interior and border sinks, assigns each basin a
+ * deterministic signed vertical uplift and optional planar tilt, and blends
+ * across basin boundaries with finite-width scarp smoothing and optional
+ * domain warping.
+ *
+ * - When @p invert_terrain is false, basins center on valleys and fault scarps
+ *   follow watershed ridges.
+ * - When @p invert_terrain is true, basins center on peaks and fault scarps
+ *   follow valley floors.
+ *
+ * @param  z                 Input elevation array.
+ * @param  amplitude         Maximum vertical uplift/subsidence magnitude.
+ * @param  seed              Random seed for per-basin uplift and tilt.
+ * @param  prefilter_ir      Pre-smoothing radius controlling basin/block scale.
+ * @param  scarp_ir          Smoothing radius applied to the uplift field
+ *                           (controls fault scarp width).
+ * @param  tilt_amplitude    Maximum per-basin planar tilt amplitude (0 disables
+ *                           tilting).
+ * @param  min_area_fraction Smooth uplift attenuation threshold expressed as a
+ *                           fraction of mean basin area (suppresses tiny
+ *                           sliver basins).
+ * @param  invert_terrain    If true, segment on `-z` so faults follow valleys
+ *                           instead of ridges.
+ * @param  fast_approx       If true, use approximate bucket-queue flooding in
+ *                           @ref FlowGraph.
+ * @param  p_noise_x         Optional X domain-warp array applied to the uplift
+ *                           field.
+ * @param  p_noise_y         Optional Y domain-warp array applied to the uplift
+ *                           field.
+ * @param  p_uplift_map      Optional output array receiving the applied signed
+ *                           uplift field.
+ * @param  p_basin_id_map    Optional output array receiving the basin IDs.
+ * @return                   Uplifted elevation array.
+ *
+ * **Example**
+ * @include ex_basin_uplift.cpp
+ *
+ * **Result**
+ * @image html ex_basin_uplift.png
+ */
+Array basin_uplift(const Array  &z,
+                   float         amplitude = 0.1f,
+                   std::uint32_t seed = 0,
+                   int           prefilter_ir = 8,
+                   int           scarp_ir = 4,
+                   float         tilt_amplitude = 0.f,
+                   float         min_area_fraction = 0.25f,
+                   bool          invert_terrain = false,
+                   bool          fast_approx = false,
+                   const Array  *p_noise_x = nullptr,
+                   const Array  *p_noise_y = nullptr,
+                   Array        *p_uplift_map = nullptr,
+                   Array        *p_basin_id_map = nullptr);
+
+/// @overload
+Array basin_uplift(const Array  &z,
+                   const Array  *p_mask,
+                   float         amplitude = 0.1f,
+                   std::uint32_t seed = 0,
+                   int           prefilter_ir = 8,
+                   int           scarp_ir = 4,
+                   float         tilt_amplitude = 0.f,
+                   float         min_area_fraction = 0.25f,
+                   bool          invert_terrain = false,
+                   bool          fast_approx = false,
+                   const Array  *p_noise_x = nullptr,
+                   const Array  *p_noise_y = nullptr,
+                   Array        *p_uplift_map = nullptr,
+                   Array        *p_basin_id_map = nullptr);
+
+} // namespace hmap
+
 namespace hmap::gpu
 {
 
