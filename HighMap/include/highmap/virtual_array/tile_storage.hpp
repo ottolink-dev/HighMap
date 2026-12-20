@@ -37,12 +37,16 @@ std::string to_string(StorageMode m);
 
 struct TileKeyHash
 {
-  size_t operator()(const TileKey &k) const
+  size_t operator()(const TileKey &k) const noexcept
   {
-    if constexpr (sizeof(size_t) >= 8)
-      return (static_cast<size_t>(k.tx) << 32) ^ static_cast<size_t>(k.ty);
-    else
-      return (static_cast<size_t>(k.tx) << 16) ^ static_cast<size_t>(k.ty);
+    uint64_t h = (static_cast<uint64_t>(static_cast<uint32_t>(k.tx)) << 32) |
+                 static_cast<uint64_t>(static_cast<uint32_t>(k.ty));
+    h ^= h >> 33;
+    h *= 0xff51afd7ed558ccdULL;
+    h ^= h >> 33;
+    h *= 0xc4ceb9fe1a85ec53ULL;
+    h ^= h >> 33;
+    return static_cast<size_t>(h);
   }
 };
 

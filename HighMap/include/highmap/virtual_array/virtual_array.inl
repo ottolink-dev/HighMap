@@ -11,11 +11,36 @@ struct TileAccess
   // reference virtual array used to get shape, tiling, etc. for all other VAs
   const VirtualArray *ref_va() const
   {
-    if (!this->outputs.empty() && this->outputs.front())
-      return this->outputs.front();
-    if (!this->inputs.empty()) return this->inputs.front();
+    for (const auto *va : this->outputs)
+      if (va) return va;
+
+    for (const auto *va : this->inputs)
+      if (va) return va;
+
     return nullptr;
   }
+};
+
+struct TilePinGuard
+{
+  std::vector<std::pair<TileStorage *, UvTile>> pinned;
+
+  void add(TileStorage *storage, const UvTile &region)
+  {
+    this->pinned.emplace_back(storage, region);
+  }
+
+  ~TilePinGuard()
+  {
+    for (auto it = this->pinned.rbegin(); it != this->pinned.rend(); ++it)
+    {
+      if (it->first) it->first->release_tile(it->second);
+    }
+  }
+
+  TilePinGuard() = default;
+  TilePinGuard(const TilePinGuard &) = delete;
+  TilePinGuard &operator=(const TilePinGuard &) = delete;
 };
 
 template <typename Func>
@@ -30,6 +55,7 @@ void for_each_tile(const TileAccess &access, Func &&func, const ComputeMode &cm)
 
   const VirtualArray *ref_va = access.ref_va();
   if (!ref_va || ref_va->empty() || !ref_va->storage) return;
+  if (ref_va->tile_shape.x <= 0 || ref_va->tile_shape.y <= 0) return;
 
   HMAP_PROFILE_TEXT(to_string(cm.mode) +
                     " shape=" + std::to_string(ref_va->shape.x) + "x" +
@@ -42,7 +68,8 @@ void for_each_tile(const TileAccess &access, Func &&func, const ComputeMode &cm)
   auto check = [&](const VirtualArray *va)
   {
     if (!va) return true;
-    return va->shape == ref_va->shape && va->tile_shape == ref_va->tile_shape;
+    return va->storage != nullptr && va->shape == ref_va->shape &&
+           va->tile_shape == ref_va->tile_shape && va->halo == ref_va->halo;
   };
 
   for (auto *va : access.inputs)
@@ -194,13 +221,38 @@ void for_each_tile(const TileAccess &access, Func &&func, const ComputeMode &cm)
       in_tiles.reserve(access.inputs.size());
       out_tiles.reserve(access.outputs.size());
 
+      TilePinGuard pin_guard;
+      pin_guard.pinned.reserve(access.inputs.size() + access.outputs.size());
+
       {
         HMAP_PROFILE_ZONE("HighMap::tile.acquire");
         for (auto *va : access.inputs)
-          in_tiles.push_back(va ? &va->storage->get_tile(region) : nullptr);
+        {
+          if (va)
+          {
+            Array &tile = va->storage->get_tile(region);
+            pin_guard.add(va->storage.get(), region);
+            in_tiles.push_back(&tile);
+          }
+          else
+          {
+            in_tiles.push_back(nullptr);
+          }
+        }
 
         for (auto *va : access.outputs)
-          out_tiles.push_back(va ? &va->storage->get_tile(region) : nullptr);
+        {
+          if (va)
+          {
+            Array &tile = va->storage->get_tile(region);
+            pin_guard.add(va->storage.get(), region);
+            out_tiles.push_back(&tile);
+          }
+          else
+          {
+            out_tiles.push_back(nullptr);
+          }
+        }
       }
       {
         HMAP_PROFILE_ZONE("HighMap::tile.algorithm");
@@ -213,15 +265,7 @@ void for_each_tile(const TileAccess &access, Func &&func, const ComputeMode &cm)
           func(in_tiles, out_tiles, region);
         }
       }
-      {
-        HMAP_PROFILE_ZONE("HighMap::tile.release");
-
-        for (auto *va : access.inputs)
-          if (va) va->storage->release_tile(region);
-
-        for (auto *va : access.outputs)
-          if (va) va->storage->release_tile(region);
-      }
+      // pin_guard releases all acquired tiles on exit
     };
 
     // reuse existing modes
@@ -249,38 +293,36 @@ void for_each_tile(const TileAccess &access, Func &&func, const ComputeMode &cm)
   }
 }
 
-// fake const...
+// const
 template <typename Func>
 void for_each_tile(const VirtualArray &va, Func &&func, const ComputeMode &cm)
 {
-  auto &mutable_va = const_cast<VirtualArray &>(va);
-
   TileAccess acc;
-  acc.outputs = {&mutable_va};
+  acc.inputs = {&va};
 
   constexpr bool uses_comm =
-      std::is_invocable_v<Func, Array &, const UvTile &, ICommunicator &> ||
-      std::is_invocable_v<Func, Array &, ICommunicator &>;
+      std::is_invocable_v<Func, const Array &, const UvTile &, ICommunicator &> ||
+      std::is_invocable_v<Func, const Array &, ICommunicator &>;
 
   if constexpr (uses_comm)
   {
     for_each_tile(
         acc,
-        [&](const std::vector<const Array *> &,
-            std::vector<Array *> &out,
-            const UvTile         &region,
-            ICommunicator        &comm)
+        [&](const std::vector<const Array *> &in,
+            std::vector<Array *> &,
+            const UvTile  &region,
+            ICommunicator &comm)
         {
           if constexpr (std::is_invocable_v<Func,
-                                            Array &,
+                                            const Array &,
                                             const UvTile &,
                                             ICommunicator &>)
           {
-            func(*out[0], region, comm);
+            func(*in[0], region, comm);
           }
           else
           {
-            func(*out[0], comm);
+            func(*in[0], comm);
           }
         },
         cm);
@@ -289,9 +331,9 @@ void for_each_tile(const VirtualArray &va, Func &&func, const ComputeMode &cm)
   {
     for_each_tile(
         acc,
-        [&](const std::vector<const Array *> &,
-            std::vector<Array *> &out,
-            const UvTile         &region) { func(*out[0], region); },
+        [&](const std::vector<const Array *> &in,
+            std::vector<Array *> &,
+            const UvTile &region) { func(*in[0], region); },
         cm);
   }
 }

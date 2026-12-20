@@ -16,11 +16,13 @@ VirtualTextureStorage::VirtualTextureStorage(
     int                          nchannels,
     std::unique_ptr<TileStorage> storage_proto)
 {
-  this->channel_storages.reserve(nchannels);
+  if (nchannels <= 0 || !storage_proto) return;
+
+  this->channel_storages.reserve(static_cast<size_t>(nchannels));
 
   for (int i = 0; i < nchannels; ++i)
   {
-    auto storage = storage_proto->clone();
+    auto storage = storage_proto->clone_empty();
     this->channel_storages.push_back(std::move(storage));
   }
 }

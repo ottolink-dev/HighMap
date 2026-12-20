@@ -3,7 +3,7 @@
    this software. */
 
 /**
- * @file virtual_array.hpp
+ * @file virtual_texture_storage.hpp
  * @author Otto Link (otto.link.bv@gmail.com)
  * @copyright Copyright (c) 2025
  */

@@ -55,30 +55,41 @@ void VirtualArray::copy_from(const VirtualArray &src,
   tile_shape = src.tile_shape;
   halo = src.halo;
 
-  // every tile is overwritten by the data copy, no need to clone the tiles of
-  // the source beforehand
-  storage = copy_src_data ? src.storage->clone_empty() : src.storage->clone();
+  if (!src.storage)
+  {
+    storage.reset();
+    return;
+  }
 
-  if (copy_src_data) copy_data(src, *this, cm);
+  if (!copy_src_data)
+  {
+    storage = src.storage->clone_empty();
+    return;
+  }
+
+  // clone() deep-copies existing tiles without materializing untouched tiles
+  storage = src.storage->clone();
+
+  if (cm.trim_storage) this->trim_storage();
 }
 
 std::unique_ptr<VirtualArray> VirtualArray::clone(const ComputeMode &cm,
-                                                  bool               deep_copy)
+                                                  bool deep_copy) const
 {
-  // create empty VA with same geometry
-  auto va = std::make_unique<VirtualArray>(
-      this->shape,
-      this->tile_shape,
-      this->halo,
-      StorageMode::VA_RAM // temporary, replaced below
-  );
+  std::unique_ptr<TileStorage> new_storage;
 
-  // clone storage (without its tiles when they are copied right below)
-  va->storage = deep_copy ? this->storage->clone_empty()
-                          : this->storage->clone();
+  if (this->storage)
+  {
+    new_storage = deep_copy ? this->storage->clone()
+                            : this->storage->clone_empty();
+  }
 
-  // copy data if requested
-  if (deep_copy) copy_data(*this, *va, cm);
+  auto va = std::make_unique<VirtualArray>(this->shape,
+                                           this->tile_shape,
+                                           this->halo,
+                                           std::move(new_storage));
+
+  if (deep_copy && cm.trim_storage) va->trim_storage();
 
   return va;
 }
@@ -90,10 +101,12 @@ bool VirtualArray::empty() const
 
 void VirtualArray::fill(float value, const ComputeMode &cm)
 {
+  const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
+
   for_each_tile(
       *this,
       [value](Array &tile, const UvTile &) { tile = value; },
-      cm);
+      cm_tiled);
 }
 
 void VirtualArray::from_array(const Array &array, const ComputeMode &cm)
@@ -101,10 +114,16 @@ void VirtualArray::from_array(const Array &array, const ComputeMode &cm)
   HMAP_PROFILE_ZONE("HighMap::VirtualArray::from_array");
   if (!validate_non_empty(array)) return;
 
+  const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
+
   auto lambda = [&array, this](Array &tile, const UvTile &region)
   {
-    const float rx = float(array.shape.x - 1) / float(this->shape.x - 1);
-    const float ry = float(array.shape.y - 1) / float(this->shape.y - 1);
+    const float rx = (this->shape.x > 1)
+                         ? float(array.shape.x - 1) / float(this->shape.x - 1)
+                         : 0.f;
+    const float ry = (this->shape.y > 1)
+                         ? float(array.shape.y - 1) / float(this->shape.y - 1)
+                         : 0.f;
 
     glm::ivec2 ij0 = this->tile_region_global_indices(region);
 
@@ -138,7 +157,7 @@ void VirtualArray::from_array(const Array &array, const ComputeMode &cm)
       }
   };
 
-  for_each_tile(*this, lambda, cm);
+  for_each_tile(*this, lambda, cm_tiled);
 
   // a cell shared by two tiles got the same value in both
   if (this->storage) this->storage->overlaps_synced = true;
@@ -150,47 +169,61 @@ void VirtualArray::from_array_bilinear(const Array       &array,
   HMAP_PROFILE_ZONE("HighMap::VirtualArray::from_array_bilinear");
   if (!validate_non_empty(array)) return;
 
+  const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
+
   auto lambda = [&array, this](Array &tile, const UvTile &region)
   {
-    const float rx = float(array.shape.x - 1) / float(this->shape.x - 1);
-    const float ry = float(array.shape.y - 1) / float(this->shape.y - 1);
+    const int nx = array.shape.x;
+    const int ny = array.shape.y;
+
+    const float rx = (this->shape.x > 1)
+                         ? float(nx - 1) / float(this->shape.x - 1)
+                         : 0.f;
+    const float ry = (this->shape.y > 1)
+                         ? float(ny - 1) / float(this->shape.y - 1)
+                         : 0.f;
 
     const glm::ivec2 ij0 = this->tile_region_global_indices(region);
 
     for (int j = 0; j < region.shape.y; ++j)
+    {
+      const float ys = std::clamp((float(ij0.y + j) + 0.5f) * ry,
+                                  0.f,
+                                  float(ny - 1));
+      const int   j0 = std::min(int(std::floor(ys)), ny - 1);
+      const int   j1 = std::min(j0 + 1, ny - 1);
+      const float v = ys - float(j0);
+
       for (int i = 0; i < region.shape.x; ++i)
       {
-        // destination pixel center (global)
-        const float xd = float(ij0.x + i) + 0.5f;
-        const float yd = float(ij0.y + j) + 0.5f;
+        const float xs = std::clamp((float(ij0.x + i) + 0.5f) * rx,
+                                    0.f,
+                                    float(nx - 1));
+        const int   i0 = std::min(int(std::floor(xs)), nx - 1);
+        const int   i1 = std::min(i0 + 1, nx - 1);
+        const float u = xs - float(i0);
 
-        // source position in continuous space
-        const float xs = xd * rx;
-        const float ys = yd * ry;
+        const float v00 = array(i0, j0);
+        const float v10 = array(i1, j0);
+        const float v01 = array(i0, j1);
+        const float v11 = array(i1, j1);
 
-        // integer base index
-        const int ig = int(std::floor(xs));
-        const int jg = int(std::floor(ys));
-
-        // fractional part
-        const float u = xs - float(ig);
-        const float v = ys - float(jg);
-
-        // clamp base index so bilinear neighborhood is valid
-        const int ig0 = std::clamp(ig, 0, array.shape.x - 2);
-        const int jg0 = std::clamp(jg, 0, array.shape.y - 2);
-
-        tile(i, j) = array.get_value_bilinear_at(ig0, jg0, u, v);
+        const float v0 = v00 + u * (v10 - v00);
+        const float v1 = v01 + u * (v11 - v01);
+        tile(i, j) = v0 + v * (v1 - v0);
       }
+    }
   };
 
-  for_each_tile(*this, lambda, cm);
+  for_each_tile(*this, lambda, cm_tiled);
 }
 
 void VirtualArray::from_array_bicubic(const Array &array, const ComputeMode &cm)
 {
   HMAP_PROFILE_ZONE("HighMap::VirtualArray::from_array_bicubic");
   if (!validate_non_empty(array)) return;
+
+  const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
 
   auto lambda = [&array, this](Array &tile, const UvTile &region)
   {
@@ -199,8 +232,12 @@ void VirtualArray::from_array_bicubic(const Array &array, const ComputeMode &cm)
     const int nx = array.shape.x;
     const int ny = array.shape.y;
 
-    const float rx = float(nx - 1) / float(this->shape.x - 1);
-    const float ry = float(ny - 1) / float(this->shape.y - 1);
+    const float rx = (this->shape.x > 1)
+                         ? float(nx - 1) / float(this->shape.x - 1)
+                         : 0.f;
+    const float ry = (this->shape.y > 1)
+                         ? float(ny - 1) / float(this->shape.y - 1)
+                         : 0.f;
 
     const glm::ivec2 ij0 = this->tile_region_global_indices(region);
 
@@ -210,11 +247,13 @@ void VirtualArray::from_array_bicubic(const Array &array, const ComputeMode &cm)
 
     for (int i = 0; i < region.shape.x; ++i)
     {
-      const float xs = (float(ij0.x + i) + 0.5f) * rx;
+      const float xs = std::clamp((float(ij0.x + i) + 0.5f) * rx,
+                                  0.f,
+                                  float(nx - 1));
       const int   ig = int(std::floor(xs));
 
       u[i] = xs - float(ig);
-      ig0[i] = std::clamp(ig, 0, nx - 1);
+      ig0[i] = ig;
     }
 
     // same as Array::get_value_bicubic_at, but along a row of the tile the
@@ -226,10 +265,12 @@ void VirtualArray::from_array_bicubic(const Array &array, const ComputeMode &cm)
 
     for (int j = 0; j < region.shape.y; ++j)
     {
-      const float ys = (float(ij0.y + j) + 0.5f) * ry;
+      const float ys = std::clamp((float(ij0.y + j) + 0.5f) * ry,
+                                  0.f,
+                                  float(ny - 1));
       const int   jg = int(std::floor(ys));
       const float v = ys - float(jg);
-      const int   jg0 = std::clamp(jg, 0, ny - 1);
+      const int   jg0 = jg;
 
       for (int c = cmin; c <= cmax; ++c)
       {
@@ -252,12 +293,17 @@ void VirtualArray::from_array_bicubic(const Array &array, const ComputeMode &cm)
     }
   };
 
-  for_each_tile(*this, lambda, cm);
+  for_each_tile(*this, lambda, cm_tiled);
 }
 
 // Access individual cells (slower)
 float VirtualArray::get(int global_i, int global_j) const
 {
+  if (!this->storage || this->empty()) return 0.f;
+  if (global_i < 0 || global_i >= this->shape.x || global_j < 0 ||
+      global_j >= this->shape.y)
+    return 0.f;
+
   UvTile       region = tile_region_from_global_index(global_i, global_j);
   const Array &tile = this->storage.get()->get_tile(region);
   glm::ivec2   local = local_indices(region, global_i, global_j);
@@ -283,35 +329,24 @@ glm::ivec2 VirtualArray::get_max_tiles() const
 
 float VirtualArray::get_bilinear(float x, float y) const
 {
+  if (this->empty() || !this->storage) return 0.f;
+
   float xr = std::clamp(x, 0.f, 1.f);
   float yr = std::clamp(y, 0.f, 1.f);
 
   float xi = xr * (this->shape.x - 1.f);
   float yi = yr * (this->shape.y - 1.f);
 
-  int global_i = int(xi);
-  int global_j = int(yi);
+  const int   global_i0 = std::clamp(int(xi), 0, this->shape.x - 1);
+  const int   global_j0 = std::clamp(int(yi), 0, this->shape.y - 1);
+  const int   global_i1 = std::min(global_i0 + 1, this->shape.x - 1);
+  const int   global_j1 = std::min(global_j0 + 1, this->shape.y - 1);
+  const float u = (global_i1 != global_i0) ? (xi - float(global_i0)) : 0.f;
+  const float v = (global_j1 != global_j0) ? (yi - float(global_j0)) : 0.f;
 
-  float u = xi - float(global_i);
-  float v = yi - float(global_j);
-
-  if (global_i >= this->shape.x - 1)
-  {
-    global_i = this->shape.x - 2;
-    u = 1.f;
-  }
-  if (global_j >= this->shape.y - 1)
-  {
-    global_j = this->shape.y - 2;
-    v = 1.f;
-  }
-
-  int global_i1 = global_i + 1;
-  int global_j1 = global_j + 1;
-
-  float v00 = this->get(global_i, global_j);
-  float v10 = this->get(global_i1, global_j);
-  float v01 = this->get(global_i, global_j1);
+  float v00 = this->get(global_i0, global_j0);
+  float v10 = this->get(global_i1, global_j0);
+  float v01 = this->get(global_i0, global_j1);
   float v11 = this->get(global_i1, global_j1);
 
   float a10 = v10 - v00;
@@ -373,6 +408,11 @@ glm::ivec2 VirtualArray::local_indices(const UvTile &region,
 
 void VirtualArray::set(int global_i, int global_j, float v)
 {
+  if (!this->storage || this->empty()) return;
+  if (global_i < 0 || global_i >= this->shape.x || global_j < 0 ||
+      global_j >= this->shape.y)
+    return;
+
   UvTile     region = tile_region_from_global_index(global_i, global_j);
   Array     &tile = this->storage->get_tile(region);
   glm::ivec2 local = local_indices(region, global_i, global_j);
@@ -447,6 +487,9 @@ Array VirtualArray::to_array(const glm::ivec2  &array_shape,
   if (!validate_shape(array_shape)) return Array();
 
   Array array(array_shape);
+  if (this->empty() || !this->storage) return array;
+
+  const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
 
   if (array_shape == this->shape)
   {
@@ -464,7 +507,7 @@ Array VirtualArray::to_array(const glm::ivec2  &array_shape,
         std::copy_n(&tile(b.x, j), ni, &array(ij0.x + b.x, ij0.y + j));
     };
 
-    for_each_tile(*this, lambda, cm);
+    for_each_tile(*this, lambda, cm_tiled);
     return array;
   }
 
@@ -488,10 +531,31 @@ Array VirtualArray::to_array(const glm::ivec2  &array_shape,
 
     // destination index range whose source coordinates fall in [x0, x1) x [y0,
     // y1)
-    int ig0 = (rx > 0.f) ? int(std::ceil(float(x0) / rx)) : 0;
-    int ig1 = (rx > 0.f) ? int(std::ceil(float(x1) / rx)) : array.shape.x;
-    int jg0 = (ry > 0.f) ? int(std::ceil(float(y0) / ry)) : 0;
-    int jg1 = (ry > 0.f) ? int(std::ceil(float(y1) / ry)) : array.shape.y;
+    int ig0 = 0;
+    int ig1 = 0;
+    if (rx > 0.f)
+    {
+      ig0 = int(std::ceil(float(x0) / rx));
+      ig1 = int(std::ceil(float(x1) / rx));
+    }
+    else if (region.key.tx == 0)
+    {
+      ig0 = 0;
+      ig1 = array.shape.x;
+    }
+
+    int jg0 = 0;
+    int jg1 = 0;
+    if (ry > 0.f)
+    {
+      jg0 = int(std::ceil(float(y0) / ry));
+      jg1 = int(std::ceil(float(y1) / ry));
+    }
+    else if (region.key.ty == 0)
+    {
+      jg0 = 0;
+      jg1 = array.shape.y;
+    }
 
     ig0 = std::clamp(ig0, 0, array.shape.x);
     ig1 = std::clamp(ig1, 0, array.shape.x);
@@ -499,8 +563,8 @@ Array VirtualArray::to_array(const glm::ivec2  &array_shape,
     jg1 = std::clamp(jg1, 0, array.shape.y);
 
     // include the last source pixel in the last tile
-    if (x1 == this->shape.x) ig1 = array.shape.x;
-    if (y1 == this->shape.y) jg1 = array.shape.y;
+    if (rx > 0.f && x1 == this->shape.x) ig1 = array.shape.x;
+    if (ry > 0.f && y1 == this->shape.y) jg1 = array.shape.y;
 
     for (int jg = jg0; jg < jg1; ++jg)
     {
@@ -532,7 +596,7 @@ Array VirtualArray::to_array(const glm::ivec2  &array_shape,
     }
   };
 
-  for_each_tile(*this, lambda, cm);
+  for_each_tile(*this, lambda, cm_tiled);
   return array;
 }
 
@@ -623,7 +687,8 @@ Array VirtualArray::to_array_mean(const glm::ivec2  &array_shape,
     origins[k] = {i0, j0};
   };
 
-  for_each_tile(*this, lambda, cm);
+  const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
+  for_each_tile(*this, lambda, cm_tiled);
 
   Array array(array_shape);
 
@@ -656,13 +721,26 @@ void copy_data(const VirtualArray &src,
                VirtualArray       &dst,
                const ComputeMode  &cm)
 {
+  ComputeMode cm_tiled = cm;
+  if (cm_tiled.mode == ForEachMode::VA_SINGLE_ARRAY)
+  {
+    const size_t n_tiles = static_cast<size_t>(src.get_ntiles());
+    const bool   low_mem = (src.storage &&
+                          src.storage->max_live_tiles() < n_tiles) ||
+                         (dst.storage &&
+                          dst.storage->max_live_tiles() < n_tiles);
+    cm_tiled.mode = low_mem ? ForEachMode::VA_SEQUENTIAL
+                            : ForEachMode::VA_DISTRIBUTED;
+    cm_tiled.stride = 1;
+  }
+
   for_each_tile(
       {&src},
       {&dst},
-      [](std::vector<const Array *> p_arrays_in,
-         std::vector<Array *>       p_arrays_out,
+      [](const std::vector<const Array *> &p_arrays_in,
+         std::vector<Array *>             &p_arrays_out,
          const UvTile &) { *p_arrays_out[0] = *p_arrays_in[0]; },
-      cm);
+      cm_tiled);
 }
 
 void sum_per_tile(const VirtualArray &va,
@@ -699,7 +777,8 @@ void sum_per_tile(const VirtualArray &va,
   if (has_exclusion)
   {
     if (p_exclusion_mask->shape != va.shape ||
-        p_exclusion_mask->tile_shape != va.tile_shape)
+        p_exclusion_mask->tile_shape != va.tile_shape ||
+        p_exclusion_mask->halo != va.halo)
     {
       hmap::log::warn(
           "Exclusion VirtualArray shape mismatch with VirtualArray");
@@ -709,7 +788,20 @@ void sum_per_tile(const VirtualArray &va,
 
   const VirtualArray *p_excl_va = has_exclusion ? p_exclusion_mask : nullptr;
 
-  float total_inner_sum = 0.f;
+  ComputeMode cm_tiled = cm;
+  if (cm_tiled.mode == ForEachMode::VA_SINGLE_ARRAY)
+  {
+    const size_t n_tiles = static_cast<size_t>(total_tiles);
+    const bool   low_mem = (va.storage &&
+                          va.storage->max_live_tiles() < n_tiles) ||
+                         (p_excl_va && p_excl_va->storage &&
+                          p_excl_va->storage->max_live_tiles() < n_tiles);
+    cm_tiled.mode = low_mem ? ForEachMode::VA_SEQUENTIAL
+                            : ForEachMode::VA_DISTRIBUTED;
+    cm_tiled.stride = 1;
+  }
+
+  std::vector<double> inner_sums(total_tiles, 0.0);
 
   // --- Compute sums per tile
 
@@ -724,8 +816,8 @@ void sum_per_tile(const VirtualArray &va,
 
         int tile_index = region.key.ty * num_tiles.x + region.key.tx;
 
-        float tile_full_sum = 0.f;
-        float tile_inner_sum = 0.f;
+        double tile_full_sum = 0.0;
+        double tile_inner_sum = 0.0;
 
         const glm::ivec4 &halo = region.halo;
         int               shape_x = region.shape.x;
@@ -746,24 +838,27 @@ void sum_per_tile(const VirtualArray &va,
 
             if (val > 0.0f)
             {
-              tile_full_sum += val;
+              tile_full_sum += static_cast<double>(val);
 
               if (is_inner_y && i >= halo.x && i < shape_x - halo.y)
               {
-                tile_inner_sum += val;
+                tile_inner_sum += static_cast<double>(val);
               }
             }
           }
         }
 
-        tile_sums[tile_index] = tile_full_sum;
-        total_inner_sum += tile_inner_sum;
+        tile_sums[tile_index] = static_cast<float>(tile_full_sum);
+        inner_sums[tile_index] = tile_inner_sum;
       },
-      cm);
+      cm_tiled);
 
   if (p_total_inner_sum)
   {
-    *p_total_inner_sum = total_inner_sum;
+    double total = 0.0;
+    for (double v : inner_sums)
+      total += v;
+    *p_total_inner_sum = static_cast<float>(total);
   }
 }
 

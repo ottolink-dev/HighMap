@@ -27,6 +27,8 @@ void sync_x_overlap(Array &tile0,
                     bool   use_threads,
                     Op     op)
 {
+  if (halo <= 0 || tile0.shape.x < 2 * halo || tile1.shape.x < halo) return;
+
   const int pbuf_base = tile0.shape.x - 2 * halo;
 
 #pragma omp parallel for schedule(static) if (use_threads)
@@ -42,6 +44,8 @@ void sync_y_overlap(Array &tile0,
                     bool   use_threads,
                     Op     op)
 {
+  if (halo <= 0 || tile0.shape.y < 2 * halo || tile1.shape.y < halo) return;
+
   const int qbuf_base = tile0.shape.y - 2 * halo;
 
 #pragma omp parallel for schedule(static) if (use_threads)
@@ -150,26 +154,40 @@ void VirtualArray::sync_overlap_buffers(SyncOperation op)
 {
   HMAP_PROFILE_ZONE("HighMap::VirtualArray::sync_overlap_buffers");
 
+  if (!this->storage || this->empty() || this->tile_shape.x <= 0 ||
+      this->tile_shape.y <= 0)
+    return;
+
+  if (this->halo <= 0)
+  {
+    this->storage->overlaps_synced = true;
+    return;
+  }
+
   // the overlaps already agree (see TileStorage::overlaps_synced): every
   // operation but the sum leaves them as they are, the blend included since
   // lerp(a, a, t) == a
-  if (op != SyncOperation::Sum && this->storage &&
-      this->storage->overlaps_synced)
-    return;
+  if (op != SyncOperation::Sum && this->storage->overlaps_synced) return;
 
   // Tiles are pinned and released per pair dynamically
 
   int nx = ceil_div(this->shape.x, this->tile_shape.x);
   int ny = ceil_div(this->shape.y, this->tile_shape.y);
 
+  if (nx <= 1 && ny <= 1)
+  {
+    this->storage->overlaps_synced = true;
+    return;
+  }
+
   // blending factor across the overlap (SmoothBlend)
   std::vector<float> blend;
-  if (op == SyncOperation::SmoothBlend && this->halo > 0)
+  if (op == SyncOperation::SmoothBlend)
   {
-    blend.resize(this->halo, 0.f);
+    blend.resize(this->halo, 0.5f);
     if (this->halo > 1)
     {
-      for (int p = 0; p < this->halo; p++)
+      for (int p = 0; p < this->halo; ++p)
         blend[p] = smoothstep5(float(p) / float(this->halo - 1));
     }
   }
@@ -183,10 +201,13 @@ void VirtualArray::sync_overlap_buffers(SyncOperation op)
   for (int ty = 0; ty < ny; ++ty)
     for (int tx = 0; tx < nx - 1; ++tx)
     {
-      UvTile region0 = this->tile_region_from_tile_coords(tx, ty);
-      UvTile region1 = this->tile_region_from_tile_coords(tx + 1, ty);
-      Array &tile0 = this->storage->get_tile(region0);
+      UvTile       region0 = this->tile_region_from_tile_coords(tx, ty);
+      UvTile       region1 = this->tile_region_from_tile_coords(tx + 1, ty);
+      TilePinGuard guard;
+      Array       &tile0 = this->storage->get_tile(region0);
+      guard.add(this->storage.get(), region0);
       Array &tile1 = this->storage->get_tile(region1);
+      guard.add(this->storage.get(), region1);
 
       apply_sync_op(tile0,
                     tile1,
@@ -196,9 +217,6 @@ void VirtualArray::sync_overlap_buffers(SyncOperation op)
                     blend,
                     [](Array &t0, Array &t1, int h, bool ut, auto fn)
                     { sync_x_overlap(t0, t1, h, ut, fn); });
-
-      this->storage->release_tile(region0);
-      this->storage->release_tile(region1);
     }
 
   // --- y-direction
@@ -206,10 +224,13 @@ void VirtualArray::sync_overlap_buffers(SyncOperation op)
   for (int ty = 0; ty < ny - 1; ++ty)
     for (int tx = 0; tx < nx; ++tx)
     {
-      UvTile region0 = this->tile_region_from_tile_coords(tx, ty);
-      UvTile region1 = this->tile_region_from_tile_coords(tx, ty + 1);
-      Array &tile0 = this->storage->get_tile(region0);
+      UvTile       region0 = this->tile_region_from_tile_coords(tx, ty);
+      UvTile       region1 = this->tile_region_from_tile_coords(tx, ty + 1);
+      TilePinGuard guard;
+      Array       &tile0 = this->storage->get_tile(region0);
+      guard.add(this->storage.get(), region0);
       Array &tile1 = this->storage->get_tile(region1);
+      guard.add(this->storage.get(), region1);
 
       apply_sync_op(tile0,
                     tile1,
@@ -219,9 +240,6 @@ void VirtualArray::sync_overlap_buffers(SyncOperation op)
                     blend,
                     [](Array &t0, Array &t1, int h, bool ut, auto fn)
                     { sync_y_overlap(t0, t1, h, ut, fn); });
-
-      this->storage->release_tile(region0);
-      this->storage->release_tile(region1);
     }
 
   this->storage->overlaps_synced = true;
