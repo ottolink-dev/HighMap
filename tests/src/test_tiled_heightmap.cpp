@@ -586,6 +586,20 @@ public:
     }
     return invalid_tile ? missing : tile;
   }
+  const hmap::Array &get_tile_readonly(const hmap::UvTile &region) override
+  {
+    const auto    &tile = inner->get_tile_readonly(region);
+    const unsigned count = ++pins;
+    auto           previous = peak.load();
+    while (previous < count && !peak.compare_exchange_weak(previous, count))
+    {
+    }
+    return invalid_tile ? missing : tile;
+  }
+  void put_tile(const hmap::UvTile &region, hmap::Array &&tile) override
+  {
+    inner->put_tile(region, std::move(tile));
+  }
   void release_tile(const hmap::UvTile &region) override
   {
     inner->release_tile(region);

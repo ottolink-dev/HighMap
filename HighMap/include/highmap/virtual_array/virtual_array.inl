@@ -145,7 +145,7 @@ void for_each_tile(const TileAccess &access, Func &&func, const ComputeMode &cm)
       {
         if (auto *va = access.inputs[i])
         {
-          in_tiles_val[rank][i] = va->storage->get_tile(region);
+          in_tiles_val[rank][i] = va->storage->get_tile_readonly(region);
           va->storage->release_tile(region);
         }
       }
@@ -177,9 +177,7 @@ void for_each_tile(const TileAccess &access, Func &&func, const ComputeMode &cm)
         {
           if (!out_tiles_val[rank][i].vector.empty())
           {
-            Array &dst = va->storage->get_tile(region);
-            dst = std::move(out_tiles_val[rank][i]);
-            va->storage->release_tile(region);
+            va->storage->put_tile(region, std::move(out_tiles_val[rank][i]));
           }
           std::vector<float>().swap(out_tiles_val[rank][i].vector);
         }
@@ -230,7 +228,7 @@ void for_each_tile(const TileAccess &access, Func &&func, const ComputeMode &cm)
         {
           if (va)
           {
-            Array &tile = va->storage->get_tile(region);
+            const Array &tile = va->storage->get_tile_readonly(region);
             pin_guard.add(va->storage.get(), region);
             in_tiles.push_back(&tile);
           }

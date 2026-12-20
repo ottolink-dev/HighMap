@@ -20,7 +20,10 @@ namespace hmap
 void VirtualArray::inverse(const ComputeMode &cm)
 {
   const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
-  const float       hmax = this->max(cm_tiled);
+  const bool        was_synced = this->storage &&
+                          this->storage->overlaps_synced.load(
+                              std::memory_order_acquire);
+  const float hmax = this->max(cm_tiled);
 
   for_each_tile(
       {},
@@ -34,6 +37,8 @@ void VirtualArray::inverse(const ComputeMode &cm)
         *pa_out += hmax;
       },
       cm_tiled);
+
+  if (was_synced && this->storage) this->storage->overlaps_synced = true;
 }
 
 float VirtualArray::max(const ComputeMode &cm) const
@@ -253,6 +258,9 @@ glm::vec2 VirtualArray::range_percentile(float              p_low,
 void VirtualArray::remap(float vmin, float vmax, const ComputeMode &cm)
 {
   const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
+  const bool        was_synced = this->storage &&
+                          this->storage->overlaps_synced.load(
+                              std::memory_order_acquire);
 
   // minimum and maximum in one pass over the tiles
   const glm::vec2 range = this->range(cm_tiled);
@@ -287,6 +295,8 @@ void VirtualArray::remap(float vmin, float vmax, const ComputeMode &cm)
   };
 
   for_each_tile(*this, lambda, cm_tiled);
+
+  if (was_synced && this->storage) this->storage->overlaps_synced = true;
 }
 
 void VirtualArray::remap(float              vmin,
@@ -296,11 +306,16 @@ void VirtualArray::remap(float              vmin,
                          const ComputeMode &cm)
 {
   const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
+  const bool        was_synced = this->storage &&
+                          this->storage->overlaps_synced.load(
+                              std::memory_order_acquire);
 
   auto lambda = [vmin, vmax, from_min, from_max](Array &tile, const UvTile &)
   { hmap::remap(tile, vmin, vmax, from_min, from_max); };
 
   for_each_tile(*this, lambda, cm_tiled);
+
+  if (was_synced && this->storage) this->storage->overlaps_synced = true;
 }
 
 float VirtualArray::sum(const ComputeMode &cm) const

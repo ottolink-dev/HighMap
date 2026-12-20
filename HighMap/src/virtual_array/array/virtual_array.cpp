@@ -107,6 +107,8 @@ void VirtualArray::fill(float value, const ComputeMode &cm)
       *this,
       [value](Array &tile, const UvTile &) { tile = value; },
       cm_tiled);
+
+  if (this->storage) this->storage->overlaps_synced = true;
 }
 
 void VirtualArray::from_array(const Array &array, const ComputeMode &cm)
@@ -216,6 +218,8 @@ void VirtualArray::from_array_bilinear(const Array       &array,
   };
 
   for_each_tile(*this, lambda, cm_tiled);
+
+  if (this->storage) this->storage->overlaps_synced = true;
 }
 
 void VirtualArray::from_array_bicubic(const Array &array, const ComputeMode &cm)
@@ -294,6 +298,8 @@ void VirtualArray::from_array_bicubic(const Array &array, const ComputeMode &cm)
   };
 
   for_each_tile(*this, lambda, cm_tiled);
+
+  if (this->storage) this->storage->overlaps_synced = true;
 }
 
 // Access individual cells (slower)
@@ -305,7 +311,7 @@ float VirtualArray::get(int global_i, int global_j) const
     return 0.f;
 
   UvTile       region = tile_region_from_global_index(global_i, global_j);
-  const Array &tile = this->storage.get()->get_tile(region);
+  const Array &tile = this->storage->get_tile_readonly(region);
   glm::ivec2   local = local_indices(region, global_i, global_j);
 
   float value = tile(local);
@@ -741,6 +747,13 @@ void copy_data(const VirtualArray &src,
          std::vector<Array *>             &p_arrays_out,
          const UvTile &) { *p_arrays_out[0] = *p_arrays_in[0]; },
       cm_tiled);
+
+  if (src.storage && dst.storage)
+  {
+    dst.storage->overlaps_synced.store(
+        src.storage->overlaps_synced.load(std::memory_order_acquire),
+        std::memory_order_release);
+  }
 }
 
 void sum_per_tile(const VirtualArray &va,

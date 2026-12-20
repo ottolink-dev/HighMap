@@ -109,8 +109,8 @@ class Reader
 {
   struct Entry
   {
-    hmap::UvTile region;
-    hmap::Array *tile;
+    hmap::UvTile       region;
+    const hmap::Array *tile;
   };
   const hmap::VirtualArray &source;
   const StreamAssetOptions &options;
@@ -170,8 +170,8 @@ public:
         source.storage->release_tile(entries.back().region);
         entries.pop_back();
       }
-      auto  region = source.tile_region_from_tile_coords(tx, ty);
-      auto &tile = source.storage->get_tile(region);
+      auto        region = source.tile_region_from_tile_coords(tx, ty);
+      const auto &tile = source.storage->get_tile_readonly(region);
       try
       {
         entries.push_front({region, &tile});

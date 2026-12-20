@@ -291,7 +291,7 @@ void triangulate_tiled(const VirtualArray      &source,
                ++tx)
           {
             const auto  region = source.tile_region_from_tile_coords(tx, ty);
-            const auto &tile = source.storage->get_tile(region);
+            const auto &tile = source.storage->get_tile_readonly(region);
             try
             {
               const int sx = tx * source.tile_shape.x,

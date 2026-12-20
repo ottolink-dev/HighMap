@@ -47,8 +47,8 @@ void read_strip(const hmap::VirtualArray &s,
        ++ty)
     for (int tx = 0; tx <= (s.shape.x - 1) / s.tile_shape.x; ++tx)
     {
-      auto  region = s.tile_region_from_tile_coords(tx, ty);
-      auto &tile = s.storage->get_tile(region);
+      auto        region = s.tile_region_from_tile_coords(tx, ty);
+      const auto &tile = s.storage->get_tile_readonly(region);
       struct Pin
       {
         const hmap::VirtualArray &s;
