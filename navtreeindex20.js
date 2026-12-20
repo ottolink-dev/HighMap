@@ -1,5 +1,12 @@
 var NAVTREEINDEX20 =
 {
+"structhmap_1_1BiomeFieldColors.html#af53be108ec8e7130b5d00e2bf9d46a18":[21,0,0,127,2],
+"structhmap_1_1BiomeLUTEntry.html":[20,0,0,131],
+"structhmap_1_1BiomeLUTEntry.html":[21,0,0,129],
+"structhmap_1_1BiomeLUTEntry.html#a7011dbc359673bee0004c88cd92703ed":[20,0,0,131,2],
+"structhmap_1_1BiomeLUTEntry.html#a7011dbc359673bee0004c88cd92703ed":[21,0,0,129,2],
+"structhmap_1_1BiomeLUTEntry.html#a7b95178bf2b24a64a44877e25d2ec35c":[20,0,0,131,0],
+"structhmap_1_1BiomeLUTEntry.html#a7b95178bf2b24a64a44877e25d2ec35c":[21,0,0,129,0],
 "structhmap_1_1BiomeLUTEntry.html#a85383c67a23afa0aba637fc98204770a":[20,0,0,131,1],
 "structhmap_1_1BiomeLUTEntry.html#a85383c67a23afa0aba637fc98204770a":[21,0,0,129,1],
 "structhmap_1_1ColorAdjust.html":[20,0,0,17],
@@ -242,12 +249,5 @@ var NAVTREEINDEX20 =
 "structhmap_1_1InteractionMatrix.html#a5c525d07269bf6ca6696d6030c32a57f":[21,0,0,132,6],
 "structhmap_1_1InteractionMatrix.html#a7c486745d36fc7e001b88d6d0f3ae1fe":[20,0,0,134,7],
 "structhmap_1_1InteractionMatrix.html#a7c486745d36fc7e001b88d6d0f3ae1fe":[21,0,0,132,7],
-"structhmap_1_1InteractionMatrix.html#aa66fb98eb4a53c6d6a0539aae4fbe1fe":[20,0,0,134,5],
-"structhmap_1_1InteractionMatrix.html#aa66fb98eb4a53c6d6a0539aae4fbe1fe":[21,0,0,132,5],
-"structhmap_1_1InteractionMatrix.html#aaa44f8ba46b2b974d4040d709168346f":[20,0,0,134,2],
-"structhmap_1_1InteractionMatrix.html#aaa44f8ba46b2b974d4040d709168346f":[21,0,0,132,2],
-"structhmap_1_1KDTree_1_1Impl.html":[20,0,0,82,0],
-"structhmap_1_1KDTree_1_1Impl.html":[21,0,0,80,0],
-"structhmap_1_1KDTree_1_1Impl.html#a0a75b6f2f9912b1c0f92a4a4699f18bc":[20,0,0,82,0,4],
-"structhmap_1_1KDTree_1_1Impl.html#a0a75b6f2f9912b1c0f92a4a4699f18bc":[21,0,0,80,0,4]
+"structhmap_1_1InteractionMatrix.html#aa66fb98eb4a53c6d6a0539aae4fbe1fe":[20,0,0,134,5]
 };

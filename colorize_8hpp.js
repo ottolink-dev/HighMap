@@ -2,6 +2,11 @@ var colorize_8hpp =
 [
     [ "hmap::ColorAdjust", "structhmap_1_1ColorAdjust.html", "structhmap_1_1ColorAdjust" ],
     [ "hmap::TerrainTextureParams", "structhmap_1_1TerrainTextureParams.html", "structhmap_1_1TerrainTextureParams" ],
+    [ "hmap::RockColoring", "namespacehmap.html#ae2c0374aae8e85920947f0c046e508f9", [
+      [ "hmap::RKC_COVER", "namespacehmap.html#ae2c0374aae8e85920947f0c046e508f9a9d578617c077e4edd59dcc2cb9302fc2", null ],
+      [ "hmap::RKC_DEPTH", "namespacehmap.html#ae2c0374aae8e85920947f0c046e508f9aa1e9f0de0bd783c51361aa9d80a14b97", null ],
+      [ "hmap::RKC_PROCESSES", "namespacehmap.html#ae2c0374aae8e85920947f0c046e508f9a96395dfa28a78725e09018dae0e4ce96", null ]
+    ] ],
     [ "hmap::SandColoring", "namespacehmap.html#aba3a2b69d16590850d2a23096e3c976e", [
       [ "hmap::SDC_COVER", "namespacehmap.html#aba3a2b69d16590850d2a23096e3c976eaa012216d1cfe708a1e9382db94ff8b99", null ],
       [ "hmap::SDC_DEPTH", "namespacehmap.html#aba3a2b69d16590850d2a23096e3c976ea16c2d4e1b1bc971f494826b1fee73ae9", null ],
@@ -46,6 +51,8 @@ var colorize_8hpp =
     [ "hmap::mix", "namespacehmap.html#a7afbf122a0a23aac85c4e82ad621946e", null ],
     [ "hmap::mix_normal_map", "namespacehmap.html#a5421f279cef2873c17b26c610a7fd87a", null ],
     [ "hmap::mix_normal_map", "namespacehmap.html#ad004d2a88b14c57b450710ff7aa0d2c9", null ],
+    [ "hmap::rock_colorize", "namespacehmap.html#a02be5bc82969cdebd19bc8315cfa0cdc", null ],
+    [ "hmap::rock_colorize", "namespacehmap.html#a7fcb825c453e20f00a50aea256090708", null ],
     [ "hmap::sand_colorize", "namespacehmap.html#a4a5456d1a1d4f5bd496c66de27a561f0", null ],
     [ "hmap::sand_colorize", "namespacehmap.html#a0322383d80fd53944c173630ecf08b3e", null ],
     [ "hmap::shade_color", "namespacehmap.html#a54eb8ce4196d73517024dbe2af5af81b", null ],

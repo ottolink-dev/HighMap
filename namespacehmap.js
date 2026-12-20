@@ -210,6 +210,11 @@ var namespacehmap =
       [ "ELP_DECREASING", "namespacehmap.html#a22e54d4ecd4b37d658c1d9ac9531377daf9b3bb1e76572464d8a6a413d9f12cef", null ],
       [ "ELP_INCREASING", "namespacehmap.html#a22e54d4ecd4b37d658c1d9ac9531377dab5d3567f29e73ff4a65b0ac46f55d1a3", null ]
     ] ],
+    [ "RockColoring", "namespacehmap.html#ae2c0374aae8e85920947f0c046e508f9", [
+      [ "RKC_COVER", "namespacehmap.html#ae2c0374aae8e85920947f0c046e508f9a9d578617c077e4edd59dcc2cb9302fc2", null ],
+      [ "RKC_DEPTH", "namespacehmap.html#ae2c0374aae8e85920947f0c046e508f9aa1e9f0de0bd783c51361aa9d80a14b97", null ],
+      [ "RKC_PROCESSES", "namespacehmap.html#ae2c0374aae8e85920947f0c046e508f9a96395dfa28a78725e09018dae0e4ce96", null ]
+    ] ],
     [ "SandColoring", "namespacehmap.html#aba3a2b69d16590850d2a23096e3c976e", [
       [ "SDC_COVER", "namespacehmap.html#aba3a2b69d16590850d2a23096e3c976eaa012216d1cfe708a1e9382db94ff8b99", null ],
       [ "SDC_DEPTH", "namespacehmap.html#aba3a2b69d16590850d2a23096e3c976ea16c2d4e1b1bc971f494826b1fee73ae9", null ],
@@ -638,6 +643,8 @@ var namespacehmap =
     [ "mix", "namespacehmap.html#a7afbf122a0a23aac85c4e82ad621946e", null ],
     [ "mix_normal_map", "namespacehmap.html#a5421f279cef2873c17b26c610a7fd87a", null ],
     [ "mix_normal_map", "namespacehmap.html#ad004d2a88b14c57b450710ff7aa0d2c9", null ],
+    [ "rock_colorize", "namespacehmap.html#a02be5bc82969cdebd19bc8315cfa0cdc", null ],
+    [ "rock_colorize", "namespacehmap.html#a7fcb825c453e20f00a50aea256090708", null ],
     [ "sand_colorize", "namespacehmap.html#a4a5456d1a1d4f5bd496c66de27a561f0", null ],
     [ "sand_colorize", "namespacehmap.html#a0322383d80fd53944c173630ecf08b3e", null ],
     [ "shade_color", "namespacehmap.html#a54eb8ce4196d73517024dbe2af5af81b", null ],
