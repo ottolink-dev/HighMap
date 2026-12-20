@@ -82,6 +82,42 @@ bool ImageWriter::write_tile(const UvTile             &region,
   return this->write_chunk(core_x, core_y, channels);
 }
 
+bool ImageWriter::write_tile(const UvTile                     &region,
+                             const std::vector<const Array *> &channels)
+{
+  const int core_x = region.key.tx * this->config().tile_shape.x;
+  const int core_y = region.key.ty * this->config().tile_shape.y;
+  const int core_w = region.shape.x - region.halo.x - region.halo.y;
+  const int core_h = region.shape.y - region.halo.z - region.halo.w;
+
+  if (core_w <= 0 || core_h <= 0) return false;
+
+  const bool has_halo = (region.halo.x > 0 || region.halo.y > 0 ||
+                         region.halo.z > 0 || region.halo.w > 0);
+
+  std::vector<Array> core_tiles;
+  core_tiles.reserve(channels.size());
+
+  for (const Array *p_ch : channels)
+  {
+    if (!p_ch) continue;
+
+    if (has_halo)
+    {
+      core_tiles.push_back(p_ch->extract_slice(region.halo.x,
+                                               region.halo.x + core_w,
+                                               region.halo.z,
+                                               region.halo.z + core_h));
+    }
+    else
+    {
+      core_tiles.push_back(*p_ch);
+    }
+  }
+
+  return this->write_chunk(core_x, core_y, core_tiles);
+}
+
 std::unique_ptr<ImageWriter> ImageWriter::create(
     const std::string       &filepath,
     const ImageWriterConfig &config)

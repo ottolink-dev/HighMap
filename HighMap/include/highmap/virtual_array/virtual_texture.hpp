@@ -3,7 +3,7 @@
    this software. */
 
 /**
- * @file virtual_array.hpp
+ * @file virtual_texture.hpp
  * @author Otto Link (otto.link.bv@gmail.com)
  * @copyright Copyright (c) 2025
  */
@@ -44,7 +44,9 @@ public:
 
   // --- Copy
 
-  void copy_from(VirtualTexture &src, const ComputeMode &cm);
+  void copy_from(const VirtualTexture &src,
+                 const ComputeMode    &cm,
+                 bool                  copy_src_data = true);
 
   // --- Channels data
 
@@ -54,6 +56,7 @@ public:
   std::vector<VirtualArray *>       channels_ptr();
   std::vector<const VirtualArray *> channels_ptr() const;
   std::vector<VirtualArray>        &get_arrays();
+  const std::vector<VirtualArray>  &get_arrays() const;
 
   void fill(float value, const ComputeMode &cm);
   void fill(int c, float value, const ComputeMode &cm);
@@ -78,18 +81,20 @@ public:
               const ComputeMode &cm,
               int                depth = CV_8U) const;
 
-  std::vector<float> to_raw(const ComputeMode &cm, bool flip_y = false);
+  std::vector<float> to_raw(const ComputeMode &cm, bool flip_y = false) const;
 
   Texture to_texture(const glm::ivec2 &img_shape, const ComputeMode &cm) const;
 
-  void   trim_storage() const;
+  bool   empty() const;
   size_t live_memory_bytes() const;
+  size_t live_tile_count() const;
+  void   trim_storage() const;
 
   // --- Members
 
-  glm::ivec2 shape;
-  glm::ivec2 tile_shape;
-  int        halo;
+  glm::ivec2 shape = {0, 0};
+  glm::ivec2 tile_shape = {0, 0};
+  int        halo = 0;
 
 private:
   std::vector<VirtualArray> arrays;
@@ -112,6 +117,11 @@ void for_each_tile(const VirtualTexture &tex,
 
 template <typename Func>
 void for_each_pixel(VirtualTexture &tex, Func &&func, const ComputeMode &cm);
+
+template <typename Func>
+void for_each_pixel(const VirtualTexture &tex,
+                    Func                &&func,
+                    const ComputeMode    &cm);
 
 #include "highmap/virtual_array/virtual_texture.inl"
 

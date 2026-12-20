@@ -70,6 +70,8 @@ public:
   virtual bool write_tile(const UvTile &region, const Array &data);
   virtual bool write_tile(const UvTile             &region,
                           const std::vector<Array> &channels);
+  virtual bool write_tile(const UvTile                     &region,
+                          const std::vector<const Array *> &channels);
 
   // --- Properties
 
