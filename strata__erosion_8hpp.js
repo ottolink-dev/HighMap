@@ -1,5 +1,7 @@
 var strata__erosion_8hpp =
 [
+    [ "hmap::basin_uplift", "namespacehmap.html#aeb13d45b5259d26ac94c6f5b870eb612", null ],
+    [ "hmap::basin_uplift", "namespacehmap.html#af00c16eafa2922d3a7a82387c3ace560", null ],
     [ "hmap::gpu::mudslide", "namespacehmap_1_1gpu.html#a3faa3e769849fbcc7784d130c05f99a2", null ],
     [ "hmap::gpu::mudslide", "namespacehmap_1_1gpu.html#ac726e3e56563a153c2c62f0603d53381", null ],
     [ "hmap::gpu::rifts", "namespacehmap_1_1gpu.html#a3b0419ab42f0ae9dd5a96620a1cd4424", null ],

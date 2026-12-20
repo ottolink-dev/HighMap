@@ -1,5 +1,8 @@
 var NAVTREEINDEX19 =
 {
+"scatter__seeding_8cpp.html":[22,0,1,1,33,2],
+"scatter__seeding_8hpp.html":[22,0,1,0,0,18,2],
+"scatter__seeding_8hpp_source.html":[22,0,1,0,0,18,2],
 "scene_8hpp.html":[22,0,1,0,0,6,6],
 "scene_8hpp_source.html":[22,0,1,0,0,6,6],
 "sdf_8hpp.html":[22,0,1,0,0,56],
@@ -47,10 +50,10 @@ var NAVTREEINDEX19 =
 "statistics_8hpp.html":[22,0,1,0,0,60],
 "statistics_8hpp_source.html":[22,0,1,0,0,60],
 "stitching__helpers_8cpp.html":[22,0,1,1,29,4],
-"strata_8cpp.html":[22,0,1,1,12,25],
+"strata_8cpp.html":[22,0,1,1,12,26],
 "strata__erosion_8hpp.html":[22,0,1,0,0,5,7],
 "strata__erosion_8hpp_source.html":[22,0,1,0,0,5,7],
-"strata__plates_8cpp.html":[22,0,1,1,12,26],
+"strata__plates_8cpp.html":[22,0,1,1,12,27],
 "stream__asset_8cpp.html":[22,0,1,1,13,17],
 "stream__asset_8hpp.html":[22,0,1,0,0,6,7],
 "stream__asset_8hpp_source.html":[22,0,1,0,0,6,7],
@@ -246,8 +249,5 @@ var NAVTREEINDEX19 =
 "structhmap_1_1BiomeLUTEntry.html#a7011dbc359673bee0004c88cd92703ed":[20,0,0,131,2],
 "structhmap_1_1BiomeLUTEntry.html#a7011dbc359673bee0004c88cd92703ed":[21,0,0,129,2],
 "structhmap_1_1BiomeLUTEntry.html#a7b95178bf2b24a64a44877e25d2ec35c":[20,0,0,131,0],
-"structhmap_1_1BiomeLUTEntry.html#a7b95178bf2b24a64a44877e25d2ec35c":[21,0,0,129,0],
-"structhmap_1_1BiomeLUTEntry.html#a85383c67a23afa0aba637fc98204770a":[20,0,0,131,1],
-"structhmap_1_1BiomeLUTEntry.html#a85383c67a23afa0aba637fc98204770a":[21,0,0,129,1],
-"structhmap_1_1ColorAdjust.html":[20,0,0,17]
+"structhmap_1_1BiomeLUTEntry.html#a7b95178bf2b24a64a44877e25d2ec35c":[21,0,0,129,0]
 };

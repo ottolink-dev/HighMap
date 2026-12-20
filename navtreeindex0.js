@@ -35,6 +35,7 @@ var NAVTREEINDEX0 =
 "basalt__field_8cpp.html":[22,0,1,1,30,2,1],
 "base__elevation_8cpp.html":[22,0,1,1,2,1],
 "basin__id_8cpp.html":[22,0,1,1,19,1],
+"basin__uplift_8cpp.html":[22,0,1,1,12,2],
 "bbox2d_8hpp.html":[22,0,1,0,0,19,0],
 "bbox2d_8hpp_source.html":[22,0,1,0,0,19,0],
 "bigtiff__writer_8cpp.html":[22,0,1,1,13,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "classhmap_1_1Array.html#adbd79d599e39db1836e720048c33452f":[20,0,0,14,68],
 "classhmap_1_1Array.html#adbd79d599e39db1836e720048c33452f":[21,0,0,12,68],
 "classhmap_1_1Array.html#ae02a2ab67cd5b851036f63747e1adf6b":[20,0,0,14,50],
-"classhmap_1_1Array.html#ae02a2ab67cd5b851036f63747e1adf6b":[21,0,0,12,50],
-"classhmap_1_1Array.html#ae2a75c00dc1d8f16fa97ab1e4943581e":[20,0,0,14,28]
+"classhmap_1_1Array.html#ae02a2ab67cd5b851036f63747e1adf6b":[21,0,0,12,50]
 };

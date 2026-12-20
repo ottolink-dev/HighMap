@@ -680,6 +680,8 @@ var namespacehmap =
     [ "generate_bedrock", "namespacehmap.html#ae80026143790cc7a8f0dd1f4c7bc8e24", null ],
     [ "hydraulic_mise", "namespacehmap.html#a7b0c1711fe9d99ae8bb573e099ddd5c8", null ],
     [ "hydraulic_mise", "namespacehmap.html#a7596adf5cfdf28ff37dbf1dcda09bb75", null ],
+    [ "basin_uplift", "namespacehmap.html#aeb13d45b5259d26ac94c6f5b870eb612", null ],
+    [ "basin_uplift", "namespacehmap.html#af00c16eafa2922d3a7a82387c3ace560", null ],
     [ "build_mesh", "namespacehmap.html#ab13c6cef91583bd867dda3057c9423ea", null ],
     [ "export_asset", "namespacehmap.html#a33c845361a82a1863a6a8a65f8027573", null ],
     [ "export_asset", "namespacehmap.html#a4f0b91aff70b29e8173cf4189a59bcad", null ],

@@ -1,5 +1,6 @@
 var NAVTREEINDEX9 =
 {
+"colorize_8cpp.html":[22,0,1,1,7,2],
 "colorize_8hpp.html":[22,0,1,0,0,30],
 "colorize_8hpp_source.html":[22,0,1,0,0,30],
 "colormaps_8hpp.html":[22,0,1,0,0,31],
@@ -36,15 +37,15 @@ var NAVTREEINDEX9 =
 "dendry__array__control__function_8cpp.html":[22,0,1,1,30,0,1],
 "dendry__array__control__function_8hpp.html":[22,0,1,0,0,17,1],
 "dendry__array__control__function_8hpp_source.html":[22,0,1,0,0,17,1],
-"deposition_8cpp.html":[22,0,1,1,12,3],
-"deposition__fill__holes_8cpp.html":[22,0,1,1,12,4],
+"deposition_8cpp.html":[22,0,1,1,12,4],
+"deposition__fill__holes_8cpp.html":[22,0,1,1,12,5],
 "deprecated.html":[18],
 "deprecated_8hpp.html":[22,0,1,0,0,5,2],
 "deprecated_8hpp_source.html":[22,0,1,0,0,5,2],
-"depression__filling_8cpp.html":[22,0,1,1,12,5],
+"depression__filling_8cpp.html":[22,0,1,1,12,6],
 "depression__filling_8hpp.html":[22,0,1,0,0,5,3],
 "depression__filling_8hpp_source.html":[22,0,1,0,0,5,3],
-"depression__filling__priority__flood_8cpp.html":[22,0,1,1,12,6],
+"depression__filling__priority__flood_8cpp.html":[22,0,1,1,12,7],
 "dequantize_8cpp.html":[22,0,1,1,15,3],
 "detrend_8cpp.html":[22,0,1,1,39,1],
 "diffusion__limited__aggregation_8cpp.html":[22,0,1,1,30,0,2],
@@ -167,7 +168,7 @@ var NAVTREEINDEX9 =
 "elevation__from__sparse__constraints_8cpp.html":[22,0,1,1,2,3],
 "erosion_8hpp.html":[22,0,1,0,0,34],
 "erosion_8hpp_source.html":[22,0,1,0,0,34],
-"erosion__maps_8cpp.html":[22,0,1,1,12,7],
+"erosion__maps_8cpp.html":[22,0,1,1,12,8],
 "erosion__maps_8hpp.html":[22,0,1,0,0,5,4],
 "erosion__maps_8hpp_source.html":[22,0,1,0,0,5,4],
 "erosion__parameters_8hpp.html":[22,0,1,0,0,5,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX9 =
 "functions_8cpp.html":[22,0,1,1,16,2],
 "functions_8hpp.html":[22,0,1,0,0,38],
 "functions_8hpp_source.html":[22,0,1,0,0,38],
-"functions_8inl.html":[22,0,1,0,0,8,1],
-"functions_b.html":[21,3,0,1]
+"functions_8inl.html":[22,0,1,0,0,8,1]
 };

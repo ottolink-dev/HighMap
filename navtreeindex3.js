@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"classhmap_1_1FbmRidgedFunction.html":[20,0,0,69],
 "classhmap_1_1FbmRidgedFunction.html":[21,0,0,67],
 "classhmap_1_1FbmRidgedFunction.html#a4a6ea423490bdbe59b3580e0cc077baa":[20,0,0,69,0],
 "classhmap_1_1FbmRidgedFunction.html#a4a6ea423490bdbe59b3580e0cc077baa":[21,0,0,67,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "classhmap_1_1ImageWriter.html#a5881e0ad5c4022d064bd5a3e0247e0b3":[20,0,0,27,3],
 "classhmap_1_1ImageWriter.html#a5881e0ad5c4022d064bd5a3e0247e0b3":[21,0,0,25,3],
 "classhmap_1_1ImageWriter.html#a878923af3c99d236d90dfc1e7eeffdf0":[20,0,0,27,8],
-"classhmap_1_1ImageWriter.html#a878923af3c99d236d90dfc1e7eeffdf0":[21,0,0,25,8],
-"classhmap_1_1ImageWriter.html#a8ba258dfd487b00ab5f6337cd755e2d3":[20,0,0,27,2]
+"classhmap_1_1ImageWriter.html#a878923af3c99d236d90dfc1e7eeffdf0":[21,0,0,25,8]
 };

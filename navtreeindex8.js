@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"classhmap_1_1ValueNoiseFunction.html#a3f8daf32fa4ce425955b2f6320009fd1":[20,0,0,58,1],
 "classhmap_1_1ValueNoiseFunction.html#a3f8daf32fa4ce425955b2f6320009fd1":[21,0,0,56,1],
 "classhmap_1_1ValueNoiseFunction.html#a43928d6b684e5d9c45add31395612ded":[20,0,0,58,2],
 "classhmap_1_1ValueNoiseFunction.html#a43928d6b684e5d9c45add31395612ded":[21,0,0,56,2],
@@ -241,13 +242,12 @@ var NAVTREEINDEX8 =
 "cloud_8hpp.html":[22,0,1,0,0,9,2],
 "cloud_8hpp_source.html":[22,0,1,0,0,9,2],
 "cloud__functions_8cpp.html":[22,0,1,1,17,4],
-"coastal__erosion_8cpp.html":[22,0,1,1,12,2],
+"coastal__erosion_8cpp.html":[22,0,1,1,12,3],
 "coastal__erosion_8hpp.html":[22,0,1,0,0,5,1],
 "coastal__erosion_8hpp_source.html":[22,0,1,0,0,5,1],
 "coastal__fetch_8cpp.html":[22,0,1,1,19,3],
 "coherent__noise_8hpp.html":[22,0,1,0,0,17,0],
 "coherent__noise_8hpp_source.html":[22,0,1,0,0,17,0],
 "color__adjust_8cpp.html":[22,0,1,1,7,0],
-"color__match__mask_8cpp.html":[22,0,1,1,7,1],
-"colorize_8cpp.html":[22,0,1,1,7,2]
+"color__match__mask_8cpp.html":[22,0,1,1,7,1]
 };

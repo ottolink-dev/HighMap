@@ -5,6 +5,7 @@ var structhmap_1_1FlowGraph =
     [ "submerged", "structhmap_1_1FlowGraph.html#ab2bbd3779d562de0bedb6638c67aa1c0", null ],
     [ "flood", "structhmap_1_1FlowGraph.html#afc3ebe201469e01898f8cd8959467163", null ],
     [ "receivers", "structhmap_1_1FlowGraph.html#a45db63b27a39463696a0497cea1cde6c", null ],
+    [ "receivers_steepest", "structhmap_1_1FlowGraph.html#ae9be9bc3ed2e40e88350c2a8b669019d", null ],
     [ "accumulate", "structhmap_1_1FlowGraph.html#a8774cf352a07435d1a3ef1b60060720a", null ],
     [ "nx", "structhmap_1_1FlowGraph.html#adf81c4ba5945da940cfccafd3c1a9896", null ],
     [ "ny", "structhmap_1_1FlowGraph.html#a193c9bdb7a7072815ab67d463550773a", null ],
