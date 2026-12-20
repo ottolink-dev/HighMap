@@ -51,16 +51,16 @@ var colorize_8hpp =
     [ "hmap::mix", "namespacehmap.html#a7afbf122a0a23aac85c4e82ad621946e", null ],
     [ "hmap::mix_normal_map", "namespacehmap.html#a5421f279cef2873c17b26c610a7fd87a", null ],
     [ "hmap::mix_normal_map", "namespacehmap.html#ad004d2a88b14c57b450710ff7aa0d2c9", null ],
-    [ "hmap::rock_colorize", "namespacehmap.html#a02be5bc82969cdebd19bc8315cfa0cdc", null ],
-    [ "hmap::rock_colorize", "namespacehmap.html#a7fcb825c453e20f00a50aea256090708", null ],
-    [ "hmap::sand_colorize", "namespacehmap.html#a4a5456d1a1d4f5bd496c66de27a561f0", null ],
-    [ "hmap::sand_colorize", "namespacehmap.html#a0322383d80fd53944c173630ecf08b3e", null ],
+    [ "hmap::rock_colorize", "namespacehmap.html#ac4e906e8ea9ccf5247d6b29b15ec86f8", null ],
+    [ "hmap::rock_colorize", "namespacehmap.html#aea526b480dbac7709381afd5c3426900", null ],
+    [ "hmap::sand_colorize", "namespacehmap.html#abb41262f18b448b25a4ddd6498985b63", null ],
+    [ "hmap::sand_colorize", "namespacehmap.html#a19bbd440f4ef6f96f908d2e9ea8ba118", null ],
     [ "hmap::shade_color", "namespacehmap.html#a54eb8ce4196d73517024dbe2af5af81b", null ],
     [ "hmap::shade_color", "namespacehmap.html#a473177c74de27a056808d861d35eb1f3", null ],
     [ "hmap::shade_topographic_residual", "namespacehmap.html#aa26e98751bbe16f0223c8c117a35ec6e", null ],
     [ "hmap::terrain_texture", "namespacehmap.html#a266ebf5aec193f5859cd1d2d12b3d8de", null ],
     [ "hmap::terrain_texture", "namespacehmap.html#ab61b72b288f58b8924c221acc1b1e98f", null ],
     [ "hmap::terrain_texture", "namespacehmap.html#a1bedb5e4abe2c723f881c6eab44ce4f5", null ],
-    [ "hmap::snow_colorize", "namespacehmap.html#aabc4cdef44b0e47f619544085b18c4d9", null ],
-    [ "hmap::snow_colorize", "namespacehmap.html#a5c7c324769bf2cee6811976bc524446b", null ]
+    [ "hmap::snow_colorize", "namespacehmap.html#a7ad0fe08122d4b7acdef8ae9d0c431a1", null ],
+    [ "hmap::snow_colorize", "namespacehmap.html#aed6ef0c7efb70ee245d8814c3e44c3a6", null ]
 ];
