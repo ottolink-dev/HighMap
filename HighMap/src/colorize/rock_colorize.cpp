@@ -24,7 +24,8 @@ Texture rock_colorize(const Array  &z,
                       const Array  *p_density,
                       glm::vec3     rock_color,
                       glm::vec3     ground_color,
-                      const UvTile &region)
+                      const UvTile &region,
+                      bool          transparent_ground)
 {
   if (!validate_non_empty(z)) return Texture();
   if (!validate_same_shape(z, rock_elevation)) return Texture();
@@ -107,10 +108,23 @@ Texture rock_colorize(const Array  &z,
     rocks = Texture(shape, rock_color);
   }
 
-  Texture tex = mix(ground, rocks, coverage, MM_LINEAR);
+  Texture tex;
 
-  // opaque
-  tex.channels.push_back(Array(shape, 1.f));
+  if (transparent_ground)
+  {
+    tex = std::move(rocks);
+
+    Array alpha = coverage;
+    clamp(alpha, 0.f, 1.f);
+    tex.channels.push_back(std::move(alpha));
+  }
+  else
+  {
+    tex = mix(ground, rocks, coverage, MM_LINEAR);
+
+    // opaque
+    tex.channels.push_back(Array(shape, 1.f));
+  }
 
   return tex;
 }
@@ -123,7 +137,8 @@ Texture rock_colorize(const Array  &z,
                       const Array  *p_density,
                       glm::vec3     rock_color,
                       glm::vec3     ground_color,
-                      const UvTile &region)
+                      const UvTile &region,
+                      bool          transparent_ground)
 {
   const float inv_ref = 1.f / std::max(height_ref, 1e-9f);
   const Array coverage = scale_and_clamp(rock_elevation, inv_ref);
@@ -137,7 +152,8 @@ Texture rock_colorize(const Array  &z,
                        p_density,
                        rock_color,
                        ground_color,
-                       region);
+                       region,
+                       transparent_ground);
 }
 
 } // namespace hmap

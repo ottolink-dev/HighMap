@@ -28,7 +28,8 @@ Texture snow_colorize(const Array     &z,
                       const Array     *p_melt,
                       glm::vec3        snow_color,
                       glm::vec3        ground_color,
-                      const UvTile    &region)
+                      const UvTile    &region,
+                      bool             transparent_ground)
 {
   if (!validate_non_empty(z)) return Texture();
   if (!validate_same_shape(z, snow_depth)) return Texture();
@@ -107,10 +108,23 @@ Texture snow_colorize(const Array     &z,
     snow = Texture(shape, snow_color);
   }
 
-  Texture tex = mix(ground, snow, coverage, MM_LINEAR);
+  Texture tex;
 
-  // opaque
-  tex.channels.push_back(Array(shape, 1.f));
+  if (transparent_ground)
+  {
+    tex = std::move(snow);
+
+    Array alpha = coverage;
+    clamp(alpha, 0.f, 1.f);
+    tex.channels.push_back(std::move(alpha));
+  }
+  else
+  {
+    tex = mix(ground, snow, coverage, MM_LINEAR);
+
+    // opaque
+    tex.channels.push_back(Array(shape, 1.f));
+  }
 
   return tex;
 }
@@ -122,7 +136,8 @@ Texture snow_colorize(const Array     &z,
                       SnowpackColoring coloring,
                       glm::vec3        snow_color,
                       glm::vec3        ground_color,
-                      const UvTile    &region)
+                      const UvTile    &region,
+                      bool             transparent_ground)
 {
   const float inv_ref = 1.f / std::max(depth_ref, 1e-9f);
   const Array coverage = scale_and_clamp(snow_depth, inv_ref);
@@ -138,7 +153,8 @@ Texture snow_colorize(const Array     &z,
                        nullptr,
                        snow_color,
                        ground_color,
-                       region);
+                       region,
+                       transparent_ground);
 }
 
 } // namespace hmap
