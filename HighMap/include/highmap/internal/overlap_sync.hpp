@@ -37,12 +37,14 @@ template <class Op>
 void sync_x_overlap(Array &tile0,
                     Array &tile1,
                     int    halo,
+                    int    width,
                     bool   use_threads,
                     Op     op)
 {
-  if (halo <= 0 || tile0.shape.x < 2 * halo || tile1.shape.x < halo) return;
+  if (halo <= 0 || width <= 0 || tile0.shape.x < 2 * halo) return;
 
   const int pbuf_base = tile0.shape.x - 2 * halo;
+  const int safe_w = std::min({width, tile0.shape.x - pbuf_base, tile1.shape.x});
   const int ny = std::min(tile0.shape.y, tile1.shape.y);
 
 #pragma omp parallel for schedule(static) if (use_threads)
@@ -50,7 +52,7 @@ void sync_x_overlap(Array &tile0,
   {
     float *r0 = &tile0(pbuf_base, q);
     float *r1 = &tile1(0, q);
-    for (int p = 0; p < halo; ++p)
+    for (int p = 0; p < safe_w; ++p)
       op(r0[p], r1[p], p);
   }
 }
@@ -59,16 +61,18 @@ template <class Op>
 void sync_y_overlap(Array &tile0,
                     Array &tile1,
                     int    halo,
+                    int    width,
                     bool   use_threads,
                     Op     op)
 {
-  if (halo <= 0 || tile0.shape.y < 2 * halo || tile1.shape.y < halo) return;
+  if (halo <= 0 || width <= 0 || tile0.shape.y < 2 * halo) return;
 
   const int qbuf_base = tile0.shape.y - 2 * halo;
+  const int safe_w = std::min({width, tile0.shape.y - qbuf_base, tile1.shape.y});
   const int nx = std::min(tile0.shape.x, tile1.shape.x);
 
 #pragma omp parallel for schedule(static) if (use_threads)
-  for (int q = 0; q < halo; ++q)
+  for (int q = 0; q < safe_w; ++q)
   {
     float *r0 = &tile0(0, qbuf_base + q);
     float *r1 = &tile1(0, q);
@@ -86,6 +90,8 @@ void apply_sync_op(Array                    &tile0,
                    const std::vector<float> &blend,
                    SyncFn                    sync_fn)
 {
+  const int full_width = 2 * halo;
+
   switch (op)
   {
   case SyncOperation::Average:
@@ -93,6 +99,7 @@ void apply_sync_op(Array                    &tile0,
     sync_fn(tile0,
             tile1,
             halo,
+            full_width,
             use_threads,
             [](float &a, float &b, int)
             {
@@ -103,16 +110,20 @@ void apply_sync_op(Array                    &tile0,
     break;
 
   case SyncOperation::CopyFirst:
+    // keep 1-halo width (used by distance_transform)
     sync_fn(tile0,
             tile1,
+            halo,
             halo,
             use_threads,
             [](float &a, float &b, int) { b = a; });
     break;
 
   case SyncOperation::CopySecond:
+    // keep 1-halo width (used by distance_transform)
     sync_fn(tile0,
             tile1,
+            halo,
             halo,
             use_threads,
             [](float &a, float &b, int) { a = b; });
@@ -122,6 +133,7 @@ void apply_sync_op(Array                    &tile0,
     sync_fn(tile0,
             tile1,
             halo,
+            full_width,
             use_threads,
             [](float &a, float &b, int)
             {
@@ -135,6 +147,7 @@ void apply_sync_op(Array                    &tile0,
     sync_fn(tile0,
             tile1,
             halo,
+            full_width,
             use_threads,
             [](float &a, float &b, int)
             {
@@ -145,8 +158,10 @@ void apply_sync_op(Array                    &tile0,
     break;
 
   case SyncOperation::Sum:
+    // keep 1-halo width to preserve existing seam-sum semantics
     sync_fn(tile0,
             tile1,
+            halo,
             halo,
             use_threads,
             [](float &a, float &b, int)
@@ -158,14 +173,24 @@ void apply_sync_op(Array                    &tile0,
     break;
 
   case SyncOperation::SmoothBlend:
+    // first half keeps the 0 -> 1 blend ramp; second half copies tile1's
+    // inner strip into tile0's right/top halo so both halves agree
     sync_fn(tile0,
             tile1,
             halo,
+            full_width,
             use_threads,
-            [&blend](float &a, float &b, int idx)
+            [&blend, halo](float &a, float &b, int idx)
             {
-              b = lerp(a, b, blend[static_cast<size_t>(idx)]);
-              a = b;
+              if (idx < halo)
+              {
+                b = lerp(a, b, blend[static_cast<size_t>(idx)]);
+                a = b;
+              }
+              else
+              {
+                a = b;
+              }
             });
     break;
   }

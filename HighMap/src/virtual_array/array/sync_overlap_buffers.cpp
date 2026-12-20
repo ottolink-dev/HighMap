@@ -65,14 +65,15 @@ void VirtualArray::sync_overlap_buffers(SyncOperation op)
       Array &tile1 = this->storage->get_tile(region1);
       guard.add(this->storage.get(), region1);
 
-      detail::apply_sync_op(tile0,
-                            tile1,
-                            this->halo,
-                            use_threads,
-                            op,
-                            blend,
-                            [](Array &t0, Array &t1, int h, bool ut, auto fn)
-                            { detail::sync_x_overlap(t0, t1, h, ut, fn); });
+      detail::apply_sync_op(
+          tile0,
+          tile1,
+          this->halo,
+          use_threads,
+          op,
+          blend,
+          [](Array &t0, Array &t1, int h, int w, bool ut, auto fn)
+          { detail::sync_x_overlap(t0, t1, h, w, ut, fn); });
     }
 
   // --- y-direction
@@ -88,14 +89,15 @@ void VirtualArray::sync_overlap_buffers(SyncOperation op)
       Array &tile1 = this->storage->get_tile(region1);
       guard.add(this->storage.get(), region1);
 
-      detail::apply_sync_op(tile0,
-                            tile1,
-                            this->halo,
-                            use_threads,
-                            op,
-                            blend,
-                            [](Array &t0, Array &t1, int h, bool ut, auto fn)
-                            { detail::sync_y_overlap(t0, t1, h, ut, fn); });
+      detail::apply_sync_op(
+          tile0,
+          tile1,
+          this->halo,
+          use_threads,
+          op,
+          blend,
+          [](Array &t0, Array &t1, int h, int w, bool ut, auto fn)
+          { detail::sync_y_overlap(t0, t1, h, w, ut, fn); });
     }
 
   this->storage->overlaps_synced = true;

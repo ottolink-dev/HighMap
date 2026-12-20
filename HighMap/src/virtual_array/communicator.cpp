@@ -939,14 +939,15 @@ void ThreadedTileComm::sync_overlap_buffers(Array        &local_tile,
     Array *t1 = this->state->get_registered_tile(ty * nx + (tx + 1));
     if (!t0 || !t1) return;
 
-    detail::apply_sync_op(*t0,
-                          *t1,
-                          halo,
-                          false,
-                          op,
-                          blend,
-                          [](Array &a, Array &b, int h, bool ut, auto fn)
-                          { detail::sync_x_overlap(a, b, h, ut, fn); });
+    detail::apply_sync_op(
+        *t0,
+        *t1,
+        halo,
+        false,
+        op,
+        blend,
+        [](Array &a, Array &b, int h, int w, bool ut, auto fn)
+        { detail::sync_x_overlap(a, b, h, w, ut, fn); });
   };
 
   auto stitch_y = [&]()
@@ -956,18 +957,19 @@ void ThreadedTileComm::sync_overlap_buffers(Array        &local_tile,
     Array *t1 = this->state->get_registered_tile((ty + 1) * nx + tx);
     if (!t0 || !t1) return;
 
-    detail::apply_sync_op(*t0,
-                          *t1,
-                          halo,
-                          false,
-                          op,
-                          blend,
-                          [](Array &a, Array &b, int h, bool ut, auto fn)
-                          { detail::sync_y_overlap(a, b, h, ut, fn); });
+    detail::apply_sync_op(
+        *t0,
+        *t1,
+        halo,
+        false,
+        op,
+        blend,
+        [](Array &a, Array &b, int h, int w, bool ut, auto fn)
+        { detail::sync_y_overlap(a, b, h, w, ut, fn); });
   };
 
   // Pass 1: X-direction stitching in parallel
-  if (region.tile_shape.x >= halo)
+  if (region.tile_shape.x >= 2 * halo)
   {
     stitch_x();
     this->barrier();
@@ -981,7 +983,7 @@ void ThreadedTileComm::sync_overlap_buffers(Array        &local_tile,
   }
 
   // Pass 2: Y-direction stitching in parallel (operates on x-updated corners)
-  if (region.tile_shape.y >= halo)
+  if (region.tile_shape.y >= 2 * halo)
   {
     stitch_y();
     this->barrier();
@@ -1183,8 +1185,8 @@ void SequentialTileComm::TileProxyComm::sync_overlap_buffers(
                   false,
                   sync_op,
                   blend,
-                  [](Array &a, Array &b, int hh, bool ut, auto fn)
-                  { detail::sync_x_overlap(a, b, hh, ut, fn); });
+                  [](Array &a, Array &b, int hh, int w, bool ut, auto fn)
+                  { detail::sync_x_overlap(a, b, hh, w, ut, fn); });
             }
 
           for (int ty = 0; ty < ny - 1; ++ty)
@@ -1205,8 +1207,8 @@ void SequentialTileComm::TileProxyComm::sync_overlap_buffers(
                   false,
                   sync_op,
                   blend,
-                  [](Array &a, Array &b, int hh, bool ut, auto fn)
-                  { detail::sync_y_overlap(a, b, hh, ut, fn); });
+                  [](Array &a, Array &b, int hh, int w, bool ut, auto fn)
+                  { detail::sync_y_overlap(a, b, hh, w, ut, fn); });
             }
         });
 

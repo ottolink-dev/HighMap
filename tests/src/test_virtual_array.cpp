@@ -1027,3 +1027,67 @@ TEST(VirtualArrayTest, SyncOverlapBuffersHalo1AndSmallTile)
   small_tile.fill(1.f, cm);
   small_tile.sync_overlap_buffers(SyncOperation::Average);
 }
+
+TEST(VirtualArrayTest, SyncOverlapBuffersFull2HaloPropagation)
+{
+  const glm::ivec2 shape{32, 16};
+  const glm::ivec2 tile_shape{16, 16};
+  const int        halo = 4;
+  ComputeMode      cm{.mode = ForEachMode::VA_DISTRIBUTED};
+
+  // Average: both halves of the 2*halo overlap must match (East -> West)
+  {
+    VirtualArray va(shape, tile_shape, halo, StorageMode::VA_RAM);
+    for_each_tile(
+        va,
+        [](Array &tile, const UvTile &region)
+        { tile = (region.key.tx == 0) ? 0.f : 10.f; },
+        cm);
+
+    va.sync_overlap_buffers(SyncOperation::Average);
+
+    UvTile       r0 = va.tile_region_from_tile_coords(0, 0);
+    UvTile       r1 = va.tile_region_from_tile_coords(1, 0);
+    const Array &t0 = va.storage->get_tile_readonly(r0);
+    const Array &t1 = va.storage->get_tile_readonly(r1);
+
+    const int base = t0.shape.x - 2 * halo;
+    for (int p = 0; p < 2 * halo; ++p)
+    {
+      EXPECT_FLOAT_EQ(t0(base + p, 0), 5.f);
+      EXPECT_FLOAT_EQ(t1(p, 0), 5.f);
+    }
+
+    va.storage->release_tile(r0);
+    va.storage->release_tile(r1);
+  }
+
+  // SmoothBlend: first half blends 0 -> 10, second half copies tile1 -> tile0
+  {
+    VirtualArray va(shape, tile_shape, halo, StorageMode::VA_RAM);
+    for_each_tile(
+        va,
+        [](Array &tile, const UvTile &region)
+        { tile = (region.key.tx == 0) ? 0.f : 10.f; },
+        cm);
+
+    va.sync_overlap_buffers(SyncOperation::SmoothBlend);
+
+    UvTile       r0 = va.tile_region_from_tile_coords(0, 0);
+    UvTile       r1 = va.tile_region_from_tile_coords(1, 0);
+    const Array &t0 = va.storage->get_tile_readonly(r0);
+    const Array &t1 = va.storage->get_tile_readonly(r1);
+
+    const int base = t0.shape.x - 2 * halo;
+    EXPECT_FLOAT_EQ(t0(base, 0), 0.f);
+    EXPECT_FLOAT_EQ(t0(base + halo - 1, 0), 10.f);
+    for (int p = halo; p < 2 * halo; ++p)
+    {
+      EXPECT_FLOAT_EQ(t0(base + p, 0), 10.f);
+      EXPECT_FLOAT_EQ(t1(p, 0), 10.f);
+    }
+
+    va.storage->release_tile(r0);
+    va.storage->release_tile(r1);
+  }
+}
