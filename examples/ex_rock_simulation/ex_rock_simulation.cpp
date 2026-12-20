@@ -101,7 +101,31 @@ int main(void)
   rock_map.dump("rock_map.png");
   z_with_rocks.dump("out.png");
 
+  const float   height_ref = 2.f * dist.radius_max;
+  hmap::Texture rock_cover = hmap::rock_colorize(z_with_rocks,
+                                                 rock_elevation,
+                                                 rock_map,
+                                                 height_ref,
+                                                 0.7f,
+                                                 hmap::RKC_COVER);
+  hmap::Texture rock_depth = hmap::rock_colorize(z_with_rocks,
+                                                 rock_elevation,
+                                                 rock_map,
+                                                 height_ref,
+                                                 0.7f,
+                                                 hmap::RKC_DEPTH);
+  hmap::Texture rock_proc = hmap::rock_colorize(z_with_rocks,
+                                                rock_elevation,
+                                                rock_map,
+                                                height_ref,
+                                                0.7f,
+                                                hmap::RKC_PROCESSES);
+
+  rock_cover.to_png("rock_simulation_color_cover.png");
+  rock_depth.to_png("rock_simulation_color_depth.png");
+  rock_proc.to_png("rock_simulation_color_processes.png");
+
   std::cout << "Exported 'rock_simulation_density.png', 'rock_simulation.csv', "
-               "and 'rock_simulation_heightmap.png'.\n";
+               "'rock_simulation_heightmap.png', and rock_colorize previews.\n";
   return 0;
 }

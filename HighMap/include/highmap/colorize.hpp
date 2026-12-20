@@ -30,6 +30,16 @@ namespace hmap
 {
 
 /**
+ * @brief What hmap::rock_colorize shows.
+ */
+enum RockColoring : int
+{
+  RKC_COVER,     ///< Rocks over the bare ground.
+  RKC_DEPTH,     ///< Rock height/thickness as a color ramp over the bare ground.
+  RKC_PROCESSES, ///< Steepness/talus zones, overlap piling and optional density.
+};
+
+/**
  * @brief What hmap::sand_colorize shows.
  */
 enum SandColoring : int
@@ -632,6 +642,65 @@ Texture mix_normal_map(const std::vector<const Array *> &nmap_base,
                        const std::vector<const Array *> &nmap_detail,
                        float                             detail_scaling,
                        NormalMapBlendingMethod           blending_method);
+
+/**
+ * @brief Color view of a projected RockField heightmap, meant for inspection.
+ *
+ * @param  z              Total terrain elevation (terrain + rock elevation).
+ * @param  rock_elevation Rock height/thickness returned by
+ *                        RockField::to_heightmap.
+ * @param  coverage       Rock cover mask in [0, 1] (e.g. `p_rock_map` from
+ *                        RockField::to_heightmap).
+ * @param  height_ref     Reference rock height, used to scale color ramps.
+ * @param  repose_slope   Repose slope of talus/rocks, rise over run (~tan(35°)
+ *                        = 0.7).
+ * @param  coloring       What to show.
+ * @param  p_density      Optional rock placement/emission density mask in
+ *                        [0, 1] (for RKC_PROCESSES).
+ * @param  rock_color     Color of the rocks.
+ * @param  ground_color   Color of the bare ground.
+ * @param  region         Normalized UV-domain tile descriptor.
+ * @return                Opaque RGBA texture.
+ */
+Texture rock_colorize(const Array  &z,
+                      const Array  &rock_elevation,
+                      const Array  &coverage,
+                      float         height_ref,
+                      float         repose_slope = 0.7f,
+                      RockColoring  coloring = RKC_COVER,
+                      const Array  *p_density = nullptr,
+                      glm::vec3     rock_color = {0.52f, 0.50f, 0.47f},
+                      glm::vec3     ground_color = {0.38f, 0.34f, 0.28f},
+                      const UvTile &region = UvTile::dummy());
+
+/**
+ * @brief Color view of a projected RockField heightmap (derives ground cover
+ * from rock elevation).
+ *
+ * @param  z              Total terrain elevation (terrain + rock elevation).
+ * @param  rock_elevation Rock height/thickness returned by
+ *                        RockField::to_heightmap.
+ * @param  height_ref     Reference rock height, used to scale cover and color
+ *                        ramps.
+ * @param  repose_slope   Repose slope of talus/rocks, rise over run (~tan(35°)
+ *                        = 0.7).
+ * @param  coloring       What to show.
+ * @param  p_density      Optional rock placement/emission density mask in
+ *                        [0, 1] (for RKC_PROCESSES).
+ * @param  rock_color     Color of the rocks.
+ * @param  ground_color   Color of the bare ground.
+ * @param  region         Normalized UV-domain tile descriptor.
+ * @return                Opaque RGBA texture.
+ */
+Texture rock_colorize(const Array  &z,
+                      const Array  &rock_elevation,
+                      float         height_ref,
+                      float         repose_slope = 0.7f,
+                      RockColoring  coloring = RKC_COVER,
+                      const Array  *p_density = nullptr,
+                      glm::vec3     rock_color = {0.52f, 0.50f, 0.47f},
+                      glm::vec3     ground_color = {0.38f, 0.34f, 0.28f},
+                      const UvTile &region = UvTile::dummy());
 
 /**
  * @brief Color view of a sand layer or aeolian simulation, meant for
