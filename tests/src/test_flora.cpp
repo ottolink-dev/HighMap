@@ -574,7 +574,7 @@ TEST(ForestGrowthTest, NonContiguousSpeciesIds)
                                               rep_dist,
                                               rep_str,
                                               0,
-                                              {},
+                                                         {},
                                               1.0f,
                                               42,
                                               BBox2D(0.0f, 2.0f, 0.0f, 2.0f));
@@ -585,7 +585,8 @@ TEST(ForestGrowthTest, NonContiguousSpeciesIds)
   ForestSeedingOptions opts;
   opts.seed = 7;
   opts.species = species;
-  const Forest seeded = seed_forest_clusters(2, 20, density, {}, 0.05f, 4, opts);
+  const Forest seeded =
+      seed_forest_clusters(2, 20, density, {}, 0.05f, 4, opts);
   ASSERT_EQ(seeded.size(), 20u);
 
   for (const auto &tree : seeded)
@@ -608,13 +609,8 @@ TEST(ForestSeedingTest, NegativeDensityAndZeroWeightSpecies)
       Species(2u, 0.1f, 1.0f),
   };
 
-  const Forest clustered = seed_forest_clusters(3,
-                                                11,
-                                                density,
-                                                {},
-                                                0.05f,
-                                                4,
-                                                opts);
+  const Forest clustered =
+      seed_forest_clusters(3, 11, density, {}, 0.05f, 4, opts);
   ASSERT_EQ(clustered.size(), 11u);
   EXPECT_EQ(clustered.filter_by_class(0u).size(), 0u);
 

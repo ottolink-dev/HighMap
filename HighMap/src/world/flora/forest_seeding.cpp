@@ -458,9 +458,7 @@ Forest seed_forest_kmeans(size_t                      species_count,
     // neighbor distances (sparse areas) correspond to species with larger
     // radii.
     std::vector<size_t> cluster_to_species_idx(k_clusters);
-    std::iota(cluster_to_species_idx.begin(),
-              cluster_to_species_idx.end(),
-              0);
+    std::iota(cluster_to_species_idx.begin(), cluster_to_species_idx.end(), 0);
 
     if (!options.species.empty() && options.species.size() == species_count)
     {
@@ -479,10 +477,11 @@ Forest seed_forest_kmeans(size_t                      species_count,
       // sort species indices by their radii ascending
       std::vector<size_t> species_order(species_count);
       std::iota(species_order.begin(), species_order.end(), 0);
-      std::sort(species_order.begin(),
-                species_order.end(),
-                [&options](size_t a, size_t b)
-                { return options.species[a].radius < options.species[b].radius; });
+      std::sort(
+          species_order.begin(),
+          species_order.end(),
+          [&options](size_t a, size_t b)
+          { return options.species[a].radius < options.species[b].radius; });
 
       for (size_t rank = 0; rank < k_clusters; ++rank)
       {
