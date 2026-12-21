@@ -16,7 +16,8 @@ namespace hmap
 
 RamTileStorage::RamTileStorage(size_t grid_size) : num_slots(grid_size)
 {
-  if (this->num_slots > 0) this->slots = std::make_unique<Slot[]>(this->num_slots);
+  if (this->num_slots > 0)
+    this->tile_slots = std::make_unique<Slot[]>(this->num_slots);
 }
 
 RamTileStorage::RamTileStorage(const RamTileStorage &other)
@@ -28,19 +29,20 @@ RamTileStorage::RamTileStorage(const RamTileStorage &other)
       std::memory_order_release);
 
   this->num_slots = other.num_slots;
-  if (this->num_slots > 0) this->slots = std::make_unique<Slot[]>(this->num_slots);
+  if (this->num_slots > 0)
+    this->tile_slots = std::make_unique<Slot[]>(this->num_slots);
 
   std::vector<std::pair<const Array *, Array *>> copies;
   copies.reserve(this->num_slots + other.overflow_tiles.size());
 
   for (size_t i = 0; i < this->num_slots; ++i)
   {
-    const Array *src = other.slots[i].ptr.load(std::memory_order_acquire);
+    const Array *src = other.tile_slots[i].ptr.load(std::memory_order_acquire);
     if (!src) continue;
 
-    this->slots[i].owned = std::make_unique<Array>();
-    Array *dst = this->slots[i].owned.get();
-    this->slots[i].ptr.store(dst, std::memory_order_release);
+    this->tile_slots[i].owned = std::make_unique<Array>();
+    Array *dst = this->tile_slots[i].owned.get();
+    this->tile_slots[i].ptr.store(dst, std::memory_order_release);
     copies.emplace_back(src, dst);
   }
 
@@ -92,18 +94,18 @@ Array &RamTileStorage::get_tile_impl(const UvTile &region, bool read_only)
   if (in_grid)
   {
     // lock-free fast path after first touch
-    if (Array *p = this->slots[idx].ptr.load(std::memory_order_acquire))
+    if (Array *p = this->tile_slots[idx].ptr.load(std::memory_order_acquire))
       return *p;
 
     auto new_arr = std::make_unique<Array>(region.shape);
 
     std::lock_guard<std::mutex> lock(this->mtx);
-    if (Array *p = this->slots[idx].ptr.load(std::memory_order_relaxed))
+    if (Array *p = this->tile_slots[idx].ptr.load(std::memory_order_relaxed))
       return *p;
 
     Array *raw = new_arr.get();
-    this->slots[idx].owned = std::move(new_arr);
-    this->slots[idx].ptr.store(raw, std::memory_order_release);
+    this->tile_slots[idx].owned = std::move(new_arr);
+    this->tile_slots[idx].ptr.store(raw, std::memory_order_release);
     return *raw;
   }
 
@@ -134,7 +136,7 @@ size_t RamTileStorage::live_tile_count() const
 
   for (size_t i = 0; i < this->num_slots; ++i)
   {
-    if (this->slots[i].ptr.load(std::memory_order_relaxed)) ++count;
+    if (this->tile_slots[i].ptr.load(std::memory_order_relaxed)) ++count;
   }
 
   return count;
@@ -147,7 +149,7 @@ size_t RamTileStorage::live_memory_bytes() const
 
   for (size_t i = 0; i < this->num_slots; ++i)
   {
-    if (const Array *p = this->slots[i].ptr.load(std::memory_order_relaxed))
+    if (const Array *p = this->tile_slots[i].ptr.load(std::memory_order_relaxed))
       bytes += p->vector.capacity() * sizeof(float) + sizeof(Array);
   }
 
@@ -178,7 +180,7 @@ void RamTileStorage::put_tile(const UvTile &region, Array &&tile)
 
   if (in_grid)
   {
-    if (Array *p = this->slots[idx].ptr.load(std::memory_order_acquire))
+    if (Array *p = this->tile_slots[idx].ptr.load(std::memory_order_acquire))
     {
       *p = std::move(tile);
       return;
@@ -187,15 +189,15 @@ void RamTileStorage::put_tile(const UvTile &region, Array &&tile)
     auto new_arr = std::make_unique<Array>(std::move(tile));
 
     std::lock_guard<std::mutex> lock(this->mtx);
-    if (Array *p = this->slots[idx].ptr.load(std::memory_order_relaxed))
+    if (Array *p = this->tile_slots[idx].ptr.load(std::memory_order_relaxed))
     {
       *p = std::move(*new_arr);
       return;
     }
 
     Array *raw = new_arr.get();
-    this->slots[idx].owned = std::move(new_arr);
-    this->slots[idx].ptr.store(raw, std::memory_order_release);
+    this->tile_slots[idx].owned = std::move(new_arr);
+    this->tile_slots[idx].ptr.store(raw, std::memory_order_release);
     return;
   }
 

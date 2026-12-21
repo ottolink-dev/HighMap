@@ -116,7 +116,7 @@ private:
   };
 
   size_t                                          num_slots = 0;
-  std::unique_ptr<Slot[]>                         slots;
+  std::unique_ptr<Slot[]>                         tile_slots;
   mutable std::mutex                              mtx;
   std::unordered_map<TileKey, Array, TileKeyHash> overflow_tiles;
 
