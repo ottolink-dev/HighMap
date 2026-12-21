@@ -97,6 +97,27 @@ void kernel terrain_shade(read_only image2d_t in_z,
                           read_only image2d_t in_nf,
                           read_only image2d_t in_ng,
                           read_only image2d_t in_snow_depth,
+                          global const float *in_grass_r,
+                          global const float *in_grass_g,
+                          global const float *in_grass_b,
+                          global const float *in_dry_r,
+                          global const float *in_dry_g,
+                          global const float *in_dry_b,
+                          global const float *in_soil_r,
+                          global const float *in_soil_g,
+                          global const float *in_soil_b,
+                          global const float *in_sediment_r,
+                          global const float *in_sediment_g,
+                          global const float *in_sediment_b,
+                          global const float *in_rock_r,
+                          global const float *in_rock_g,
+                          global const float *in_rock_b,
+                          global const float *in_ridge_r,
+                          global const float *in_ridge_g,
+                          global const float *in_ridge_b,
+                          global const float *in_snow_r,
+                          global const float *in_snow_g,
+                          global const float *in_snow_b,
                           global float       *out_r,
                           global float       *out_g,
                           global float       *out_b,
@@ -104,6 +125,7 @@ void kernel terrain_shade(read_only image2d_t in_z,
                           const int           nx,
                           const int           ny,
                           const int           use_snow_depth,
+                          const int           use_tex,
                           const float         zmin,
                           const float         zrange,
                           const float         rock_talus,
@@ -118,19 +140,55 @@ void kernel terrain_shade(read_only image2d_t in_z,
                           const float         param_streaks,
                           const float         param_cavity,
                           const float         param_detail,
-                          const float3        col_grass,
-                          const float3        col_dry,
-                          const float3        col_soil,
-                          const float3        col_sediment,
-                          const float3        col_rock,
-                          const float3        col_ridge,
-                          const float3        col_snow)
+                          const float3        u_grass,
+                          const float3        u_dry,
+                          const float3        u_soil,
+                          const float3        u_sediment,
+                          const float3        u_rock,
+                          const float3        u_ridge,
+                          const float3        u_snow)
 {
   const int2 g = {get_global_id(0), get_global_id(1)};
 
   if (g.x >= nx || g.y >= ny) return;
 
   const int idx = g.y * nx + g.x;
+
+  const float3 col_grass = (use_tex & 1)
+                               ? (float3)(in_grass_r[idx],
+                                          in_grass_g[idx],
+                                          in_grass_b[idx])
+                               : u_grass;
+  const float3 col_dry = (use_tex & 2)
+                             ? (float3)(in_dry_r[idx],
+                                        in_dry_g[idx],
+                                        in_dry_b[idx])
+                             : u_dry;
+  const float3 col_soil = (use_tex & 4)
+                              ? (float3)(in_soil_r[idx],
+                                         in_soil_g[idx],
+                                         in_soil_b[idx])
+                              : u_soil;
+  const float3 col_sediment = (use_tex & 8)
+                                  ? (float3)(in_sediment_r[idx],
+                                             in_sediment_g[idx],
+                                             in_sediment_b[idx])
+                                  : u_sediment;
+  const float3 col_rock = (use_tex & 16)
+                              ? (float3)(in_rock_r[idx],
+                                         in_rock_g[idx],
+                                         in_rock_b[idx])
+                              : u_rock;
+  const float3 col_ridge = (use_tex & 32)
+                               ? (float3)(in_ridge_r[idx],
+                                          in_ridge_g[idx],
+                                          in_ridge_b[idx])
+                               : u_ridge;
+  const float3 col_snow = (use_tex & 64)
+                              ? (float3)(in_snow_r[idx],
+                                         in_snow_g[idx],
+                                         in_snow_b[idx])
+                              : u_snow;
 
   const sampler_t sampler_nn = CLK_NORMALIZED_COORDS_FALSE |
                                CLK_ADDRESS_CLAMP_TO_EDGE | CLK_FILTER_NEAREST;
