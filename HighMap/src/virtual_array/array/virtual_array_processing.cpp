@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <future>
+#include <limits>
 #include <vector>
 
 #include "highmap/array.hpp"
@@ -18,20 +19,28 @@ namespace hmap
 
 void VirtualArray::inverse(const ComputeMode &cm)
 {
-  float hmax = this->max(cm);
+  const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
+  const bool        was_synced = this->storage &&
+                          this->storage->overlaps_synced.load(
+                              std::memory_order_acquire);
+  const float hmax = this->max(cm_tiled);
 
   for_each_tile(
       {},
       {this},
-      [hmax](std::vector<const hmap::Array *>,
-             std::vector<hmap::Array *> p_arrays_out,
+      [hmax](const std::vector<const hmap::Array *> &,
+             std::vector<hmap::Array *> &p_arrays_out,
              const UvTile &)
       {
         hmap::Array *pa_out = p_arrays_out[0];
-        *pa_out *= -1.f;
-        *pa_out += hmax;
+        parallel_transform(pa_out->vector.begin(),
+                           pa_out->vector.end(),
+                           pa_out->vector.begin(),
+                           [hmax](float x) { return hmax - x; });
       },
-      cm);
+      cm_tiled);
+
+  if (was_synced && this->storage) this->storage->overlaps_synced = true;
 }
 
 float VirtualArray::max(const ComputeMode &cm) const
@@ -40,23 +49,41 @@ float VirtualArray::max(const ComputeMode &cm) const
 
   if (nt.x * nt.y == 0) return 0.f;
 
-  std::vector<float> max_per_tile(nt.x * nt.y);
+  const ComputeMode  cm_tiled = tiled_compute_mode(*this, cm);
+  std::vector<float> max_per_tile(nt.x * nt.y,
+                                  std::numeric_limits<float>::lowest());
 
   auto lambda = [&max_per_tile](const Array &tile, const UvTile &region)
   {
-    int tile_idx = region.linear_index();
-    max_per_tile[tile_idx] = tile.max();
+    const glm::ivec4 &h = region.halo;
+    const int         i0 = h.x;
+    const int         i1 = region.shape.x - h.y;
+    const int         j0 = h.z;
+    const int         j1 = region.shape.y - h.w;
+    float             local_max = std::numeric_limits<float>::lowest();
+
+    for (int j = j0; j < j1; ++j)
+    {
+      const float *row = &tile(0, j);
+      for (int i = i0; i < i1; ++i)
+        local_max = std::max(local_max, row[i]);
+    }
+
+    max_per_tile[region.linear_index()] = local_max;
   };
 
-  for_each_tile(*this, lambda, cm);
+  for_each_tile(*this, lambda, cm_tiled);
 
   return *std::max_element(max_per_tile.begin(), max_per_tile.end());
 }
 
 float VirtualArray::mean(const ComputeMode &cm) const
 {
-  float mean = this->sum(cm) / (float)(this->shape.x * this->shape.y);
-  return mean;
+  if (this->empty()) return 0.f;
+
+  const double n_cells = static_cast<double>(this->shape.x) *
+                         static_cast<double>(this->shape.y);
+  return static_cast<float>(static_cast<double>(this->sum(cm)) / n_cells);
 }
 
 float VirtualArray::min(const ComputeMode &cm) const
@@ -65,15 +92,30 @@ float VirtualArray::min(const ComputeMode &cm) const
 
   if (nt.x * nt.y == 0) return 0.f;
 
-  std::vector<float> min_per_tile(nt.x * nt.y);
+  const ComputeMode  cm_tiled = tiled_compute_mode(*this, cm);
+  std::vector<float> min_per_tile(nt.x * nt.y,
+                                  std::numeric_limits<float>::max());
 
   auto lambda = [&min_per_tile](const Array &tile, const UvTile &region)
   {
-    int tile_idx = region.linear_index();
-    min_per_tile[tile_idx] = tile.min();
+    const glm::ivec4 &h = region.halo;
+    const int         i0 = h.x;
+    const int         i1 = region.shape.x - h.y;
+    const int         j0 = h.z;
+    const int         j1 = region.shape.y - h.w;
+    float             local_min = std::numeric_limits<float>::max();
+
+    for (int j = j0; j < j1; ++j)
+    {
+      const float *row = &tile(0, j);
+      for (int i = i0; i < i1; ++i)
+        local_min = std::min(local_min, row[i]);
+    }
+
+    min_per_tile[region.linear_index()] = local_min;
   };
 
-  for_each_tile(*this, lambda, cm);
+  for_each_tile(*this, lambda, cm_tiled);
 
   return *std::min_element(min_per_tile.begin(), min_per_tile.end());
 }
@@ -84,18 +126,40 @@ glm::vec2 VirtualArray::range(const ComputeMode &cm) const
 
   if (nt.x * nt.y == 0) return glm::vec2(0.f, 0.f);
 
-  std::vector<float> max_per_tile(nt.x * nt.y);
-  std::vector<float> min_per_tile(nt.x * nt.y);
+  const ComputeMode  cm_tiled = tiled_compute_mode(*this, cm);
+  std::vector<float> max_per_tile(nt.x * nt.y,
+                                  std::numeric_limits<float>::lowest());
+  std::vector<float> min_per_tile(nt.x * nt.y,
+                                  std::numeric_limits<float>::max());
 
   auto lambda =
       [&max_per_tile, &min_per_tile](const Array &tile, const UvTile &region)
   {
-    int tile_idx = region.linear_index();
-    max_per_tile[tile_idx] = tile.max();
-    min_per_tile[tile_idx] = tile.min();
+    const glm::ivec4 &h = region.halo;
+    const int         i0 = h.x;
+    const int         i1 = region.shape.x - h.y;
+    const int         j0 = h.z;
+    const int         j1 = region.shape.y - h.w;
+    float             local_min = std::numeric_limits<float>::max();
+    float             local_max = std::numeric_limits<float>::lowest();
+
+    for (int j = j0; j < j1; ++j)
+    {
+      const float *row = &tile(0, j);
+      for (int i = i0; i < i1; ++i)
+      {
+        const float v = row[i];
+        local_min = std::min(local_min, v);
+        local_max = std::max(local_max, v);
+      }
+    }
+
+    const int tile_idx = region.linear_index();
+    max_per_tile[tile_idx] = local_max;
+    min_per_tile[tile_idx] = local_min;
   };
 
-  for_each_tile(*this, lambda, cm);
+  for_each_tile(*this, lambda, cm_tiled);
 
   float gmin = *std::min_element(min_per_tile.begin(), min_per_tile.end());
   float gmax = *std::max_element(max_per_tile.begin(), max_per_tile.end());
@@ -110,45 +174,61 @@ glm::vec2 VirtualArray::range_percentile(float              p_low,
 {
   glm::ivec2 nt = this->get_max_tiles();
 
-  if (nt.x * nt.y == 0) return glm::vec2(0.f, 0.f);
+  if (nt.x * nt.y == 0 || bins == 0) return glm::vec2(0.f, 0.f);
+
+  p_low = std::clamp(p_low, 0.f, 1.f);
+  p_high = std::clamp(p_high, 0.f, 1.f);
+
+  const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
 
   // global range
-  glm::vec2 range = this->range(cm);
+  glm::vec2 range = this->range(cm_tiled);
 
   if (range.x == range.y) return range;
 
+  const float scale = static_cast<float>(bins) / (range.y - range.x);
+  const int   max_bin = static_cast<int>(bins) - 1;
+
   // global and per-tile histograms
+  const bool                       direct_hist = (cm_tiled.mode ==
+                            ForEachMode::VA_SEQUENTIAL);
   std::vector<size_t>              global_hist(bins, 0);
-  std::vector<std::vector<size_t>> hist_per_tile(nt.x * nt.y,
-                                                 std::vector<size_t>(bins, 0));
+  std::vector<std::vector<size_t>> hist_per_tile;
+
+  if (!direct_hist)
+    hist_per_tile.assign(nt.x * nt.y, std::vector<size_t>(bins, 0));
 
   auto lambda = [&](const Array &tile, const UvTile &region)
   {
-    int   tile_idx = region.linear_index();
-    auto &hist = hist_per_tile[tile_idx];
+    auto &hist = direct_hist ? global_hist
+                             : hist_per_tile[region.linear_index()];
 
     // sum over the inner cells only to avoid double count
     const glm::ivec4 &h = region.halo;
 
     for (int j = h.z; j < region.shape.y - h.w; ++j)
+    {
+      const float *row = &tile(0, j);
       for (int i = h.x; i < region.shape.x - h.y; ++i)
       {
-        float v = tile(i, j);
-
-        size_t idx = std::min<size_t>(
-            bins - 1,
-            size_t((v - range.x) / (range.y - range.x) * bins));
+        const float  t = (row[i] - range.x) * scale;
+        const size_t idx = static_cast<size_t>(
+            std::clamp(static_cast<int>(t), 0, max_bin));
         hist[idx]++;
       }
+    }
   };
 
-  for_each_tile(*this, lambda, cm);
+  for_each_tile(*this, lambda, cm_tiled);
 
   // reduce
-  for (const auto &hist : hist_per_tile)
+  if (!direct_hist)
   {
-    for (size_t i = 0; i < bins; ++i)
-      global_hist[i] += hist[i];
+    for (const auto &hist : hist_per_tile)
+    {
+      for (size_t i = 0; i < bins; ++i)
+        global_hist[i] += hist[i];
+    }
   }
 
   // percentile extraction
@@ -162,17 +242,21 @@ glm::vec2 VirtualArray::range_percentile(float              p_low,
   size_t acc = 0;
   float  low = range.x;
   float  high = range.y;
+  bool   low_found = false;
 
   for (size_t i = 0; i < bins; ++i)
   {
     acc += global_hist[i];
 
-    if (acc >= low_target && low == range.x)
-      low = range.x + (range.y - range.x) * (float(i) / bins);
+    if (!low_found && acc >= low_target)
+    {
+      low = range.x + (range.y - range.x) * (float(i) / float(bins));
+      low_found = true;
+    }
 
     if (acc >= high_target)
     {
-      high = range.x + (range.y - range.x) * (float(i) / bins);
+      high = range.x + (range.y - range.x) * (float(i) / float(bins));
       break;
     }
   }
@@ -182,8 +266,13 @@ glm::vec2 VirtualArray::range_percentile(float              p_low,
 
 void VirtualArray::remap(float vmin, float vmax, const ComputeMode &cm)
 {
+  const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
+  const bool        was_synced = this->storage &&
+                          this->storage->overlaps_synced.load(
+                              std::memory_order_acquire);
+
   // minimum and maximum in one pass over the tiles
-  const glm::vec2 range = this->range(cm);
+  const glm::vec2 range = this->range(cm_tiled);
   const float     global_min = range.x;
   const float     global_max = range.y;
 
@@ -214,7 +303,9 @@ void VirtualArray::remap(float vmin, float vmax, const ComputeMode &cm)
         { return std::clamp((x - global_min) * scale + vmin, lo, hi); });
   };
 
-  for_each_tile(*this, lambda, cm);
+  for_each_tile(*this, lambda, cm_tiled);
+
+  if (was_synced && this->storage) this->storage->overlaps_synced = true;
 }
 
 void VirtualArray::remap(float              vmin,
@@ -223,10 +314,17 @@ void VirtualArray::remap(float              vmin,
                          float              from_max,
                          const ComputeMode &cm)
 {
+  const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
+  const bool        was_synced = this->storage &&
+                          this->storage->overlaps_synced.load(
+                              std::memory_order_acquire);
+
   auto lambda = [vmin, vmax, from_min, from_max](Array &tile, const UvTile &)
   { hmap::remap(tile, vmin, vmax, from_min, from_max); };
 
-  for_each_tile(*this, lambda, cm);
+  for_each_tile(*this, lambda, cm_tiled);
+
+  if (was_synced && this->storage) this->storage->overlaps_synced = true;
 }
 
 float VirtualArray::sum(const ComputeMode &cm) const
@@ -235,52 +333,78 @@ float VirtualArray::sum(const ComputeMode &cm) const
 
   if (nt.x * nt.y == 0) return 0.f;
 
-  std::vector<float> sum_per_tile(nt.x * nt.y);
+  const ComputeMode   cm_tiled = tiled_compute_mode(*this, cm);
+  std::vector<double> sum_per_tile(nt.x * nt.y, 0.0);
 
   auto lambda = [&sum_per_tile](const Array &tile, const UvTile &region)
   {
     // sum over the inner cells only to avoid double count
     const glm::ivec4 &h = region.halo;
-    float             sum = 0.f;
+    double            sum = 0.0;
     int               tile_idx = region.linear_index();
 
     for (int j = h.z; j < region.shape.y - h.w; ++j)
+    {
+      const float *row = &tile(0, j);
       for (int i = h.x; i < region.shape.x - h.y; ++i)
-        sum += tile(i, j);
+        sum += static_cast<double>(row[i]);
+    }
 
     sum_per_tile[tile_idx] = sum;
   };
 
-  for_each_tile(*this, lambda, cm);
+  for_each_tile(*this, lambda, cm_tiled);
 
-  float sum = 0.f;
-  for (auto &v : sum_per_tile)
-    sum += v;
+  double total = 0.0;
+  for (double v : sum_per_tile)
+    total += v;
 
-  return sum;
+  return static_cast<float>(total);
 }
 
 std::vector<float> VirtualArray::unique_values(const ComputeMode &cm) const
 {
   glm::ivec2 nt = this->get_max_tiles();
 
-  if (nt.x * nt.y == 0) return {0.f};
+  if (nt.x * nt.y == 0) return {};
 
+  const ComputeMode                cm_tiled = tiled_compute_mode(*this, cm);
   std::vector<std::vector<float>> unique_per_tile(nt.x * nt.y);
 
   auto lambda = [&unique_per_tile](const Array &tile, const UvTile &region)
   {
-    int tile_idx = region.linear_index();
-    unique_per_tile[tile_idx] = tile.unique_values();
+    const glm::ivec4 &h = region.halo;
+    const int         i0 = h.x;
+    const int         i1 = region.shape.x - h.y;
+    const int         j0 = h.z;
+    const int         j1 = region.shape.y - h.w;
+
+    if (i1 <= i0 || j1 <= j0) return;
+
+    std::vector<float> vals;
+    vals.reserve(static_cast<size_t>(i1 - i0) * static_cast<size_t>(j1 - j0));
+
+    for (int j = j0; j < j1; ++j)
+    {
+      const float *row = &tile(0, j);
+      vals.insert(vals.end(), row + i0, row + i1);
+    }
+
+    vector_unique_values(vals);
+    unique_per_tile[region.linear_index()] = std::move(vals);
   };
 
-  for_each_tile(*this, lambda, cm);
+  for_each_tile(*this, lambda, cm_tiled);
+
+  size_t total_count = 0;
+  for (const auto &vec : unique_per_tile)
+    total_count += vec.size();
 
   // flatten
-  std::vector<float> unique_values = {};
+  std::vector<float> unique_values;
+  unique_values.reserve(total_count);
   for (const auto &vec : unique_per_tile)
-    for (const auto &v : vec)
-      unique_values.push_back(v);
+    unique_values.insert(unique_values.end(), vec.begin(), vec.end());
 
   vector_unique_values(unique_values);
   return unique_values;

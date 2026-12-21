@@ -277,7 +277,8 @@ std::vector<uint8_t> Texture::to_img_8bit(bool flip_y) const
 
   std::vector<uint8_t> vec;
   int                  nch = num_channels();
-  vec.reserve(shape.x * shape.y * nch);
+  vec.reserve(static_cast<size_t>(shape.x) * static_cast<size_t>(shape.y) *
+              static_cast<size_t>(nch));
 
   if (flip_y)
   {

@@ -97,7 +97,7 @@ SourcePatch assemble_source_patch(const VirtualArray      &h_source,
     for (int stx = stx_min; stx <= stx_max; ++stx)
     {
       const UvTile src_reg = h_source.tile_region_from_tile_coords(stx, sty);
-      const Array &src_tile = h_source.storage->get_tile(src_reg);
+      const Array &src_tile = h_source.storage->get_tile_readonly(src_reg);
       const glm::ivec2 src_off = src_reg.global_offset();
 
       // copy only core cells of the source tile that fall inside patch
