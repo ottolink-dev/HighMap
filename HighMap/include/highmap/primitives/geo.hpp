@@ -241,6 +241,9 @@ Array crater_field(glm::ivec2                    shape,
  * @param  bbox                Bounding box coordinates.
  * @param  p_crater_mask       Optional output crater mask.
  * @param  p_inner_crater_mask Optional output inner crater mask.
+ * @param  scale_elevation_with_radius Scale crater elevation with its radius.
+ * @param  r_power             Power-law exponent for crater radius distribution
+ *                             (`1` = uniform, `> 1` biases toward @p r_min).
  * @return                     Generated crater field heightmap.
  */
 Array crater_field(glm::ivec2    shape,
@@ -265,7 +268,8 @@ Array crater_field(glm::ivec2    shape,
                    const UvRect &uv_rect = UvRect::unit(),
                    Array        *p_crater_mask = nullptr,
                    Array        *p_inner_crater_mask = nullptr,
-                   bool          scale_elevation_with_radius = true);
+                   bool          scale_elevation_with_radius = true,
+                   float         r_power = 2.f);
 
 /**
  * @brief Generates a 2D island mask by perturbing a radial boundary with noise.

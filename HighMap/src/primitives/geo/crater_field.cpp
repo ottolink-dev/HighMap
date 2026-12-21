@@ -276,7 +276,8 @@ Array crater_field(glm::ivec2    shape,
                    const UvRect &uv_rect,
                    Array        *p_crater_mask,
                    Array        *p_inner_crater_mask,
-                   bool          scale_elevation_with_radius)
+                   bool          scale_elevation_with_radius,
+                   float         r_power)
 {
   if (n_craters <= 0)
   {
@@ -307,17 +308,20 @@ Array crater_field(glm::ivec2    shape,
 
   // sample centers in the unit square [0, 1]^2 so the algorithm is tileable
   std::mt19937                          gen(seed);
-  std::uniform_real_distribution<float> dist_xy(0.f, 1.f);
-  std::uniform_real_distribution<float> dist_r(std::min(r_min, r_max),
-                                               std::max(r_min, r_max));
+  std::uniform_real_distribution<float> dist_u(0.f, 1.f);
+
+  const float r_lo = std::min(r_min, r_max);
+  const float r_hi = std::max(r_min, r_max);
 
   std::vector<glm::vec2> centers(n_craters);
   std::vector<float>     radii(n_craters);
 
   for (int k = 0; k < n_craters; k++)
   {
-    centers[k] = {dist_xy(gen), dist_xy(gen)};
-    radii[k] = dist_r(gen);
+    centers[k] = {dist_u(gen), dist_u(gen)};
+
+    const float u = dist_u(gen);
+    radii[k] = r_lo + (r_hi - r_lo) * std::pow(u, r_power);
   }
 
   return crater_field(shape,
