@@ -65569,10 +65569,10 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </inbodydescription>
         <location file="HighMap/src/primitives/geo/crater_field.cpp" line="39" column="7" bodyfile="HighMap/src/primitives/geo/crater_field.cpp" bodystart="39" bodyend="255" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="192" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1a8ded1c6cc50a064fb98b0f28c8b7a240" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1af05936c6884434d7fcb2799c17d5ad50" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::crater_field</definition>
-        <argsstring>(glm::ivec2 shape, std::uint32_t seed, int n_craters, float r_min=0.02f, float r_max=0.2f, float angle=30.f, float inner_depth=0.5f, float inner_exp=3.f, float lip_height=0.1f, float lip_extent=0.25f, float lip_exp=2.f, float asym_ratio=0.8f, float central_peak_height=0.05f, float central_peak_extent=0.4f, int n_terraces=0, float terrace_extent=0.1f, float terrace_exp=2.f, float terrace_persistence=0.5f, const Array *p_noise_r=nullptr, const UvRect &amp;uv_rect=UvRect::unit(), Array *p_crater_mask=nullptr, Array *p_inner_crater_mask=nullptr, bool scale_elevation_with_radius=true)</argsstring>
+        <argsstring>(glm::ivec2 shape, std::uint32_t seed, int n_craters, float r_min=0.02f, float r_max=0.2f, float angle=30.f, float inner_depth=0.5f, float inner_exp=3.f, float lip_height=0.1f, float lip_extent=0.25f, float lip_exp=2.f, float asym_ratio=0.8f, float central_peak_height=0.05f, float central_peak_extent=0.4f, int n_terraces=0, float terrace_extent=0.1f, float terrace_exp=2.f, float terrace_persistence=0.5f, const Array *p_noise_r=nullptr, const UvRect &amp;uv_rect=UvRect::unit(), Array *p_crater_mask=nullptr, Array *p_inner_crater_mask=nullptr, bool scale_elevation_with_radius=true, float r_power=2.f)</argsstring>
         <name>crater_field</name>
         <qualifiedname>hmap::crater_field</qualifiedname>
         <param>
@@ -65686,6 +65686,11 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
           <type>bool</type>
           <declname>scale_elevation_with_radius</declname>
           <defval>true</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>r_power</declname>
+          <defval>2.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <briefdescription>
 <para>Generate a field of randomly distributed procedural impact craters. </para>
@@ -65868,6 +65873,22 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
 <para>Optional output inner crater mask. </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>scale_elevation_with_radius</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scale crater elevation with its radius. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>r_power</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Power-law exponent for crater radius distribution (<computeroutput>1</computeroutput> = uniform, <computeroutput>&gt; 1</computeroutput> biases toward <computeroutput>r_min</computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 <simplesect kind="return"><para>Generated crater field heightmap. </para>
 </simplesect>
@@ -65875,7 +65896,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/geo/crater_field.cpp" line="257" column="7" bodyfile="HighMap/src/primitives/geo/crater_field.cpp" bodystart="257" bodyend="344" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="246" declcolumn="7"/>
+        <location file="HighMap/src/primitives/geo/crater_field.cpp" line="257" column="7" bodyfile="HighMap/src/primitives/geo/crater_field.cpp" bodystart="257" bodyend="348" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="249" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a51ce1ef89239ff316e4be95e30f73589" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -66096,7 +66117,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/geo/island.cpp" line="26" column="7" bodyfile="HighMap/src/primitives/geo/island.cpp" bodystart="26" bodyend="74" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="298" declcolumn="7"/>
+        <location file="HighMap/src/primitives/geo/island.cpp" line="26" column="7" bodyfile="HighMap/src/primitives/geo/island.cpp" bodystart="26" bodyend="74" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="302" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a22034e5888a35f7dcb0331502ef37bde" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -66350,7 +66371,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/geo/island_chain.cpp" line="23" column="7" bodyfile="HighMap/src/primitives/geo/island_chain.cpp" bodystart="23" bodyend="134" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="347" declcolumn="7"/>
+        <location file="HighMap/src/primitives/geo/island_chain.cpp" line="23" column="7" bodyfile="HighMap/src/primitives/geo/island_chain.cpp" bodystart="23" bodyend="134" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="351" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a1cf36655b0807f0565385cdd23f4f232" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -66660,7 +66681,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/geo/rift.cpp" line="18" column="7" bodyfile="HighMap/src/primitives/geo/rift.cpp" bodystart="18" bodyend="125" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="402" declcolumn="7"/>
+        <location file="HighMap/src/primitives/geo/rift.cpp" line="18" column="7" bodyfile="HighMap/src/primitives/geo/rift.cpp" bodystart="18" bodyend="125" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="406" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2f42eda5c622773dbd358d9d7ce5a250" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -66951,7 +66972,7 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/geo/valley_head.cpp" line="16" column="7" bodyfile="HighMap/src/primitives/geo/valley_head.cpp" bodystart="16" bodyend="118" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="456" declcolumn="7"/>
+        <location file="HighMap/src/primitives/geo/valley_head.cpp" line="16" column="7" bodyfile="HighMap/src/primitives/geo/valley_head.cpp" bodystart="16" bodyend="118" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="460" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5db6d20fe4a5e243dc67a713cb3ac419" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
