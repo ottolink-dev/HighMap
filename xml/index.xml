@@ -163,7 +163,7 @@
   </compound>
   <compound refid="structhmap_1_1ThreadedCollectiveState_1_1BarrierSlot" kind="struct"><name>hmap::ThreadedCollectiveState::BarrierSlot</name>
     <member refid="structhmap_1_1ThreadedCollectiveState_1_1BarrierSlot_1ad18dc1bc778bce2f98b76cd78ce3acd6" kind="variable"><name>remaining</name></member>
-    <member refid="structhmap_1_1ThreadedCollectiveState_1_1BarrierSlot_1a77b6c987eb122b373a954181d188a515" kind="variable"><name>ready</name></member>
+    <member refid="structhmap_1_1ThreadedCollectiveState_1_1BarrierSlot_1a315ea6b0addfb2e4cdd7296bfb4a6cf9" kind="variable"><name>ready_seq</name></member>
   </compound>
   <compound refid="structhmap_1_1BBox2D" kind="struct"><name>hmap::BBox2D</name>
     <member refid="structhmap_1_1BBox2D_1a6dd17e2fe5d53c1fd281b0d8c5dcb222" kind="variable"><name>min</name></member>
@@ -463,27 +463,30 @@
   <compound refid="classhmap_1_1DiskLruTileStorage" kind="class"><name>hmap::DiskLruTileStorage</name>
     <member refid="classhmap_1_1DiskLruTileStorage_1a9831bb97f1ca39d3012cf26f62645377" kind="variable"><name>mode</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1ad45b4ad5aeea4d8a038f49aae112366a" kind="variable"><name>root_dir</name></member>
-    <member refid="classhmap_1_1DiskLruTileStorage_1aff488989db9b802051bb0add967f5e4f" kind="variable"><name>lru</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1a8e4fb01b802800d9c560e356c1bb3386" kind="variable"><name>tiles</name></member>
+    <member refid="classhmap_1_1DiskLruTileStorage_1ab85c791f8fc08c4223e3920ff876611d" kind="variable"><name>on_disk_tiles</name></member>
+    <member refid="classhmap_1_1DiskLruTileStorage_1a7f0479cd6ec2d74e074da6e428889fe1" kind="variable"><name>io_in_flight</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1ae0ad4b600208b4c68a22e1565c6c5b0e" kind="variable"><name>mutex</name></member>
+    <member refid="classhmap_1_1DiskLruTileStorage_1a52f33dc6e455d8fe3b0e6fc35429ef1e" kind="variable"><name>io_cv</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1a8879c381d75af2536cc512fb9dd85537" kind="function"><name>DiskLruTileStorage</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1a393840ee4e31147fe792ab391c9b4f7a" kind="function"><name>~DiskLruTileStorage</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1ae451ccb62c7c5aa2958046ae16b6e6e7" kind="function"><name>clone</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1ab14775753f56bceeeb6bc4a330892dad" kind="function"><name>clone_empty</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1a6c03909b61888b4623ed5f0e89936960" kind="function"><name>get_tile</name></member>
+    <member refid="classhmap_1_1DiskLruTileStorage_1ae782a427c3a1552e977e406cbf733064" kind="function"><name>get_tile_readonly</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1a48b7cf783c653c6a6f38572b6b14fa24" kind="function"><name>info_string</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1a4f8fba97eaece13b63e54799a21bcf4f" kind="function"><name>live_tile_count</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1a3bd0962bcd0128d36f2d64fcbfda4015" kind="function"><name>live_memory_bytes</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1ab0ce9ec07188c153bbbc267c266fe905" kind="function"><name>max_live_tiles</name></member>
+    <member refid="classhmap_1_1DiskLruTileStorage_1a65eb62e75a795520afca97a6ae59b779" kind="function"><name>put_tile</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1a5b50c5291fd947e599e8d6aecbf1704f" kind="function"><name>release_tile</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1aa36f0f1105b15b5652d28d37793af7aa" kind="function"><name>trim</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1a84a2222d13646a79248b2fdb26257b08" kind="function"><name>get_mode</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1a8e33c2febd16cb809cd82a6e5a045ea3" kind="function"><name>ensure_root_dir</name></member>
+    <member refid="classhmap_1_1DiskLruTileStorage_1a0d915ae614bec259b91121c6d08a3566" kind="function"><name>get_tile_impl</name></member>
     <member refid="classhmap_1_1DiskLruTileStorage_1aa6791795331c232f3bb55d60df295c78" kind="function"><name>tile_path</name></member>
-    <member refid="classhmap_1_1DiskLruTileStorage_1aca8773c5513a8ae19f56166dec99c7d1" kind="function"><name>load_tile_from_disk</name></member>
-    <member refid="classhmap_1_1DiskLruTileStorage_1a01fd59a355eaf8f9d70189aec12e90d8" kind="function"><name>save_tile_to_disk</name></member>
-    <member refid="classhmap_1_1DiskLruTileStorage_1a330a1c92f742dfd67facfd557de0de95" kind="function"><name>evict_entry_no_mutex_lock</name></member>
-    <member refid="classhmap_1_1DiskLruTileStorage_1aa909ad10de1137e0753fc8d7480c58b4" kind="function"><name>evict_all_unpinned_no_mutex_lock</name></member>
+    <member refid="classhmap_1_1DiskLruTileStorage_1a59a4c2408e4b69b8ae3b3206d2716531" kind="function"><name>load_tile_from_disk_path</name></member>
+    <member refid="classhmap_1_1DiskLruTileStorage_1a36540fbcd8f401c28dc634e0339a38a9" kind="function"><name>save_tile_to_disk_path</name></member>
   </compound>
   <compound refid="structhmap_1_1Edge" kind="struct"><name>hmap::Edge</name>
     <member refid="structhmap_1_1Edge_1a47ef0094cf5374e9e613a9d0035e5c72" kind="variable"><name>u</name></member>
@@ -792,6 +795,7 @@
     <member refid="classhmap_1_1ImageWriter_1af52835d3a85ae22dbac7721cec209ea7" kind="function"><name>write_chunk</name></member>
     <member refid="classhmap_1_1ImageWriter_1af7a0b33573a909598e053c7988247b94" kind="function"><name>write_tile</name></member>
     <member refid="classhmap_1_1ImageWriter_1a30539db777865173beee0895a682541f" kind="function"><name>write_tile</name></member>
+    <member refid="classhmap_1_1ImageWriter_1a2ca93a194eedad4f17ee7a464b18189e" kind="function"><name>write_tile</name></member>
     <member refid="classhmap_1_1ImageWriter_1a878923af3c99d236d90dfc1e7eeffdf0" kind="function"><name>config</name></member>
     <member refid="classhmap_1_1ImageWriter_1a9149ee485668dd3fae101b062e1554e6" kind="function"><name>filepath</name></member>
     <member refid="classhmap_1_1ImageWriter_1a54bfca22e4a9a05d23c6da20cf82ba40" kind="function"><name>create</name></member>
@@ -947,7 +951,6 @@
   </compound>
   <compound refid="structhmap_1_1LruTileEntry" kind="struct"><name>hmap::LruTileEntry</name>
     <member refid="structhmap_1_1LruTileEntry_1a64f43e9e8cd9c2a013deacda2409e26f" kind="variable"><name>value</name></member>
-    <member refid="structhmap_1_1LruTileEntry_1a4b419114b2a041fe2e303cf6dbea4c39" kind="variable"><name>lru_it</name></member>
     <member refid="structhmap_1_1LruTileEntry_1a76d135c8f288db38c55e16c11992f5d0" kind="variable"><name>pin_count</name></member>
     <member refid="structhmap_1_1LruTileEntry_1a2933be172dd8f17a769f53120bbe30f4" kind="variable"><name>dirty</name></member>
   </compound>
@@ -1302,18 +1305,23 @@
     <member refid="structhmap_1_1RadixHeap_1a2889ef20cebaa26104017172047a29cc" kind="function"><name>slot</name></member>
   </compound>
   <compound refid="classhmap_1_1RamTileStorage" kind="class"><name>hmap::RamTileStorage</name>
+    <member refid="classhmap_1_1RamTileStorage_1ab6c2c1af35fce284450f7024962e1010" kind="variable"><name>num_slots</name></member>
+    <member refid="classhmap_1_1RamTileStorage_1a77f5ca27c3d6efa9503b19c94980a793" kind="variable"><name>tile_slots</name></member>
     <member refid="classhmap_1_1RamTileStorage_1a39e37c8225320740b6b2648378265e4b" kind="variable"><name>mtx</name></member>
-    <member refid="classhmap_1_1RamTileStorage_1a05792cb43cf15b48c74e196874b4fcf3" kind="variable"><name>tiles</name></member>
-    <member refid="classhmap_1_1RamTileStorage_1ac594bc2bd3ed2d09b81d160809f6b883" kind="function"><name>RamTileStorage</name></member>
+    <member refid="classhmap_1_1RamTileStorage_1abc4e92a769f55c80547e93e1d191d7c4" kind="variable"><name>overflow_tiles</name></member>
+    <member refid="classhmap_1_1RamTileStorage_1aaebf64aa39ac7587461df4e0f718e2b1" kind="function"><name>RamTileStorage</name></member>
     <member refid="classhmap_1_1RamTileStorage_1a09abe1468b23090c615183be3d66e3ef" kind="function"><name>RamTileStorage</name></member>
     <member refid="classhmap_1_1RamTileStorage_1af5df1a3fe48a778b06306bb08d212022" kind="function"><name>clone</name></member>
     <member refid="classhmap_1_1RamTileStorage_1a88884cedcd5740fe62cac152a5189e52" kind="function"><name>clone_empty</name></member>
     <member refid="classhmap_1_1RamTileStorage_1a1df53fb5026fa1c262076d19f0fca1b3" kind="function"><name>get_tile</name></member>
+    <member refid="classhmap_1_1RamTileStorage_1a4d181af914a99e7eed567ab995646213" kind="function"><name>get_tile_readonly</name></member>
     <member refid="classhmap_1_1RamTileStorage_1a741b156e46b8763496e2a3c5110b9a67" kind="function"><name>info_string</name></member>
     <member refid="classhmap_1_1RamTileStorage_1a42f58176acc8eae0e470cac786597e0f" kind="function"><name>live_tile_count</name></member>
     <member refid="classhmap_1_1RamTileStorage_1a137fa40285634eacf07d0e4f93d6e419" kind="function"><name>live_memory_bytes</name></member>
     <member refid="classhmap_1_1RamTileStorage_1a0e9c5b72223b7a7118cca997454472ed" kind="function"><name>max_live_tiles</name></member>
+    <member refid="classhmap_1_1RamTileStorage_1a35296584bef7210ce804b7995affd68d" kind="function"><name>put_tile</name></member>
     <member refid="classhmap_1_1RamTileStorage_1a39bd03bbeaa13f8fe66aba90aef76529" kind="function"><name>release_tile</name></member>
+    <member refid="classhmap_1_1RamTileStorage_1a78295e8e46b0cb1881dc722b87d1a5ab" kind="function"><name>get_tile_impl</name></member>
   </compound>
   <compound refid="structhmap_1_1Recorder" kind="struct"><name>hmap::Recorder</name>
     <member refid="structhmap_1_1Recorder_1a383fac701048b5d6717ed4c007161ba3" kind="variable"><name>name</name></member>
@@ -1340,7 +1348,7 @@
   <compound refid="structhmap_1_1ThreadedCollectiveState_1_1ReduceSlot" kind="struct"><name>hmap::ThreadedCollectiveState::ReduceSlot</name>
     <member refid="structhmap_1_1ThreadedCollectiveState_1_1ReduceSlot_1ad8285ee15d82d849143aeff7df7e4fc1" kind="variable"><name>value</name></member>
     <member refid="structhmap_1_1ThreadedCollectiveState_1_1ReduceSlot_1abdf21e095123685b149824308c3a08e8" kind="variable"><name>remaining</name></member>
-    <member refid="structhmap_1_1ThreadedCollectiveState_1_1ReduceSlot_1a791fedae867dff6e1a6949c7dfd9d417" kind="variable"><name>ready</name></member>
+    <member refid="structhmap_1_1ThreadedCollectiveState_1_1ReduceSlot_1ab7770f3543e5c37eb59d681e25f03ec0" kind="variable"><name>ready_seq</name></member>
   </compound>
   <compound refid="classhmap_1_1RiftFunction" kind="class"><name>hmap::RiftFunction</name>
     <member refid="classhmap_1_1RiftFunction_1a1d454e1f4dc31108ee3d2131ed06f793" kind="variable"><name>angle</name></member>
@@ -1516,6 +1524,7 @@
     <member refid="classhmap_1_1SequentialTileComm_1af11ddc27d2af04ab39c6c2bed39af109" kind="variable"><name>total_tiles</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1a34dee41c0942afe549158bb9daad20b0" kind="variable"><name>current_tile_idx</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1abd22936f710f91e630f697b9265a2321" kind="variable"><name>halo</name></member>
+    <member refid="classhmap_1_1SequentialTileComm_1ac2a66af8174e991a6b27a8c4fd025b79" kind="variable"><name>grid_nx</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1ab10f871ebf9f938963bcf21c210e3d4c" kind="variable"><name>call_sequence</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1a648da57ce0f3721e3bca535d3968a045" kind="variable"><name>sync_sequence</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1a35e67e57bd79724bb76fb92c9523fbcd" kind="variable"><name>union_sequence</name></member>
@@ -1526,14 +1535,16 @@
     <member refid="classhmap_1_1SequentialTileComm_1a1a3c3d6e39c1f8f0fde9c6788df5c35e" kind="variable"><name>p_ref_va</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1a53ff7ca99172989a43ec3ea547cc89cd" kind="variable"><name>on_suspend_rank</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1ac9459576349db78da4cd28c685a0f855" kind="variable"><name>on_resume_rank</name></member>
+    <member refid="classhmap_1_1SequentialTileComm_1a8d4b4d2e5d94cf92cfc808b6b6dd7dc8" kind="variable"><name>use_disk_sync</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1a371df1cd477773181a653c22bd629bf4" kind="variable"><name>sync_va</name></member>
+    <member refid="classhmap_1_1SequentialTileComm_1a9282d8ff11b95d34b099f7f67ccf2afa" kind="variable"><name>registered_tiles</name></member>
+    <member refid="classhmap_1_1SequentialTileComm_1a818ff4bbeeddcf382cacaaaa2b3e6e56" kind="variable"><name>sync_shape_mismatch</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1a9de6a90e29fb97204bd754ea926f30f0" kind="variable"><name>pending_sync_op</name></member>
-    <member refid="classhmap_1_1SequentialTileComm_1a3ba0da4600b7ae4107c33ff1ddc45141" kind="variable"><name>has_pending_sync</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1ab9dfc47d5bef017489477a5b25ccd7c4" kind="variable"><name>p_thread_scheduler</name></member>
-    <member refid="classhmap_1_1SequentialTileComm_1a54feb783e2d9e542562e45b9a8621a23" kind="variable"><name>east_edges</name></member>
-    <member refid="classhmap_1_1SequentialTileComm_1af2a1f3e96baffdee7cd0dbf262262749" kind="variable"><name>south_edges</name></member>
+    <member refid="classhmap_1_1SequentialTileComm_1a8677017afd849d8c48046f45bd09c4da" kind="variable"><name>east_edges</name></member>
+    <member refid="classhmap_1_1SequentialTileComm_1ab30a293771805654bd7bbc63f4610a53" kind="variable"><name>south_edges</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1ac1534d4b66f2371938a8bd8cf5464a4f" kind="function"><name>SequentialTileComm</name></member>
-    <member refid="classhmap_1_1SequentialTileComm_1abbc5bf0fe5ed79cba802bd86378385b0" kind="function"><name>SequentialTileComm</name></member>
+    <member refid="classhmap_1_1SequentialTileComm_1a32bf4877d71ed8b5a99b38a29fba8b72" kind="function"><name>SequentialTileComm</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1ae52bf50b30f25ba5cd6599b643b1cb14" kind="function"><name>all_reduce</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1a20793b4b9cf5992decb59cae3030689d" kind="function"><name>all_union</name></member>
     <member refid="classhmap_1_1SequentialTileComm_1ac0df293a05fd49f271f38d774c87c9dd" kind="function"><name>barrier</name></member>
@@ -1578,6 +1589,10 @@
     <member refid="classhmap_1_1SlopeFunction_1a4faada2af2ef5529d7aca29fbe2c2f7f" kind="function"><name>operator()</name></member>
     <member refid="classhmap_1_1SlopeFunction_1ac960d6464e77ab3950b0c2b0d58ef2a4" kind="function"><name>SlopeFunction</name></member>
     <member refid="classhmap_1_1SlopeFunction_1a553e1d8c19caa32504282a386564f9d5" kind="function"><name>set_angle</name></member>
+  </compound>
+  <compound refid="structhmap_1_1RamTileStorage_1_1Slot" kind="struct"><name>hmap::RamTileStorage::Slot</name>
+    <member refid="structhmap_1_1RamTileStorage_1_1Slot_1aca77fa98142f80b99eb8ecbacdcba151" kind="variable"><name>ptr</name></member>
+    <member refid="structhmap_1_1RamTileStorage_1_1Slot_1aca87e9d4eeac82e89aaac32cafe92bd2" kind="variable"><name>owned</name></member>
   </compound>
   <compound refid="structhmap_1_1SnowpackParams" kind="struct"><name>hmap::SnowpackParams</name>
     <member refid="structhmap_1_1SnowpackParams_1a80e1ee2bcd10cd44fcc0d7444215d91e" kind="variable"><name>snow_depth</name></member>
@@ -1794,15 +1809,19 @@
     <member refid="classhmap_1_1ThreadedCollectiveState_1a2f78c56a5c25bea4e81c9dac6dd8bd09" kind="variable"><name>mtx</name></member>
     <member refid="classhmap_1_1ThreadedCollectiveState_1a3b040a31001030d2bba59d7e3205c4ba" kind="variable"><name>cv</name></member>
     <member refid="classhmap_1_1ThreadedCollectiveState_1a5b4f56256fc6982929a6756e6e87f5f1" kind="variable"><name>total_threads</name></member>
-    <member refid="classhmap_1_1ThreadedCollectiveState_1a1f2bd76c3e48c713d1a0774013a0b814" kind="variable"><name>reduce_slots</name></member>
-    <member refid="classhmap_1_1ThreadedCollectiveState_1ab06a78dca1bf438e51c0d8eb1c852c98" kind="variable"><name>union_slots</name></member>
-    <member refid="classhmap_1_1ThreadedCollectiveState_1a4772704b957fc53800d62f288019a67b" kind="variable"><name>barrier_slots</name></member>
-    <member refid="classhmap_1_1ThreadedCollectiveState_1a6d2d8edfeff190dc38de7e1a4a48f5ba" kind="variable"><name>registered_tiles</name></member>
-    <member refid="classhmap_1_1ThreadedCollectiveState_1a1f20c928b458c4cb1491a6dbbf8a5d79" kind="variable"><name>registered_regions</name></member>
+    <member refid="classhmap_1_1ThreadedCollectiveState_1a9008c6e094a1eba053c42d7feb60b018" kind="variable"><name>aborted</name></member>
+    <member refid="classhmap_1_1ThreadedCollectiveState_1a110ac4c104f625214ff84c6225b4c948" kind="variable"><name>first_exception</name></member>
+    <member refid="classhmap_1_1ThreadedCollectiveState_1a8327ac6b090c33b10861e654f03b4b30" kind="variable"><name>reduce_slots</name></member>
+    <member refid="classhmap_1_1ThreadedCollectiveState_1ad4b31d4cb223184c5ded34b3d1c4dfae" kind="variable"><name>union_slots</name></member>
+    <member refid="classhmap_1_1ThreadedCollectiveState_1ac45d862f016096c4f79d95b9024a5d8b" kind="variable"><name>barrier_slots</name></member>
+    <member refid="classhmap_1_1ThreadedCollectiveState_1ac6c767d08bf57ff36a6c52f190ad64ff" kind="variable"><name>registered_tiles</name></member>
+    <member refid="classhmap_1_1ThreadedCollectiveState_1a5c86c5e1eb4e64fc77d7a765822d414c" kind="variable"><name>registered_regions</name></member>
     <member refid="classhmap_1_1ThreadedCollectiveState_1ae8a629922784fbeba19e1175d6682163" kind="function"><name>ThreadedCollectiveState</name></member>
+    <member refid="classhmap_1_1ThreadedCollectiveState_1a850ebf3b1201358ec7ac81c3c08f1624" kind="function"><name>abort</name></member>
     <member refid="classhmap_1_1ThreadedCollectiveState_1a81d5993b70bfdcf9e04f0790fbf5f4b5" kind="function"><name>all_reduce</name></member>
     <member refid="classhmap_1_1ThreadedCollectiveState_1a28137e7813b38a7b32488f93be803bba" kind="function"><name>all_union</name></member>
     <member refid="classhmap_1_1ThreadedCollectiveState_1a6dd9d9caba7a99326bacd2787fd51bd3" kind="function"><name>barrier</name></member>
+    <member refid="classhmap_1_1ThreadedCollectiveState_1a03f282cbc7f104541a82bafbe64a471c" kind="function"><name>get_exception</name></member>
     <member refid="classhmap_1_1ThreadedCollectiveState_1a5086b4265d4d8cb75a7482e823b09b4e" kind="function"><name>get_total_threads</name></member>
     <member refid="classhmap_1_1ThreadedCollectiveState_1ae7b5fa2d34da6e518599bf38e5b7699b" kind="function"><name>register_tile</name></member>
     <member refid="classhmap_1_1ThreadedCollectiveState_1ae23fa495a6aab9e7fbbf0cad434dd9b9" kind="function"><name>get_registered_tile</name></member>
@@ -1844,10 +1863,10 @@
     <member refid="structhmap_1_1TileKey_1aa1b61a92a4562444455e7461cd65d642" kind="variable"><name>tx</name></member>
     <member refid="structhmap_1_1TileKey_1a0c2bad93215283eb8baedc5cbc2fa2f1" kind="variable"><name>ty</name></member>
     <member refid="structhmap_1_1TileKey_1a40d424bd1194dae00a214f663e8412a0" kind="function"><name>operator==</name></member>
-    <member refid="structhmap_1_1TileKey_1a63fda351a89fbde9e8d6c03061466bbe" kind="function"><name>hash</name></member>
+    <member refid="structhmap_1_1TileKey_1a64f891d0710b9ff17991dd1ea900a200" kind="function"><name>hash</name></member>
   </compound>
   <compound refid="structhmap_1_1TileKeyHash" kind="struct"><name>hmap::TileKeyHash</name>
-    <member refid="structhmap_1_1TileKeyHash_1a7231b3026e5cbd723cba9e9ee184f500" kind="function"><name>operator()</name></member>
+    <member refid="structhmap_1_1TileKeyHash_1a143ed6afd444ce2dcfd5ac178770250f" kind="function"><name>operator()</name></member>
   </compound>
   <compound refid="structhmap_1_1streaming__detail_1_1TileMesh" kind="struct"><name>hmap::streaming_detail::TileMesh</name>
     <member refid="structhmap_1_1streaming__detail_1_1TileMesh_1a5cfd9e4bee86ee8d56e50174cd105a37" kind="variable"><name>tile_index</name></member>
@@ -1858,6 +1877,14 @@
     <member refid="structhmap_1_1streaming__detail_1_1TileMesh_1a8eea732a9f9f585490fd7f614c43aa78" kind="variable"><name>vertices</name></member>
     <member refid="structhmap_1_1streaming__detail_1_1TileMesh_1ab048199c0188be533e2ab65f0671263f" kind="variable"><name>triangles</name></member>
     <member refid="structhmap_1_1streaming__detail_1_1TileMesh_1a4bbb3126d88189ef8c6ffabdc527072c" kind="variable"><name>reported_error</name></member>
+  </compound>
+  <compound refid="structTilePinGuard" kind="struct"><name>TilePinGuard</name>
+    <member refid="structTilePinGuard_1a119e7d2b2aff7bfb8ee35a1a4a6dd1d2" kind="variable"><name>pinned</name></member>
+    <member refid="structTilePinGuard_1abfb7cbd4e551caa28d6c5311ff58e1d7" kind="function"><name>add</name></member>
+    <member refid="structTilePinGuard_1a997cccc874ec93f5ff389b15ca6c7df1" kind="function"><name>~TilePinGuard</name></member>
+    <member refid="structTilePinGuard_1a8aaf2b03774014af138778d27f04883b" kind="function"><name>TilePinGuard</name></member>
+    <member refid="structTilePinGuard_1a731ad14e4ee6e51083c174cacd8cb129" kind="function"><name>TilePinGuard</name></member>
+    <member refid="structTilePinGuard_1a24d9d2627336071206d573047936e8cd" kind="function"><name>operator=</name></member>
   </compound>
   <compound refid="classhmap_1_1SequentialTileComm_1_1TileProxyComm" kind="class"><name>hmap::SequentialTileComm::TileProxyComm</name>
     <member refid="classhmap_1_1SequentialTileComm_1_1TileProxyComm_1abf1e5dc57431489aa239833059145911" kind="variable"><name>parent</name></member>
@@ -1875,15 +1902,17 @@
     <member refid="classhmap_1_1SequentialTileComm_1_1TileProxyComm_1ab01dff9d177c3da88a40f6631115a32a" kind="function"><name>sync_overlap_buffers</name></member>
   </compound>
   <compound refid="classhmap_1_1TileStorage" kind="class"><name>hmap::TileStorage</name>
-    <member refid="classhmap_1_1TileStorage_1a9fb153257694560caabf2f3db7d2a7c2" kind="variable"><name>overlaps_synced</name></member>
+    <member refid="classhmap_1_1TileStorage_1ac6e193f12f83d0c9a0c2b841e975b4c7" kind="variable"><name>overlaps_synced</name></member>
     <member refid="classhmap_1_1TileStorage_1a125f3395811a46b8b104eda9736b6b23" kind="function"><name>~TileStorage</name></member>
     <member refid="classhmap_1_1TileStorage_1a6058caeb55d8e5f1a7d86e6ba1d89047" kind="function"><name>clone</name></member>
     <member refid="classhmap_1_1TileStorage_1a2215c4a52943580fb92728c5d47f7630" kind="function"><name>clone_empty</name></member>
     <member refid="classhmap_1_1TileStorage_1ac8ba17f25dbf5fd119b0068a8591ad0b" kind="function"><name>get_tile</name></member>
+    <member refid="classhmap_1_1TileStorage_1a02156b0a1060c371ddcf3025f7bdddd3" kind="function"><name>get_tile_readonly</name></member>
     <member refid="classhmap_1_1TileStorage_1a2feeb317dfb3fa8057fcd4daf4202fd8" kind="function"><name>info_string</name></member>
     <member refid="classhmap_1_1TileStorage_1aa9c65a5ef43b55185094d2edaacee21e" kind="function"><name>live_tile_count</name></member>
     <member refid="classhmap_1_1TileStorage_1a72aa4c018622ea5d064d1a0e049ec8c2" kind="function"><name>live_memory_bytes</name></member>
     <member refid="classhmap_1_1TileStorage_1a913e34794112d5e973dc182d831db13e" kind="function"><name>max_live_tiles</name></member>
+    <member refid="classhmap_1_1TileStorage_1a748a0bab2f9688d8fcf09ea0f4ace087" kind="function"><name>put_tile</name></member>
     <member refid="classhmap_1_1TileStorage_1ab282082d5666c2f9d9bab6281035b84c" kind="function"><name>release_tile</name></member>
     <member refid="classhmap_1_1TileStorage_1ae2f24b96ed41f716ebc4eec9111f0a60" kind="function"><name>trim</name></member>
   </compound>
@@ -1985,7 +2014,7 @@
   <compound refid="structhmap_1_1ThreadedCollectiveState_1_1UnionSlot" kind="struct"><name>hmap::ThreadedCollectiveState::UnionSlot</name>
     <member refid="structhmap_1_1ThreadedCollectiveState_1_1UnionSlot_1ae8709e233fdd9930c58c4792c7274250" kind="variable"><name>values</name></member>
     <member refid="structhmap_1_1ThreadedCollectiveState_1_1UnionSlot_1a47e0f09db1a538844a0150182480ed01" kind="variable"><name>remaining</name></member>
-    <member refid="structhmap_1_1ThreadedCollectiveState_1_1UnionSlot_1a18f7eb7ff00e14d74e289a20055e173f" kind="variable"><name>ready</name></member>
+    <member refid="structhmap_1_1ThreadedCollectiveState_1_1UnionSlot_1ae940e52951f2f3dca6a78818979a7c0f" kind="variable"><name>ready_seq</name></member>
   </compound>
   <compound refid="structhmap_1_1UvRect" kind="struct"><name>hmap::UvRect</name>
     <member refid="structhmap_1_1UvRect_1adb9a056372d073436246475913156e4f" kind="variable"><name>u_min</name></member>
@@ -2079,7 +2108,7 @@
     <member refid="structhmap_1_1VirtualArray_1a449169067a5399d2bc162a2cade15bcc" kind="function"><name>VirtualArray</name></member>
     <member refid="structhmap_1_1VirtualArray_1afcf35c1fc63c43a5024d5d33c4b6889a" kind="function"><name>VirtualArray</name></member>
     <member refid="structhmap_1_1VirtualArray_1aee46789ef67622a8f65fb9fbeacd41b5" kind="function"><name>VirtualArray</name></member>
-    <member refid="structhmap_1_1VirtualArray_1ab62c06317c15b733a4274a11eba5c8e7" kind="function"><name>clone</name></member>
+    <member refid="structhmap_1_1VirtualArray_1a1192cbd3bbcc5e196e400b73cba09c12" kind="function"><name>clone</name></member>
     <member refid="structhmap_1_1VirtualArray_1a9ce3eecae0639f28b2784e9e1003d1bb" kind="function"><name>copy_from</name></member>
     <member refid="structhmap_1_1VirtualArray_1a9d0e859ae542634ecb9446f5c2fc7bb9" kind="function"><name>get</name></member>
     <member refid="structhmap_1_1VirtualArray_1ae4adbabb465da57c4056050375886848" kind="function"><name>get_bilinear</name></member>
@@ -2125,13 +2154,14 @@
     <member refid="classhmap_1_1VirtualTexture_1a595d89efb147f4a5af4d6cb1ccb54189" kind="function"><name>VirtualTexture</name></member>
     <member refid="classhmap_1_1VirtualTexture_1abd48eb0f9290fe1902666fae998b92ab" kind="function"><name>VirtualTexture</name></member>
     <member refid="classhmap_1_1VirtualTexture_1add23ab327f5d8f8951c619575c9cb93b" kind="function"><name>VirtualTexture</name></member>
-    <member refid="classhmap_1_1VirtualTexture_1a27fe173d52fad2b3246dbcec8974d291" kind="function"><name>copy_from</name></member>
+    <member refid="classhmap_1_1VirtualTexture_1af1cbd8a203631703c116093c6fd1fb90" kind="function"><name>copy_from</name></member>
     <member refid="classhmap_1_1VirtualTexture_1a3cde7b31158124e72d7fb81847b9f565" kind="function"><name>channels</name></member>
     <member refid="classhmap_1_1VirtualTexture_1aae1f588acc9e3d8a08fdc90bfdf3ed1f" kind="function"><name>channel</name></member>
     <member refid="classhmap_1_1VirtualTexture_1a1eb1b7178328060b7d3095f8edebce7e" kind="function"><name>channel</name></member>
     <member refid="classhmap_1_1VirtualTexture_1a3b33275bb42a9303292c0c38e19c4830" kind="function"><name>channels_ptr</name></member>
     <member refid="classhmap_1_1VirtualTexture_1ab64d331cec6f1ea671aeff0a161be25f" kind="function"><name>channels_ptr</name></member>
     <member refid="classhmap_1_1VirtualTexture_1aef2c4583c0f5cc97123cbd95375c0747" kind="function"><name>get_arrays</name></member>
+    <member refid="classhmap_1_1VirtualTexture_1a7297f02ea1869fb8d71a49be6a171868" kind="function"><name>get_arrays</name></member>
     <member refid="classhmap_1_1VirtualTexture_1a2b5ec03d42a1570a9706bfbc653e5a0b" kind="function"><name>fill</name></member>
     <member refid="classhmap_1_1VirtualTexture_1add7dea2080424adca079a955625f77fc" kind="function"><name>fill</name></member>
     <member refid="classhmap_1_1VirtualTexture_1a02cf0e91c5b4aade97a94c1303291464" kind="function"><name>sync_overlap_buffers</name></member>
@@ -2139,10 +2169,12 @@
     <member refid="classhmap_1_1VirtualTexture_1a1bfe8a01c2605b6a464d1e2f96165452" kind="function"><name>to_img_8bit</name></member>
     <member refid="classhmap_1_1VirtualTexture_1ac63588628e2189680a479c6779bc93fe" kind="function"><name>to_png</name></member>
     <member refid="classhmap_1_1VirtualTexture_1a377675bfed09cf8dc2d9cb91cd408c3a" kind="function"><name>to_png</name></member>
-    <member refid="classhmap_1_1VirtualTexture_1a5104213e63d15089f933f6153483889c" kind="function"><name>to_raw</name></member>
+    <member refid="classhmap_1_1VirtualTexture_1aa3b027e41a2f0afde2b9d0e8c78495b3" kind="function"><name>to_raw</name></member>
     <member refid="classhmap_1_1VirtualTexture_1a5a441d196194a019f1898ae2f531ce7b" kind="function"><name>to_texture</name></member>
-    <member refid="classhmap_1_1VirtualTexture_1aad6dfcfe623e7e7cfc9958fe9c97db72" kind="function"><name>trim_storage</name></member>
+    <member refid="classhmap_1_1VirtualTexture_1a2e5f8cd77bb9b495ae7ee759ef3cad12" kind="function"><name>empty</name></member>
     <member refid="classhmap_1_1VirtualTexture_1a3ba43f6ebd853a54fe8987689013a81b" kind="function"><name>live_memory_bytes</name></member>
+    <member refid="classhmap_1_1VirtualTexture_1a64d8f29dfc0f0169d188dd2b420455eb" kind="function"><name>live_tile_count</name></member>
+    <member refid="classhmap_1_1VirtualTexture_1aad6dfcfe623e7e7cfc9958fe9c97db72" kind="function"><name>trim_storage</name></member>
   </compound>
   <compound refid="structhmap_1_1VirtualTextureStorage" kind="struct"><name>hmap::VirtualTextureStorage</name>
     <member refid="structhmap_1_1VirtualTextureStorage_1a518936a932a928a0b1b135f976491e8b" kind="variable"><name>channel_storages</name></member>
@@ -2615,7 +2647,7 @@
     <member refid="namespacehmap_1a10e5f27f8bd4a9e5feecc7016f754ebb" kind="variable"><name>point_sampling_method_as_string</name></member>
     <member refid="namespacehmap_1adf00f4e136459ccf3f99e673a44d24e5" kind="variable"><name>concurrent_tile_depth</name></member>
     <member refid="namespacehmap_1a598674f9bd8c10f77aba4cfdd5b8b943" kind="variable"><name>DEFAULT_PARALLEL_THRESHOLD</name></member>
-    <member refid="namespacehmap_1a2828152429273d081863dfafb293b0b6" kind="variable"><name>for_each_mode_as_string</name></member>
+    <member refid="namespacehmap_1a8c9b4038720aadb922616aa99d3120cb" kind="variable"><name>for_each_mode_as_string</name></member>
     <member refid="namespacehmap_1ad5c516a1f732c3bda7ce7e88373b5700" kind="variable"><name>snowpack_runout_dim</name></member>
     <member refid="namespacehmap_1a518f05118e1b9704160a7c3276a2f483" kind="function"><name>cv_mat_to_array</name></member>
     <member refid="namespacehmap_1a9c60eb4b1dddad23a27fe2ffc9507a2b" kind="function"><name>get_opencv_build_information</name></member>
@@ -3515,6 +3547,7 @@
     <member refid="namespacehmap_1a407ea3b523a5280f131f66c758cd1e5c" kind="function"><name>in_concurrent_tile_worker</name></member>
     <member refid="namespacehmap_1a74833ac005d8ffd043cb345e26e29279" kind="function"><name>should_parallelize</name></member>
     <member refid="namespacehmap_1af8dc7ce1ae44750316d846345854c408" kind="function"><name>to_string</name></member>
+    <member refid="namespacehmap_1a47d3bc60673cedafc67ebf07fe95db38" kind="function"><name>tiled_compute_mode</name></member>
     <member refid="namespacehmap_1a4f31242a99ef8fd6e098eb319438eca4" kind="function"><name>copy_data</name></member>
     <member refid="namespacehmap_1a37e8c8ed7997432da123d8989639c8a5" kind="function"><name>sum_per_tile</name></member>
     <member refid="namespacehmap_1abc392f1014a9b32b8d2c760b58940e06" kind="function"><name>unpack_impl</name></member>
@@ -3523,6 +3556,7 @@
     <member refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kind="function"><name>for_each_tile</name></member>
     <member refid="namespacehmap_1af3e986f6ae2229a794cfc0fee081614c" kind="function"><name>for_each_tile</name></member>
     <member refid="namespacehmap_1a6bbca26bba2f2faac320f59df0ae8d8a" kind="function"><name>for_each_pixel</name></member>
+    <member refid="namespacehmap_1aaf14ee4e5fd24eff06f700aeda59a299" kind="function"><name>for_each_pixel</name></member>
     <member refid="namespacehmap_1a6ebf76bf33ea49a0db0321b5877d9ec0" kind="function"><name>mix</name></member>
     <member refid="namespacehmap_1a259b42b8a272ea55015b6c1fc73a8840" kind="function"><name>grow_forest_competition_nn</name></member>
     <member refid="namespacehmap_1a23bc4fb01881aa60af221e8f57ab8441" kind="function"><name>grow_forest_competition_voronoi</name></member>
@@ -3628,8 +3662,6 @@
   </compound>
   <compound refid="namespacehmap_1_1_0d141036143346371147211032277366172365364352173074" kind="namespace"><name>hmap::@141036143346371147211032277366172365364352173074</name>
   </compound>
-  <compound refid="namespacehmap_1_1_0d142201170273275020352327054336352122311024133074" kind="namespace"><name>hmap::@142201170273275020352327054336352122311024133074</name>
-  </compound>
   <compound refid="namespacehmap_1_1_0d150323346106114230005213101263354064372170345336" kind="namespace"><name>hmap::@150323346106114230005213101263354064372170345336</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d152302147350301014217267360013133314124172154215" kind="namespace"><name>hmap::@152302147350301014217267360013133314124172154215</name>
@@ -3647,6 +3679,8 @@
   <compound refid="namespacehmap_1_1_0d204306042136117352234075213163220141366240025314" kind="namespace"><name>hmap::@204306042136117352234075213163220141366240025314</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d210141055032312070052011310234325030165375311047" kind="namespace"><name>hmap::@210141055032312070052011310234325030165375311047</name>
+  </compound>
+  <compound refid="namespacehmap_1_1_0d217007360251210226110304244332206035013137001224" kind="namespace"><name>hmap::@217007360251210226110304244332206035013137001224</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d217045012315251003113132325072234217066032033014" kind="namespace"><name>hmap::@217045012315251003113132325072234217066032033014</name>
   </compound>
@@ -3703,6 +3737,10 @@
     <member refid="namespacehmap_1_1cte_1a0edd090ff0e9e86838c69d6383541501" kind="variable"><name>rad_to_deg</name></member>
   </compound>
   <compound refid="namespacehmap_1_1detail" kind="namespace"><name>hmap::detail</name>
+    <member refid="namespacehmap_1_1detail_1a5cc6b7160e41ea787ebd5aa7bd4140d2" kind="function"><name>make_smooth_blend_weights</name></member>
+    <member refid="namespacehmap_1_1detail_1a2138b8f919f20f9918b0fcc337eb30b0" kind="function"><name>sync_x_overlap</name></member>
+    <member refid="namespacehmap_1_1detail_1a428aa0f38eb58137aa900f2faf998e0f" kind="function"><name>sync_y_overlap</name></member>
+    <member refid="namespacehmap_1_1detail_1aad7dbb54ae2fd5fd7ebf253ef906944b" kind="function"><name>apply_sync_op</name></member>
   </compound>
   <compound refid="namespacehmap_1_1detail_1_1tiled" kind="namespace"><name>hmap::detail::tiled</name>
   </compound>
@@ -4262,6 +4300,8 @@
   </compound>
   <compound refid="assert_8hpp" kind="file"><name>assert.hpp</name>
   </compound>
+  <compound refid="overlap__sync_8hpp" kind="file"><name>overlap_sync.hpp</name>
+  </compound>
   <compound refid="patch__map_8hpp" kind="file"><name>patch_map.hpp</name>
   </compound>
   <compound refid="radix__heap_8hpp" kind="file"><name>radix_heap.hpp</name>
@@ -4396,6 +4436,7 @@
     <member refid="virtual__array_8inl_1a22b2c2c836594a23051ee27f190ea4f1" kind="function"><name>for_each_tile</name></member>
     <member refid="virtual__array_8inl_1a21df0c4a341d977fd39ad5291c252a5f" kind="function"><name>for_each_tile</name></member>
     <member refid="virtual__array_8inl_1a248e8e1edddfcc281ea3ce1b2c69b944" kind="function"><name>sequential_tile_loop</name></member>
+    <member refid="virtual__array_8inl_1acada7b659a32680b47357c7ddc89b0ce" kind="function"><name>distributed_tile_loop_no_comm</name></member>
     <member refid="virtual__array_8inl_1a620cff4f60418c82303ffad907748de5" kind="function"><name>distributed_tile_loop</name></member>
     <member refid="virtual__array_8inl_1ab916b187ca06389f5c0f50a8ad7bcd07" kind="function"><name>single_array_compute</name></member>
     <member refid="virtual__array_8inl_1a54eec3c94e3409f3990876e68a581322" kind="function"><name>for_each_cell</name></member>
@@ -4406,6 +4447,7 @@
     <member refid="virtual__texture_8inl_1a4c715b27b6eb8b36e1caccdcc86687ec" kind="function"><name>for_each_tile</name></member>
     <member refid="virtual__texture_8inl_1ac8177181b343f820027e9c46cc22f146" kind="function"><name>for_each_tile</name></member>
     <member refid="virtual__texture_8inl_1a4d40066bfc89c4a99adf4b09355ec709" kind="function"><name>for_each_pixel</name></member>
+    <member refid="virtual__texture_8inl_1ab286c615c11ef126749a0a5b52d5aaa9" kind="function"><name>for_each_pixel</name></member>
   </compound>
   <compound refid="virtual__texture__storage_8hpp" kind="file"><name>virtual_texture_storage.hpp</name>
   </compound>
@@ -6321,6 +6363,14 @@
     <member refid="test__virtual__array_8cpp_1a90ec4d0e3bd77b3ec07ff1ba74343a0b" kind="function"><name>TEST</name></member>
     <member refid="test__virtual__array_8cpp_1ab044ee6036cb3a3c5aae6959b122212a" kind="function"><name>TEST</name></member>
     <member refid="test__virtual__array_8cpp_1a3d556954bfd42ba6fd4e678ceb2c37f4" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__array_8cpp_1ab07b3ef3248667e7ac609517d1cc2354" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__array_8cpp_1a4f11bc051730e6b8d71b4dbac4913649" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__array_8cpp_1a6d776c09509ca98242fb92901c06f5dc" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__array_8cpp_1a81a24be88b7b833055255453f4607fa7" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__array_8cpp_1affec136e94bf45706741582d55c22b3d" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__array_8cpp_1ab200741f3f062ae26a06e715a6e8f98a" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__array_8cpp_1ab75260c715a7fe61df9411126a9980b5" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__array_8cpp_1ab6a67b764b444d9892763d7589ff5faa" kind="function"><name>TEST</name></member>
   </compound>
   <compound refid="test__virtual__texture_8cpp" kind="file"><name>test_virtual_texture.cpp</name>
     <member refid="test__virtual__texture_8cpp_1a6a684795a5cdb9182ffc190ed1b3ae12" kind="function"><name>TEST</name></member>
@@ -6333,6 +6383,13 @@
     <member refid="test__virtual__texture_8cpp_1a678893fc56e4a31359a87a6af689b245" kind="function"><name>TEST</name></member>
     <member refid="test__virtual__texture_8cpp_1a07c10a50a20846ca4cfb33d4e3818c30" kind="function"><name>TEST</name></member>
     <member refid="test__virtual__texture_8cpp_1a3b71b072a2679574b7f7829e41b6f1e6" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__texture_8cpp_1a4dc3186bf419ad93fef3086a9c2a47bf" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__texture_8cpp_1a9c70ed3baa3f81e9ec78ddb7eb316411" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__texture_8cpp_1a94c001cae1d51cfd0501e73c8413efe0" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__texture_8cpp_1a03a03ff682ce28aaeef66db964b6a466" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__texture_8cpp_1af625db39d12bc880b01a5db838d5328e" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__texture_8cpp_1af894455802b8108b63decc71f9a312b6" kind="function"><name>TEST</name></member>
+    <member refid="test__virtual__texture_8cpp_1a92ab6f9f8d3fee31d046db36ce3657ce" kind="function"><name>TEST</name></member>
   </compound>
   <compound refid="test__voronoi__shrink_8cpp" kind="file"><name>test_voronoi_shrink.cpp</name>
     <member refid="test__voronoi__shrink_8cpp_1afd7adea61a52a754444e409031323167" kind="function"><name>TEST_F</name></member>

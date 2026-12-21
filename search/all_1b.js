@@ -16,7 +16,7 @@ var searchData=
   ['rainbow_5fdem_13',['RAINBOW_DEM',['../namespacehmap.html#ac70fe3cbb32e0340d5dd3e15cdcf9369a306c1fd6ccb7dc8faf330b7d60d81ac1',1,'hmap']]],
   ['rainfall_14',['rainfall',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a06dd77debc3c3a49b2a5d5a414660e3f',1,'hmap::gpu::McDonaldParams::PhysicalParams']]],
   ['ram_5ftile_5fstorage_2ecpp_15',['ram_tile_storage.cpp',['../ram__tile__storage_8cpp.html',1,'']]],
-  ['ramtilestorage_16',['RamTileStorage',['../classhmap_1_1RamTileStorage.html',1,'hmap::RamTileStorage'],['../classhmap_1_1RamTileStorage.html#ac594bc2bd3ed2d09b81d160809f6b883',1,'hmap::RamTileStorage::RamTileStorage()=default'],['../classhmap_1_1RamTileStorage.html#a09abe1468b23090c615183be3d66e3ef',1,'hmap::RamTileStorage::RamTileStorage(const RamTileStorage &amp;other)']]],
+  ['ramtilestorage_16',['RamTileStorage',['../classhmap_1_1RamTileStorage.html',1,'hmap::RamTileStorage'],['../classhmap_1_1RamTileStorage.html#aaebf64aa39ac7587461df4e0f718e2b1',1,'hmap::RamTileStorage::RamTileStorage(size_t grid_size=0)'],['../classhmap_1_1RamTileStorage.html#a09abe1468b23090c615183be3d66e3ef',1,'hmap::RamTileStorage::RamTileStorage(const RamTileStorage &amp;other)']]],
   ['random_17',['random',['../structhmap_1_1InteractionMatrix.html#a8191d72780f41cbec47426753a2d91b9',1,'hmap::InteractionMatrix']]],
   ['random_2ehpp_18',['random.hpp',['../primitives_2random_8hpp.html',1,'(Global Namespace)'],['../random_8hpp.html',1,'(Global Namespace)']]],
   ['random_5fcloud_19',['random_cloud',['../namespacehmap.html#aa9cc7cd3fafb1cb296e10ac703bead25',1,'hmap']]],

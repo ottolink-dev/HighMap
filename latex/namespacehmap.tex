@@ -9,13 +9,13 @@ namespace \mbox{\hyperlink{namespacehmap_1_1va}{va}}
 \item 
 namespace \mbox{\hyperlink{namespacehmap_1_1neighborhood}{neighborhood}}
 \item 
+namespace \mbox{\hyperlink{namespacehmap_1_1detail}{detail}}
+\item 
 namespace \mbox{\hyperlink{namespacehmap_1_1log}{log}}
 \item 
 namespace \mbox{\hyperlink{namespacehmap_1_1cte}{cte}}
 \item 
 namespace \mbox{\hyperlink{namespacehmap_1_1streaming__detail}{streaming\+\_\+detail}}
-\item 
-namespace \mbox{\hyperlink{namespacehmap_1_1detail}{detail}}
 \item 
 namespace \mbox{\hyperlink{namespacehmap_1_1flora__internal}{flora\+\_\+internal}}
 \item 
@@ -235,7 +235,7 @@ class \mbox{\hyperlink{classhmap_1_1Texture}{Texture}}
 struct \mbox{\hyperlink{structhmap_1_1TerrainAlignment}{Terrain\+Alignment}}
 \begin{DoxyCompactList}\small\item\em Elevation offset and tilt parameters for aligning an upper terrain. \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{classhmap_1_1SequentialTileComm}{Sequential\+Tile\+Comm}}
-\begin{DoxyCompactList}\small\item\em Communicator for single-\/threaded sequential tile traversal. Supports cooperative fiber suspension (Option A2) so iterative collective calls (sync\+\_\+overlap\+\_\+buffers, all\+\_\+reduce, all\+\_\+union, barrier) synchronize across all tiles using a disk-\/backed temporary \doxylink{structhmap_1_1VirtualArray}{Virtual\+Array} (VA\+\_\+\+DISK\+\_\+\+LRU\+\_\+\+STREAM). \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Communicator for single-\/threaded sequential tile traversal. Supports cooperative execution so iterative collective calls (sync\+\_\+overlap\+\_\+buffers, all\+\_\+reduce, all\+\_\+union, barrier) synchronize across all tiles. \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{classhmap_1_1ThreadedCollectiveState}{Threaded\+Collective\+State}}
 \begin{DoxyCompactList}\small\item\em Shared synchronization state for multi-\/threaded tile communication. \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{classhmap_1_1ThreadedTileComm}{Threaded\+Tile\+Comm}}
@@ -2542,6 +2542,8 @@ bool \mbox{\hyperlink{namespacehmap_a74833ac005d8ffd043cb345e26e29279}{should\+\
 \begin{DoxyCompactList}\small\item\em True when a pass over n elements is large enough to justify multi-\/threading and the current thread is not already inside a concurrent tile loop. \end{DoxyCompactList}\item 
 std\+::string \mbox{\hyperlink{namespacehmap_af8dc7ce1ae44750316d846345854c408}{to\+\_\+string}} (\mbox{\hyperlink{namespacehmap_ae383414b46ae8992e621c407f09ce7c5}{For\+Each\+Mode}} m)
 \item 
+\mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \mbox{\hyperlink{namespacehmap_a47d3bc60673cedafc67ebf07fe95db38}{tiled\+\_\+compute\+\_\+mode}} (const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&\mbox{\hyperlink{namespacehmap_1_1va}{va}}, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm)
+\item 
 void \mbox{\hyperlink{namespacehmap_a4f31242a99ef8fd6e098eb319438eca4}{copy\+\_\+data}} (const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&src, \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&dst, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm)
 \item 
 void \mbox{\hyperlink{namespacehmap_a37e8c8ed7997432da123d8989639c8a5}{sum\+\_\+per\+\_\+tile}} (const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&\mbox{\hyperlink{namespacehmap_1_1va}{va}}, std\+::vector$<$ float $>$ \&tile\+\_\+sums, float \texorpdfstring{$\ast$}{*}p\+\_\+total\+\_\+inner\+\_\+sum=nullptr, const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \texorpdfstring{$\ast$}{*}p\+\_\+exclusion\+\_\+mask=nullptr, float exclusion\+\_\+threshold=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm=\{\})
@@ -2557,6 +2559,8 @@ void \mbox{\hyperlink{namespacehmap_a37e8c8ed7997432da123d8989639c8a5}{sum\+\_\+
 {\footnotesize template$<$typename Func$>$ }\\void \mbox{\hyperlink{namespacehmap_af3e986f6ae2229a794cfc0fee081614c}{for\+\_\+each\+\_\+tile}} (const \mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \&tex, Func \&\&func, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm)
 \item 
 {\footnotesize template$<$typename Func$>$ }\\void \mbox{\hyperlink{namespacehmap_a6bbca26bba2f2faac320f59df0ae8d8a}{for\+\_\+each\+\_\+pixel}} (\mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \&tex, Func \&\&func, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm)
+\item 
+{\footnotesize template$<$typename Func$>$ }\\void \mbox{\hyperlink{namespacehmap_aaf14ee4e5fd24eff06f700aeda59a299}{for\+\_\+each\+\_\+pixel}} (const \mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \&tex, Func \&\&func, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm)
 \item 
 \mbox{\hyperlink{structhmap_1_1Biome}{Biome}} \mbox{\hyperlink{namespacehmap_a6ebf76bf33ea49a0db0321b5877d9ec0}{mix}} (const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1Biome}{Biome}} $>$ \&biomes, const std\+::vector$<$ float $>$ \&weights)
 \begin{DoxyCompactList}\small\item\em Mixes a list of biomes using the given weights. \end{DoxyCompactList}\item 
@@ -2702,6 +2706,8 @@ constexpr std\+::ptrdiff\+\_\+t \mbox{\hyperlink{namespacehmap_a7a8e414a3c74cdc7
 int \mbox{\hyperlink{namespacehmap_adf00f4e136459ccf3f99e673a44d24e5}{concurrent\+\_\+tile\+\_\+depth}} = 0
 \item 
 constexpr std\+::size\+\_\+t \mbox{\hyperlink{namespacehmap_a598674f9bd8c10f77aba4cfdd5b8b943}{DEFAULT\+\_\+\+PARALLEL\+\_\+\+THRESHOLD}} = 65536
+\item 
+const std\+::map$<$ std\+::string, int $>$ \mbox{\hyperlink{namespacehmap_a8c9b4038720aadb922616aa99d3120cb}{for\+\_\+each\+\_\+mode\+\_\+as\+\_\+string}}
 \item 
 constexpr int \mbox{\hyperlink{namespacehmap_ad5c516a1f732c3bda7ce7e88373b5700}{snowpack\+\_\+runout\+\_\+dim}} = 256
 \end{DoxyCompactItemize}
@@ -40117,6 +40123,12 @@ True when a pass over n elements is large enough to justify multi-\/threading an
 {\footnotesize\ttfamily \label{namespacehmap_af8dc7ce1ae44750316d846345854c408} 
 std\+::string hmap\+::to\+\_\+string (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacehmap_ae383414b46ae8992e621c407f09ce7c5}{For\+Each\+Mode}}}]{m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
+\Hypertarget{namespacehmap_a47d3bc60673cedafc67ebf07fe95db38}\index{hmap@{hmap}!tiled\_compute\_mode@{tiled\_compute\_mode}}
+\index{tiled\_compute\_mode@{tiled\_compute\_mode}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{tiled\_compute\_mode()}{tiled\_compute\_mode()}}
+{\footnotesize\ttfamily \label{namespacehmap_a47d3bc60673cedafc67ebf07fe95db38} 
+\mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} hmap\+::tiled\+\_\+compute\+\_\+mode (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&}]{va}{, }\item[{const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&}]{cm}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
 \Hypertarget{namespacehmap_a4f31242a99ef8fd6e098eb319438eca4}\index{hmap@{hmap}!copy\_data@{copy\_data}}
 \index{copy\_data@{copy\_data}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{copy\_data()}{copy\_data()}}
@@ -40165,10 +40177,17 @@ void hmap\+::for\+\_\+each\+\_\+tile (\begin{DoxyParamCaption}\item[{const \mbox
 
 \Hypertarget{namespacehmap_a6bbca26bba2f2faac320f59df0ae8d8a}\index{hmap@{hmap}!for\_each\_pixel@{for\_each\_pixel}}
 \index{for\_each\_pixel@{for\_each\_pixel}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{for\_each\_pixel()}{for\_each\_pixel()}}
+\doxysubsubsection{\texorpdfstring{for\_each\_pixel()}{for\_each\_pixel()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily \label{namespacehmap_a6bbca26bba2f2faac320f59df0ae8d8a} 
 template$<$typename Func$>$ \\
 void hmap\+::for\+\_\+each\+\_\+pixel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \&}]{tex}{, }\item[{Func \&\&}]{func}{, }\item[{const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&}]{cm}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacehmap_aaf14ee4e5fd24eff06f700aeda59a299}\index{hmap@{hmap}!for\_each\_pixel@{for\_each\_pixel}}
+\index{for\_each\_pixel@{for\_each\_pixel}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{for\_each\_pixel()}{for\_each\_pixel()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacehmap_aaf14ee4e5fd24eff06f700aeda59a299} 
+template$<$typename Func$>$ \\
+void hmap\+::for\+\_\+each\+\_\+pixel (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1VirtualTexture}{Virtual\+Texture}} \&}]{tex}{, }\item[{Func \&\&}]{func}{, }\item[{const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&}]{cm}{}\end{DoxyParamCaption})}
 
 \Hypertarget{namespacehmap_a6ebf76bf33ea49a0db0321b5877d9ec0}\index{hmap@{hmap}!mix@{mix}}
 \index{mix@{mix}!hmap@{hmap}}
@@ -41246,6 +41265,20 @@ int hmap\+::concurrent\+\_\+tile\+\_\+depth = 0\hspace{0.3cm}{\ttfamily [inline]
 {\footnotesize\ttfamily \label{namespacehmap_a598674f9bd8c10f77aba4cfdd5b8b943} 
 std\+::size\+\_\+t hmap\+::\+DEFAULT\+\_\+\+PARALLEL\+\_\+\+THRESHOLD = 65536\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}}
 
+\Hypertarget{namespacehmap_a8c9b4038720aadb922616aa99d3120cb}\index{hmap@{hmap}!for\_each\_mode\_as\_string@{for\_each\_mode\_as\_string}}
+\index{for\_each\_mode\_as\_string@{for\_each\_mode\_as\_string}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{for\_each\_mode\_as\_string}{for\_each\_mode\_as\_string}}
+{\footnotesize\ttfamily \label{namespacehmap_a8c9b4038720aadb922616aa99d3120cb} 
+const std\+::map$<$std\+::string, int$>$ hmap\+::for\+\_\+each\+\_\+mode\+\_\+as\+\_\+string\hspace{0.3cm}{\ttfamily [inline]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ \{\textcolor{stringliteral}{"{}Distributed"{}},\ \mbox{\hyperlink{namespacehmap_ae383414b46ae8992e621c407f09ce7c5a5356cbfe824240ce4bd458109890b9d5}{ForEachMode::VA\_DISTRIBUTED}}\},}
+\DoxyCodeLine{\ \ \ \ \{\textcolor{stringliteral}{"{}Sequential"{}},\ \mbox{\hyperlink{namespacehmap_ae383414b46ae8992e621c407f09ce7c5ad610a3b158cd10452fc144bda389aa19}{ForEachMode::VA\_SEQUENTIAL}}\},}
+\DoxyCodeLine{\ \ \ \ \{\textcolor{stringliteral}{"{}Single\ array"{}},\ \mbox{\hyperlink{namespacehmap_ae383414b46ae8992e621c407f09ce7c5afd32b1bf1363b0e44143bda30f00cffa}{ForEachMode::VA\_SINGLE\_ARRAY}}\}\}}
+
+\end{DoxyCode}
 \Hypertarget{namespacehmap_ad5c516a1f732c3bda7ce7e88373b5700}\index{hmap@{hmap}!snowpack\_runout\_dim@{snowpack\_runout\_dim}}
 \index{snowpack\_runout\_dim@{snowpack\_runout\_dim}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{snowpack\_runout\_dim}{snowpack\_runout\_dim}}

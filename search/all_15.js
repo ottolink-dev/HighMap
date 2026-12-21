@@ -42,7 +42,7 @@ var searchData=
   ['lip_5fheight_5fratio_39',['lip_height_ratio',['../classhmap_1_1CraterFunction.html#af2b79780902a1088c500476267163cbe',1,'hmap::CraterFunction']]],
   ['list_40',['Deprecated List',['../deprecated.html',1,'']]],
   ['live_5fmemory_5fbytes_41',['live_memory_bytes',['../classhmap_1_1TileStorage.html#a72aa4c018622ea5d064d1a0e049ec8c2',1,'hmap::TileStorage::live_memory_bytes()'],['../classhmap_1_1RamTileStorage.html#a137fa40285634eacf07d0e4f93d6e419',1,'hmap::RamTileStorage::live_memory_bytes()'],['../classhmap_1_1DiskLruTileStorage.html#a3bd0962bcd0128d36f2d64fcbfda4015',1,'hmap::DiskLruTileStorage::live_memory_bytes()'],['../structhmap_1_1VirtualArray.html#a1e14cac70ce33db0eb7f1c9579145e66',1,'hmap::VirtualArray::live_memory_bytes()'],['../classhmap_1_1VirtualTexture.html#a3ba43f6ebd853a54fe8987689013a81b',1,'hmap::VirtualTexture::live_memory_bytes()']]],
-  ['live_5ftile_5fcount_42',['live_tile_count',['../classhmap_1_1TileStorage.html#aa9c65a5ef43b55185094d2edaacee21e',1,'hmap::TileStorage::live_tile_count()'],['../classhmap_1_1RamTileStorage.html#a42f58176acc8eae0e470cac786597e0f',1,'hmap::RamTileStorage::live_tile_count()'],['../classhmap_1_1DiskLruTileStorage.html#a4f8fba97eaece13b63e54799a21bcf4f',1,'hmap::DiskLruTileStorage::live_tile_count()'],['../structhmap_1_1VirtualArray.html#ae77e0c68919f9a4aa0ac291300d1d0f9',1,'hmap::VirtualArray::live_tile_count()']]],
+  ['live_5ftile_5fcount_42',['live_tile_count',['../classhmap_1_1TileStorage.html#aa9c65a5ef43b55185094d2edaacee21e',1,'hmap::TileStorage::live_tile_count()'],['../classhmap_1_1RamTileStorage.html#a42f58176acc8eae0e470cac786597e0f',1,'hmap::RamTileStorage::live_tile_count()'],['../classhmap_1_1DiskLruTileStorage.html#a4f8fba97eaece13b63e54799a21bcf4f',1,'hmap::DiskLruTileStorage::live_tile_count()'],['../structhmap_1_1VirtualArray.html#ae77e0c68919f9a4aa0ac291300d1d0f9',1,'hmap::VirtualArray::live_tile_count()'],['../classhmap_1_1VirtualTexture.html#a64d8f29dfc0f0169d188dd2b420455eb',1,'hmap::VirtualTexture::live_tile_count()']]],
   ['lm_5flocal_5faspect_5fvariance_43',['LM_LOCAL_ASPECT_VARIANCE',['../namespacehmap_1_1gpu.html#ab0737b29664736928a86f0755493895fa6302a2239490ba9a2f3cd152d55e50d7',1,'hmap::gpu']]],
   ['lm_5flocal_5fmax_44',['LM_LOCAL_MAX',['../namespacehmap_1_1gpu.html#ab0737b29664736928a86f0755493895fa919b512837145887c412526966767a9f',1,'hmap::gpu']]],
   ['lm_5flocal_5fmean_45',['LM_LOCAL_MEAN',['../namespacehmap_1_1gpu.html#ab0737b29664736928a86f0755493895fad5818c578f7164c55a879326e4a88b53',1,'hmap::gpu']]],
@@ -106,7 +106,6 @@ var searchData=
   ['lorentzian_5fcompact_103',['lorentzian_compact',['../namespacehmap.html#a0cfa024afb9246aaa89ec6b2e69501c3',1,'hmap']]],
   ['low_5fpass_5fhigh_5forder_104',['low_pass_high_order',['../namespacehmap.html#a81842482472ceecc660913388219bb77',1,'hmap']]],
   ['lrate_105',['lrate',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a9d7d3bf7812591411cbb92a28f30f540',1,'hmap::gpu::McDonaldParams::PhysicalParams']]],
-  ['lru_5fit_106',['lru_it',['../structhmap_1_1LruTileEntry.html#a4b419114b2a041fe2e303cf6dbea4c39',1,'hmap::LruTileEntry']]],
-  ['lrutileentry_107',['LruTileEntry',['../structhmap_1_1LruTileEntry.html',1,'hmap']]],
-  ['luminance_108',['luminance',['../namespacehmap.html#af57ba0aebe498d0b79b91159d7e600b5',1,'hmap']]]
+  ['lrutileentry_106',['LruTileEntry',['../structhmap_1_1LruTileEntry.html',1,'hmap']]],
+  ['luminance_107',['luminance',['../namespacehmap.html#af57ba0aebe498d0b79b91159d7e600b5',1,'hmap']]]
 ];

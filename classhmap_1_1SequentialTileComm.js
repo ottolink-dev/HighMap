@@ -2,7 +2,7 @@ var classhmap_1_1SequentialTileComm =
 [
     [ "TileProxyComm", "classhmap_1_1SequentialTileComm_1_1TileProxyComm.html", "classhmap_1_1SequentialTileComm_1_1TileProxyComm" ],
     [ "SequentialTileComm", "classhmap_1_1SequentialTileComm.html#ac1534d4b66f2371938a8bd8cf5464a4f", null ],
-    [ "SequentialTileComm", "classhmap_1_1SequentialTileComm.html#abbc5bf0fe5ed79cba802bd86378385b0", null ],
+    [ "SequentialTileComm", "classhmap_1_1SequentialTileComm.html#a32bf4877d71ed8b5a99b38a29fba8b72", null ],
     [ "all_reduce", "classhmap_1_1SequentialTileComm.html#ae52bf50b30f25ba5cd6599b643b1cb14", null ],
     [ "all_union", "classhmap_1_1SequentialTileComm.html#a20793b4b9cf5992decb59cae3030689d", null ],
     [ "barrier", "classhmap_1_1SequentialTileComm.html#ac0df293a05fd49f271f38d774c87c9dd", null ],

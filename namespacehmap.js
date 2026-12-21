@@ -10,6 +10,7 @@ var namespacehmap =
       [ "snowpack", "namespacehmap_1_1va.html#af7447e941883786f30726208ff067da0", null ]
     ] ],
     [ "neighborhood", "namespacehmap_1_1neighborhood.html", "namespacehmap_1_1neighborhood" ],
+    [ "detail", "namespacehmap_1_1detail.html", "namespacehmap_1_1detail" ],
     [ "log", "namespacehmap_1_1log.html", "namespacehmap_1_1log" ],
     [ "cte", "namespacehmap_1_1cte.html", [
       [ "pi", "namespacehmap_1_1cte.html#a9edce6cabd0187e5d9afc9f30caacbf3", null ],
@@ -22,7 +23,6 @@ var namespacehmap =
       [ "rad_to_deg", "namespacehmap_1_1cte.html#a0edd090ff0e9e86838c69d6383541501", null ]
     ] ],
     [ "streaming_detail", "namespacehmap_1_1streaming__detail.html", "namespacehmap_1_1streaming__detail" ],
-    [ "detail", "namespacehmap_1_1detail.html", "namespacehmap_1_1detail" ],
     [ "flora_internal", "namespacehmap_1_1flora__internal.html", "namespacehmap_1_1flora__internal" ],
     [ "rocks_internal", "namespacehmap_1_1rocks__internal.html", "namespacehmap_1_1rocks__internal" ],
     [ "IVec2Hash", "structhmap_1_1IVec2Hash.html", "structhmap_1_1IVec2Hash" ],
@@ -1438,6 +1438,7 @@ var namespacehmap =
     [ "in_concurrent_tile_worker", "namespacehmap.html#a407ea3b523a5280f131f66c758cd1e5c", null ],
     [ "should_parallelize", "namespacehmap.html#a74833ac005d8ffd043cb345e26e29279", null ],
     [ "to_string", "namespacehmap.html#af8dc7ce1ae44750316d846345854c408", null ],
+    [ "tiled_compute_mode", "namespacehmap.html#a47d3bc60673cedafc67ebf07fe95db38", null ],
     [ "copy_data", "namespacehmap.html#a4f31242a99ef8fd6e098eb319438eca4", null ],
     [ "sum_per_tile", "namespacehmap.html#a37e8c8ed7997432da123d8989639c8a5", null ],
     [ "unpack_impl", "namespacehmap.html#abc392f1014a9b32b8d2c760b58940e06", null ],
@@ -1446,6 +1447,7 @@ var namespacehmap =
     [ "for_each_tile", "namespacehmap.html#a1025088e008bb5709c8f88bc025ab1cb", null ],
     [ "for_each_tile", "namespacehmap.html#af3e986f6ae2229a794cfc0fee081614c", null ],
     [ "for_each_pixel", "namespacehmap.html#a6bbca26bba2f2faac320f59df0ae8d8a", null ],
+    [ "for_each_pixel", "namespacehmap.html#aaf14ee4e5fd24eff06f700aeda59a299", null ],
     [ "mix", "namespacehmap.html#a6ebf76bf33ea49a0db0321b5877d9ec0", null ],
     [ "grow_forest_competition_nn", "namespacehmap.html#a259b42b8a272ea55015b6c1fc73a8840", null ],
     [ "grow_forest_competition_voronoi", "namespacehmap.html#a23bc4fb01881aa60af221e8f57ab8441", null ],
@@ -1517,5 +1519,6 @@ var namespacehmap =
     [ "TRANSFORM_BLOCK", "namespacehmap.html#a7a8e414a3c74cdc7f2431343d6eaf8c2", null ],
     [ "concurrent_tile_depth", "namespacehmap.html#adf00f4e136459ccf3f99e673a44d24e5", null ],
     [ "DEFAULT_PARALLEL_THRESHOLD", "namespacehmap.html#a598674f9bd8c10f77aba4cfdd5b8b943", null ],
+    [ "for_each_mode_as_string", "namespacehmap.html#a8c9b4038720aadb922616aa99d3120cb", null ],
     [ "snowpack_runout_dim", "namespacehmap.html#ad5c516a1f732c3bda7ce7e88373b5700", null ]
 ];

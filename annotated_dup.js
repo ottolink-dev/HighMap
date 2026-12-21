@@ -8,6 +8,12 @@ var annotated_dup =
         [ "Neighbor", "structhmap_1_1neighborhood_1_1Neighbor.html", "structhmap_1_1neighborhood_1_1Neighbor" ],
         [ "NeighborWeighted", "structhmap_1_1neighborhood_1_1NeighborWeighted.html", "structhmap_1_1neighborhood_1_1NeighborWeighted" ]
       ] ],
+      [ "detail", "namespacehmap_1_1detail.html", [
+        [ "tiled", "namespacehmap_1_1detail_1_1tiled.html", [
+          [ "Heightmap", "classhmap_1_1detail_1_1tiled_1_1Heightmap.html", "classhmap_1_1detail_1_1tiled_1_1Heightmap" ],
+          [ "Triangulator", "classhmap_1_1detail_1_1tiled_1_1Triangulator.html", "classhmap_1_1detail_1_1tiled_1_1Triangulator" ]
+        ] ]
+      ] ],
       [ "log", "namespacehmap_1_1log.html", [
         [ "format_string_with_loc", "structhmap_1_1log_1_1format__string__with__loc.html", "structhmap_1_1log_1_1format__string__with__loc" ]
       ] ],
@@ -18,12 +24,6 @@ var annotated_dup =
         [ "TileMesh", "structhmap_1_1streaming__detail_1_1TileMesh.html", "structhmap_1_1streaming__detail_1_1TileMesh" ],
         [ "Triangulator", "classhmap_1_1streaming__detail_1_1Triangulator.html", "classhmap_1_1streaming__detail_1_1Triangulator" ],
         [ "Workspace", "structhmap_1_1streaming__detail_1_1Workspace.html", "structhmap_1_1streaming__detail_1_1Workspace" ]
-      ] ],
-      [ "detail", "namespacehmap_1_1detail.html", [
-        [ "tiled", "namespacehmap_1_1detail_1_1tiled.html", [
-          [ "Heightmap", "classhmap_1_1detail_1_1tiled_1_1Heightmap.html", "classhmap_1_1detail_1_1tiled_1_1Heightmap" ],
-          [ "Triangulator", "classhmap_1_1detail_1_1tiled_1_1Triangulator.html", "classhmap_1_1detail_1_1tiled_1_1Triangulator" ]
-        ] ]
       ] ],
       [ "flora_internal", "namespacehmap_1_1flora__internal.html", [
         [ "ForestSeedingContext", "structhmap_1_1flora__internal_1_1ForestSeedingContext.html", "structhmap_1_1flora__internal_1_1ForestSeedingContext" ],
@@ -170,5 +170,6 @@ var annotated_dup =
     [ "ComputeModeMatrixTest", "classComputeModeMatrixTest.html", "classComputeModeMatrixTest" ],
     [ "JaggedTest", "classJaggedTest.html", "classJaggedTest" ],
     [ "TileAccess", "structTileAccess.html", "structTileAccess" ],
+    [ "TilePinGuard", "structTilePinGuard.html", "structTilePinGuard" ],
     [ "VoronoiShrinkTest", "classVoronoiShrinkTest.html", "classVoronoiShrinkTest" ]
 ];

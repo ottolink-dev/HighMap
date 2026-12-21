@@ -125,6 +125,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af52835d3a85ae22dbac7721cec209ea7" id="r_af52835d3a85ae22dbac7721cec209ea7"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af52835d3a85ae22dbac7721cec209ea7">write_chunk</a> (int offset_x, int offset_y, const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;channels)</td></tr>
 <tr class="memitem:af7a0b33573a909598e053c7988247b94" id="r_af7a0b33573a909598e053c7988247b94"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7a0b33573a909598e053c7988247b94">write_tile</a> (const <a class="el" href="structhmap_1_1UvTile.html">UvTile</a> &amp;region, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;data)</td></tr>
 <tr class="memitem:a30539db777865173beee0895a682541f" id="r_a30539db777865173beee0895a682541f"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30539db777865173beee0895a682541f">write_tile</a> (const <a class="el" href="structhmap_1_1UvTile.html">UvTile</a> &amp;region, const std::vector&lt; <a class="el" href="classhmap_1_1Array.html">Array</a> &gt; &amp;channels)</td></tr>
+<tr class="memitem:a2ca93a194eedad4f17ee7a464b18189e" id="r_a2ca93a194eedad4f17ee7a464b18189e"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ca93a194eedad4f17ee7a464b18189e">write_tile</a> (const <a class="el" href="structhmap_1_1UvTile.html">UvTile</a> &amp;region, const std::vector&lt; const <a class="el" href="classhmap_1_1Array.html">Array</a> * &gt; &amp;channels)</td></tr>
 <tr class="memitem:a878923af3c99d236d90dfc1e7eeffdf0" id="r_a878923af3c99d236d90dfc1e7eeffdf0"><td class="memItemLeft" align="right" valign="top">virtual const <a class="el" href="structhmap_1_1ImageWriterConfig.html">ImageWriterConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a878923af3c99d236d90dfc1e7eeffdf0">config</a> () const =0</td></tr>
 <tr class="memitem:a9149ee485668dd3fae101b062e1554e6" id="r_a9149ee485668dd3fae101b062e1554e6"><td class="memItemLeft" align="right" valign="top">virtual const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9149ee485668dd3fae101b062e1554e6">filepath</a> () const =0</td></tr>
 </table><table class="memberdecls">
@@ -317,7 +318,7 @@ Static Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a id="af7a0b33573a909598e053c7988247b94" name="af7a0b33573a909598e053c7988247b94"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af7a0b33573a909598e053c7988247b94">&#9670;&#160;</a></span>write_tile() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af7a0b33573a909598e053c7988247b94">&#9670;&#160;</a></span>write_tile() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -348,7 +349,7 @@ Static Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a id="a30539db777865173beee0895a682541f" name="a30539db777865173beee0895a682541f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a30539db777865173beee0895a682541f">&#9670;&#160;</a></span>write_tile() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a30539db777865173beee0895a682541f">&#9670;&#160;</a></span>write_tile() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -375,6 +376,35 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Reimplemented in <a class="el" href="classhmap_1_1BigTiffWriter.html#ab340d29c96dbeb488a3613c12bbbc674">hmap::BigTiffWriter</a>, <a class="el" href="classhmap_1_1OpenCVWriter.html#aa414878ae0251568f70fdfa183b24526">hmap::OpenCVWriter</a>, and <a class="el" href="classhmap_1_1OpenEXRWriter.html#a36825e50f78f27e5ad9487ae676cabea">hmap::OpenEXRWriter</a>.</p>
+
+</div>
+</div>
+<a id="a2ca93a194eedad4f17ee7a464b18189e" name="a2ca93a194eedad4f17ee7a464b18189e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ca93a194eedad4f17ee7a464b18189e">&#9670;&#160;</a></span>write_tile() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hmap::ImageWriter::write_tile </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1UvTile.html">UvTile</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>region</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; const <a class="el" href="classhmap_1_1Array.html">Array</a> * &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>channels</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

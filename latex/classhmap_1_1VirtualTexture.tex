@@ -13,7 +13,7 @@
 \item 
 \mbox{\hyperlink{classhmap_1_1VirtualTexture_add23ab327f5d8f8951c619575c9cb93b}{Virtual\+Texture}} (glm\+::ivec2 \mbox{\hyperlink{classhmap_1_1VirtualTexture_ae999f1abfe76819639a319ce795924b7}{shape}}, glm\+::ivec2 \mbox{\hyperlink{classhmap_1_1VirtualTexture_a5715cc1c46c0d01c6d12648c49c7c3ba}{tile\+\_\+shape}}, int \mbox{\hyperlink{classhmap_1_1VirtualTexture_a086adf51b2d8005792bc505045a1974c}{halo}}, int \mbox{\hyperlink{classhmap_1_1VirtualTexture_a3cde7b31158124e72d7fb81847b9f565}{channels}}, \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{Storage\+Mode}} storage\+\_\+mode)
 \item 
-void \mbox{\hyperlink{classhmap_1_1VirtualTexture_a27fe173d52fad2b3246dbcec8974d291}{copy\+\_\+from}} (\mbox{\hyperlink{classhmap_1_1VirtualTexture_a595d89efb147f4a5af4d6cb1ccb54189}{Virtual\+Texture}} \&src, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm)
+void \mbox{\hyperlink{classhmap_1_1VirtualTexture_af1cbd8a203631703c116093c6fd1fb90}{copy\+\_\+from}} (const \mbox{\hyperlink{classhmap_1_1VirtualTexture_a595d89efb147f4a5af4d6cb1ccb54189}{Virtual\+Texture}} \&src, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm, bool copy\+\_\+src\+\_\+data=true)
 \item 
 int \mbox{\hyperlink{classhmap_1_1VirtualTexture_a3cde7b31158124e72d7fb81847b9f565}{channels}} () const
 \item 
@@ -26,6 +26,8 @@ std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \
 std\+::vector$<$ const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{classhmap_1_1VirtualTexture_ab64d331cec6f1ea671aeff0a161be25f}{channels\+\_\+ptr}} () const
 \item 
 std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} $>$ \& \mbox{\hyperlink{classhmap_1_1VirtualTexture_aef2c4583c0f5cc97123cbd95375c0747}{get\+\_\+arrays}} ()
+\item 
+const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} $>$ \& \mbox{\hyperlink{classhmap_1_1VirtualTexture_a7297f02ea1869fb8d71a49be6a171868}{get\+\_\+arrays}} () const
 \item 
 void \mbox{\hyperlink{classhmap_1_1VirtualTexture_a2b5ec03d42a1570a9706bfbc653e5a0b}{fill}} (float value, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm)
 \item 
@@ -41,22 +43,26 @@ void \mbox{\hyperlink{classhmap_1_1VirtualTexture_ac63588628e2189680a479c6779bc9
 \item 
 void \mbox{\hyperlink{classhmap_1_1VirtualTexture_a377675bfed09cf8dc2d9cb91cd408c3a}{to\+\_\+png}} (const std\+::string \&fname, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm, int depth=CV\+\_\+8U) const
 \item 
-std\+::vector$<$ float $>$ \mbox{\hyperlink{classhmap_1_1VirtualTexture_a5104213e63d15089f933f6153483889c}{to\+\_\+raw}} (const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm, bool flip\+\_\+y=false)
+std\+::vector$<$ float $>$ \mbox{\hyperlink{classhmap_1_1VirtualTexture_aa3b027e41a2f0afde2b9d0e8c78495b3}{to\+\_\+raw}} (const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm, bool flip\+\_\+y=false) const
 \item 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} \mbox{\hyperlink{classhmap_1_1VirtualTexture_a5a441d196194a019f1898ae2f531ce7b}{to\+\_\+texture}} (const glm\+::ivec2 \&img\+\_\+shape, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm) const
 \item 
-void \mbox{\hyperlink{classhmap_1_1VirtualTexture_aad6dfcfe623e7e7cfc9958fe9c97db72}{trim\+\_\+storage}} () const
+bool \mbox{\hyperlink{classhmap_1_1VirtualTexture_a2e5f8cd77bb9b495ae7ee759ef3cad12}{empty}} () const
 \item 
 size\+\_\+t \mbox{\hyperlink{classhmap_1_1VirtualTexture_a3ba43f6ebd853a54fe8987689013a81b}{live\+\_\+memory\+\_\+bytes}} () const
+\item 
+size\+\_\+t \mbox{\hyperlink{classhmap_1_1VirtualTexture_a64d8f29dfc0f0169d188dd2b420455eb}{live\+\_\+tile\+\_\+count}} () const
+\item 
+void \mbox{\hyperlink{classhmap_1_1VirtualTexture_aad6dfcfe623e7e7cfc9958fe9c97db72}{trim\+\_\+storage}} () const
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
-glm\+::ivec2 \mbox{\hyperlink{classhmap_1_1VirtualTexture_ae999f1abfe76819639a319ce795924b7}{shape}}
+glm\+::ivec2 \mbox{\hyperlink{classhmap_1_1VirtualTexture_ae999f1abfe76819639a319ce795924b7}{shape}} = \{0, 0\}
 \item 
-glm\+::ivec2 \mbox{\hyperlink{classhmap_1_1VirtualTexture_a5715cc1c46c0d01c6d12648c49c7c3ba}{tile\+\_\+shape}}
+glm\+::ivec2 \mbox{\hyperlink{classhmap_1_1VirtualTexture_a5715cc1c46c0d01c6d12648c49c7c3ba}{tile\+\_\+shape}} = \{0, 0\}
 \item 
-int \mbox{\hyperlink{classhmap_1_1VirtualTexture_a086adf51b2d8005792bc505045a1974c}{halo}}
+int \mbox{\hyperlink{classhmap_1_1VirtualTexture_a086adf51b2d8005792bc505045a1974c}{halo}} = 0
 \end{DoxyCompactItemize}
 
 
@@ -86,11 +92,11 @@ hmap\+::\+Virtual\+Texture\+::\+Virtual\+Texture (\begin{DoxyParamCaption}\item[
 \label{doc-func-members}
 \Hypertarget{classhmap_1_1VirtualTexture_doc-func-members}
 \doxysubsection{Member Function Documentation}
-\Hypertarget{classhmap_1_1VirtualTexture_a27fe173d52fad2b3246dbcec8974d291}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!copy\_from@{copy\_from}}
+\Hypertarget{classhmap_1_1VirtualTexture_af1cbd8a203631703c116093c6fd1fb90}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!copy\_from@{copy\_from}}
 \index{copy\_from@{copy\_from}!hmap::VirtualTexture@{hmap::VirtualTexture}}
 \doxysubsubsection{\texorpdfstring{copy\_from()}{copy\_from()}}
-{\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_a27fe173d52fad2b3246dbcec8974d291} 
-void hmap\+::\+Virtual\+Texture\+::copy\+\_\+from (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1VirtualTexture_a595d89efb147f4a5af4d6cb1ccb54189}{Virtual\+Texture}} \&}]{src}{, }\item[{const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&}]{cm}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_af1cbd8a203631703c116093c6fd1fb90} 
+void hmap\+::\+Virtual\+Texture\+::copy\+\_\+from (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1VirtualTexture_a595d89efb147f4a5af4d6cb1ccb54189}{Virtual\+Texture}} \&}]{src}{, }\item[{const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&}]{cm}{, }\item[{bool}]{copy\+\_\+src\+\_\+data}{ = {\ttfamily true}}\end{DoxyParamCaption})}
 
 \Hypertarget{classhmap_1_1VirtualTexture_a3cde7b31158124e72d7fb81847b9f565}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!channels@{channels}}
 \index{channels@{channels}!hmap::VirtualTexture@{hmap::VirtualTexture}}
@@ -124,9 +130,15 @@ std\+::vector$<$ const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Arr
 
 \Hypertarget{classhmap_1_1VirtualTexture_aef2c4583c0f5cc97123cbd95375c0747}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!get\_arrays@{get\_arrays}}
 \index{get\_arrays@{get\_arrays}!hmap::VirtualTexture@{hmap::VirtualTexture}}
-\doxysubsubsection{\texorpdfstring{get\_arrays()}{get\_arrays()}}
+\doxysubsubsection{\texorpdfstring{get\_arrays()}{get\_arrays()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_aef2c4583c0f5cc97123cbd95375c0747} 
 std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} $>$ \& hmap\+::\+Virtual\+Texture\+::get\+\_\+arrays (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classhmap_1_1VirtualTexture_a7297f02ea1869fb8d71a49be6a171868}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!get\_arrays@{get\_arrays}}
+\index{get\_arrays@{get\_arrays}!hmap::VirtualTexture@{hmap::VirtualTexture}}
+\doxysubsubsection{\texorpdfstring{get\_arrays()}{get\_arrays()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_a7297f02ea1869fb8d71a49be6a171868} 
+const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} $>$ \& hmap\+::\+Virtual\+Texture\+::get\+\_\+arrays (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
 
 \Hypertarget{classhmap_1_1VirtualTexture_a2b5ec03d42a1570a9706bfbc653e5a0b}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!fill@{fill}}
 \index{fill@{fill}!hmap::VirtualTexture@{hmap::VirtualTexture}}
@@ -170,11 +182,11 @@ void hmap\+::\+Virtual\+Texture\+::to\+\_\+png (\begin{DoxyParamCaption}\item[{c
 {\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_a377675bfed09cf8dc2d9cb91cd408c3a} 
 void hmap\+::\+Virtual\+Texture\+::to\+\_\+png (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{fname}{, }\item[{const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&}]{cm}{, }\item[{int}]{depth}{ = {\ttfamily CV\+\_\+8U}}\end{DoxyParamCaption}) const}
 
-\Hypertarget{classhmap_1_1VirtualTexture_a5104213e63d15089f933f6153483889c}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!to\_raw@{to\_raw}}
+\Hypertarget{classhmap_1_1VirtualTexture_aa3b027e41a2f0afde2b9d0e8c78495b3}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!to\_raw@{to\_raw}}
 \index{to\_raw@{to\_raw}!hmap::VirtualTexture@{hmap::VirtualTexture}}
 \doxysubsubsection{\texorpdfstring{to\_raw()}{to\_raw()}}
-{\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_a5104213e63d15089f933f6153483889c} 
-std\+::vector$<$ float $>$ hmap\+::\+Virtual\+Texture\+::to\+\_\+raw (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&}]{cm}{, }\item[{bool}]{flip\+\_\+y}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_aa3b027e41a2f0afde2b9d0e8c78495b3} 
+std\+::vector$<$ float $>$ hmap\+::\+Virtual\+Texture\+::to\+\_\+raw (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&}]{cm}{, }\item[{bool}]{flip\+\_\+y}{ = {\ttfamily false}}\end{DoxyParamCaption}) const}
 
 \Hypertarget{classhmap_1_1VirtualTexture_a5a441d196194a019f1898ae2f531ce7b}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!to\_texture@{to\_texture}}
 \index{to\_texture@{to\_texture}!hmap::VirtualTexture@{hmap::VirtualTexture}}
@@ -182,17 +194,29 @@ std\+::vector$<$ float $>$ hmap\+::\+Virtual\+Texture\+::to\+\_\+raw (\begin{Dox
 {\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_a5a441d196194a019f1898ae2f531ce7b} 
 \mbox{\hyperlink{classhmap_1_1Texture}{Texture}} hmap\+::\+Virtual\+Texture\+::to\+\_\+texture (\begin{DoxyParamCaption}\item[{const glm\+::ivec2 \&}]{img\+\_\+shape}{, }\item[{const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&}]{cm}{}\end{DoxyParamCaption}) const}
 
-\Hypertarget{classhmap_1_1VirtualTexture_aad6dfcfe623e7e7cfc9958fe9c97db72}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!trim\_storage@{trim\_storage}}
-\index{trim\_storage@{trim\_storage}!hmap::VirtualTexture@{hmap::VirtualTexture}}
-\doxysubsubsection{\texorpdfstring{trim\_storage()}{trim\_storage()}}
-{\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_aad6dfcfe623e7e7cfc9958fe9c97db72} 
-void hmap\+::\+Virtual\+Texture\+::trim\+\_\+storage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+\Hypertarget{classhmap_1_1VirtualTexture_a2e5f8cd77bb9b495ae7ee759ef3cad12}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!empty@{empty}}
+\index{empty@{empty}!hmap::VirtualTexture@{hmap::VirtualTexture}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_a2e5f8cd77bb9b495ae7ee759ef3cad12} 
+bool hmap\+::\+Virtual\+Texture\+::empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
 
 \Hypertarget{classhmap_1_1VirtualTexture_a3ba43f6ebd853a54fe8987689013a81b}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!live\_memory\_bytes@{live\_memory\_bytes}}
 \index{live\_memory\_bytes@{live\_memory\_bytes}!hmap::VirtualTexture@{hmap::VirtualTexture}}
 \doxysubsubsection{\texorpdfstring{live\_memory\_bytes()}{live\_memory\_bytes()}}
 {\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_a3ba43f6ebd853a54fe8987689013a81b} 
 size\+\_\+t hmap\+::\+Virtual\+Texture\+::live\+\_\+memory\+\_\+bytes (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classhmap_1_1VirtualTexture_a64d8f29dfc0f0169d188dd2b420455eb}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!live\_tile\_count@{live\_tile\_count}}
+\index{live\_tile\_count@{live\_tile\_count}!hmap::VirtualTexture@{hmap::VirtualTexture}}
+\doxysubsubsection{\texorpdfstring{live\_tile\_count()}{live\_tile\_count()}}
+{\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_a64d8f29dfc0f0169d188dd2b420455eb} 
+size\+\_\+t hmap\+::\+Virtual\+Texture\+::live\+\_\+tile\+\_\+count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classhmap_1_1VirtualTexture_aad6dfcfe623e7e7cfc9958fe9c97db72}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!trim\_storage@{trim\_storage}}
+\index{trim\_storage@{trim\_storage}!hmap::VirtualTexture@{hmap::VirtualTexture}}
+\doxysubsubsection{\texorpdfstring{trim\_storage()}{trim\_storage()}}
+{\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_aad6dfcfe623e7e7cfc9958fe9c97db72} 
+void hmap\+::\+Virtual\+Texture\+::trim\+\_\+storage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
 
 
 
@@ -203,19 +227,19 @@ size\+\_\+t hmap\+::\+Virtual\+Texture\+::live\+\_\+memory\+\_\+bytes (\begin{Do
 \index{shape@{shape}!hmap::VirtualTexture@{hmap::VirtualTexture}}
 \doxysubsubsection{\texorpdfstring{shape}{shape}}
 {\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_ae999f1abfe76819639a319ce795924b7} 
-glm\+::ivec2 hmap\+::\+Virtual\+Texture\+::shape}
+glm\+::ivec2 hmap\+::\+Virtual\+Texture\+::shape = \{0, 0\}}
 
 \Hypertarget{classhmap_1_1VirtualTexture_a5715cc1c46c0d01c6d12648c49c7c3ba}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!tile\_shape@{tile\_shape}}
 \index{tile\_shape@{tile\_shape}!hmap::VirtualTexture@{hmap::VirtualTexture}}
 \doxysubsubsection{\texorpdfstring{tile\_shape}{tile\_shape}}
 {\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_a5715cc1c46c0d01c6d12648c49c7c3ba} 
-glm\+::ivec2 hmap\+::\+Virtual\+Texture\+::tile\+\_\+shape}
+glm\+::ivec2 hmap\+::\+Virtual\+Texture\+::tile\+\_\+shape = \{0, 0\}}
 
 \Hypertarget{classhmap_1_1VirtualTexture_a086adf51b2d8005792bc505045a1974c}\index{hmap::VirtualTexture@{hmap::VirtualTexture}!halo@{halo}}
 \index{halo@{halo}!hmap::VirtualTexture@{hmap::VirtualTexture}}
 \doxysubsubsection{\texorpdfstring{halo}{halo}}
 {\footnotesize\ttfamily \label{classhmap_1_1VirtualTexture_a086adf51b2d8005792bc505045a1974c} 
-int hmap\+::\+Virtual\+Texture\+::halo}
+int hmap\+::\+Virtual\+Texture\+::halo = 0}
 
 
 

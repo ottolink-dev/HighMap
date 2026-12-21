@@ -595,96 +595,110 @@
 <codeline lineno="586"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="587"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>invalid_tile<sp/>?<sp/>missing<sp/>:<sp/>tile;</highlight></codeline>
 <codeline lineno="588"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="589"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>release_tile(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespacehmap_1a939a44b504dcf8ce96e7624ff45dfa5c" kindref="member">hmap::UvTile</ref><sp/>&amp;region)</highlight><highlight class="keyword"><sp/>override</highlight></codeline>
+<codeline lineno="589"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>hmap::Array<sp/>&amp;get_tile_readonly(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespacehmap_1a939a44b504dcf8ce96e7624ff45dfa5c" kindref="member">hmap::UvTile</ref><sp/>&amp;region)</highlight><highlight class="keyword"><sp/>override</highlight></codeline>
 <codeline lineno="590"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="591"><highlight class="normal"><sp/><sp/><sp/><sp/>inner-&gt;release_tile(region);</highlight></codeline>
-<codeline lineno="592"><highlight class="normal"><sp/><sp/><sp/><sp/>--pins;</highlight></codeline>
-<codeline lineno="593"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="594"><highlight class="normal"><sp/><sp/>std::string<sp/>info_string()</highlight><highlight class="keyword"><sp/>const<sp/>override</highlight></codeline>
-<codeline lineno="595"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="596"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>inner-&gt;info_string();</highlight></codeline>
-<codeline lineno="597"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="598"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>live_tile_count()</highlight><highlight class="keyword"><sp/>const<sp/>override</highlight></codeline>
-<codeline lineno="599"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="600"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>inner-&gt;live_tile_count();</highlight></codeline>
-<codeline lineno="601"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="602"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>live_memory_bytes()</highlight><highlight class="keyword"><sp/>const<sp/>override</highlight></codeline>
-<codeline lineno="603"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="604"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>inner-&gt;live_memory_bytes();</highlight></codeline>
-<codeline lineno="605"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="606"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>max_live_tiles()</highlight><highlight class="keyword"><sp/>const<sp/>override</highlight></codeline>
-<codeline lineno="607"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="608"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>inner-&gt;max_live_tiles();</highlight></codeline>
-<codeline lineno="609"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="610"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>trim()</highlight><highlight class="keyword"><sp/>override</highlight></codeline>
-<codeline lineno="611"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="612"><highlight class="normal"><sp/><sp/><sp/><sp/>inner-&gt;trim();</highlight></codeline>
-<codeline lineno="613"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="614"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="615"><highlight class="normal"></highlight></codeline>
-<codeline lineno="616"><highlight class="normal"><ref refid="test__advection_8cpp_1a39d5c8ffd1dbcae2b4c324d52824f50f" kindref="member">TEST</ref>(TiledHeightmap,<sp/>BoundsStoragePinsAndReleasesFailedCopies)</highlight></codeline>
-<codeline lineno="617"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="618"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>source(glm::ivec2{73,<sp/>49},<sp/>.5f);</highlight></codeline>
-<codeline lineno="619"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">hmap::VirtualArray</ref><sp/>va(source.shape,<sp/>{7,<sp/>5},<sp/>2,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eaeb3679afb692a171a18afd9971d27e3a" kindref="member">hmap::VA_DISK_LRU_STREAM</ref>);</highlight></codeline>
-<codeline lineno="620"><highlight class="normal"><sp/><sp/>va.from_array(source,<sp/>{<ref refid="namespacehmap_1ae383414b46ae8992e621c407f09ce7c5ad610a3b158cd10452fc144bda389aa19" kindref="member">hmap::VA_SEQUENTIAL</ref>,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,<sp/>1});</highlight></codeline>
-<codeline lineno="621"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><sp/>storage<sp/>=<sp/>std::make_unique&lt;TrackingStorage&gt;(std::move(va.storage));</highlight></codeline>
-<codeline lineno="622"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>*tracking<sp/>=<sp/>storage.get();</highlight></codeline>
-<codeline lineno="623"><highlight class="normal"><sp/><sp/>va.storage<sp/>=<sp/>std::move(storage);</highlight></codeline>
-<codeline lineno="624"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>workers<sp/>:<sp/>{1u,<sp/>4u})</highlight></codeline>
-<codeline lineno="625"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="626"><highlight class="normal"><sp/><sp/><sp/><sp/>tracking-&gt;peak<sp/>=<sp/>0;</highlight></codeline>
-<codeline lineno="627"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1a51484120c4187e644db8c43c52c30d07" kindref="member">hmap::triangulate_tiled</ref>(va,<sp/>[](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>&amp;)<sp/>{},<sp/>{16,<sp/>.0005f,<sp/>workers});</highlight></codeline>
-<codeline lineno="628"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_EQ(tracking-&gt;pins,<sp/>0u);</highlight></codeline>
-<codeline lineno="629"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_GT(tracking-&gt;peak,<sp/>0u);</highlight></codeline>
-<codeline lineno="630"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_LE(tracking-&gt;peak,<sp/>workers);</highlight></codeline>
-<codeline lineno="631"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="632"><highlight class="normal"><sp/><sp/>tracking-&gt;invalid_tile<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="633"><highlight class="normal"><sp/><sp/>EXPECT_THROW(</highlight></codeline>
-<codeline lineno="634"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1a51484120c4187e644db8c43c52c30d07" kindref="member">hmap::triangulate_tiled</ref>(va,<sp/>[](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>&amp;)<sp/>{},<sp/>{16,<sp/>.0005f,<sp/>4}),</highlight></codeline>
-<codeline lineno="635"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>std::runtime_error);</highlight></codeline>
-<codeline lineno="636"><highlight class="normal"><sp/><sp/>EXPECT_EQ(tracking-&gt;pins,<sp/>0u);</highlight></codeline>
-<codeline lineno="637"><highlight class="normal"><sp/><sp/>va.trim_storage();</highlight></codeline>
-<codeline lineno="638"><highlight class="normal"><sp/><sp/>EXPECT_EQ(va.live_tile_count(),<sp/>0u);</highlight></codeline>
-<codeline lineno="639"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="640"><highlight class="normal"></highlight></codeline>
-<codeline lineno="641"><highlight class="normal"><ref refid="test__advection_8cpp_1a39d5c8ffd1dbcae2b4c324d52824f50f" kindref="member">TEST</ref>(TiledHeightmap,<sp/>StreamsHugeDomainWithoutAnImageSizedRegistry)</highlight></codeline>
-<codeline lineno="642"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="643"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Stop<sp/>after<sp/>the<sp/>first<sp/>tile.<sp/>Even<sp/>tile<sp/>metadata<sp/>must<sp/>not<sp/>be<sp/>allocated<sp/>for</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="644"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>the<sp/>full<sp/>domain,<sp/>and<sp/>sample<sp/>IDs<sp/>must<sp/>not<sp/>be<sp/>truncated<sp/>to<sp/>32<sp/>bits.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="645"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>extent<sp/>=<sp/>std::numeric_limits&lt;int&gt;::max();</highlight></codeline>
-<codeline lineno="646"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/><sp/>reads<sp/>=<sp/>0,<sp/>deliveries<sp/>=<sp/>0;</highlight></codeline>
-<codeline lineno="647"><highlight class="normal"><sp/><sp/>EXPECT_THROW(<ref refid="namespacehmap_1a51484120c4187e644db8c43c52c30d07" kindref="member">hmap::triangulate_tiled</ref>(</highlight></codeline>
-<codeline lineno="648"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{extent,<sp/>extent},</highlight></codeline>
-<codeline lineno="649"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[&amp;](int,<sp/>int)</highlight></codeline>
-<codeline lineno="650"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="651"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>++reads;</highlight></codeline>
-<codeline lineno="652"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>.5f;</highlight></codeline>
-<codeline lineno="653"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>},</highlight></codeline>
-<codeline lineno="654"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[&amp;](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>&amp;tile)</highlight></codeline>
-<codeline lineno="655"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="656"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>++deliveries;</highlight></codeline>
-<codeline lineno="657"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_EQ(tile.tile_index,<sp/>0u);</highlight></codeline>
-<codeline lineno="658"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_EQ(reads,<sp/>129u<sp/>*<sp/>129u);</highlight></codeline>
-<codeline lineno="659"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_GT(tile.vertices.back().id,</highlight></codeline>
-<codeline lineno="660"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::numeric_limits&lt;uint32_t&gt;::max());</highlight></codeline>
-<codeline lineno="661"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight><highlight class="stringliteral">&quot;stop<sp/>after<sp/>first<sp/>tile&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="662"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}),</highlight></codeline>
-<codeline lineno="663"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::runtime_error);</highlight></codeline>
-<codeline lineno="664"><highlight class="normal"><sp/><sp/>EXPECT_EQ(deliveries,<sp/>1u);</highlight></codeline>
-<codeline lineno="665"><highlight class="normal"><sp/><sp/>EXPECT_EQ(reads,<sp/>129u<sp/>*<sp/>129u);</highlight></codeline>
-<codeline lineno="666"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="667"><highlight class="normal"></highlight></codeline>
-<codeline lineno="668"><highlight class="normal"><ref refid="test__advection_8cpp_1a39d5c8ffd1dbcae2b4c324d52824f50f" kindref="member">TEST</ref>(TiledHeightmap,<sp/>RejectsInvalidArrayStorage)</highlight></codeline>
-<codeline lineno="669"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="670"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>array(glm::ivec2{3,<sp/>3});</highlight></codeline>
-<codeline lineno="671"><highlight class="normal"><sp/><sp/>array.<ref refid="classhmap_1_1Array_1af586ddce153ac93df48a6d26609d7264" kindref="member">vector</ref>.clear();</highlight></codeline>
-<codeline lineno="672"><highlight class="normal"><sp/><sp/>EXPECT_THROW(<ref refid="namespacehmap_1a51484120c4187e644db8c43c52c30d07" kindref="member">hmap::triangulate_tiled</ref>(array,<sp/>[](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>&amp;)<sp/>{}),</highlight></codeline>
-<codeline lineno="673"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::invalid_argument);</highlight></codeline>
-<codeline lineno="674"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">hmap::VirtualArray</ref><sp/>empty;</highlight></codeline>
-<codeline lineno="675"><highlight class="normal"><sp/><sp/>EXPECT_THROW(<ref refid="namespacehmap_1a51484120c4187e644db8c43c52c30d07" kindref="member">hmap::triangulate_tiled</ref>(empty,<sp/>[](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>&amp;)<sp/>{}),</highlight></codeline>
-<codeline lineno="676"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::invalid_argument);</highlight></codeline>
-<codeline lineno="677"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="678"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="591"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><sp/><sp/><sp/>&amp;tile<sp/>=<sp/>inner-&gt;get_tile_readonly(region);</highlight></codeline>
+<codeline lineno="592"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>count<sp/>=<sp/>++pins;</highlight></codeline>
+<codeline lineno="593"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>previous<sp/>=<sp/>peak.load();</highlight></codeline>
+<codeline lineno="594"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(previous<sp/>&lt;<sp/>count<sp/>&amp;&amp;<sp/>!peak.compare_exchange_weak(previous,<sp/>count))</highlight></codeline>
+<codeline lineno="595"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="596"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="597"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>invalid_tile<sp/>?<sp/>missing<sp/>:<sp/>tile;</highlight></codeline>
+<codeline lineno="598"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="599"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>put_tile(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespacehmap_1a939a44b504dcf8ce96e7624ff45dfa5c" kindref="member">hmap::UvTile</ref><sp/>&amp;region,<sp/>hmap::Array<sp/>&amp;&amp;tile)</highlight><highlight class="keyword"><sp/>override</highlight></codeline>
+<codeline lineno="600"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="601"><highlight class="normal"><sp/><sp/><sp/><sp/>inner-&gt;put_tile(region,<sp/>std::move(tile));</highlight></codeline>
+<codeline lineno="602"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="603"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>release_tile(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespacehmap_1a939a44b504dcf8ce96e7624ff45dfa5c" kindref="member">hmap::UvTile</ref><sp/>&amp;region)</highlight><highlight class="keyword"><sp/>override</highlight></codeline>
+<codeline lineno="604"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="605"><highlight class="normal"><sp/><sp/><sp/><sp/>inner-&gt;release_tile(region);</highlight></codeline>
+<codeline lineno="606"><highlight class="normal"><sp/><sp/><sp/><sp/>--pins;</highlight></codeline>
+<codeline lineno="607"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="608"><highlight class="normal"><sp/><sp/>std::string<sp/>info_string()</highlight><highlight class="keyword"><sp/>const<sp/>override</highlight></codeline>
+<codeline lineno="609"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="610"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>inner-&gt;info_string();</highlight></codeline>
+<codeline lineno="611"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="612"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>live_tile_count()</highlight><highlight class="keyword"><sp/>const<sp/>override</highlight></codeline>
+<codeline lineno="613"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="614"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>inner-&gt;live_tile_count();</highlight></codeline>
+<codeline lineno="615"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="616"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>live_memory_bytes()</highlight><highlight class="keyword"><sp/>const<sp/>override</highlight></codeline>
+<codeline lineno="617"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="618"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>inner-&gt;live_memory_bytes();</highlight></codeline>
+<codeline lineno="619"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="620"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>max_live_tiles()</highlight><highlight class="keyword"><sp/>const<sp/>override</highlight></codeline>
+<codeline lineno="621"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="622"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>inner-&gt;max_live_tiles();</highlight></codeline>
+<codeline lineno="623"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="624"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>trim()</highlight><highlight class="keyword"><sp/>override</highlight></codeline>
+<codeline lineno="625"><highlight class="keyword"><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="626"><highlight class="normal"><sp/><sp/><sp/><sp/>inner-&gt;trim();</highlight></codeline>
+<codeline lineno="627"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="628"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="629"><highlight class="normal"></highlight></codeline>
+<codeline lineno="630"><highlight class="normal"><ref refid="test__advection_8cpp_1a39d5c8ffd1dbcae2b4c324d52824f50f" kindref="member">TEST</ref>(TiledHeightmap,<sp/>BoundsStoragePinsAndReleasesFailedCopies)</highlight></codeline>
+<codeline lineno="631"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="632"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>source(glm::ivec2{73,<sp/>49},<sp/>.5f);</highlight></codeline>
+<codeline lineno="633"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">hmap::VirtualArray</ref><sp/>va(source.shape,<sp/>{7,<sp/>5},<sp/>2,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eaeb3679afb692a171a18afd9971d27e3a" kindref="member">hmap::VA_DISK_LRU_STREAM</ref>);</highlight></codeline>
+<codeline lineno="634"><highlight class="normal"><sp/><sp/>va.from_array(source,<sp/>{<ref refid="namespacehmap_1ae383414b46ae8992e621c407f09ce7c5ad610a3b158cd10452fc144bda389aa19" kindref="member">hmap::VA_SEQUENTIAL</ref>,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,<sp/>1});</highlight></codeline>
+<codeline lineno="635"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><sp/>storage<sp/>=<sp/>std::make_unique&lt;TrackingStorage&gt;(std::move(va.storage));</highlight></codeline>
+<codeline lineno="636"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>*tracking<sp/>=<sp/>storage.get();</highlight></codeline>
+<codeline lineno="637"><highlight class="normal"><sp/><sp/>va.storage<sp/>=<sp/>std::move(storage);</highlight></codeline>
+<codeline lineno="638"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>workers<sp/>:<sp/>{1u,<sp/>4u})</highlight></codeline>
+<codeline lineno="639"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="640"><highlight class="normal"><sp/><sp/><sp/><sp/>tracking-&gt;peak<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="641"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1a51484120c4187e644db8c43c52c30d07" kindref="member">hmap::triangulate_tiled</ref>(va,<sp/>[](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>&amp;)<sp/>{},<sp/>{16,<sp/>.0005f,<sp/>workers});</highlight></codeline>
+<codeline lineno="642"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_EQ(tracking-&gt;pins,<sp/>0u);</highlight></codeline>
+<codeline lineno="643"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_GT(tracking-&gt;peak,<sp/>0u);</highlight></codeline>
+<codeline lineno="644"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_LE(tracking-&gt;peak,<sp/>workers);</highlight></codeline>
+<codeline lineno="645"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="646"><highlight class="normal"><sp/><sp/>tracking-&gt;invalid_tile<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="647"><highlight class="normal"><sp/><sp/>EXPECT_THROW(</highlight></codeline>
+<codeline lineno="648"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1a51484120c4187e644db8c43c52c30d07" kindref="member">hmap::triangulate_tiled</ref>(va,<sp/>[](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>&amp;)<sp/>{},<sp/>{16,<sp/>.0005f,<sp/>4}),</highlight></codeline>
+<codeline lineno="649"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>std::runtime_error);</highlight></codeline>
+<codeline lineno="650"><highlight class="normal"><sp/><sp/>EXPECT_EQ(tracking-&gt;pins,<sp/>0u);</highlight></codeline>
+<codeline lineno="651"><highlight class="normal"><sp/><sp/>va.trim_storage();</highlight></codeline>
+<codeline lineno="652"><highlight class="normal"><sp/><sp/>EXPECT_EQ(va.live_tile_count(),<sp/>0u);</highlight></codeline>
+<codeline lineno="653"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="654"><highlight class="normal"></highlight></codeline>
+<codeline lineno="655"><highlight class="normal"><ref refid="test__advection_8cpp_1a39d5c8ffd1dbcae2b4c324d52824f50f" kindref="member">TEST</ref>(TiledHeightmap,<sp/>StreamsHugeDomainWithoutAnImageSizedRegistry)</highlight></codeline>
+<codeline lineno="656"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="657"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Stop<sp/>after<sp/>the<sp/>first<sp/>tile.<sp/>Even<sp/>tile<sp/>metadata<sp/>must<sp/>not<sp/>be<sp/>allocated<sp/>for</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="658"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>the<sp/>full<sp/>domain,<sp/>and<sp/>sample<sp/>IDs<sp/>must<sp/>not<sp/>be<sp/>truncated<sp/>to<sp/>32<sp/>bits.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="659"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>extent<sp/>=<sp/>std::numeric_limits&lt;int&gt;::max();</highlight></codeline>
+<codeline lineno="660"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/><sp/>reads<sp/>=<sp/>0,<sp/>deliveries<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="661"><highlight class="normal"><sp/><sp/>EXPECT_THROW(<ref refid="namespacehmap_1a51484120c4187e644db8c43c52c30d07" kindref="member">hmap::triangulate_tiled</ref>(</highlight></codeline>
+<codeline lineno="662"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{extent,<sp/>extent},</highlight></codeline>
+<codeline lineno="663"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[&amp;](int,<sp/>int)</highlight></codeline>
+<codeline lineno="664"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="665"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>++reads;</highlight></codeline>
+<codeline lineno="666"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>.5f;</highlight></codeline>
+<codeline lineno="667"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>},</highlight></codeline>
+<codeline lineno="668"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[&amp;](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>&amp;tile)</highlight></codeline>
+<codeline lineno="669"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="670"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>++deliveries;</highlight></codeline>
+<codeline lineno="671"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_EQ(tile.tile_index,<sp/>0u);</highlight></codeline>
+<codeline lineno="672"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_EQ(reads,<sp/>129u<sp/>*<sp/>129u);</highlight></codeline>
+<codeline lineno="673"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_GT(tile.vertices.back().id,</highlight></codeline>
+<codeline lineno="674"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::numeric_limits&lt;uint32_t&gt;::max());</highlight></codeline>
+<codeline lineno="675"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight><highlight class="stringliteral">&quot;stop<sp/>after<sp/>first<sp/>tile&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="676"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}),</highlight></codeline>
+<codeline lineno="677"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::runtime_error);</highlight></codeline>
+<codeline lineno="678"><highlight class="normal"><sp/><sp/>EXPECT_EQ(deliveries,<sp/>1u);</highlight></codeline>
+<codeline lineno="679"><highlight class="normal"><sp/><sp/>EXPECT_EQ(reads,<sp/>129u<sp/>*<sp/>129u);</highlight></codeline>
+<codeline lineno="680"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="681"><highlight class="normal"></highlight></codeline>
+<codeline lineno="682"><highlight class="normal"><ref refid="test__advection_8cpp_1a39d5c8ffd1dbcae2b4c324d52824f50f" kindref="member">TEST</ref>(TiledHeightmap,<sp/>RejectsInvalidArrayStorage)</highlight></codeline>
+<codeline lineno="683"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="684"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>array(glm::ivec2{3,<sp/>3});</highlight></codeline>
+<codeline lineno="685"><highlight class="normal"><sp/><sp/>array.<ref refid="classhmap_1_1Array_1af586ddce153ac93df48a6d26609d7264" kindref="member">vector</ref>.clear();</highlight></codeline>
+<codeline lineno="686"><highlight class="normal"><sp/><sp/>EXPECT_THROW(<ref refid="namespacehmap_1a51484120c4187e644db8c43c52c30d07" kindref="member">hmap::triangulate_tiled</ref>(array,<sp/>[](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>&amp;)<sp/>{}),</highlight></codeline>
+<codeline lineno="687"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::invalid_argument);</highlight></codeline>
+<codeline lineno="688"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">hmap::VirtualArray</ref><sp/>empty;</highlight></codeline>
+<codeline lineno="689"><highlight class="normal"><sp/><sp/>EXPECT_THROW(<ref refid="namespacehmap_1a51484120c4187e644db8c43c52c30d07" kindref="member">hmap::triangulate_tiled</ref>(empty,<sp/>[](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>&amp;)<sp/>{}),</highlight></codeline>
+<codeline lineno="690"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::invalid_argument);</highlight></codeline>
+<codeline lineno="691"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="692"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="tests/src/test_tiled_heightmap.cpp"/>
   </compounddef>

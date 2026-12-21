@@ -15,5 +15,13 @@ var test__virtual__array_8cpp =
     [ "TEST", "test__virtual__array_8cpp.html#a85e09af473a5daab3a35c261463a3de2", null ],
     [ "TEST", "test__virtual__array_8cpp.html#a90ec4d0e3bd77b3ec07ff1ba74343a0b", null ],
     [ "TEST", "test__virtual__array_8cpp.html#ab044ee6036cb3a3c5aae6959b122212a", null ],
-    [ "TEST", "test__virtual__array_8cpp.html#a3d556954bfd42ba6fd4e678ceb2c37f4", null ]
+    [ "TEST", "test__virtual__array_8cpp.html#a3d556954bfd42ba6fd4e678ceb2c37f4", null ],
+    [ "TEST", "test__virtual__array_8cpp.html#ab07b3ef3248667e7ac609517d1cc2354", null ],
+    [ "TEST", "test__virtual__array_8cpp.html#a4f11bc051730e6b8d71b4dbac4913649", null ],
+    [ "TEST", "test__virtual__array_8cpp.html#a6d776c09509ca98242fb92901c06f5dc", null ],
+    [ "TEST", "test__virtual__array_8cpp.html#a81a24be88b7b833055255453f4607fa7", null ],
+    [ "TEST", "test__virtual__array_8cpp.html#affec136e94bf45706741582d55c22b3d", null ],
+    [ "TEST", "test__virtual__array_8cpp.html#ab200741f3f062ae26a06e715a6e8f98a", null ],
+    [ "TEST", "test__virtual__array_8cpp.html#ab75260c715a7fe61df9411126a9980b5", null ],
+    [ "TEST", "test__virtual__array_8cpp.html#ab6a67b764b444d9892763d7589ff5faa", null ]
 ];

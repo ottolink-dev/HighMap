@@ -3,7 +3,7 @@ var structhmap_1_1VirtualArray =
     [ "VirtualArray", "structhmap_1_1VirtualArray.html#a449169067a5399d2bc162a2cade15bcc", null ],
     [ "VirtualArray", "structhmap_1_1VirtualArray.html#afcf35c1fc63c43a5024d5d33c4b6889a", null ],
     [ "VirtualArray", "structhmap_1_1VirtualArray.html#aee46789ef67622a8f65fb9fbeacd41b5", null ],
-    [ "clone", "structhmap_1_1VirtualArray.html#ab62c06317c15b733a4274a11eba5c8e7", null ],
+    [ "clone", "structhmap_1_1VirtualArray.html#a1192cbd3bbcc5e196e400b73cba09c12", null ],
     [ "copy_from", "structhmap_1_1VirtualArray.html#a9ce3eecae0639f28b2784e9e1003d1bb", null ],
     [ "get", "structhmap_1_1VirtualArray.html#a9d0e859ae542634ecb9446f5c2fc7bb9", null ],
     [ "get_bilinear", "structhmap_1_1VirtualArray.html#ae4adbabb465da57c4056050375886848", null ],

@@ -159,6 +159,7 @@ var hierarchy =
     [ "hmap::TileKey", "structhmap_1_1TileKey.html", null ],
     [ "hmap::TileKeyHash", "structhmap_1_1TileKeyHash.html", null ],
     [ "hmap::streaming_detail::TileMesh", "structhmap_1_1streaming__detail_1_1TileMesh.html", null ],
+    [ "TilePinGuard", "structTilePinGuard.html", null ],
     [ "hmap::TileStorage", "classhmap_1_1TileStorage.html", [
       [ "hmap::DiskLruTileStorage", "classhmap_1_1DiskLruTileStorage.html", null ],
       [ "hmap::RamTileStorage", "classhmap_1_1RamTileStorage.html", null ]

@@ -14,6 +14,7 @@ var searchData=
   ['_7eopenexrwriter_11',['~OpenEXRWriter',['../classhmap_1_1OpenEXRWriter.html#a31a9f02c3fc838b2fd8a2567401f22e6',1,'hmap::OpenEXRWriter']]],
   ['_7escatterfield_12',['~ScatterField',['../classhmap_1_1ScatterField.html#a8f1783e7c61d4b691146a219371fb337',1,'hmap::ScatterField']]],
   ['_7escopedtimer_13',['~ScopedTimer',['../structhmap_1_1ScopedTimer.html#a2f3f39b91f3e0313debb9de8398b6194',1,'hmap::ScopedTimer']]],
-  ['_7etilestorage_14',['~TileStorage',['../classhmap_1_1TileStorage.html#a125f3395811a46b8b104eda9736b6b23',1,'hmap::TileStorage']]],
-  ['_7eworkspace_15',['~Workspace',['../structhmap_1_1streaming__detail_1_1Workspace.html#afca8db134dc548dbc18d3fb445a803f1',1,'hmap::streaming_detail::Workspace']]]
+  ['_7etilepinguard_14',['~TilePinGuard',['../structTilePinGuard.html#a997cccc874ec93f5ff389b15ca6c7df1',1,'TilePinGuard']]],
+  ['_7etilestorage_15',['~TileStorage',['../classhmap_1_1TileStorage.html#a125f3395811a46b8b104eda9736b6b23',1,'hmap::TileStorage']]],
+  ['_7eworkspace_16',['~Workspace',['../structhmap_1_1streaming__detail_1_1Workspace.html#afca8db134dc548dbc18d3fb445a803f1',1,'hmap::streaming_detail::Workspace']]]
 ];

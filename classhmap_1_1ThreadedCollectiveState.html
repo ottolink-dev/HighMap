@@ -107,9 +107,11 @@ $(function(){initNavTree('classhmap_1_1ThreadedCollectiveState.html','','classhm
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ae8a629922784fbeba19e1175d6682163" id="r_ae8a629922784fbeba19e1175d6682163"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae8a629922784fbeba19e1175d6682163">ThreadedCollectiveState</a> (int num_threads)</td></tr>
+<tr class="memitem:a850ebf3b1201358ec7ac81c3c08f1624" id="r_a850ebf3b1201358ec7ac81c3c08f1624"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a850ebf3b1201358ec7ac81c3c08f1624">abort</a> (std::exception_ptr <a class="el" href="namespacehmap.html#aad00066161ccf5ba4d6f93ab48c10876">exp</a>)</td></tr>
 <tr class="memitem:a81d5993b70bfdcf9e04f0790fbf5f4b5" id="r_a81d5993b70bfdcf9e04f0790fbf5f4b5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81d5993b70bfdcf9e04f0790fbf5f4b5">all_reduce</a> (size_t seq, float val, <a class="el" href="namespacehmap.html#a53ddf39f16d1bda499b7fce512478e9f">ReduceOp</a> op)</td></tr>
 <tr class="memitem:a28137e7813b38a7b32488f93be803bba" id="r_a28137e7813b38a7b32488f93be803bba"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28137e7813b38a7b32488f93be803bba">all_union</a> (size_t seq, const std::vector&lt; float &gt; &amp;vals)</td></tr>
 <tr class="memitem:a6dd9d9caba7a99326bacd2787fd51bd3" id="r_a6dd9d9caba7a99326bacd2787fd51bd3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6dd9d9caba7a99326bacd2787fd51bd3">barrier</a> (size_t seq)</td></tr>
+<tr class="memitem:a03f282cbc7f104541a82bafbe64a471c" id="r_a03f282cbc7f104541a82bafbe64a471c"><td class="memItemLeft" align="right" valign="top">std::exception_ptr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03f282cbc7f104541a82bafbe64a471c">get_exception</a> () const</td></tr>
 <tr class="memitem:a5086b4265d4d8cb75a7482e823b09b4e" id="r_a5086b4265d4d8cb75a7482e823b09b4e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5086b4265d4d8cb75a7482e823b09b4e">get_total_threads</a> () const</td></tr>
 <tr class="memitem:ae7b5fa2d34da6e518599bf38e5b7699b" id="r_ae7b5fa2d34da6e518599bf38e5b7699b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7b5fa2d34da6e518599bf38e5b7699b">register_tile</a> (int tile_idx, <a class="el" href="classhmap_1_1Array.html">Array</a> *tile, const <a class="el" href="structhmap_1_1UvTile.html">UvTile</a> &amp;region)</td></tr>
 <tr class="memitem:ae23fa495a6aab9e7fbbf0cad434dd9b9" id="r_ae23fa495a6aab9e7fbbf0cad434dd9b9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae23fa495a6aab9e7fbbf0cad434dd9b9">get_registered_tile</a> (int tile_idx) const</td></tr>
@@ -144,6 +146,23 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a850ebf3b1201358ec7ac81c3c08f1624" name="a850ebf3b1201358ec7ac81c3c08f1624"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a850ebf3b1201358ec7ac81c3c08f1624">&#9670;&#160;</a></span>abort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void hmap::ThreadedCollectiveState::abort </td>
+          <td>(</td>
+          <td class="paramtype">std::exception_ptr</td>          <td class="paramname"><span class="paramname"><em>exp</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a81d5993b70bfdcf9e04f0790fbf5f4b5" name="a81d5993b70bfdcf9e04f0790fbf5f4b5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a81d5993b70bfdcf9e04f0790fbf5f4b5">&#9670;&#160;</a></span>all_reduce()</h2>
 
@@ -202,6 +221,23 @@ Public Member Functions</h2></td></tr>
           <td>(</td>
           <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>seq</em></span></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a03f282cbc7f104541a82bafbe64a471c" name="a03f282cbc7f104541a82bafbe64a471c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03f282cbc7f104541a82bafbe64a471c">&#9670;&#160;</a></span>get_exception()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::exception_ptr hmap::ThreadedCollectiveState::get_exception </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
 </div><div class="memdoc">

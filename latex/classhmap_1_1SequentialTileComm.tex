@@ -2,7 +2,7 @@
 \hypertarget{classhmap_1_1SequentialTileComm}{}\label{classhmap_1_1SequentialTileComm}\index{hmap::SequentialTileComm@{hmap::SequentialTileComm}}
 
 
-Communicator for single-\/threaded sequential tile traversal. Supports cooperative fiber suspension (Option A2) so iterative collective calls (sync\+\_\+overlap\+\_\+buffers, all\+\_\+reduce, all\+\_\+union, barrier) synchronize across all tiles using a disk-\/backed temporary \doxylink{structhmap_1_1VirtualArray}{Virtual\+Array} (VA\+\_\+\+DISK\+\_\+\+LRU\+\_\+\+STREAM).  
+Communicator for single-\/threaded sequential tile traversal. Supports cooperative execution so iterative collective calls (sync\+\_\+overlap\+\_\+buffers, all\+\_\+reduce, all\+\_\+union, barrier) synchronize across all tiles.  
 
 
 
@@ -39,7 +39,7 @@ class \mbox{\hyperlink{classhmap_1_1SequentialTileComm_1_1TileProxyComm}{Tile\+P
 \item 
 \mbox{\hyperlink{classhmap_1_1SequentialTileComm_ac1534d4b66f2371938a8bd8cf5464a4f}{Sequential\+Tile\+Comm}} (int total\+\_\+tiles, int halo=0)
 \item 
-\mbox{\hyperlink{classhmap_1_1SequentialTileComm_abbc5bf0fe5ed79cba802bd86378385b0}{Sequential\+Tile\+Comm}} (const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&ref\+\_\+va, const std\+::function$<$ void(int)$>$ \&on\+\_\+suspend\+\_\+rank=nullptr, const std\+::function$<$ void(int)$>$ \&on\+\_\+resume\+\_\+rank=nullptr)
+\mbox{\hyperlink{classhmap_1_1SequentialTileComm_a32bf4877d71ed8b5a99b38a29fba8b72}{Sequential\+Tile\+Comm}} (const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&ref\+\_\+va, const std\+::function$<$ void(int)$>$ \&on\+\_\+suspend\+\_\+rank=nullptr, const std\+::function$<$ void(int)$>$ \&on\+\_\+resume\+\_\+rank=nullptr, bool use\+\_\+disk\+\_\+sync=true)
 \item 
 float \mbox{\hyperlink{classhmap_1_1SequentialTileComm_ae52bf50b30f25ba5cd6599b643b1cb14}{all\+\_\+reduce}} (float local\+\_\+val, \mbox{\hyperlink{namespacehmap_a53ddf39f16d1bda499b7fce512478e9f}{Reduce\+Op}} op) override
 \item 
@@ -67,7 +67,7 @@ virtual \mbox{\hyperlink{classhmap_1_1ICommunicator_aa439b2a629e41691622ee478a44
 
 
 \doxysubsection{Detailed Description}
-Communicator for single-\/threaded sequential tile traversal. Supports cooperative fiber suspension (Option A2) so iterative collective calls (sync\+\_\+overlap\+\_\+buffers, all\+\_\+reduce, all\+\_\+union, barrier) synchronize across all tiles using a disk-\/backed temporary \doxylink{structhmap_1_1VirtualArray}{Virtual\+Array} (VA\+\_\+\+DISK\+\_\+\+LRU\+\_\+\+STREAM). 
+Communicator for single-\/threaded sequential tile traversal. Supports cooperative execution so iterative collective calls (sync\+\_\+overlap\+\_\+buffers, all\+\_\+reduce, all\+\_\+union, barrier) synchronize across all tiles. 
 
 \label{doc-constructors}
 \Hypertarget{classhmap_1_1SequentialTileComm_doc-constructors}
@@ -78,11 +78,11 @@ Communicator for single-\/threaded sequential tile traversal. Supports cooperati
 {\footnotesize\ttfamily \label{classhmap_1_1SequentialTileComm_ac1534d4b66f2371938a8bd8cf5464a4f} 
 hmap\+::\+Sequential\+Tile\+Comm\+::\+Sequential\+Tile\+Comm (\begin{DoxyParamCaption}\item[{int}]{total\+\_\+tiles}{, }\item[{int}]{halo}{ = {\ttfamily 0}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
 
-\Hypertarget{classhmap_1_1SequentialTileComm_abbc5bf0fe5ed79cba802bd86378385b0}\index{hmap::SequentialTileComm@{hmap::SequentialTileComm}!SequentialTileComm@{SequentialTileComm}}
+\Hypertarget{classhmap_1_1SequentialTileComm_a32bf4877d71ed8b5a99b38a29fba8b72}\index{hmap::SequentialTileComm@{hmap::SequentialTileComm}!SequentialTileComm@{SequentialTileComm}}
 \index{SequentialTileComm@{SequentialTileComm}!hmap::SequentialTileComm@{hmap::SequentialTileComm}}
 \doxysubsubsection{\texorpdfstring{SequentialTileComm()}{SequentialTileComm()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
-{\footnotesize\ttfamily \label{classhmap_1_1SequentialTileComm_abbc5bf0fe5ed79cba802bd86378385b0} 
-hmap\+::\+Sequential\+Tile\+Comm\+::\+Sequential\+Tile\+Comm (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&}]{ref\+\_\+va}{, }\item[{const std\+::function$<$ void(int)$>$ \&}]{on\+\_\+suspend\+\_\+rank}{ = {\ttfamily nullptr}, }\item[{const std\+::function$<$ void(int)$>$ \&}]{on\+\_\+resume\+\_\+rank}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classhmap_1_1SequentialTileComm_a32bf4877d71ed8b5a99b38a29fba8b72} 
+hmap\+::\+Sequential\+Tile\+Comm\+::\+Sequential\+Tile\+Comm (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \&}]{ref\+\_\+va}{, }\item[{const std\+::function$<$ void(int)$>$ \&}]{on\+\_\+suspend\+\_\+rank}{ = {\ttfamily nullptr}, }\item[{const std\+::function$<$ void(int)$>$ \&}]{on\+\_\+resume\+\_\+rank}{ = {\ttfamily nullptr}, }\item[{bool}]{use\+\_\+disk\+\_\+sync}{ = {\ttfamily true}}\end{DoxyParamCaption})}
 
 
 

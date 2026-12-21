@@ -3,10 +3,163 @@
   <compounddef id="namespacehmap_1_1detail" kind="namespace" language="C++">
     <compoundname>hmap::detail</compoundname>
     <innernamespace refid="namespacehmap_1_1detail_1_1tiled">hmap::detail::tiled</innernamespace>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacehmap_1_1detail_1a5cc6b7160e41ea787ebd5aa7bd4140d2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; float &gt;</type>
+        <definition>std::vector&lt; float &gt; hmap::detail::make_smooth_blend_weights</definition>
+        <argsstring>(int halo)</argsstring>
+        <name>make_smooth_blend_weights</name>
+        <qualifiedname>hmap::detail::make_smooth_blend_weights</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>halo</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/internal/overlap_sync.hpp" line="21" column="20" bodyfile="HighMap/include/highmap/internal/overlap_sync.hpp" bodystart="21" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1_1detail_1a2138b8f919f20f9918b0fcc337eb30b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Op</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void hmap::detail::sync_x_overlap</definition>
+        <argsstring>(Array &amp;tile0, Array &amp;tile1, int halo, int width, bool use_threads, Op op)</argsstring>
+        <name>sync_x_overlap</name>
+        <qualifiedname>hmap::detail::sync_x_overlap</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>tile0</declname>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>tile1</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>halo</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>use_threads</declname>
+        </param>
+        <param>
+          <type>Op</type>
+          <declname>op</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/internal/overlap_sync.hpp" line="37" column="6" bodyfile="HighMap/include/highmap/internal/overlap_sync.hpp" bodystart="37" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1_1detail_1a428aa0f38eb58137aa900f2faf998e0f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Op</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void hmap::detail::sync_y_overlap</definition>
+        <argsstring>(Array &amp;tile0, Array &amp;tile1, int halo, int width, bool use_threads, Op op)</argsstring>
+        <name>sync_y_overlap</name>
+        <qualifiedname>hmap::detail::sync_y_overlap</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>tile0</declname>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>tile1</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>halo</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>use_threads</declname>
+        </param>
+        <param>
+          <type>Op</type>
+          <declname>op</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/internal/overlap_sync.hpp" line="61" column="6" bodyfile="HighMap/include/highmap/internal/overlap_sync.hpp" bodystart="61" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1_1detail_1aad7dbb54ae2fd5fd7ebf253ef906944b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class SyncFn</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void hmap::detail::apply_sync_op</definition>
+        <argsstring>(Array &amp;tile0, Array &amp;tile1, int halo, bool use_threads, SyncOperation op, const std::vector&lt; float &gt; &amp;blend, SyncFn sync_fn)</argsstring>
+        <name>apply_sync_op</name>
+        <qualifiedname>hmap::detail::apply_sync_op</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>tile0</declname>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>tile1</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>halo</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>use_threads</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8" kindref="member">SyncOperation</ref></type>
+          <declname>op</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; float &gt; &amp;</type>
+          <declname>blend</declname>
+        </param>
+        <param>
+          <type>SyncFn</type>
+          <declname>sync_fn</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/internal/overlap_sync.hpp" line="85" column="6" bodyfile="HighMap/include/highmap/internal/overlap_sync.hpp" bodystart="85" bodyend="197"/>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="HighMap/src/geometry/tiled_heightmap/heightmap.cpp" line="7" column="1"/>
+    <location file="HighMap/include/highmap/internal/overlap_sync.hpp" line="18" column="1"/>
   </compounddef>
 </doxygen>

@@ -23,6 +23,5 @@ var searchData=
   ['local_5frock_5fcount_20',['local_rock_count',['../structhmap_1_1rocks__internal_1_1RockSeedingContext.html#a0ff712a6eebf4d9c2ff70c9381d55f31',1,'hmap::rocks_internal::RockSeedingContext']]],
   ['local_5fseed_21',['local_seed',['../structhmap_1_1flora__internal_1_1ForestSeedingContext.html#a54f4493856a0f54e7c6efaa6663f8755',1,'hmap::flora_internal::ForestSeedingContext::local_seed'],['../structhmap_1_1rocks__internal_1_1RockSeedingContext.html#a68f8767a95d52c5ffdf6c8d9993b8f4a',1,'hmap::rocks_internal::RockSeedingContext::local_seed']]],
   ['local_5ftree_5fcount_22',['local_tree_count',['../structhmap_1_1flora__internal_1_1ForestSeedingContext.html#a35b3dce9bd02f688981c9b72b9f65b2b',1,'hmap::flora_internal::ForestSeedingContext']]],
-  ['lrate_23',['lrate',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a9d7d3bf7812591411cbb92a28f30f540',1,'hmap::gpu::McDonaldParams::PhysicalParams']]],
-  ['lru_5fit_24',['lru_it',['../structhmap_1_1LruTileEntry.html#a4b419114b2a041fe2e303cf6dbea4c39',1,'hmap::LruTileEntry']]]
+  ['lrate_23',['lrate',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#a9d7d3bf7812591411cbb92a28f30f540',1,'hmap::gpu::McDonaldParams::PhysicalParams']]]
 ];

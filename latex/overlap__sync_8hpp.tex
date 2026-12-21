@@ -1,0 +1,30 @@
+\doxysection{High\+Map/include/highmap/internal/overlap\+\_\+sync.hpp File Reference}
+\hypertarget{overlap__sync_8hpp}{}\label{overlap__sync_8hpp}\index{HighMap/include/highmap/internal/overlap\_sync.hpp@{HighMap/include/highmap/internal/overlap\_sync.hpp}}
+
+
+Shared overlap-\/buffer synchronization helpers for Virtual\+Array and communicators.  
+
+
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacehmap}{hmap}}
+\item 
+namespace \mbox{\hyperlink{namespacehmap_1_1detail}{hmap\+::detail}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ float $>$ \mbox{\hyperlink{namespacehmap_1_1detail_a5cc6b7160e41ea787ebd5aa7bd4140d2}{hmap\+::detail\+::make\+\_\+smooth\+\_\+blend\+\_\+weights}} (int halo)
+\item 
+{\footnotesize template$<$class Op$>$ }\\void \mbox{\hyperlink{namespacehmap_1_1detail_a2138b8f919f20f9918b0fcc337eb30b0}{hmap\+::detail\+::sync\+\_\+x\+\_\+overlap}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&tile0, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&tile1, int halo, int width, bool use\+\_\+threads, Op op)
+\item 
+{\footnotesize template$<$class Op$>$ }\\void \mbox{\hyperlink{namespacehmap_1_1detail_a428aa0f38eb58137aa900f2faf998e0f}{hmap\+::detail\+::sync\+\_\+y\+\_\+overlap}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&tile0, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&tile1, int halo, int width, bool use\+\_\+threads, Op op)
+\item 
+{\footnotesize template$<$class Sync\+Fn$>$ }\\void \mbox{\hyperlink{namespacehmap_1_1detail_aad7dbb54ae2fd5fd7ebf253ef906944b}{hmap\+::detail\+::apply\+\_\+sync\+\_\+op}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&tile0, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&tile1, int halo, bool use\+\_\+threads, \mbox{\hyperlink{namespacehmap_a2ebe9b34048adbbb55abe1182603a1f8}{Sync\+Operation}} op, const std\+::vector$<$ float $>$ \&blend, Sync\+Fn sync\+\_\+fn)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Shared overlap-\/buffer synchronization helpers for Virtual\+Array and communicators. 
+

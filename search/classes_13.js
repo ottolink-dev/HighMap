@@ -12,9 +12,10 @@ var searchData=
   ['tilekey_9',['TileKey',['../structhmap_1_1TileKey.html',1,'hmap']]],
   ['tilekeyhash_10',['TileKeyHash',['../structhmap_1_1TileKeyHash.html',1,'hmap']]],
   ['tilemesh_11',['TileMesh',['../structhmap_1_1streaming__detail_1_1TileMesh.html',1,'hmap::streaming_detail']]],
-  ['tileproxycomm_12',['TileProxyComm',['../classhmap_1_1SequentialTileComm_1_1TileProxyComm.html',1,'hmap::SequentialTileComm']]],
-  ['tilestorage_13',['TileStorage',['../classhmap_1_1TileStorage.html',1,'hmap']]],
-  ['timer_14',['Timer',['../classhmap_1_1Timer.html',1,'hmap']]],
-  ['triangle_15',['Triangle',['../structhmap_1_1TerrainTriMesh_1_1Triangle.html',1,'hmap::TerrainTriMesh']]],
-  ['triangulator_16',['Triangulator',['../classhmap_1_1detail_1_1tiled_1_1Triangulator.html',1,'hmap::detail::tiled::Triangulator'],['../classhmap_1_1streaming__detail_1_1Triangulator.html',1,'hmap::streaming_detail::Triangulator']]]
+  ['tilepinguard_12',['TilePinGuard',['../structTilePinGuard.html',1,'']]],
+  ['tileproxycomm_13',['TileProxyComm',['../classhmap_1_1SequentialTileComm_1_1TileProxyComm.html',1,'hmap::SequentialTileComm']]],
+  ['tilestorage_14',['TileStorage',['../classhmap_1_1TileStorage.html',1,'hmap']]],
+  ['timer_15',['Timer',['../classhmap_1_1Timer.html',1,'hmap']]],
+  ['triangle_16',['Triangle',['../structhmap_1_1TerrainTriMesh_1_1Triangle.html',1,'hmap::TerrainTriMesh']]],
+  ['triangulator_17',['Triangulator',['../classhmap_1_1detail_1_1tiled_1_1Triangulator.html',1,'hmap::detail::tiled::Triangulator'],['../classhmap_1_1streaming__detail_1_1Triangulator.html',1,'hmap::streaming_detail::Triangulator']]]
 ];

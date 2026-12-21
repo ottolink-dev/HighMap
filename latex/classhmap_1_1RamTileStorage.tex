@@ -21,13 +21,13 @@ Collaboration diagram for hmap\+::Ram\+Tile\+Storage\+:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=208pt]{classhmap_1_1RamTileStorage__coll__graph}
+\includegraphics[width=232pt]{classhmap_1_1RamTileStorage__coll__graph}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{classhmap_1_1RamTileStorage_ac594bc2bd3ed2d09b81d160809f6b883}{Ram\+Tile\+Storage}} ()=default
+\mbox{\hyperlink{classhmap_1_1RamTileStorage_aaebf64aa39ac7587461df4e0f718e2b1}{Ram\+Tile\+Storage}} (size\+\_\+t grid\+\_\+size=0)
 \item 
 \mbox{\hyperlink{classhmap_1_1RamTileStorage_a09abe1468b23090c615183be3d66e3ef}{Ram\+Tile\+Storage}} (const Ram\+Tile\+Storage \&other)
 \item 
@@ -37,6 +37,8 @@ std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classhmap_1_1TileStorage}{Tile\+Stora
 \begin{DoxyCompactList}\small\item\em Returns a storage of the same kind and mode holding no tile, for the callers that overwrite every tile right after the copy. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \& \mbox{\hyperlink{classhmap_1_1RamTileStorage_a1df53fb5026fa1c262076d19f0fca1b3}{get\+\_\+tile}} (const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region) override
 \item 
+const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \& \mbox{\hyperlink{classhmap_1_1RamTileStorage_a4d181af914a99e7eed567ab995646213}{get\+\_\+tile\+\_\+readonly}} (const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region) override
+\item 
 std\+::string \mbox{\hyperlink{classhmap_1_1RamTileStorage_a741b156e46b8763496e2a3c5110b9a67}{info\+\_\+string}} () const override
 \item 
 size\+\_\+t \mbox{\hyperlink{classhmap_1_1RamTileStorage_a42f58176acc8eae0e470cac786597e0f}{live\+\_\+tile\+\_\+count}} () const override
@@ -44,6 +46,8 @@ size\+\_\+t \mbox{\hyperlink{classhmap_1_1RamTileStorage_a42f58176acc8eae0e470ca
 size\+\_\+t \mbox{\hyperlink{classhmap_1_1RamTileStorage_a137fa40285634eacf07d0e4f93d6e419}{live\+\_\+memory\+\_\+bytes}} () const override
 \item 
 size\+\_\+t \mbox{\hyperlink{classhmap_1_1RamTileStorage_a0e9c5b72223b7a7118cca997454472ed}{max\+\_\+live\+\_\+tiles}} () const override
+\item 
+void \mbox{\hyperlink{classhmap_1_1RamTileStorage_a35296584bef7210ce804b7995affd68d}{put\+\_\+tile}} (const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&\&tile) override
 \item 
 void \mbox{\hyperlink{classhmap_1_1RamTileStorage_a39bd03bbeaa13f8fe66aba90aef76529}{release\+\_\+tile}} (const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region) override
 \end{DoxyCompactItemize}
@@ -58,18 +62,18 @@ virtual void \mbox{\hyperlink{classhmap_1_1TileStorage_ae2f24b96ed41f716ebc4eec9
 \doxysubsection*{Public Attributes inherited from \mbox{\hyperlink{classhmap_1_1TileStorage}{hmap\+::\+Tile\+Storage}}}
 \begin{DoxyCompactItemize}
 \item 
-bool \mbox{\hyperlink{classhmap_1_1TileStorage_a9fb153257694560caabf2f3db7d2a7c2}{overlaps\+\_\+synced}} = false
+std\+::atomic$<$ bool $>$ \mbox{\hyperlink{classhmap_1_1TileStorage_ac6e193f12f83d0c9a0c2b841e975b4c7}{overlaps\+\_\+synced}} \{false\}
 \end{DoxyCompactItemize}
 
 
 \label{doc-constructors}
 \Hypertarget{classhmap_1_1RamTileStorage_doc-constructors}
 \doxysubsection{Constructor \& Destructor Documentation}
-\Hypertarget{classhmap_1_1RamTileStorage_ac594bc2bd3ed2d09b81d160809f6b883}\index{hmap::RamTileStorage@{hmap::RamTileStorage}!RamTileStorage@{RamTileStorage}}
+\Hypertarget{classhmap_1_1RamTileStorage_aaebf64aa39ac7587461df4e0f718e2b1}\index{hmap::RamTileStorage@{hmap::RamTileStorage}!RamTileStorage@{RamTileStorage}}
 \index{RamTileStorage@{RamTileStorage}!hmap::RamTileStorage@{hmap::RamTileStorage}}
 \doxysubsubsection{\texorpdfstring{RamTileStorage()}{RamTileStorage()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
-{\footnotesize\ttfamily \label{classhmap_1_1RamTileStorage_ac594bc2bd3ed2d09b81d160809f6b883} 
-hmap\+::\+Ram\+Tile\+Storage\+::\+Ram\+Tile\+Storage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+{\footnotesize\ttfamily \label{classhmap_1_1RamTileStorage_aaebf64aa39ac7587461df4e0f718e2b1} 
+hmap\+::\+Ram\+Tile\+Storage\+::\+Ram\+Tile\+Storage (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{grid\+\_\+size}{ = {\ttfamily 0}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
 
 \Hypertarget{classhmap_1_1RamTileStorage_a09abe1468b23090c615183be3d66e3ef}\index{hmap::RamTileStorage@{hmap::RamTileStorage}!RamTileStorage@{RamTileStorage}}
 \index{RamTileStorage@{RamTileStorage}!hmap::RamTileStorage@{hmap::RamTileStorage}}
@@ -116,6 +120,16 @@ Implements \mbox{\hyperlink{classhmap_1_1TileStorage_a2215c4a52943580fb92728c5d4
 
 Implements \mbox{\hyperlink{classhmap_1_1TileStorage_ac8ba17f25dbf5fd119b0068a8591ad0b}{hmap\+::\+Tile\+Storage}}.
 
+\Hypertarget{classhmap_1_1RamTileStorage_a4d181af914a99e7eed567ab995646213}\index{hmap::RamTileStorage@{hmap::RamTileStorage}!get\_tile\_readonly@{get\_tile\_readonly}}
+\index{get\_tile\_readonly@{get\_tile\_readonly}!hmap::RamTileStorage@{hmap::RamTileStorage}}
+\doxysubsubsection{\texorpdfstring{get\_tile\_readonly()}{get\_tile\_readonly()}}
+{\footnotesize\ttfamily \label{classhmap_1_1RamTileStorage_a4d181af914a99e7eed567ab995646213} 
+const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \& hmap\+::\+Ram\+Tile\+Storage\+::get\+\_\+tile\+\_\+readonly (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classhmap_1_1TileStorage_a02156b0a1060c371ddcf3025f7bdddd3}{hmap\+::\+Tile\+Storage}}.
+
 \Hypertarget{classhmap_1_1RamTileStorage_a741b156e46b8763496e2a3c5110b9a67}\index{hmap::RamTileStorage@{hmap::RamTileStorage}!info\_string@{info\_string}}
 \index{info\_string@{info\_string}!hmap::RamTileStorage@{hmap::RamTileStorage}}
 \doxysubsubsection{\texorpdfstring{info\_string()}{info\_string()}}
@@ -155,6 +169,16 @@ size\+\_\+t hmap\+::\+Ram\+Tile\+Storage\+::max\+\_\+live\+\_\+tiles (\begin{Dox
 
 
 Implements \mbox{\hyperlink{classhmap_1_1TileStorage_a913e34794112d5e973dc182d831db13e}{hmap\+::\+Tile\+Storage}}.
+
+\Hypertarget{classhmap_1_1RamTileStorage_a35296584bef7210ce804b7995affd68d}\index{hmap::RamTileStorage@{hmap::RamTileStorage}!put\_tile@{put\_tile}}
+\index{put\_tile@{put\_tile}!hmap::RamTileStorage@{hmap::RamTileStorage}}
+\doxysubsubsection{\texorpdfstring{put\_tile()}{put\_tile()}}
+{\footnotesize\ttfamily \label{classhmap_1_1RamTileStorage_a35296584bef7210ce804b7995affd68d} 
+void hmap\+::\+Ram\+Tile\+Storage\+::put\+\_\+tile (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{, }\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&\&}]{tile}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classhmap_1_1TileStorage_a748a0bab2f9688d8fcf09ea0f4ace087}{hmap\+::\+Tile\+Storage}}.
 
 \Hypertarget{classhmap_1_1RamTileStorage_a39bd03bbeaa13f8fe66aba90aef76529}\index{hmap::RamTileStorage@{hmap::RamTileStorage}!release\_tile@{release\_tile}}
 \index{release\_tile@{release\_tile}!hmap::RamTileStorage@{hmap::RamTileStorage}}

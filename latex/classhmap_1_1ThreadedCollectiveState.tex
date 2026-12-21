@@ -14,11 +14,15 @@ Shared synchronization state for multi-\/threaded tile communication.
 \item 
 \mbox{\hyperlink{classhmap_1_1ThreadedCollectiveState_ae8a629922784fbeba19e1175d6682163}{Threaded\+Collective\+State}} (int num\+\_\+threads)
 \item 
+void \mbox{\hyperlink{classhmap_1_1ThreadedCollectiveState_a850ebf3b1201358ec7ac81c3c08f1624}{abort}} (std\+::exception\+\_\+ptr \mbox{\hyperlink{namespacehmap_aad00066161ccf5ba4d6f93ab48c10876}{exp}})
+\item 
 float \mbox{\hyperlink{classhmap_1_1ThreadedCollectiveState_a81d5993b70bfdcf9e04f0790fbf5f4b5}{all\+\_\+reduce}} (size\+\_\+t seq, float val, \mbox{\hyperlink{namespacehmap_a53ddf39f16d1bda499b7fce512478e9f}{Reduce\+Op}} op)
 \item 
 std\+::vector$<$ float $>$ \mbox{\hyperlink{classhmap_1_1ThreadedCollectiveState_a28137e7813b38a7b32488f93be803bba}{all\+\_\+union}} (size\+\_\+t seq, const std\+::vector$<$ float $>$ \&vals)
 \item 
 void \mbox{\hyperlink{classhmap_1_1ThreadedCollectiveState_a6dd9d9caba7a99326bacd2787fd51bd3}{barrier}} (size\+\_\+t seq)
+\item 
+std\+::exception\+\_\+ptr \mbox{\hyperlink{classhmap_1_1ThreadedCollectiveState_a03f282cbc7f104541a82bafbe64a471c}{get\+\_\+exception}} () const
 \item 
 int \mbox{\hyperlink{classhmap_1_1ThreadedCollectiveState_a5086b4265d4d8cb75a7482e823b09b4e}{get\+\_\+total\+\_\+threads}} () const
 \item 
@@ -47,6 +51,12 @@ hmap\+::\+Threaded\+Collective\+State\+::\+Threaded\+Collective\+State (\begin{D
 \label{doc-func-members}
 \Hypertarget{classhmap_1_1ThreadedCollectiveState_doc-func-members}
 \doxysubsection{Member Function Documentation}
+\Hypertarget{classhmap_1_1ThreadedCollectiveState_a850ebf3b1201358ec7ac81c3c08f1624}\index{hmap::ThreadedCollectiveState@{hmap::ThreadedCollectiveState}!abort@{abort}}
+\index{abort@{abort}!hmap::ThreadedCollectiveState@{hmap::ThreadedCollectiveState}}
+\doxysubsubsection{\texorpdfstring{abort()}{abort()}}
+{\footnotesize\ttfamily \label{classhmap_1_1ThreadedCollectiveState_a850ebf3b1201358ec7ac81c3c08f1624} 
+void hmap\+::\+Threaded\+Collective\+State\+::abort (\begin{DoxyParamCaption}\item[{std\+::exception\+\_\+ptr}]{exp}{}\end{DoxyParamCaption})}
+
 \Hypertarget{classhmap_1_1ThreadedCollectiveState_a81d5993b70bfdcf9e04f0790fbf5f4b5}\index{hmap::ThreadedCollectiveState@{hmap::ThreadedCollectiveState}!all\_reduce@{all\_reduce}}
 \index{all\_reduce@{all\_reduce}!hmap::ThreadedCollectiveState@{hmap::ThreadedCollectiveState}}
 \doxysubsubsection{\texorpdfstring{all\_reduce()}{all\_reduce()}}
@@ -64,6 +74,12 @@ std\+::vector$<$ float $>$ hmap\+::\+Threaded\+Collective\+State\+::all\+\_\+uni
 \doxysubsubsection{\texorpdfstring{barrier()}{barrier()}}
 {\footnotesize\ttfamily \label{classhmap_1_1ThreadedCollectiveState_a6dd9d9caba7a99326bacd2787fd51bd3} 
 void hmap\+::\+Threaded\+Collective\+State\+::barrier (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{seq}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classhmap_1_1ThreadedCollectiveState_a03f282cbc7f104541a82bafbe64a471c}\index{hmap::ThreadedCollectiveState@{hmap::ThreadedCollectiveState}!get\_exception@{get\_exception}}
+\index{get\_exception@{get\_exception}!hmap::ThreadedCollectiveState@{hmap::ThreadedCollectiveState}}
+\doxysubsubsection{\texorpdfstring{get\_exception()}{get\_exception()}}
+{\footnotesize\ttfamily \label{classhmap_1_1ThreadedCollectiveState_a03f282cbc7f104541a82bafbe64a471c} 
+std\+::exception\+\_\+ptr hmap\+::\+Threaded\+Collective\+State\+::get\+\_\+exception (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
 
 \Hypertarget{classhmap_1_1ThreadedCollectiveState_a5086b4265d4d8cb75a7482e823b09b4e}\index{hmap::ThreadedCollectiveState@{hmap::ThreadedCollectiveState}!get\_total\_threads@{get\_total\_threads}}
 \index{get\_total\_threads@{get\_total\_threads}!hmap::ThreadedCollectiveState@{hmap::ThreadedCollectiveState}}

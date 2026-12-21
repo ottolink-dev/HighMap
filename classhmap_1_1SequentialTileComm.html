@@ -99,7 +99,7 @@ $(function(){initNavTree('classhmap_1_1SequentialTileComm.html','','classhmap_1_
 </div><!--header-->
 <div class="contents">
 
-<p>Communicator for single-threaded sequential tile traversal. Supports cooperative fiber suspension (Option A2) so iterative collective calls (sync_overlap_buffers, all_reduce, all_union, barrier) synchronize across all tiles using a disk-backed temporary <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> (VA_DISK_LRU_STREAM).  
+<p>Communicator for single-threaded sequential tile traversal. Supports cooperative execution so iterative collective calls (sync_overlap_buffers, all_reduce, all_union, barrier) synchronize across all tiles.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="communicator_8hpp_source.html">communicator.hpp</a>&gt;</code></p>
@@ -108,7 +108,7 @@ Inheritance diagram for hmap::SequentialTileComm:</div>
 <div class="dyncontent">
 <div class="center"><img src="classhmap_1_1SequentialTileComm__inherit__graph.png" border="0" usemap="#ahmap_1_1SequentialTileComm_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="ahmap_1_1SequentialTileComm_inherit__map" id="ahmap_1_1SequentialTileComm_inherit__map">
-<area shape="rect" title="Communicator for single&#45;threaded sequential tile traversal. Supports cooperative fiber suspension (Op..." alt="" coords="5,81,208,109"/>
+<area shape="rect" title="Communicator for single&#45;threaded sequential tile traversal. Supports cooperative execution so iterati..." alt="" coords="5,81,208,109"/>
 <area shape="rect" href="classhmap_1_1ICommunicator.html" title="Abstract communicator interface providing MPI&#45;style collective directives for single&#45;source SPMD Arra..." alt="" coords="23,5,190,33"/>
 <area shape="poly" title=" " alt="" coords="108,47,109,82,104,79,105,51"/>
 </map>
@@ -118,7 +118,7 @@ Collaboration diagram for hmap::SequentialTileComm:</div>
 <div class="dyncontent">
 <div class="center"><img src="classhmap_1_1SequentialTileComm__coll__graph.png" border="0" usemap="#ahmap_1_1SequentialTileComm_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="ahmap_1_1SequentialTileComm_coll__map" id="ahmap_1_1SequentialTileComm_coll__map">
-<area shape="rect" title="Communicator for single&#45;threaded sequential tile traversal. Supports cooperative fiber suspension (Op..." alt="" coords="5,81,208,109"/>
+<area shape="rect" title="Communicator for single&#45;threaded sequential tile traversal. Supports cooperative execution so iterati..." alt="" coords="5,81,208,109"/>
 <area shape="rect" href="classhmap_1_1ICommunicator.html" title="Abstract communicator interface providing MPI&#45;style collective directives for single&#45;source SPMD Arra..." alt="" coords="23,5,190,33"/>
 <area shape="poly" title=" " alt="" coords="108,47,109,82,104,79,105,51"/>
 </map>
@@ -131,7 +131,7 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ac1534d4b66f2371938a8bd8cf5464a4f" id="r_ac1534d4b66f2371938a8bd8cf5464a4f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1534d4b66f2371938a8bd8cf5464a4f">SequentialTileComm</a> (int total_tiles, int halo=0)</td></tr>
-<tr class="memitem:abbc5bf0fe5ed79cba802bd86378385b0" id="r_abbc5bf0fe5ed79cba802bd86378385b0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abbc5bf0fe5ed79cba802bd86378385b0">SequentialTileComm</a> (const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;ref_va, const std::function&lt; void(int)&gt; &amp;on_suspend_rank=nullptr, const std::function&lt; void(int)&gt; &amp;on_resume_rank=nullptr)</td></tr>
+<tr class="memitem:a32bf4877d71ed8b5a99b38a29fba8b72" id="r_a32bf4877d71ed8b5a99b38a29fba8b72"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32bf4877d71ed8b5a99b38a29fba8b72">SequentialTileComm</a> (const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;ref_va, const std::function&lt; void(int)&gt; &amp;on_suspend_rank=nullptr, const std::function&lt; void(int)&gt; &amp;on_resume_rank=nullptr, bool use_disk_sync=true)</td></tr>
 <tr class="memitem:ae52bf50b30f25ba5cd6599b643b1cb14" id="r_ae52bf50b30f25ba5cd6599b643b1cb14"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae52bf50b30f25ba5cd6599b643b1cb14">all_reduce</a> (float local_val, <a class="el" href="namespacehmap.html#a53ddf39f16d1bda499b7fce512478e9f">ReduceOp</a> op) override</td></tr>
 <tr class="memitem:a20793b4b9cf5992decb59cae3030689d" id="r_a20793b4b9cf5992decb59cae3030689d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20793b4b9cf5992decb59cae3030689d">all_union</a> (const std::vector&lt; float &gt; &amp;local_vals) override</td></tr>
 <tr class="memitem:ac0df293a05fd49f271f38d774c87c9dd" id="r_ac0df293a05fd49f271f38d774c87c9dd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0df293a05fd49f271f38d774c87c9dd">barrier</a> () override</td></tr>
@@ -145,7 +145,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aa439b2a629e41691622ee478a44043b7 inherit pub_methods_classhmap_1_1ICommunicator" id="r_aa439b2a629e41691622ee478a44043b7"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhmap_1_1ICommunicator.html#aa439b2a629e41691622ee478a44043b7">~ICommunicator</a> ()=default</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Communicator for single-threaded sequential tile traversal. Supports cooperative fiber suspension (Option A2) so iterative collective calls (sync_overlap_buffers, all_reduce, all_union, barrier) synchronize across all tiles using a disk-backed temporary <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> (VA_DISK_LRU_STREAM). </p>
+<div class="textblock"><p>Communicator for single-threaded sequential tile traversal. Supports cooperative execution so iterative collective calls (sync_overlap_buffers, all_reduce, all_union, barrier) synchronize across all tiles. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac1534d4b66f2371938a8bd8cf5464a4f" name="ac1534d4b66f2371938a8bd8cf5464a4f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac1534d4b66f2371938a8bd8cf5464a4f">&#9670;&#160;</a></span>SequentialTileComm() <span class="overload">[1/2]</span></h2>
@@ -176,8 +176,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="abbc5bf0fe5ed79cba802bd86378385b0" name="abbc5bf0fe5ed79cba802bd86378385b0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abbc5bf0fe5ed79cba802bd86378385b0">&#9670;&#160;</a></span>SequentialTileComm() <span class="overload">[2/2]</span></h2>
+<a id="a32bf4877d71ed8b5a99b38a29fba8b72" name="a32bf4877d71ed8b5a99b38a29fba8b72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32bf4877d71ed8b5a99b38a29fba8b72">&#9670;&#160;</a></span>SequentialTileComm() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -195,7 +195,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::function&lt; void(int)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>on_resume_rank</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+          <td class="paramtype">const std::function&lt; void(int)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>on_resume_rank</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>use_disk_sync</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

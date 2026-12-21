@@ -4,6 +4,8 @@
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{structTileAccess}{Tile\+Access}}
+\item 
+struct \mbox{\hyperlink{structTilePinGuard}{Tile\+Pin\+Guard}}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
@@ -17,6 +19,8 @@ struct \mbox{\hyperlink{structTileAccess}{Tile\+Access}}
 {\footnotesize template$<$typename Func$>$ }\\void \mbox{\hyperlink{virtual__array_8inl_a21df0c4a341d977fd39ad5291c252a5f}{for\+\_\+each\+\_\+tile}} (const std\+::vector$<$ const Virtual\+Array \texorpdfstring{$\ast$}{*} $>$ \&inputs, const std\+::vector$<$ Virtual\+Array \texorpdfstring{$\ast$}{*} $>$ \&outputs, Func \&\&func, const Compute\+Mode \&cm)
 \item 
 {\footnotesize template$<$typename Region\+Dispatcher$>$ }\\void \mbox{\hyperlink{virtual__array_8inl_a248e8e1edddfcc281ea3ce1b2c69b944}{sequential\+\_\+tile\+\_\+loop}} (const Virtual\+Array \&ref\+\_\+va, Region\+Dispatcher \&\&dispatcher)
+\item 
+{\footnotesize template$<$typename Region\+Dispatcher$>$ }\\void \mbox{\hyperlink{virtual__array_8inl_acada7b659a32680b47357c7ddc89b0ce}{distributed\+\_\+tile\+\_\+loop\+\_\+no\+\_\+comm}} (const Virtual\+Array \&ref\+\_\+va, Region\+Dispatcher \&\&dispatcher)
 \item 
 {\footnotesize template$<$typename Region\+Dispatcher$>$ }\\void \mbox{\hyperlink{virtual__array_8inl_a620cff4f60418c82303ffad907748de5}{distributed\+\_\+tile\+\_\+loop}} (const Virtual\+Array \&ref\+\_\+va, Region\+Dispatcher \&\&dispatcher, int=0)
 \item 
@@ -63,6 +67,13 @@ void for\+\_\+each\+\_\+tile (\begin{DoxyParamCaption}\item[{const std\+::vector
 {\footnotesize\ttfamily \label{virtual__array_8inl_a248e8e1edddfcc281ea3ce1b2c69b944} 
 template$<$typename Region\+Dispatcher$>$ \\
 void sequential\+\_\+tile\+\_\+loop (\begin{DoxyParamCaption}\item[{const Virtual\+Array \&}]{ref\+\_\+va}{, }\item[{Region\+Dispatcher \&\&}]{dispatcher}{}\end{DoxyParamCaption})}
+
+\Hypertarget{virtual__array_8inl_acada7b659a32680b47357c7ddc89b0ce}\index{virtual\_array.inl@{virtual\_array.inl}!distributed\_tile\_loop\_no\_comm@{distributed\_tile\_loop\_no\_comm}}
+\index{distributed\_tile\_loop\_no\_comm@{distributed\_tile\_loop\_no\_comm}!virtual\_array.inl@{virtual\_array.inl}}
+\doxysubsubsection{\texorpdfstring{distributed\_tile\_loop\_no\_comm()}{distributed\_tile\_loop\_no\_comm()}}
+{\footnotesize\ttfamily \label{virtual__array_8inl_acada7b659a32680b47357c7ddc89b0ce} 
+template$<$typename Region\+Dispatcher$>$ \\
+void distributed\+\_\+tile\+\_\+loop\+\_\+no\+\_\+comm (\begin{DoxyParamCaption}\item[{const Virtual\+Array \&}]{ref\+\_\+va}{, }\item[{Region\+Dispatcher \&\&}]{dispatcher}{}\end{DoxyParamCaption})}
 
 \Hypertarget{virtual__array_8inl_a620cff4f60418c82303ffad907748de5}\index{virtual\_array.inl@{virtual\_array.inl}!distributed\_tile\_loop@{distributed\_tile\_loop}}
 \index{distributed\_tile\_loop@{distributed\_tile\_loop}!virtual\_array.inl@{virtual\_array.inl}}

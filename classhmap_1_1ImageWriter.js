@@ -8,6 +8,7 @@ var classhmap_1_1ImageWriter =
     [ "write_chunk", "classhmap_1_1ImageWriter.html#af52835d3a85ae22dbac7721cec209ea7", null ],
     [ "write_tile", "classhmap_1_1ImageWriter.html#af7a0b33573a909598e053c7988247b94", null ],
     [ "write_tile", "classhmap_1_1ImageWriter.html#a30539db777865173beee0895a682541f", null ],
+    [ "write_tile", "classhmap_1_1ImageWriter.html#a2ca93a194eedad4f17ee7a464b18189e", null ],
     [ "config", "classhmap_1_1ImageWriter.html#a878923af3c99d236d90dfc1e7eeffdf0", null ],
     [ "filepath", "classhmap_1_1ImageWriter.html#a9149ee485668dd3fae101b062e1554e6", null ]
 ];
