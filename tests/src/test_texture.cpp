@@ -29,6 +29,112 @@ TEST(TextureConstruct, UniformRgbColor)
     }
 }
 
+TEST(RockColorize, CoverDepthAndProcesses)
+{
+  const glm::ivec2 shape = {8, 8};
+  const float      height_ref = 0.01f;
+  const glm::vec3  rock_col = {0.52f, 0.50f, 0.47f};
+  const glm::vec3  ground_col = {0.38f, 0.34f, 0.28f};
+
+  // flat terrain: bare on left half, full rock height on right half
+  Array z(shape, 0.f);
+  Array rock_elevation(shape, 0.f);
+
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 4; i < shape.x; ++i)
+      rock_elevation(i, j) = height_ref;
+
+  Texture cover_tex = rock_colorize(z,
+                                    rock_elevation,
+                                    height_ref,
+                                    0.7f,
+                                    RKC_COVER,
+                                    nullptr,
+                                    rock_col,
+                                    ground_col);
+
+  EXPECT_EQ(cover_tex.shape, shape);
+  EXPECT_EQ(cover_tex.num_channels(), 4);
+  EXPECT_FLOAT_EQ(cover_tex(1, 4, 3), 1.f);
+  EXPECT_NEAR(cover_tex(1, 4, 0), ground_col.r, 1e-4f);
+  EXPECT_NEAR(cover_tex(6, 4, 0), rock_col.r, 1e-4f);
+
+  // explicit coverage mask overrides rock_elevation / height_ref
+  Array mask(shape, 0.f);
+  mask(2, 4) = 1.f;
+
+  Texture masked_tex = rock_colorize(z,
+                                     rock_elevation,
+                                     mask,
+                                     height_ref,
+                                     0.7f,
+                                     RKC_COVER,
+                                     nullptr,
+                                     rock_col,
+                                     ground_col);
+
+  EXPECT_NEAR(masked_tex(2, 4, 0), rock_col.r, 1e-4f);
+  EXPECT_NEAR(masked_tex(6, 4, 0), ground_col.r, 1e-4f);
+
+  // depth mode uses ramp colors over rock_elevation
+  Texture depth_tex = rock_colorize(z,
+                                    rock_elevation,
+                                    height_ref,
+                                    0.7f,
+                                    RKC_DEPTH);
+
+  EXPECT_EQ(depth_tex.num_channels(), 4);
+  EXPECT_GT(depth_tex(6, 4, 0), depth_tex(1, 4, 0));
+
+  // processes mode highlights piling above height_ref and optional density
+  rock_elevation(6, 4) = 3.f * height_ref;
+  Array density(shape, 0.f);
+  density(1, 4) = 1.f;
+
+  Texture proc_tex = rock_colorize(z,
+                                   rock_elevation,
+                                   height_ref,
+                                   0.7f,
+                                   RKC_PROCESSES,
+                                   &density);
+
+  EXPECT_EQ(proc_tex.num_channels(), 4);
+  // density tints bare ground toward blue
+  EXPECT_GT(proc_tex(1, 4, 2), proc_tex(1, 4, 0));
+  // piling tints tall/overlapping rocks toward orange
+  EXPECT_GT(proc_tex(6, 4, 0), proc_tex(6, 4, 2));
+
+  // mismatched or empty shapes return empty texture
+  EXPECT_TRUE(rock_colorize(z, Array({4, 4}, 0.f), height_ref).is_empty());
+  EXPECT_TRUE(rock_colorize(z, rock_elevation, Array({4, 4}, 0.f), height_ref)
+                  .is_empty());
+  EXPECT_TRUE(rock_colorize(Array(), rock_elevation, height_ref).is_empty());
+
+  // transparent ground keeps pure rock RGB and sets alpha from coverage
+  Array partial_mask(shape, 0.f);
+  partial_mask(2, 4) = 0.5f;
+  partial_mask(6, 4) = 1.f;
+
+  Texture trans_tex = rock_colorize(z,
+                                    rock_elevation,
+                                    partial_mask,
+                                    height_ref,
+                                    0.7f,
+                                    RKC_COVER,
+                                    nullptr,
+                                    rock_col,
+                                    ground_col,
+                                    UvTile::dummy(),
+                                    true);
+
+  EXPECT_EQ(trans_tex.num_channels(), 4);
+  EXPECT_FLOAT_EQ(trans_tex(1, 4, 3), 0.f);
+  EXPECT_FLOAT_EQ(trans_tex(2, 4, 3), 0.5f);
+  EXPECT_NEAR(trans_tex(2, 4, 0), rock_col.r, 1e-4f);
+  EXPECT_FLOAT_EQ(trans_tex(6, 4, 3), 1.f);
+  EXPECT_NEAR(trans_tex(6, 4, 0), rock_col.r, 1e-4f);
+}
+
 TEST(SandColorize, CoverDepthAndProcesses)
 {
   const glm::ivec2 shape = {8, 8};
@@ -87,6 +193,81 @@ TEST(SandColorize, CoverDepthAndProcesses)
   // mismatched shapes return empty texture
   EXPECT_TRUE(sand_colorize(z, Array({4, 4}, 0.f), depth_ref).is_empty());
   EXPECT_TRUE(sand_colorize(Array(), sand_depth, depth_ref).is_empty());
+
+  // transparent ground keeps pure sand RGB and sets alpha from coverage
+  Array partial_mask(shape, 0.f);
+  partial_mask(2, 4) = 0.4f;
+  partial_mask(6, 4) = 1.f;
+
+  Texture trans_tex = sand_colorize(z,
+                                    sand_depth,
+                                    partial_mask,
+                                    depth_ref,
+                                    0.65f,
+                                    SDC_COVER,
+                                    nullptr,
+                                    nullptr,
+                                    sand_col,
+                                    ground_col,
+                                    UvTile::dummy(),
+                                    true);
+
+  EXPECT_EQ(trans_tex.num_channels(), 4);
+  EXPECT_FLOAT_EQ(trans_tex(1, 4, 3), 0.f);
+  EXPECT_FLOAT_EQ(trans_tex(2, 4, 3), 0.4f);
+  EXPECT_NEAR(trans_tex(2, 4, 0), sand_col.r, 1e-4f);
+  EXPECT_FLOAT_EQ(trans_tex(6, 4, 3), 1.f);
+  EXPECT_NEAR(trans_tex(6, 4, 0), sand_col.r, 1e-4f);
+}
+
+TEST(SnowColorize, TransparentGround)
+{
+  const glm::ivec2 shape = {8, 8};
+  const float      depth_ref = 0.01f;
+  const glm::vec3  snow_col = {0.95f, 0.96f, 0.98f};
+  const glm::vec3  ground_col = {0.36f, 0.33f, 0.30f};
+
+  Array z(shape, 0.f);
+  Array snow_depth(shape, 0.f);
+  Array coverage(shape, 0.f);
+
+  coverage(2, 4) = 0.5f;
+  coverage(6, 4) = 1.f;
+  snow_depth(6, 4) = depth_ref;
+
+  Texture opaque_tex = snow_colorize(z,
+                                     snow_depth,
+                                     coverage,
+                                     depth_ref,
+                                     1.5f,
+                                     SPC_COVER,
+                                     nullptr,
+                                     nullptr,
+                                     nullptr,
+                                     snow_col,
+                                     ground_col);
+  EXPECT_FLOAT_EQ(opaque_tex(1, 4, 3), 1.f);
+
+  Texture trans_tex = snow_colorize(z,
+                                    snow_depth,
+                                    coverage,
+                                    depth_ref,
+                                    1.5f,
+                                    SPC_COVER,
+                                    nullptr,
+                                    nullptr,
+                                    nullptr,
+                                    snow_col,
+                                    ground_col,
+                                    UvTile::dummy(),
+                                    true);
+
+  EXPECT_EQ(trans_tex.num_channels(), 4);
+  EXPECT_FLOAT_EQ(trans_tex(1, 4, 3), 0.f);
+  EXPECT_FLOAT_EQ(trans_tex(2, 4, 3), 0.5f);
+  EXPECT_NEAR(trans_tex(2, 4, 0), snow_col.r, 1e-4f);
+  EXPECT_FLOAT_EQ(trans_tex(6, 4, 3), 1.f);
+  EXPECT_NEAR(trans_tex(6, 4, 0), snow_col.r, 1e-4f);
 }
 
 TEST(TextureIO, PngRoundTripOrientationAndData)

@@ -284,6 +284,54 @@ void FlowGraph::receivers(float p, uint32_t seed)
   }
 }
 
+void FlowGraph::receivers_steepest()
+{
+  constexpr float INV_DIST8[8] =
+      {1.f, 0.70710678f, 1.f, 0.70710678f, 1.f, 0.70710678f, 1.f, 0.70710678f};
+
+  const auto &zf_v = zf.vector;
+
+#pragma omp parallel for if (ny >= 64)
+  for (int y = 0; y < ny; ++y)
+  {
+    for (int x = 0; x < nx; ++x)
+    {
+      const int i = y * nx + x;
+      rcv[i] = i;
+
+      if (flag[i] & F_OUTLET) continue;
+
+      const float zi = zf_v[i];
+      const int   ri = rank[i];
+      int         best_j = i;
+      float       best_slope = -1.f;
+
+      for (int k = 0; k < 8; ++k)
+      {
+        const int xx = x + DX8[k];
+        const int yy = y + DY8[k];
+
+        if (xx < 0 || yy < 0 || xx >= nx || yy >= ny) continue;
+
+        const int j = yy * nx + xx;
+
+        if (rank[j] < ri && zf_v[j] < zi)
+        {
+          const float slope = (zi - zf_v[j]) * INV_DIST8[k];
+
+          if (slope > best_slope)
+          {
+            best_slope = slope;
+            best_j = j;
+          }
+        }
+      }
+
+      rcv[i] = best_j;
+    }
+  }
+}
+
 void FlowGraph::accumulate(const Array &z_arr,
                            const Array *p_rain,
                            float        talus_cell)

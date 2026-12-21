@@ -30,6 +30,16 @@ namespace hmap
 {
 
 /**
+ * @brief What hmap::rock_colorize shows.
+ */
+enum RockColoring : int
+{
+  RKC_COVER,     ///< Rocks over the bare ground.
+  RKC_DEPTH,     ///< Rock height/thickness as a color ramp over the bare ground.
+  RKC_PROCESSES, ///< Steepness/talus zones, overlap piling and optional density.
+};
+
+/**
  * @brief What hmap::sand_colorize shows.
  */
 enum SandColoring : int
@@ -634,6 +644,74 @@ Texture mix_normal_map(const std::vector<const Array *> &nmap_base,
                        NormalMapBlendingMethod           blending_method);
 
 /**
+ * @brief Color view of a projected RockField heightmap, meant for inspection.
+ *
+ * @param  z              Total terrain elevation (terrain + rock elevation).
+ * @param  rock_elevation Rock height/thickness returned by
+ *                        RockField::to_heightmap.
+ * @param  coverage       Rock cover mask in [0, 1] (e.g. `p_rock_map` from
+ *                        RockField::to_heightmap).
+ * @param  height_ref     Reference rock height, used to scale color ramps.
+ * @param  repose_slope   Repose slope of talus/rocks, rise over run (~tan(35°)
+ *                        = 0.7).
+ * @param  coloring       What to show.
+ * @param  p_density      Optional rock placement/emission density mask in
+ *                        [0, 1] (for RKC_PROCESSES).
+ * @param  rock_color     Color of the rocks.
+ * @param  ground_color       Color of the bare ground.
+ * @param  region             Normalized UV-domain tile descriptor.
+ * @param  transparent_ground If true, bare ground is transparent (alpha set
+ *                            from @p coverage) and RGB contains only the rock
+ *                            color without ground blending.
+ * @return                    RGBA texture.
+ */
+Texture rock_colorize(const Array  &z,
+                      const Array  &rock_elevation,
+                      const Array  &coverage,
+                      float         height_ref,
+                      float         repose_slope = 0.7f,
+                      RockColoring  coloring = RKC_COVER,
+                      const Array  *p_density = nullptr,
+                      glm::vec3     rock_color = {0.52f, 0.50f, 0.47f},
+                      glm::vec3     ground_color = {0.38f, 0.34f, 0.28f},
+                      const UvTile &region = UvTile::dummy(),
+                      bool          transparent_ground = false);
+
+/**
+ * @brief Color view of a projected RockField heightmap (derives ground cover
+ * from rock elevation).
+ *
+ * @param  z                  Total terrain elevation (terrain + rock
+ *                            elevation).
+ * @param  rock_elevation     Rock height/thickness returned by
+ *                            RockField::to_heightmap.
+ * @param  height_ref         Reference rock height, used to scale cover and
+ *                            color ramps.
+ * @param  repose_slope       Repose slope of talus/rocks, rise over run
+ *                            (~tan(35°) = 0.7).
+ * @param  coloring           What to show.
+ * @param  p_density          Optional rock placement/emission density mask in
+ *                            [0, 1] (for RKC_PROCESSES).
+ * @param  rock_color         Color of the rocks.
+ * @param  ground_color       Color of the bare ground.
+ * @param  region             Normalized UV-domain tile descriptor.
+ * @param  transparent_ground If true, bare ground is transparent (alpha set
+ *                            from derived coverage) and RGB contains only the
+ *                            rock color without ground blending.
+ * @return                    RGBA texture.
+ */
+Texture rock_colorize(const Array  &z,
+                      const Array  &rock_elevation,
+                      float         height_ref,
+                      float         repose_slope = 0.7f,
+                      RockColoring  coloring = RKC_COVER,
+                      const Array  *p_density = nullptr,
+                      glm::vec3     rock_color = {0.52f, 0.50f, 0.47f},
+                      glm::vec3     ground_color = {0.38f, 0.34f, 0.28f},
+                      const UvTile &region = UvTile::dummy(),
+                      bool          transparent_ground = false);
+
+/**
  * @brief Color view of a sand layer or aeolian simulation, meant for
  * inspection.
  *
@@ -650,9 +728,12 @@ Texture mix_normal_map(const std::vector<const Array *> &nmap_base,
  * @param  p_vegetation Optional vegetation density mask in [0, 1] (for
  *                      SDC_PROCESSES).
  * @param  sand_color   Color of the sand.
- * @param  ground_color Color of the bare bedrock.
- * @param  region       Normalized UV-domain tile descriptor.
- * @return              Opaque RGBA texture.
+ * @param  ground_color       Color of the bare bedrock.
+ * @param  region             Normalized UV-domain tile descriptor.
+ * @param  transparent_ground If true, bare bedrock is transparent (alpha set
+ *                            from @p coverage) and RGB contains only the sand
+ *                            color without ground blending.
+ * @return                    RGBA texture.
  */
 Texture sand_colorize(const Array  &z,
                       const Array  &sand_depth,
@@ -664,27 +745,32 @@ Texture sand_colorize(const Array  &z,
                       const Array  *p_vegetation = nullptr,
                       glm::vec3     sand_color = {0.86f, 0.74f, 0.52f},
                       glm::vec3     ground_color = {0.38f, 0.31f, 0.25f},
-                      const UvTile &region = UvTile::dummy());
+                      const UvTile &region = UvTile::dummy(),
+                      bool          transparent_ground = false);
 
 /**
  * @brief Color view of an aeolian simulation (derives ground cover from sand
  * thickness).
  *
- * @param  z            Total terrain elevation (bedrock + sand).
- * @param  sand_depth   Sand thickness (e.g. `p_sediment_map` from
- *                      hmap::aeolian_erosion).
- * @param  depth_ref    Reference sand thickness, used to scale cover and color
- *                      ramps.
- * @param  repose_slope Repose slope of dry sand, rise over run (~tan(33°) =
- *                      0.65).
- * @param  coloring     What to show.
- * @param  p_abrasion   Optional bedrock abrasion depth (for SDC_PROCESSES).
- * @param  p_vegetation Optional vegetation density mask in [0, 1] (for
- *                      SDC_PROCESSES).
- * @param  sand_color   Color of the sand.
- * @param  ground_color Color of the bare bedrock.
- * @param  region       Normalized UV-domain tile descriptor.
- * @return              Opaque RGBA texture.
+ * @param  z                  Total terrain elevation (bedrock + sand).
+ * @param  sand_depth         Sand thickness (e.g. `p_sediment_map` from
+ *                            hmap::aeolian_erosion).
+ * @param  depth_ref          Reference sand thickness, used to scale cover and
+ *                            color ramps.
+ * @param  repose_slope       Repose slope of dry sand, rise over run
+ *                            (~tan(33°) = 0.65).
+ * @param  coloring           What to show.
+ * @param  p_abrasion         Optional bedrock abrasion depth (for
+ *                            SDC_PROCESSES).
+ * @param  p_vegetation       Optional vegetation density mask in [0, 1] (for
+ *                            SDC_PROCESSES).
+ * @param  sand_color         Color of the sand.
+ * @param  ground_color       Color of the bare bedrock.
+ * @param  region             Normalized UV-domain tile descriptor.
+ * @param  transparent_ground If true, bare bedrock is transparent (alpha set
+ *                            from derived coverage) and RGB contains only the
+ *                            sand color without ground blending.
+ * @return                    RGBA texture.
  */
 Texture sand_colorize(const Array  &z,
                       const Array  &sand_depth,
@@ -695,7 +781,8 @@ Texture sand_colorize(const Array  &z,
                       const Array  *p_vegetation = nullptr,
                       glm::vec3     sand_color = {0.86f, 0.74f, 0.52f},
                       glm::vec3     ground_color = {0.38f, 0.31f, 0.25f},
-                      const UvTile &region = UvTile::dummy());
+                      const UvTile &region = UvTile::dummy(),
+                      bool          transparent_ground = false);
 
 /**
  * @brief Adjust color by shading parameter t clamped to [0, 1].
@@ -822,9 +909,12 @@ Texture terrain_texture(
  * @param  p_avalanche  Optional avalanche layer (for SPC_PROCESSES).
  * @param  p_melt       Optional melt layer (for SPC_PROCESSES).
  * @param  snow_color   Color of the snow.
- * @param  ground_color Color of the bare ground.
- * @param  region       Normalized UV-domain tile descriptor.
- * @return              Opaque RGBA texture.
+ * @param  ground_color       Color of the bare ground.
+ * @param  region             Normalized UV-domain tile descriptor.
+ * @param  transparent_ground If true, bare ground is transparent (alpha set
+ *                            from @p coverage) and RGB contains only the snow
+ *                            color without ground blending.
+ * @return                    RGBA texture.
  */
 Texture snow_colorize(const Array     &z,
                       const Array     &snow_depth,
@@ -837,21 +927,26 @@ Texture snow_colorize(const Array     &z,
                       const Array     *p_melt = nullptr,
                       glm::vec3        snow_color = {0.95f, 0.96f, 0.98f},
                       glm::vec3        ground_color = {0.36f, 0.33f, 0.30f},
-                      const UvTile    &region = UvTile::dummy());
+                      const UvTile    &region = UvTile::dummy(),
+                      bool             transparent_ground = false);
 
 /**
  * @brief Color view of a snow simulation (derives ground cover from snow
  * depth).
  *
- * @param  z            Terrain elevation the snow was computed on.
- * @param  snow_depth   Snow depth returned by hmap::gpu::snow_simulation.
- * @param  depth_ref    Snowfall depth, used to scale cover and color ramps.
- * @param  repose_slope Repose slope, rise over run.
- * @param  coloring     What to show (SPC_COVER or SPC_DEPTH).
- * @param  snow_color   Color of the snow.
- * @param  ground_color Color of the bare ground.
- * @param  region       Normalized UV-domain tile descriptor.
- * @return              Opaque RGBA texture.
+ * @param  z                  Terrain elevation the snow was computed on.
+ * @param  snow_depth         Snow depth returned by hmap::gpu::snow_simulation.
+ * @param  depth_ref          Snowfall depth, used to scale cover and color
+ *                            ramps.
+ * @param  repose_slope       Repose slope, rise over run.
+ * @param  coloring           What to show (SPC_COVER or SPC_DEPTH).
+ * @param  snow_color         Color of the snow.
+ * @param  ground_color       Color of the bare ground.
+ * @param  region             Normalized UV-domain tile descriptor.
+ * @param  transparent_ground If true, bare ground is transparent (alpha set
+ *                            from derived coverage) and RGB contains only the
+ *                            snow color without ground blending.
+ * @return                    RGBA texture.
  */
 Texture snow_colorize(const Array     &z,
                       const Array     &snow_depth,
@@ -860,7 +955,8 @@ Texture snow_colorize(const Array     &z,
                       SnowpackColoring coloring = SPC_COVER,
                       glm::vec3        snow_color = {0.95f, 0.96f, 0.98f},
                       glm::vec3        ground_color = {0.36f, 0.33f, 0.30f},
-                      const UvTile    &region = UvTile::dummy());
+                      const UvTile    &region = UvTile::dummy(),
+                      bool             transparent_ground = false);
 
 } // namespace hmap
 

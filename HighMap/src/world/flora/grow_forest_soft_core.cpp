@@ -96,10 +96,9 @@ Forest grow_forest_soft_core(const Forest               &forest,
 
     for (size_t i = 0; i < limit; ++i)
     {
-      accepted.push_back(
-          flora_internal::clamp_tree_radius(forest[indices[i]],
-                                            lookup,
-                                            sampler));
+      accepted.push_back(flora_internal::clamp_tree_radius(forest[indices[i]],
+                                                           lookup,
+                                                           sampler));
     }
 
     return Forest(std::move(accepted));

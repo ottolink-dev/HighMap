@@ -5,7 +5,6 @@
 #include <cmath>
 #include <cstddef>
 #include <exception>
-#include <numbers>
 #include <utility>
 #include <vector>
 
@@ -18,6 +17,8 @@
 #include "highmap/world/flora/tree.hpp"
 
 #include "flora_internal.hpp"
+
+#include <numbers>
 
 namespace hmap
 {

@@ -6,20 +6,35 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
-#include <utility>
+#include <cstring>
+#include <stdexcept>
 #include <vector>
+
+#include <glm/vec2.hpp>
 
 #include "highmap/array.hpp"
 #include "highmap/geometry/cloud.hpp"
 #include "highmap/geometry/graph.hpp"
 #include "highmap/geometry/point.hpp"
 #include "highmap/internal/validation.hpp"
-#include "highmap/vectors.hpp"
-
-#include <unordered_map>
+#include "highmap/logger.hpp"
+#include "highmap/world/roads.hpp"
 
 namespace hmap
 {
+
+namespace
+{
+
+// bit-level finiteness check that remains valid under -ffast-math
+bool is_finite_float(float val) noexcept
+{
+  std::uint32_t bits;
+  std::memcpy(&bits, &val, sizeof(float));
+  return (bits & 0x7F800000u) != 0x7F800000u;
+}
+
+} // namespace
 
 Graph generate_network_alpha_model(const std::vector<float> &xc,
                                    const std::vector<float> &yc,
@@ -32,66 +47,138 @@ Graph generate_network_alpha_model(const std::vector<float> &xc,
                                    float                     dz_weight,
                                    const Array              *p_weight)
 {
+  // --- Input validation
+
   if (!validate_non_empty(z)) return Graph();
-  if (xc.size() < 2 || xc.size() != yc.size() || xc.size() != size.size())
+  if (!validate_min_size(xc, 2, "xc")) return Graph();
+
+  if (xc.size() != yc.size() || xc.size() != size.size())
+  {
+    hmap::log::warn("Mismatched city vector sizes: xc={}, yc={}, size={}",
+                    xc.size(),
+                    yc.size(),
+                    size.size());
     return Graph();
+  }
+
   if (p_weight && !validate_same_shape(z, *p_weight)) return Graph();
 
-  size_t nc = xc.size();
+  if (n_dummy_nodes < 0)
+  {
+    hmap::log::warn("n_dummy_nodes must be non-negative (got {})",
+                    n_dummy_nodes);
+    return Graph();
+  }
 
-  // --- Tesselation: randomly add "dummy" nodes and use Delaunay triangulation
-  // to create a mesh
+  if (!is_finite_float(alpha) || alpha < 0.f || !is_finite_float(dz_weight) ||
+      dz_weight < 0.f)
+  {
+    hmap::log::warn(
+        "alpha ({}) and dz_weight ({}) must be finite and non-negative",
+        alpha,
+        dz_weight);
+    return Graph();
+  }
 
-  Graph graph = Graph();
+  if (!is_finite_float(bbox.min.x) || !is_finite_float(bbox.max.x) ||
+      !is_finite_float(bbox.min.y) || !is_finite_float(bbox.max.y) ||
+      bbox.max.x <= bbox.min.x || bbox.max.y <= bbox.min.y)
+  {
+    hmap::log::warn("Invalid bounding box: [{}, {}] x [{}, {}]",
+                    bbox.min.x,
+                    bbox.max.x,
+                    bbox.min.y,
+                    bbox.max.y);
+    return Graph();
+  }
+
+  const size_t nc = xc.size();
+
+  for (size_t k = 0; k < nc; ++k)
+  {
+    if (!is_finite_float(xc[k]) || !is_finite_float(yc[k]) ||
+        !is_finite_float(size[k]))
+    {
+      hmap::log::warn("Non-finite city data at index {}", k);
+      return Graph();
+    }
+  }
+
+  // --- Tessellation: add dummy nodes and build Delaunay mesh
+
+  Cloud cloud;
+
+  if (n_dummy_nodes > 0)
   {
     const glm::vec2 jitter_amount = {0.5f, 0.5f};
     const glm::vec2 stagger_ratio = {0.f, 0.f};
 
-    Cloud cloud = random_cloud_jittered(n_dummy_nodes,
-                                        jitter_amount,
-                                        stagger_ratio,
-                                        seed,
-                                        bbox);
+    Cloud dummy_cloud = random_cloud_jittered(
+        static_cast<size_t>(n_dummy_nodes),
+        jitter_amount,
+        stagger_ratio,
+        seed,
+        bbox);
 
-    for (size_t k = 0; k < nc; k++)
+    // discard dummy nodes that coincide with a city so Delaunay keeps all
+    // cities connected
+    constexpr float dup_eps_sq = 1e-12f;
+
+    cloud.reserve(dummy_cloud.size() + nc);
+
+    for (const auto &p : dummy_cloud)
     {
-      Point p = Point(xc[k], yc[k], size[k]);
-      cloud.push_back(p);
-    }
+      bool overlaps_city = false;
 
-    // Delaunay triangulation
-    graph = cloud.to_graph_delaunay();
-    graph.set_values_from_array(z, bbox);
+      for (size_t k = 0; k < nc; ++k)
+      {
+        float dx = p.x - xc[k];
+        float dy = p.y - yc[k];
+
+        if (dx * dx + dy * dy <= dup_eps_sq)
+        {
+          overlaps_city = true;
+          break;
+        }
+      }
+
+      if (!overlaps_city) cloud.push_back(p);
+    }
+  }
+  else
+  {
+    cloud.reserve(nc);
   }
 
-  // --- Road weights
+  for (size_t k = 0; k < nc; ++k)
+    cloud.emplace_back(xc[k], yc[k], 0.f);
 
-  std::unordered_map<std::uint64_t, float> is_road;
-  is_road.reserve(graph.num_edges());
+  Graph graph;
 
-  // define number of trips between each cities
-  size_t             n_trips = nc * (nc - 1) / 2;
-  std::vector<float> ntrips;
-  std::vector<int>   trips_istart;
-  std::vector<int>   trips_iend;
-  ntrips.reserve(n_trips);
-  trips_istart.reserve(n_trips);
-  trips_iend.reserve(n_trips);
-
-  for (size_t i = 0; i < nc; i++)
-    for (size_t j = i + 1; j < nc; j++)
+  if (cloud.size() == 2)
+  {
+    graph = Graph(cloud);
+    graph.add_edge(0, 1);
+  }
+  else
+  {
+    try
     {
-      float dist = (xc[i] - xc[j]) * (xc[i] - xc[j]) +
-                   (yc[i] - yc[j]) * (yc[i] - yc[j]);
-
-      ntrips.push_back(size[i] * size[j] / (1.f + dist));
-      trips_istart.push_back(static_cast<int>(i));
-      trips_iend.push_back(static_cast<int>(j));
+      graph = cloud.to_graph_delaunay();
     }
+    catch (const std::runtime_error &e)
+    {
+      hmap::log::warn("Delaunay triangulation failed: {}", e.what());
+      return Graph();
+    }
+  }
 
-  // compute weights based on the Euclidean distance between points and
-  // elevation difference
-  std::vector<float> local_weight(graph.size());
+  graph.set_values_from_array(z, bbox);
+
+  // --- Edge weights
+
+  std::vector<float> local_weight;
+
   if (p_weight != nullptr)
     local_weight = interpolate_values_from_array(graph, *p_weight, bbox);
 
@@ -99,75 +186,98 @@ Graph generate_network_alpha_model(const std::vector<float> &xc,
   {
     Edge  e = graph.get_edge(k);
     float dz = graph[e.u].v - graph[e.v].v;
-    float w = e.weight + std::abs(dz) * dz_weight + local_weight[e.u] +
-              local_weight[e.v];
-    graph.set_edge_weight(k, w);
+    float w = e.weight + std::abs(dz) * dz_weight;
+
+    if (!local_weight.empty()) w += local_weight[e.u] + local_weight[e.v];
+
+    graph.set_edge_weight(k, std::max(w, 0.f));
+  }
+
+  // --- Demand-ordered routing with alpha discount
+
+  struct CityTrip
+  {
+    int   i;
+    int   j;
+    float demand;
+  };
+
+  const size_t          n_trips = nc * (nc - 1) / 2;
+  std::vector<CityTrip> trips;
+  trips.reserve(n_trips);
+
+  for (size_t i = 0; i < nc; ++i)
+  {
+    for (size_t j = i + 1; j < nc; ++j)
+    {
+      float dx = xc[i] - xc[j];
+      float dy = yc[i] - yc[j];
+      float dist_sq = dx * dx + dy * dy;
+
+      trips.push_back({static_cast<int>(i),
+                       static_cast<int>(j),
+                       size[i] * size[j] / (1.f + dist_sq)});
+    }
   }
 
   // start with the most important connections
-  std::vector<size_t> ksort = argsort(ntrips);
+  std::stable_sort(trips.begin(),
+                   trips.end(),
+                   [](const CityTrip &a, const CityTrip &b)
+                   { return a.demand > b.demand; });
 
-  for (size_t k = ntrips.size(); k-- > 0;)
+  const size_t     city_offset = graph.size() - nc;
+  std::vector<int> edge_usage(graph.num_edges(), 0);
+
+  for (const auto &trip : trips)
   {
-    int i0 = static_cast<int>(graph.size() - nc) + trips_istart[ksort[k]];
-    int j0 = static_cast<int>(graph.size() - nc) + trips_iend[ksort[k]];
+    int i0 = static_cast<int>(city_offset) + trip.i;
+    int j0 = static_cast<int>(city_offset) + trip.j;
 
     // shortest path between the two cities (i0 and j0)
     std::vector<int> path = graph.dijkstra(i0, j0);
 
-    if (path.empty()) continue;
+    if (path.size() < 2) continue;
 
-    // update road status and discount edge weight on first activation
-    for (size_t i = 0; i < path.size() - 1; i++)
+    // update road usage and discount edge weight on first activation
+    for (size_t i = 0; i < path.size() - 1; ++i)
     {
-      int           i1 = std::min(path[i], path[i + 1]);
-      int           i2 = std::max(path[i], path[i + 1]);
-      std::uint64_t key = (static_cast<std::uint64_t>(i1) << 32) |
-                          static_cast<std::uint32_t>(i2);
-      float &road_count = is_road[key];
-      road_count += 1.f;
+      int u = path[i];
+      int v = path[i + 1];
 
-      if (road_count == 1.f)
+      for (const auto &nbr : graph.neighbors(u))
       {
-        for (const auto &nbr : graph.neighbors(i1))
+        if (nbr.target == v)
         {
-          if (nbr.target == i2)
-          {
-            graph.set_edge_weight(nbr.edge_index, nbr.weight * alpha);
-            break;
-          }
+          const size_t edge_idx = static_cast<size_t>(nbr.edge_index);
+          edge_usage[edge_idx] += 1;
+
+          if (edge_usage[edge_idx] == 1)
+            graph.set_edge_weight(edge_idx, nbr.weight * alpha);
+
+          break;
         }
       }
     }
   }
 
-  // --- Remove orphan edges and rebuild road network graph
+  // --- Extract active road network and remove orphan points
 
   Graph network = Graph(graph.get_x(), graph.get_y());
 
-  for (size_t i = 0; i < graph.size(); i++)
+  const auto &edges = graph.get_edges();
+
+  for (size_t k = 0; k < edges.size(); ++k)
   {
-    for (const auto &nbr : graph.neighbors(static_cast<int>(i)))
-    {
-      int j = nbr.target;
-      if (j > static_cast<int>(i))
-      {
-        std::uint64_t key = (static_cast<std::uint64_t>(i) << 32) |
-                            static_cast<std::uint32_t>(j);
-        auto it = is_road.find(key);
-        if (it != is_road.end() && it->second > 0.f)
-          network.add_edge(static_cast<int>(i), j, it->second);
-      }
-    }
+    if (edge_usage[k] > 0)
+      network.add_edge(edges[k].u,
+                       edges[k].v,
+                       static_cast<float>(edge_usage[k]));
   }
 
-  // store city size in node value (equals to 0 if the node is not a
-  // city)
-  for (size_t i = 0; i < network.size(); i++)
-    if (i < network.size() - nc)
-      network[i].v = 0.f;
-    else
-      network[i].v = size[i - network.size() + nc];
+  // store city size in node value (0 for non-city nodes)
+  for (size_t k = 0; k < nc; ++k)
+    network[city_offset + k].v = size[k];
 
   // final clean-up
   network = network.remove_orphan_points();

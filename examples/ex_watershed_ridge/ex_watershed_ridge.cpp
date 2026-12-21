@@ -9,7 +9,7 @@ int main(void)
   int        seed = 0;
 
   hmap::Array z0 = hmap::noise_fbm(hmap::NoiseType::PERLIN, shape, kw, seed++);
-  z0 = hmap::bulkify(z0, hmap::PrimitiveType::PRIM_CONE_SMOOTH, 2.f);
+  z0 = hmap::bulkify(z0, hmap::PrimitiveType::PRIM_CONE_SMOOTH, 0.f);
   hmap::remap(z0);
 
   float       noise_amp = 0.03f;
