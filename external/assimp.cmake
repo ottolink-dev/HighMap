@@ -27,7 +27,7 @@ set(_patch "${CMAKE_CURRENT_LIST_DIR}/patches/assimp-6.0.5-export-memory.patch")
 # parent repository and silently treating all Assimp paths as out of scope.
 get_filename_component(_assimp_parent "${highmap_assimp_SOURCE_DIR}" DIRECTORY)
 set(_git_apply "${CMAKE_COMMAND}" -E env
-    "GIT_CEILING_DIRECTORIES=${_assimp_parent}" "${GIT_EXECUTABLE}" apply)
+    "GIT_CEILING_DIRECTORIES=${_assimp_parent}" "${GIT_EXECUTABLE}" apply --ignore-whitespace)
 
 execute_process(COMMAND ${_git_apply} --reverse --check "${_patch}"
   WORKING_DIRECTORY "${highmap_assimp_SOURCE_DIR}" RESULT_VARIABLE _already
