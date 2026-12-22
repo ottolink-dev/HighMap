@@ -94,6 +94,21 @@ Array basin_uplift(const Array  &z,
 namespace hmap::gpu
 {
 
+/// GPU version of hmap::basin_uplift (always the exact flood).
+Array basin_uplift(const Array  &z,
+                   const Array  *p_mask,
+                   float         amplitude,
+                   std::uint32_t seed,
+                   int           prefilter_ir,
+                   int           scarp_ir,
+                   float         tilt_amplitude,
+                   float         min_area_fraction,
+                   bool          invert_terrain,
+                   const Array  *p_noise_x = nullptr,
+                   const Array  *p_noise_y = nullptr,
+                   Array        *p_uplift_map = nullptr,
+                   Array        *p_basin_id_map = nullptr);
+
 /**
  * @brief Simulate a mudslide (landslide-driven material redistribution) on a
  * height field.
