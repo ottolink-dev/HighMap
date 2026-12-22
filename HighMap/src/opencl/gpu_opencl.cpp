@@ -140,6 +140,15 @@ bool init_opencl()
 #include "kernels/erosion/hydraulic_mcdonald.cl"
   );
   add(
+#include "kernels/erosion/coastal.cl"
+  );
+  add(
+#include "kernels/flow/flow_routing.cl"
+  );
+  add(
+#include "kernels/flow/flow_walk.cl"
+  );
+  add(
 #include "kernels/erosion/hydraulic_musgrave.cl"
   );
   add(
