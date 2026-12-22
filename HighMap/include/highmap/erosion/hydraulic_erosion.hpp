@@ -642,6 +642,8 @@ void hydraulic_vpipes(Array &z,
 namespace hmap::va
 {
 
+/// With use_gpu, the solver runs on the GPU, or on the CPU if the GPU fails (a
+/// large map can exceed the memory of the device).
 VirtualArray hydraulic_mise(const ComputeMode  &cm,
                             const VirtualArray &z,
                             int                 cutoff_resolution = 1024,
@@ -654,7 +656,8 @@ VirtualArray hydraulic_mise(const ComputeMode  &cm,
                             VirtualArray       *p_sediment = nullptr,
                             VirtualArray       *p_flow = nullptr,
                             VirtualArray       *p_erosion_map = nullptr,
-                            VirtualArray       *p_deposition_map = nullptr);
+                            VirtualArray       *p_deposition_map = nullptr,
+                            bool                use_gpu = false);
 
 } // namespace hmap::va
 
