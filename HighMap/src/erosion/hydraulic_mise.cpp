@@ -10,6 +10,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <exception>
 #include <iterator>
 #include <utility>
 #include <vector>
@@ -23,6 +24,7 @@
 #include "highmap/internal/validation.hpp"
 #include "highmap/interpolate/interpolate2d.hpp"
 #include "highmap/interpolate/interpolate_array.hpp"
+#include "highmap/logger.hpp"
 #include "highmap/math/array.hpp"
 #include "highmap/math/convolve.hpp"
 #include "highmap/multiscale/pyramid.hpp"
@@ -733,10 +735,61 @@ VirtualArray hydraulic_mise(const ComputeMode  &cm,
                             VirtualArray       *p_sediment,
                             VirtualArray       *p_flow,
                             VirtualArray       *p_erosion_map,
-                            VirtualArray       *p_deposition_map)
+                            VirtualArray       *p_deposition_map,
+                            bool                use_gpu)
 {
   VirtualArray out;
   if (z.empty()) return out;
+
+  auto solve = [use_gpu](Array            &array,
+                         const Array      *p_mask_a,
+                         const MiseParams &p,
+                         const Array      *p_bedrock_a,
+                         const Array      *p_erodibility_a,
+                         const Array      *p_moisture_a,
+                         const Array      *p_outlet_a,
+                         Array            *p_sed_a,
+                         Array            *p_flow_a,
+                         Array            *p_ero_a,
+                         Array            *p_dep_a)
+  {
+    if (use_gpu)
+    {
+      try
+      {
+        // the array is modified at the end only: intact after a failure
+        gpu::hydraulic_mise(array,
+                            p_mask_a,
+                            p,
+                            p_bedrock_a,
+                            p_erodibility_a,
+                            p_moisture_a,
+                            p_outlet_a,
+                            p_sed_a,
+                            p_flow_a,
+                            p_ero_a,
+                            p_dep_a);
+        return;
+      }
+      catch (const std::exception &e)
+      {
+        log::warn("hydraulic_mise: GPU computation failed ({}), using the CPU",
+                  e.what());
+      }
+    }
+
+    hmap::hydraulic_mise(array,
+                         p_mask_a,
+                         p,
+                         p_bedrock_a,
+                         p_erodibility_a,
+                         p_moisture_a,
+                         p_outlet_a,
+                         p_sed_a,
+                         p_flow_a,
+                         p_ero_a,
+                         p_dep_a);
+  };
 
   glm::ivec2 total_shape = z.shape;
 
@@ -754,17 +807,17 @@ VirtualArray hydraulic_mise(const ComputeMode  &cm,
 
     Array sed, flow, ero, dep;
 
-    hydraulic_mise(z_full,
-                   p_mask ? &mask : nullptr,
-                   params,
-                   p_bedrock ? &bedrock : nullptr,
-                   p_erodibility ? &erodibility : nullptr,
-                   p_moisture_map ? &moisture : nullptr,
-                   p_outlet ? &outlet : nullptr,
-                   p_sediment ? &sed : nullptr,
-                   p_flow ? &flow : nullptr,
-                   p_erosion_map ? &ero : nullptr,
-                   p_deposition_map ? &dep : nullptr);
+    solve(z_full,
+          p_mask ? &mask : nullptr,
+          params,
+          p_bedrock ? &bedrock : nullptr,
+          p_erodibility ? &erodibility : nullptr,
+          p_moisture_map ? &moisture : nullptr,
+          p_outlet ? &outlet : nullptr,
+          p_sediment ? &sed : nullptr,
+          p_flow ? &flow : nullptr,
+          p_erosion_map ? &ero : nullptr,
+          p_deposition_map ? &dep : nullptr);
 
     out.copy_from(z, cm, /* copy_src_data */ false);
     out.from_array(z_full, cm);
@@ -827,17 +880,17 @@ VirtualArray hydraulic_mise(const ComputeMode  &cm,
                                     std::min(coarse_shape.x, coarse_shape.y));
 
   Array sed_c, flow_c;
-  hydraulic_mise(z_coarse,
-                 p_mask ? &mask_c : nullptr,
-                 coarse_params,
-                 p_bedrock ? &bedrock_c : nullptr,
-                 p_erodibility ? &erod_c : nullptr,
-                 p_moisture_map ? &moist_c : nullptr,
-                 p_outlet ? &outlet_c : nullptr,
-                 &sed_c,
-                 &flow_c,
-                 nullptr,
-                 nullptr);
+  solve(z_coarse,
+        p_mask ? &mask_c : nullptr,
+        coarse_params,
+        p_bedrock ? &bedrock_c : nullptr,
+        p_erodibility ? &erod_c : nullptr,
+        p_moisture_map ? &moist_c : nullptr,
+        p_outlet ? &outlet_c : nullptr,
+        &sed_c,
+        &flow_c,
+        nullptr,
+        nullptr);
 
   // Initialize distributed output
   out.copy_from(z, cm, /* copy_src_data */ false);
@@ -859,6 +912,10 @@ VirtualArray hydraulic_mise(const ComputeMode  &cm,
   fine_params.base_res = std::min(cutoff_resolution, 256);
   fine_params.iters0 = std::max(3, params.iters0 / 2);
 
+  // the tiles share a single device: one after the other
+  ComputeMode cm_fine = cm;
+  if (use_gpu) cm_fine.mode = ForEachMode::VA_SEQUENTIAL;
+
   std::vector<const VirtualArray *> in_arrays = {&z};
   if (p_mask) in_arrays.push_back(p_mask);
   if (p_bedrock) in_arrays.push_back(p_bedrock);
@@ -876,18 +933,19 @@ VirtualArray hydraulic_mise(const ComputeMode  &cm,
         if (!pa_out || pa_out->vector.empty()) return;
 
         // Perform local high-frequency incision refinement per tile
-        hydraulic_mise(*pa_out,
-                       fine_params,
-                       nullptr,
-                       nullptr,
-                       nullptr,
-                       nullptr,
-                       nullptr,
-                       nullptr,
-                       nullptr,
-                       nullptr);
+        solve(*pa_out,
+              nullptr,
+              fine_params,
+              nullptr,
+              nullptr,
+              nullptr,
+              nullptr,
+              nullptr,
+              nullptr,
+              nullptr,
+              nullptr);
       },
-      cm);
+      cm_fine);
 
   // Synchronize halo boundaries between adjacent tiles
   out.sync_overlap_buffers(SyncOperation::SmoothBlend);
