@@ -10,6 +10,7 @@
 #include "highmap/filters.hpp"
 #include "highmap/hydrology/flow_graph.hpp"
 #include "highmap/hydrology/hydrology.hpp"
+#include "highmap/internal/basin_uplift.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/math/array.hpp"
 #include "highmap/random.hpp"
@@ -18,34 +19,10 @@
 namespace hmap
 {
 
-Array basin_uplift(const Array  &z,
-                   float         amplitude,
-                   std::uint32_t seed,
-                   int           prefilter_ir,
-                   int           scarp_ir,
-                   float         tilt_amplitude,
-                   float         min_area_fraction,
-                   bool          invert_terrain,
-                   bool          fast_approx,
-                   const Array  *p_noise_x,
-                   const Array  *p_noise_y,
-                   Array        *p_uplift_map,
-                   Array        *p_basin_id_map)
+std::vector<uint8_t> basin_uplift_outlets(const Array &z_work)
 {
-  if (!validate_non_empty(z)) return Array();
-  if (p_noise_x && !validate_same_shape(z, *p_noise_x)) return Array();
-  if (p_noise_y && !validate_same_shape(z, *p_noise_y)) return Array();
-
-  const glm::ivec2 shape = z.shape;
-  const int        nx = shape.x;
-  const int        ny = shape.y;
-  const int        n = nx * ny;
-
-  // --- Prepare guiding surface for basin segmentation
-
-  Array z_work = invert_terrain ? -z : z;
-
-  if (prefilter_ir > 0) smooth_cpulse(z_work, prefilter_ir);
+  const int nx = z_work.shape.x;
+  const int n = nx * z_work.shape.y;
 
   // --- Seed outlets from interior and border sinks
 
@@ -81,26 +58,21 @@ Array basin_uplift(const Array  &z,
     outlets[min_idx] = 1;
   }
 
-  // --- Build flow graph and propagate basin IDs
+  return outlets;
+}
 
-  FlowGraph fg;
-  fg.resize(nx, ny);
-  fg.flood(z_work, outlets.data(), fast_approx, false);
-  fg.receivers_steepest();
-
-  std::vector<int> ids(n, 0);
-  int              basin_count = 0;
-
-  for (int o = 0; o < fg.n; ++o)
-  {
-    const int i = fg.order[o];
-    const int r = fg.rcv[i];
-
-    if (r == i)
-      ids[i] = basin_count++;
-    else
-      ids[i] = ids[r];
-  }
+Array basin_uplift_field(const glm::ivec2       &shape,
+                         const std::vector<int> &ids,
+                         int                     basin_count,
+                         float                   amplitude,
+                         std::uint32_t           seed,
+                         float                   tilt_amplitude,
+                         float                   min_area_fraction,
+                         Array                  *p_basin_id_map)
+{
+  const int nx = shape.x;
+  const int ny = shape.y;
+  const int n = nx * ny;
 
   // --- Compute per-basin area, centroid, and half-extents
 
@@ -199,6 +171,70 @@ Array basin_uplift(const Array  &z,
       if (p_basin_id_map) p_basin_id_map->vector[idx] = static_cast<float>(b);
     }
   }
+
+  return uplift;
+}
+
+Array basin_uplift(const Array  &z,
+                   float         amplitude,
+                   std::uint32_t seed,
+                   int           prefilter_ir,
+                   int           scarp_ir,
+                   float         tilt_amplitude,
+                   float         min_area_fraction,
+                   bool          invert_terrain,
+                   bool          fast_approx,
+                   const Array  *p_noise_x,
+                   const Array  *p_noise_y,
+                   Array        *p_uplift_map,
+                   Array        *p_basin_id_map)
+{
+  if (!validate_non_empty(z)) return Array();
+  if (p_noise_x && !validate_same_shape(z, *p_noise_x)) return Array();
+  if (p_noise_y && !validate_same_shape(z, *p_noise_y)) return Array();
+
+  const glm::ivec2 shape = z.shape;
+  const int        nx = shape.x;
+  const int        ny = shape.y;
+  const int        n = nx * ny;
+
+  // --- Prepare guiding surface for basin segmentation
+
+  Array z_work = invert_terrain ? -z : z;
+
+  if (prefilter_ir > 0) smooth_cpulse(z_work, prefilter_ir);
+
+  const std::vector<uint8_t> outlets = basin_uplift_outlets(z_work);
+
+  // --- Build flow graph and propagate basin IDs
+
+  FlowGraph fg;
+  fg.resize(nx, ny);
+  fg.flood(z_work, outlets.data(), fast_approx, false);
+  fg.receivers_steepest();
+
+  std::vector<int> ids(n, 0);
+  int              basin_count = 0;
+
+  for (int o = 0; o < fg.n; ++o)
+  {
+    const int i = fg.order[o];
+    const int r = fg.rcv[i];
+
+    if (r == i)
+      ids[i] = basin_count++;
+    else
+      ids[i] = ids[r];
+  }
+
+  Array uplift = basin_uplift_field(shape,
+                                    ids,
+                                    basin_count,
+                                    amplitude,
+                                    seed,
+                                    tilt_amplitude,
+                                    min_area_fraction,
+                                    p_basin_id_map);
 
   // --- Optional domain warping and finite-width scarp smoothing
 
