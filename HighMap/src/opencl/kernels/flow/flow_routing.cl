@@ -355,6 +355,20 @@ void kernel fr_fill(global const float *z,
     wet[i] = 1;
 }
 
+// outlet each cell drains to in the end, the pits being followed
+void kernel fr_final_outlet(global const uchar *outlet,
+                            global const int   *root,
+                            global const int2  *chain,
+                            global int         *basin,
+                            const int           n)
+{
+  int i = get_global_id(0);
+  if (i >= n) return;
+
+  int r = root[i];
+  basin[i] = (outlet[r] || chain[r].x >= -1) ? r : -2 - chain[r].x;
+}
+
 // pits of the same lake (their basins merge below the spill level) are linked
 // to the last one before the spill
 void kernel fr_lake_init(global const int   *pits,

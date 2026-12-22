@@ -1008,3 +1008,40 @@ TEST(DepressionFillingGPU, FlatRegionUnchanged)
   gpu::depression_filling(filled);
   EXPECT_TRUE(assert_almost_equal(filled, z, 1e-4f));
 }
+
+TEST(BasinUpliftGPU, SameBasinsAsCpu)
+{
+  const Array z = gpu_test_terrain({192, 160});
+  Array       uplift_cpu, uplift_gpu, ids_cpu, ids_gpu;
+
+  basin_uplift(z,
+               0.1f,
+               1,
+               4,
+               2,
+               0.05f,
+               0.25f,
+               false,
+               false,
+               nullptr,
+               nullptr,
+               &uplift_cpu,
+               &ids_cpu);
+  gpu::basin_uplift(z,
+                    nullptr,
+                    0.1f,
+                    1,
+                    4,
+                    2,
+                    0.05f,
+                    0.25f,
+                    false,
+                    nullptr,
+                    nullptr,
+                    &uplift_gpu,
+                    &ids_gpu);
+
+  EXPECT_GT(ids_cpu.max(), 0.f);
+  EXPECT_EQ(ids_cpu.vector, ids_gpu.vector);
+  EXPECT_TRUE(assert_almost_equal(uplift_cpu, uplift_gpu, 1e-4f));
+}
