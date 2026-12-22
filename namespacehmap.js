@@ -1269,6 +1269,7 @@ var namespacehmap =
     [ "island_chain_land_mask", "namespacehmap.html#a22034e5888a35f7dcb0331502ef37bde", null ],
     [ "rift", "namespacehmap.html#a1cf36655b0807f0565385cdd23f4f232", null ],
     [ "valley_head", "namespacehmap.html#a2f42eda5c622773dbd358d9d7ce5a250", null ],
+    [ "volcano", "namespacehmap.html#a5e6b5e39d3d9a7e5394ca222a809def0", null ],
     [ "white", "namespacehmap.html#a5db6d20fe4a5e243dc67a713cb3ac419", null ],
     [ "white_density_map", "namespacehmap.html#a77473fb1fbaeed58445c10a9cb6fae50", null ],
     [ "white_sparse", "namespacehmap.html#aedd4a3e6f5dcabc77e7e3cb10b934a9c", null ],

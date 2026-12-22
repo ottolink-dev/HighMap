@@ -10,6 +10,7 @@ var geo_8hpp =
     [ "hmap::island_chain_land_mask", "namespacehmap.html#a22034e5888a35f7dcb0331502ef37bde", null ],
     [ "hmap::rift", "namespacehmap.html#a1cf36655b0807f0565385cdd23f4f232", null ],
     [ "hmap::valley_head", "namespacehmap.html#a2f42eda5c622773dbd358d9d7ce5a250", null ],
+    [ "hmap::volcano", "namespacehmap.html#a5e6b5e39d3d9a7e5394ca222a809def0", null ],
     [ "hmap::gpu::badlands", "namespacehmap_1_1gpu.html#af7198bc1659fd8f381019bdfd6a20c70", null ],
     [ "hmap::gpu::basalt_field", "namespacehmap_1_1gpu.html#a224d88f19d8176136a4bf25624cb64f0", null ],
     [ "hmap::gpu::island", "namespacehmap_1_1gpu.html#ae20d5b7f78d4c3eb5064490a3a407533", null ],
