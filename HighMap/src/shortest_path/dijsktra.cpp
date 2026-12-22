@@ -14,6 +14,7 @@
 #include "highmap/geometry/path.hpp"
 #include "highmap/geometry/point.hpp"
 #include "highmap/internal/validation.hpp"
+#include "highmap/logger.hpp"
 #include "highmap/shortest_path.hpp"
 #include "highmap/terrain_tri_mesh.hpp"
 #include "highmap/virtual_array.hpp"
@@ -214,15 +215,15 @@ std::vector<glm::ivec2> find_path_dijkstra(const Array &z,
   return path;
 }
 
-Path find_path_dijkstra(const Array &z,
-                        glm::ivec2   ij_start,
-                        glm::ivec2   ij_end,
-                        glm::vec4    bbox,
-                        float        elevation_ratio,
-                        float        distance_exponent,
-                        float        upward_penalization,
-                        const Array *p_mask_nogo,
-                        const Array *p_node_weights)
+Path find_path_dijkstra(const Array  &z,
+                        glm::ivec2    ij_start,
+                        glm::ivec2    ij_end,
+                        const UvRect &uv_rect,
+                        float         elevation_ratio,
+                        float         distance_exponent,
+                        float         upward_penalization,
+                        const Array  *p_mask_nogo,
+                        const Array  *p_node_weights)
 {
   if (!validate_non_empty(z)) return Path();
 
@@ -241,15 +242,15 @@ Path find_path_dijkstra(const Array &z,
   std::vector<Point> points;
   points.reserve(ip.size());
 
-  const float lx = bbox.y - bbox.x;
-  const float ly = bbox.w - bbox.z;
+  const float lx = uv_rect.u_max - uv_rect.u_min;
+  const float ly = uv_rect.v_max - uv_rect.v_min;
   const float denom_x = (z.shape.x > 1) ? float(z.shape.x - 1) : 1.f;
   const float denom_y = (z.shape.y > 1) ? float(z.shape.y - 1) : 1.f;
 
   for (size_t k = 0; k < ip.size(); ++k)
   {
-    float px = (float(ip[k]) / denom_x) * lx + bbox.x;
-    float py = (float(jp[k]) / denom_y) * ly + bbox.z;
+    float px = (float(ip[k]) / denom_x) * lx + uv_rect.u_min;
+    float py = (float(jp[k]) / denom_y) * ly + uv_rect.v_min;
     float pv = z(ip[k], jp[k]);
 
     points.emplace_back(px, py, pv);
@@ -258,26 +259,23 @@ Path find_path_dijkstra(const Array &z,
   return Path(points);
 }
 
-} // namespace hmap
-
-namespace hmap::va
+Path find_path_dijkstra(const Array   &z,
+                        glm::vec2      start,
+                        glm::vec2      end,
+                        std::uint32_t  seed,
+                        size_t         control_points_count,
+                        bool           favor_domain_center,
+                        const UvTile  &region,
+                        ICommunicator &comm)
 {
-
-Path find_path_dijkstra(const ComputeMode  &cm,
-                        const VirtualArray &z,
-                        glm::vec2           start,
-                        glm::vec2           end,
-                        std::uint32_t       seed,
-                        size_t              control_points_count,
-                        bool                favor_domain_center)
-{
-  TerrainTriMesh mesh = va::generate_terrain_tri_mesh_from_heightmap_random(
-      cm,
+  TerrainTriMesh mesh = hmap::generate_terrain_tri_mesh_from_heightmap_random(
       z,
       control_points_count,
-      seed);
+      seed,
+      region,
+      &comm);
 
-  if (mesh.size() == 0) return Path();
+  if (comm.rank() != 0 || mesh.size() == 0) return Path();
 
   const auto &pts = mesh.get_points();
 
@@ -340,4 +338,41 @@ Path find_path_dijkstra(const ComputeMode  &cm,
   return Path(path_points);
 }
 
-} // namespace hmap::va
+std::vector<Path> find_paths_dijkstra(const Array                      &z,
+                                      const std::vector<glm::vec2>     &starts,
+                                      const std::vector<glm::vec2>     &ends,
+                                      const std::vector<std::uint32_t> &seeds,
+                                      size_t         control_points_count,
+                                      bool           favor_domain_center,
+                                      const UvTile  &region,
+                                      ICommunicator &comm)
+{
+  const size_t npaths = starts.size();
+
+  if (ends.size() != npaths || seeds.size() != npaths)
+  {
+    hmap::log::error("find_paths_dijkstra: starts, ends and seeds must have "
+                     "the same size ({}, {}, {})",
+                     starts.size(),
+                     ends.size(),
+                     seeds.size());
+    return {};
+  }
+
+  std::vector<Path> paths;
+  paths.reserve(npaths);
+
+  for (size_t k = 0; k < npaths; ++k)
+    paths.push_back(find_path_dijkstra(z,
+                                       starts[k],
+                                       ends[k],
+                                       seeds[k],
+                                       control_points_count,
+                                       favor_domain_center,
+                                       region,
+                                       comm));
+
+  return paths;
+}
+
+} // namespace hmap

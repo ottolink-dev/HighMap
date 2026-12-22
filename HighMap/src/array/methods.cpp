@@ -18,6 +18,7 @@
 #include "highmap/interpolate/interpolate_array.hpp"
 #include "highmap/range.hpp"
 #include "highmap/vectors.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
@@ -124,9 +125,15 @@ Array Array::extract_slice(glm::ivec4 idx) const
 
   Array array_out = Array(glm::ivec2(idx.y - idx.x, idx.w - idx.z));
 
+  // a row of the slice is a contiguous run of values
+  const bool use_threads = array_out.size() >= (1 << 20) &&
+                           !in_concurrent_tile_worker();
+
+#pragma omp parallel for schedule(static) if (use_threads)
   for (int j = idx.z; j < idx.w; j++)
-    for (int i = idx.x; i < idx.y; i++)
-      array_out(i - idx.x, j - idx.z) = (*this)(i, j);
+    std::copy_n(&(*this)(idx.x, j),
+                array_out.shape.x,
+                &array_out(0, j - idx.z));
 
   return array_out;
 }
@@ -230,36 +237,44 @@ float Array::get_value_bicubic_at(int i, int j, float u, float v) const
 
 float Array::get_value_bilinear_at(int i, int j, float u, float v) const
 {
-  if (i == this->shape.x - 1)
+  if (this->shape.x == 1)
+  {
+    i = 0;
+    u = 0.f;
+  }
+  else if (i == this->shape.x - 1)
   {
     i = this->shape.x - 2;
     u = 1.f;
   }
 
-  if (j == this->shape.y - 1)
+  if (this->shape.y == 1)
+  {
+    j = 0;
+    v = 0.f;
+  }
+  else if (j == this->shape.y - 1)
   {
     j = this->shape.y - 2;
     v = 1.f;
   }
 
-  float a10 = (*this)(i + 1, j) - (*this)(i, j);
-  float a01 = (*this)(i, j + 1) - (*this)(i, j);
-  float a11 = (*this)(i + 1, j + 1) - (*this)(i + 1, j) - (*this)(i, j + 1) +
-              (*this)(i, j);
+  const int ip = (this->shape.x > 1) ? i + 1 : 0;
+  const int jp = (this->shape.y > 1) ? j + 1 : 0;
+
+  float a10 = (*this)(ip, j) - (*this)(i, j);
+  float a01 = (*this)(i, jp) - (*this)(i, j);
+  float a11 = (*this)(ip, jp) - (*this)(ip, j) - (*this)(i, jp) + (*this)(i, j);
 
   return (*this)(i, j) + a10 * u + a01 * v + a11 * u * v;
 }
 
-float Array::get_value_bilinear(float x, float y, glm::vec4 bbox) const
+float Array::get_value_bilinear(float x, float y, const UvRect &uv_rect) const
 {
-  float dx = bbox.y - bbox.x;
-  float dy = bbox.w - bbox.z;
+  const glm::vec2 uv = uv_rect.normalize(x, y);
 
-  float u_norm = (dx != 0.f) ? (x - bbox.x) / dx : 0.f;
-  float v_norm = (dy != 0.f) ? (y - bbox.z) / dy : 0.f;
-
-  float x_scaled = std::clamp(u_norm, 0.f, 1.f) * (this->shape.x - 1);
-  float y_scaled = std::clamp(v_norm, 0.f, 1.f) * (this->shape.y - 1);
+  float x_scaled = std::clamp(uv.x, 0.f, 1.f) * (this->shape.x - 1);
+  float y_scaled = std::clamp(uv.y, 0.f, 1.f) * (this->shape.y - 1);
 
   int i = static_cast<int>(x_scaled);
   int j = static_cast<int>(y_scaled);
@@ -273,12 +288,11 @@ float Array::get_value_bilinear(float x, float y, glm::vec4 bbox) const
   return this->get_value_bilinear_at(i, j, u, v);
 }
 
-float Array::get_value_nearest(float x, float y, glm::vec4 bbox) const
+float Array::get_value_nearest(float x, float y, const UvRect &uv_rect) const
 {
-  int i = (int)(std::clamp((x - bbox.x) / (bbox.y - bbox.x), 0.f, 1.f) *
-                (this->shape.x - 1));
-  int j = (int)(std::clamp((y - bbox.z) / (bbox.w - bbox.z), 0.f, 1.f) *
-                (this->shape.y - 1));
+  const glm::vec2 uv = uv_rect.normalize(x, y);
+  int i = static_cast<int>(std::clamp(uv.x, 0.f, 1.f) * (this->shape.x - 1));
+  int j = static_cast<int>(std::clamp(uv.y, 0.f, 1.f) * (this->shape.y - 1));
   return (*this)(i, j);
 }
 
@@ -488,6 +502,68 @@ Array Array::resample_to_shape_bilinear(glm::ivec2 new_shape) const
 
   Array array_out = Array(new_shape);
   interpolate_array_bilinear(*this, array_out);
+
+  return array_out;
+}
+
+Array Array::resample_to_shape_mean(glm::ivec2 new_shape) const
+{
+  if (!validate_shape(new_shape)) return Array();
+  if (this->shape == new_shape) return *this;
+
+  // Weights along one axis: the cell k of the result covers the source cells
+  // index[offset[k]] to index[offset[k + 1] - 1], each weighted by the share
+  // of the cell of the result it overlaps.
+  auto box_weights = [](int                 n_src,
+                        int                 n_dst,
+                        std::vector<int>   &offset,
+                        std::vector<int>   &index,
+                        std::vector<float> &weight)
+  {
+    const double r = double(n_src) / double(n_dst);
+
+    offset.assign(1, 0);
+    for (int k = 0; k < n_dst; ++k)
+    {
+      const double x0 = double(k) * r;
+      const double x1 = double(k + 1) * r;
+      const int    s1 = std::min(int(std::ceil(x1)), n_src);
+
+      for (int s = int(x0); s < s1; ++s)
+      {
+        const double w = std::min(x1, double(s + 1)) - std::max(x0, double(s));
+        if (w <= 0.0) continue;
+        index.push_back(s);
+        weight.push_back(float(w / r));
+      }
+      offset.push_back(int(index.size()));
+    }
+  };
+
+  std::vector<int>   offset_i, index_i, offset_j, index_j;
+  std::vector<float> weight_i, weight_j;
+
+  box_weights(this->shape.x, new_shape.x, offset_i, index_i, weight_i);
+  box_weights(this->shape.y, new_shape.y, offset_j, index_j, weight_j);
+
+  Array array_out = Array(new_shape);
+
+#pragma omp parallel for schedule(static)
+  for (int j = 0; j < new_shape.y; ++j)
+    for (int i = 0; i < new_shape.x; ++i)
+    {
+      float sum = 0.f;
+
+      for (int q = offset_j[j]; q < offset_j[j + 1]; ++q)
+      {
+        float row = 0.f;
+        for (int p = offset_i[i]; p < offset_i[i + 1]; ++p)
+          row += weight_i[p] * (*this)(index_i[p], index_j[q]);
+        sum += weight_j[q] * row;
+      }
+
+      array_out(i, j) = sum;
+    }
 
   return array_out;
 }

@@ -48,10 +48,35 @@ glm::vec2 hash22u_f(int ix, int iy, uint32_t seed)
           static_cast<float>(h1 >> 8) * (1.f / 16777216.f)};
 }
 
+// The gradient of a lattice point is the cosine and sine of an angle given by
+// the 24 high bits of its hash. Noises sampled densely (along a circle for the
+// island masks) use few lattice points many times: each thread keeps the last
+// gradients it computed, with the same expression, so the values are the same.
+constexpr uint32_t grad_cache_size = 8192;
+
+struct GradCacheEntry
+{
+  uint32_t key; // the 24 bits plus one, 0 for an empty entry
+  float    gx;
+  float    gy;
+};
+
+thread_local GradCacheEntry grad_cache[grad_cache_size];
+
 glm::vec2 grad22u_f(int ix, int iy, uint32_t seed)
 {
-  float angle = 6.2831853f * hash12u_f(ix, iy, seed);
-  return {std::cos(angle), std::sin(angle)};
+  const uint32_t  bits = hash21u_seed(ix, iy, seed) >> 8;
+  GradCacheEntry &e = grad_cache[bits & (grad_cache_size - 1)];
+
+  if (e.key != bits + 1)
+  {
+    float angle = 6.2831853f * (static_cast<float>(bits) * (1.f / 16777216.f));
+    e.gx = std::cos(angle);
+    e.gy = std::sin(angle);
+    e.key = bits + 1;
+  }
+
+  return {e.gx, e.gy};
 }
 
 float smoothstep3_f(float t)
@@ -386,11 +411,11 @@ void ValueDelaunayNoiseFunction::update_interpolation_function()
   auto xy = random_points(n,
                           this->seed,
                           PointSamplingMethod::RND_LHS,
-                          {0.f, 1.f, 0.f, 1.f});
+                          BBox2D{});
   x = xy[0];
   y = xy[1];
 
-  expand_points_domain(x, y, value, {0.f, 1.f, 0.f, 1.f});
+  expand_points_domain(x, y, value, BBox2D{});
 
   // --- interpolation function
 
@@ -469,10 +494,10 @@ ValueLinearNoiseFunction::ValueLinearNoiseFunction(glm::vec2     kw,
 
 void ValueLinearNoiseFunction::update_interpolation_function()
 {
-  glm::vec4 bbox = {-1.f, 2.f, -1.f, 2.f}; // bounding box
+  BBox2D bbox(-1.f, 2.f, -1.f, 2.f); // bounding box
 
-  float lx = bbox.y - bbox.x;
-  float ly = bbox.w - bbox.z;
+  float lx = bbox.max.x - bbox.min.x;
+  float ly = bbox.max.y - bbox.min.y;
 
   glm::ivec2 shape_base = glm::ivec2((int)(this->kw.x * lx) + 1,
                                      (int)(this->kw.y * ly) + 1);
@@ -484,15 +509,17 @@ void ValueLinearNoiseFunction::update_interpolation_function()
   std::vector<float> yv(shape_base.y);
 
   for (int i = 0; i < shape_base.x; i++)
-    xv[i] = bbox.x + lx * (float)i / (float)(shape_base.x - 1);
+    xv[i] = bbox.min.x + lx * (float)i / (float)(shape_base.x - 1);
 
   for (int j = 0; j < shape_base.y; j++)
-    yv[j] = bbox.z + ly * (float)j / (float)(shape_base.y - 1);
+    yv[j] = bbox.min.y + ly * (float)j / (float)(shape_base.y - 1);
 
   auto itp_fct = [xv, yv, value, bbox](float x_, float y_, float)
   {
-    float xn = (x_ - bbox.x) / (bbox.y - bbox.x) * (float)(value.shape.x - 1);
-    float yn = (y_ - bbox.z) / (bbox.w - bbox.z) * (float)(value.shape.y - 1);
+    float xn = (x_ - bbox.min.x) / (bbox.max.x - bbox.min.x) *
+               (float)(value.shape.x - 1);
+    float yn = (y_ - bbox.min.y) / (bbox.max.y - bbox.min.y) *
+               (float)(value.shape.y - 1);
 
     int in = (int)xn;
     int jn = (int)yn;

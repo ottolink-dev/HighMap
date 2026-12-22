@@ -9,6 +9,8 @@
  */
 #pragma once
 #include <future>
+#include <map>
+#include <optional>
 #include <thread>
 
 #include "highmap/array.hpp"
@@ -16,9 +18,10 @@
 #include "highmap/logger.hpp"
 #include "highmap/math/core.hpp"
 #include "highmap/profiling.hpp"
+#include "highmap/spatial/uv_tile.hpp"
 #include "highmap/virtual_array/communicator.hpp"
-#include "highmap/virtual_array/tile_region.hpp"
 #include "highmap/virtual_array/tile_storage.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
@@ -45,7 +48,7 @@ inline std::string to_string(ForEachMode m)
   return "UNKNOWN";
 }
 
-static std::map<std::string, int> for_each_mode_as_string = {
+inline const std::map<std::string, int> for_each_mode_as_string = {
     {"Distributed", ForEachMode::VA_DISTRIBUTED},
     {"Sequential", ForEachMode::VA_SEQUENTIAL},
     {"Single array", ForEachMode::VA_SINGLE_ARRAY}};
@@ -68,16 +71,9 @@ struct VirtualArray
   VirtualArray() = default;
 
   VirtualArray(glm::ivec2                   shape,
-               glm::vec4                    bbox, // (x1, x2, y1, y2)
                glm::ivec2                   tile_shape,
                int                          halo,
                std::unique_ptr<TileStorage> storage);
-
-  VirtualArray(glm::ivec2  shape,
-               glm::vec4   bbox,
-               glm::ivec2  tile_shape,
-               int         halo,
-               StorageMode storage_mode = StorageMode::VA_RAM);
 
   VirtualArray(glm::ivec2  shape,
                glm::ivec2  tile_shape,
@@ -87,7 +83,7 @@ struct VirtualArray
   // --- Duplicate
 
   std::unique_ptr<VirtualArray> clone(const ComputeMode &cm,
-                                      bool               deep_copy = false);
+                                      bool deep_copy = false) const;
   void                          copy_from(const VirtualArray &src,
                                           const ComputeMode  &cm,
                                           bool                copy_src_data = true);
@@ -109,6 +105,10 @@ struct VirtualArray
   Array to_array(const glm::ivec2 &array_shape, const ComputeMode &cm) const;
   Array to_array(const ComputeMode &cm) const;
   Array to_array_dbg() const;
+
+  // box filter, keeps the mean (see Array::resample_to_shape_mean)
+  Array to_array_mean(const glm::ivec2  &array_shape,
+                      const ComputeMode &cm) const;
 
   // --- Processing methods
 
@@ -136,13 +136,13 @@ struct VirtualArray
   void sync_overlap_buffers(SyncOperation op = SyncOperation::SmoothBlend);
 
   // Find which tile covers a given index
-  glm::vec2  tile_region_global_position(const TileRegion &region) const;
-  glm::ivec2 tile_region_global_indices(const TileRegion &region) const;
-  TileRegion tile_region_from_global_index(int global_i, int global_j) const;
-  TileRegion tile_region_from_tile_coords(int tile_x, int tile_y) const;
-  glm::ivec2 local_indices(const TileRegion &region,
-                           int               global_i,
-                           int               global_j) const;
+  glm::vec2  tile_region_global_position(const UvTile &region) const;
+  glm::ivec2 tile_region_global_indices(const UvTile &region) const;
+  UvTile     tile_region_from_global_index(int global_i, int global_j) const;
+  UvTile     tile_region_from_tile_coords(int tile_x, int tile_y) const;
+  glm::ivec2 local_indices(const UvTile &region,
+                           int           global_i,
+                           int           global_j) const;
 
   void   trim_storage() const;
   size_t live_tile_count() const;
@@ -152,10 +152,9 @@ struct VirtualArray
 
   // --- Members
 
-  glm::ivec2                   shape;
-  glm::vec4                    bbox; // (x1, x2, y1, y2)
-  glm::ivec2                   tile_shape;
-  int                          halo;
+  glm::ivec2                   shape = {0, 0};
+  glm::ivec2                   tile_shape = {0, 0};
+  int                          halo = 0;
   std::unique_ptr<TileStorage> storage;
 };
 
@@ -163,6 +162,19 @@ struct VirtualArray
 #include "highmap/virtual_array/virtual_array.inl"
 
 // functions
+inline ComputeMode tiled_compute_mode(const VirtualArray &va,
+                                      const ComputeMode  &cm)
+{
+  if (cm.mode != ForEachMode::VA_SINGLE_ARRAY) return cm;
+
+  ComputeMode  out = cm;
+  const size_t n_tiles = static_cast<size_t>(va.get_ntiles());
+  const bool   low_mem = va.storage && va.storage->max_live_tiles() < n_tiles;
+  out.mode = low_mem ? ForEachMode::VA_SEQUENTIAL : ForEachMode::VA_DISTRIBUTED;
+  out.stride = 1;
+  return out;
+}
+
 void copy_data(const VirtualArray &src,
                VirtualArray       &dst,
                const ComputeMode  &cm);

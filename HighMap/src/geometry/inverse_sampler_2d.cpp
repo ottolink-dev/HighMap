@@ -19,15 +19,15 @@
 namespace hmap
 {
 
-InverseSampler2D::InverseSampler2D(const Array     &density,
-                                   std::uint32_t    seed,
-                                   const glm::vec4 &bbox)
+InverseSampler2D::InverseSampler2D(const Array  &density,
+                                   std::uint32_t seed,
+                                   const BBox2D &bbox)
     : density_(density), bbox_(bbox), rng_(seed)
 {
   this->rebuild_cdf();
 }
 
-const glm::vec4 &InverseSampler2D::get_bbox() const
+const BBox2D &InverseSampler2D::get_bbox() const
 {
   return this->bbox_;
 }
@@ -45,6 +45,8 @@ float InverseSampler2D::get_total_weight() const
 
 void InverseSampler2D::rebuild_cdf()
 {
+  this->sub_imin_ = -1; // the density may have changed
+
   const int ny = this->density_.shape.y;
   const int nx = this->density_.shape.x;
 
@@ -70,9 +72,9 @@ void InverseSampler2D::rebuild_cdf()
   }
 }
 
-void InverseSampler2D::reset(const Array     &density,
-                             std::uint32_t    seed,
-                             const glm::vec4 &bbox)
+void InverseSampler2D::reset(const Array  &density,
+                             std::uint32_t seed,
+                             const BBox2D &bbox)
 {
   this->density_ = density;
   this->bbox_ = bbox;
@@ -91,16 +93,16 @@ glm::vec2 InverseSampler2D::sample(float u_in, float u2_in)
   const int ny = this->density_.shape.y;
 
   if (nx <= 0 || ny <= 0)
-    return glm::vec2(0.5f * (this->bbox_.x + this->bbox_.y),
-                     0.5f * (this->bbox_.z + this->bbox_.w));
+    return glm::vec2(0.5f * (this->bbox_.min.x + this->bbox_.max.x),
+                     0.5f * (this->bbox_.min.y + this->bbox_.max.y));
 
   if (nx == 1 && ny == 1)
-    return glm::vec2(0.5f * (this->bbox_.x + this->bbox_.y),
-                     0.5f * (this->bbox_.z + this->bbox_.w));
+    return glm::vec2(0.5f * (this->bbox_.min.x + this->bbox_.max.x),
+                     0.5f * (this->bbox_.min.y + this->bbox_.max.y));
 
   const float total_weight = this->get_total_weight();
-  const float bbox_dx = this->bbox_.y - this->bbox_.x;
-  const float bbox_dy = this->bbox_.w - this->bbox_.z;
+  const float bbox_dx = this->bbox_.max.x - this->bbox_.min.x;
+  const float bbox_dy = this->bbox_.max.y - this->bbox_.min.y;
   const float denom_y = (ny > 1) ? static_cast<float>(ny - 1) : 1.f;
   const float denom_x = (nx > 1) ? static_cast<float>(nx - 1) : 1.f;
 
@@ -108,8 +110,8 @@ glm::vec2 InverseSampler2D::sample(float u_in, float u2_in)
   {
     float norm_x = std::clamp(u_in, 0.f, 1.f);
     float norm_y = std::clamp(u2_in, 0.f, 1.f);
-    return glm::vec2(this->bbox_.x + norm_x * bbox_dx,
-                     this->bbox_.z + norm_y * bbox_dy);
+    return glm::vec2(this->bbox_.min.x + norm_x * bbox_dx,
+                     this->bbox_.min.y + norm_y * bbox_dy);
   }
 
   // Row sampling
@@ -162,8 +164,8 @@ glm::vec2 InverseSampler2D::sample(float u_in, float u2_in)
   float norm_x = (nx > 1) ? std::clamp(x0 / denom_x, 0.f, 1.f) : 0.5f;
   float norm_y = (ny > 1) ? std::clamp(y0 / denom_y, 0.f, 1.f) : 0.5f;
 
-  return glm::vec2(this->bbox_.x + norm_x * bbox_dx,
-                   this->bbox_.z + norm_y * bbox_dy);
+  return glm::vec2(this->bbox_.min.x + norm_x * bbox_dx,
+                   this->bbox_.min.y + norm_y * bbox_dy);
 }
 
 std::array<std::vector<float>, 2> InverseSampler2D::sample(size_t count)
@@ -181,53 +183,57 @@ std::array<std::vector<float>, 2> InverseSampler2D::sample(size_t count)
   return {std::move(x_coords), std::move(y_coords)};
 }
 
-glm::vec2 InverseSampler2D::sample(const glm::vec4 &restricted_bbox)
+glm::vec2 InverseSampler2D::sample(const BBox2D &restricted_bbox)
 {
   return this->sample(restricted_bbox,
                       this->dist_(this->rng_),
                       this->dist_(this->rng_));
 }
 
-glm::vec2 InverseSampler2D::sample(const glm::vec4 &restricted_bbox,
-                                   float            u_in,
-                                   float            u2_in)
+glm::vec2 InverseSampler2D::sample(const BBox2D &restricted_bbox,
+                                   float         u_in,
+                                   float         u2_in)
 {
   const int nx = this->density_.shape.x;
   const int ny = this->density_.shape.y;
 
   if (nx <= 0 || ny <= 0)
-    return glm::vec2(0.5f * (restricted_bbox.x + restricted_bbox.y),
-                     0.5f * (restricted_bbox.z + restricted_bbox.w));
+    return glm::vec2(0.5f * (restricted_bbox.min.x + restricted_bbox.max.x),
+                     0.5f * (restricted_bbox.min.y + restricted_bbox.max.y));
 
-  const float bbox_dx = this->bbox_.y - this->bbox_.x;
-  const float bbox_dy = this->bbox_.w - this->bbox_.z;
+  const float bbox_dx = this->bbox_.max.x - this->bbox_.min.x;
+  const float bbox_dy = this->bbox_.max.y - this->bbox_.min.y;
 
   if (bbox_dx <= 1e-7f || bbox_dy <= 1e-7f)
-    return glm::vec2(this->bbox_.x, this->bbox_.z);
+    return glm::vec2(this->bbox_.min.x, this->bbox_.min.y);
 
   // clamp restricted bbox to the sampler domain
-  float xmin = std::clamp(std::min(restricted_bbox.x, restricted_bbox.y),
-                          this->bbox_.x,
-                          this->bbox_.y);
-  float xmax = std::clamp(std::max(restricted_bbox.x, restricted_bbox.y),
-                          this->bbox_.x,
-                          this->bbox_.y);
-  float ymin = std::clamp(std::min(restricted_bbox.z, restricted_bbox.w),
-                          this->bbox_.z,
-                          this->bbox_.w);
-  float ymax = std::clamp(std::max(restricted_bbox.z, restricted_bbox.w),
-                          this->bbox_.z,
-                          this->bbox_.w);
+  float xmin = std::clamp(
+      std::min(restricted_bbox.min.x, restricted_bbox.max.x),
+      this->bbox_.min.x,
+      this->bbox_.max.x);
+  float xmax = std::clamp(
+      std::max(restricted_bbox.min.x, restricted_bbox.max.x),
+      this->bbox_.min.x,
+      this->bbox_.max.x);
+  float ymin = std::clamp(
+      std::min(restricted_bbox.min.y, restricted_bbox.max.y),
+      this->bbox_.min.y,
+      this->bbox_.max.y);
+  float ymax = std::clamp(
+      std::max(restricted_bbox.min.y, restricted_bbox.max.y),
+      this->bbox_.min.y,
+      this->bbox_.max.y);
 
   if (xmax <= xmin || ymax <= ymin) return glm::vec2(xmin, ymin);
 
   const float denom_x = (nx > 1) ? static_cast<float>(nx - 1) : 1.f;
   const float denom_y = (ny > 1) ? static_cast<float>(ny - 1) : 1.f;
 
-  float norm_xmin = (xmin - this->bbox_.x) / bbox_dx;
-  float norm_xmax = (xmax - this->bbox_.x) / bbox_dx;
-  float norm_ymin = (ymin - this->bbox_.z) / bbox_dy;
-  float norm_ymax = (ymax - this->bbox_.z) / bbox_dy;
+  float norm_xmin = (xmin - this->bbox_.min.x) / bbox_dx;
+  float norm_xmax = (xmax - this->bbox_.min.x) / bbox_dx;
+  float norm_ymin = (ymin - this->bbox_.min.y) / bbox_dy;
+  float norm_ymax = (ymax - this->bbox_.min.y) / bbox_dy;
 
   float x0_min = norm_xmin * denom_x;
   float x0_max = norm_xmax * denom_x;
@@ -242,20 +248,32 @@ glm::vec2 InverseSampler2D::sample(const glm::vec4 &restricted_bbox,
   int num_rows = imax - imin + 1;
   int num_cols = jmax - jmin + 1;
 
-  std::vector<float> local_r_cdf(num_rows, 0.f);
-
-  float running_r = 0.f;
-  for (int r = imin; r <= imax; ++r)
+  // the cumulative weights of the rows of the region are kept for the next
+  // call with the same region: the points of a cluster of
+  // seed_scatter_clusters() are all drawn in the region around the cluster,
+  // and these sums are most of the work of a draw
+  if (imin != this->sub_imin_ || imax != this->sub_imax_ ||
+      jmin != this->sub_jmin_ || jmax != this->sub_jmax_)
   {
-    float row_sum = 0.f;
-    for (int c = jmin; c <= jmax; ++c)
+    this->sub_r_cdf_.assign(num_rows, 0.f);
+    float running_r = 0.f;
+    for (int r = imin; r <= imax; ++r)
     {
-      row_sum += std::max(0.f, this->density_(c, r));
+      float row_sum = 0.f;
+      for (int c = jmin; c <= jmax; ++c)
+      {
+        row_sum += std::max(0.f, this->density_(c, r));
+      }
+      int idx = r - imin;
+      running_r += row_sum;
+      this->sub_r_cdf_[idx] = running_r;
     }
-    int idx = r - imin;
-    running_r += row_sum;
-    local_r_cdf[idx] = running_r;
+    this->sub_imin_ = imin;
+    this->sub_imax_ = imax;
+    this->sub_jmin_ = jmin;
+    this->sub_jmax_ = jmax;
   }
+  const std::vector<float> &local_r_cdf = this->sub_r_cdf_;
 
   float total_sub_weight = local_r_cdf.empty() ? 0.f : local_r_cdf.back();
 
@@ -288,8 +306,9 @@ glm::vec2 InverseSampler2D::sample(const glm::vec4 &restricted_bbox,
   int   r1 = std::min(r0 + 1, ny - 1);
   float t = std::clamp(y0 - static_cast<float>(r0), 0.f, 1.f);
 
-  std::vector<float> c_cdf(num_cols, 0.f);
-  float              acc = 0.f;
+  std::vector<float> &c_cdf = this->sub_c_cdf_;
+  c_cdf.assign(num_cols, 0.f);
+  float acc = 0.f;
   for (int c = jmin; c <= jmax; ++c)
   {
     float v0 = std::max(0.f, this->density_(c, r0));
@@ -325,11 +344,11 @@ glm::vec2 InverseSampler2D::sample(const glm::vec4 &restricted_bbox,
   float norm_x = (nx > 1) ? std::clamp(x0 / denom_x, 0.f, 1.f) : 0.5f;
   float norm_y = (ny > 1) ? std::clamp(y0 / denom_y, 0.f, 1.f) : 0.5f;
 
-  return glm::vec2(this->bbox_.x + norm_x * bbox_dx,
-                   this->bbox_.z + norm_y * bbox_dy);
+  return glm::vec2(this->bbox_.min.x + norm_x * bbox_dx,
+                   this->bbox_.min.y + norm_y * bbox_dy);
 }
 
-void InverseSampler2D::set_bbox(const glm::vec4 &bbox)
+void InverseSampler2D::set_bbox(const BBox2D &bbox)
 {
   this->bbox_ = bbox;
 }
@@ -408,6 +427,8 @@ void InverseSampler2D::update_region(
 
 void InverseSampler2D::update_row_cdf_from(int jmin)
 {
+  this->sub_imin_ = -1; // the density has changed
+
   const int ny = static_cast<int>(this->r_cdf_.size());
   if (ny == 0) return;
 

@@ -11,14 +11,19 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <string>
+#include <utility>
 #include <vector>
 
 #include <glm/glm.hpp>
 
 #include "highmap/array.hpp"
+#include "highmap/core/communicator_interface.hpp"
 #include "highmap/geometry/cloud.hpp"
 #include "highmap/scatter/scatter_item.hpp"
-#include "highmap/virtual_array/tile_region.hpp"
+#include "highmap/spatial/bbox2d.hpp"
+#include "highmap/spatial/uv_rect.hpp"
+#include "highmap/spatial/uv_tile.hpp"
 
 namespace hmap
 {
@@ -44,9 +49,7 @@ enum ScatterShape : int
 class ScatterField
 {
 public:
-  // ==========================================================================
-  //  Constructors
-  // ==========================================================================
+  // --- Constructors
 
   /**
    * @brief Default constructor initializing an empty field.
@@ -55,35 +58,38 @@ public:
 
   /**
    * @brief Constructs a ScatterField from a vector of items.
-   * @param items Vector of ScatterItem instances.
+   * @param items_in Vector of ScatterItem instances.
    */
-  ScatterField(const std::vector<ScatterItem> &items);
+  ScatterField(const std::vector<ScatterItem> &items_in);
 
   /**
    * @brief Move-constructs a ScatterField from a vector of items.
-   * @param items Rvalue vector of ScatterItem instances.
+   * @param items_in Rvalue vector of ScatterItem instances.
    */
-  ScatterField(std::vector<ScatterItem> &&items) noexcept;
+  ScatterField(std::vector<ScatterItem> &&items_in) noexcept;
 
   /**
    * @brief Constructs a ScatterField from a Cloud of 2D points.
    *
-   * If a point's value `v` is non-zero, it is used as the item's radius;
-   * otherwise @p default_radius is assigned.
+   * If a point's value `v` is strictly positive (> 1e-6), it is used as the
+   * item's radius; otherwise @p default_radius is assigned.
    *
    * @param cloud          Input point cloud.
    * @param class_id       Class identifier assigned to all imported items.
-   * @param default_radius Default radius assigned if point value is 0.
+   * @param default_radius Default radius assigned if point value is <= 1e-6.
    */
   ScatterField(const Cloud &cloud,
                uint32_t     class_id = 0,
                float        default_radius = HMAP_DEFAULT_SCATTER_RADIUS);
 
+  ScatterField(const ScatterField &) = default;
+  ScatterField(ScatterField &&) noexcept = default;
+  ScatterField &operator=(const ScatterField &) = default;
+  ScatterField &operator=(ScatterField &&) noexcept = default;
+
   virtual ~ScatterField() = default;
 
-  // ==========================================================================
-  //  Container Interface
-  // ==========================================================================
+  // --- Container interface
 
   ScatterItem       &at(size_t index);
   const ScatterItem &at(size_t index) const;
@@ -175,9 +181,7 @@ public:
     return items.size();
   }
 
-  // ==========================================================================
-  //  Operations
-  // ==========================================================================
+  // --- Operations
 
   /**
    * @brief Densifies the scatter field by adding Voronoi vertices
@@ -197,9 +201,9 @@ public:
 
   /**
    * @brief Computes the 2D bounding box enclosing all item positions.
-   * @return glm::vec4 Bounding box as {xmin, xmax, ymin, ymax}.
+   * @return BBox2D Bounding box as {min, max}. Returns BBox2D::unit() if empty.
    */
-  glm::vec4 get_bbox() const;
+  BBox2D get_bbox() const;
 
   /**
    * @brief Returns a sorted list of unique class identifiers present in the
@@ -233,15 +237,6 @@ public:
   std::vector<float> get_z() const;
 
   /**
-   * @brief Slightly perturbs the 2D (x, y) coordinates of scatter items.
-   *
-   * @param dx   Maximum displacement along the x-axis.
-   * @param dy   Maximum displacement along the y-axis (defaults to 0.0).
-   * @param seed Random seed for reproducibility.
-   */
-  void perturb_positions(float dx, float dy = 0.0f, uint32_t seed = 0);
-
-  /**
    * @brief Packs smaller interstitial items in the voids between existing
    * larger items without displacing existing items.
    *
@@ -252,15 +247,36 @@ public:
    * @param r_max    Maximum interstitial item radius.
    * @param class_id Class identifier for the packed items.
    * @param seed     Random seed for candidate sampling.
-   * @param bbox     Domain bounding box {xmin, xmax, ymin, ymax}.
+   * @param uv_rect  Domain rectangle {u_min, u_max, v_min, v_max}.
    */
-  void pack_interstitial(size_t           count,
-                         const Array     &density = {},
-                         float            r_min = 5e-4f,
-                         float            r_max = 2e-3f,
-                         uint32_t         class_id = 0,
-                         uint32_t         seed = 0,
-                         const glm::vec4 &bbox = {0.f, 1.f, 0.f, 1.f});
+  void pack_interstitial(size_t        count,
+                         const Array  &density = {},
+                         float         r_min = 5e-4f,
+                         float         r_max = 2e-3f,
+                         uint32_t      class_id = 0,
+                         uint32_t      seed = 0,
+                         const UvRect &uv_rect = UvRect::unit());
+
+  /**
+   * @brief Slightly perturbs the 2D (x, y) coordinates of scatter items.
+   *
+   * @param dx   Maximum displacement along the x-axis.
+   * @param dy   Maximum displacement along the y-axis (defaults to 0.0).
+   * @param seed Random seed for reproducibility.
+   */
+  void perturb_positions(float dx, float dy = 0.0f, uint32_t seed = 0);
+
+  /**
+   * @brief Prunes items whose sampled value in the given field falls outside
+   * the specified range.
+   *
+   * @param field_values Scalar field array.
+   * @param value_range  Valid value range [min, max].
+   * @param uv_rect      Domain rectangle defining the extent of the field array.
+   */
+  void prune_by_field_value(const Array  &field_values,
+                            glm::vec2     value_range,
+                            const UvRect &uv_rect = UvRect::unit());
 
   /**
    * @brief Resolves overlapping items by discarding smaller items in collision.
@@ -289,12 +305,13 @@ public:
    * @param target_ratio Approximate target fraction of items to retain in [0,
    *                     1].
    * @param seed         Random seed for reproducible pruning.
-   * @param bbox         Bounding box defining the domain of the density mask.
+   * @param uv_rect      Domain rectangle defining the extent of the density
+   *                     mask.
    */
-  void prune_density(const Array     &density_mask,
-                     float            target_ratio = 0.8f,
-                     uint32_t         seed = 0,
-                     const glm::vec4 &bbox = {0.f, 1.f, 0.f, 1.f});
+  void prune_density(const Array  &density_mask,
+                     float         target_ratio = 0.8f,
+                     uint32_t      seed = 0,
+                     const UvRect &uv_rect = UvRect::unit());
 
   /**
    * @brief Relaxes/regularizes item positions using k-nearest neighbor
@@ -326,7 +343,7 @@ public:
 
   /**
    * @brief Resolves overlapping items by iteratively moving colliding items
-   * apart using Delaunay triangulation neighborhood and repulsive relaxation.
+   * apart using a spatial hash grid neighborhood and repulsive relaxation.
    *
    * Preserves item count and overall distribution while moving items until
    * overlap is resolved or max iterations are reached.
@@ -335,18 +352,19 @@ public:
    * @param tolerance             Collision tolerance ratio in [0, 1) where 0
    *                              means no overlap allowed.
    * @param step_size             Relaxation step size / movement rate.
-   * @param triangulation_substep Frequency (in iterations) to recompute the
-   *                              Delaunay triangulation.
+   * @param triangulation_substep Frequency (in iterations) to refresh the
+   *                              spatial neighborhood edge list (kept for API
+   *                              compatibility).
    */
   void resolve_collisions(size_t iterations = 20,
                           float  tolerance = 0.f,
-                          float  step_size = 2.,
+                          float  step_size = 0.5f,
                           size_t triangulation_substep = 5);
 
   /**
    * @brief Resolves collisions with another static ScatterField by pushing
-   * items in this field away from colliding items in the other field, using
-   * joint Delaunay triangulation neighborhood and repulsive relaxation.
+   * items in this field away from colliding items in the other field, using a
+   * spatial hash grid neighborhood and repulsive relaxation.
    *
    * The other field remains constant and unmodified.
    *
@@ -354,15 +372,16 @@ public:
    * @param iterations            Maximum number of relaxation iterations.
    * @param tolerance             Collision tolerance ratio in [0, 1).
    * @param step_size             Relaxation step size.
-   * @param triangulation_substep Frequency (in iterations) to recompute the
-   *                              Delaunay triangulation.
+   * @param triangulation_substep Frequency (in iterations) to refresh the
+   *                              spatial neighborhood edge list (kept for API
+   *                              compatibility).
    *
    * @overload
    */
   void resolve_collisions(const ScatterField &other,
                           size_t              iterations = 20,
                           float               tolerance = 0.f,
-                          float               step_size = 2.f,
+                          float               step_size = 0.5f,
                           size_t              triangulation_substep = 5);
 
   /**
@@ -370,13 +389,18 @@ public:
    * heightmap.
    *
    * @param elevation Terrain heightmap array.
-   * @param bbox      Bounding box defining the domain of the elevation array.
+   * @param uv_rect   Domain rectangle defining the extent of the elevation
+   *                  array.
    */
-  void set_elevation_from_terrain(const Array     &elevation,
-                                  const glm::vec4 &bbox = {0.f, 1.f, 0.f, 1.f});
+  void set_elevation_from_terrain(const Array  &elevation,
+                                  const UvRect &uv_rect = UvRect::unit());
 
   /**
-   * @brief Randomly shuffles class identifiers between neighboring items.
+   * @brief Randomly swaps class identifiers and radii between neighboring items
+   * of differing classes.
+   *
+   * Swapping radii alongside class identifiers preserves class-characteristic
+   * sizing, though it can introduce new overlaps if item radii differ.
    *
    * @param ratio       Fraction of items to attempt class shuffling on in [0,
    *                    1].
@@ -393,6 +417,12 @@ public:
    * @return Cloud Point cloud representation.
    */
   Cloud to_cloud() const;
+
+  /**
+   * @brief Exports the items to a CSV file (x, y, z, class_id, radius).
+   * @param fname Output file path.
+   */
+  void to_csv(const std::string &fname) const;
 
   /**
    * @brief Exports the local density map of the field as a 2D Array using 2D
@@ -415,7 +445,7 @@ public:
                        float                   sigma = 0.0f,
                        std::optional<uint32_t> class_id = std::nullopt,
                        bool                    weighted_by_area = false,
-                       const TileRegion       &region = TileRegion::dummy(),
+                       const UvTile           &region = UvTile::unit(),
                        ICommunicator &comm = SingleArrayComm::instance()) const;
 
   /**
@@ -432,9 +462,9 @@ public:
    *                             normalized amplitude in [0, 1].
    * @param  seed                Random seed for procedural shape variation
    *                             (e.g. polygon).
-   * @param  bbox                Domain bounding box {xmin, xmax, ymin, ymax}.
-   * @return                     Array               2D heightmap array
-   *                             containing accumulated elevations.
+   * @param  uv_rect             Domain rectangle {u_min, u_max, v_min, v_max}.
+   * @return                     Array 2D heightmap array containing accumulated
+   *                             elevations.
    */
   Array to_heightmap(glm::ivec2              shape,
                      ScatterShape            shape_type = SCATTER_SHAPE_DISK,
@@ -442,29 +472,23 @@ public:
                      std::optional<uint32_t> class_id = std::nullopt,
                      Array                  *p_rock_map = nullptr,
                      uint32_t                seed = 0,
-                     glm::vec4               bbox = {0.f, 1.f, 0.f, 1.f}) const;
-
-  /**
-   * @brief Exports the items to a CSV file (x, y, z, class_id, radius).
-   * @param fname Output file path.
-   */
-  void to_csv(const std::string &fname) const;
+                     const UvRect           &uv_rect = UvRect::unit()) const;
 
   /**
    * @brief Renders the scatter field to an 8-bit RGB image buffer.
    *
    * @param  shape      Image dimensions {width, height}.
    * @param  background Optional background terrain array.
-   * @param  bbox       Bounding box {xmin, xmax, ymin, ymax} of the domain.
+   * @param  uv_rect    Domain rectangle {u_min, u_max, v_min, v_max}.
    * @param  flip_y     If true, row 0 is top (screen/image space). If false,
    *                    row 0 is bottom (Cartesian domain space).
    * @return            std::vector<uint8_t> Interleaved RGB 8-bit image data
    *                    (size = width * height * 3).
    */
-  std::vector<uint8_t> to_img_8bit(glm::ivec2   shape,
-                                   const Array &background = {},
-                                   glm::vec4    bbox = {0.f, 1.f, 0.f, 1.f},
-                                   bool         flip_y = false) const;
+  std::vector<uint8_t> to_img_8bit(glm::ivec2    shape,
+                                   const Array  &background = {},
+                                   const UvRect &uv_rect = UvRect::unit(),
+                                   bool          flip_y = false) const;
 
   /**
    * @brief Exports the items to a PLY file with radius and class as custom
@@ -479,12 +503,12 @@ public:
    * @param fname      Output PNG file path.
    * @param shape      Image dimensions {width, height}.
    * @param background Optional background terrain array.
-   * @param bbox       Bounding box {xmin, xmax, ymin, ymax} of the domain.
+   * @param uv_rect    Domain rectangle {u_min, u_max, v_min, v_max}.
    */
   void to_png(const std::string &fname,
               glm::ivec2         shape,
               const Array       &background = {},
-              glm::vec4          bbox = {0.f, 1.f, 0.f, 1.f}) const;
+              const UvRect      &uv_rect = UvRect::unit()) const;
 
   /**
    * @brief Returns a multi-line formatted summary string of the scatter field.
@@ -493,12 +517,14 @@ public:
   virtual std::string to_string() const;
 
 protected:
-  std::vector<ScatterItem> items = {}; ///< List of scatter item instances.
+  std::string format_summary(const std::string &title,
+                             const std::string &item_label,
+                             const std::string &class_label) const;
+
+  std::vector<ScatterItem> items = {}; ///< list of scatter item instances
 };
 
-// ============================================================================
-//  Functions (Alphabetically Sorted)
-// ============================================================================
+// --- Functions
 
 /**
  * @brief Merges multiple ScatterField instances into a single instance.
@@ -507,7 +533,7 @@ protected:
  * @param  merge_by_class If true, preserves existing class IDs. If false,
  *                        assigns a new unique class ID for each input field
  *                        corresponding to its index in @p fields.
- * @return                ScatterField   Merged scatter field.
+ * @return                ScatterField Merged scatter field.
  */
 ScatterField merge_scatter_fields(const std::vector<ScatterField> &fields,
                                   bool merge_by_class = true);
@@ -518,15 +544,14 @@ ScatterField merge_scatter_fields(const std::vector<ScatterField> &fields,
  * fields in the input order.
  *
  * @param  fields         List of ScatterField instances.
- * @param  bboxs          Bounding box for each input field {xmin, xmax, ymin,
- *                        ymax}.
+ * @param  bboxes         Bounding box for each input field.
  * @param  merge_by_class If true, preserves existing class IDs. If false,
  *                        assigns a new unique class ID for each input field
  *                        corresponding to its index in @p fields.
- * @return                ScatterField   Merged scatter field.
+ * @return                ScatterField Merged scatter field.
  */
 ScatterField merge_scatter_fields(const std::vector<ScatterField> &fields,
-                                  const std::vector<glm::vec4>    &bboxs,
+                                  const std::vector<BBox2D>       &bboxes,
                                   bool merge_by_class = true);
 
 /**
@@ -542,8 +567,8 @@ ScatterField merge_scatter_fields(const std::vector<ScatterField> &fields,
  * @param  p_rock_map          Optional output array for the rock map with
  *                             normalized amplitude in [0, 1].
  * @param  seed                Random seed for procedural shape variation.
- * @param  bbox                Domain bounding box {xmin, xmax, ymin, ymax}.
- * @return                     Array               2D heightmap array.
+ * @param  uv_rect             Domain rectangle {u_min, u_max, v_min, v_max}.
+ * @return                     Array 2D heightmap array.
  */
 Array scatter_field_to_heightmap(
     const ScatterField     &field,
@@ -553,6 +578,6 @@ Array scatter_field_to_heightmap(
     std::optional<uint32_t> class_id = std::nullopt,
     Array                  *p_rock_map = nullptr,
     uint32_t                seed = 0,
-    glm::vec4               bbox = {0.f, 1.f, 0.f, 1.f});
+    const UvRect           &uv_rect = UvRect::unit());
 
 } // namespace hmap

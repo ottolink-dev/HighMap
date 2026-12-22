@@ -84,11 +84,11 @@ Array blend_poisson_bf(const Array &array1,
   {
     // Pass 0: Red cells ((x + y) % 2 == 0)
     run.set_argument(5, 0);
-    run.execute({nx, ny});
+    run.execute_async({nx, ny});
 
     // Pass 1: Black cells ((x + y) % 2 == 1)
     run.set_argument(5, 1);
-    run.execute({nx, ny});
+    run.execute_async({nx, ny});
   }
 
   run.read_buffer("array1");

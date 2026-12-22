@@ -3,12 +3,15 @@
  * this software. */
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
+#include <vector>
 
 #include "highmap/array.hpp"
 #include "highmap/boundary.hpp"
 #include "highmap/gradient.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/math/array.hpp"
+#include "highmap/math/constants.hpp"
 
 namespace hmap
 {
@@ -64,6 +67,69 @@ Array shadow_grid(const Array &z, float shadow_talus)
 
   sh -= z;
   sh *= -1.f;
+
+  return sh;
+}
+
+Array shadow_grid(const Array &z, float shadow_talus, float azimuth)
+{
+  if (!validate_non_empty(z)) return Array();
+
+  // direction the light travels
+  const float alpha = azimuth * cte::deg_to_rad;
+  const float lx = -std::cos(alpha);
+  const float ly = -std::sin(alpha);
+
+  // Lines are visited from the lit side, along the dominant axis of the
+  // light. The shadow line entering the cell c of a line comes from the
+  // cells c and c + o of the previous one, with the weights b and a.
+  const bool           along_i = std::fabs(lx) > std::fabs(ly);
+  const int            n_march = along_i ? z.shape.x : z.shape.y;
+  const int            n_cross = along_i ? z.shape.y : z.shape.x;
+  const float          d_march = along_i ? lx : ly;
+  const float          d_cross = along_i ? ly : lx;
+  const std::ptrdiff_t s_march = along_i ? (lx >= 0.f ? 1 : -1)
+                                         : (ly >= 0.f ? z.shape.x : -z.shape.x);
+  const std::ptrdiff_t s_cross = along_i ? z.shape.x : 1;
+  const std::ptrdiff_t start = s_march > 0
+                                   ? 0
+                                   : std::ptrdiff_t(n_march - 1) * (-s_march);
+
+  const float t = d_cross / std::max(std::fabs(d_march), 1e-6f);
+  const int   o = t >= 0.f ? -1 : 1;
+  const float a = std::fabs(t);
+  const float b = 1.f - a;
+  const float drop = shadow_talus * std::sqrt(1.f + t * t);
+
+  Array        sh(z.shape);
+  const float *pz = z.vector.data();
+  float       *ps = sh.vector.data();
+
+  std::vector<float> line0(n_cross), line1(n_cross);
+
+  for (int c = 0; c < n_cross; ++c)
+  {
+    const std::ptrdiff_t k = start + c * s_cross;
+    line0[c] = pz[k];
+    ps[k] = 0.f;
+  }
+
+  for (int m = 1; m < n_march; ++m)
+  {
+    const std::ptrdiff_t base = start + m * s_march;
+
+    for (int c = 0; c < n_cross; ++c)
+    {
+      const int            cn = std::clamp(c + o, 0, n_cross - 1);
+      const std::ptrdiff_t k = base + c * s_cross;
+      const float h = std::max(pz[k], a * line0[cn] + b * line0[c] - drop);
+
+      line1[c] = h;
+      ps[k] = pz[k] - h;
+    }
+
+    line0.swap(line1);
+  }
 
   return sh;
 }

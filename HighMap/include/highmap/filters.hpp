@@ -19,7 +19,7 @@
 #include "highmap/kernels.hpp"
 #include "highmap/local_metrics.hpp"
 #include "highmap/primitives.hpp"
-#include "highmap/virtual_array/tile_region.hpp"
+#include "highmap/spatial/uv_tile.hpp"
 
 namespace hmap
 {
@@ -78,7 +78,7 @@ Array bulkify(const Array         &z,
               const Array         *p_noise_x = nullptr,
               const Array         *p_noise_y = nullptr,
               glm::vec2            center = {0.5f, 0.5f},
-              glm::vec4            bbox = {0.f, 1.f, 0.f, 1.f});
+              const UvRect        &uv_rect = UvRect::unit());
 
 /**
  * @brief Applies a canyonize filter to a heightmap.
@@ -909,7 +909,10 @@ void make_binary(Array &array, float threshold = 0.f);
  * This function performs histogram matching on the input array to adjust its
  * elevation values so that the resulting histogram closely matches the
  * histogram of a reference array. This process is useful for aligning the
- * statistical properties of the input data with those of the reference data.
+ * statistical properties of the input data with those of the reference data. A
+ * single input sample maps to the reference median, interpolating between the
+ * two central reference values for an even sample count. Empty input or
+ * reference arrays leave the input unchanged.
  *
  * @param array           Input array whose elevation values are to be
  *                        transformed.
@@ -1395,7 +1398,7 @@ void recast_rocky_slopes(Array        &array,
                          float         kw,
                          float         gamma = 0.5f,
                          const Array  *p_noise = nullptr,
-                         glm::vec4     bbox = {0.f, 1.f, 0.f, 1.f});
+                         const UvRect &uv_rect = UvRect::unit());
 
 /// @overload
 void recast_rocky_slopes(Array        &array,
@@ -1407,7 +1410,7 @@ void recast_rocky_slopes(Array        &array,
                          const Array  *p_mask,
                          float         gamma = 0.5f,
                          const Array  *p_noise = nullptr,
-                         glm::vec4     bbox = {0.f, 1.f, 0.f, 1.f});
+                         const UvRect &uv_rect = UvRect::unit());
 
 /**
  * @brief Transform heightmap to give a "cliff" like appearance.
@@ -1958,11 +1961,11 @@ void smooth_cone(Array &array, int ir, const Array *p_mask);
  *
  * See unit tests: @ref test_smooth_cpulse.cpp
  */
-void smooth_cpulse(Array            &array,
-                   int               ir,
-                   const Array      *p_mask = nullptr,
-                   const TileRegion &region = TileRegion::dummy(),
-                   ICommunicator    &comm = SingleArrayComm::instance());
+void smooth_cpulse(Array         &array,
+                   int            ir,
+                   const Array   *p_mask = nullptr,
+                   const UvTile  &region = UvTile::dummy(),
+                   ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief Smooths an array while attenuating edges using a gradient-based pulse.
@@ -2495,6 +2498,7 @@ void gamma_correction_local(Array       &array,
  * @param  gamma     Shape exponent for the dome curvature (default: 1.0f).
  * @param  angle     Orientation angle in degrees for rotating the Voronoi
  *                   pattern around (0, 0) (default: 0.0f).
+ * @param  stretch   Stretching factor along the rotated X-axis (default: 1.0f).
  * @param  p_mask    Optional mask array for blending.
  * @param  p_noise_x Optional noise array for X perturbation.
  * @param  p_noise_y Optional noise array for Y perturbation.
@@ -2516,10 +2520,11 @@ Array jagged(const Array  &array,
              glm::vec2     jitter = {0.5f, 0.5f},
              float         gamma = 1.f,
              float         angle = 0.f,
+             float         stretch = 1.f,
              const Array  *p_mask = nullptr,
              const Array  *p_noise_x = nullptr,
              const Array  *p_noise_y = nullptr,
-             glm::vec4     bbox = {0.f, 1.f, 0.f, 1.f});
+             const UvRect &uv_rect = UvRect::unit());
 
 /**
  * @brief Apply a Voronoi-based jagged bubble dome filter using an isotropic
@@ -2534,6 +2539,7 @@ Array jagged(const Array  &array,
  * @param  gamma     Shape exponent for the dome curvature (default: 1.0f).
  * @param  angle     Orientation angle in degrees for rotating the Voronoi
  *                   pattern around (0, 0) (default: 0.0f).
+ * @param  stretch   Stretching factor along the rotated X-axis (default: 1.0f).
  * @param  p_mask    Optional mask array for blending.
  * @param  p_noise_x Optional noise array for X perturbation.
  * @param  p_noise_y Optional noise array for Y perturbation.
@@ -2551,10 +2557,11 @@ Array jagged(const Array  &array,
              glm::vec2     jitter = {0.5f, 0.5f},
              float         gamma = 1.f,
              float         angle = 0.f,
+             float         stretch = 1.f,
              const Array  *p_mask = nullptr,
              const Array  *p_noise_x = nullptr,
              const Array  *p_noise_y = nullptr,
-             glm::vec4     bbox = {0.f, 1.f, 0.f, 1.f});
+             const UvRect &uv_rect = UvRect::unit());
 
 /**
  * @brief Apply a fractal Brownian motion (fBm) version of the Voronoi-based
@@ -2564,28 +2571,33 @@ Array jagged(const Array  &array,
  * frequency by `lacunarity` and the amplitude by `persistence` at each
  * iteration.
  *
- * @param  array        Input array to be filtered.
- * @param  kw           Frequency / wave numbers for Voronoi cells.
- * @param  amp          Initial amplitude of the bubble dome elevation (default:
- *                      0.1f).
- * @param  seed         Seed for random jitter of Voronoi cell centers.
- * @param  octaves      Number of fBm octaves (default: 8).
- * @param  persistence  Amplitude multiplier per octave (default: 0.5f).
- * @param  lacunarity   Frequency multiplier per octave (default: 2.0f).
- * @param  switch_kx_ky If true, swaps kx and ky at each octave (default:
- *                      false).
- * @param  jitter       Jitter amount controlling cell randomness (default:
- *                      {0.5f, 0.5f}).
- * @param  gamma        Shape exponent for the dome curvature (default: 1.0f).
- * @param  angle        Orientation angle in degrees for rotating the Voronoi
- *                      pattern around (0, 0) (default: 0.0f).
- * @param  p_mask       Optional mask array for blending.
- * @param  p_noise_x    Optional noise array for X perturbation.
- * @param  p_noise_y    Optional noise array for Y perturbation.
- * @param  bbox         Bounding box for domain mapping (default: {0.f, 1.f,
- *                      0.f, 1.f}).
+ * @param  array         Input array to be filtered.
+ * @param  kw            Frequency / wave numbers for Voronoi cells.
+ * @param  amp           Initial amplitude of the bubble dome elevation
+ *                       (default:
+ *                       0.1f).
+ * @param  seed          Seed for random jitter of Voronoi cell centers.
+ * @param  octaves       Number of fBm octaves (default: 8).
+ * @param  persistence   Amplitude multiplier per octave (default: 0.5f).
+ * @param  lacunarity    Frequency multiplier per octave (default: 2.0f).
+ * @param  switch_kx_ky  If true, swaps kx and ky at each octave (default:
+ *                       false).
+ * @param  jitter        Jitter amount controlling cell randomness (default:
+ *                       {0.5f, 0.5f}).
+ * @param  gamma         Shape exponent for the dome curvature (default: 1.0f).
+ * @param  angle         Orientation angle in degrees for rotating the Voronoi
+ *                       pattern around (0, 0) (default: 0.0f).
+ * @param  stretch       Stretching factor along the rotated X-axis (default:
+ *                       1.0f).
+ * @param  stretch_decay Progressive decay of stretching across octaves
+ *                       (default: 0.0f).
+ * @param  p_mask        Optional mask array for blending.
+ * @param  p_noise_x     Optional noise array for X perturbation.
+ * @param  p_noise_y     Optional noise array for Y perturbation.
+ * @param  bbox          Bounding box for domain mapping (default: {0.f, 1.f,
+ *                       0.f, 1.f}).
  *
- * @return              Filtered array.
+ * @return               Filtered array.
  *
  * **Example**
  * @include ex_jagged_fbm.cpp
@@ -2604,37 +2616,44 @@ Array jagged_fbm(const Array  &array,
                  glm::vec2     jitter = {0.5f, 0.5f},
                  float         gamma = 1.f,
                  float         angle = 0.f,
+                 float         stretch = 1.f,
+                 float         stretch_decay = 0.f,
                  const Array  *p_mask = nullptr,
                  const Array  *p_noise_x = nullptr,
                  const Array  *p_noise_y = nullptr,
-                 glm::vec4     bbox = {0.f, 1.f, 0.f, 1.f});
+                 const UvRect &uv_rect = UvRect::unit());
 
 /**
  * @brief Apply a fractal Brownian motion (fBm) version of the Voronoi-based
  * jagged bubble dome filter using an isotropic frequency.
  *
- * @param  array        Input array to be filtered.
- * @param  kw           Isotropic frequency / wave number for Voronoi cells.
- * @param  amp          Initial amplitude of the bubble dome elevation (default:
- *                      0.1f).
- * @param  seed         Seed for random jitter of Voronoi cell centers.
- * @param  octaves      Number of fBm octaves (default: 8).
- * @param  persistence  Amplitude multiplier per octave (default: 0.5f).
- * @param  lacunarity   Frequency multiplier per octave (default: 2.0f).
- * @param  switch_kx_ky If true, swaps kx and ky at each octave (default:
- *                      false).
- * @param  jitter       Jitter amount controlling cell randomness (default:
- *                      {0.5f, 0.5f}).
- * @param  gamma        Shape exponent for the dome curvature (default: 1.0f).
- * @param  angle        Orientation angle in degrees for rotating the Voronoi
- *                      pattern around (0, 0) (default: 0.0f).
- * @param  p_mask       Optional mask array for blending.
- * @param  p_noise_x    Optional noise array for X perturbation.
- * @param  p_noise_y    Optional noise array for Y perturbation.
- * @param  bbox         Bounding box for domain mapping (default: {0.f, 1.f,
- *                      0.f, 1.f}).
+ * @param  array         Input array to be filtered.
+ * @param  kw            Isotropic frequency / wave number for Voronoi cells.
+ * @param  amp           Initial amplitude of the bubble dome elevation
+ *                       (default:
+ *                       0.1f).
+ * @param  seed          Seed for random jitter of Voronoi cell centers.
+ * @param  octaves       Number of fBm octaves (default: 8).
+ * @param  persistence   Amplitude multiplier per octave (default: 0.5f).
+ * @param  lacunarity    Frequency multiplier per octave (default: 2.0f).
+ * @param  switch_kx_ky  If true, swaps kx and ky at each octave (default:
+ *                       false).
+ * @param  jitter        Jitter amount controlling cell randomness (default:
+ *                       {0.5f, 0.5f}).
+ * @param  gamma         Shape exponent for the dome curvature (default: 1.0f).
+ * @param  angle         Orientation angle in degrees for rotating the Voronoi
+ *                       pattern around (0, 0) (default: 0.0f).
+ * @param  stretch       Stretching factor along the rotated X-axis (default:
+ *                       1.0f).
+ * @param  stretch_decay Progressive decay of stretching across octaves
+ *                       (default: 0.0f).
+ * @param  p_mask        Optional mask array for blending.
+ * @param  p_noise_x     Optional noise array for X perturbation.
+ * @param  p_noise_y     Optional noise array for Y perturbation.
+ * @param  bbox          Bounding box for domain mapping (default: {0.f, 1.f,
+ *                       0.f, 1.f}).
  *
- * @return              Filtered array.
+ * @return               Filtered array.
  *
  * @overload
  */
@@ -2649,10 +2668,12 @@ Array jagged_fbm(const Array  &array,
                  glm::vec2     jitter = {0.5f, 0.5f},
                  float         gamma = 1.f,
                  float         angle = 0.f,
+                 float         stretch = 1.f,
+                 float         stretch_decay = 0.f,
                  const Array  *p_mask = nullptr,
                  const Array  *p_noise_x = nullptr,
                  const Array  *p_noise_y = nullptr,
-                 glm::vec4     bbox = {0.f, 1.f, 0.f, 1.f});
+                 const UvRect &uv_rect = UvRect::unit());
 
 /*! @brief See hmap::laplace */
 void laplace(Array &array, float sigma = 0.2f, int iterations = 3);
@@ -2764,29 +2785,29 @@ Array project_talus_along_direction(const Array &array,
  * **Result**
  * @image html ex_recast_cliff.png
  */
-void recast_cliff(Array            &array,
-                  float             talus,
-                  int               ir,
-                  float             amplitude,
-                  float             gain = 2.f,
-                  int               iterations = 500,
-                  Array            *p_cliff_mask = nullptr,
-                  int               sync_interval = 0,
-                  const TileRegion &region = TileRegion::dummy(),
-                  ICommunicator    &comm = SingleArrayComm::instance());
+void recast_cliff(Array         &array,
+                  float          talus,
+                  int            ir,
+                  float          amplitude,
+                  float          gain = 2.f,
+                  int            iterations = 500,
+                  Array         *p_cliff_mask = nullptr,
+                  int            sync_interval = 0,
+                  const UvTile  &region = UvTile::dummy(),
+                  ICommunicator &comm = SingleArrayComm::instance());
 
 /// @overload
-void recast_cliff(Array            &array,
-                  float             talus,
-                  int               ir,
-                  float             amplitude,
-                  const Array      *p_mask,
-                  float             gain = 2.f,
-                  int               iterations = 500,
-                  Array            *p_cliff_mask = nullptr,
-                  int               sync_interval = 0,
-                  const TileRegion &region = TileRegion::dummy(),
-                  ICommunicator    &comm = SingleArrayComm::instance());
+void recast_cliff(Array         &array,
+                  float          talus,
+                  int            ir,
+                  float          amplitude,
+                  const Array   *p_mask,
+                  float          gain = 2.f,
+                  int            iterations = 500,
+                  Array         *p_cliff_mask = nullptr,
+                  int            sync_interval = 0,
+                  const UvTile  &region = UvTile::dummy(),
+                  ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief Transform heightmap to add directional cliffs where gradients are
@@ -2817,61 +2838,61 @@ void recast_cliff(Array            &array,
 
 /// @overload
 void recast_cliff_directional(
-    Array            &array,
-    float             talus,
-    int               ir,
-    float             amplitude,
-    float             angle,
-    float             gain = 2.f,
-    int               iterations = 500,
-    Array            *p_cliff_mask = nullptr,
-    int               sync_interval = 0,
-    const TileRegion &region = TileRegion::dummy(),
-    ICommunicator    &comm = SingleArrayComm::instance());
+    Array         &array,
+    float          talus,
+    int            ir,
+    float          amplitude,
+    float          angle,
+    float          gain = 2.f,
+    int            iterations = 500,
+    Array         *p_cliff_mask = nullptr,
+    int            sync_interval = 0,
+    const UvTile  &region = UvTile::dummy(),
+    ICommunicator &comm = SingleArrayComm::instance());
 
 /// @overload
 void recast_cliff_directional(
-    Array            &array,
-    float             talus,
-    int               ir,
-    float             amplitude,
-    float             angle,
-    const Array      *p_mask,
-    float             gain = 2.f,
-    int               iterations = 500,
-    Array            *p_cliff_mask = nullptr,
-    int               sync_interval = 0,
-    const TileRegion &region = TileRegion::dummy(),
-    ICommunicator    &comm = SingleArrayComm::instance());
+    Array         &array,
+    float          talus,
+    int            ir,
+    float          amplitude,
+    float          angle,
+    const Array   *p_mask,
+    float          gain = 2.f,
+    int            iterations = 500,
+    Array         *p_cliff_mask = nullptr,
+    int            sync_interval = 0,
+    const UvTile  &region = UvTile::dummy(),
+    ICommunicator &comm = SingleArrayComm::instance());
 
 /// @overload
 void recast_cliff_directional(
-    Array            &array,
-    float             talus,
-    int               ir,
-    float             amplitude,
-    const Array      &angle,
-    float             gain = 2.f,
-    int               iterations = 500,
-    Array            *p_cliff_mask = nullptr,
-    int               sync_interval = 0,
-    const TileRegion &region = TileRegion::dummy(),
-    ICommunicator    &comm = SingleArrayComm::instance());
+    Array         &array,
+    float          talus,
+    int            ir,
+    float          amplitude,
+    const Array   &angle,
+    float          gain = 2.f,
+    int            iterations = 500,
+    Array         *p_cliff_mask = nullptr,
+    int            sync_interval = 0,
+    const UvTile  &region = UvTile::dummy(),
+    ICommunicator &comm = SingleArrayComm::instance());
 
 /// @overload
 void recast_cliff_directional(
-    Array            &array,
-    float             talus,
-    int               ir,
-    float             amplitude,
-    const Array      &angle,
-    const Array      *p_mask,
-    float             gain = 2.f,
-    int               iterations = 500,
-    Array            *p_cliff_mask = nullptr,
-    int               sync_interval = 0,
-    const TileRegion &region = TileRegion::dummy(),
-    ICommunicator    &comm = SingleArrayComm::instance());
+    Array         &array,
+    float          talus,
+    int            ir,
+    float          amplitude,
+    const Array   &angle,
+    const Array   *p_mask,
+    float          gain = 2.f,
+    int            iterations = 500,
+    Array         *p_cliff_mask = nullptr,
+    int            sync_interval = 0,
+    const UvTile  &region = UvTile::dummy(),
+    ICommunicator &comm = SingleArrayComm::instance());
 
 /*! @brief See hmap::ridge_accentuate */
 void ridge_accentuate(Array &array,
@@ -2902,11 +2923,11 @@ void shrink(Array       &array,
             int          iterations = 1);
 
 /*! @brief See hmap::smooth_cpulse */
-void smooth_cpulse(Array            &array,
-                   int               ir,
-                   const Array      *p_mask = nullptr,
-                   const TileRegion &region = TileRegion::dummy(),
-                   ICommunicator    &comm = SingleArrayComm::instance());
+void smooth_cpulse(Array         &array,
+                   int            ir,
+                   const Array   *p_mask = nullptr,
+                   const UvTile  &region = UvTile::dummy(),
+                   ICommunicator &comm = SingleArrayComm::instance());
 
 /*! @brief See hmap::smooth_cpulse_edge_removing */
 void smooth_cpulse_edge_removing(Array &array,
@@ -2966,10 +2987,6 @@ Array spectral_equalizer(const Array              &array,
                          int                       ir_min,
                          int                       ir_max,
                          const Array              *p_mask);
-} // namespace hmap::gpu
-
-namespace hmap::gpu
-{
 
 /**
  * @brief Apply a Voronoi shrinker filter to an input heightmap.
@@ -3006,7 +3023,7 @@ Array voronoi_shrink(const Array  &array,
                      const Array  *p_mask = nullptr,
                      const Array  *p_noise_x = nullptr,
                      const Array  *p_noise_y = nullptr,
-                     glm::vec4     bbox = {0.f, 1.f, 0.f, 1.f});
+                     const UvRect &uv_rect = UvRect::unit());
 
 /**
  * @brief Apply a Voronoi shrinker filter using an isotropic frequency.
@@ -3041,7 +3058,7 @@ Array voronoi_shrink(const Array  &array,
                      const Array  *p_mask = nullptr,
                      const Array  *p_noise_x = nullptr,
                      const Array  *p_noise_y = nullptr,
-                     glm::vec4     bbox = {0.f, 1.f, 0.f, 1.f});
+                     const UvRect &uv_rect = UvRect::unit());
 
 /**
  * @brief Apply a Voronoi shrinker filter using a custom cloud of points.
@@ -3059,14 +3076,14 @@ Array voronoi_shrink(const Array  &array,
  *
  * @return               Filtered array with shrunken Voronoi cells.
  */
-Array voronoi_shrink(const Array &array,
-                     const Cloud &cloud,
-                     float        shrink_factor = 0.8f,
-                     float        fill_value = 0.f,
-                     const Array *p_mask = nullptr,
-                     const Array *p_noise_x = nullptr,
-                     const Array *p_noise_y = nullptr,
-                     glm::vec4    bbox = {0.f, 1.f, 0.f, 1.f});
+Array voronoi_shrink(const Array  &array,
+                     const Cloud  &cloud,
+                     float         shrink_factor = 0.8f,
+                     float         fill_value = 0.f,
+                     const Array  *p_mask = nullptr,
+                     const Array  *p_noise_x = nullptr,
+                     const Array  *p_noise_y = nullptr,
+                     const UvRect &uv_rect = UvRect::unit());
 
 /**
  * @brief Apply a Voronoi shrinker filter using a list of Point objects.
@@ -3093,7 +3110,7 @@ Array voronoi_shrink(const Array              &array,
                      const Array              *p_mask = nullptr,
                      const Array              *p_noise_x = nullptr,
                      const Array              *p_noise_y = nullptr,
-                     glm::vec4                 bbox = {0.f, 1.f, 0.f, 1.f});
+                     const UvRect             &uv_rect = UvRect::unit());
 
 /**
  * @brief Apply a Voronoi shrinker filter using a list of glm::vec2 coordinates.
@@ -3121,22 +3138,6 @@ Array voronoi_shrink(const Array                  &array,
                      const Array                  *p_mask = nullptr,
                      const Array                  *p_noise_x = nullptr,
                      const Array                  *p_noise_y = nullptr,
-                     glm::vec4                     bbox = {0.f, 1.f, 0.f, 1.f});
+                     const UvRect                 &uv_rect = UvRect::unit());
 
 } // namespace hmap::gpu
-
-namespace hmap::va
-{
-
-/*! @brief See hmap::smooth_cpulse */
-void smooth_cpulse(VirtualArray       &array,
-                   int                 ir,
-                   const VirtualArray *p_mask,
-                   const ComputeMode  &cm);
-
-/// @overload
-VirtualArray smooth_cpulse(const VirtualArray &array,
-                           int                 ir,
-                           const VirtualArray *p_mask,
-                           const ComputeMode  &cm);
-} // namespace hmap::va

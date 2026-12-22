@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <vector>
 
 #include "highmap.hpp"
@@ -240,13 +241,8 @@ TEST(FlowAccumulationDinf, StandaloneVsTiledCommunicator)
 
   // 2. Distributed execution across tiles using for_each_tile with
   // ICommunicator
-  hmap::VirtualArray z_va(shape,
-                          bbox,
-                          tile_shape,
-                          halo,
-                          hmap::StorageMode::VA_RAM);
+  hmap::VirtualArray z_va(shape, tile_shape, halo, hmap::StorageMode::VA_RAM);
   hmap::VirtualArray facc_va(shape,
-                             bbox,
                              tile_shape,
                              halo,
                              hmap::StorageMode::VA_RAM);
@@ -259,7 +255,7 @@ TEST(FlowAccumulationDinf, StandaloneVsTiledCommunicator)
       {&facc_va},
       [&](std::vector<const hmap::Array *> p_arrays_in,
           std::vector<hmap::Array *>       p_arrays_out,
-          const hmap::TileRegion          &region,
+          const hmap::UvTile              &region,
           hmap::ICommunicator             &comm)
       {
         auto [pa_z] = hmap::unpack<1>(p_arrays_in);
@@ -281,4 +277,267 @@ TEST(FlowAccumulationDinf, StandaloneVsTiledCommunicator)
 
   // Mean flow accumulation between monolithic and tiled should correlate well
   EXPECT_NEAR(facc_tiled.mean(), facc_ref.mean(), facc_ref.mean() * 0.35f);
+}
+
+namespace
+{
+
+void expect_all_cells_drain(const hmap::Array &z)
+{
+  const std::vector<glm::ivec2> sinks = hmap::find_flow_sinks(z);
+  EXPECT_TRUE(sinks.empty()) << "remaining interior sinks: " << sinks.size();
+
+  const hmap::Array lengths = hmap::path_length_to_outlet(z);
+
+  int trapped_cells = 0;
+
+  for (int j = 0; j < z.shape.y; ++j)
+  {
+    for (int i = 0; i < z.shape.x; ++i)
+    {
+      if (lengths(i, j) < 1.f) ++trapped_cells;
+    }
+  }
+
+  EXPECT_EQ(trapped_cells, 0);
+}
+
+void expect_all_non_outlets_descend(const hmap::Array  &z,
+                                    const std::uint8_t *p_outlets)
+{
+  constexpr int dx8[8] = {1, 1, 0, -1, -1, -1, 0, 1};
+  constexpr int dy8[8] = {0, 1, 1, 1, 0, -1, -1, -1};
+
+  const int nx = z.shape.x;
+  const int ny = z.shape.y;
+
+  int stuck_cells = 0;
+
+  for (int j = 0; j < ny; ++j)
+  {
+    for (int i = 0; i < nx; ++i)
+    {
+      if (p_outlets[j * nx + i]) continue;
+
+      bool has_lower = false;
+
+      for (int k = 0; k < 8; ++k)
+      {
+        const int xx = i + dx8[k];
+        const int yy = j + dy8[k];
+
+        if (xx < 0 || yy < 0 || xx >= nx || yy >= ny) continue;
+
+        if (z(xx, yy) < z(i, j))
+        {
+          has_lower = true;
+          break;
+        }
+      }
+
+      if (!has_lower) ++stuck_cells;
+    }
+  }
+
+  EXPECT_EQ(stuck_cells, 0);
+}
+
+} // namespace
+
+TEST(FlowFixingPriorityFlood, FbmModesGuaranteeFullDrainage)
+{
+  const glm::ivec2 shape = {128, 128};
+  hmap::Array      z = hmap::noise_fbm(hmap::NoiseType::PERLIN,
+                                  shape,
+                                       {4.f, 4.f},
+                                  42);
+  hmap::remap(z);
+
+  const float talus = 1e-4f;
+
+  // pure carve with FIFO depression order
+  expect_all_cells_drain(
+      hmap::flow_fixing_priority_flood(z, talus, 1.f, false, false));
+
+  // pure carve with min-heap depression order
+  expect_all_cells_drain(
+      hmap::flow_fixing_priority_flood(z, talus, 1.f, true, false));
+
+  // pure fill
+  expect_all_cells_drain(
+      hmap::flow_fixing_priority_flood(z, talus, 0.f, true, false));
+
+  // hybrid blend of fill and carve
+  expect_all_cells_drain(
+      hmap::flow_fixing_priority_flood(z, talus, 0.5f, true, false));
+}
+
+TEST(FlowFixingPriorityFlood, BankWideningAndNoisePreserveDrainage)
+{
+  const glm::ivec2 shape = {128, 128};
+  hmap::Array      z = hmap::noise_fbm(hmap::NoiseType::PERLIN,
+                                  shape,
+                                       {4.f, 4.f},
+                                  7);
+  hmap::remap(z);
+
+  hmap::Array noise_r = hmap::noise_fbm(hmap::NoiseType::PERLIN,
+                                        shape,
+                                        {8.f, 8.f},
+                                        99);
+  hmap::remap(noise_r, -0.8f, 0.8f);
+
+  // linear talus widening (shoulder_height = 0)
+  expect_all_cells_drain(
+      hmap::flow_fixing_priority_flood(z, 1e-4f, 1.f, false, true, 0.05f, 0.f));
+
+  // feathered shoulder widening with noise modulation
+  const hmap::Array z_carved = hmap::flow_fixing_priority_flood(z,
+                                                                1e-4f,
+                                                                1.f,
+                                                                true,
+                                                                true,
+                                                                0.05f,
+                                                                0.02f,
+                                                                &noise_r);
+  expect_all_cells_drain(z_carved);
+
+  // hybrid blend plus bank widening
+  expect_all_cells_drain(hmap::flow_fixing_priority_flood(z,
+                                                          1e-4f,
+                                                          0.5f,
+                                                          true,
+                                                          true,
+                                                          0.05f,
+                                                          0.02f,
+                                                          &noise_r));
+}
+
+TEST(FlowFixingPriorityFlood, AdversarialPlateausPrecisionAndSignCrossing)
+{
+  const glm::ivec2 shape = {64, 64};
+
+  // flat zero terrain with zero talus (tests normal stepping under -Ofast)
+  hmap::Array z_zero(shape, 0.f);
+  expect_all_cells_drain(
+      hmap::flow_fixing_priority_flood(z_zero, 0.f, 1.f, false, false));
+  expect_all_cells_drain(
+      hmap::flow_fixing_priority_flood(z_zero, 0.f, 0.f, false, false));
+  expect_all_cells_drain(
+      hmap::flow_fixing_priority_flood(z_zero, 0.f, 0.5f, true, true));
+
+  // high offset plateau where tiny talus underflows float32 subtraction
+  hmap::Array z_high(shape, 100.f);
+  expect_all_cells_drain(
+      hmap::flow_fixing_priority_flood(z_high, 1e-9f, 1.f, false, false));
+  expect_all_cells_drain(
+      hmap::flow_fixing_priority_flood(z_high, 1e-9f, 0.f, false, false));
+
+  // negative elevations crossing zero
+  hmap::Array z_neg = hmap::noise_fbm(hmap::NoiseType::PERLIN,
+                                      shape,
+                                      {3.f, 3.f},
+                                      13);
+  hmap::remap(z_neg, -1.f, 0.5f);
+  expect_all_cells_drain(
+      hmap::flow_fixing_priority_flood(z_neg, 0.f, 1.f, true, true));
+  expect_all_cells_drain(
+      hmap::flow_fixing_priority_flood(z_neg, 0.f, 0.f, true, false));
+}
+
+TEST(FlowFixingPriorityFlood, CraterFillCarveAndHybridBehavior)
+{
+  const glm::ivec2 shape = {65, 65};
+  const int        cx = 32;
+  const int        cy = 32;
+
+  hmap::Array z(shape, 0.2f);
+
+  // closed ring rim surrounding a deep central pit
+  for (int j = 0; j < shape.y; ++j)
+  {
+    for (int i = 0; i < shape.x; ++i)
+    {
+      const float r = std::hypot(float(i - cx), float(j - cy));
+
+      if (r < 10.f)
+        z(i, j) = 0.2f;
+      else if (r < 14.f)
+        z(i, j) = 0.8f;
+      else
+        z(i, j) = 0.1f;
+    }
+  }
+
+  const hmap::Array z_carve = hmap::flow_fixing_priority_flood(z,
+                                                               1e-4f,
+                                                               1.f,
+                                                               true,
+                                                               false);
+  const hmap::Array z_fill = hmap::flow_fixing_priority_flood(z,
+                                                              1e-4f,
+                                                              0.f,
+                                                              true,
+                                                              false);
+  const hmap::Array z_mix = hmap::flow_fixing_priority_flood(z,
+                                                             1e-4f,
+                                                             0.5f,
+                                                             true,
+                                                             false);
+
+  expect_all_cells_drain(z_carve);
+  expect_all_cells_drain(z_fill);
+  expect_all_cells_drain(z_mix);
+
+  // pure carve keeps pit bottom untouched; pure fill raises it to the rim
+  EXPECT_FLOAT_EQ(z_carve(cx, cy), 0.2f);
+  EXPECT_GT(z_fill(cx, cy), 0.79f);
+
+  // hybrid stays strictly between pure carve and pure fill inside the pit
+  EXPECT_GT(z_mix(cx, cy), z_carve(cx, cy) + 0.1f);
+  EXPECT_LT(z_mix(cx, cy), z_fill(cx, cy) - 0.1f);
+}
+
+TEST(FlowFixingPriorityFlood, CustomOutletMaskAndEdgeCases)
+{
+  const glm::ivec2 shape = {64, 64};
+  hmap::Array      z = hmap::noise_fbm(hmap::NoiseType::PERLIN,
+                                  shape,
+                                       {3.f, 3.f},
+                                  21);
+  hmap::remap(z);
+
+  // single corner outlet
+  std::vector<std::uint8_t> outlets(shape.x * shape.y, 0);
+  outlets[0] = 1;
+
+  const hmap::Array z_out = hmap::flow_fixing_priority_flood(z,
+                                                             1e-4f,
+                                                             1.f,
+                                                             true,
+                                                             true,
+                                                             0.05f,
+                                                             0.02f,
+                                                             nullptr,
+                                                             outlets.data());
+  expect_all_non_outlets_descend(z_out, outlets.data());
+
+  // empty array and mismatched noise return empty
+  EXPECT_TRUE(hmap::flow_fixing_priority_flood(hmap::Array()).shape ==
+              glm::ivec2(0, 0));
+
+  hmap::Array bad_noise(glm::ivec2(8, 8), 0.f);
+  EXPECT_TRUE(hmap::flow_fixing_priority_flood(z,
+                                               1e-4f,
+                                               1.f,
+                                               false,
+                                               true,
+                                               0.05f,
+                                               0.02f,
+                                               &bad_noise)
+                  .shape == glm::ivec2(0, 0));
+
+  // degenerate 1x1 grid
+  hmap::Array z_one(glm::ivec2(1, 1), 0.5f);
+  EXPECT_FLOAT_EQ(hmap::flow_fixing_priority_flood(z_one)(0, 0), 0.5f);
 }

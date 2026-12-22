@@ -15,8 +15,8 @@
 #include "highmap/array.hpp"
 #include "highmap/local_metrics.hpp"
 #include "highmap/range.hpp"
+#include "highmap/spatial/uv_tile.hpp"
 #include "highmap/virtual_array/communicator.hpp"
-#include "highmap/virtual_array/tile_region.hpp"
 
 namespace hmap
 {
@@ -260,9 +260,9 @@ Array select_interval(const Array &array, float value1, float value2);
  * **Result**
  * @image html ex_select_inward_outward_slope.png
  */
-Array select_inward_outward_slope(const Array &array,
-                                  glm::vec2    center = {0.5f, 0.5f},
-                                  glm::vec4    bbox = {0.f, 1.f, 0.f, 1.f});
+Array select_inward_outward_slope(const Array  &array,
+                                  glm::vec2     center = {0.5f, 0.5f},
+                                  const BBox2D &bbox = BBox2D::unit());
 
 /**
  * @brief Return an array with elements equal to 1 where input elements are
@@ -486,10 +486,10 @@ Array select_valley(const Array   &z,
  *                       1s.
  */
 Array smooth_mask_preserve_frontier(
-    const Array      &mask,
-    float             feather_width,
-    const TileRegion &region = TileRegion::dummy(),
-    ICommunicator    &comm = SingleArrayComm::instance());
+    const Array   &mask,
+    float          feather_width,
+    const UvTile  &region = UvTile::dummy(),
+    ICommunicator &comm = SingleArrayComm::instance());
 
 } // namespace hmap
 
@@ -507,25 +507,21 @@ Array select_cavities(const Array   &array,
  * @brief Computes a soil–flow selection map based on terrain gradient, river
  * mask, and smoothing parameters.
  *
- * @param  z                       Input heightmap.
- * @param  ir_gradient             Radius used for the morphological gradient.
- * @param  gradient_weight         Weight applied to the gradient magnitude.
- * @param  gradient_scaling_factor Scaling factor applied to the gradient;
- *                                 defaults to z.shape.x if <= 0.
- * @param  talus_ref               Reference talus value for river extraction;
- *                                 defaults to 1.f / z.shape.x if <= 0.
- * @param  clipping_ratio          Clipping ratio used in the river selection
- *                                 step.
- * @param  flow_gamma              Gamma correction exponent applied to the
- *                                 river mask; 1.0 disables correction.
- * @param  k_smooth                Smoothing parameter for the maximum blending.
- * @param  normalize               If true, normalize and clip output to [0, 1]
- *                                 using standard deviation with a smooth
- *                                 transition.
- * @param  comm                    Communicator for collective normalization.
+ * @param  z               Input heightmap.
+ * @param  ir_gradient     Radius used for the morphological gradient.
+ * @param  gradient_weight Weight applied to the gradient magnitude.
+ * @param  talus_ref       Reference talus value for river extraction;
+ *                         defaults to 1.f / z.shape.x if <= 0.
+ * @param  clipping_ratio  Clipping ratio used in the river selection step.
+ * @param  flow_gamma      Gamma correction exponent applied to the river mask;
+ *                         1.0 disables correction.
+ * @param  k_smooth        Smoothing parameter for the maximum blending.
+ * @param  normalize       If true, normalize and clip output to [0, 1] using
+ *                         standard deviation with a smooth transition.
+ * @param  comm            Communicator for collective normalization.
  *
- * @return                         A 2D Array representing the final soil-flow
- *                                 selection mask.
+ * @return                 A 2D Array representing the final soil-flow selection
+ *                         mask.
  *
  * **Example**
  * @include ex_select_soil_weathered.cpp
@@ -536,7 +532,6 @@ Array select_cavities(const Array   &array,
 Array select_soil_flow(const Array   &z,
                        int            ir_gradient = 1,
                        float          gradient_weight = 1.f,
-                       float          gradient_scaling_factor = 0.f,
                        float          flow_weight = 0.05f,
                        float          talus_ref = 0.f,
                        float          clipping_ratio = 50.f,
@@ -663,12 +658,12 @@ Array select_soil_weathered(const Array &z,
  * @param  comm        Communicator for collective normalization.
  * @return             Array Output slope array.
  */
-Array select_slope(const Array      &z,
-                   int               ir = 0,
-                   bool              normalize = false,
-                   MinMaxKernel      kernel_type = MinMaxKernel::OCTAGON,
-                   const TileRegion &region = TileRegion::dummy(),
-                   ICommunicator    &comm = SingleArrayComm::instance());
+Array select_slope(const Array   &z,
+                   int            ir = 0,
+                   bool           normalize = false,
+                   MinMaxKernel   kernel_type = MinMaxKernel::OCTAGON,
+                   const UvTile  &region = UvTile::dummy(),
+                   ICommunicator &comm = SingleArrayComm::instance());
 
 /*! @brief See hmap::select_valley */
 Array select_valley(const Array   &z,

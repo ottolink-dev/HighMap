@@ -1,5 +1,7 @@
+#include <opencv2/core.hpp>
+
 #include "highmap/array.hpp"
-#include "highmap/dbg/assert.hpp"
+#include "highmap/internal/assert.hpp"
 #include "highmap/primitives.hpp"
 
 #include <gtest/gtest.h>

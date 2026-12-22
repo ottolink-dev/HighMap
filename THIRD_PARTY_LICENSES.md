@@ -1,5 +1,11 @@
 # Third Party Licenses
 
+## Assimp
+
+HighMap bundles Assimp v6.0.5 with an export-memory patch. The BSD license is
+reproduced in [external/patches/assimp-LICENSE](external/patches/assimp-LICENSE);
+see [patch details](external/patches/README.md) for the source revision and API contract.
+
 ## Project: https://www.shadertoy.com/view/clGyWm
 - URL: https://www.shadertoy.com/view/clGyWm
 - License: MIT License

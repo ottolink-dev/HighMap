@@ -19,3 +19,4 @@
 #include "highmap/geometry/path.hpp"
 #include "highmap/geometry/point.hpp"
 #include "highmap/geometry/point_sampling.hpp"
+#include "highmap/geometry/tiled_heightmap.hpp"

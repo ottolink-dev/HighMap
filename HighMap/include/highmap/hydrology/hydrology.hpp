@@ -26,10 +26,13 @@
 #include <limits>
 
 #include "highmap/array.hpp"
+#include "highmap/colorize.hpp"
 #include "highmap/geometry/grids.hpp"
 #include "highmap/geometry/path.hpp"
-#include "highmap/hydrology/drainage_basin_cell_based.hpp"
+#include "highmap/hydrology/flow_graph.hpp"
+#include "highmap/hydrology/snowpack_parameters.hpp"
 #include "highmap/math/profiles.hpp"
+#include "highmap/texture.hpp"
 #include "highmap/virtual_array/virtual_array.hpp"
 
 namespace hmap
@@ -57,9 +60,9 @@ class TerrainTriMesh;
  * **Result**
  * @image html ex_basin_id.png
  */
-Array basin_id(const Array        &z,
-               FlowDirectionMethod fd_method = FlowDirectionMethod::FDM_D8,
-               bool                remove_lakes = true);
+Array basin_id(const Array &z,
+               bool         fast_approx = false,
+               bool         remove_lakes = true);
 
 /**
  * @brief Blends and carves smooth riverbanks around modified riverbed profiles.
@@ -207,14 +210,14 @@ Array flooding_uniform_level(const Array &z, float zref);
  * @image html ex_flooding_from_point.png
  */
 Array flooding_from_boundaries(
-    const Array      &z,
-    float             zref,
-    bool              from_east = true,
-    bool              from_west = true,
-    bool              from_north = true,
-    bool              from_south = true,
-    const TileRegion &region = TileRegion::dummy(),
-    ICommunicator    &comm = SingleArrayComm::instance());
+    const Array   &z,
+    float          zref,
+    bool           from_east = true,
+    bool           from_west = true,
+    bool           from_north = true,
+    bool           from_south = true,
+    const UvTile  &region = UvTile::dummy(),
+    ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief Flood terrain starting from a single seed point.
@@ -238,8 +241,8 @@ Array flooding_from_point(const Array &z,
                           int          i,
                           int          j,
                           float depth_min = std::numeric_limits<float>::max(),
-                          const TileRegion &region = TileRegion::dummy(),
-                          ICommunicator    &comm = SingleArrayComm::instance());
+                          const UvTile  &region = UvTile::dummy(),
+                          ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief Flood terrain starting from multiple seed points.
@@ -264,8 +267,8 @@ Array flooding_from_point(const Array            &z,
                           const std::vector<int> &i,
                           const std::vector<int> &j,
                           float depth_min = std::numeric_limits<float>::max(),
-                          const TileRegion &region = TileRegion::dummy(),
-                          ICommunicator    &comm = SingleArrayComm::instance());
+                          const UvTile  &region = UvTile::dummy(),
+                          ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief Estimate lake water depths on a terrain by filling depressions.
@@ -296,9 +299,9 @@ Array flooding_from_point(const Array            &z,
  * **Result**
  * @image html ex_flooding_lake_system.png
  */
-Array flooding_lake_system(const Array      &z,
-                           float             surface_threshold = 0.f,
-                           const TileRegion &region = TileRegion::dummy(),
+Array flooding_lake_system(const Array   &z,
+                           float          surface_threshold = 0.f,
+                           const UvTile  &region = UvTile::dummy(),
                            ICommunicator &comm = SingleArrayComm::instance());
 
 /**
@@ -384,7 +387,7 @@ Array flow_accumulation_stochastic(const Array  &z,
  *                    streams.
  * @param  iterations Maximum number of boundary exchange iterations across
  *                    tiles (0 defaults to auto: grid diameter).
- * @param  region     TileRegion descriptor for tiled domain positioning.
+ * @param  region     UvTile descriptor for tiled domain positioning.
  * @param  comm       Communicator for multi-tile synchronization.
  * @return            Array An array where each cell contains the computed flow
  *                    accumulation.
@@ -399,10 +402,10 @@ Array flow_accumulation_stochastic(const Array  &z,
  *
  * @see               flow_direction_dinf, flow_accumulation_d8
  */
-Array flow_accumulation_dinf(const Array      &z,
-                             float             talus_ref = 0.1f,
-                             int               iterations = 0,
-                             const TileRegion &region = {},
+Array flow_accumulation_dinf(const Array   &z,
+                             float          talus_ref = 0.1f,
+                             int            iterations = 0,
+                             const UvTile  &region = {},
                              ICommunicator &comm = SingleArrayComm::instance());
 
 /**
@@ -427,7 +430,7 @@ Array flow_accumulation_dinf(const Array      &z,
  * @param  bbox       Bounding box used for noise generation.
  * @param  iterations Maximum number of boundary exchange iterations across
  *                    tiles (0 defaults to auto).
- * @param  region     TileRegion descriptor for tiled domain positioning.
+ * @param  region     UvTile descriptor for tiled domain positioning.
  * @param  comm       Communicator for multi-tile synchronization.
  *
  * @return            Averaged flow accumulation array.
@@ -442,17 +445,17 @@ Array flow_accumulation_dinf(const Array      &z,
  */
 
 Array flow_accumulation_dinf_perturbed(
-    const Array      &z,
-    float             talus_ref,
-    int               nsamples,
-    glm::vec2         kw,
-    std::uint32_t     seed,
-    float             amp,
-    const Array      *p_perturb_scaling = nullptr,
-    glm::vec4         bbox = {0.f, 1.f, 0.f, 1.f},
-    int               iterations = 0,
-    const TileRegion &region = {},
-    ICommunicator    &comm = SingleArrayComm::instance());
+    const Array   &z,
+    float          talus_ref,
+    int            nsamples,
+    glm::vec2      kw,
+    std::uint32_t  seed,
+    float          amp,
+    const Array   *p_perturb_scaling = nullptr,
+    const UvRect  &uv_rect = UvRect::unit(),
+    int            iterations = 0,
+    const UvTile  &region = {},
+    ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief Computes the flow direction from each cell to its downslope neighbor
@@ -540,18 +543,17 @@ Array flow_fixing(const Array &z,
  *                          Y.
  * @return                  Array with unbroken flow paths.
  */
-Array flow_fixing_drainage_basin(
-    const Array        &z,
-    FlowDirectionMethod fd_method = FlowDirectionMethod::FDM_D8,
-    float               riverbed_talus = 1e-4f,
-    int                 iterations = 3,
-    bool                carve_riverbed = false,
-    float               talus_riverbank = 0.01f,
-    float               merging_distance = 8.f,
-    std::uint32_t       seed = 0,
-    float               noise_strength = 0.f,
-    const Array        *p_noise_x = nullptr,
-    const Array        *p_noise_y = nullptr);
+Array flow_fixing_drainage_basin(const Array  &z,
+                                 bool          fast_approx = false,
+                                 float         riverbed_talus = 1e-4f,
+                                 int           iterations = 3,
+                                 bool          carve_riverbed = false,
+                                 float         talus_riverbank = 0.01f,
+                                 float         merging_distance = 8.f,
+                                 std::uint32_t seed = 0,
+                                 float         noise_strength = 0.f,
+                                 const Array  *p_noise_x = nullptr,
+                                 const Array  *p_noise_y = nullptr);
 
 /**
  * @brief Resolves flow sinks and unwanted upslopes using Dijkstra pathfinding
@@ -700,6 +702,44 @@ Array flow_fixing_mst_triangulated(
     const Array  *p_noise_r = nullptr);
 
 /**
+ * @brief Ensures every non-outlet cell has a strictly descending 8-neighbor
+ * flow path to a domain boundary (or custom outlet mask).
+ *
+ * Uses a single-pass exact Priority-Flood with a monotone radix heap to build a
+ * spanning forest rooted at the outlets, enforces strict monotonicity by
+ * carving (`carve_ratio = 1`), filling (`carve_ratio = 0`), or blending both
+ * solutions, and optionally widens carved channels with a strictly-increasing
+ * bank relaxation that preserves the drainage guarantee.
+ *
+ * @param  z                 Input elevation array.
+ * @param  riverbed_talus    Minimum slope enforced along flow-tree edges.
+ * @param  carve_ratio       Blend between pure fill (`0.f`) and pure breach
+ *                           carving (`1.f`).
+ * @param  order_depressions Use a min-heap inside depressions instead of a FIFO
+ *                           queue so internal paths follow low valley floors.
+ * @param  carve_riverbed    Whether to widen carved channels with a monotonic
+ *                           bank-relaxation pass.
+ * @param  talus_riverbank   Target riverbank slope for channel widening.
+ * @param  shoulder_height   Vertical height scale over which riverbank slope
+ *                           tapers smoothly toward untouched terrain (`0.f` for
+ *                           constant linear talus walls).
+ * @param  p_noise_r         Optional noise array modulating riverbank slope.
+ * @param  p_outlets         Optional binary outlet mask (row-major `nx * ny`,
+ *                           x-fastest). When `nullptr`, all border cells act as
+ *                           outlets.
+ * @return                   Array with guaranteed unbroken flow paths.
+ */
+Array flow_fixing_priority_flood(const Array        &z,
+                                 float               riverbed_talus = 1e-4f,
+                                 float               carve_ratio = 1.f,
+                                 bool                order_depressions = false,
+                                 bool                carve_riverbed = false,
+                                 float               talus_riverbank = 0.05f,
+                                 float               shoulder_height = 0.02f,
+                                 const Array        *p_noise_r = nullptr,
+                                 const std::uint8_t *p_outlets = nullptr);
+
+/**
  * @brief Computes the optimal flow path from a starting point to the boundary
  * of a given elevation array.
  *
@@ -824,6 +864,45 @@ Path flow_stream(const TerrainTriMesh    &mesh,
                  bool                     truncate_at_intersection = false);
 
 /**
+ * @brief Computes the flow paths of a list of sources on a terrain triangular
+ * mesh, one source after the other.
+ *
+ * Same result as calling flow_stream() for each source with the streams found
+ * so far as `existing_streams` (when `favor_stream_merging` is set). Streams
+ * with less than two points are discarded.
+ *
+ * @param  mesh                     Input triangular terrain mesh.
+ * @param  xy_starts                Starting coordinates (x, y) in [0, 1].
+ * @param  elevation_ratio          Weight for elevation difference in the cost
+ *                                  function (default: 0.5).
+ * @param  distance_exponent        Exponent for the distance/elevation term
+ *                                  (default: 2.0).
+ * @param  upward_penalization      Penalty factor for upward elevation changes
+ *                                  (default: 100.0).
+ * @param  favor_domain_center      Favor passing through the center of the
+ *                                  domain (default: false).
+ * @param  favor_stream_merging     Attract each stream to the streams of the
+ *                                  previous sources (default: true).
+ * @param  valley_radius            Radius around existing stream cells to apply
+ *                                  attraction (default: 0.02).
+ * @param  valley_factor            Attenuation factor per distance unit in
+ *                                  valley attraction (default: 0.35).
+ * @param  truncate_at_intersection Truncate path at first intersection with an
+ *                                  existing stream (default: false).
+ * @return                          The flow paths, in the order of the sources.
+ */
+std::vector<Path> flow_streams(const TerrainTriMesh         &mesh,
+                               const std::vector<glm::vec2> &xy_starts,
+                               float elevation_ratio = 0.5f,
+                               float distance_exponent = 2.f,
+                               float upward_penalization = 100.f,
+                               bool  favor_domain_center = false,
+                               bool  favor_stream_merging = true,
+                               float valley_radius = 0.02f,
+                               float valley_factor = 0.35f,
+                               bool  truncate_at_intersection = false);
+
+/**
  * @brief Generates a 2D array representing a riverbed based on a specified
  * path.
  *
@@ -869,21 +948,21 @@ Path flow_stream(const TerrainTriMesh    &mesh,
  * **Result**
  * @image html ex_generate_riverbed.png
  */
-Array generate_riverbed(const Path &path,
-                        glm::ivec2  shape,
-                        glm::vec4   bbox = {0.f, 1.f, 0.f, 1.f},
-                        bool        bezier_smoothing = false,
-                        float       depth_start = 0.01f,
-                        float       depth_end = 1.f,
-                        float       slope_start = 64.f,
-                        float       slope_end = 32.f,
-                        float       shape_exponent_start = 1.f,
-                        float       shape_exponent_end = 10.f,
-                        float       k_smoothing = 0.5f,
-                        int         post_filter_ir = 0,
-                        Array      *p_noise_x = nullptr,
-                        Array      *p_noise_y = nullptr,
-                        Array      *p_noise_r = nullptr);
+Array generate_riverbed(const Path   &path,
+                        glm::ivec2    shape,
+                        const UvRect &uv_rect = UvRect::unit(),
+                        bool          bezier_smoothing = false,
+                        float         depth_start = 0.01f,
+                        float         depth_end = 1.f,
+                        float         slope_start = 64.f,
+                        float         slope_end = 32.f,
+                        float         shape_exponent_start = 1.f,
+                        float         shape_exponent_end = 10.f,
+                        float         k_smoothing = 0.5f,
+                        int           post_filter_ir = 0,
+                        Array        *p_noise_x = nullptr,
+                        Array        *p_noise_y = nullptr,
+                        Array        *p_noise_r = nullptr);
 
 /**
  * @brief Convert a collection of hydrology flow paths into a connected Graph.
@@ -948,6 +1027,52 @@ Array snow_melting_map(const Array &z,
                        float        aspect_strength = 0.f,
                        float        slope_exp = 1.f,
                        float        slope_strength = 0.f);
+
+/**
+ * @brief Compute the snowpack resting on a terrain.
+ *
+ * Snowfall, wind drift, avalanches, settling and melt are solved from a coarse
+ * grid up to the resolution of the input, each level starting from the solution
+ * of the coarser one. The long range transport is thus paid on small grids and
+ * the whole solve costs a few tens of sweeps over the input: about two seconds
+ * for a 4096 x 4096 heightmap on a desktop processor.
+ *
+ * The result shows what a snow simulation is expected to show: bowls, gullies
+ * and the foot of steep slopes collect deep snow, cliffs keep next to none,
+ * windward slopes and crests are scoured while the lee side is loaded, the snow
+ * surface buries the relief smaller than the snow is deep, and below the
+ * snowline the regular cover is gone while the deep deposits remain.
+ *
+ * The results are consistent across resolutions: the same terrain computed at
+ * 1024 and at 4096 carries the same snow, the finer one with more detail.
+ *
+ * @param  z              Terrain elevation.
+ * @param  params         Solver parameters.
+ * @param  p_depth_map    Optional snowfall multiplier.
+ * @param  p_melting_map  Optional melt factor in [0, 1] (1 clears everything),
+ *                        replacing the altitude and sun based melt.
+ * @param  p_coverage     Optional ground cover in [0, 1], patchy where thin.
+ * @param  p_wind         Optional depth moved by the wind, deposit positive.
+ * @param  p_avalanche    Optional depth moved by gravity, deposit positive.
+ * @param  p_melt         Optional depth removed by melt.
+ * @param  p_repose_slope Optional repose slope used, rise over run.
+ * @return                Snow depth, in the unit of the elevation.
+ *
+ * **Example**
+ * @include ex_snowpack.cpp
+ *
+ * **Result**
+ * @image html ex_snowpack.png
+ */
+Array snowpack(const Array          &z,
+               const SnowpackParams &params = {},
+               const Array          *p_depth_map = nullptr,
+               const Array          *p_melting_map = nullptr,
+               Array                *p_coverage = nullptr,
+               Array                *p_wind = nullptr,
+               Array                *p_avalanche = nullptr,
+               Array                *p_melt = nullptr,
+               float                *p_repose_slope = nullptr);
 
 /**
  * @brief Compute water depth over a masked terrain using harmonic
@@ -1294,23 +1419,23 @@ Array flow_direction_d8(const Array &z);
  *
  * @return                         Array Final simulated water depth map.
  */
-Array flow_simulation(const Array      &z,
-                      float             water_depth,
-                      const Array      &depth_map,
-                      int               iterations,
-                      float             dt = 0.5f,
-                      bool              flux_diffusion = true,
-                      float             flux_diffusion_strength = 0.01f,
-                      float             dry_out_ratio = 0.f,
-                      const Array      *p_rain_map = nullptr,
-                      float             rain_rate = 0.f,
-                      float             evap_rate = 0.f,
-                      bool              outflow_boundaries = false,
-                      Array            *p_vel_u = nullptr,
-                      Array            *p_vel_v = nullptr,
-                      int               sync_interval = 0,
-                      const TileRegion &region = TileRegion::dummy(),
-                      ICommunicator    &comm = SingleArrayComm::instance());
+Array flow_simulation(const Array   &z,
+                      float          water_depth,
+                      const Array   &depth_map,
+                      int            iterations,
+                      float          dt = 0.5f,
+                      bool           flux_diffusion = true,
+                      float          flux_diffusion_strength = 0.01f,
+                      float          dry_out_ratio = 0.f,
+                      const Array   *p_rain_map = nullptr,
+                      float          rain_rate = 0.f,
+                      float          evap_rate = 0.f,
+                      bool           outflow_boundaries = false,
+                      Array         *p_vel_u = nullptr,
+                      Array         *p_vel_v = nullptr,
+                      int            sync_interval = 0,
+                      const UvTile  &region = UvTile::dummy(),
+                      ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief GPU viscous shallow-water flow simulation using non-linear thin-film
@@ -1335,36 +1460,36 @@ Array flow_simulation(const Array      &z,
  * @return                    Array Final simulated water depth map.
  */
 Array flow_simulation_viscous(
-    const Array      &z,
-    float             water_depth,
-    const Array      &depth_map,
-    int               iterations,
-    float             dt = -1.f,
-    float             dry_out_ratio = 0.f,
-    float             viscosity = 1.f,
-    float             power = 2.5f,
-    float             evap_rate = 0.f,
-    bool              outflow_boundaries = false,
-    int               sync_interval = 0,
-    const TileRegion &region = TileRegion::dummy(),
-    ICommunicator    &comm = SingleArrayComm::instance());
+    const Array   &z,
+    float          water_depth,
+    const Array   &depth_map,
+    int            iterations,
+    float          dt = -1.f,
+    float          dry_out_ratio = 0.f,
+    float          viscosity = 1.f,
+    float          power = 2.5f,
+    float          evap_rate = 0.f,
+    bool           outflow_boundaries = false,
+    int            sync_interval = 0,
+    const UvTile  &region = UvTile::dummy(),
+    ICommunicator &comm = SingleArrayComm::instance());
 
 /*! @brief See hmap::generate_riverbed */
-Array generate_riverbed(const Path &path,
-                        glm::ivec2  shape,
-                        glm::vec4   bbox = {0.f, 1.f, 0.f, 1.f},
-                        bool        bezier_smoothing = false,
-                        float       depth_start = 0.01f,
-                        float       depth_end = 1.f,
-                        float       slope_start = 64.f,
-                        float       slope_end = 32.f,
-                        float       shape_exponent_start = 1.f,
-                        float       shape_exponent_end = 10.f,
-                        float       k_smoothing = 0.5f,
-                        int         post_filter_ir = 0,
-                        Array      *p_noise_x = nullptr,
-                        Array      *p_noise_y = nullptr,
-                        Array      *p_noise_r = nullptr);
+Array generate_riverbed(const Path   &path,
+                        glm::ivec2    shape,
+                        const UvRect &uv_rect = UvRect::unit(),
+                        bool          bezier_smoothing = false,
+                        float         depth_start = 0.01f,
+                        float         depth_end = 1.f,
+                        float         slope_start = 64.f,
+                        float         slope_end = 32.f,
+                        float         shape_exponent_start = 1.f,
+                        float         shape_exponent_end = 10.f,
+                        float         k_smoothing = 0.5f,
+                        int           post_filter_ir = 0,
+                        Array        *p_noise_x = nullptr,
+                        Array        *p_noise_y = nullptr,
+                        Array        *p_noise_r = nullptr);
 
 /**
  * @brief Generates fine-scale snow mantle accumulation over terrain.
@@ -1461,28 +1586,28 @@ Array snow_mantle(const Array &z,
  * **Result**
  * @image html ex_snow_simulation.png
  */
-Array snow_simulation(const Array      &z,
-                      float             snow_depth,
-                      const Array      &fall_map,
-                      const Array      &melting_map,
-                      const Array      &talus,
-                      int               iterations,
-                      float             dt = 0.5f,
-                      float             fall_iterations_ratio = 1.f,
-                      float             k_snow = 0.5f,
-                      float             k_visc = 0.1f,
-                      float             k_melt_factor = 0.8f,
-                      float             k_depth_ratio = 1.f,
-                      float             k_depth_slope_ratio = 1.f,
-                      float             k_creep = 0.1f,
-                      bool              post_filter = true,
-                      float             thermal_talus_ratio = 0.2f,
-                      bool              outflow_boundaries = true,
-                      float             clamp_smin = 0.f,
-                      bool              rebase_snow_depth_to_zero = true,
-                      int               sync_interval = 0,
-                      const TileRegion &region = TileRegion::dummy(),
-                      ICommunicator    &comm = SingleArrayComm::instance());
+Array snow_simulation(const Array   &z,
+                      float          snow_depth,
+                      const Array   &fall_map,
+                      const Array   &melting_map,
+                      const Array   &talus,
+                      int            iterations,
+                      float          dt = 0.5f,
+                      float          fall_iterations_ratio = 1.f,
+                      float          k_snow = 0.5f,
+                      float          k_visc = 0.1f,
+                      float          k_melt_factor = 0.8f,
+                      float          k_depth_ratio = 1.f,
+                      float          k_depth_slope_ratio = 1.f,
+                      float          k_creep = 0.1f,
+                      bool           post_filter = true,
+                      float          thermal_talus_ratio = 0.2f,
+                      bool           outflow_boundaries = true,
+                      float          clamp_smin = 0.f,
+                      bool           rebase_snow_depth_to_zero = true,
+                      int            sync_interval = 0,
+                      const UvTile  &region = UvTile::dummy(),
+                      ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief Filters water depth values using elevation data and a given radius.
@@ -1615,5 +1740,38 @@ Path flow_stream(const ComputeMode       &cm,
                  float                    valley_radius = 0.02f,
                  float                    valley_factor = 0.35f,
                  bool                     truncate_at_intersection = false);
+
+/**
+ * @brief Computes the snowpack resting on a tiled terrain, see hmap::snowpack.
+ *
+ * Up to the cut-off resolution the snowpack is solved at once over the whole
+ * domain. Above it, the coarse levels are solved over the whole domain, the
+ * finer ones tile by tile from that solution.
+ *
+ * @param  cm                Compute mode configuration.
+ * @param  z                 Terrain elevation.
+ * @param  cutoff_resolution Largest resolution solved over the whole domain.
+ * @param  params            Solver parameters.
+ * @param  p_depth_map       Optional snowfall multiplier.
+ * @param  p_melting_map     Optional melt factor in [0, 1], replacing the
+ *                           altitude and sun based melt.
+ * @param  p_coverage        Optional ground cover in [0, 1].
+ * @param  p_wind            Optional depth moved by the wind.
+ * @param  p_avalanche       Optional depth moved by gravity.
+ * @param  p_melt            Optional depth removed by melt.
+ * @param  p_repose_slope    Optional repose slope used, rise over run.
+ * @return                   Snow depth, in the unit of the elevation.
+ */
+VirtualArray snowpack(const ComputeMode    &cm,
+                      const VirtualArray   &z,
+                      int                   cutoff_resolution = 1024,
+                      const SnowpackParams &params = {},
+                      const VirtualArray   *p_depth_map = nullptr,
+                      const VirtualArray   *p_melting_map = nullptr,
+                      VirtualArray         *p_coverage = nullptr,
+                      VirtualArray         *p_wind = nullptr,
+                      VirtualArray         *p_avalanche = nullptr,
+                      VirtualArray         *p_melt = nullptr,
+                      float                *p_repose_slope = nullptr);
 
 } // namespace hmap::va

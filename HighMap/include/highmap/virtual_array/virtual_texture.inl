@@ -6,19 +6,37 @@
 template <typename Func>
 void for_each_tile(VirtualTexture &tex, Func &&func, const ComputeMode &cm)
 {
-  std::vector<VirtualArray *> p_vas;
-  p_vas.reserve(tex.channels());
+  if (tex.empty()) return;
 
-  for (auto &ch : tex.get_arrays())
-    p_vas.push_back(&ch);
+  std::vector<VirtualArray *> p_vas = tex.channels_ptr();
 
-  for_each_tile(
-      {},
-      p_vas,
-      [&](const std::vector<const Array *> &,
-          std::vector<Array *> &out,
-          const TileRegion     &region) { func(out, region); },
-      cm);
+  constexpr bool uses_comm =
+      std::is_invocable_v<Func,
+                          std::vector<Array *> &,
+                          const UvTile &,
+                          ICommunicator &>;
+
+  if constexpr (uses_comm)
+  {
+    for_each_tile(
+        {},
+        p_vas,
+        [&](const std::vector<const Array *> &,
+            std::vector<Array *> &out,
+            const UvTile         &region,
+            ICommunicator        &comm) { func(out, region, comm); },
+        cm);
+  }
+  else
+  {
+    for_each_tile(
+        {},
+        p_vas,
+        [&](const std::vector<const Array *> &,
+            std::vector<Array *> &out,
+            const UvTile         &region) { func(out, region); },
+        cm);
+  }
 }
 
 template <typename Func>
@@ -26,46 +44,106 @@ void for_each_tile(const VirtualTexture &tex,
                    Func                &&func,
                    const ComputeMode    &cm)
 {
-  auto &mutable_tex = const_cast<VirtualTexture &>(tex);
-  std::vector<const VirtualArray *> p_vas;
-  p_vas.reserve(mutable_tex.channels());
+  if (tex.empty()) return;
 
-  for (const auto &ch : mutable_tex.get_arrays())
-    p_vas.push_back(&ch);
+  std::vector<const VirtualArray *> p_vas = tex.channels_ptr();
 
-  for_each_tile(
-      p_vas,
-      {},
-      [&](const std::vector<const Array *> &in,
-          std::vector<Array *> &,
-          const TileRegion &region) { func(in, region); },
-      cm);
+  constexpr bool uses_comm =
+      std::is_invocable_v<Func,
+                          const std::vector<const Array *> &,
+                          const UvTile &,
+                          ICommunicator &>;
+
+  if constexpr (uses_comm)
+  {
+    for_each_tile(
+        p_vas,
+        {},
+        [&](const std::vector<const Array *> &in,
+            std::vector<Array *> &,
+            const UvTile  &region,
+            ICommunicator &comm) { func(in, region, comm); },
+        cm);
+  }
+  else
+  {
+    for_each_tile(
+        p_vas,
+        {},
+        [&](const std::vector<const Array *> &in,
+            std::vector<Array *> &,
+            const UvTile &region) { func(in, region); },
+        cm);
+  }
 }
 
 template <typename Func>
 void for_each_pixel(VirtualTexture &tex, Func &&func, const ComputeMode &cm)
 {
+  if (tex.empty()) return;
+
   for_each_tile(
       tex,
-      [&](std::vector<Array *> &chs, const TileRegion &region)
+      [&](std::vector<Array *> &chs, const UvTile &region)
       {
-        int w = region.shape.x;
-        int h = region.shape.y;
-        int c = int(chs.size());
+        const int w = region.shape.x;
+        const int h = region.shape.y;
+        const int c = static_cast<int>(chs.size());
 
-        std::vector<float> px(c);
+        std::vector<float>   px(static_cast<size_t>(c));
+        std::vector<float *> rows(static_cast<size_t>(c));
 
         for (int y = 0; y < h; ++y)
+        {
+          for (int k = 0; k < c; ++k)
+            rows[k] = &(*chs[k])(0, y);
+
           for (int x = 0; x < w; ++x)
           {
             for (int k = 0; k < c; ++k)
-              px[k] = (*chs[k])(x, y);
+              px[k] = rows[k][x];
 
             func(px, x, y, region);
 
             for (int k = 0; k < c; ++k)
-              (*chs[k])(x, y) = px[k];
+              rows[k][x] = px[k];
           }
+        }
+      },
+      cm);
+}
+
+template <typename Func>
+void for_each_pixel(const VirtualTexture &tex,
+                    Func                &&func,
+                    const ComputeMode    &cm)
+{
+  if (tex.empty()) return;
+
+  for_each_tile(
+      tex,
+      [&](const std::vector<const Array *> &chs, const UvTile &region)
+      {
+        const int w = region.shape.x;
+        const int h = region.shape.y;
+        const int c = static_cast<int>(chs.size());
+
+        std::vector<float>         px(static_cast<size_t>(c));
+        std::vector<const float *> rows(static_cast<size_t>(c));
+
+        for (int y = 0; y < h; ++y)
+        {
+          for (int k = 0; k < c; ++k)
+            rows[k] = &(*chs[k])(0, y);
+
+          for (int x = 0; x < w; ++x)
+          {
+            for (int k = 0; k < c; ++k)
+              px[k] = rows[k][x];
+
+            func(px, x, y, region);
+          }
+        }
       },
       cm);
 }

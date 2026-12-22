@@ -17,14 +17,14 @@
 #include "highmap/array.hpp"
 #include "highmap/export/asset.hpp"
 #include "highmap/export/scene.hpp"
-#include "highmap/flora/forest.hpp"
 #include "highmap/geometry/cloud.hpp"
 #include "highmap/geometry/path.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/logger.hpp"
 #include "highmap/operator.hpp"
-#include "highmap/rocks/rock_field.hpp"
 #include "highmap/scatter/scatter_item.hpp"
+#include "highmap/world/flora/forest.hpp"
+#include "highmap/world/rocks/rock_field.hpp"
 
 #include "core/prim.hh"
 #include "core/typed-attribute.hh"
@@ -216,8 +216,8 @@ lightusd::GeomMesh build_usd_terrain_mesh(const Array &array,
 
   if (mesh_type == MeshType::TRI_OPTIMIZED)
   {
-    auto p_hmap = std::make_shared<Heightmap>(array.shape.y,
-                                              array.shape.x,
+    auto p_hmap = std::make_shared<Heightmap>(array.shape.x,
+                                              array.shape.y,
                                               array.get_vector());
 
     Triangulator tri(p_hmap);
@@ -228,13 +228,13 @@ lightusd::GeomMesh build_usd_terrain_mesh(const Array &array,
     auto triangles = tri.Triangles();
 
     float ax = fit_boundaries
-                   ? (array.shape.y > 1 ? 1.f / (float)(array.shape.y - 1)
-                                        : 1.f)
-                   : 1.f / (float)array.shape.y;
-    float ay = fit_boundaries
                    ? (array.shape.x > 1 ? 1.f / (float)(array.shape.x - 1)
                                         : 1.f)
                    : 1.f / (float)array.shape.x;
+    float ay = fit_boundaries
+                   ? (array.shape.y > 1 ? 1.f / (float)(array.shape.y - 1)
+                                        : 1.f)
+                   : 1.f / (float)array.shape.y;
 
     std::vector<lightusd::value::point3f> usd_points(points.size());
     for (size_t k = 0; k < points.size(); ++k)

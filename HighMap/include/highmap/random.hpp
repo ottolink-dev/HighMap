@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <random>
+#include <string>
 #include <vector>
 
 namespace hmap
@@ -38,6 +39,14 @@ float hash01(uint32_t a, uint32_t b);
  * @return   Hashed 32-bit value.
  */
 uint32_t hash32(uint32_t x);
+
+/**
+ * @brief Computes a deterministic 32-bit FNV-1a hash of a string.
+ *
+ * @param  str Input string.
+ * @return     32-bit hashed value.
+ */
+uint32_t hash_fnv1a_32(const std::string &str);
 
 /**
  * @brief Computes a deterministic 64-bit hash using the SplitMix64 algorithm.

@@ -19,7 +19,7 @@
 #include <opencv2/core.hpp>
 
 #include "highmap/algebra.hpp"
-#include "highmap/array.hpp"
+#include "highmap/array/array.hpp"
 
 namespace hmap
 {
@@ -68,6 +68,14 @@ public:
    * @param fill_value   The value to fill all channels with.
    */
   Texture(glm::ivec2 shape, int num_channels, float fill_value);
+
+  /**
+   * @brief Construct a 3-channel Texture filled with a uniform RGB color.
+   *
+   * @param shape 2D shape of the texture.
+   * @param color RGB fill color.
+   */
+  Texture(glm::ivec2 shape, const glm::vec3 &color);
 
   /**
    * @brief Construct a single-channel Texture from an Array.

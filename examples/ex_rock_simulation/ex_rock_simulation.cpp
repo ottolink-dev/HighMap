@@ -42,7 +42,7 @@ int main(void)
   hmap::RockDistribution dist(0u, 0.0005f, 0.002f, 4.f);
 
   hmap::RockSimulationOptions options;
-  options.bbox = {0.f, 1.f, 0.f, 1.f};
+  options.bbox = hmap::BBox2D::unit();
   options.time_step = 0.005f;
   options.max_steps = int(8.f * 128);
   options.gravity = 9.81f;
@@ -101,7 +101,31 @@ int main(void)
   rock_map.dump("rock_map.png");
   z_with_rocks.dump("out.png");
 
+  const float   height_ref = 2.f * dist.radius_max;
+  hmap::Texture rock_cover = hmap::rock_colorize(z_with_rocks,
+                                                 rock_elevation,
+                                                 rock_map,
+                                                 height_ref,
+                                                 0.7f,
+                                                 hmap::RKC_COVER);
+  hmap::Texture rock_depth = hmap::rock_colorize(z_with_rocks,
+                                                 rock_elevation,
+                                                 rock_map,
+                                                 height_ref,
+                                                 0.7f,
+                                                 hmap::RKC_DEPTH);
+  hmap::Texture rock_proc = hmap::rock_colorize(z_with_rocks,
+                                                rock_elevation,
+                                                rock_map,
+                                                height_ref,
+                                                0.7f,
+                                                hmap::RKC_PROCESSES);
+
+  rock_cover.to_png("rock_simulation_color_cover.png");
+  rock_depth.to_png("rock_simulation_color_depth.png");
+  rock_proc.to_png("rock_simulation_color_processes.png");
+
   std::cout << "Exported 'rock_simulation_density.png', 'rock_simulation.csv', "
-               "and 'rock_simulation_heightmap.png'.\n";
+               "'rock_simulation_heightmap.png', and rock_colorize previews.\n";
   return 0;
 }

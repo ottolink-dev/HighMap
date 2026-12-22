@@ -145,6 +145,29 @@ float smoothstep7(float x)
   return -20.f * x7 + 70.f * x6 - 84.f * x5 + 35.f * x4;
 }
 
+std::vector<float> softmax(const std::vector<float> &values, float temperature)
+{
+  if (values.empty()) return {};
+  if (values.size() == 1) return {1.f};
+
+  float max_val = *std::max_element(values.begin(), values.end());
+  float inv_temp = 1.f / std::max(temperature, 1e-6f);
+
+  std::vector<float> out(values.size());
+  float              sum = 0.f;
+
+  for (size_t i = 0; i < values.size(); ++i)
+  {
+    out[i] = std::exp((values[i] - max_val) * inv_temp);
+    sum += out[i];
+  }
+
+  for (size_t i = 0; i < out.size(); ++i)
+    out[i] /= sum;
+
+  return out;
+}
+
 float threshold(float x, float x0, float x1)
 {
   if (x < x0) return 0.f;

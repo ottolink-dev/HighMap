@@ -17,6 +17,7 @@
 #pragma once
 
 #include "highmap/array.hpp"
+#include "highmap/spatial/bbox2d.hpp"
 
 namespace hmap
 {
@@ -222,14 +223,14 @@ void clamp_max_smooth(Array &array, const Array &vmax, float k = 0.2f);
  * **Result**
  * @image html ex_clamp.png
  */
-void clamp_oblique_plane(Array    &array,
-                         float     vmax,
-                         float     angle,
-                         float     slope,
-                         bool      use_max_operator = true, // min if not
-                         float     k = 0.f,
-                         glm::vec2 center = {0.5f, 0.5f},
-                         glm::vec4 bbox = {0.f, 1.f, 0.f, 1.f});
+void clamp_oblique_plane(Array        &array,
+                         float         vmax,
+                         float         angle,
+                         float         slope,
+                         bool          use_max_operator = true, // min if not
+                         float         k = 0.f,
+                         glm::vec2     center = {0.5f, 0.5f},
+                         const BBox2D &bbox = BBox2D::unit());
 
 /**
  * @brief Clamp array values within a given interval with a smooth transition.
@@ -462,6 +463,22 @@ void remap(Array         &array,
  *                0.f).
  */
 void rescale(Array &array, float scaling, float vref = 0.f);
+
+/**
+ * @brief Return a copy of an array scaled by a factor and clamped to a range.
+ *
+ * Each element is computed as `std::clamp(x * scale, vmin, vmax)`.
+ *
+ * @param  array Input array.
+ * @param  scale Multiplicative factor applied before clamping.
+ * @param  vmin  Lower bound of the clamping range (default is 0).
+ * @param  vmax  Upper bound of the clamping range (default is 1).
+ * @return       Array Scaled and clamped copy of `array`.
+ */
+Array scale_and_clamp(const Array &array,
+                      float        scale,
+                      float        vmin = 0.f,
+                      float        vmax = 1.f);
 
 /**
  * @brief Normalize an array around its mean and clip values.

@@ -1,0 +1,2 @@
+add_executable(ex_feature_removal ex_feature_removal.cpp)
+target_link_libraries(ex_feature_removal highmap)

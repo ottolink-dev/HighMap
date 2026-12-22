@@ -40,7 +40,7 @@ void strata(Array           &z,
             bool             apply_ridge_mask,
             float            mask_gamma,
             const Array     *p_mask,
-            const glm::vec4 &bbox)
+            const UvRect    &uv_rect)
 {
   if (!validate_non_empty(z)) return;
   if (p_mask && !validate_same_shape(z, *p_mask)) return;
@@ -74,7 +74,7 @@ void strata(Array           &z,
                      apply_ridge_mask ? 1 : 0,
                      mask_gamma,
                      p_mask ? 1 : 0,
-                     bbox);
+                     uv_rect);
 
   run.write_buffer("z");
   run.execute({z.shape.x, z.shape.y});
@@ -93,7 +93,7 @@ void strata_cells(Array        &z,
                   float         occurence_probability,
                   const Array  *p_noise_x,
                   const Array  *p_noise_y,
-                  glm::vec4     bbox)
+                  const UvRect &uv_rect)
 {
   if (!validate_non_empty(z)) return;
   if (p_noise_x && !validate_same_shape(z, *p_noise_x)) return;
@@ -126,7 +126,7 @@ void strata_cells(Array        &z,
                      p_mask ? 1 : 0,
                      p_noise_x ? 1 : 0,
                      p_noise_y ? 1 : 0,
-                     bbox);
+                     uv_rect);
 
   run.write_buffer("z");
   run.execute({z.shape.x, z.shape.y});
@@ -146,7 +146,7 @@ void strata_cells(Array        &z,
                   float         occurence_probability,
                   const Array  *p_noise_x,
                   const Array  *p_noise_y,
-                  glm::vec4     bbox)
+                  const UvRect &uv_rect)
 {
   apply_with_mask(z,
                   p_mask,
@@ -164,7 +164,7 @@ void strata_cells(Array        &z,
                                  occurence_probability,
                                  p_noise_x,
                                  p_noise_y,
-                                 bbox);
+                                 uv_rect);
                   });
 }
 
@@ -184,7 +184,7 @@ void strata_cells_fbm(Array        &z,
                       float         lacunarity,
                       const Array  *p_noise_x,
                       const Array  *p_noise_y,
-                      glm::vec4     bbox)
+                      const UvRect &uv_rect)
 {
   if (!validate_non_empty(z)) return;
   if (p_noise_x && !validate_same_shape(z, *p_noise_x)) return;
@@ -209,7 +209,7 @@ void strata_cells_fbm(Array        &z,
                                             nullptr,
                                             nullptr,
                                             nullptr,
-                                            bbox);
+                                            uv_rect);
 
     dy = default_noise_amp * gpu::noise_fbm(hmap::NoiseType::SIMPLEX2,
                                             z.shape,
@@ -222,7 +222,7 @@ void strata_cells_fbm(Array        &z,
                                             nullptr,
                                             nullptr,
                                             nullptr,
-                                            bbox);
+                                            uv_rect);
 
     p_noise_x = &dx;
     p_noise_y = &dy;
@@ -230,28 +230,57 @@ void strata_cells_fbm(Array        &z,
 
   // --- Fbm layers
 
+  // same layers as strata_cells(), z and the noises staying on the device,
+  // only the wavenumbers and the amplitude change from one layer to the next
+  if (octaves <= 0) return;
+
+  const Array *p_mask = nullptr;
+
+  auto run = clwrapper::Run("strata_cells");
+
+  run.bind_buffer<float>("z", z.vector);
+
+  helper_bind_optional_buffer(run, "mask", p_mask);
+  helper_bind_optional_buffer(run, "noise_x", p_noise_x);
+  helper_bind_optional_buffer(run, "noise_y", p_noise_y);
+
+  run.bind_arguments(z.shape.x,
+                     z.shape.y,
+                     kw.x,
+                     kw.y,
+                     seed,
+                     gamma,
+                     gamma_lateral,
+                     angle,
+                     amp,
+                     /* noise_amp */ 1.f,
+                     absolute_displacement ? 1 : 0,
+                     occurence_probability,
+                     p_mask ? 1 : 0,
+                     p_noise_x ? 1 : 0,
+                     p_noise_y ? 1 : 0,
+                     uv_rect);
+
+  run.write_buffer("z");
+
   float a = 1.f;
   float m = 1.f;
 
   for (int k = 0; k < octaves; ++k)
   {
-    strata_cells(z,
-                 m * kw,
-                 a * amp,
-                 seed,
-                 gamma,
-                 gamma_lateral,
-                 angle,
-                 /* noise_amp */ 1.f,
-                 absolute_displacement,
-                 occurence_probability,
-                 p_noise_x,
-                 p_noise_y,
-                 bbox);
+    const glm::vec2 kw_layer = m * kw;
+
+    // arguments kx, ky and amp of the kernel
+    run.set_argument(6, kw_layer.x);
+    run.set_argument(7, kw_layer.y);
+    run.set_argument(12, a * amp);
+    run.execute({z.shape.x, z.shape.y});
 
     a *= persistence;
     m *= lacunarity;
   }
+
+  run.read_buffer("z");
 }
 
 void strata_cells_fbm(Array        &z,
@@ -271,7 +300,7 @@ void strata_cells_fbm(Array        &z,
                       float         lacunarity,
                       const Array  *p_noise_x,
                       const Array  *p_noise_y,
-                      glm::vec4     bbox)
+                      const UvRect &uv_rect)
 {
   apply_with_mask(z,
                   p_mask,
@@ -293,7 +322,7 @@ void strata_cells_fbm(Array        &z,
                                      lacunarity,
                                      p_noise_x,
                                      p_noise_y,
-                                     bbox);
+                                     uv_rect);
                   });
 }
 
@@ -306,7 +335,7 @@ void strata_terrace(Array        &z,
                     float         slope,
                     float         angle,
                     const Array  *p_noise,
-                    glm::vec4     bbox)
+                    const UvRect &uv_rect)
 {
   if (!validate_non_empty(z)) return;
   if (p_noise && !validate_same_shape(z, *p_noise)) return;
@@ -326,7 +355,7 @@ void strata_terrace(Array        &z,
                      slope,
                      angle,
                      p_noise ? 1 : 0,
-                     bbox);
+                     uv_rect);
 
   run.write_buffer("z");
   run.execute({z.shape.x, z.shape.y});
@@ -343,7 +372,7 @@ void strata_terrace(Array        &z,
                     float         slope,
                     float         angle,
                     const Array  *p_noise,
-                    glm::vec4     bbox)
+                    const UvRect &uv_rect)
 {
   apply_with_mask(z,
                   p_mask,
@@ -358,7 +387,7 @@ void strata_terrace(Array        &z,
                                    slope,
                                    angle,
                                    p_noise,
-                                   bbox);
+                                   uv_rect);
                   });
 }
 

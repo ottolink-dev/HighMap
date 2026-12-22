@@ -9,6 +9,7 @@
 #include "highmap/erosion/aeolian_erosion.hpp"
 #include "highmap/filters.hpp"
 #include "highmap/internal/validation.hpp"
+#include "highmap/multiscale/pyramid.hpp"
 #include "highmap/operator.hpp"
 #include "highmap/range.hpp"
 
@@ -36,7 +37,8 @@ void aeolian_erosion_multiscale(Array        &z,
                                 float         coarse_fraction,
                                 int           min_level_size,
                                 int           shadow_map_interval,
-                                int           repose_interval)
+                                int           repose_interval,
+                                float         max_abrasion_depth)
 {
   if (!validate_non_empty(z)) return;
   if (p_bedrock && !validate_same_shape(z, *p_bedrock)) return;
@@ -51,6 +53,8 @@ void aeolian_erosion_multiscale(Array        &z,
 
   Array bed(shape, 0.f);
   if (p_bedrock) bed = *p_bedrock;
+
+  Array bed_init = bed;
 
   Array sed = z - bed;
   clamp_min(sed, 0.f);
@@ -123,14 +127,19 @@ void aeolian_erosion_multiscale(Array        &z,
                       abrasion_rate,
                       repose_rate,
                       0,
-                      TileRegion::dummy(),
+                      UvTile::dummy(),
                       SingleArrayComm::instance(),
                       shadow_map_interval,
-                      repose_interval);
+                      repose_interval,
+                      max_abrasion_depth);
 
       laplace(sed, /* sigma */ 0.125f, /* iterations */ 1);
       if (abrasion_rate > 0.f)
+      {
         laplace(bed, /* sigma */ 0.125f, /* iterations */ 1);
+        if (max_abrasion_depth > 0.f)
+          bed = maximum(bed, bed_init - max_abrasion_depth);
+      }
 
       continue;
     }
@@ -147,11 +156,11 @@ void aeolian_erosion_multiscale(Array        &z,
     Array bed_l0 = bed_l;
     Array sed_l0 = sed_l;
 
-    Array veg_l;
-    Array mask_l;
-
-    if (p_vegetation) veg_l = p_vegetation->resample_to_shape(shape_l);
-    if (p_abrasion_mask) mask_l = p_abrasion_mask->resample_to_shape(shape_l);
+    Array        veg_l, mask_l;
+    const Array *p_veg_l = downsample_optional(p_vegetation, shape_l, veg_l);
+    const Array *p_mask_l = downsample_optional(p_abrasion_mask,
+                                                shape_l,
+                                                mask_l);
 
     Array z_l = bed_l + sed_l;
 
@@ -160,8 +169,8 @@ void aeolian_erosion_multiscale(Array        &z,
                     level_seed,
                     wind,
                     &bed_l,
-                    p_vegetation ? &veg_l : nullptr,
-                    p_abrasion_mask ? &mask_l : nullptr,
+                    p_veg_l,
+                    p_mask_l,
                     &sed_l,
                     &bed_l,
                     cell_size * static_cast<float>(factor),
@@ -174,10 +183,11 @@ void aeolian_erosion_multiscale(Array        &z,
                     abrasion_rate,
                     repose_rate,
                     0,
-                    TileRegion::dummy(),
+                    UvTile::dummy(),
                     SingleArrayComm::instance(),
                     shadow_map_interval,
-                    repose_interval);
+                    repose_interval,
+                    max_abrasion_depth);
 
     laplace(sed_l, /* sigma */ 0.125f, /* iterations */ 1);
     if (abrasion_rate > 0.f)
@@ -193,6 +203,8 @@ void aeolian_erosion_multiscale(Array        &z,
     {
       Array d_bed = (bed_l - bed_l0).resample_to_shape(shape);
       bed += d_bed;
+      if (max_abrasion_depth > 0.f)
+        bed = maximum(bed, bed_init - max_abrasion_depth);
     }
   }
 

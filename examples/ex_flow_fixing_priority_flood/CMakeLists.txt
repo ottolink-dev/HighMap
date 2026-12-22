@@ -1,0 +1,2 @@
+add_executable(ex_flow_fixing_priority_flood ex_flow_fixing_priority_flood.cpp)
+target_link_libraries(ex_flow_fixing_priority_flood highmap)

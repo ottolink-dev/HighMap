@@ -1,4 +1,4 @@
-#include "highmap/dbg/assert.hpp"
+#include "highmap/internal/assert.hpp"
 #include "highmap/math/array.hpp"
 #include "highmap/primitives.hpp"
 #include "highmap/range.hpp"
@@ -15,10 +15,9 @@ TEST(VirtualArrayTest, ConstructionAndProperties)
   glm::ivec2 tile_shape{32, 32};
   int        halo = 4;
 
-  VirtualArray va(shape, bbox, tile_shape, halo, StorageMode::VA_RAM);
+  VirtualArray va(shape, tile_shape, halo, StorageMode::VA_RAM);
 
   EXPECT_EQ(va.shape, shape);
-  EXPECT_EQ(va.bbox, bbox);
   EXPECT_EQ(va.tile_shape, tile_shape);
   EXPECT_EQ(va.halo, halo);
 
@@ -36,7 +35,7 @@ TEST(VirtualArrayTest, SingleTileGeometry)
   VirtualArray va(shape, tile_shape, halo, StorageMode::VA_RAM);
 
   EXPECT_EQ(va.get_ntiles(), 1);
-  TileRegion region = va.tile_region_from_tile_coords(0, 0);
+  UvTile region = va.tile_region_from_tile_coords(0, 0);
   EXPECT_EQ(region.shape.x, 16);
   EXPECT_EQ(region.shape.y, 16);
   // halos at outer boundaries are 0
@@ -53,7 +52,7 @@ TEST(VirtualArrayTest, TileCoordinateMapping)
   int          halo = 4;
   VirtualArray va(shape, tile_shape, halo, StorageMode::VA_RAM);
 
-  TileRegion r00 = va.tile_region_from_tile_coords(0, 0);
+  UvTile r00 = va.tile_region_from_tile_coords(0, 0);
   EXPECT_EQ(r00.halo.x, 0);
   EXPECT_EQ(r00.halo.y, 4);
   EXPECT_EQ(r00.halo.z, 0);
@@ -61,13 +60,13 @@ TEST(VirtualArrayTest, TileCoordinateMapping)
   EXPECT_EQ(r00.shape.x, 36);
   EXPECT_EQ(r00.shape.y, 36);
 
-  TileRegion r11 = va.tile_region_from_tile_coords(1, 1);
+  UvTile r11 = va.tile_region_from_tile_coords(1, 1);
   EXPECT_EQ(r11.halo.x, 4);
   EXPECT_EQ(r11.halo.y, 0);
   EXPECT_EQ(r11.halo.z, 4);
   EXPECT_EQ(r11.halo.w, 0);
 
-  TileRegion r_at = va.tile_region_from_global_index(40, 10);
+  UvTile r_at = va.tile_region_from_global_index(40, 10);
   EXPECT_EQ(r_at.key.tx, 1);
   EXPECT_EQ(r_at.key.ty, 0);
 }
@@ -75,26 +74,25 @@ TEST(VirtualArrayTest, TileCoordinateMapping)
 TEST(VirtualArrayTest, TileRegionInnerBbox)
 {
   glm::ivec2   shape{64, 64};
-  glm::vec4    bbox{0.f, 64.f, 0.f, 64.f};
   glm::ivec2   tile_shape{32, 32};
   int          halo = 4;
-  VirtualArray va(shape, bbox, tile_shape, halo, StorageMode::VA_RAM);
+  VirtualArray va(shape, tile_shape, halo, StorageMode::VA_RAM);
 
-  // Tile (0, 0): inner x in [0, 32], inner y in [0, 32]
-  TileRegion r00 = va.tile_region_from_tile_coords(0, 0);
-  glm::vec4  inner00 = r00.inner_bbox();
-  EXPECT_NEAR(inner00.x, 0.f, 1e-5f);
-  EXPECT_NEAR(inner00.y, 32.f, 1e-5f);
-  EXPECT_NEAR(inner00.z, 0.f, 1e-5f);
-  EXPECT_NEAR(inner00.w, 32.f, 1e-5f);
+  // Tile (0, 0): inner u in [0, 0.5], inner v in [0, 0.5]
+  UvTile r00 = va.tile_region_from_tile_coords(0, 0);
+  UvRect inner00 = r00.core_uv_rect();
+  EXPECT_NEAR(inner00.u_min, 0.f, 1e-5f);
+  EXPECT_NEAR(inner00.u_max, 0.5f, 1e-5f);
+  EXPECT_NEAR(inner00.v_min, 0.f, 1e-5f);
+  EXPECT_NEAR(inner00.v_max, 0.5f, 1e-5f);
 
-  // Tile (1, 1): inner x in [32, 64], inner y in [32, 64]
-  TileRegion r11 = va.tile_region_from_tile_coords(1, 1);
-  glm::vec4  inner11 = r11.inner_bbox();
-  EXPECT_NEAR(inner11.x, 32.f, 1e-5f);
-  EXPECT_NEAR(inner11.y, 64.f, 1e-5f);
-  EXPECT_NEAR(inner11.z, 32.f, 1e-5f);
-  EXPECT_NEAR(inner11.w, 64.f, 1e-5f);
+  // Tile (1, 1): inner u in [0.5, 1], inner v in [0.5, 1]
+  UvTile r11 = va.tile_region_from_tile_coords(1, 1);
+  UvRect inner11 = r11.core_uv_rect();
+  EXPECT_NEAR(inner11.u_min, 0.5f, 1e-5f);
+  EXPECT_NEAR(inner11.u_max, 1.f, 1e-5f);
+  EXPECT_NEAR(inner11.v_min, 0.5f, 1e-5f);
+  EXPECT_NEAR(inner11.v_max, 1.f, 1e-5f);
 }
 
 TEST(VirtualArrayTest, CellGetSet)
@@ -183,7 +181,7 @@ TEST(VirtualArrayTest, RemapAndInverse)
   // set gradient
   for_each_tile(
       va,
-      [](Array &tile, const TileRegion &region)
+      [](Array &tile, const UvTile &region)
       {
         for (int j = 0; j < region.shape.y; ++j)
           for (int i = 0; i < region.shape.x; ++i)
@@ -286,7 +284,7 @@ TEST(VirtualArrayTest, SyncOverlapBuffersOperations)
     ComputeMode  cm{.mode = ForEachMode::VA_SEQUENTIAL};
     for_each_tile(
         va,
-        [](Array &tile, const TileRegion &region)
+        [](Array &tile, const UvTile &region)
         {
           float base_val = float(region.key.tx + region.key.ty * 10);
           tile = base_val;
@@ -301,10 +299,10 @@ TEST(VirtualArrayTest, SyncOverlapBuffersOperations)
     VirtualArray va = setup_va();
     va.sync_overlap_buffers(op);
 
-    TileRegion r0 = va.tile_region_from_tile_coords(0, 0);
-    TileRegion r1 = va.tile_region_from_tile_coords(1, 0);
-    Array     &t0 = va.storage->get_tile(r0);
-    Array     &t1 = va.storage->get_tile(r1);
+    UvTile r0 = va.tile_region_from_tile_coords(0, 0);
+    UvTile r1 = va.tile_region_from_tile_coords(1, 0);
+    Array &t0 = va.storage->get_tile(r0);
+    Array &t1 = va.storage->get_tile(r1);
 
     int pbuf = t0.shape.x - 2 * halo;
     EXPECT_FLOAT_EQ(t0(pbuf, 0), 0.5f);
@@ -319,10 +317,10 @@ TEST(VirtualArrayTest, SyncOverlapBuffersOperations)
     VirtualArray va = setup_va();
     va.sync_overlap_buffers(SyncOperation::CopyFirst);
 
-    TileRegion r0 = va.tile_region_from_tile_coords(0, 0);
-    TileRegion r1 = va.tile_region_from_tile_coords(1, 0);
-    Array     &t0 = va.storage->get_tile(r0);
-    Array     &t1 = va.storage->get_tile(r1);
+    UvTile r0 = va.tile_region_from_tile_coords(0, 0);
+    UvTile r1 = va.tile_region_from_tile_coords(1, 0);
+    Array &t0 = va.storage->get_tile(r0);
+    Array &t1 = va.storage->get_tile(r1);
 
     int pbuf = t0.shape.x - 2 * halo;
     EXPECT_FLOAT_EQ(t0(pbuf, 0), 0.f);
@@ -337,10 +335,10 @@ TEST(VirtualArrayTest, SyncOverlapBuffersOperations)
     VirtualArray va = setup_va();
     va.sync_overlap_buffers(SyncOperation::CopySecond);
 
-    TileRegion r0 = va.tile_region_from_tile_coords(0, 0);
-    TileRegion r1 = va.tile_region_from_tile_coords(1, 0);
-    Array     &t0 = va.storage->get_tile(r0);
-    Array     &t1 = va.storage->get_tile(r1);
+    UvTile r0 = va.tile_region_from_tile_coords(0, 0);
+    UvTile r1 = va.tile_region_from_tile_coords(1, 0);
+    Array &t0 = va.storage->get_tile(r0);
+    Array &t1 = va.storage->get_tile(r1);
 
     int pbuf = t0.shape.x - 2 * halo;
     EXPECT_FLOAT_EQ(t0(pbuf, 0), 1.f);
@@ -355,10 +353,10 @@ TEST(VirtualArrayTest, SyncOverlapBuffersOperations)
     VirtualArray va = setup_va();
     va.sync_overlap_buffers(SyncOperation::Min);
 
-    TileRegion r0 = va.tile_region_from_tile_coords(0, 0);
-    TileRegion r1 = va.tile_region_from_tile_coords(1, 0);
-    Array     &t0 = va.storage->get_tile(r0);
-    Array     &t1 = va.storage->get_tile(r1);
+    UvTile r0 = va.tile_region_from_tile_coords(0, 0);
+    UvTile r1 = va.tile_region_from_tile_coords(1, 0);
+    Array &t0 = va.storage->get_tile(r0);
+    Array &t1 = va.storage->get_tile(r1);
 
     int pbuf = t0.shape.x - 2 * halo;
     EXPECT_FLOAT_EQ(t0(pbuf, 0), 0.f);
@@ -373,10 +371,10 @@ TEST(VirtualArrayTest, SyncOverlapBuffersOperations)
     VirtualArray va = setup_va();
     va.sync_overlap_buffers(SyncOperation::Max);
 
-    TileRegion r0 = va.tile_region_from_tile_coords(0, 0);
-    TileRegion r1 = va.tile_region_from_tile_coords(1, 0);
-    Array     &t0 = va.storage->get_tile(r0);
-    Array     &t1 = va.storage->get_tile(r1);
+    UvTile r0 = va.tile_region_from_tile_coords(0, 0);
+    UvTile r1 = va.tile_region_from_tile_coords(1, 0);
+    Array &t0 = va.storage->get_tile(r0);
+    Array &t1 = va.storage->get_tile(r1);
 
     int pbuf = t0.shape.x - 2 * halo;
     EXPECT_FLOAT_EQ(t0(pbuf, 0), 1.f);
@@ -391,10 +389,10 @@ TEST(VirtualArrayTest, SyncOverlapBuffersOperations)
     VirtualArray va = setup_va();
     va.sync_overlap_buffers(SyncOperation::SmoothBlend);
 
-    TileRegion r0 = va.tile_region_from_tile_coords(0, 0);
-    TileRegion r1 = va.tile_region_from_tile_coords(1, 0);
-    Array     &t0 = va.storage->get_tile(r0);
-    Array     &t1 = va.storage->get_tile(r1);
+    UvTile r0 = va.tile_region_from_tile_coords(0, 0);
+    UvTile r1 = va.tile_region_from_tile_coords(1, 0);
+    Array &t0 = va.storage->get_tile(r0);
+    Array &t1 = va.storage->get_tile(r1);
 
     int pbuf = t0.shape.x - 2 * halo;
     EXPECT_FLOAT_EQ(t0(pbuf, 0), t1(0, 0));
@@ -413,10 +411,10 @@ TEST(VirtualArrayTest, SyncOverlapBuffersOperations)
     VirtualArray va = setup_va();
     va.sync_overlap_buffers(SyncOperation::Sum);
 
-    TileRegion r0 = va.tile_region_from_tile_coords(0, 0);
-    TileRegion r1 = va.tile_region_from_tile_coords(1, 0);
-    Array     &t0 = va.storage->get_tile(r0);
-    Array     &t1 = va.storage->get_tile(r1);
+    UvTile r0 = va.tile_region_from_tile_coords(0, 0);
+    UvTile r1 = va.tile_region_from_tile_coords(1, 0);
+    Array &t0 = va.storage->get_tile(r0);
+    Array &t1 = va.storage->get_tile(r1);
 
     int pbuf = t0.shape.x - 2 * halo;
     EXPECT_FLOAT_EQ(t0(pbuf, 0), 1.f); // 0 + 1
@@ -532,7 +530,7 @@ TEST(VirtualArrayTest, MPICollectiveMinTiledVsNonTiled)
 
     for_each_tile(
         va,
-        [&](const Array &tile, const TileRegion &, ICommunicator &comm)
+        [&](const Array &tile, const UvTile &, ICommunicator &comm)
         {
           va_min = tile.min(comm);
           va_max = tile.max(comm);
@@ -589,7 +587,7 @@ TEST(VirtualArrayTest, MPICollectiveMinTiledVsNonTiled)
     std::vector<float> va_unique;
     for_each_tile(
         va_labels,
-        [&](const Array &tile, const TileRegion &, ICommunicator &comm)
+        [&](const Array &tile, const UvTile &, ICommunicator &comm)
         { va_unique = tile.unique_values(comm); },
         cm_seq);
 
@@ -606,7 +604,7 @@ TEST(VirtualArrayTest, MPICollectiveMinTiledVsNonTiled)
     // Fill each tile with a value corresponding to its tile index
     for_each_tile(
         va_sync,
-        [](Array &tile, const TileRegion &region, ICommunicator &comm)
+        [](Array &tile, const UvTile &region, ICommunicator &comm)
         {
           float tile_val = static_cast<float>(region.key.tx +
                                               region.key.ty * 10);
@@ -620,7 +618,7 @@ TEST(VirtualArrayTest, MPICollectiveMinTiledVsNonTiled)
 
     // Verify west-to-east neighbor halo on tile (1, 0) received tile (0, 0)'s
     // value
-    TileRegion   r10 = va_sync.tile_region_from_tile_coords(1, 0);
+    UvTile       r10 = va_sync.tile_region_from_tile_coords(1, 0);
     const Array &tile10 = va_sync.storage->get_tile(r10);
     // Western halo is at x in [0, va_halo)
     EXPECT_FLOAT_EQ(tile10(0, tile10.shape.y / 2),
@@ -648,8 +646,7 @@ TEST(VirtualArrayTest, MPICollectiveMinTiledVsNonTiled)
 
     for_each_tile(
         va_post,
-        [&](Array &tile, const TileRegion &)
-        { smooth_cpulse(tile, smooth_ir); },
+        [&](Array &tile, const UvTile &) { smooth_cpulse(tile, smooth_ir); },
         cm_dist);
     va_post.sync_overlap_buffers();
     Array res_post = va_post.to_array(cm_dist);
@@ -660,7 +657,7 @@ TEST(VirtualArrayTest, MPICollectiveMinTiledVsNonTiled)
 
     for_each_tile(
         va_comm,
-        [&](Array &tile, const TileRegion &region, ICommunicator &comm)
+        [&](Array &tile, const UvTile &region, ICommunicator &comm)
         { gpu::smooth_cpulse(tile, smooth_ir, nullptr, region, comm); },
         cm_dist);
     Array res_comm = va_comm.to_array(cm_dist);
@@ -699,7 +696,7 @@ TEST(VirtualArrayTest, MPICollectiveMinTiledVsNonTiled)
 
     for_each_tile(
         va_remap,
-        [](Array &tile, const TileRegion &, ICommunicator &comm)
+        [](Array &tile, const UvTile &, ICommunicator &comm)
         { remap(tile, 0.f, 1.f, comm); },
         cm_dist);
 
@@ -712,7 +709,7 @@ TEST(VirtualArrayTest, MPICollectiveMinTiledVsNonTiled)
 
     for_each_tile(
         va_norm,
-        [](Array &tile, const TileRegion &, ICommunicator &comm)
+        [](Array &tile, const UvTile &, ICommunicator &comm)
         { normalize_and_clip(tile, 2.0f, true, false, comm); },
         cm_dist);
 
@@ -757,8 +754,7 @@ TEST(VirtualArrayTest, SchedulerCooperativeExceptionPropagation)
   ComputeMode  cm{.mode = ForEachMode::VA_SEQUENTIAL};
 
   // One tile throws an exception inside collective operation
-  auto faulty_lambda =
-      [](Array &, const TileRegion &region, ICommunicator &comm)
+  auto faulty_lambda = [](Array &, const UvTile &region, ICommunicator &comm)
   {
     if (region.key.tx == 1 && region.key.ty == 1)
     {
@@ -768,4 +764,330 @@ TEST(VirtualArrayTest, SchedulerCooperativeExceptionPropagation)
   };
 
   EXPECT_THROW(for_each_tile(va, faulty_lambda, cm), std::runtime_error);
+}
+
+TEST(VirtualArrayTest, ConstForEachTileDoesNotMutateOrScatter)
+{
+  const glm::ivec2 shape{32, 32};
+  const glm::ivec2 tile_shape{16, 16};
+  const int        halo = 2;
+
+  for (auto mode : {StorageMode::VA_RAM, StorageMode::VA_DISK_LRU_STREAM})
+  {
+    VirtualArray va(shape, tile_shape, halo, mode);
+    Array        src(shape);
+    for (int j = 0; j < shape.y; ++j)
+      for (int i = 0; i < shape.x; ++i)
+        src(i, j) = float(i * 3 + j * 7);
+
+    ComputeMode cm_init{.mode = ForEachMode::VA_SEQUENTIAL};
+    va.from_array(src, cm_init);
+
+    const VirtualArray &cva = va;
+    ComputeMode cm_sa{.mode = ForEachMode::VA_SINGLE_ARRAY, .stride = 2};
+
+    float seen_sum = 0.f;
+    for_each_tile(
+        cva,
+        [&](const Array &tile, const UvTile &) { seen_sum += tile.sum(); },
+        cm_sa);
+    EXPECT_GT(seen_sum, 0.f);
+
+    (void)cva.min(cm_sa);
+    (void)cva.max(cm_sa);
+    (void)cva.range(cm_sa);
+    (void)cva.to_array(cm_sa);
+
+    EXPECT_TRUE(cva.storage->overlaps_synced.load());
+    Array after = cva.to_array(cm_init);
+    EXPECT_EQ(after.vector, src.vector);
+  }
+}
+
+TEST(VirtualArrayTest, ReductionsUnderSingleArrayMode)
+{
+  const glm::ivec2 shape{32, 32};
+  const glm::ivec2 tile_shape{16, 16};
+
+  for (float val : {5.0f, -5.0f})
+  {
+    for (auto mode : {ForEachMode::VA_SEQUENTIAL,
+                      ForEachMode::VA_DISTRIBUTED,
+                      ForEachMode::VA_SINGLE_ARRAY})
+    {
+      VirtualArray va(shape, tile_shape, 2, StorageMode::VA_RAM);
+      ComputeMode  cm{.mode = mode,
+                      .stride = (mode == ForEachMode::VA_SINGLE_ARRAY ? 2 : 1)};
+      va.fill(val, cm);
+
+      EXPECT_FLOAT_EQ(va.min(cm), val);
+      EXPECT_FLOAT_EQ(va.max(cm), val);
+      EXPECT_FLOAT_EQ(va.range(cm).x, val);
+      EXPECT_FLOAT_EQ(va.range(cm).y, val);
+      EXPECT_FLOAT_EQ(va.sum(cm), val * 32.f * 32.f);
+      EXPECT_FLOAT_EQ(va.mean(cm), val);
+
+      va.remap(0.f, 1.f, cm);
+      EXPECT_FLOAT_EQ(va.min(cm), 0.f);
+      EXPECT_FLOAT_EQ(va.max(cm), 0.f);
+
+      va.inverse(cm);
+      EXPECT_FLOAT_EQ(va.min(cm), 0.f);
+    }
+  }
+}
+
+TEST(VirtualArrayTest, CopyFromAndCloneEmptyVsDeep)
+{
+  const glm::ivec2 shape{32, 32};
+  const glm::ivec2 tile_shape{16, 16};
+  ComputeMode      cm{.mode = ForEachMode::VA_SEQUENTIAL};
+
+  for (auto mode : {StorageMode::VA_RAM, StorageMode::VA_DISK_LRU_STREAM})
+  {
+    VirtualArray src(shape, tile_shape, 2, mode);
+    src.fill(7.0f, cm);
+
+    VirtualArray dst;
+    dst.copy_from(src, cm, false);
+    EXPECT_EQ(dst.live_tile_count(), 0u);
+    EXPECT_FLOAT_EQ(dst.mean(cm), 0.f);
+
+    auto empty_clone = src.clone(cm, false);
+    EXPECT_EQ(empty_clone->live_tile_count(), 0u);
+    EXPECT_FLOAT_EQ(empty_clone->mean(cm), 0.f);
+
+    auto deep_clone = src.clone(cm, true);
+    EXPECT_FLOAT_EQ(deep_clone->mean(cm), 7.0f);
+
+    src.fill(1.0f, cm);
+    EXPECT_FLOAT_EQ(deep_clone->mean(cm), 7.0f);
+  }
+}
+
+TEST(VirtualArrayTest, SumPerTileDistributedDeterministic)
+{
+  const glm::ivec2 shape{64, 64};
+  const glm::ivec2 tile_shape{16, 16};
+  const int        halo = 2;
+
+  VirtualArray va(shape, tile_shape, halo, StorageMode::VA_RAM);
+  VirtualArray excl(shape, tile_shape, halo, StorageMode::VA_RAM);
+  ComputeMode  cm_seq{.mode = ForEachMode::VA_SEQUENTIAL};
+  ComputeMode  cm_dist{.mode = ForEachMode::VA_DISTRIBUTED};
+
+  Array data(shape, 1.5f);
+  Array mask(shape, 0.f);
+  for (int j = 32; j < 64; ++j)
+    for (int i = 0; i < 64; ++i)
+      mask(i, j) = 1.f;
+
+  va.from_array(data, cm_seq);
+  excl.from_array(mask, cm_seq);
+
+  std::vector<float> sums_seq, sums_dist;
+  float              inner_seq = 0.f, inner_dist = 0.f;
+
+  sum_per_tile(va, sums_seq, &inner_seq, &excl, 0.5f, cm_seq);
+  sum_per_tile(va, sums_dist, &inner_dist, &excl, 0.5f, cm_dist);
+
+  EXPECT_EQ(sums_seq, sums_dist);
+  EXPECT_FLOAT_EQ(inner_seq, inner_dist);
+  EXPECT_NEAR(inner_dist, 64.f * 32.f * 1.5f, 1e-3f);
+}
+
+TEST(VirtualArrayTest, DistributedCollectiveExceptionDoesNotDeadlock)
+{
+  const glm::ivec2 shape{32, 32};
+  const glm::ivec2 tile_shape{16, 16};
+  VirtualArray     va(shape, tile_shape, 2, StorageMode::VA_RAM);
+  ComputeMode      cm{.mode = ForEachMode::VA_DISTRIBUTED};
+
+  auto faulty_lambda = [](Array &tile, const UvTile &region, ICommunicator &comm)
+  {
+    if (region.key.tx == 1 && region.key.ty == 1)
+    {
+      throw std::runtime_error("intentional error in distributed mode");
+    }
+    comm.barrier();
+    (void)comm.all_reduce(1.f, ReduceOp::Sum);
+    comm.sync_overlap_buffers(tile, region, SyncOperation::Average);
+  };
+
+  EXPECT_THROW(for_each_tile(va, faulty_lambda, cm), std::runtime_error);
+}
+
+TEST(VirtualArrayTest, EdgeCaseShapesAndParameters)
+{
+  ComputeMode cm{.mode = ForEachMode::VA_SEQUENTIAL};
+
+  // Default-constructed / empty VirtualArray
+  {
+    VirtualArray empty_va;
+    EXPECT_TRUE(empty_va.empty());
+    EXPECT_FLOAT_EQ(empty_va.mean(cm), 0.f);
+    EXPECT_FLOAT_EQ(empty_va.min(cm), 0.f);
+    EXPECT_FLOAT_EQ(empty_va.max(cm), 0.f);
+    EXPECT_TRUE(empty_va.unique_values(cm).empty());
+    empty_va.sync_overlap_buffers();
+    auto cloned = empty_va.clone(cm, true);
+    EXPECT_TRUE(cloned->empty());
+  }
+
+  // Degenerate 1-cell dimensions
+  for (glm::ivec2 s : {glm::ivec2{1, 1}, glm::ivec2{1, 17}, glm::ivec2{17, 1}})
+  {
+    Array        src(s, 3.25f);
+    VirtualArray va(s, {8, 8}, 0, StorageMode::VA_RAM);
+
+    va.from_array(src, cm);
+    EXPECT_FLOAT_EQ(va.get_bilinear(0.5f, 0.5f), 3.25f);
+    EXPECT_FLOAT_EQ(va.mean(cm), 3.25f);
+
+    va.from_array_bilinear(src, cm);
+    EXPECT_FLOAT_EQ(va.mean(cm), 3.25f);
+
+    va.from_array_bicubic(src, cm);
+    EXPECT_FLOAT_EQ(va.mean(cm), 3.25f);
+
+    Array out = va.to_array({1, 1}, cm);
+    EXPECT_FLOAT_EQ(out(0, 0), 3.25f);
+  }
+
+  // range_percentile: bins == 0 and low == range.x overwrite guard
+  {
+    VirtualArray va({16, 16}, {8, 8}, 0, StorageMode::VA_RAM);
+    Array        a(va.shape, 0.f);
+    for (int j = 8; j < 16; ++j)
+      for (int i = 0; i < 16; ++i)
+        a(i, j) = 10.f;
+    va.from_array(a, cm);
+
+    glm::vec2 zero_bins = va.range_percentile(0.1f, 0.9f, cm, 0);
+    EXPECT_FLOAT_EQ(zero_bins.x, 0.f);
+    EXPECT_FLOAT_EQ(zero_bins.y, 0.f);
+
+    glm::vec2 pct = va.range_percentile(0.05f, 0.95f, cm, 100);
+    EXPECT_FLOAT_EQ(pct.x, 0.f);
+  }
+
+  // Null leading entry in outputs still dispatches
+  {
+    VirtualArray va({16, 16}, {8, 8}, 0, StorageMode::VA_RAM);
+    TileAccess   acc;
+    acc.outputs = {nullptr, &va};
+    int calls = 0;
+    for_each_tile(
+        acc,
+        [&](const std::vector<const Array *> &,
+            std::vector<Array *> &out,
+            const UvTile &)
+        {
+          ++calls;
+          EXPECT_EQ(out[0], nullptr);
+          EXPECT_NE(out[1], nullptr);
+        },
+        cm);
+    EXPECT_EQ(calls, 4);
+  }
+}
+
+TEST(VirtualArrayTest, SyncOverlapBuffersHalo1AndSmallTile)
+{
+  const glm::ivec2 shape{16, 16};
+  const glm::ivec2 tile_shape{8, 8};
+  const int        halo = 1;
+  ComputeMode      cm{.mode = ForEachMode::VA_DISTRIBUTED};
+
+  VirtualArray va_post(shape, tile_shape, halo, StorageMode::VA_RAM);
+  VirtualArray va_comm(shape, tile_shape, halo, StorageMode::VA_RAM);
+
+  for_each_tile(
+      va_post,
+      [](Array &tile, const UvTile &region)
+      { tile = float(region.key.tx + region.key.ty * 10); },
+      cm);
+  va_post.sync_overlap_buffers(SyncOperation::SmoothBlend);
+
+  for_each_tile(
+      va_comm,
+      [](Array &tile, const UvTile &region, ICommunicator &comm)
+      {
+        tile = float(region.key.tx + region.key.ty * 10);
+        comm.sync_overlap_buffers(tile, region, SyncOperation::SmoothBlend);
+      },
+      cm);
+
+  Array a = va_post.to_array(cm);
+  Array b = va_comm.to_array(cm);
+  EXPECT_EQ(a.vector, b.vector);
+
+  // halo > tile_shape should not crash
+  VirtualArray small_tile({16, 16}, {4, 4}, 6, StorageMode::VA_RAM);
+  small_tile.fill(1.f, cm);
+  small_tile.sync_overlap_buffers(SyncOperation::Average);
+}
+
+TEST(VirtualArrayTest, SyncOverlapBuffersFull2HaloPropagation)
+{
+  const glm::ivec2 shape{32, 16};
+  const glm::ivec2 tile_shape{16, 16};
+  const int        halo = 4;
+  ComputeMode      cm{.mode = ForEachMode::VA_DISTRIBUTED};
+
+  // Average: both halves of the 2*halo overlap must match (East -> West)
+  {
+    VirtualArray va(shape, tile_shape, halo, StorageMode::VA_RAM);
+    for_each_tile(
+        va,
+        [](Array &tile, const UvTile &region)
+        { tile = (region.key.tx == 0) ? 0.f : 10.f; },
+        cm);
+
+    va.sync_overlap_buffers(SyncOperation::Average);
+
+    UvTile       r0 = va.tile_region_from_tile_coords(0, 0);
+    UvTile       r1 = va.tile_region_from_tile_coords(1, 0);
+    const Array &t0 = va.storage->get_tile_readonly(r0);
+    const Array &t1 = va.storage->get_tile_readonly(r1);
+
+    const int base = t0.shape.x - 2 * halo;
+    for (int p = 0; p < 2 * halo; ++p)
+    {
+      EXPECT_FLOAT_EQ(t0(base + p, 0), 5.f);
+      EXPECT_FLOAT_EQ(t1(p, 0), 5.f);
+    }
+
+    va.storage->release_tile(r0);
+    va.storage->release_tile(r1);
+  }
+
+  // SmoothBlend: first half blends 0 -> 10, second half copies tile1 -> tile0
+  {
+    VirtualArray va(shape, tile_shape, halo, StorageMode::VA_RAM);
+    for_each_tile(
+        va,
+        [](Array &tile, const UvTile &region)
+        { tile = (region.key.tx == 0) ? 0.f : 10.f; },
+        cm);
+
+    va.sync_overlap_buffers(SyncOperation::SmoothBlend);
+
+    UvTile       r0 = va.tile_region_from_tile_coords(0, 0);
+    UvTile       r1 = va.tile_region_from_tile_coords(1, 0);
+    const Array &t0 = va.storage->get_tile_readonly(r0);
+    const Array &t1 = va.storage->get_tile_readonly(r1);
+
+    const int base = t0.shape.x - 2 * halo;
+    EXPECT_FLOAT_EQ(t0(base, 0), 0.f);
+    EXPECT_FLOAT_EQ(t0(base + halo - 1, 0), 10.f);
+    for (int p = halo; p < 2 * halo; ++p)
+    {
+      EXPECT_FLOAT_EQ(t0(base + p, 0), 10.f);
+      EXPECT_FLOAT_EQ(t1(p, 0), 10.f);
+    }
+
+    va.storage->release_tile(r0);
+    va.storage->release_tile(r1);
+  }
 }

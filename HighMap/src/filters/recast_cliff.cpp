@@ -18,22 +18,22 @@
 #include "highmap/opencl/gpu_opencl.hpp"
 #include "highmap/operator.hpp"
 #include "highmap/range.hpp"
+#include "highmap/spatial/uv_tile.hpp"
 #include "highmap/virtual_array/communicator.hpp"
-#include "highmap/virtual_array/tile_region.hpp"
 
 namespace hmap::gpu
 {
 
-void recast_cliff(Array            &array,
-                  float             talus,
-                  int               ir,
-                  float             amplitude,
-                  float             gain,
-                  int               iterations,
-                  Array            *p_cliff_mask,
-                  int               sync_interval,
-                  const TileRegion &region,
-                  ICommunicator    &comm)
+void recast_cliff(Array         &array,
+                  float          talus,
+                  int            ir,
+                  float          amplitude,
+                  float          gain,
+                  int            iterations,
+                  Array         *p_cliff_mask,
+                  int            sync_interval,
+                  const UvTile  &region,
+                  ICommunicator &comm)
 {
   if (!validate_non_empty(array)) return;
 
@@ -77,6 +77,7 @@ void recast_cliff(Array            &array,
   float omega = 2.f / (1.f + std::sqrt(std::max(0.f, 1.f - rho_sor * rho_sor)));
 
   Array array_out = array;
+  float mean_before = array.mean();
 
   const int batch_size = (comm.size() > 1 && sync_interval > 0) ? sync_interval
                                                                 : iterations;
@@ -100,11 +101,11 @@ void recast_cliff(Array            &array,
       {
         // red cells
         run.set_argument(5, 0);
-        run.execute({nx, ny});
+        run.execute_async({nx, ny});
 
         // black cells
         run.set_argument(5, 1);
-        run.execute({nx, ny});
+        run.execute_async({nx, ny});
       }
 
       run.finish();
@@ -113,26 +114,32 @@ void recast_cliff(Array            &array,
 
     if (it_end < iterations)
     {
+      // preserve mean elevation
+      array_out += mean_before - array_out.mean();
+
       comm.sync_overlap_buffers(array_out, region, SyncOperation::SmoothBlend);
     }
   }
+
+  // preserve mean elevation
+  array_out += mean_before - array_out.mean();
 
   comm.sync_overlap_buffers(array_out, region, SyncOperation::SmoothBlend);
 
   array = std::move(array_out);
 }
 
-void recast_cliff(Array            &array,
-                  float             talus,
-                  int               ir,
-                  float             amplitude,
-                  const Array      *p_mask,
-                  float             gain,
-                  int               iterations,
-                  Array            *p_cliff_mask,
-                  int               sync_interval,
-                  const TileRegion &region,
-                  ICommunicator    &comm)
+void recast_cliff(Array         &array,
+                  float          talus,
+                  int            ir,
+                  float          amplitude,
+                  const Array   *p_mask,
+                  float          gain,
+                  int            iterations,
+                  Array         *p_cliff_mask,
+                  int            sync_interval,
+                  const UvTile  &region,
+                  ICommunicator &comm)
 {
   if (!validate_non_empty(array)) return;
   if (p_mask && !validate_same_shape(array, *p_mask)) return;
@@ -156,17 +163,17 @@ void recast_cliff(Array            &array,
   if (p_mask && p_cliff_mask) *p_cliff_mask *= *p_mask;
 }
 
-void recast_cliff_directional(Array            &array,
-                              float             talus,
-                              int               ir,
-                              float             amplitude,
-                              float             angle,
-                              float             gain,
-                              int               iterations,
-                              Array            *p_cliff_mask,
-                              int               sync_interval,
-                              const TileRegion &region,
-                              ICommunicator    &comm)
+void recast_cliff_directional(Array         &array,
+                              float          talus,
+                              int            ir,
+                              float          amplitude,
+                              float          angle,
+                              float          gain,
+                              int            iterations,
+                              Array         *p_cliff_mask,
+                              int            sync_interval,
+                              const UvTile  &region,
+                              ICommunicator &comm)
 {
   if (!validate_non_empty(array)) return;
 
@@ -185,18 +192,18 @@ void recast_cliff_directional(Array            &array,
                            comm);
 }
 
-void recast_cliff_directional(Array            &array,
-                              float             talus,
-                              int               ir,
-                              float             amplitude,
-                              float             angle,
-                              const Array      *p_mask,
-                              float             gain,
-                              int               iterations,
-                              Array            *p_cliff_mask,
-                              int               sync_interval,
-                              const TileRegion &region,
-                              ICommunicator    &comm)
+void recast_cliff_directional(Array         &array,
+                              float          talus,
+                              int            ir,
+                              float          amplitude,
+                              float          angle,
+                              const Array   *p_mask,
+                              float          gain,
+                              int            iterations,
+                              Array         *p_cliff_mask,
+                              int            sync_interval,
+                              const UvTile  &region,
+                              ICommunicator &comm)
 {
   if (!validate_non_empty(array)) return;
   if (p_mask && !validate_same_shape(array, *p_mask)) return;
@@ -216,17 +223,17 @@ void recast_cliff_directional(Array            &array,
                            comm);
 }
 
-void recast_cliff_directional(Array            &array,
-                              float             talus,
-                              int               ir,
-                              float             amplitude,
-                              const Array      &angle,
-                              float             gain,
-                              int               iterations,
-                              Array            *p_cliff_mask,
-                              int               sync_interval,
-                              const TileRegion &region,
-                              ICommunicator    &comm)
+void recast_cliff_directional(Array         &array,
+                              float          talus,
+                              int            ir,
+                              float          amplitude,
+                              const Array   &angle,
+                              float          gain,
+                              int            iterations,
+                              Array         *p_cliff_mask,
+                              int            sync_interval,
+                              const UvTile  &region,
+                              ICommunicator &comm)
 {
   recast_cliff_directional(array,
                            talus,
@@ -242,18 +249,18 @@ void recast_cliff_directional(Array            &array,
                            comm);
 }
 
-void recast_cliff_directional(Array            &array,
-                              float             talus,
-                              int               ir,
-                              float             amplitude,
-                              const Array      &angle,
-                              const Array      *p_mask,
-                              float             gain,
-                              int               iterations,
-                              Array            *p_cliff_mask,
-                              int               sync_interval,
-                              const TileRegion &region,
-                              ICommunicator    &comm)
+void recast_cliff_directional(Array         &array,
+                              float          talus,
+                              int            ir,
+                              float          amplitude,
+                              const Array   &angle,
+                              const Array   *p_mask,
+                              float          gain,
+                              int            iterations,
+                              Array         *p_cliff_mask,
+                              int            sync_interval,
+                              const UvTile  &region,
+                              ICommunicator &comm)
 {
   if (!validate_non_empty(array) || !validate_same_shape(array, angle)) return;
   if (p_mask && !validate_same_shape(array, *p_mask)) return;
@@ -332,6 +339,7 @@ void recast_cliff_directional(Array            &array,
   float omega = 2.f / (1.f + std::sqrt(std::max(0.f, 1.f - rho_sor * rho_sor)));
 
   Array array_out = array;
+  float mean_before = array.mean();
 
   const int batch_size = (comm.size() > 1 && sync_interval > 0) ? sync_interval
                                                                 : iterations;
@@ -355,11 +363,11 @@ void recast_cliff_directional(Array            &array,
       {
         // red cells
         run.set_argument(5, 0);
-        run.execute({nx, ny});
+        run.execute_async({nx, ny});
 
         // black cells
         run.set_argument(5, 1);
-        run.execute({nx, ny});
+        run.execute_async({nx, ny});
       }
 
       run.finish();
@@ -368,9 +376,15 @@ void recast_cliff_directional(Array            &array,
 
     if (it_end < iterations)
     {
+      // preserve mean elevation
+      array_out += mean_before - array_out.mean();
+
       comm.sync_overlap_buffers(array_out, region, SyncOperation::SmoothBlend);
     }
   }
+
+  // preserve mean elevation
+  array_out += mean_before - array_out.mean();
 
   comm.sync_overlap_buffers(array_out, region, SyncOperation::SmoothBlend);
 

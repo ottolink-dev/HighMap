@@ -12,6 +12,8 @@ project(highmap-root LANGUAGES C CXX)
 # -----------------------------------------------------------------------------
 
 option(HIGHMAP_ENABLE_OPENCL "" ON)
+option(HIGHMAP_ENABLE_OPENCV "Enable OpenCV support" ON)
+option(HIGHMAP_ENABLE_LIGHTUSD "Enable LightUSD (USD export) support" ON)
 option(HIGHMAP_ENABLE_LOGS "Enable logging" ON)
 option(HIGHMAP_ENABLE_EXAMPLES "" ON)
 option(HIGHMAP_ENABLE_TESTS "" ON)
@@ -109,17 +111,27 @@ set(EXECUTABLE_OUTPUT_PATH ${CMAKE_BINARY_DIR}/bin)
 # -----------------------------------------------------------------------------
 
 find_package(GSL REQUIRED COMPONENTS gsl gslcblas)
-find_package(assimp REQUIRED)
+include(external/assimp.cmake)
 find_package(glm REQUIRED)
 find_package(OpenMP REQUIRED)
-find_package(OpenCV REQUIRED)
+if(HIGHMAP_ENABLE_OPENCV)
+  find_package(OpenCV REQUIRED)
+  include_directories(${OpenCV_INCLUDE_DIRS})
+  add_compile_definitions(HIGHMAP_ENABLE_OPENCV=1)
+else()
+  add_compile_definitions(HIGHMAP_ENABLE_OPENCV=0)
+endif()
+
+if(HIGHMAP_ENABLE_LIGHTUSD)
+  add_compile_definitions(HIGHMAP_ENABLE_LIGHTUSD=1)
+else()
+  add_compile_definitions(HIGHMAP_ENABLE_LIGHTUSD=0)
+endif()
 find_package(OpenCL REQUIRED)
 find_package(OpenEXR REQUIRED)
 find_package(TIFF REQUIRED)
 find_package(nlohmann_json REQUIRED)
 find_package(zstd REQUIRED)
-
-include_directories(${OpenCV_INCLUDE_DIRS})
 
 # OpenMP
 add_compile_options($<$<COMPILE_LANGUAGE:CXX>:${OpenMP_CXX_FLAGS}>)
@@ -191,4 +203,16 @@ endif()
 if(HIGHMAP_ENABLE_BENCHMARKS)
   message(STATUS "HighMap benchmarks enabled")
   add_subdirectory(benchmarks)
+endif()
+
+option(HIGHMAP_ENABLE_STREAM_TESTS
+       "Build bounded asset export regression tests" OFF)
+if(HIGHMAP_ENABLE_STREAM_TESTS AND HIGHMAP_ENABLE_OPENCV)
+  enable_testing()
+  add_subdirectory(tests/stream_asset)
+endif()
+
+option(HIGHMAP_ENABLE_EXPORT_MEMORY_TESTS "Build export compatibility/memory probe" OFF)
+if(HIGHMAP_ENABLE_EXPORT_MEMORY_TESTS)
+  add_subdirectory(tests/export_memory)
 endif()

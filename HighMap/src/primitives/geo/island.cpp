@@ -18,6 +18,7 @@
 #include "highmap/primitives/coherent_noise.hpp"
 #include "highmap/primitives/geo.hpp"
 #include "highmap/range.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap
 {
@@ -33,7 +34,7 @@ Array island_land_mask(glm::ivec2       shape,
                        float            persistence,
                        float            lacunarity,
                        const glm::vec2 &center,
-                       const glm::vec4 &bbox)
+                       const BBox2D    &bbox)
 {
   if (!validate_shape(shape)) return Array();
 
@@ -47,14 +48,18 @@ Array island_land_mask(glm::ivec2       shape,
       {
         FbmFunction f(base_fn, octaves, weight, persistence, lacunarity);
 
+        // cells are independent, the noise function has no state
+        const bool use_threads = !in_concurrent_tile_worker();
+
+#pragma omp parallel for schedule(static) if (use_threads)
         for (int j = 0; j < shape.y; j++)
           for (int i = 0; i < shape.x; i++)
           {
             float x = float(i) / float(shape.x - 1);
             float y = float(j) / float(shape.y - 1);
 
-            x = (bbox.y - bbox.x) * x + bbox.x - center.x;
-            y = (bbox.w - bbox.z) * y + bbox.z - center.y;
+            x = (bbox.max.x - bbox.min.x) * x + bbox.min.x - center.x;
+            y = (bbox.max.y - bbox.min.y) * y + bbox.min.y - center.y;
 
             float r = std::hypot(x, y);
             float theta = std::atan2(y, x);
@@ -152,6 +157,10 @@ Array island(const Array &land_mask,
   // --- PASS 1: normalize radius + apply radial noise
   const bool use_noise = p_noise_r != nullptr;
 
+  // the passes below work cell by cell
+  const bool use_threads = !in_concurrent_tile_worker();
+
+#pragma omp parallel for schedule(static) if (use_threads)
   for (int j = 0; j < shape.y; ++j)
     for (int i = 0; i < shape.x; ++i)
     {
@@ -170,6 +179,7 @@ Array island(const Array &land_mask,
   Array r_water = distance_transform(r_ground);
 
   // scale water dist
+#pragma omp parallel for schedule(static) if (use_threads)
   for (int j = 0; j < shape.y; ++j)
     for (int i = 0; i < shape.x; ++i)
       r_water(i, j) /= (water_decay * float(shape.x));
@@ -178,7 +188,9 @@ Array island(const Array &land_mask,
   Array z_ground(shape);
   Array z_water(shape);
 
-  // --- PASS 2: compute ground + underwater topography
+  // --- PASS 2: compute ground + underwater topography (land rows cost more
+  // than sea rows)
+#pragma omp parallel for schedule(dynamic, 8) if (use_threads)
   for (int j = 0; j < shape.y; ++j)
     for (int i = 0; i < shape.x; ++i)
     {

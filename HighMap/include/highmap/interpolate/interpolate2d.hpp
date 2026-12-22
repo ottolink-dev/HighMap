@@ -20,6 +20,8 @@
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/core/communicator_interface.hpp"
+#include "highmap/spatial/uv_tile.hpp"
 
 extern "C"
 {
@@ -170,11 +172,14 @@ inline void bspline_weights(float t, float w[4]) noexcept
  *  - A relaxation factor of 1 corresponds to the standard Jacobi/Gauss-Seidel
  * update.
  */
-Array harmonic_interpolation(const Array &array,
-                             const Array &mask_fixed_values,
-                             int          iterations_max = 500,
-                             float        tolerance = 1e-5f,
-                             float        omega = 0.f);
+Array harmonic_interpolation(const Array   &array,
+                             const Array   &mask_fixed_values,
+                             int            iterations_max = 500,
+                             float          tolerance = 1e-5f,
+                             float          omega = 0.f,
+                             int            sync_interval = 0,
+                             const UvTile  &region = UvTile::unit(),
+                             ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief Perform harmonic interpolation on a 2D array with 2D variable
@@ -198,13 +203,16 @@ Array harmonic_interpolation(const Array &array,
  * @param  omega             Relaxation factor (0 = auto-computed optimal).
  * @return                   Interpolated array.
  */
-Array harmonic_interpolation(const Array &array,
-                             const Array &mask_fixed_values,
-                             const Array &dx,
-                             const Array &dy,
-                             int          iterations_max = 500,
-                             float        tolerance = 1e-5f,
-                             float        omega = 0.f);
+Array harmonic_interpolation(const Array   &array,
+                             const Array   &mask_fixed_values,
+                             const Array   &dx,
+                             const Array   &dy,
+                             int            iterations_max = 500,
+                             float          tolerance = 1e-5f,
+                             float          omega = 0.f,
+                             int            sync_interval = 0,
+                             const UvTile  &region = UvTile::unit(),
+                             ICommunicator &comm = SingleArrayComm::instance());
 
 /**
  * @brief Generic 2D interpolation function.
@@ -240,7 +248,7 @@ Array interpolate2d(glm::ivec2                shape,
                     InterpolationMethod2D     interpolation_method,
                     const Array              *p_noise_x = nullptr,
                     const Array              *p_noise_y = nullptr,
-                    glm::vec4                 bbox = {0.f, 1.f, 0.f, 1.f});
+                    const UvRect             &uv_rect = UvRect::unit());
 
 /**
  * @brief 2D interpolation using the Delaunay triangulation method.
@@ -266,8 +274,8 @@ Array interpolate2d_delaunay(glm::ivec2                shape,
                              const std::vector<float> &values,
                              const Array              *p_noise_x = nullptr,
                              const Array              *p_noise_y = nullptr,
-                             glm::vec4 bbox = {0.f, 1.f, 0.f, 1.f},
-                             float     fill_value = 0.f);
+                             const UvRect             &uv_rect = UvRect::unit(),
+                             float                     fill_value = 0.f);
 
 /**
  * @brief 2D interpolation using a smoother version of the Delaunay
@@ -277,11 +285,11 @@ Array interpolate2d_delaunay_gradient(glm::ivec2                shape,
                                       const std::vector<float> &x,
                                       const std::vector<float> &y,
                                       const std::vector<float> &values,
-                                      const Array *p_noise_x = nullptr,
-                                      const Array *p_noise_y = nullptr,
-                                      glm::vec4    bbox = {0.f, 1.f, 0.f, 1.f},
-                                      float        fill_value = 0.f,
-                                      float        gradient_scaling = 1.f);
+                                      const Array  *p_noise_x = nullptr,
+                                      const Array  *p_noise_y = nullptr,
+                                      const UvRect &uv_rect = UvRect::unit(),
+                                      float         fill_value = 0.f,
+                                      float         gradient_scaling = 1.f);
 
 /**
  * @brief 2D interpolation using the Gaussian kernel method.
@@ -292,9 +300,9 @@ Array interpolate2d_gaussian(glm::ivec2                shape,
                              const std::vector<float> &values,
                              const Array              *p_noise_x = nullptr,
                              const Array              *p_noise_y = nullptr,
-                             glm::vec4 bbox = {0.f, 1.f, 0.f, 1.f},
-                             float     sigma = 0.05f,
-                             float     radius = 0.f);
+                             const UvRect             &uv_rect = UvRect::unit(),
+                             float                     sigma = 0.05f,
+                             float                     radius = 0.f);
 
 /**
  * @brief 2D interpolation using the IDW method.
@@ -305,7 +313,7 @@ Array interpolate2d_idw(glm::ivec2                shape,
                         const std::vector<float> &values,
                         const Array              *p_noise_x = nullptr,
                         const Array              *p_noise_y = nullptr,
-                        glm::vec4                 bbox = {0.f, 1.f, 0.f, 1.f},
+                        const UvRect             &uv_rect = UvRect::unit(),
                         float                     distance_exp = 2.f,
                         float                     radius = 0.f);
 
@@ -332,7 +340,7 @@ Array interpolate2d_nearest(glm::ivec2                shape,
                             const std::vector<float> &values,
                             const Array              *p_noise_x = nullptr,
                             const Array              *p_noise_y = nullptr,
-                            glm::vec4 bbox = {0.f, 1.f, 0.f, 1.f});
+                            const UvRect             &uv_rect = UvRect::unit());
 
 /**
  * @brief 2D interpolation using the Natural Neighbor Interpolation method.
@@ -343,7 +351,7 @@ Array interpolate2d_nni(glm::ivec2                shape,
                         const std::vector<float> &values,
                         const Array              *p_noise_x = nullptr,
                         const Array              *p_noise_y = nullptr,
-                        glm::vec4                 bbox = {0.f, 1.f, 0.f, 1.f});
+                        const UvRect             &uv_rect = UvRect::unit());
 
 } // namespace hmap
 
@@ -366,11 +374,16 @@ namespace hmap::gpu
  *                           computed.
  * @return                   Interpolated array.
  */
-Array harmonic_interpolation(const Array &array,
-                             const Array &mask_fixed_values,
-                             int          iterations_max = 500,
-                             float        tolerance = 1e-5f,
-                             float        omega = 0.f);
+Array harmonic_interpolation(const Array   &array,
+                             const Array   &mask_fixed_values,
+                             int            iterations_max = 500,
+                             float          tolerance = 1e-5f,
+                             float          omega = 0.f,
+                             int            sync_interval = 0,
+                             const UvTile  &region = UvTile::unit(),
+                             ICommunicator &comm = SingleArrayComm::instance(),
+                             const Array   *p_rhs = nullptr,
+                             bool           fix_domain_borders = true);
 
 /*! @brief Perform harmonic interpolation on GPU with 2D variable diffusion
    coefficients (Dx, Dy) using Red-Black SOR.
@@ -385,12 +398,25 @@ Array harmonic_interpolation(const Array &array,
  * @param  omega             Relaxation factor (0 = auto-computed optimal).
  * @return                   Interpolated array.
  */
-Array harmonic_interpolation(const Array &array,
-                             const Array &mask_fixed_values,
-                             const Array &dx,
-                             const Array &dy,
-                             int          iterations_max = 500,
-                             float        tolerance = 1e-5f,
-                             float        omega = 0.f);
+Array harmonic_interpolation(const Array   &array,
+                             const Array   &mask_fixed_values,
+                             const Array   &dx,
+                             const Array   &dy,
+                             int            iterations_max = 500,
+                             float          tolerance = 1e-5f,
+                             float          omega = 0.f,
+                             int            sync_interval = 0,
+                             const UvTile  &region = UvTile::unit(),
+                             ICommunicator &comm = SingleArrayComm::instance());
+
+Array biharmonic_interpolation(
+    const Array   &array,
+    const Array   &mask_fixed_values,
+    int            iterations_max = 1000,
+    float          tolerance = 1e-5f,
+    float          omega = 0.5f,
+    int            sync_interval = 0,
+    const UvTile  &region = UvTile::unit(),
+    ICommunicator &comm = SingleArrayComm::instance());
 
 } // namespace hmap::gpu

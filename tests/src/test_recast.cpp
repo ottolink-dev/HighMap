@@ -1,6 +1,6 @@
 #include "highmap/array.hpp"
-#include "highmap/dbg/assert.hpp"
 #include "highmap/filters.hpp"
+#include "highmap/internal/assert.hpp"
 #include "highmap/primitives.hpp"
 #include "highmap/range.hpp"
 #include "highmap/virtual_array/virtual_array.hpp"
@@ -204,7 +204,7 @@ TEST(RecastCliff, TiledDistributedExecution)
 
     for_each_tile(
         z,
-        [&](Array &tile, const TileRegion &region, ICommunicator &comm)
+        [&](Array &tile, const UvTile &region, ICommunicator &comm)
         {
           if (mode == ForEachMode::VA_SEQUENTIAL)
           {
@@ -266,7 +266,7 @@ TEST(RecastCliffDirectional, TiledDistributedExecution)
 
     for_each_tile(
         z,
-        [&](Array &tile, const TileRegion &region, ICommunicator &comm)
+        [&](Array &tile, const UvTile &region, ICommunicator &comm)
         {
           if (mode == ForEachMode::VA_SEQUENTIAL)
           {

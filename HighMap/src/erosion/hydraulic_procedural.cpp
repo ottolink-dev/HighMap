@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdint>
 #include <functional>
+#include <future>
 
 #include "highmap/array.hpp"
 #include "highmap/blending.hpp"
@@ -19,6 +20,7 @@
 #include "highmap/morphology.hpp"
 #include "highmap/primitives/coherent_noise.hpp"
 #include "highmap/range.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap::gpu
 {
@@ -44,7 +46,7 @@ void hydraulic_procedural(Array         &z,
                           const Array   *p_noise_x,
                           const Array   *p_noise_y,
                           Array         *p_ridge_mask,
-                          glm::vec4      bbox)
+                          const UvRect  &uv_rect)
 {
   if (!validate_non_empty(z)) return;
   if (p_kp_multiplier && !validate_same_shape(z, *p_kp_multiplier)) return;
@@ -61,6 +63,21 @@ void hydraulic_procedural(Array         &z,
   const float      normalization = 1.f;
   const glm::vec2  jitter = {1.f, 1.f};
   const int        gradient_prefilter_ir = kp_ir;
+
+  // --- Erosion amplitude (flow accumulation)
+
+  // The flow accumulation runs on the CPU and is mostly sequential: it is
+  // computed on another thread while this one computes the noise, the phase
+  // field, the gradient factor and the ridge mask, most of them on the GPU (z
+  // is not changed before the erosion below). In a tile worker it is computed
+  // when needed, on this thread.
+  std::future<Array> amp_future = std::async(
+      in_concurrent_tile_worker() ? std::launch::deferred : std::launch::async,
+      [&z, talus_ref]()
+      {
+        Array amp = flow_accumulation_dinf(z, talus_ref);
+        return log10(amp);
+      });
 
   // --- Default noise
 
@@ -81,7 +98,7 @@ void hydraulic_procedural(Array         &z,
                                     nullptr,
                                     nullptr,
                                     nullptr,
-                                    bbox);
+                                    uv_rect);
 
     dy = noise_amp * gpu::noise_fbm(hmap::NoiseType::SIMPLEX2,
                                     z.shape,
@@ -94,7 +111,7 @@ void hydraulic_procedural(Array         &z,
                                     nullptr,
                                     nullptr,
                                     nullptr,
-                                    bbox);
+                                    uv_rect);
 
     p_noise_x = &dx;
     p_noise_y = &dy;
@@ -117,7 +134,7 @@ void hydraulic_procedural(Array         &z,
                                  p_noise_y,
                                  &modulus,
                                  /* p_angle_jump_mask */ nullptr,
-                                 bbox);
+                                 uv_rect);
 
   // add optional local or global angle shifts
   if (angle_shift != 0.) phase += angle_shift / 180.f * M_PI;
@@ -133,6 +150,7 @@ void hydraulic_procedural(Array         &z,
 
   Array ridge(shape);
 
+#pragma omp parallel for schedule(static) if (!in_concurrent_tile_worker())
   for (int j = 0; j < shape.y; j++)
     for (int i = 0; i < shape.x; i++)
     {
@@ -147,36 +165,39 @@ void hydraulic_procedural(Array         &z,
 
   // --- Erosion amplitude
 
-  Array zb = z;
   // zb = hmap::bulkify(zb, hmap::PrimitiveType::PRIM_SMOOTH_COSINE, 1.f);
 
-  Array amp = flow_accumulation_dinf(zb, talus_ref);
-  amp = log10(amp);
-
   // scale erosion with local gradient
-  Array gn = hmap::gradient_norm(zb);
+  Array gn = hmap::gradient_norm(z);
+  Array gradient_factor;
 
   {
     gpu::smooth_cpulse(gn, gradient_prefilter_ir);
     remap(gn);
     gn = pow(gn, gradient_power);
     gn = smoothstep5_lower(gn);
-    amp *= (1.f - gradient_scaling_ratio) + gradient_scaling_ratio * gn;
+    gradient_factor = (1.f - gradient_scaling_ratio) +
+                      gradient_scaling_ratio * gn;
   }
 
+  // --- remove line ridges and sinks to avoid artifacts (applied below)
+
+  Array mr;
+
+  if (exclude_ridges)
+  {
+    mr = 1.f - gpu::morphological_top_hat(z, kp_ir); // ridges
+    remap(mr);
+  }
+
+  Array amp = amp_future.get();
+  amp *= gradient_factor;
   gpu::smooth_cpulse(amp, kp_ir);
   remap(amp);
 
   ridge *= amp;
 
-  // --- remove line ridges and sinks to avoid artifacts
-
-  if (exclude_ridges)
-  {
-    Array mr = 1.f - gpu::morphological_top_hat(z, kp_ir); // ridges
-    remap(mr);
-    ridge *= mr;
-  }
+  if (exclude_ridges) ridge *= mr;
 
   // --- erode
 
@@ -222,7 +243,7 @@ void hydraulic_procedural_fbm(Array         &z,
                               const Array   *p_noise_x,
                               const Array   *p_noise_y,
                               Array         *p_ridge_mask,
-                              glm::vec4      bbox)
+                              const UvRect  &uv_rect)
 {
   if (!validate_non_empty(z)) return;
   if (p_kp_multiplier && !validate_same_shape(z, *p_kp_multiplier)) return;
@@ -263,7 +284,7 @@ void hydraulic_procedural_fbm(Array         &z,
                                     p_noise_x,
                                     p_noise_y,
                                     &ridge_mask_current,
-                                    bbox);
+                                    uv_rect);
 
     ridge_mask += a * ridge_mask_current;
     a_sum += a;
@@ -300,7 +321,7 @@ void hydraulic_procedural_fbm(Array         &z,
                               const Array   *p_noise_x,
                               const Array   *p_noise_y,
                               Array         *p_ridge_mask,
-                              glm::vec4      bbox)
+                              const UvRect  &uv_rect)
 {
   if (!validate_non_empty(z)) return;
   if (p_mask && !validate_same_shape(z, *p_mask)) return;
@@ -335,7 +356,7 @@ void hydraulic_procedural_fbm(Array         &z,
                              p_noise_x,
                              p_noise_y,
                              p_ridge_mask,
-                             bbox);
+                             uv_rect);
   }
   else
   {
@@ -364,7 +385,7 @@ void hydraulic_procedural_fbm(Array         &z,
                              p_noise_x,
                              p_noise_y,
                              p_ridge_mask,
-                             bbox);
+                             uv_rect);
     z = lerp(z, z_f, *(p_mask));
   }
 }

@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "cl_wrapper/run.hpp"
@@ -14,6 +15,7 @@
 #include "highmap/internal/validation.hpp"
 #include "highmap/interpolate/interpolate_array.hpp"
 #include "highmap/math/array.hpp"
+#include "highmap/multiscale/pyramid.hpp"
 #include "highmap/opencl/gpu_opencl.hpp"
 #include "highmap/range.hpp"
 #include "highmap/texture.hpp"
@@ -379,13 +381,13 @@ std::vector<Array> advection_particle(
   }
 
   std::vector<float> concat_out(num_fields * stride, 0.f);
-  Array              count(shape);
+  std::vector<int>   count(stride, 0);
 
   run.bind_buffer<float>("advected_field", concat_advected_field);
   run.bind_buffer<float>("dx", dx.vector);
   run.bind_buffer<float>("dy", dy.vector);
   run.bind_buffer<float>("out", concat_out);
-  run.bind_buffer<float>("count", count.vector);
+  run.bind_buffer<int>("count", count);
   helper_bind_optional_buffer(run, "advection_mask", p_advection_mask);
 
   run.bind_arguments(shape.x,
@@ -405,10 +407,16 @@ std::vector<Array> advection_particle(
   run.write_buffer("out");
   run.write_buffer("count");
 
-  run.execute(nparticles);
+  // a zero-sized NDRange is an error on OpenCL < 2.1 (CL_INVALID_GLOBAL_WORK_
+  // SIZE on macOS), e.g. with particle_density = 0: skip the launch, cells
+  // with no particle hit keep their input value below
+  if (nparticles > 0)
+  {
+    run.execute(nparticles);
 
-  run.read_buffer("out");
-  run.read_buffer("count");
+    run.read_buffer("out");
+    run.read_buffer("count");
+  }
 
   // Deconcatenate results and do post-processing for each field
   std::vector<Array> out_fields;
@@ -425,11 +433,12 @@ std::vector<Array> advection_particle(
     for (int j = 0; j < shape.y; ++j)
       for (int i = 0; i < shape.x; ++i)
       {
-        int offset = f_offset + (j * shape.x + i);
-        if (count(i, j))
+        int idx = j * shape.x + i;
+        int offset = f_offset + idx;
+        if (count[idx] > 0)
         {
           float val = concat_out[offset] + advected_field(i, j);
-          val /= (count(i, j) + 1.f);
+          val /= (static_cast<float>(count[idx]) + 1.f);
           out(i, j) = std::clamp(val, 0.f, 1.f);
         }
         else
@@ -448,7 +457,7 @@ std::vector<Array> advection_particle(
     if (p_mask)
       out_fields.push_back(lerp(out, advected_field, *p_mask));
     else
-      out_fields.push_back(out);
+      out_fields.push_back(std::move(out));
   }
 
   return out_fields;
@@ -563,13 +572,8 @@ std::vector<Array> advection_particle_multiscale(
   if (nlevels == 0) return current_fields;
 
   // Build halving pyramid ladder (coarsest first, final level == z.shape)
-  std::vector<glm::ivec2> ladder(nlevels);
-  for (int i = 0; i < nlevels; ++i)
-  {
-    int shift = nlevels - 1 - i;
-    ladder[i] = {std::max(2, z.shape.x >> shift),
-                 std::max(2, z.shape.y >> shift)};
-  }
+  std::vector<glm::ivec2> ladder = halving_shapes_n(z.shape, nlevels, 2, true);
+  nlevels = static_cast<int>(ladder.size());
 
   // Iterate coarse-to-fine across resolution levels
   for (int i = 0; i < nlevels; ++i)
@@ -591,21 +595,14 @@ std::vector<Array> advection_particle_multiscale(
         fields_coarse.push_back(field.resample_to_shape(ladder[i]));
       }
 
-      Array        level_advection_mask;
-      const Array *p_lvl_advection_mask = nullptr;
-      if (p_advection_mask)
-      {
-        level_advection_mask = p_advection_mask->resample_to_shape(ladder[i]);
-        p_lvl_advection_mask = &level_advection_mask;
-      }
-
-      Array        level_mask;
-      const Array *p_lvl_mask = nullptr;
-      if (p_mask)
-      {
-        level_mask = p_mask->resample_to_shape(ladder[i]);
-        p_lvl_mask = &level_mask;
-      }
+      Array        level_advection_mask, level_mask;
+      const Array *p_lvl_advection_mask = downsample_optional(
+          p_advection_mask,
+          ladder[i],
+          level_advection_mask);
+      const Array *p_lvl_mask = downsample_optional(p_mask,
+                                                    ladder[i],
+                                                    level_mask);
 
       std::uint32_t level_seed = seed + static_cast<std::uint32_t>(i * 1000);
 
@@ -627,13 +624,13 @@ std::vector<Array> advection_particle_multiscale(
       // Compute displacement delta and upsample smoothly to full resolution
       for (size_t f = 0; f < current_fields.size(); ++f)
       {
-        Array delta_coarse = fields_coarse_out[f] - fields_coarse[f];
-
-        Array delta_full = resample_bicubic_warp(
-            delta_coarse,
+        const Array delta_full = upsample_delta_warp(
+            fields_coarse_out[f],
+            fields_coarse[f],
             z.shape,
             warp,
-            seed + static_cast<std::uint32_t>(i * 37));
+            seed + static_cast<std::uint32_t>(i * 37),
+            false);
 
         current_fields[f] += std::clamp(mix, 0.f, 1.f) * delta_full;
         clamp(current_fields[f], 0.f, 1.f);

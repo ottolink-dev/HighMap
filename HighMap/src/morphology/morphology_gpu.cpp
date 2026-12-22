@@ -2,6 +2,7 @@
  * Public License. The full license is in the file LICENSE, distributed with
  * this software. */
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <string>
 #include <utility>
@@ -17,9 +18,52 @@
 #include "highmap/math/array.hpp"
 #include "highmap/morphology.hpp"
 #include "highmap/range.hpp"
+#include "highmap/virtual_array/tile_worker.hpp"
 
 namespace hmap::gpu
 {
+
+namespace
+{
+
+// distance to the nearest cell equal to one in the same row, up to ir, or -1
+// if there is none
+Array row_feature_distance(const Array &features, int ir)
+{
+  Array      distance(features.shape);
+  const bool use_threads = !in_concurrent_tile_worker();
+
+#pragma omp parallel for schedule(static) if (use_threads)
+  for (int j = 0; j < features.shape.y; ++j)
+  {
+    // nearest feature on the left (or the cell itself)
+    int last = -1;
+
+    for (int i = 0; i < features.shape.x; ++i)
+    {
+      if (features(i, j) == 1.f) last = i;
+      distance(i, j) = (last >= 0 && i - last <= ir) ? float(i - last) : -1.f;
+    }
+
+    // nearest feature on the right
+    last = -1;
+
+    for (int i = features.shape.x - 1; i >= 0; --i)
+    {
+      if (features(i, j) == 1.f) last = i;
+
+      if (last >= 0 && last - i <= ir)
+      {
+        const float dr = float(last - i);
+        if (distance(i, j) < 0.f || dr < distance(i, j)) distance(i, j) = dr;
+      }
+    }
+  }
+
+  return distance;
+}
+
+} // namespace
 
 Array border(const Array &array, int ir, MinMaxKernel kernel_type)
 {
@@ -221,11 +265,17 @@ Array relative_distance_from_skeleton(const Array &array,
   Array border = array - gpu::erosion(array, ir_erosion);
   Array rdist(shape);
 
+  // the squared distance to the nearest feature in the square window is the
+  // minimum over its rows of (row offset)^2 + (distance in the row)^2: the
+  // row distances are computed once, the kernel only scans the column
+  Array row_sk = row_feature_distance(skeleton, ir_search);
+  Array row_bd = row_feature_distance(border, ir_search);
+
   auto run = clwrapper::Run("relative_distance_from_skeleton");
 
   run.bind_imagef("array", array.vector, shape.x, shape.y);
-  run.bind_imagef("sk", skeleton.vector, shape.x, shape.y);
-  run.bind_imagef("border", border.vector, shape.x, shape.y);
+  run.bind_imagef("row_sk", row_sk.vector, shape.x, shape.y);
+  run.bind_imagef("row_bd", row_bd.vector, shape.x, shape.y);
   run.bind_imagef("rdist", rdist.vector, shape.x, shape.y, true);
   run.bind_arguments(shape.x, shape.y, ir_search);
 
@@ -256,32 +306,43 @@ Array skeleton(const Array &array, bool zero_at_borders)
 
   const glm::ivec2 &shape_pad = sk.shape;
 
-  Array prev;
-  Array diff;
+  // the passes go from one device image to the other, the kernel flags any
+  // change so that only that flag is read back after each iteration
+  using clwrapper::Direction;
+
+  std::vector<int> changed(1, 0);
 
   auto run = clwrapper::Run("thinning");
 
-  run.bind_imagef("in", sk.vector, shape_pad.x, shape_pad.y);
-  run.bind_imagef("out", sk.vector, shape_pad.x, sk.shape.y, true);
+  run.bind_imagef("in", sk.vector, shape_pad.x, shape_pad.y, Direction::INOUT);
+  run.bind_imagef("out", sk.vector, shape_pad.x, shape_pad.y, Direction::INOUT);
+  run.bind_buffer<int>("changed", changed);
   run.bind_arguments(shape_pad.x, shape_pad.y, 0);
+
+  run.write_imagef("in");
+
+  const std::array<cl::Image2D, 2> img = {run.get_image2d("in").cl_image,
+                                          run.get_image2d("out").cl_image};
 
   do
   {
-    prev = sk;
+    changed[0] = 0;
+    run.write_buffer("changed");
 
-    run.set_argument(4, 0); // pass 1
-    run.write_imagef("in");
-    run.execute({shape_pad.x, shape_pad.y});
-    run.read_imagef("out");
+    // pass 1 from "in" to "out", pass 2 back to "in"
+    for (int pass = 0; pass < 2; ++pass)
+    {
+      run.set_argument(0, img[pass]);
+      run.set_argument(1, img[1 - pass]);
+      run.set_argument(5, pass);
+      run.execute_async({shape_pad.x, shape_pad.y});
+    }
 
-    run.set_argument(4, 1); // pass 2
-    run.write_imagef("in");
-    run.execute({shape_pad.x, shape_pad.y});
-    run.read_imagef("out");
+    run.read_buffer("changed");
 
-    diff = sk - prev;
+  } while (changed[0]);
 
-  } while (count_non_zero(diff) > 0);
+  run.read_imagef("in");
 
   // remove padding
   sk = sk.extract_slice({1, sk.shape.x - 1, 1, sk.shape.y - 1});

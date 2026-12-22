@@ -15,35 +15,36 @@
 #include "highmap/opencl/gpu_opencl.hpp"
 #include "highmap/operator.hpp"
 #include "highmap/range.hpp"
+#include "highmap/spatial/uv_tile.hpp"
 #include "highmap/virtual_array/communicator.hpp"
-#include "highmap/virtual_array/tile_region.hpp"
 
 namespace hmap
 {
 
-void aeolian_erosion(Array            &z,
-                     int               steps,
-                     std::uint32_t     seed,
-                     glm::vec2         wind,
-                     const Array      *p_bedrock,
-                     const Array      *p_vegetation,
-                     const Array      *p_abrasion_mask,
-                     Array            *p_sediment_map,
-                     Array            *p_bedrock_map,
-                     float             cell_size,
-                     float             matter_to_move,
-                     int               samples_per_step,
-                     float             sand_repose_angle,
-                     float             shadow_angle_min,
-                     float             shadow_angle_max,
-                     float             max_shadow_dist,
-                     float             abrasion_rate,
-                     float             repose_rate,
-                     int               sync_interval,
-                     const TileRegion &region,
-                     ICommunicator    &comm,
-                     int               shadow_map_interval,
-                     int               repose_interval)
+void aeolian_erosion(Array         &z,
+                     int            steps,
+                     std::uint32_t  seed,
+                     glm::vec2      wind,
+                     const Array   *p_bedrock,
+                     const Array   *p_vegetation,
+                     const Array   *p_abrasion_mask,
+                     Array         *p_sediment_map,
+                     Array         *p_bedrock_map,
+                     float          cell_size,
+                     float          matter_to_move,
+                     int            samples_per_step,
+                     float          sand_repose_angle,
+                     float          shadow_angle_min,
+                     float          shadow_angle_max,
+                     float          max_shadow_dist,
+                     float          abrasion_rate,
+                     float          repose_rate,
+                     int            sync_interval,
+                     const UvTile  &region,
+                     ICommunicator &comm,
+                     int            shadow_map_interval,
+                     int            repose_interval,
+                     float          max_abrasion_depth)
 {
   if (!validate_non_empty(z)) return;
   if (p_bedrock && !validate_same_shape(z, *p_bedrock)) return;
@@ -73,9 +74,16 @@ void aeolian_erosion(Array            &z,
   Array bed(z.shape, 0.f);
   if (p_bedrock) bed = *p_bedrock;
 
+  // Snapshot of initial bedrock to enforce max_abrasion_depth
+  Array bed_init = bed;
+
   // Sediment layer: initial loose material is z - bedrock
   Array sed = z - bed;
   clamp_min(sed, 0.f);
+
+  // Clamp abrasion depth budget to non-negative
+  const float eff_max_abrasion = std::max(0.f, max_abrasion_depth);
+  const float wind_speed_ref = glm::length(wind);
 
   // Convert angles to tangents
   float tan_repose = std::tan(sand_repose_angle * static_cast<float>(M_PI) /
@@ -114,6 +122,7 @@ void aeolian_erosion(Array            &z,
       auto run_transport_a = clwrapper::Run("aeolian_transport");
 
       run_transport_a.bind_buffer<float>("bedrock", bed.vector);
+      run_transport_a.bind_buffer<float>("bedrock_init", bed_init.vector);
       run_transport_a.bind_buffer<float>("sediment", sed.vector);
       gpu::helper_bind_optional_buffer(run_transport_a,
                                        "vegetation",
@@ -129,12 +138,14 @@ void aeolian_erosion(Array            &z,
                                      0u,
                                      eff_wind_base.x,
                                      eff_wind_base.y,
+                                     wind_speed_ref,
                                      eff_matter,
                                      cell_size,
                                      tan_shadow_min,
                                      tan_shadow_max,
                                      eff_max_shadow,
                                      abrasion_rate,
+                                     eff_max_abrasion,
                                      p_vegetation ? 1 : 0,
                                      p_abrasion_mask ? 1 : 0,
                                      use_shadow_map ? 1 : 0);
@@ -142,6 +153,7 @@ void aeolian_erosion(Array            &z,
       run_transport_a.bind_buffer<float>("shadow_map", shadow_map);
 
       run_transport_a.write_buffer("bedrock");
+      run_transport_a.write_buffer("bedrock_init");
       run_transport_a.write_buffer("sediment");
 
       // run_stab_ab: repose stabilization reading sed_a and writing sed_b
@@ -164,6 +176,8 @@ void aeolian_erosion(Array            &z,
 
       run_transport_b.bind_buffer("bedrock",
                                   run_transport_a.get_buffer("bedrock"));
+      run_transport_b.bind_buffer("bedrock_init",
+                                  run_transport_a.get_buffer("bedrock_init"));
       run_transport_b.bind_buffer("sediment",
                                   run_stab_ab.get_buffer("sed_out"));
       run_transport_b.bind_buffer("vegetation",
@@ -178,12 +192,14 @@ void aeolian_erosion(Array            &z,
                                      0u,
                                      eff_wind_base.x,
                                      eff_wind_base.y,
+                                     wind_speed_ref,
                                      eff_matter,
                                      cell_size,
                                      tan_shadow_min,
                                      tan_shadow_max,
                                      eff_max_shadow,
                                      abrasion_rate,
+                                     eff_max_abrasion,
                                      p_vegetation ? 1 : 0,
                                      p_abrasion_mask ? 1 : 0,
                                      use_shadow_map ? 1 : 0);
@@ -255,7 +271,7 @@ void aeolian_erosion(Array            &z,
         {
           if (update_shadow) run_shadow_a.execute({nx, ny});
 
-          run_transport_a.set_argument(8, static_cast<std::uint32_t>(step));
+          run_transport_a.set_argument(9, static_cast<std::uint32_t>(step));
           run_transport_a.execute(n_samples);
 
           if (do_repose)
@@ -268,7 +284,7 @@ void aeolian_erosion(Array            &z,
         {
           if (update_shadow) run_shadow_b.execute({nx, ny});
 
-          run_transport_b.set_argument(8, static_cast<std::uint32_t>(step));
+          run_transport_b.set_argument(9, static_cast<std::uint32_t>(step));
           run_transport_b.execute(n_samples);
 
           if (do_repose)

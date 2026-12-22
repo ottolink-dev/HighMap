@@ -3,6 +3,7 @@
  * this software. */
 #include <cstddef>
 #include <fstream>
+#include <locale>
 #include <map>
 #include <string>
 #include <vector>
@@ -56,6 +57,8 @@ void export_points_to_ply(
     hmap::log::warn("could not open file {} for writing.", fname);
     return;
   }
+
+  out.imbue(std::locale("C"));
 
   // write header
   out << "ply\n";

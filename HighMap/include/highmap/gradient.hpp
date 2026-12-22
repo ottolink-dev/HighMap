@@ -353,6 +353,16 @@ Array laplacian(const Array &array);
 Texture normal_map(const Array &array);
 
 /**
+ * @brief Compute a tangent-space normal map and pack it as an interleaved RGBA
+ * float buffer (alpha = 1.0).
+ *
+ * @param  array Input heightmap array.
+ * @return       Interleaved RGBA float32 buffer of size `4 * shape.x *
+ *               shape.y`.
+ */
+std::vector<float> normal_map_rgba(const Array &array);
+
+/**
  * @brief Converts a normal map to a heightmap using direct summation of
  * gradients.
  *
@@ -506,7 +516,7 @@ Array phase_field(const Array     &array,
                   const Array     *p_noise_y = nullptr,
                   Array           *p_modulus = nullptr,
                   Array           *p_angle_jump_mask = nullptr,
-                  glm::vec4        bbox = {0.f, 1.f, 0.f, 1.f});
+                  const UvRect    &uv_rect = UvRect::unit());
 
 /**
  * @brief Compute a phase field using a global isotropic kp value.
@@ -543,7 +553,7 @@ Array phase_field(const Array     &array,
                   const Array     *p_noise_y = nullptr,
                   Array           *p_modulus = nullptr,
                   Array           *p_angle_jump_mask = nullptr,
-                  glm::vec4        bbox = {0.f, 1.f, 0.f, 1.f});
+                  const UvRect    &uv_rect = UvRect::unit());
 
 Array phase_field_angle(const Array     &angle, // rads
                         const glm::vec2 &kw,
@@ -556,6 +566,34 @@ Array phase_field_angle(const Array     &angle, // rads
                         const Array     *p_noise_y = nullptr,
                         Array           *p_modulus = nullptr,
                         Array           *p_angle_jump_mask = nullptr,
-                        glm::vec4        bbox = {0.f, 1.f, 0.f, 1.f});
+                        const UvRect    &uv_rect = UvRect::unit());
+
+/**
+ * @brief Solve the variable-coefficient elliptic Poisson equation
+ * \f$\nabla \cdot (w \nabla \phi) = \text{rhs}\f$ on GPU using a Full-Multigrid
+ * V-cycle solver with homogeneous Neumann boundary conditions.
+ *
+ * Uses a cell-centered finite-volume discretization on the unit domain
+ * \f$[0, 1] \times [0, (n_y / n_x)]\f$ with harmonic face conductivities
+ * \f$w_{i+1/2, j} = \frac{2 w_{i,j} w_{i+1,j}}{w_{i,j} + w_{i+1,j}}\f$. The
+ * right-hand side mean is removed internally to satisfy the pure-Neumann
+ * compatibility condition, and the output potential @p phi is shifted to zero
+ * mean.
+ *
+ * @param rhs         Right-hand side field.
+ * @param weight      Positive conductivity / thickness field \f$w(x, y) > 0\f$.
+ * @param phi         Potential field to solve (resized if shape differs).
+ * @param v_cycles    Number of Multigrid V-cycles after FMG initialization.
+ * @param pre_sweeps  Number of Red-Black relaxation sweeps before restriction.
+ * @param post_sweeps Number of Red-Black relaxation sweeps after prolongation.
+ * @param omega       Relaxation factor (1.0 = Gauss-Seidel, ~1.2 = damped SOR).
+ */
+void solve_poisson_variable(const Array &rhs,
+                            const Array &weight,
+                            Array       &phi,
+                            int          v_cycles = 4,
+                            int          pre_sweeps = 2,
+                            int          post_sweeps = 2,
+                            float        omega = 1.2f);
 
 } // namespace hmap::gpu

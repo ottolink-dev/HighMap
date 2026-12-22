@@ -1,7 +1,10 @@
+#include <cstdint>
+
 #include "highmap/array.hpp"
 #include "highmap/primitives.hpp"
 #include "highmap/range.hpp"
 
+#include <bit>
 #include <gtest/gtest.h>
 
 using namespace hmap;
@@ -226,4 +229,62 @@ TEST(RangeNormalizeAndClip, Range01)
     EXPECT_GE(a_raw(0, j), 0.f);
     EXPECT_LE(a_raw(0, j), 1.f);
   }
+}
+
+TEST(RangeClampSmooth, ZeroWidthUsesHardBoundsForEveryOverload)
+{
+  Array input(glm::ivec2(5, 1));
+  input.vector = {-1.f, 0.f, 0.5f, 1.f, 2.f};
+  Array bounds(input.shape);
+  bounds.vector = {-2.f, -0.5f, 0.5f, 1.5f, 3.f};
+  const auto check = [](const Array &actual, const std::vector<float> &expected)
+  {
+    EXPECT_EQ(actual.vector, expected);
+    for (float value : actual.vector)
+      EXPECT_NE(std::bit_cast<std::uint32_t>(value) & 0x7f800000u, 0x7f800000u);
+  };
+  Array a = input;
+  clamp_min_smooth(a, 0.f, 0.f);
+  check(a, {0.f, 0.f, 0.5f, 1.f, 2.f});
+  a = input;
+  clamp_max_smooth(a, 1.f, 0.f);
+  check(a, {-1.f, 0.f, 0.5f, 1.f, 1.f});
+  a = input;
+  clamp_min_smooth(a, bounds, 0.f);
+  check(a, {-1.f, 0.f, 0.5f, 1.5f, 3.f});
+  a = input;
+  clamp_max_smooth(a, bounds, 0.f);
+  check(a, {-2.f, -0.5f, 0.5f, 1.f, 2.f});
+  a = input;
+  clamp_smooth(a, 0.f, 1.f, 0.f);
+  check(a, {0.f, 0.f, 0.5f, 1.f, 1.f});
+  a = input;
+  for (auto &value : a.vector)
+    value = clamp_min_smooth(value, 0.f, 0.f);
+  check(a, {0.f, 0.f, 0.5f, 1.f, 2.f});
+}
+
+TEST(RangeScaleAndClamp, DefaultAndCustomBounds)
+{
+  Array input = Array({{-1.f, 0.f, 0.25f, 1.f}});
+
+  Array unit = scale_and_clamp(input, 2.f);
+  EXPECT_FLOAT_EQ(unit(0, 0), 0.f);
+  EXPECT_FLOAT_EQ(unit(0, 1), 0.f);
+  EXPECT_FLOAT_EQ(unit(0, 2), 0.5f);
+  EXPECT_FLOAT_EQ(unit(0, 3), 1.f);
+
+  Array negative_scale = scale_and_clamp(input, -2.f);
+  EXPECT_FLOAT_EQ(negative_scale(0, 0), 1.f);
+  EXPECT_FLOAT_EQ(negative_scale(0, 1), 0.f);
+  EXPECT_FLOAT_EQ(negative_scale(0, 2), 0.f);
+  EXPECT_FLOAT_EQ(negative_scale(0, 3), 0.f);
+
+  Array custom = scale_and_clamp(input, 2.f, -1.f, 0.8f);
+  EXPECT_FLOAT_EQ(custom(0, 0), -1.f);
+  EXPECT_FLOAT_EQ(custom(0, 1), 0.f);
+  EXPECT_FLOAT_EQ(custom(0, 2), 0.5f);
+  EXPECT_FLOAT_EQ(custom(0, 3), 0.8f);
+
+  EXPECT_EQ(scale_and_clamp(Array(), 2.f).size(), 0);
 }

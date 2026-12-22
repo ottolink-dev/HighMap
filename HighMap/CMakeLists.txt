@@ -10,7 +10,32 @@ project(
 
 file(GLOB_RECURSE SOURCES ${PROJECT_SOURCE_DIR}/src/*.cpp)
 
+if(NOT HIGHMAP_ENABLE_OPENCV)
+  list(FILTER SOURCES EXCLUDE REGEX
+       ".*/(opencv_wrapper|opencv_writer|stream_images|stream_bundle)\\.cpp$")
+endif()
+
+if(NOT HIGHMAP_ENABLE_LIGHTUSD)
+  list(FILTER SOURCES EXCLUDE REGEX ".*/export_usd\\.cpp$")
+endif()
+
 add_library(${PROJECT_NAME} STATIC ${SOURCES})
+
+# Canonical shared-edge decisions and finite-input validation require strict
+# floating-point semantics even in the library's fast-math release builds.
+set(TILED_HEIGHTMAP_SOURCES
+    src/geometry/tiled_heightmap/tiled_heightmap.cpp
+    src/geometry/tiled_heightmap/heightmap.cpp
+    src/geometry/tiled_heightmap/triangulator.cpp)
+if(MSVC)
+  set_source_files_properties(${TILED_HEIGHTMAP_SOURCES}
+                              PROPERTIES COMPILE_OPTIONS "/fp:precise")
+else()
+  set_source_files_properties(${TILED_HEIGHTMAP_SOURCES}
+                              PROPERTIES COMPILE_OPTIONS "-fno-fast-math")
+endif()
+find_package(Threads REQUIRED)
+target_link_libraries(${PROJECT_NAME} PUBLIC Threads::Threads)
 
 if(HIGHMAP_ENABLE_TRACY)
   find_package(Tracy CONFIG REQUIRED)
@@ -46,11 +71,11 @@ target_link_libraries(
     NoiseLib
     terrain-descriptors
     OpenMP::OpenMP_CXX
-    ${OpenCV_LIBS}
+    $<$<BOOL:${HIGHMAP_ENABLE_OPENCV}>:${OpenCV_LIBS}>
     point_sampler
     clwrapper
     ${OpenCL_LIBRARIES}
-    lightusd_static
+    $<$<BOOL:${HIGHMAP_ENABLE_LIGHTUSD}>:lightusd_static>
     OpenEXR::OpenEXR
     TIFF::TIFF
     nlohmann_json::nlohmann_json
@@ -72,4 +97,42 @@ if(HIGHMAP_ENABLE_PCH)
     <unordered_map>
     <iostream>
     <glm/glm.hpp>)
+endif()
+
+# Keep serialized-coordinate checks and the mesher's finite-value validation
+# valid even when the rest of HighMap is built with fast-math.
+set(STREAM_SOURCES
+    src/export/stream_asset.cpp src/export/stream_images.cpp
+    src/export/streaming/tiled_mesh.cpp src/export/streaming/heightmap.cpp
+    src/export/streaming/triangulator.cpp)
+if(MSVC)
+  set_source_files_properties(${STREAM_SOURCES} PROPERTIES COMPILE_OPTIONS
+                                                           /fp:precise)
+  set_source_files_properties(
+      src/scatter/scatter_field.cpp
+      src/terrain_tri_mesh/terrain_tri_mesh.cpp
+      src/world/flora/grow_forest_competition_voronoi.cpp
+      src/world/flora/grow_forest_soft_core.cpp
+      src/world/rocks/rock_field.cpp
+      src/world/rocks/rock_simulation.cpp
+      PROPERTIES COMPILE_OPTIONS /fp:precise)
+else()
+  set_source_files_properties(${STREAM_SOURCES} PROPERTIES COMPILE_OPTIONS
+                                                           -fno-fast-math)
+  set_source_files_properties(
+      src/scatter/scatter_field.cpp
+      src/terrain_tri_mesh/terrain_tri_mesh.cpp
+      src/world/flora/grow_forest_competition_voronoi.cpp
+      src/world/flora/grow_forest_soft_core.cpp
+      src/world/rocks/rock_field.cpp
+      src/world/rocks/rock_simulation.cpp
+      PROPERTIES COMPILE_OPTIONS -fno-fast-math)
+endif()
+if(HIGHMAP_ENABLE_OPENCV)
+  find_package(PNG REQUIRED)
+  target_link_libraries(highmap PUBLIC PNG::PNG)
+endif()
+
+if(HIGHMAP_USE_PATCHED_ASSIMP)
+  target_compile_definitions(highmap PRIVATE HIGHMAP_ASSIMP_INPLACE_EXPORT)
 endif()

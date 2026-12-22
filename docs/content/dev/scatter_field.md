@@ -19,14 +19,17 @@ classDiagram
     class ScatterField {
         #std::vector~ScatterItem~ items
         +size() size_t
-        +get_items() vector~ScatterItem~
         +filter_by_class(class_id) ScatterField
+        +get_bbox() BBox2D
         +get_class_ids() vector~uint32_t~
-        +prune_collisions(min_distance_factor)
-        +densify(target_count, seed)
+        +prune_collisions()
+        +prune_collisions(other)
+        +resolve_collisions(...)
+        +densify(default_radius)
         +to_density_map(shape, ..., region, comm) Array
-        +set_elevation_from_terrain(terrain)
+        +set_elevation_from_terrain(elevation, uv_rect)
         +to_heightmap(shape, shape_type, ...) Array
+        +to_string() string
     }
 
     class Tree {
@@ -44,8 +47,8 @@ classDiagram
     }
 
     class Forest {
-        +get_trees() vector~Tree~
-        +filter_by_species(species_id) Forest
+        +prune_unviable(species, prune_collisions)
+        +to_string() string
     }
 
     class Rock {
@@ -62,8 +65,10 @@ classDiagram
     }
 
     class RockField {
-        +get_rocks() vector~Rock~
-        +filter_by_material(class_id) RockField
+        +apply_power_law_distribution(...)
+        +apply_slope_sorting(...)
+        +simulate_physics(...)
+        +to_string() string
     }
 
     ScatterItem <|-- Tree : alias
@@ -106,13 +111,13 @@ Simulation algorithms take instance fields alongside descriptor arrays. This kee
 
 ### Flora Subsystem (`Forest`)
 `Forest` models vegetation and tree distributions.
-- **Seeding**: `seed_forest_density` and `seed_forest_species` populate `Forest` instances using environmental suitability rasters (slope, elevation, moisture) and species weights.
-- **Simulation**: Biological competition is simulated via `grow_forest_competition` and `simulate_forest_cycle`, which iterate through the `Tree` instances and adjust radii or eliminate suppressed individuals based on canopy overlap.
+- **Seeding**: `build_tree_density`, `seed_forest_clusters`, and `seed_forest_kmeans` populate `Forest` instances using environmental suitability rasters (slope, elevation, aspect, moisture), exclusion masks, and species definitions.
+- **Simulation**: Biological competition is simulated via `grow_forest_competition_nn`, `grow_forest_competition_voronoi`, `grow_forest_iterative`, `grow_forest_soft_core`, and `Forest::prune_unviable`, which adjust tree radii or eliminate suppressed individuals based on neighbor proximity, Voronoi territory, canopy overlap, or soft-core repulsion.
 
 ### Rocks Subsystem (`RockField`)
 `RockField` models talus slopes, scree fields, and boulder deposits.
-- **Seeding**: `seed_rocks_talus` and `seed_rocks_distribution` generate rocks following Pareto power-law distributions, where small rocks outnumber large boulders according to `power_law_alpha`.
-- **Simulation**: Geomorphological sorting via `simulate_rock_sorting` sorts items downslope according to gravitational energy and substrate friction, adjusting spatial distribution based on terrain gradient.
+- **Seeding**: `seed_rock_field` and `place_rocks_procedural` generate rocks following bounded Pareto size distributions ($P(R \ge r) \propto r^{-\alpha}$) configured by `power_law_alpha`, `radius_min`, and `radius_max`.
+- **Sorting & Simulation**: `apply_slope_sorting` correlates rock sizes with local slope gradient, while `simulate_rock_trajectories` and `simulate_rock_emission` simulate downhill rolling and bouncing on GPU.
 
 ## 4. Converting to Raster Fields
 

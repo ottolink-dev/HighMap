@@ -59,12 +59,12 @@ void thermal(Array       &z,
       if (it % 2 == 0)
       {
         run_ab.set_argument(6, it);
-        run_ab.execute({z.shape.x, z.shape.y});
+        run_ab.execute_async({z.shape.x, z.shape.y});
       }
       else
       {
         run_ba.set_argument(6, it);
-        run_ba.execute({z.shape.x, z.shape.y});
+        run_ba.execute_async({z.shape.x, z.shape.y});
       }
     }
 
@@ -101,12 +101,12 @@ void thermal(Array       &z,
       if (it % 2 == 0)
       {
         run_ab.set_argument(5, it);
-        run_ab.execute({z.shape.x, z.shape.y});
+        run_ab.execute_async({z.shape.x, z.shape.y});
       }
       else
       {
         run_ba.set_argument(5, it);
-        run_ba.execute({z.shape.x, z.shape.y});
+        run_ba.execute_async({z.shape.x, z.shape.y});
       }
     }
 
@@ -191,12 +191,12 @@ void thermal_auto_bedrock(Array       &z,
     if (it % 2 == 0)
     {
       run_ab.set_argument(7, it);
-      run_ab.execute({z.shape.x, z.shape.y});
+      run_ab.execute_async({z.shape.x, z.shape.y});
     }
     else
     {
       run_ba.set_argument(7, it);
-      run_ba.execute({z.shape.x, z.shape.y});
+      run_ba.execute_async({z.shape.x, z.shape.y});
     }
   }
 
@@ -286,9 +286,9 @@ void thermal_conserve(Array       &z,
   for (int it = 0; it < iterations; it++)
   {
     if (it % 2 == 0)
-      run_ab.execute({shape.x, shape.y});
+      run_ab.execute_async({shape.x, shape.y});
     else
-      run_ba.execute({shape.x, shape.y});
+      run_ba.execute_async({shape.x, shape.y});
   }
 
   // read back from the image that received the last write
@@ -382,9 +382,9 @@ void thermal_flatten(Array       &z,
   for (int it = 0; it < iterations; it++)
   {
     if (it % 2 == 0)
-      run_ab.execute({shape.x, shape.y});
+      run_ab.execute_async({shape.x, shape.y});
     else
-      run_ba.execute({shape.x, shape.y});
+      run_ba.execute_async({shape.x, shape.y});
   }
 
   if (iterations % 2 == 1)
@@ -439,9 +439,9 @@ void thermal_inflate(Array &z, const Array &talus, int iterations)
   for (int it = 0; it < iterations; it++)
   {
     if (it % 2 == 0)
-      run_ab.execute({z.shape.x, z.shape.y});
+      run_ab.execute_async({z.shape.x, z.shape.y});
     else
-      run_ba.execute({z.shape.x, z.shape.y});
+      run_ba.execute_async({z.shape.x, z.shape.y});
   }
 
   if (iterations % 2 == 1)
@@ -493,9 +493,9 @@ void thermal_olsen(Array &z, const Array &talus, int iterations)
   for (int it = 0; it < iterations; it++)
   {
     if (it % 2 == 0)
-      run_ab.execute({z.shape.x, z.shape.y});
+      run_ab.execute_async({z.shape.x, z.shape.y});
     else
-      run_ba.execute({z.shape.x, z.shape.y});
+      run_ba.execute_async({z.shape.x, z.shape.y});
   }
 
   if (iterations % 2 == 1)
@@ -542,9 +542,9 @@ void thermal_rib(Array &z, int iterations)
   for (int it = 0; it < iterations; it++)
   {
     if (it % 2 == 0)
-      run_ab.execute({z.shape.x, z.shape.y});
+      run_ab.execute_async({z.shape.x, z.shape.y});
     else
-      run_ba.execute({z.shape.x, z.shape.y});
+      run_ba.execute_async({z.shape.x, z.shape.y});
   }
 
   if (iterations % 2 == 1)
@@ -598,9 +598,9 @@ void thermal_ridge(Array       &z,
   for (int it = 0; it < iterations; it++)
   {
     if (it % 2 == 0)
-      run_ab.execute({z.shape.x, z.shape.y});
+      run_ab.execute_async({z.shape.x, z.shape.y});
     else
-      run_ba.execute({z.shape.x, z.shape.y});
+      run_ba.execute_async({z.shape.x, z.shape.y});
   }
 
   if (iterations % 2 == 1)
@@ -663,9 +663,9 @@ void thermal_schott(Array       &z,
   for (int it = 0; it < iterations; it++)
   {
     if (it % 2 == 0)
-      run_ab.execute({z.shape.x, z.shape.y});
+      run_ab.execute_async({z.shape.x, z.shape.y});
     else
-      run_ba.execute({z.shape.x, z.shape.y});
+      run_ba.execute_async({z.shape.x, z.shape.y});
   }
 
   if (iterations % 2 == 1)
@@ -736,9 +736,9 @@ void thermal_scree(Array       &z,
   for (int it = 0; it < iterations; it++)
   {
     if (it % 2 == 0)
-      run_ab.execute({z.shape.x, z.shape.y});
+      run_ab.execute_async({z.shape.x, z.shape.y});
     else
-      run_ba.execute({z.shape.x, z.shape.y});
+      run_ba.execute_async({z.shape.x, z.shape.y});
   }
 
   if (iterations % 2 == 1)
