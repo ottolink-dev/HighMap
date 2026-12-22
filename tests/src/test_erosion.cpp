@@ -976,3 +976,35 @@ TEST(CoastalErosionDiffusionGPU, MatchesCpuOnRoughTerrain)
   EXPECT_LT(rms(gpu - cpu), 0.01f * rms(cpu - z0));
   EXPECT_LT(rms(depth_gpu - depth_cpu), 0.001f);
 }
+
+TEST(DepressionFillingGPU, MatchesPriorityFlood)
+{
+  // not square, with a side which is not a multiple of the work group size
+  const Array z = gpu_test_terrain({201, 134});
+
+  for (const bool post_filter : {false, true})
+  {
+    Array cpu = z;
+    Array gpu = z;
+    depression_filling_priority_flood(cpu, post_filter);
+    gpu::depression_filling(gpu, post_filter);
+    EXPECT_LT(rms(gpu - z), 1.f);
+    EXPECT_GT(rms(gpu - z), 0.f);
+    EXPECT_TRUE(assert_almost_equal(cpu, gpu, 1e-4f));
+  }
+
+  // a single open border
+  Array cpu = z;
+  Array gpu = z;
+  depression_filling_priority_flood(cpu, false, true, false, false, false);
+  gpu::depression_filling(gpu, false, true, false, false, false);
+  EXPECT_TRUE(assert_almost_equal(cpu, gpu, 1e-4f));
+}
+
+TEST(DepressionFillingGPU, FlatRegionUnchanged)
+{
+  const Array z({64, 64}, 0.5f);
+  Array       filled = z;
+  gpu::depression_filling(filled);
+  EXPECT_TRUE(assert_almost_equal(filled, z, 1e-4f));
+}

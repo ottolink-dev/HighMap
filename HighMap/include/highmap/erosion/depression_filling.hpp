@@ -68,3 +68,19 @@ void depression_filling_priority_flood(
     ICommunicator &comm = SingleArrayComm::instance());
 
 } // namespace hmap
+
+namespace hmap::gpu
+{
+
+/**
+ * @brief GPU version of hmap::depression_filling_priority_flood, for a whole
+ * array. The filled surface is the same, without priority queue.
+ */
+void depression_filling(Array &z,
+                        bool   apply_post_filter = false,
+                        bool   outflow_left = true,
+                        bool   outflow_right = true,
+                        bool   outflow_bottom = true,
+                        bool   outflow_top = true);
+
+} // namespace hmap::gpu
