@@ -26,6 +26,16 @@ void kernel coastal_laplace(global const float *in,
   out[i] = in[i] + (has_mask ? mask[i] : 1.f) * sigma * sum;
 }
 
+// a = lerp(a, b, t)
+void kernel coastal_lerp(global float       *a,
+                         global const float *b,
+                         global const float *t,
+                         const int           n)
+{
+  int i = get_global_id(0);
+  if (i < n) a[i] = mix(a[i], b[i], t[i]);
+}
+
 // --- Water depth raised by a given amount and spread over the shore
 
 // active: cells the water spreads from (at first the limits of the water)
@@ -143,5 +153,154 @@ void kernel coastal_adjust_depth(global const float *z_before,
   }
   else if (clamp_depth)
     depth[i] = 0.f;
+}
+
+// --- Shore profile
+
+// closest: index of the closest water cell (x) and dry cell (y), -1 for none
+void kernel coastal_closest_init(global const float *depth,
+                                 global int2        *closest,
+                                 const int           n)
+{
+  int i = get_global_id(0);
+  if (i < n) closest[i] = depth[i] > 0.f ? (int2)(i, -1) : (int2)(-1, i);
+}
+
+float coastal_dist2(int x, int y, int s, int nx)
+{
+  if (s < 0) return FLT_MAX;
+  float dx = (float)(s % nx - x);
+  float dy = (float)(s / nx - y);
+  return dx * dx + dy * dy;
+}
+
+// jump flooding
+void kernel coastal_closest_step(global const int2 *in,
+                                 global int2       *out,
+                                 const int          nx,
+                                 const int          ny,
+                                 const int          step)
+{
+  int x = get_global_id(0);
+  int y = get_global_id(1);
+  if (x >= nx || y >= ny) return;
+
+  int   i = y * nx + x;
+  int2  best = in[i];
+  float dx = coastal_dist2(x, y, best.x, nx);
+  float dy = coastal_dist2(x, y, best.y, nx);
+
+  for (int k = 0; k < 8; ++k)
+  {
+    int xx = x + step * d8_di[k];
+    int yy = y + step * d8_dj[k];
+    if (xx < 0 || yy < 0 || xx >= nx || yy >= ny) continue;
+
+    int2  c = in[yy * nx + xx];
+    float d = coastal_dist2(x, y, c.x, nx);
+    if (d < dx || (d == dx && c.x < best.x))
+    {
+      dx = d;
+      best.x = c.x;
+    }
+    d = coastal_dist2(x, y, c.y, nx);
+    if (d < dy || (d == dy && c.y < best.y))
+    {
+      dy = d;
+      best.y = c.y;
+    }
+  }
+  out[i] = best;
+}
+
+float coastal_smoothstep(float t)
+{
+  return t * t * (3.f - 2.f * t);
+}
+
+float coastal_threshold(float v, float v0, float v1)
+{
+  if (v < v0) return 0.f;
+  if (v < v1) return coastal_smoothstep((v - v0) / (v1 - v0));
+  return 1.f;
+}
+
+void kernel coastal_profile(global const float *z,
+                            global const float *depth,
+                            global const float *noise,
+                            global const int2  *closest,
+                            global float       *z_out,
+                            global float       *shore_mask,
+                            global float       *smooth_mask,
+                            global float       *scarp_mask,
+                            const int           nx,
+                            const int           ny,
+                            const int           has_noise,
+                            const float         ground_extent,
+                            const float         water_extent,
+                            const float         slope_shore,
+                            const float         slope_shore_water,
+                            const float         t_scarp,
+                            const int           solid_shore_mask,
+                            const float         scarp_mask_ratio)
+{
+  int x = get_global_id(0);
+  int y = get_global_id(1);
+  if (x >= nx || y >= ny) return;
+
+  int   i = y * nx + x;
+  float zi = z[i];
+  float zn = zi;
+  float shore = 0.f;
+  float smooth_m = 0.f;
+  float scarp = 0.f;
+
+  if (depth[i] <= 0.f)
+  {
+    // ground
+    int   s = closest[i].x;
+    float r = s < 0 ? (float)(nx + ny) : sqrt(coastal_dist2(x, y, s, nx));
+    float extent = max(1.f,
+                       ground_extent * (1.f + (has_noise ? noise[i] : 0.f)));
+    float t = r / extent;
+
+    if (t <= 1.f)
+    {
+      shore = solid_shore_mask ? 1.f : 1.f - t;
+      smooth_m = 1.f - t;
+
+      float h = z[max(s, 0)] + slope_shore * r;
+      if (t >= t_scarp)
+      {
+        float ts = coastal_smoothstep((t - t_scarp) / (1.f - t_scarp));
+        h = mix(h, zi, ts);
+        scarp = coastal_threshold(ts, 0.f, scarp_mask_ratio);
+      }
+      zn = min(zi, h);
+    }
+    else if (t <= 1.1f && t_scarp < 1.f)
+      scarp = coastal_smoothstep((1.1f - t) / 0.1f);
+  }
+  else
+  {
+    // underwater
+    int   s = closest[i].y;
+    float r = s < 0 ? (float)(nx + ny) : sqrt(coastal_dist2(x, y, s, nx));
+
+    if (r <= water_extent && water_extent > 0.f)
+    {
+      float t = r / water_extent;
+      shore = 1.f - t;
+      smooth_m = 1.f;
+      float slope = mix(slope_shore, slope_shore_water, t);
+      float h = z[max(s, 0)] - slope * r;
+      zn = min(zi, mix(h, zi, coastal_smoothstep(t)));
+    }
+  }
+
+  z_out[i] = zn;
+  shore_mask[i] = shore;
+  smooth_mask[i] = coastal_threshold(smooth_m, 1.f - t_scarp, 1.f);
+  scarp_mask[i] = scarp;
 }
 )""

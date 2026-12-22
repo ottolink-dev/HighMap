@@ -156,4 +156,22 @@ void coastal_erosion_diffusion(Array       &z,
                                const Array *p_mask = nullptr,
                                Array       *p_water_mask = nullptr);
 
+/// GPU version of hmap::coastal_erosion_profile. The distances to the shore are
+/// Euclidean distances found by jump flooding.
+void coastal_erosion_profile(Array       &z,
+                             const Array *p_mask,
+                             Array       &water_depth,
+                             float        shore_ground_extent, // pixels
+                             float        shore_water_extent,
+                             float        slope_shore = 0.5f,
+                             float        slope_shore_water = 0.5f,
+                             float        scarp_extent_ratio = 0.5f,
+                             bool         apply_post_filter = true,
+                             int          post_filter_iterations = 3,
+                             bool         solid_shore_mask = true,
+                             float        scarp_mask_transition_ratio = 0.2f,
+                             const Array *p_noise = nullptr,
+                             Array       *p_shore_mask = nullptr,
+                             Array       *p_scarp_mask = nullptr);
+
 } // namespace hmap::gpu
