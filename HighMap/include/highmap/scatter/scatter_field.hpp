@@ -272,7 +272,8 @@ public:
    *
    * @param field_values Scalar field array.
    * @param value_range  Valid value range [min, max].
-   * @param uv_rect      Domain rectangle defining the extent of the field array.
+   * @param uv_rect      Domain rectangle defining the extent of the field
+   *                     array.
    */
   void prune_by_field_value(const Array  &field_values,
                             glm::vec2     value_range,
@@ -353,8 +354,7 @@ public:
    *                              means no overlap allowed.
    * @param step_size             Relaxation step size / movement rate.
    * @param triangulation_substep Frequency (in iterations) to refresh the
-   *                              spatial neighborhood edge list (kept for API
-   *                              compatibility).
+   *                              spatial neighborhood edge list (kept for API compatibility).
    */
   void resolve_collisions(size_t iterations = 20,
                           float  tolerance = 0.f,
@@ -373,8 +373,7 @@ public:
    * @param tolerance             Collision tolerance ratio in [0, 1).
    * @param step_size             Relaxation step size.
    * @param triangulation_substep Frequency (in iterations) to refresh the
-   *                              spatial neighborhood edge list (kept for API
-   *                              compatibility).
+   *                              spatial neighborhood edge list (kept for API compatibility).
    *
    * @overload
    */

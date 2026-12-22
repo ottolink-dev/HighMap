@@ -218,33 +218,37 @@ Array crater_field(glm::ivec2                    shape,
  * and radii in [@p r_min, @p r_max] using @p seed, then delegates to the
  * explicit-input @ref crater_field overload.
  *
- * @param  shape               Output array shape.
- * @param  seed                Random number generator seed.
- * @param  n_craters           Number of craters to generate.
- * @param  r_min               Minimum crater radius.
- * @param  r_max               Maximum crater radius.
- * @param  angle               Main asymmetry orientation angle in degrees.
- * @param  inner_depth         Depth-to-radius ratio of the crater cavity.
- * @param  inner_exp           Exponent controlling the inner profile shape.
- * @param  lip_height          Rim height-to-radius ratio.
- * @param  lip_extent          Extent of the outer rim.
- * @param  lip_exp             Exponent controlling rim falloff.
- * @param  asym_ratio          Asymmetry factor applied along the main
- *                             direction.
- * @param  central_peak_height Central peak height-to-radius ratio.
- * @param  central_peak_extent Radius of the central peak region.
- * @param  n_terraces          Number of inner terraces.
- * @param  terrace_extent      Terrace spacing factor.
- * @param  terrace_exp         Terrace profile exponent.
- * @param  terrace_persistence Terrace amplitude decay factor.
- * @param  p_noise_r           Optional radial noise distortion.
- * @param  bbox                Bounding box coordinates.
- * @param  p_crater_mask       Optional output crater mask.
- * @param  p_inner_crater_mask Optional output inner crater mask.
+ * @param  shape                       Output array shape.
+ * @param  seed                        Random number generator seed.
+ * @param  n_craters                   Number of craters to generate.
+ * @param  r_min                       Minimum crater radius.
+ * @param  r_max                       Maximum crater radius.
+ * @param  angle                       Main asymmetry orientation angle in
+ *                                     degrees.
+ * @param  inner_depth                 Depth-to-radius ratio of the crater
+ *                                     cavity.
+ * @param  inner_exp                   Exponent controlling the inner profile
+ *                                     shape.
+ * @param  lip_height                  Rim height-to-radius ratio.
+ * @param  lip_extent                  Extent of the outer rim.
+ * @param  lip_exp                     Exponent controlling rim falloff.
+ * @param  asym_ratio                  Asymmetry factor applied along the main
+ *                                     direction.
+ * @param  central_peak_height         Central peak height-to-radius ratio.
+ * @param  central_peak_extent         Radius of the central peak region.
+ * @param  n_terraces                  Number of inner terraces.
+ * @param  terrace_extent              Terrace spacing factor.
+ * @param  terrace_exp                 Terrace profile exponent.
+ * @param  terrace_persistence         Terrace amplitude decay factor.
+ * @param  p_noise_r                   Optional radial noise distortion.
+ * @param  bbox                        Bounding box coordinates.
+ * @param  p_crater_mask               Optional output crater mask.
+ * @param  p_inner_crater_mask         Optional output inner crater mask.
  * @param  scale_elevation_with_radius Scale crater elevation with its radius.
- * @param  r_power             Power-law exponent for crater radius distribution
- *                             (`1` = uniform, `> 1` biases toward @p r_min).
- * @return                     Generated crater field heightmap.
+ * @param  r_power                     Power-law exponent for crater radius
+ *                                     distribution (`1` = uniform, `> 1` biases
+ *                                     toward @p r_min).
+ * @return                             Generated crater field heightmap.
  */
 Array crater_field(glm::ivec2    shape,
                    std::uint32_t seed,
@@ -484,35 +488,35 @@ Array valley_head(glm::ivec2    shape,
  * to prevent rigid starburst spokes. Optional radial flank gullies, a
  * directional crater breach, a crater offset, and a central dome are supported.
  *
- * @param  shape           Output array shape.
- * @param  radius          Reference volcano radius.
- * @param  rim_exp         Inner profile (rim) exponent.
- * @param  slope_exp       Outer slope exponent.
- * @param  crater_depth    Inner cone (crater) depth (can be zero).
- * @param  crater_width    Inner cone (crater) width in normalized radius units.
- * @param  k_smoothing     Smooth minimum factor between outer and inner cones.
- * @param  seed            Random seed for azimuthal radius fluctuations and
- *                         gullies.
- * @param  theta_kw        Wavenumber of the periodic azimuthal simplex noise.
- * @param  noise_r_amp     Relative amplitude of azimuthal radius fluctuations.
- * @param  noise_r_exp     Radial exponent applied to the azimuthal noise
- *                         amplitude (0 = uniform, higher = weaker at center,
- *                         sharper near the outer radius).
- * @param  octaves         Number of FBM octaves for azimuthal noise.
- * @param  breach_angle    Crater breach direction in degrees.
- * @param  breach_width    Angular width of the crater breach in radians.
- * @param  breach_depth    Depth of the crater breach (0 = no breach).
- * @param  dome_height     Height of optional central resurgent dome.
- * @param  dome_width      Width of optional central dome in normalized radius.
- * @param  crater_offset   Offset of the inner crater center relative to
+ * @param  shape          Output array shape.
+ * @param  radius         Reference volcano radius.
+ * @param  rim_exp        Inner profile (rim) exponent.
+ * @param  slope_exp      Outer slope exponent.
+ * @param  crater_depth   Inner cone (crater) depth (can be zero).
+ * @param  crater_width   Inner cone (crater) width in normalized radius units.
+ * @param  k_smoothing    Smooth minimum factor between outer and inner cones.
+ * @param  seed           Random seed for azimuthal radius fluctuations and
+ *                        gullies.
+ * @param  theta_kw       Wavenumber of the periodic azimuthal simplex noise.
+ * @param  noise_r_amp    Relative amplitude of azimuthal radius fluctuations.
+ * @param  noise_r_exp    Radial exponent applied to the azimuthal noise
+ *                        amplitude (0 = uniform, higher = weaker at center,
+ *                        sharper near the outer radius).
+ * @param  octaves        Number of FBM octaves for azimuthal noise.
+ * @param  breach_angle   Crater breach direction in degrees.
+ * @param  breach_width   Angular width of the crater breach in radians.
+ * @param  breach_depth   Depth of the crater breach (0 = no breach).
+ * @param  dome_height    Height of optional central resurgent dome.
+ * @param  dome_width     Width of optional central dome in normalized radius.
+ * @param  crater_offset  Offset of the inner crater center relative to
  *                         @p center (in domain units).
- * @param  p_noise_z       Optional input noise array in [0, 1] used to remove a
- *                         ratio of the cone elevation within the radius.
- * @param  center          Center position in normalized domain coordinates.
- * @param  p_volcano_mask  Optional output mask of the volcano footprint
- *                         (0.5 on the inner cone, 1 on the cone, 0 elsewhere).
- * @param  uv_rect         Domain UV rectangle.
- * @return                 Generated volcano heightmap.
+ * @param  p_noise_z      Optional input noise array in [0, 1] used to remove a
+ *                        ratio of the cone elevation within the radius.
+ * @param  center         Center position in normalized domain coordinates.
+ * @param  p_volcano_mask Optional output mask of the volcano footprint (0.5 on
+ *                        the inner cone, 1 on the cone, 0 elsewhere).
+ * @param  uv_rect        Domain UV rectangle.
+ * @return                Generated volcano heightmap.
  *
  * **Example**
  * @include ex_volcano.cpp

@@ -10,7 +10,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <unordered_map>
 #include <vector>
 
 #include "highmap/array.hpp"
@@ -18,6 +17,8 @@
 #include "highmap/spatial/uv_tile.hpp"
 #include "highmap/world/flora/forest.hpp"
 #include "highmap/world/flora/species.hpp"
+
+#include <unordered_map>
 
 namespace hmap
 {

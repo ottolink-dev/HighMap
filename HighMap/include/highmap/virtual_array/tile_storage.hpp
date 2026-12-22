@@ -15,11 +15,12 @@
 #include <memory>
 #include <mutex>
 #include <optional>
-#include <unordered_map>
-#include <unordered_set>
 
 #include "highmap/array.hpp"
 #include "highmap/spatial/uv_tile.hpp"
+
+#include <unordered_map>
+#include <unordered_set>
 
 namespace hmap
 {
@@ -171,11 +172,10 @@ private:
   void                  ensure_root_dir();
   Array                &get_tile_impl(const UvTile &region, bool read_only);
   std::filesystem::path tile_path(const TileKey &key) const;
-  Array                 load_tile_from_disk_path(
-                      const std::filesystem::path &path,
-                      const glm::ivec2            &shape) const;
-  void save_tile_to_disk_path(const std::filesystem::path &path,
-                              const Array                 &tile) const;
+  Array load_tile_from_disk_path(const std::filesystem::path &path,
+                                 const glm::ivec2            &shape) const;
+  void  save_tile_to_disk_path(const std::filesystem::path &path,
+                               const Array                 &tile) const;
 };
 
 // =====================================

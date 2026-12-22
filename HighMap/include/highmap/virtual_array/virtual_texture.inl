@@ -10,11 +10,10 @@ void for_each_tile(VirtualTexture &tex, Func &&func, const ComputeMode &cm)
 
   std::vector<VirtualArray *> p_vas = tex.channels_ptr();
 
-  constexpr bool uses_comm =
-      std::is_invocable_v<Func,
-                          std::vector<Array *> &,
-                          const UvTile &,
-                          ICommunicator &>;
+  constexpr bool uses_comm = std::is_invocable_v<Func,
+                                                 std::vector<Array *> &,
+                                                 const UvTile &,
+                                                 ICommunicator &>;
 
   if constexpr (uses_comm)
   {

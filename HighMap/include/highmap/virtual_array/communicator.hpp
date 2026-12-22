@@ -18,12 +18,13 @@
 #include <memory>
 #include <mutex>
 #include <string>
-#include <unordered_map>
 #include <vector>
 
 #include "highmap/core/communicator_interface.hpp"
 #include "highmap/spatial/uv_tile.hpp"
 #include "highmap/virtual_array/tile_storage.hpp"
+
+#include <unordered_map>
 
 namespace hmap
 {
@@ -163,16 +164,16 @@ private:
     size_t ready_seq = std::numeric_limits<size_t>::max();
   };
 
-  mutable std::mutex           mtx;
-  std::condition_variable      cv;
-  int                          total_threads;
-  bool                         aborted = false;
-  std::exception_ptr           first_exception = nullptr;
-  std::array<ReduceSlot, 2>    reduce_slots;
-  std::array<UnionSlot, 2>     union_slots;
-  std::array<BarrierSlot, 2>   barrier_slots;
-  std::vector<Array *>         registered_tiles;
-  std::vector<UvTile>          registered_regions;
+  mutable std::mutex         mtx;
+  std::condition_variable    cv;
+  int                        total_threads;
+  bool                       aborted = false;
+  std::exception_ptr         first_exception = nullptr;
+  std::array<ReduceSlot, 2>  reduce_slots;
+  std::array<UnionSlot, 2>   union_slots;
+  std::array<BarrierSlot, 2> barrier_slots;
+  std::vector<Array *>       registered_tiles;
+  std::vector<UvTile>        registered_regions;
 };
 
 /**

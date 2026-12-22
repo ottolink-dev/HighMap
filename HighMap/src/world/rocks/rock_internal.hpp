@@ -53,12 +53,13 @@ inline uint32_t mix_seed(uint32_t seed, uint32_t salt)
   return x;
 }
 
-inline RockSeedingContext prepare_rock_seeding(size_t       rock_count,
-                                               const Array &density,
-                                               const Array &exclusion,
-                                               const RockSeedingOptions &options,
-                                               const UvTile             &region,
-                                               ICommunicator            &comm)
+inline RockSeedingContext prepare_rock_seeding(
+    size_t                    rock_count,
+    const Array              &density,
+    const Array              &exclusion,
+    const RockSeedingOptions &options,
+    const UvTile             &region,
+    ICommunicator            &comm)
 {
   RockSeedingContext ctx;
 
@@ -159,8 +160,8 @@ inline void filter_excluded_rocks(ScatterField &field,
   field = std::move(retained);
 }
 
-inline bool sanitize_radius_bounds(float r_min,
-                                   float r_max,
+inline bool sanitize_radius_bounds(float  r_min,
+                                   float  r_max,
                                    float &out_min,
                                    float &out_max)
 {
@@ -192,7 +193,8 @@ inline float sample_bounded_pareto(float r0, float r1, float alpha, float u)
   if (beta <= 1e-4)
   {
     // log-uniform fallback when alpha approaches 0
-    return static_cast<float>(std::clamp(d0 * std::exp(du * log_ratio), d0, d1));
+    return static_cast<float>(
+        std::clamp(d0 * std::exp(du * log_ratio), d0, d1));
   }
 
   // numerically stable form: never overflows even for large alpha or tiny r0

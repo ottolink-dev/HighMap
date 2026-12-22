@@ -646,18 +646,20 @@ Texture mix_normal_map(const std::vector<const Array *> &nmap_base,
 /**
  * @brief Color view of a projected RockField heightmap, meant for inspection.
  *
- * @param  z              Total terrain elevation (terrain + rock elevation).
- * @param  rock_elevation Rock height/thickness returned by
- *                        RockField::to_heightmap.
- * @param  coverage       Rock cover mask in [0, 1] (e.g. `p_rock_map` from
- *                        RockField::to_heightmap).
- * @param  height_ref     Reference rock height, used to scale color ramps.
- * @param  repose_slope   Repose slope of talus/rocks, rise over run (~tan(35°)
- *                        = 0.7).
- * @param  coloring       What to show.
- * @param  p_density      Optional rock placement/emission density mask in
- *                        [0, 1] (for RKC_PROCESSES).
- * @param  rock_color     Color of the rocks.
+ * @param  z                  Total terrain elevation (terrain + rock
+ *                            elevation).
+ * @param  rock_elevation     Rock height/thickness returned by
+ *                            RockField::to_heightmap.
+ * @param  coverage           Rock cover mask in [0, 1] (e.g. `p_rock_map` from
+ *                            RockField::to_heightmap).
+ * @param  height_ref         Reference rock height, used to scale color ramps.
+ * @param  repose_slope       Repose slope of talus/rocks, rise over run
+ *                            (~tan(35°)
+ *                            = 0.7).
+ * @param  coloring           What to show.
+ * @param  p_density          Optional rock placement/emission density mask in
+ *                            [0, 1] (for RKC_PROCESSES).
+ * @param  rock_color         Color of the rocks.
  * @param  ground_color       Color of the bare ground.
  * @param  region             Normalized UV-domain tile descriptor.
  * @param  transparent_ground If true, bare ground is transparent (alpha set
@@ -715,19 +717,21 @@ Texture rock_colorize(const Array  &z,
  * @brief Color view of a sand layer or aeolian simulation, meant for
  * inspection.
  *
- * @param  z            Total terrain elevation (bedrock + sand).
- * @param  sand_depth   Sand thickness (e.g. `p_sediment_map` from
- *                      hmap::aeolian_erosion).
- * @param  coverage     Sand cover mask in [0, 1].
- * @param  depth_ref    Reference sand thickness, used to scale color ramps.
- * @param  repose_slope Repose slope of dry sand, rise over run (~tan(33°) =
- *                      0.65).
- * @param  coloring     What to show.
- * @param  p_abrasion   Optional bedrock abrasion depth (initial - final
- *                      bedrock, for SDC_PROCESSES).
- * @param  p_vegetation Optional vegetation density mask in [0, 1] (for
- *                      SDC_PROCESSES).
- * @param  sand_color   Color of the sand.
+ * @param  z                  Total terrain elevation (bedrock + sand).
+ * @param  sand_depth         Sand thickness (e.g. `p_sediment_map` from
+ *                            hmap::aeolian_erosion).
+ * @param  coverage           Sand cover mask in [0, 1].
+ * @param  depth_ref          Reference sand thickness, used to scale color
+ *                            ramps.
+ * @param  repose_slope       Repose slope of dry sand, rise over run (~tan(33°)
+ *                            =
+ *                            0.65).
+ * @param  coloring           What to show.
+ * @param  p_abrasion         Optional bedrock abrasion depth (initial - final
+ *                            bedrock, for SDC_PROCESSES).
+ * @param  p_vegetation       Optional vegetation density mask in [0, 1] (for
+ *                            SDC_PROCESSES).
+ * @param  sand_color         Color of the sand.
  * @param  ground_color       Color of the bare bedrock.
  * @param  region             Normalized UV-domain tile descriptor.
  * @param  transparent_ground If true, bare bedrock is transparent (alpha set
@@ -757,8 +761,8 @@ Texture sand_colorize(const Array  &z,
  *                            hmap::aeolian_erosion).
  * @param  depth_ref          Reference sand thickness, used to scale cover and
  *                            color ramps.
- * @param  repose_slope       Repose slope of dry sand, rise over run
- *                            (~tan(33°) = 0.65).
+ * @param  repose_slope       Repose slope of dry sand, rise over run (~tan(33°)
+ *                            = 0.65).
  * @param  coloring           What to show.
  * @param  p_abrasion         Optional bedrock abrasion depth (for
  *                            SDC_PROCESSES).
@@ -898,17 +902,17 @@ Texture terrain_texture(
 /**
  * @brief Color view of a snowpack or snow simulation, meant for inspection.
  *
- * @param  z            Terrain elevation the snow was computed on.
- * @param  snow_depth   Snow depth returned by hmap::snowpack or
- *                      hmap::gpu::snow_simulation.
- * @param  coverage     Ground cover in [0, 1] returned by hmap::snowpack.
- * @param  depth_ref    Snowfall depth, used to scale the color ramps.
- * @param  repose_slope Repose slope used by the solver, rise over run.
- * @param  coloring     What to show.
- * @param  p_wind       Optional wind drift layer (for SPC_PROCESSES).
- * @param  p_avalanche  Optional avalanche layer (for SPC_PROCESSES).
- * @param  p_melt       Optional melt layer (for SPC_PROCESSES).
- * @param  snow_color   Color of the snow.
+ * @param  z                  Terrain elevation the snow was computed on.
+ * @param  snow_depth         Snow depth returned by hmap::snowpack or
+ *                            hmap::gpu::snow_simulation.
+ * @param  coverage           Ground cover in [0, 1] returned by hmap::snowpack.
+ * @param  depth_ref          Snowfall depth, used to scale the color ramps.
+ * @param  repose_slope       Repose slope used by the solver, rise over run.
+ * @param  coloring           What to show.
+ * @param  p_wind             Optional wind drift layer (for SPC_PROCESSES).
+ * @param  p_avalanche        Optional avalanche layer (for SPC_PROCESSES).
+ * @param  p_melt             Optional melt layer (for SPC_PROCESSES).
+ * @param  snow_color         Color of the snow.
  * @param  ground_color       Color of the bare ground.
  * @param  region             Normalized UV-domain tile descriptor.
  * @param  transparent_ground If true, bare ground is transparent (alpha set

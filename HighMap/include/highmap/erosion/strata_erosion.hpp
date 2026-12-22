@@ -21,13 +21,13 @@ namespace hmap
  * Segments the heightmap (or its inverted counterpart) into macro-basins via
  * @ref FlowGraph seeded at interior and border sinks, assigns each basin a
  * deterministic signed vertical uplift and optional planar tilt, and blends
- * across basin boundaries with finite-width scarp smoothing and optional
- * domain warping.
+ * across basin boundaries with finite-width scarp smoothing and optional domain
+ * warping.
  *
  * - When @p invert_terrain is false, basins center on valleys and fault scarps
- *   follow watershed ridges.
+ * follow watershed ridges.
  * - When @p invert_terrain is true, basins center on peaks and fault scarps
- *   follow valley floors.
+ * follow valley floors.
  *
  * @param  z                 Input elevation array.
  * @param  amplitude         Maximum vertical uplift/subsidence magnitude.
@@ -38,8 +38,8 @@ namespace hmap
  * @param  tilt_amplitude    Maximum per-basin planar tilt amplitude (0 disables
  *                           tilting).
  * @param  min_area_fraction Smooth uplift attenuation threshold expressed as a
- *                           fraction of mean basin area (suppresses tiny
- *                           sliver basins).
+ *                           fraction of mean basin area (suppresses tiny sliver
+ *                           basins).
  * @param  invert_terrain    If true, segment on `-z` so faults follow valleys
  *                           instead of ridges.
  * @param  fast_approx       If true, use approximate bucket-queue flooding in

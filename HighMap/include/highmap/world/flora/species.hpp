@@ -46,8 +46,10 @@ struct Species
         weight(std::max(0.0f, weight)),
         competition_factor(competition_factor)
   {
-    const float raw_min = (radius_min >= 0.0f) ? radius_min : 0.5f * this->radius;
-    const float raw_max = (radius_max >= 0.0f) ? radius_max : 1.5f * this->radius;
+    const float raw_min = (radius_min >= 0.0f) ? radius_min
+                                               : 0.5f * this->radius;
+    const float raw_max = (radius_max >= 0.0f) ? radius_max
+                                               : 1.5f * this->radius;
 
     this->radius_min = std::max(0.0f, raw_min);
     this->radius_max = std::max(this->radius_min, raw_max);

@@ -44,7 +44,8 @@ void sync_x_overlap(Array &tile0,
   if (halo <= 0 || width <= 0 || tile0.shape.x < 2 * halo) return;
 
   const int pbuf_base = tile0.shape.x - 2 * halo;
-  const int safe_w = std::min({width, tile0.shape.x - pbuf_base, tile1.shape.x});
+  const int safe_w = std::min(
+      {width, tile0.shape.x - pbuf_base, tile1.shape.x});
   const int ny = std::min(tile0.shape.y, tile1.shape.y);
 
 #pragma omp parallel for schedule(static) if (use_threads)
@@ -68,7 +69,8 @@ void sync_y_overlap(Array &tile0,
   if (halo <= 0 || width <= 0 || tile0.shape.y < 2 * halo) return;
 
   const int qbuf_base = tile0.shape.y - 2 * halo;
-  const int safe_w = std::min({width, tile0.shape.y - qbuf_base, tile1.shape.y});
+  const int safe_w = std::min(
+      {width, tile0.shape.y - qbuf_base, tile1.shape.y});
   const int nx = std::min(tile0.shape.x, tile1.shape.x);
 
 #pragma omp parallel for schedule(static) if (use_threads)
@@ -173,7 +175,8 @@ void apply_sync_op(Array                    &tile0,
     break;
 
   case SyncOperation::SmoothBlend:
-    // first half keeps the 0 -> 1 blend ramp; second half copies tile1's
+    // first half keeps the 0 -> 1 blend ramp; second half copies
+    // tile1's
     // inner strip into tile0's right/top halo so both halves agree
     sync_fn(tile0,
             tile1,

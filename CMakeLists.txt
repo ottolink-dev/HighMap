@@ -212,7 +212,8 @@ if(HIGHMAP_ENABLE_STREAM_TESTS AND HIGHMAP_ENABLE_OPENCV)
   add_subdirectory(tests/stream_asset)
 endif()
 
-option(HIGHMAP_ENABLE_EXPORT_MEMORY_TESTS "Build export compatibility/memory probe" OFF)
+option(HIGHMAP_ENABLE_EXPORT_MEMORY_TESTS
+       "Build export compatibility/memory probe" OFF)
 if(HIGHMAP_ENABLE_EXPORT_MEMORY_TESTS)
   add_subdirectory(tests/export_memory)
 endif()

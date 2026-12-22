@@ -370,7 +370,10 @@ void for_each_tile(const VirtualArray &va, Func &&func, const ComputeMode &cm)
   acc.inputs = {&va};
 
   constexpr bool uses_comm =
-      std::is_invocable_v<Func, const Array &, const UvTile &, ICommunicator &> ||
+      std::is_invocable_v<Func,
+                          const Array &,
+                          const UvTile &,
+                          ICommunicator &> ||
       std::is_invocable_v<Func, const Array &, ICommunicator &>;
 
   if constexpr (uses_comm)

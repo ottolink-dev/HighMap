@@ -14,7 +14,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <limits>
-#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -34,6 +33,8 @@
 #include "highmap/world/flora/species.hpp"
 #include "highmap/world/flora/tree.hpp"
 
+#include <unordered_map>
+
 namespace hmap::flora_internal
 {
 
@@ -49,7 +50,8 @@ struct ForestSeedingContext
 class FloraSpatialHashGrid2D
 {
 public:
-  explicit FloraSpatialHashGrid2D(float cell_size, glm::vec2 origin = {0.f, 0.f})
+  explicit FloraSpatialHashGrid2D(float     cell_size,
+                                  glm::vec2 origin = {0.f, 0.f})
       : cell_size_(cell_size), origin_(origin)
   {
   }
