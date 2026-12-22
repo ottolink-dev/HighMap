@@ -473,6 +473,76 @@ Array valley_head(glm::ivec2    shape,
                   const UvRect &uv_rect = UvRect::unit(),
                   Array        *p_mask = nullptr);
 
+/**
+ * @brief Generate a procedural volcano heightmap.
+ *
+ * Uses the smooth minimum between the outer cone profile
+ * `(1 - x^rim_exp)^slope_exp` and the inner cone depression
+ * `1 - crater_depth * exp(-x_crater^2 / (2 * crater_width^2))`, where
+ * `x = r / r_ref`. The reference radius `r_ref` can be modulated by a 1D
+ * periodic FBM simplex noise over `2 * pi` sampled along a radius-varied circle
+ * to prevent rigid starburst spokes. Optional radial flank gullies, a
+ * directional crater breach, a crater offset, and a central dome are supported.
+ *
+ * @param  shape           Output array shape.
+ * @param  radius          Reference volcano radius.
+ * @param  rim_exp         Inner profile (rim) exponent.
+ * @param  slope_exp       Outer slope exponent.
+ * @param  crater_depth    Inner cone (crater) depth (can be zero).
+ * @param  crater_width    Inner cone (crater) width in normalized radius units.
+ * @param  k_smoothing     Smooth minimum factor between outer and inner cones.
+ * @param  seed            Random seed for azimuthal radius fluctuations and
+ *                         gullies.
+ * @param  theta_kw        Wavenumber of the periodic azimuthal simplex noise.
+ * @param  noise_r_amp     Relative amplitude of azimuthal radius fluctuations.
+ * @param  noise_r_exp     Radial exponent applied to the azimuthal noise
+ *                         amplitude (0 = uniform, higher = weaker at center,
+ *                         sharper near the outer radius).
+ * @param  octaves         Number of FBM octaves for azimuthal noise.
+ * @param  breach_angle    Crater breach direction in degrees.
+ * @param  breach_width    Angular width of the crater breach in radians.
+ * @param  breach_depth    Depth of the crater breach (0 = no breach).
+ * @param  dome_height     Height of optional central resurgent dome.
+ * @param  dome_width      Width of optional central dome in normalized radius.
+ * @param  crater_offset   Offset of the inner crater center relative to
+ *                         @p center (in domain units).
+ * @param  p_noise_z       Optional input noise array in [0, 1] used to remove a
+ *                         ratio of the cone elevation within the radius.
+ * @param  center          Center position in normalized domain coordinates.
+ * @param  p_volcano_mask  Optional output mask of the volcano footprint
+ *                         (0.5 on the inner cone, 1 on the cone, 0 elsewhere).
+ * @param  uv_rect         Domain UV rectangle.
+ * @return                 Generated volcano heightmap.
+ *
+ * **Example**
+ * @include ex_volcano.cpp
+ *
+ * **Result**
+ * @image html ex_volcano.png
+ */
+Array volcano(glm::ivec2    shape,
+              float         radius = 0.4f,
+              float         rim_exp = 0.9f,
+              float         slope_exp = 2.2f,
+              float         crater_depth = 0.35f,
+              float         crater_width = 0.08f,
+              float         k_smoothing = 0.05f,
+              std::uint32_t seed = 0,
+              float         theta_kw = 2.f,
+              float         noise_r_amp = 0.15f,
+              float         noise_r_exp = 1.f,
+              int           octaves = 4,
+              float         breach_angle = 0.f,
+              float         breach_width = 0.35f,
+              float         breach_depth = 0.f,
+              float         dome_height = 0.f,
+              float         dome_width = 0.03f,
+              glm::vec2     crater_offset = {0.f, 0.f},
+              const Array  *p_noise_z = nullptr,
+              glm::vec2     center = {0.5f, 0.5f},
+              Array        *p_volcano_mask = nullptr,
+              const UvRect &uv_rect = UvRect::unit());
+
 } // namespace hmap
 
 namespace hmap::gpu
