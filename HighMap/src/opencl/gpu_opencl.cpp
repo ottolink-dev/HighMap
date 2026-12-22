@@ -149,6 +149,9 @@ bool init_opencl()
 #include "kernels/flow/flow_walk.cl"
   );
   add(
+#include "kernels/erosion/hydraulic_mise.cl"
+  );
+  add(
 #include "kernels/erosion/hydraulic_musgrave.cl"
   );
   add(
