@@ -30,6 +30,9 @@ struct FlowRouter
    */
   void route(const cl::Buffer &z, const cl::Buffer &outlet, int nx, int ny);
 
+  /// Donors of each cell, from the receivers in rcv.
+  void find_donors(int nx, int ny);
+
   Kernels &k;
 
   cl::Buffer rcv;   ///< int, receiver of each cell
@@ -41,6 +44,12 @@ struct FlowRouter
   cl::Buffer pits;  ///< int, list of the pits
   cl::Buffer chain; ///< int2, see fr_chain_init
   int        npits = 0;
+
+  cl::Buffer mask;       ///< uchar, neighbors draining to the cell
+  cl::Buffer ndon;       ///< int, number of donors
+  cl::Buffer arrived;    ///< int, number of donors done
+  cl::Buffer spill_head; ///< int, list of the lakes spilling to the cell
+  cl::Buffer spill_next; ///< int
 
 private:
   void jump_pointers(const cl::Buffer &ptr, int n);

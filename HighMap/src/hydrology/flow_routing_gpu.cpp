@@ -19,6 +19,11 @@ FlowRouter::FlowRouter(Kernels &kernels, int n) : k(kernels)
   this->pits = this->k.buffer<cl_int>(n);
   this->chain = this->k.buffer<cl_int2>(n);
 
+  this->mask = this->k.buffer<cl_uchar>(n);
+  this->ndon = this->k.buffer<cl_int>(n);
+  this->arrived = this->k.buffer<cl_int>(n);
+  this->spill_head = this->k.buffer<cl_int>(n);
+
   // used by the pits only, not at the same time
   this->comp = this->k.buffer<cl_int>(n);
   this->next = this->k.buffer<cl_int>(n);
@@ -26,6 +31,7 @@ FlowRouter::FlowRouter(Kernels &kernels, int n) : k(kernels)
   this->best_e = this->k.buffer<cl_uint>(n);
   this->pass_key = this->k.buffer<cl_uint>(n);
   this->chain_tmp = this->k.buffer<cl_int2>(n);
+  this->spill_next = this->next;
 
   this->flag = this->k.buffer<cl_int>(1);
   this->count = this->k.buffer<cl_int>(1);
@@ -192,6 +198,29 @@ void FlowRouter::route(const cl::Buffer &z,
               this->lake,
               this->npits);
   if (this->npits > 0) this->jump_pointers_list(this->lake);
+}
+
+void FlowRouter::find_donors(int nx, int ny)
+{
+  this->k.run_2d("fr_donors",
+                 nx,
+                 ny,
+                 this->rcv,
+                 this->mask,
+                 this->ndon,
+                 this->arrived,
+                 this->spill_head,
+                 nx,
+                 ny);
+  this->k.run("fr_donors_spill",
+              this->npits,
+              this->pits,
+              this->rcv,
+              this->ndon,
+              this->spill_head,
+              this->spill_next,
+              this->npits,
+              nx);
 }
 
 } // namespace hmap::gpu
