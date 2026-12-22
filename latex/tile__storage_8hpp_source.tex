@@ -14,163 +14,163 @@
 \DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <memory>}}
 \DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <mutex>}}
 \DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <optional>}}
-\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
-\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <unordered\_set>}}
-\DoxyCodeLine{00020\ }
-\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{array_8hpp}{highmap/array.hpp}}"{}}}
-\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{uv__tile_8hpp}{highmap/spatial/uv\_tile.hpp}}"{}}}
-\DoxyCodeLine{00023\ }
-\DoxyCodeLine{00024\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
-\DoxyCodeLine{00025\ \{}
-\DoxyCodeLine{00026\ }
-\DoxyCodeLine{00027\ \textcolor{comment}{//\ =====================================}}
-\DoxyCodeLine{00028\ \textcolor{comment}{//\ Storage\ Modes}}
-\DoxyCodeLine{00029\ \textcolor{comment}{//\ =====================================}}
-\DoxyCodeLine{00030\ }
-\DoxyCodeLine{00031\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{StorageMode}}\ :\ \textcolor{keywordtype}{int}}
-\DoxyCodeLine{00032\ \{}
-\DoxyCodeLine{00033\ \ \ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce}{VA\_RAM}}\ =\ 0,}
-\DoxyCodeLine{00034\ \ \ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6eaeb3679afb692a171a18afd9971d27e3a}{VA\_DISK\_LRU\_STREAM}}\ =\ 1,}
-\DoxyCodeLine{00035\ \ \ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6ea43d13a1f504643c9e81cb01d4b5b2efc}{VA\_DISK\_LRU\_FULL}}\ =\ 2}
-\DoxyCodeLine{00036\ \};}
-\DoxyCodeLine{00037\ }
-\DoxyCodeLine{00038\ std::string\ \mbox{\hyperlink{namespacehmap_af51191620f4e1671658a1d677e9291de}{to\_string}}(\mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{StorageMode}}\ m);}
-\DoxyCodeLine{00039\ }
-\DoxyCodeLine{00040\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1TileKeyHash}{TileKeyHash}}}
-\DoxyCodeLine{00041\ \{}
-\DoxyCodeLine{00042\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structhmap_1_1TileKeyHash_a143ed6afd444ce2dcfd5ac178770250f}{operator()}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1TileKey}{TileKey}}\ \&k)\ \textcolor{keyword}{const}\ \textcolor{keyword}{noexcept}}
-\DoxyCodeLine{00043\ \ \ \{}
-\DoxyCodeLine{00044\ \ \ \ \ uint64\_t\ h\ =\ (\textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(\textcolor{keyword}{static\_cast<}uint32\_t\textcolor{keyword}{>}(k.tx))\ <<\ 32)\ |}
-\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(\textcolor{keyword}{static\_cast<}uint32\_t\textcolor{keyword}{>}(k.ty));}
-\DoxyCodeLine{00046\ \ \ \ \ h\ \string^=\ h\ >>\ 33;}
-\DoxyCodeLine{00047\ \ \ \ \ h\ *=\ 0xff51afd7ed558ccdULL;}
-\DoxyCodeLine{00048\ \ \ \ \ h\ \string^=\ h\ >>\ 33;}
-\DoxyCodeLine{00049\ \ \ \ \ h\ *=\ 0xc4ceb9fe1a85ec53ULL;}
-\DoxyCodeLine{00050\ \ \ \ \ h\ \string^=\ h\ >>\ 33;}
-\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(h);}
-\DoxyCodeLine{00052\ \ \ \}}
-\DoxyCodeLine{00053\ \};}
-\DoxyCodeLine{00054\ }
-\DoxyCodeLine{00055\ \textcolor{comment}{//\ =====================================}}
-\DoxyCodeLine{00056\ \textcolor{comment}{//\ Abstract\ TileStorage}}
-\DoxyCodeLine{00057\ \textcolor{comment}{//\ =====================================}}
-\DoxyCodeLine{00058\ }
-\DoxyCodeLine{00059\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1TileStorage}{TileStorage}}}
-\DoxyCodeLine{00060\ \{}
-\DoxyCodeLine{00061\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00062\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classhmap_1_1TileStorage_a125f3395811a46b8b104eda9736b6b23}{\string~TileStorage}}()\ =\ \textcolor{keywordflow}{default};}
-\DoxyCodeLine{00063\ }
-\DoxyCodeLine{00064\ \ \ \textcolor{keyword}{virtual}\ std::unique\_ptr<TileStorage>\ \mbox{\hyperlink{classhmap_1_1TileStorage_a6058caeb55d8e5f1a7d86e6ba1d89047}{clone}}()\ \textcolor{keyword}{const}\ =\ 0;}
-\DoxyCodeLine{00065\ }
-\DoxyCodeLine{00070\ \ \ \textcolor{keyword}{virtual}\ std::unique\_ptr<TileStorage>\ \mbox{\hyperlink{classhmap_1_1TileStorage_a2215c4a52943580fb92728c5d47f7630}{clone\_empty}}()\ \textcolor{keyword}{const}\ =\ 0;}
-\DoxyCodeLine{00071\ }
-\DoxyCodeLine{00072\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \&\mbox{\hyperlink{classhmap_1_1TileStorage_ac8ba17f25dbf5fd119b0068a8591ad0b}{get\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ =\ 0;}
-\DoxyCodeLine{00073\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&\mbox{\hyperlink{classhmap_1_1TileStorage_a02156b0a1060c371ddcf3025f7bdddd3}{get\_tile\_readonly}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region);}
-\DoxyCodeLine{00074\ \ \ \textcolor{keyword}{virtual}\ std::string\ \ \mbox{\hyperlink{classhmap_1_1TileStorage_a2feeb317dfb3fa8057fcd4daf4202fd8}{info\_string}}()\ \textcolor{keyword}{const}\ =\ 0;}
-\DoxyCodeLine{00075\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1TileStorage_aa9c65a5ef43b55185094d2edaacee21e}{live\_tile\_count}}()\ \textcolor{keyword}{const}\ =\ 0;}
-\DoxyCodeLine{00076\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1TileStorage_a72aa4c018622ea5d064d1a0e049ec8c2}{live\_memory\_bytes}}()\ \textcolor{keyword}{const}\ =\ 0;}
-\DoxyCodeLine{00077\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1TileStorage_a913e34794112d5e973dc182d831db13e}{max\_live\_tiles}}()\ \textcolor{keyword}{const}\ =\ 0;}
-\DoxyCodeLine{00078\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1TileStorage_a748a0bab2f9688d8fcf09ea0f4ace087}{put\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region,\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&\&tile);}
-\DoxyCodeLine{00079\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1TileStorage_ab282082d5666c2f9d9bab6281035b84c}{release\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ =\ 0;}
-\DoxyCodeLine{00080\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1TileStorage_ae2f24b96ed41f716ebc4eec9111f0a60}{trim}}();}
-\DoxyCodeLine{00081\ }
-\DoxyCodeLine{00082\ \ \ \textcolor{comment}{//\ True\ when\ VirtualArray::sync\_overlap\_buffers\ would\ change\ nothing:\ the}}
-\DoxyCodeLine{00083\ \ \ \textcolor{comment}{//\ overlapping\ cells\ of\ the\ tiles\ were\ written\ by\ from\_array,\ which\ gives}}
-\DoxyCodeLine{00084\ \ \ \textcolor{comment}{//\ every\ cell\ the\ value\ of\ its\ global\ index,\ or\ synchronized\ since.\ Every}}
-\DoxyCodeLine{00085\ \ \ \textcolor{comment}{//\ mutable\ get\_tile/put\_tile\ clears\ it\ (its\ caller\ may\ write\ the\ tile).}}
-\DoxyCodeLine{00086\ \ \ std::atomic<bool>\ \mbox{\hyperlink{classhmap_1_1TileStorage_ac6e193f12f83d0c9a0c2b841e975b4c7}{overlaps\_synced}}\{\textcolor{keyword}{false}\};}
-\DoxyCodeLine{00087\ \};}
-\DoxyCodeLine{00088\ }
-\DoxyCodeLine{00089\ \textcolor{comment}{//\ =====================================}}
-\DoxyCodeLine{00090\ \textcolor{comment}{//\ RAM\ Storage}}
-\DoxyCodeLine{00091\ \textcolor{comment}{//\ =====================================}}
-\DoxyCodeLine{00092\ }
-\DoxyCodeLine{00093\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1RamTileStorage_aaebf64aa39ac7587461df4e0f718e2b1}{RamTileStorage}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classhmap_1_1TileStorage}{TileStorage}}}
-\DoxyCodeLine{00094\ \{}
-\DoxyCodeLine{00095\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00096\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classhmap_1_1RamTileStorage_aaebf64aa39ac7587461df4e0f718e2b1}{RamTileStorage}}(\textcolor{keywordtype}{size\_t}\ grid\_size\ =\ 0);}
-\DoxyCodeLine{00097\ \ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_aaebf64aa39ac7587461df4e0f718e2b1}{RamTileStorage}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1RamTileStorage_aaebf64aa39ac7587461df4e0f718e2b1}{RamTileStorage}}\ \&other);}
-\DoxyCodeLine{00098\ }
-\DoxyCodeLine{00099\ \ \ std::unique\_ptr<TileStorage>\ \mbox{\hyperlink{classhmap_1_1RamTileStorage_af5df1a3fe48a778b06306bb08d212022}{clone}}()\ \textcolor{keyword}{const\ override};}
-\DoxyCodeLine{00100\ \ \ std::unique\_ptr<TileStorage>\ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a88884cedcd5740fe62cac152a5189e52}{clone\_empty}}()\ \textcolor{keyword}{const\ override};}
-\DoxyCodeLine{00101\ }
-\DoxyCodeLine{00102\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \&\mbox{\hyperlink{classhmap_1_1RamTileStorage_a1df53fb5026fa1c262076d19f0fca1b3}{get\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00103\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&\mbox{\hyperlink{classhmap_1_1RamTileStorage_a4d181af914a99e7eed567ab995646213}{get\_tile\_readonly}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00104\ \ \ std::string\ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a741b156e46b8763496e2a3c5110b9a67}{info\_string}}()\ \textcolor{keyword}{const\ override};}
-\DoxyCodeLine{00105\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a42f58176acc8eae0e470cac786597e0f}{live\_tile\_count}}()\ \textcolor{keyword}{const\ override};}
-\DoxyCodeLine{00106\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a137fa40285634eacf07d0e4f93d6e419}{live\_memory\_bytes}}()\ \textcolor{keyword}{const\ override};}
-\DoxyCodeLine{00107\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a0e9c5b72223b7a7118cca997454472ed}{max\_live\_tiles}}()\ \textcolor{keyword}{const\ override};}
-\DoxyCodeLine{00108\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a35296584bef7210ce804b7995affd68d}{put\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region,\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&\&tile)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00109\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a39bd03bbeaa13f8fe66aba90aef76529}{release\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00110\ }
-\DoxyCodeLine{00111\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00112\ \ \ \textcolor{keyword}{struct\ }Slot}
-\DoxyCodeLine{00113\ \ \ \{}
-\DoxyCodeLine{00114\ \ \ \ \ std::atomic<Array\ *>\ \ \ ptr\{\textcolor{keyword}{nullptr}\};}
-\DoxyCodeLine{00115\ \ \ \ \ std::unique\_ptr<Array>\ owned;}
-\DoxyCodeLine{00116\ \ \ \};}
-\DoxyCodeLine{00117\ }
-\DoxyCodeLine{00118\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ num\_slots\ =\ 0;}
-\DoxyCodeLine{00119\ \ \ std::unique\_ptr<Slot[]>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tile\_slots;}
-\DoxyCodeLine{00120\ \ \ \textcolor{keyword}{mutable}\ std::mutex\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mtx;}
-\DoxyCodeLine{00121\ \ \ std::unordered\_map<TileKey,\ Array,\ TileKeyHash>\ overflow\_tiles;}
-\DoxyCodeLine{00122\ }
-\DoxyCodeLine{00123\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&get\_tile\_impl(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region,\ \textcolor{keywordtype}{bool}\ read\_only);}
-\DoxyCodeLine{00124\ \};}
-\DoxyCodeLine{00125\ }
-\DoxyCodeLine{00126\ \textcolor{comment}{//\ =====================================}}
-\DoxyCodeLine{00127\ \textcolor{comment}{//\ Disk\ LRU\ Storage}}
-\DoxyCodeLine{00128\ \textcolor{comment}{//\ =====================================}}
-\DoxyCodeLine{00129\ }
-\DoxyCodeLine{00130\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1LruTileEntry}{LruTileEntry}}}
-\DoxyCodeLine{00131\ \{}
-\DoxyCodeLine{00132\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \mbox{\hyperlink{structhmap_1_1LruTileEntry_a64f43e9e8cd9c2a013deacda2409e26f}{value}};}
-\DoxyCodeLine{00133\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structhmap_1_1LruTileEntry_a76d135c8f288db38c55e16c11992f5d0}{pin\_count}}\ =\ 0;}
-\DoxyCodeLine{00134\ \ \ \textcolor{keywordtype}{bool}\ \ \ \mbox{\hyperlink{structhmap_1_1LruTileEntry_a2933be172dd8f17a769f53120bbe30f4}{dirty}}\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{00135\ \};}
-\DoxyCodeLine{00136\ }
-\DoxyCodeLine{00137\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a8879c381d75af2536cc512fb9dd85537}{DiskLruTileStorage}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classhmap_1_1TileStorage}{TileStorage}}}
-\DoxyCodeLine{00138\ \{}
-\DoxyCodeLine{00139\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00140\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a8879c381d75af2536cc512fb9dd85537}{DiskLruTileStorage}}(}
-\DoxyCodeLine{00141\ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{StorageMode}}\ mode\ =\ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6eaeb3679afb692a171a18afd9971d27e3a}{StorageMode::VA\_DISK\_LRU\_STREAM}});}
-\DoxyCodeLine{00142\ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a393840ee4e31147fe792ab391c9b4f7a}{\string~DiskLruTileStorage}}()\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00143\ }
-\DoxyCodeLine{00144\ \ \ std::unique\_ptr<TileStorage>\ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_ae451ccb62c7c5aa2958046ae16b6e6e7}{clone}}()\ \textcolor{keyword}{const\ override};}
-\DoxyCodeLine{00145\ \ \ std::unique\_ptr<TileStorage>\ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_ab14775753f56bceeeb6bc4a330892dad}{clone\_empty}}()\ \textcolor{keyword}{const\ override};}
-\DoxyCodeLine{00146\ }
-\DoxyCodeLine{00147\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \&\mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a6c03909b61888b4623ed5f0e89936960}{get\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00148\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&\mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_ae782a427c3a1552e977e406cbf733064}{get\_tile\_readonly}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00149\ \ \ std::string\ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a48b7cf783c653c6a6f38572b6b14fa24}{info\_string}}()\ \textcolor{keyword}{const\ override};}
-\DoxyCodeLine{00150\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a4f8fba97eaece13b63e54799a21bcf4f}{live\_tile\_count}}()\ \textcolor{keyword}{const\ override};}
-\DoxyCodeLine{00151\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a3bd0962bcd0128d36f2d64fcbfda4015}{live\_memory\_bytes}}()\ \textcolor{keyword}{const\ override};}
-\DoxyCodeLine{00152\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_ab0ce9ec07188c153bbbc267c266fe905}{max\_live\_tiles}}()\ \textcolor{keyword}{const\ override};}
-\DoxyCodeLine{00153\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a65eb62e75a795520afca97a6ae59b779}{put\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region,\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&\&tile)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00154\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a5b50c5291fd947e599e8d6aecbf1704f}{release\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00155\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_aa36f0f1105b15b5652d28d37793af7aa}{trim}}()\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00156\ }
-\DoxyCodeLine{00157\ \ \ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{StorageMode}}\ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a84a2222d13646a79248b2fdb26257b08}{get\_mode}}()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00158\ }
-\DoxyCodeLine{00159\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00160\ \ \ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{StorageMode}}\ mode;}
-\DoxyCodeLine{00161\ }
-\DoxyCodeLine{00162\ \ \ \textcolor{comment}{//\ Created\ by\ the\ first\ tile\ written\ to\ disk,\ empty\ until\ then:\ a\ storage}}
-\DoxyCodeLine{00163\ \ \ \textcolor{comment}{//\ whose\ tiles\ all\ stay\ in\ memory\ never\ touches\ the\ file\ system.}}
-\DoxyCodeLine{00164\ \ \ std::filesystem::path\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ root\_dir;}
-\DoxyCodeLine{00165\ \ \ std::unordered\_map<TileKey,\ LruTileEntry,\ TileKeyHash>\ tiles;}
-\DoxyCodeLine{00166\ \ \ std::unordered\_set<TileKey,\ TileKeyHash>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ on\_disk\_tiles;}
-\DoxyCodeLine{00167\ \ \ std::unordered\_set<TileKey,\ TileKeyHash>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ io\_in\_flight;}
-\DoxyCodeLine{00168\ \ \ \textcolor{keyword}{mutable}\ std::mutex\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mutex;}
-\DoxyCodeLine{00169\ \ \ \textcolor{keyword}{mutable}\ std::condition\_variable\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ io\_cv;}
-\DoxyCodeLine{00170\ }
-\DoxyCodeLine{00171\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ensure\_root\_dir();}
-\DoxyCodeLine{00172\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&get\_tile\_impl(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region,\ \textcolor{keywordtype}{bool}\ read\_only);}
-\DoxyCodeLine{00173\ \ \ std::filesystem::path\ tile\_path(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1TileKey}{TileKey}}\ \&key)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00174\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ load\_tile\_from\_disk\_path(}
-\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::filesystem::path\ \&path,}
-\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ glm::ivec2\ \ \ \ \ \ \ \ \ \ \ \ \&shape)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00177\ \ \ \textcolor{keywordtype}{void}\ save\_tile\_to\_disk\_path(\textcolor{keyword}{const}\ std::filesystem::path\ \&path,}
-\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&tile)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{array_8hpp}{highmap/array.hpp}}"{}}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{uv__tile_8hpp}{highmap/spatial/uv\_tile.hpp}}"{}}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <unordered\_set>}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
+\DoxyCodeLine{00026\ \{}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ =====================================}}
+\DoxyCodeLine{00029\ \textcolor{comment}{//\ Storage\ Modes}}
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ =====================================}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{StorageMode}}\ :\ \textcolor{keywordtype}{int}}
+\DoxyCodeLine{00033\ \{}
+\DoxyCodeLine{00034\ \ \ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce}{VA\_RAM}}\ =\ 0,}
+\DoxyCodeLine{00035\ \ \ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6eaeb3679afb692a171a18afd9971d27e3a}{VA\_DISK\_LRU\_STREAM}}\ =\ 1,}
+\DoxyCodeLine{00036\ \ \ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6ea43d13a1f504643c9e81cb01d4b5b2efc}{VA\_DISK\_LRU\_FULL}}\ =\ 2}
+\DoxyCodeLine{00037\ \};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ std::string\ \mbox{\hyperlink{namespacehmap_af51191620f4e1671658a1d677e9291de}{to\_string}}(\mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{StorageMode}}\ m);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1TileKeyHash}{TileKeyHash}}}
+\DoxyCodeLine{00042\ \{}
+\DoxyCodeLine{00043\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structhmap_1_1TileKeyHash_a143ed6afd444ce2dcfd5ac178770250f}{operator()}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1TileKey}{TileKey}}\ \&k)\ \textcolor{keyword}{const}\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00044\ \ \ \{}
+\DoxyCodeLine{00045\ \ \ \ \ uint64\_t\ h\ =\ (\textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(\textcolor{keyword}{static\_cast<}uint32\_t\textcolor{keyword}{>}(k.tx))\ <<\ 32)\ |}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(\textcolor{keyword}{static\_cast<}uint32\_t\textcolor{keyword}{>}(k.ty));}
+\DoxyCodeLine{00047\ \ \ \ \ h\ \string^=\ h\ >>\ 33;}
+\DoxyCodeLine{00048\ \ \ \ \ h\ *=\ 0xff51afd7ed558ccdULL;}
+\DoxyCodeLine{00049\ \ \ \ \ h\ \string^=\ h\ >>\ 33;}
+\DoxyCodeLine{00050\ \ \ \ \ h\ *=\ 0xc4ceb9fe1a85ec53ULL;}
+\DoxyCodeLine{00051\ \ \ \ \ h\ \string^=\ h\ >>\ 33;}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(h);}
+\DoxyCodeLine{00053\ \ \ \}}
+\DoxyCodeLine{00054\ \};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{comment}{//\ =====================================}}
+\DoxyCodeLine{00057\ \textcolor{comment}{//\ Abstract\ TileStorage}}
+\DoxyCodeLine{00058\ \textcolor{comment}{//\ =====================================}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1TileStorage}{TileStorage}}}
+\DoxyCodeLine{00061\ \{}
+\DoxyCodeLine{00062\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00063\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classhmap_1_1TileStorage_a125f3395811a46b8b104eda9736b6b23}{\string~TileStorage}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \textcolor{keyword}{virtual}\ std::unique\_ptr<TileStorage>\ \mbox{\hyperlink{classhmap_1_1TileStorage_a6058caeb55d8e5f1a7d86e6ba1d89047}{clone}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00071\ \ \ \textcolor{keyword}{virtual}\ std::unique\_ptr<TileStorage>\ \mbox{\hyperlink{classhmap_1_1TileStorage_a2215c4a52943580fb92728c5d47f7630}{clone\_empty}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \&\mbox{\hyperlink{classhmap_1_1TileStorage_ac8ba17f25dbf5fd119b0068a8591ad0b}{get\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ =\ 0;}
+\DoxyCodeLine{00074\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&\mbox{\hyperlink{classhmap_1_1TileStorage_a02156b0a1060c371ddcf3025f7bdddd3}{get\_tile\_readonly}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region);}
+\DoxyCodeLine{00075\ \ \ \textcolor{keyword}{virtual}\ std::string\ \ \mbox{\hyperlink{classhmap_1_1TileStorage_a2feeb317dfb3fa8057fcd4daf4202fd8}{info\_string}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00076\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1TileStorage_aa9c65a5ef43b55185094d2edaacee21e}{live\_tile\_count}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00077\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1TileStorage_a72aa4c018622ea5d064d1a0e049ec8c2}{live\_memory\_bytes}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00078\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1TileStorage_a913e34794112d5e973dc182d831db13e}{max\_live\_tiles}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00079\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1TileStorage_a748a0bab2f9688d8fcf09ea0f4ace087}{put\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region,\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&\&tile);}
+\DoxyCodeLine{00080\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1TileStorage_ab282082d5666c2f9d9bab6281035b84c}{release\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ =\ 0;}
+\DoxyCodeLine{00081\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1TileStorage_ae2f24b96ed41f716ebc4eec9111f0a60}{trim}}();}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \ \ \textcolor{comment}{//\ True\ when\ VirtualArray::sync\_overlap\_buffers\ would\ change\ nothing:\ the}}
+\DoxyCodeLine{00084\ \ \ \textcolor{comment}{//\ overlapping\ cells\ of\ the\ tiles\ were\ written\ by\ from\_array,\ which\ gives}}
+\DoxyCodeLine{00085\ \ \ \textcolor{comment}{//\ every\ cell\ the\ value\ of\ its\ global\ index,\ or\ synchronized\ since.\ Every}}
+\DoxyCodeLine{00086\ \ \ \textcolor{comment}{//\ mutable\ get\_tile/put\_tile\ clears\ it\ (its\ caller\ may\ write\ the\ tile).}}
+\DoxyCodeLine{00087\ \ \ std::atomic<bool>\ \mbox{\hyperlink{classhmap_1_1TileStorage_ac6e193f12f83d0c9a0c2b841e975b4c7}{overlaps\_synced}}\{\textcolor{keyword}{false}\};}
+\DoxyCodeLine{00088\ \};}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{comment}{//\ =====================================}}
+\DoxyCodeLine{00091\ \textcolor{comment}{//\ RAM\ Storage}}
+\DoxyCodeLine{00092\ \textcolor{comment}{//\ =====================================}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1RamTileStorage_aaebf64aa39ac7587461df4e0f718e2b1}{RamTileStorage}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classhmap_1_1TileStorage}{TileStorage}}}
+\DoxyCodeLine{00095\ \{}
+\DoxyCodeLine{00096\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00097\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classhmap_1_1RamTileStorage_aaebf64aa39ac7587461df4e0f718e2b1}{RamTileStorage}}(\textcolor{keywordtype}{size\_t}\ grid\_size\ =\ 0);}
+\DoxyCodeLine{00098\ \ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_aaebf64aa39ac7587461df4e0f718e2b1}{RamTileStorage}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1RamTileStorage_aaebf64aa39ac7587461df4e0f718e2b1}{RamTileStorage}}\ \&other);}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ \ std::unique\_ptr<TileStorage>\ \mbox{\hyperlink{classhmap_1_1RamTileStorage_af5df1a3fe48a778b06306bb08d212022}{clone}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00101\ \ \ std::unique\_ptr<TileStorage>\ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a88884cedcd5740fe62cac152a5189e52}{clone\_empty}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \&\mbox{\hyperlink{classhmap_1_1RamTileStorage_a1df53fb5026fa1c262076d19f0fca1b3}{get\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00104\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&\mbox{\hyperlink{classhmap_1_1RamTileStorage_a4d181af914a99e7eed567ab995646213}{get\_tile\_readonly}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00105\ \ \ std::string\ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a741b156e46b8763496e2a3c5110b9a67}{info\_string}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00106\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a42f58176acc8eae0e470cac786597e0f}{live\_tile\_count}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00107\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a137fa40285634eacf07d0e4f93d6e419}{live\_memory\_bytes}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00108\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a0e9c5b72223b7a7118cca997454472ed}{max\_live\_tiles}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00109\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a35296584bef7210ce804b7995affd68d}{put\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region,\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&\&tile)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00110\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1RamTileStorage_a39bd03bbeaa13f8fe66aba90aef76529}{release\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00113\ \ \ \textcolor{keyword}{struct\ }Slot}
+\DoxyCodeLine{00114\ \ \ \{}
+\DoxyCodeLine{00115\ \ \ \ \ std::atomic<Array\ *>\ \ \ ptr\{\textcolor{keyword}{nullptr}\};}
+\DoxyCodeLine{00116\ \ \ \ \ std::unique\_ptr<Array>\ owned;}
+\DoxyCodeLine{00117\ \ \ \};}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ num\_slots\ =\ 0;}
+\DoxyCodeLine{00120\ \ \ std::unique\_ptr<Slot[]>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tile\_slots;}
+\DoxyCodeLine{00121\ \ \ \textcolor{keyword}{mutable}\ std::mutex\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mtx;}
+\DoxyCodeLine{00122\ \ \ std::unordered\_map<TileKey,\ Array,\ TileKeyHash>\ overflow\_tiles;}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&get\_tile\_impl(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region,\ \textcolor{keywordtype}{bool}\ read\_only);}
+\DoxyCodeLine{00125\ \};}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \textcolor{comment}{//\ =====================================}}
+\DoxyCodeLine{00128\ \textcolor{comment}{//\ Disk\ LRU\ Storage}}
+\DoxyCodeLine{00129\ \textcolor{comment}{//\ =====================================}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1LruTileEntry}{LruTileEntry}}}
+\DoxyCodeLine{00132\ \{}
+\DoxyCodeLine{00133\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \mbox{\hyperlink{structhmap_1_1LruTileEntry_a64f43e9e8cd9c2a013deacda2409e26f}{value}};}
+\DoxyCodeLine{00134\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structhmap_1_1LruTileEntry_a76d135c8f288db38c55e16c11992f5d0}{pin\_count}}\ =\ 0;}
+\DoxyCodeLine{00135\ \ \ \textcolor{keywordtype}{bool}\ \ \ \mbox{\hyperlink{structhmap_1_1LruTileEntry_a2933be172dd8f17a769f53120bbe30f4}{dirty}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00136\ \};}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a8879c381d75af2536cc512fb9dd85537}{DiskLruTileStorage}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classhmap_1_1TileStorage}{TileStorage}}}
+\DoxyCodeLine{00139\ \{}
+\DoxyCodeLine{00140\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00141\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a8879c381d75af2536cc512fb9dd85537}{DiskLruTileStorage}}(}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{StorageMode}}\ mode\ =\ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6eaeb3679afb692a171a18afd9971d27e3a}{StorageMode::VA\_DISK\_LRU\_STREAM}});}
+\DoxyCodeLine{00143\ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a393840ee4e31147fe792ab391c9b4f7a}{\string~DiskLruTileStorage}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \ \ std::unique\_ptr<TileStorage>\ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_ae451ccb62c7c5aa2958046ae16b6e6e7}{clone}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00146\ \ \ std::unique\_ptr<TileStorage>\ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_ab14775753f56bceeeb6bc4a330892dad}{clone\_empty}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \&\mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a6c03909b61888b4623ed5f0e89936960}{get\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00149\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&\mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_ae782a427c3a1552e977e406cbf733064}{get\_tile\_readonly}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00150\ \ \ std::string\ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a48b7cf783c653c6a6f38572b6b14fa24}{info\_string}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00151\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a4f8fba97eaece13b63e54799a21bcf4f}{live\_tile\_count}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00152\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a3bd0962bcd0128d36f2d64fcbfda4015}{live\_memory\_bytes}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00153\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_ab0ce9ec07188c153bbbc267c266fe905}{max\_live\_tiles}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00154\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a65eb62e75a795520afca97a6ae59b779}{put\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region,\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&\&tile)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00155\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a5b50c5291fd947e599e8d6aecbf1704f}{release\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00156\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_aa36f0f1105b15b5652d28d37793af7aa}{trim}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{StorageMode}}\ \mbox{\hyperlink{classhmap_1_1DiskLruTileStorage_a84a2222d13646a79248b2fdb26257b08}{get\_mode}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00161\ \ \ \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{StorageMode}}\ mode;}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \textcolor{comment}{//\ Created\ by\ the\ first\ tile\ written\ to\ disk,\ empty\ until\ then:\ a\ storage}}
+\DoxyCodeLine{00164\ \ \ \textcolor{comment}{//\ whose\ tiles\ all\ stay\ in\ memory\ never\ touches\ the\ file\ system.}}
+\DoxyCodeLine{00165\ \ \ std::filesystem::path\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ root\_dir;}
+\DoxyCodeLine{00166\ \ \ std::unordered\_map<TileKey,\ LruTileEntry,\ TileKeyHash>\ tiles;}
+\DoxyCodeLine{00167\ \ \ std::unordered\_set<TileKey,\ TileKeyHash>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ on\_disk\_tiles;}
+\DoxyCodeLine{00168\ \ \ std::unordered\_set<TileKey,\ TileKeyHash>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ io\_in\_flight;}
+\DoxyCodeLine{00169\ \ \ \textcolor{keyword}{mutable}\ std::mutex\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mutex;}
+\DoxyCodeLine{00170\ \ \ \textcolor{keyword}{mutable}\ std::condition\_variable\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ io\_cv;}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ensure\_root\_dir();}
+\DoxyCodeLine{00173\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&get\_tile\_impl(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \&region,\ \textcolor{keywordtype}{bool}\ read\_only);}
+\DoxyCodeLine{00174\ \ \ std::filesystem::path\ tile\_path(\textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1TileKey}{TileKey}}\ \&key)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00175\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ load\_tile\_from\_disk\_path(\textcolor{keyword}{const}\ std::filesystem::path\ \&path,}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ glm::ivec2\ \ \ \ \ \ \ \ \ \ \ \ \&shape)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00177\ \ \ \textcolor{keywordtype}{void}\ \ save\_tile\_to\_disk\_path(\textcolor{keyword}{const}\ std::filesystem::path\ \&path,}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&tile)\ \textcolor{keyword}{const};}
 \DoxyCodeLine{00179\ \};}
 \DoxyCodeLine{00180\ }
 \DoxyCodeLine{00181\ \textcolor{comment}{//\ =====================================}}

@@ -400,7 +400,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="tests/src/test_virtual_array.cpp" line="899" column="1" bodyfile="tests/src/test_virtual_array.cpp" bodystart="899" bodyend="918"/>
+        <location file="tests/src/test_virtual_array.cpp" line="899" column="1" bodyfile="tests/src/test_virtual_array.cpp" bodystart="899" bodyend="919"/>
       </memberdef>
       <memberdef kind="function" id="test__virtual__array_8cpp_1ab200741f3f062ae26a06e715a6e8f98a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -419,7 +419,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="tests/src/test_virtual_array.cpp" line="920" column="1" bodyfile="tests/src/test_virtual_array.cpp" bodystart="920" bodyend="993"/>
+        <location file="tests/src/test_virtual_array.cpp" line="921" column="1" bodyfile="tests/src/test_virtual_array.cpp" bodystart="921" bodyend="994"/>
       </memberdef>
       <memberdef kind="function" id="test__virtual__array_8cpp_1ab75260c715a7fe61df9411126a9980b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -438,7 +438,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="tests/src/test_virtual_array.cpp" line="995" column="1" bodyfile="tests/src/test_virtual_array.cpp" bodystart="995" bodyend="1029"/>
+        <location file="tests/src/test_virtual_array.cpp" line="996" column="1" bodyfile="tests/src/test_virtual_array.cpp" bodystart="996" bodyend="1030"/>
       </memberdef>
       <memberdef kind="function" id="test__virtual__array_8cpp_1ab6a67b764b444d9892763d7589ff5faa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -457,7 +457,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="tests/src/test_virtual_array.cpp" line="1031" column="1" bodyfile="tests/src/test_virtual_array.cpp" bodystart="1031" bodyend="1093"/>
+        <location file="tests/src/test_virtual_array.cpp" line="1032" column="1" bodyfile="tests/src/test_virtual_array.cpp" bodystart="1032" bodyend="1094"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1370,194 +1370,195 @@
 <codeline lineno="903"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>(shape,<sp/>tile_shape,<sp/>2,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
 <codeline lineno="904"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1ComputeMode" kindref="compound">ComputeMode</ref><sp/><sp/><sp/><sp/><sp/><sp/>cm{.mode<sp/>=<sp/><ref refid="namespacehmap_1ae383414b46ae8992e621c407f09ce7c5a5356cbfe824240ce4bd458109890b9d5" kindref="member">ForEachMode::VA_DISTRIBUTED</ref>};</highlight></codeline>
 <codeline lineno="905"><highlight class="normal"></highlight></codeline>
-<codeline lineno="906"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>faulty_lambda<sp/>=<sp/>[](<ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;tile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/>&amp;region,<sp/><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref><sp/>&amp;comm)</highlight></codeline>
-<codeline lineno="907"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="908"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(region.key.tx<sp/>==<sp/>1<sp/>&amp;&amp;<sp/>region.key.ty<sp/>==<sp/>1)</highlight></codeline>
-<codeline lineno="909"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="910"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight><highlight class="stringliteral">&quot;intentional<sp/>error<sp/>in<sp/>distributed<sp/>mode&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="911"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="912"><highlight class="normal"><sp/><sp/><sp/><sp/>comm.<ref refid="classhmap_1_1ICommunicator_1a5206083416314f55fed96d1584a20c64" kindref="member">barrier</ref>();</highlight></codeline>
-<codeline lineno="913"><highlight class="normal"><sp/><sp/><sp/><sp/>(void)comm.<ref refid="classhmap_1_1ICommunicator_1a4443ebbbdd4ace883125829842c047d2" kindref="member">all_reduce</ref>(1.f,<sp/><ref refid="namespacehmap_1a53ddf39f16d1bda499b7fce512478e9faa0ec87054b5e5b7847d0d8780a01a3d5" kindref="member">ReduceOp::Sum</ref>);</highlight></codeline>
-<codeline lineno="914"><highlight class="normal"><sp/><sp/><sp/><sp/>comm.<ref refid="classhmap_1_1ICommunicator_1a413bb241c720069ba454c79ea65ccbb1" kindref="member">sync_overlap_buffers</ref>(tile,<sp/>region,<sp/><ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8ab1897515d548a960afe49ecf66a29021" kindref="member">SyncOperation::Average</ref>);</highlight></codeline>
-<codeline lineno="915"><highlight class="normal"><sp/><sp/>};</highlight></codeline>
-<codeline lineno="916"><highlight class="normal"></highlight></codeline>
-<codeline lineno="917"><highlight class="normal"><sp/><sp/>EXPECT_THROW(<ref refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kindref="member">for_each_tile</ref>(<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>,<sp/>faulty_lambda,<sp/>cm),<sp/>std::runtime_error);</highlight></codeline>
-<codeline lineno="918"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="919"><highlight class="normal"></highlight></codeline>
-<codeline lineno="920"><highlight class="normal"><ref refid="namespacehmap_1a918b37acd00e44d57629937ccbdaf676" kindref="member">TEST</ref>(VirtualArrayTest,<sp/>EdgeCaseShapesAndParameters)</highlight></codeline>
-<codeline lineno="921"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="922"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1ComputeMode" kindref="compound">ComputeMode</ref><sp/>cm{.mode<sp/>=<sp/><ref refid="namespacehmap_1ae383414b46ae8992e621c407f09ce7c5ad610a3b158cd10452fc144bda389aa19" kindref="member">ForEachMode::VA_SEQUENTIAL</ref>};</highlight></codeline>
-<codeline lineno="923"><highlight class="normal"></highlight></codeline>
-<codeline lineno="924"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Default-constructed<sp/>/<sp/>empty<sp/>VirtualArray</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="925"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="926"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/>empty_va;</highlight></codeline>
-<codeline lineno="927"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_TRUE(empty_va.<ref refid="structhmap_1_1VirtualArray_1a8a7f7881f199f2f5ea28b8be69ddc03e" kindref="member">empty</ref>());</highlight></codeline>
-<codeline lineno="928"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(empty_va.<ref refid="structhmap_1_1VirtualArray_1ac67dd8407b579ec8e8dced6cf45faa7e" kindref="member">mean</ref>(cm),<sp/>0.f);</highlight></codeline>
-<codeline lineno="929"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(empty_va.<ref refid="structhmap_1_1VirtualArray_1a86a3950c3cb912d82c694a752bb20f4c" kindref="member">min</ref>(cm),<sp/>0.f);</highlight></codeline>
-<codeline lineno="930"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(empty_va.<ref refid="structhmap_1_1VirtualArray_1a95ef87e8953451eb40d8b8e43e09f051" kindref="member">max</ref>(cm),<sp/>0.f);</highlight></codeline>
-<codeline lineno="931"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_TRUE(empty_va.<ref refid="structhmap_1_1VirtualArray_1a8d74c7c6a84b8c54985a5fdeb4e805f0" kindref="member">unique_values</ref>(cm).empty());</highlight></codeline>
-<codeline lineno="932"><highlight class="normal"><sp/><sp/><sp/><sp/>empty_va.<ref refid="structhmap_1_1VirtualArray_1a65a40d1856e329e39d341fb459ac2df7" kindref="member">sync_overlap_buffers</ref>();</highlight></codeline>
-<codeline lineno="933"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>cloned<sp/>=<sp/>empty_va.<ref refid="structhmap_1_1VirtualArray_1a1192cbd3bbcc5e196e400b73cba09c12" kindref="member">clone</ref>(cm,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="934"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_TRUE(cloned-&gt;empty());</highlight></codeline>
-<codeline lineno="935"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="936"><highlight class="normal"></highlight></codeline>
-<codeline lineno="937"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Degenerate<sp/>1-cell<sp/>dimensions</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="938"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(glm::ivec2<sp/>s<sp/>:<sp/>{glm::ivec2{1,<sp/>1},<sp/>glm::ivec2{1,<sp/>17},<sp/>glm::ivec2{17,<sp/>1}})</highlight></codeline>
-<codeline lineno="939"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="940"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>src(s,<sp/>3.25f);</highlight></codeline>
-<codeline lineno="941"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>(s,<sp/>{8,<sp/>8},<sp/>0,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
-<codeline lineno="942"><highlight class="normal"></highlight></codeline>
-<codeline lineno="943"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.from_array(src,<sp/>cm);</highlight></codeline>
-<codeline lineno="944"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.get_bilinear(0.5f,<sp/>0.5f),<sp/>3.25f);</highlight></codeline>
-<codeline lineno="945"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.mean(cm),<sp/>3.25f);</highlight></codeline>
-<codeline lineno="946"><highlight class="normal"></highlight></codeline>
-<codeline lineno="947"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.from_array_bilinear(src,<sp/>cm);</highlight></codeline>
-<codeline lineno="948"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.mean(cm),<sp/>3.25f);</highlight></codeline>
-<codeline lineno="949"><highlight class="normal"></highlight></codeline>
-<codeline lineno="950"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.from_array_bicubic(src,<sp/>cm);</highlight></codeline>
-<codeline lineno="951"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.mean(cm),<sp/>3.25f);</highlight></codeline>
-<codeline lineno="952"><highlight class="normal"></highlight></codeline>
-<codeline lineno="953"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>out<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.to_array({1,<sp/>1},<sp/>cm);</highlight></codeline>
-<codeline lineno="954"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(out(0,<sp/>0),<sp/>3.25f);</highlight></codeline>
-<codeline lineno="955"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="956"><highlight class="normal"></highlight></codeline>
-<codeline lineno="957"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>range_percentile:<sp/>bins<sp/>==<sp/>0<sp/>and<sp/>low<sp/>==<sp/>range.x<sp/>overwrite<sp/>guard</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="958"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="959"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>({16,<sp/>16},<sp/>{8,<sp/>8},<sp/>0,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
-<codeline lineno="960"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>a(<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.shape,<sp/>0.f);</highlight></codeline>
-<codeline lineno="961"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>j<sp/>=<sp/>8;<sp/>j<sp/>&lt;<sp/>16;<sp/>++j)</highlight></codeline>
-<codeline lineno="962"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>16;<sp/>++i)</highlight></codeline>
-<codeline lineno="963"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>a(i,<sp/>j)<sp/>=<sp/>10.f;</highlight></codeline>
-<codeline lineno="964"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.from_array(a,<sp/>cm);</highlight></codeline>
-<codeline lineno="965"><highlight class="normal"></highlight></codeline>
-<codeline lineno="966"><highlight class="normal"><sp/><sp/><sp/><sp/>glm::vec2<sp/>zero_bins<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.range_percentile(0.1f,<sp/>0.9f,<sp/>cm,<sp/>0);</highlight></codeline>
-<codeline lineno="967"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(zero_bins.x,<sp/>0.f);</highlight></codeline>
-<codeline lineno="968"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(zero_bins.y,<sp/>0.f);</highlight></codeline>
-<codeline lineno="969"><highlight class="normal"></highlight></codeline>
-<codeline lineno="970"><highlight class="normal"><sp/><sp/><sp/><sp/>glm::vec2<sp/>pct<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.range_percentile(0.05f,<sp/>0.95f,<sp/>cm,<sp/>100);</highlight></codeline>
-<codeline lineno="971"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(pct.x,<sp/>0.f);</highlight></codeline>
-<codeline lineno="972"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="973"><highlight class="normal"></highlight></codeline>
-<codeline lineno="974"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Null<sp/>leading<sp/>entry<sp/>in<sp/>outputs<sp/>still<sp/>dispatches</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="975"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="976"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>({16,<sp/>16},<sp/>{8,<sp/>8},<sp/>0,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
-<codeline lineno="977"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structTileAccess" kindref="compound">TileAccess</ref><sp/><sp/><sp/>acc;</highlight></codeline>
-<codeline lineno="978"><highlight class="normal"><sp/><sp/><sp/><sp/>acc.<ref refid="structTileAccess_1ab63f94ef811cf598818980a84c2cd39d" kindref="member">outputs</ref><sp/>=<sp/>{</highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>};</highlight></codeline>
-<codeline lineno="979"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>calls<sp/>=<sp/>0;</highlight></codeline>
-<codeline lineno="980"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kindref="member">for_each_tile</ref>(</highlight></codeline>
-<codeline lineno="981"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>acc,</highlight></codeline>
-<codeline lineno="982"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[&amp;](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;const<sp/>Array<sp/>*&gt;<sp/>&amp;,</highlight></codeline>
-<codeline lineno="983"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;Array<sp/>*&gt;<sp/>&amp;out,</highlight></codeline>
-<codeline lineno="984"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/>&amp;)</highlight></codeline>
-<codeline lineno="985"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="986"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>++calls;</highlight></codeline>
-<codeline lineno="987"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_EQ(out[0],<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="988"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_NE(out[1],<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="989"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>},</highlight></codeline>
-<codeline lineno="990"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cm);</highlight></codeline>
-<codeline lineno="991"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_EQ(calls,<sp/>4);</highlight></codeline>
-<codeline lineno="992"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="993"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="994"><highlight class="normal"></highlight></codeline>
-<codeline lineno="995"><highlight class="normal"><ref refid="namespacehmap_1a918b37acd00e44d57629937ccbdaf676" kindref="member">TEST</ref>(VirtualArrayTest,<sp/>SyncOverlapBuffersHalo1AndSmallTile)</highlight></codeline>
-<codeline lineno="996"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="997"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::ivec2<sp/>shape{16,<sp/>16};</highlight></codeline>
-<codeline lineno="998"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::ivec2<sp/>tile_shape{8,<sp/>8};</highlight></codeline>
-<codeline lineno="999"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>halo<sp/>=<sp/>1;</highlight></codeline>
-<codeline lineno="1000"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1ComputeMode" kindref="compound">ComputeMode</ref><sp/><sp/><sp/><sp/><sp/><sp/>cm{.mode<sp/>=<sp/><ref refid="namespacehmap_1ae383414b46ae8992e621c407f09ce7c5a5356cbfe824240ce4bd458109890b9d5" kindref="member">ForEachMode::VA_DISTRIBUTED</ref>};</highlight></codeline>
-<codeline lineno="1001"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1002"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/>va_post(shape,<sp/>tile_shape,<sp/>halo,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
-<codeline lineno="1003"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/>va_comm(shape,<sp/>tile_shape,<sp/>halo,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
-<codeline lineno="1004"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1005"><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kindref="member">for_each_tile</ref>(</highlight></codeline>
-<codeline lineno="1006"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>va_post,</highlight></codeline>
-<codeline lineno="1007"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[](<ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;tile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/>&amp;region)</highlight></codeline>
-<codeline lineno="1008"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/>tile<sp/>=<sp/>float(region.<ref refid="structhmap_1_1UvTile_1aafae658ee780575d411fcd4a7c7b8ef9" kindref="member">key</ref>.<ref refid="structhmap_1_1TileKey_1aa1b61a92a4562444455e7461cd65d642" kindref="member">tx</ref><sp/>+<sp/>region.<ref refid="structhmap_1_1UvTile_1aafae658ee780575d411fcd4a7c7b8ef9" kindref="member">key</ref>.<ref refid="structhmap_1_1TileKey_1a0c2bad93215283eb8baedc5cbc2fa2f1" kindref="member">ty</ref><sp/>*<sp/>10);<sp/>},</highlight></codeline>
-<codeline lineno="1009"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>cm);</highlight></codeline>
-<codeline lineno="1010"><highlight class="normal"><sp/><sp/>va_post.sync_overlap_buffers(<ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8a2b685c1a23d5fc1b88ff8776f1fa075d" kindref="member">SyncOperation::SmoothBlend</ref>);</highlight></codeline>
-<codeline lineno="1011"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1012"><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kindref="member">for_each_tile</ref>(</highlight></codeline>
-<codeline lineno="1013"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>va_comm,</highlight></codeline>
-<codeline lineno="1014"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[](<ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;tile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/>&amp;region,<sp/><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref><sp/>&amp;comm)</highlight></codeline>
-<codeline lineno="1015"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="1016"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tile<sp/>=<sp/>float(region.<ref refid="structhmap_1_1UvTile_1aafae658ee780575d411fcd4a7c7b8ef9" kindref="member">key</ref>.<ref refid="structhmap_1_1TileKey_1aa1b61a92a4562444455e7461cd65d642" kindref="member">tx</ref><sp/>+<sp/>region.<ref refid="structhmap_1_1UvTile_1aafae658ee780575d411fcd4a7c7b8ef9" kindref="member">key</ref>.<ref refid="structhmap_1_1TileKey_1a0c2bad93215283eb8baedc5cbc2fa2f1" kindref="member">ty</ref><sp/>*<sp/>10);</highlight></codeline>
-<codeline lineno="1017"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>comm.<ref refid="classhmap_1_1ICommunicator_1a413bb241c720069ba454c79ea65ccbb1" kindref="member">sync_overlap_buffers</ref>(tile,<sp/>region,<sp/><ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8a2b685c1a23d5fc1b88ff8776f1fa075d" kindref="member">SyncOperation::SmoothBlend</ref>);</highlight></codeline>
-<codeline lineno="1018"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>},</highlight></codeline>
-<codeline lineno="1019"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>cm);</highlight></codeline>
-<codeline lineno="1020"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1021"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>a<sp/>=<sp/>va_post.to_array(cm);</highlight></codeline>
-<codeline lineno="1022"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>b<sp/>=<sp/>va_comm.to_array(cm);</highlight></codeline>
-<codeline lineno="1023"><highlight class="normal"><sp/><sp/>EXPECT_EQ(a.vector,<sp/>b.<ref refid="classhmap_1_1Array_1af586ddce153ac93df48a6d26609d7264" kindref="member">vector</ref>);</highlight></codeline>
-<codeline lineno="1024"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1025"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>halo<sp/>&gt;<sp/>tile_shape<sp/>should<sp/>not<sp/>crash</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="1026"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/>small_tile({16,<sp/>16},<sp/>{4,<sp/>4},<sp/>6,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
-<codeline lineno="1027"><highlight class="normal"><sp/><sp/>small_tile.<ref refid="structhmap_1_1VirtualArray_1aeff83280c1e81978b24909637bf728a1" kindref="member">fill</ref>(1.f,<sp/>cm);</highlight></codeline>
-<codeline lineno="1028"><highlight class="normal"><sp/><sp/>small_tile.sync_overlap_buffers(<ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8ab1897515d548a960afe49ecf66a29021" kindref="member">SyncOperation::Average</ref>);</highlight></codeline>
-<codeline lineno="1029"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="1030"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1031"><highlight class="normal"><ref refid="namespacehmap_1a918b37acd00e44d57629937ccbdaf676" kindref="member">TEST</ref>(VirtualArrayTest,<sp/>SyncOverlapBuffersFull2HaloPropagation)</highlight></codeline>
-<codeline lineno="1032"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="1033"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::ivec2<sp/>shape{32,<sp/>16};</highlight></codeline>
-<codeline lineno="1034"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::ivec2<sp/>tile_shape{16,<sp/>16};</highlight></codeline>
-<codeline lineno="1035"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>halo<sp/>=<sp/>4;</highlight></codeline>
-<codeline lineno="1036"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1ComputeMode" kindref="compound">ComputeMode</ref><sp/><sp/><sp/><sp/><sp/><sp/>cm{.mode<sp/>=<sp/><ref refid="namespacehmap_1ae383414b46ae8992e621c407f09ce7c5a5356cbfe824240ce4bd458109890b9d5" kindref="member">ForEachMode::VA_DISTRIBUTED</ref>};</highlight></codeline>
-<codeline lineno="1037"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1038"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Average:<sp/>both<sp/>halves<sp/>of<sp/>the<sp/>2*halo<sp/>overlap<sp/>must<sp/>match<sp/>(East<sp/>-&gt;<sp/>West)</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="1039"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="1040"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>(shape,<sp/>tile_shape,<sp/>halo,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
-<codeline lineno="1041"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kindref="member">for_each_tile</ref>(</highlight></codeline>
-<codeline lineno="1042"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>,</highlight></codeline>
-<codeline lineno="1043"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[](<ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;tile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/>&amp;region)</highlight></codeline>
-<codeline lineno="1044"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/>tile<sp/>=<sp/>(region.<ref refid="structhmap_1_1UvTile_1aafae658ee780575d411fcd4a7c7b8ef9" kindref="member">key</ref>.<ref refid="structhmap_1_1TileKey_1aa1b61a92a4562444455e7461cd65d642" kindref="member">tx</ref><sp/>==<sp/>0)<sp/>?<sp/>0.f<sp/>:<sp/>10.f;<sp/>},</highlight></codeline>
-<codeline lineno="1045"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cm);</highlight></codeline>
-<codeline lineno="1046"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1047"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.sync_overlap_buffers(<ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8ab1897515d548a960afe49ecf66a29021" kindref="member">SyncOperation::Average</ref>);</highlight></codeline>
-<codeline lineno="1048"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1049"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r0<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.tile_region_from_tile_coords(0,<sp/>0);</highlight></codeline>
-<codeline lineno="1050"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r1<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.tile_region_from_tile_coords(1,<sp/>0);</highlight></codeline>
-<codeline lineno="1051"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;t0<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;get_tile_readonly(r0);</highlight></codeline>
-<codeline lineno="1052"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;t1<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;get_tile_readonly(r1);</highlight></codeline>
-<codeline lineno="1053"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1054"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>base<sp/>=<sp/>t0.<ref refid="classhmap_1_1Array_1a9ee3e85888021b80660357e73f35a5ea" kindref="member">shape</ref>.x<sp/>-<sp/>2<sp/>*<sp/>halo;</highlight></codeline>
-<codeline lineno="1055"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>p<sp/>=<sp/>0;<sp/>p<sp/>&lt;<sp/>2<sp/>*<sp/>halo;<sp/>++p)</highlight></codeline>
-<codeline lineno="1056"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="1057"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(t0(base<sp/>+<sp/>p,<sp/>0),<sp/>5.f);</highlight></codeline>
-<codeline lineno="1058"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(t1(p,<sp/>0),<sp/>5.f);</highlight></codeline>
-<codeline lineno="1059"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="1060"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1061"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;release_tile(r0);</highlight></codeline>
-<codeline lineno="1062"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;release_tile(r1);</highlight></codeline>
-<codeline lineno="1063"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="1064"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1065"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>SmoothBlend:<sp/>first<sp/>half<sp/>blends<sp/>0<sp/>-&gt;<sp/>10,<sp/>second<sp/>half<sp/>copies<sp/>tile1<sp/>-&gt;<sp/>tile0</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="1066"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="1067"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>(shape,<sp/>tile_shape,<sp/>halo,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
-<codeline lineno="1068"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kindref="member">for_each_tile</ref>(</highlight></codeline>
-<codeline lineno="1069"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>,</highlight></codeline>
-<codeline lineno="1070"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[](<ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;tile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/>&amp;region)</highlight></codeline>
-<codeline lineno="1071"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/>tile<sp/>=<sp/>(region.<ref refid="structhmap_1_1UvTile_1aafae658ee780575d411fcd4a7c7b8ef9" kindref="member">key</ref>.<ref refid="structhmap_1_1TileKey_1aa1b61a92a4562444455e7461cd65d642" kindref="member">tx</ref><sp/>==<sp/>0)<sp/>?<sp/>0.f<sp/>:<sp/>10.f;<sp/>},</highlight></codeline>
-<codeline lineno="1072"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cm);</highlight></codeline>
-<codeline lineno="1073"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1074"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.sync_overlap_buffers(<ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8a2b685c1a23d5fc1b88ff8776f1fa075d" kindref="member">SyncOperation::SmoothBlend</ref>);</highlight></codeline>
-<codeline lineno="1075"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1076"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r0<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.tile_region_from_tile_coords(0,<sp/>0);</highlight></codeline>
-<codeline lineno="1077"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r1<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.tile_region_from_tile_coords(1,<sp/>0);</highlight></codeline>
-<codeline lineno="1078"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;t0<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;get_tile_readonly(r0);</highlight></codeline>
-<codeline lineno="1079"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;t1<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;get_tile_readonly(r1);</highlight></codeline>
-<codeline lineno="1080"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1081"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>base<sp/>=<sp/>t0.<ref refid="classhmap_1_1Array_1a9ee3e85888021b80660357e73f35a5ea" kindref="member">shape</ref>.x<sp/>-<sp/>2<sp/>*<sp/>halo;</highlight></codeline>
-<codeline lineno="1082"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(t0(base,<sp/>0),<sp/>0.f);</highlight></codeline>
-<codeline lineno="1083"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(t0(base<sp/>+<sp/>halo<sp/>-<sp/>1,<sp/>0),<sp/>10.f);</highlight></codeline>
-<codeline lineno="1084"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>p<sp/>=<sp/>halo;<sp/>p<sp/>&lt;<sp/>2<sp/>*<sp/>halo;<sp/>++p)</highlight></codeline>
-<codeline lineno="1085"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="1086"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(t0(base<sp/>+<sp/>p,<sp/>0),<sp/>10.f);</highlight></codeline>
-<codeline lineno="1087"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(t1(p,<sp/>0),<sp/>10.f);</highlight></codeline>
-<codeline lineno="1088"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="1089"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1090"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;release_tile(r0);</highlight></codeline>
-<codeline lineno="1091"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;release_tile(r1);</highlight></codeline>
-<codeline lineno="1092"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="1093"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="906"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>faulty_lambda<sp/>=</highlight></codeline>
+<codeline lineno="907"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[](<ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;tile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/>&amp;region,<sp/><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref><sp/>&amp;comm)</highlight></codeline>
+<codeline lineno="908"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="909"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(region.key.tx<sp/>==<sp/>1<sp/>&amp;&amp;<sp/>region.key.ty<sp/>==<sp/>1)</highlight></codeline>
+<codeline lineno="910"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="911"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight><highlight class="stringliteral">&quot;intentional<sp/>error<sp/>in<sp/>distributed<sp/>mode&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="912"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="913"><highlight class="normal"><sp/><sp/><sp/><sp/>comm.<ref refid="classhmap_1_1ICommunicator_1a5206083416314f55fed96d1584a20c64" kindref="member">barrier</ref>();</highlight></codeline>
+<codeline lineno="914"><highlight class="normal"><sp/><sp/><sp/><sp/>(void)comm.<ref refid="classhmap_1_1ICommunicator_1a4443ebbbdd4ace883125829842c047d2" kindref="member">all_reduce</ref>(1.f,<sp/><ref refid="namespacehmap_1a53ddf39f16d1bda499b7fce512478e9faa0ec87054b5e5b7847d0d8780a01a3d5" kindref="member">ReduceOp::Sum</ref>);</highlight></codeline>
+<codeline lineno="915"><highlight class="normal"><sp/><sp/><sp/><sp/>comm.<ref refid="classhmap_1_1ICommunicator_1a413bb241c720069ba454c79ea65ccbb1" kindref="member">sync_overlap_buffers</ref>(tile,<sp/>region,<sp/><ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8ab1897515d548a960afe49ecf66a29021" kindref="member">SyncOperation::Average</ref>);</highlight></codeline>
+<codeline lineno="916"><highlight class="normal"><sp/><sp/>};</highlight></codeline>
+<codeline lineno="917"><highlight class="normal"></highlight></codeline>
+<codeline lineno="918"><highlight class="normal"><sp/><sp/>EXPECT_THROW(<ref refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kindref="member">for_each_tile</ref>(<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>,<sp/>faulty_lambda,<sp/>cm),<sp/>std::runtime_error);</highlight></codeline>
+<codeline lineno="919"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="920"><highlight class="normal"></highlight></codeline>
+<codeline lineno="921"><highlight class="normal"><ref refid="namespacehmap_1a918b37acd00e44d57629937ccbdaf676" kindref="member">TEST</ref>(VirtualArrayTest,<sp/>EdgeCaseShapesAndParameters)</highlight></codeline>
+<codeline lineno="922"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="923"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1ComputeMode" kindref="compound">ComputeMode</ref><sp/>cm{.mode<sp/>=<sp/><ref refid="namespacehmap_1ae383414b46ae8992e621c407f09ce7c5ad610a3b158cd10452fc144bda389aa19" kindref="member">ForEachMode::VA_SEQUENTIAL</ref>};</highlight></codeline>
+<codeline lineno="924"><highlight class="normal"></highlight></codeline>
+<codeline lineno="925"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Default-constructed<sp/>/<sp/>empty<sp/>VirtualArray</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="926"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="927"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/>empty_va;</highlight></codeline>
+<codeline lineno="928"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_TRUE(empty_va.<ref refid="structhmap_1_1VirtualArray_1a8a7f7881f199f2f5ea28b8be69ddc03e" kindref="member">empty</ref>());</highlight></codeline>
+<codeline lineno="929"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(empty_va.<ref refid="structhmap_1_1VirtualArray_1ac67dd8407b579ec8e8dced6cf45faa7e" kindref="member">mean</ref>(cm),<sp/>0.f);</highlight></codeline>
+<codeline lineno="930"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(empty_va.<ref refid="structhmap_1_1VirtualArray_1a86a3950c3cb912d82c694a752bb20f4c" kindref="member">min</ref>(cm),<sp/>0.f);</highlight></codeline>
+<codeline lineno="931"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(empty_va.<ref refid="structhmap_1_1VirtualArray_1a95ef87e8953451eb40d8b8e43e09f051" kindref="member">max</ref>(cm),<sp/>0.f);</highlight></codeline>
+<codeline lineno="932"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_TRUE(empty_va.<ref refid="structhmap_1_1VirtualArray_1a8d74c7c6a84b8c54985a5fdeb4e805f0" kindref="member">unique_values</ref>(cm).empty());</highlight></codeline>
+<codeline lineno="933"><highlight class="normal"><sp/><sp/><sp/><sp/>empty_va.<ref refid="structhmap_1_1VirtualArray_1a65a40d1856e329e39d341fb459ac2df7" kindref="member">sync_overlap_buffers</ref>();</highlight></codeline>
+<codeline lineno="934"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>cloned<sp/>=<sp/>empty_va.<ref refid="structhmap_1_1VirtualArray_1a1192cbd3bbcc5e196e400b73cba09c12" kindref="member">clone</ref>(cm,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="935"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_TRUE(cloned-&gt;empty());</highlight></codeline>
+<codeline lineno="936"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="937"><highlight class="normal"></highlight></codeline>
+<codeline lineno="938"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Degenerate<sp/>1-cell<sp/>dimensions</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="939"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(glm::ivec2<sp/>s<sp/>:<sp/>{glm::ivec2{1,<sp/>1},<sp/>glm::ivec2{1,<sp/>17},<sp/>glm::ivec2{17,<sp/>1}})</highlight></codeline>
+<codeline lineno="940"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="941"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>src(s,<sp/>3.25f);</highlight></codeline>
+<codeline lineno="942"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>(s,<sp/>{8,<sp/>8},<sp/>0,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
+<codeline lineno="943"><highlight class="normal"></highlight></codeline>
+<codeline lineno="944"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.from_array(src,<sp/>cm);</highlight></codeline>
+<codeline lineno="945"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.get_bilinear(0.5f,<sp/>0.5f),<sp/>3.25f);</highlight></codeline>
+<codeline lineno="946"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.mean(cm),<sp/>3.25f);</highlight></codeline>
+<codeline lineno="947"><highlight class="normal"></highlight></codeline>
+<codeline lineno="948"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.from_array_bilinear(src,<sp/>cm);</highlight></codeline>
+<codeline lineno="949"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.mean(cm),<sp/>3.25f);</highlight></codeline>
+<codeline lineno="950"><highlight class="normal"></highlight></codeline>
+<codeline lineno="951"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.from_array_bicubic(src,<sp/>cm);</highlight></codeline>
+<codeline lineno="952"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.mean(cm),<sp/>3.25f);</highlight></codeline>
+<codeline lineno="953"><highlight class="normal"></highlight></codeline>
+<codeline lineno="954"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>out<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.to_array({1,<sp/>1},<sp/>cm);</highlight></codeline>
+<codeline lineno="955"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(out(0,<sp/>0),<sp/>3.25f);</highlight></codeline>
+<codeline lineno="956"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="957"><highlight class="normal"></highlight></codeline>
+<codeline lineno="958"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>range_percentile:<sp/>bins<sp/>==<sp/>0<sp/>and<sp/>low<sp/>==<sp/>range.x<sp/>overwrite<sp/>guard</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="959"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="960"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>({16,<sp/>16},<sp/>{8,<sp/>8},<sp/>0,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
+<codeline lineno="961"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>a(<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.shape,<sp/>0.f);</highlight></codeline>
+<codeline lineno="962"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>j<sp/>=<sp/>8;<sp/>j<sp/>&lt;<sp/>16;<sp/>++j)</highlight></codeline>
+<codeline lineno="963"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>16;<sp/>++i)</highlight></codeline>
+<codeline lineno="964"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>a(i,<sp/>j)<sp/>=<sp/>10.f;</highlight></codeline>
+<codeline lineno="965"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.from_array(a,<sp/>cm);</highlight></codeline>
+<codeline lineno="966"><highlight class="normal"></highlight></codeline>
+<codeline lineno="967"><highlight class="normal"><sp/><sp/><sp/><sp/>glm::vec2<sp/>zero_bins<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.range_percentile(0.1f,<sp/>0.9f,<sp/>cm,<sp/>0);</highlight></codeline>
+<codeline lineno="968"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(zero_bins.x,<sp/>0.f);</highlight></codeline>
+<codeline lineno="969"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(zero_bins.y,<sp/>0.f);</highlight></codeline>
+<codeline lineno="970"><highlight class="normal"></highlight></codeline>
+<codeline lineno="971"><highlight class="normal"><sp/><sp/><sp/><sp/>glm::vec2<sp/>pct<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.range_percentile(0.05f,<sp/>0.95f,<sp/>cm,<sp/>100);</highlight></codeline>
+<codeline lineno="972"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(pct.x,<sp/>0.f);</highlight></codeline>
+<codeline lineno="973"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="974"><highlight class="normal"></highlight></codeline>
+<codeline lineno="975"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Null<sp/>leading<sp/>entry<sp/>in<sp/>outputs<sp/>still<sp/>dispatches</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="976"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="977"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>({16,<sp/>16},<sp/>{8,<sp/>8},<sp/>0,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
+<codeline lineno="978"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structTileAccess" kindref="compound">TileAccess</ref><sp/><sp/><sp/>acc;</highlight></codeline>
+<codeline lineno="979"><highlight class="normal"><sp/><sp/><sp/><sp/>acc.<ref refid="structTileAccess_1ab63f94ef811cf598818980a84c2cd39d" kindref="member">outputs</ref><sp/>=<sp/>{</highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;<ref refid="namespacehmap_1_1va" kindref="compound">va</ref>};</highlight></codeline>
+<codeline lineno="980"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>calls<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="981"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kindref="member">for_each_tile</ref>(</highlight></codeline>
+<codeline lineno="982"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>acc,</highlight></codeline>
+<codeline lineno="983"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[&amp;](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;const<sp/>Array<sp/>*&gt;<sp/>&amp;,</highlight></codeline>
+<codeline lineno="984"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;Array<sp/>*&gt;<sp/>&amp;out,</highlight></codeline>
+<codeline lineno="985"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/>&amp;)</highlight></codeline>
+<codeline lineno="986"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="987"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>++calls;</highlight></codeline>
+<codeline lineno="988"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_EQ(out[0],<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="989"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_NE(out[1],<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="990"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>},</highlight></codeline>
+<codeline lineno="991"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cm);</highlight></codeline>
+<codeline lineno="992"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_EQ(calls,<sp/>4);</highlight></codeline>
+<codeline lineno="993"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="994"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="995"><highlight class="normal"></highlight></codeline>
+<codeline lineno="996"><highlight class="normal"><ref refid="namespacehmap_1a918b37acd00e44d57629937ccbdaf676" kindref="member">TEST</ref>(VirtualArrayTest,<sp/>SyncOverlapBuffersHalo1AndSmallTile)</highlight></codeline>
+<codeline lineno="997"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="998"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::ivec2<sp/>shape{16,<sp/>16};</highlight></codeline>
+<codeline lineno="999"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::ivec2<sp/>tile_shape{8,<sp/>8};</highlight></codeline>
+<codeline lineno="1000"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>halo<sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="1001"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1ComputeMode" kindref="compound">ComputeMode</ref><sp/><sp/><sp/><sp/><sp/><sp/>cm{.mode<sp/>=<sp/><ref refid="namespacehmap_1ae383414b46ae8992e621c407f09ce7c5a5356cbfe824240ce4bd458109890b9d5" kindref="member">ForEachMode::VA_DISTRIBUTED</ref>};</highlight></codeline>
+<codeline lineno="1002"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1003"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/>va_post(shape,<sp/>tile_shape,<sp/>halo,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
+<codeline lineno="1004"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/>va_comm(shape,<sp/>tile_shape,<sp/>halo,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
+<codeline lineno="1005"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1006"><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kindref="member">for_each_tile</ref>(</highlight></codeline>
+<codeline lineno="1007"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>va_post,</highlight></codeline>
+<codeline lineno="1008"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[](<ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;tile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/>&amp;region)</highlight></codeline>
+<codeline lineno="1009"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/>tile<sp/>=<sp/>float(region.<ref refid="structhmap_1_1UvTile_1aafae658ee780575d411fcd4a7c7b8ef9" kindref="member">key</ref>.<ref refid="structhmap_1_1TileKey_1aa1b61a92a4562444455e7461cd65d642" kindref="member">tx</ref><sp/>+<sp/>region.<ref refid="structhmap_1_1UvTile_1aafae658ee780575d411fcd4a7c7b8ef9" kindref="member">key</ref>.<ref refid="structhmap_1_1TileKey_1a0c2bad93215283eb8baedc5cbc2fa2f1" kindref="member">ty</ref><sp/>*<sp/>10);<sp/>},</highlight></codeline>
+<codeline lineno="1010"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>cm);</highlight></codeline>
+<codeline lineno="1011"><highlight class="normal"><sp/><sp/>va_post.sync_overlap_buffers(<ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8a2b685c1a23d5fc1b88ff8776f1fa075d" kindref="member">SyncOperation::SmoothBlend</ref>);</highlight></codeline>
+<codeline lineno="1012"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1013"><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kindref="member">for_each_tile</ref>(</highlight></codeline>
+<codeline lineno="1014"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>va_comm,</highlight></codeline>
+<codeline lineno="1015"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[](<ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;tile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/>&amp;region,<sp/><ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref><sp/>&amp;comm)</highlight></codeline>
+<codeline lineno="1016"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="1017"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tile<sp/>=<sp/>float(region.<ref refid="structhmap_1_1UvTile_1aafae658ee780575d411fcd4a7c7b8ef9" kindref="member">key</ref>.<ref refid="structhmap_1_1TileKey_1aa1b61a92a4562444455e7461cd65d642" kindref="member">tx</ref><sp/>+<sp/>region.<ref refid="structhmap_1_1UvTile_1aafae658ee780575d411fcd4a7c7b8ef9" kindref="member">key</ref>.<ref refid="structhmap_1_1TileKey_1a0c2bad93215283eb8baedc5cbc2fa2f1" kindref="member">ty</ref><sp/>*<sp/>10);</highlight></codeline>
+<codeline lineno="1018"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>comm.<ref refid="classhmap_1_1ICommunicator_1a413bb241c720069ba454c79ea65ccbb1" kindref="member">sync_overlap_buffers</ref>(tile,<sp/>region,<sp/><ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8a2b685c1a23d5fc1b88ff8776f1fa075d" kindref="member">SyncOperation::SmoothBlend</ref>);</highlight></codeline>
+<codeline lineno="1019"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>},</highlight></codeline>
+<codeline lineno="1020"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>cm);</highlight></codeline>
+<codeline lineno="1021"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1022"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>a<sp/>=<sp/>va_post.to_array(cm);</highlight></codeline>
+<codeline lineno="1023"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>b<sp/>=<sp/>va_comm.to_array(cm);</highlight></codeline>
+<codeline lineno="1024"><highlight class="normal"><sp/><sp/>EXPECT_EQ(a.vector,<sp/>b.<ref refid="classhmap_1_1Array_1af586ddce153ac93df48a6d26609d7264" kindref="member">vector</ref>);</highlight></codeline>
+<codeline lineno="1025"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1026"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>halo<sp/>&gt;<sp/>tile_shape<sp/>should<sp/>not<sp/>crash</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1027"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/>small_tile({16,<sp/>16},<sp/>{4,<sp/>4},<sp/>6,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
+<codeline lineno="1028"><highlight class="normal"><sp/><sp/>small_tile.<ref refid="structhmap_1_1VirtualArray_1aeff83280c1e81978b24909637bf728a1" kindref="member">fill</ref>(1.f,<sp/>cm);</highlight></codeline>
+<codeline lineno="1029"><highlight class="normal"><sp/><sp/>small_tile.sync_overlap_buffers(<ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8ab1897515d548a960afe49ecf66a29021" kindref="member">SyncOperation::Average</ref>);</highlight></codeline>
+<codeline lineno="1030"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="1031"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1032"><highlight class="normal"><ref refid="namespacehmap_1a918b37acd00e44d57629937ccbdaf676" kindref="member">TEST</ref>(VirtualArrayTest,<sp/>SyncOverlapBuffersFull2HaloPropagation)</highlight></codeline>
+<codeline lineno="1033"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="1034"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::ivec2<sp/>shape{32,<sp/>16};</highlight></codeline>
+<codeline lineno="1035"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::ivec2<sp/>tile_shape{16,<sp/>16};</highlight></codeline>
+<codeline lineno="1036"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>halo<sp/>=<sp/>4;</highlight></codeline>
+<codeline lineno="1037"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1ComputeMode" kindref="compound">ComputeMode</ref><sp/><sp/><sp/><sp/><sp/><sp/>cm{.mode<sp/>=<sp/><ref refid="namespacehmap_1ae383414b46ae8992e621c407f09ce7c5a5356cbfe824240ce4bd458109890b9d5" kindref="member">ForEachMode::VA_DISTRIBUTED</ref>};</highlight></codeline>
+<codeline lineno="1038"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1039"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Average:<sp/>both<sp/>halves<sp/>of<sp/>the<sp/>2*halo<sp/>overlap<sp/>must<sp/>match<sp/>(East<sp/>-&gt;<sp/>West)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1040"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="1041"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>(shape,<sp/>tile_shape,<sp/>halo,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
+<codeline lineno="1042"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kindref="member">for_each_tile</ref>(</highlight></codeline>
+<codeline lineno="1043"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>,</highlight></codeline>
+<codeline lineno="1044"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[](<ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;tile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/>&amp;region)</highlight></codeline>
+<codeline lineno="1045"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/>tile<sp/>=<sp/>(region.<ref refid="structhmap_1_1UvTile_1aafae658ee780575d411fcd4a7c7b8ef9" kindref="member">key</ref>.<ref refid="structhmap_1_1TileKey_1aa1b61a92a4562444455e7461cd65d642" kindref="member">tx</ref><sp/>==<sp/>0)<sp/>?<sp/>0.f<sp/>:<sp/>10.f;<sp/>},</highlight></codeline>
+<codeline lineno="1046"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cm);</highlight></codeline>
+<codeline lineno="1047"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1048"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.sync_overlap_buffers(<ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8ab1897515d548a960afe49ecf66a29021" kindref="member">SyncOperation::Average</ref>);</highlight></codeline>
+<codeline lineno="1049"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1050"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r0<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.tile_region_from_tile_coords(0,<sp/>0);</highlight></codeline>
+<codeline lineno="1051"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r1<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.tile_region_from_tile_coords(1,<sp/>0);</highlight></codeline>
+<codeline lineno="1052"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;t0<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;get_tile_readonly(r0);</highlight></codeline>
+<codeline lineno="1053"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;t1<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;get_tile_readonly(r1);</highlight></codeline>
+<codeline lineno="1054"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1055"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>base<sp/>=<sp/>t0.<ref refid="classhmap_1_1Array_1a9ee3e85888021b80660357e73f35a5ea" kindref="member">shape</ref>.x<sp/>-<sp/>2<sp/>*<sp/>halo;</highlight></codeline>
+<codeline lineno="1056"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>p<sp/>=<sp/>0;<sp/>p<sp/>&lt;<sp/>2<sp/>*<sp/>halo;<sp/>++p)</highlight></codeline>
+<codeline lineno="1057"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="1058"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(t0(base<sp/>+<sp/>p,<sp/>0),<sp/>5.f);</highlight></codeline>
+<codeline lineno="1059"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(t1(p,<sp/>0),<sp/>5.f);</highlight></codeline>
+<codeline lineno="1060"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="1061"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1062"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;release_tile(r0);</highlight></codeline>
+<codeline lineno="1063"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;release_tile(r1);</highlight></codeline>
+<codeline lineno="1064"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="1065"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1066"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>SmoothBlend:<sp/>first<sp/>half<sp/>blends<sp/>0<sp/>-&gt;<sp/>10,<sp/>second<sp/>half<sp/>copies<sp/>tile1<sp/>-&gt;<sp/>tile0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1067"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="1068"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>(shape,<sp/>tile_shape,<sp/>halo,<sp/><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref>);</highlight></codeline>
+<codeline lineno="1069"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1a1025088e008bb5709c8f88bc025ab1cb" kindref="member">for_each_tile</ref>(</highlight></codeline>
+<codeline lineno="1070"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>,</highlight></codeline>
+<codeline lineno="1071"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[](<ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;tile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/>&amp;region)</highlight></codeline>
+<codeline lineno="1072"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/>tile<sp/>=<sp/>(region.<ref refid="structhmap_1_1UvTile_1aafae658ee780575d411fcd4a7c7b8ef9" kindref="member">key</ref>.<ref refid="structhmap_1_1TileKey_1aa1b61a92a4562444455e7461cd65d642" kindref="member">tx</ref><sp/>==<sp/>0)<sp/>?<sp/>0.f<sp/>:<sp/>10.f;<sp/>},</highlight></codeline>
+<codeline lineno="1073"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cm);</highlight></codeline>
+<codeline lineno="1074"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1075"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.sync_overlap_buffers(<ref refid="namespacehmap_1a2ebe9b34048adbbb55abe1182603a1f8a2b685c1a23d5fc1b88ff8776f1fa075d" kindref="member">SyncOperation::SmoothBlend</ref>);</highlight></codeline>
+<codeline lineno="1076"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1077"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r0<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.tile_region_from_tile_coords(0,<sp/>0);</highlight></codeline>
+<codeline lineno="1078"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r1<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.tile_region_from_tile_coords(1,<sp/>0);</highlight></codeline>
+<codeline lineno="1079"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;t0<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;get_tile_readonly(r0);</highlight></codeline>
+<codeline lineno="1080"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classhmap_1_1Array" kindref="compound">Array</ref><sp/>&amp;t1<sp/>=<sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;get_tile_readonly(r1);</highlight></codeline>
+<codeline lineno="1081"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1082"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>base<sp/>=<sp/>t0.<ref refid="classhmap_1_1Array_1a9ee3e85888021b80660357e73f35a5ea" kindref="member">shape</ref>.x<sp/>-<sp/>2<sp/>*<sp/>halo;</highlight></codeline>
+<codeline lineno="1083"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(t0(base,<sp/>0),<sp/>0.f);</highlight></codeline>
+<codeline lineno="1084"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(t0(base<sp/>+<sp/>halo<sp/>-<sp/>1,<sp/>0),<sp/>10.f);</highlight></codeline>
+<codeline lineno="1085"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>p<sp/>=<sp/>halo;<sp/>p<sp/>&lt;<sp/>2<sp/>*<sp/>halo;<sp/>++p)</highlight></codeline>
+<codeline lineno="1086"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="1087"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(t0(base<sp/>+<sp/>p,<sp/>0),<sp/>10.f);</highlight></codeline>
+<codeline lineno="1088"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>EXPECT_FLOAT_EQ(t1(p,<sp/>0),<sp/>10.f);</highlight></codeline>
+<codeline lineno="1089"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="1090"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1091"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;release_tile(r0);</highlight></codeline>
+<codeline lineno="1092"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1va" kindref="compound">va</ref>.storage-&gt;release_tile(r1);</highlight></codeline>
+<codeline lineno="1093"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="1094"><highlight class="normal">}</highlight></codeline>
     </programlisting>
     <location file="tests/src/test_virtual_array.cpp"/>
   </compounddef>
