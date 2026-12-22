@@ -152,6 +152,9 @@ bool init_opencl()
 #include "kernels/erosion/hydraulic_mise.cl"
   );
   add(
+#include "kernels/erosion/hydraulic_mise_levels.cl"
+  );
+  add(
 #include "kernels/erosion/hydraulic_musgrave.cl"
   );
   add(

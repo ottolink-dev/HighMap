@@ -34,6 +34,9 @@ namespace
 constexpr int incision_doublings = 12;
 constexpr int incision_solves = 5;
 
+// bisections of the level of the sediment in the partly filled lakes
+constexpr int lake_bisections = 22;
+
 struct LevelMaps
 {
   cl::Buffer outlet, erodibility, rain, bedrock;
@@ -199,6 +202,168 @@ struct MiseSolver
                 maps.bedrock,
                 n,
                 int(maps.has_bedrock));
+  }
+
+  void deposit(const MiseParams &P, int nx, int ny, float zmin)
+  {
+    const int n = nx * ny;
+
+    this->k.run("fr_reset_arrived", n, this->flow.arrived, n);
+    this->k.run("mise_sediment",
+                n,
+                this->z,
+                this->sed,
+                this->ero,
+                this->flow.zf,
+                this->flow.wet,
+                this->flow.rcv,
+                this->flow.mask,
+                this->flow.ndon,
+                this->flow.arrived,
+                this->flow.spill_head,
+                this->flow.spill_next,
+                this->flow.root,
+                this->area,
+                this->volume,
+                this->z_tmp, // load leaving each cell
+                this->target,
+                nx,
+                n,
+                P.deposition_slope,
+                P.deposition_exp,
+                std::max(P.deposition_area, 1e-12f),
+                P.deposition_rate,
+                P.lake_fill);
+
+    if (this->flow.npits == 0) return;
+
+    // --- lakes
+
+    const int   np = this->flow.npits;
+    cl::Buffer &lo = this->steep; // not used any more in this step
+    cl::Buffer &hi = this->ero;
+    cl::Buffer &acc_lo = this->ptr;
+    cl::Buffer &acc_hi = this->ptr_tmp;
+    cl::Buffer &cells = this->sed_tmp;
+
+    this->k.run("mise_lake_init",
+                np,
+                this->flow.pits,
+                this->flow.lake,
+                this->flow.zf,
+                this->volume,
+                this->target,
+                lo,
+                hi,
+                acc_lo,
+                acc_hi,
+                np,
+                zmin);
+
+    this->k.set_int(this->count, 0);
+    this->k.run("mise_lake_list",
+                n,
+                this->flow.wet,
+                this->flow.root,
+                this->flow.lake,
+                this->target,
+                this->volume,
+                cells,
+                this->count,
+                n);
+    const int ncells = this->k.read_int(this->count);
+
+    for (int it = 0; it < lake_bisections && ncells > 0; ++it)
+    {
+      this->k.run("mise_lake_volume",
+                  ncells,
+                  cells,
+                  this->flow.root,
+                  this->flow.lake,
+                  this->z,
+                  lo,
+                  hi,
+                  acc_lo,
+                  acc_hi,
+                  ncells);
+      this->k.run("mise_lake_bisect",
+                  np,
+                  this->flow.pits,
+                  this->target,
+                  lo,
+                  hi,
+                  acc_lo,
+                  acc_hi,
+                  np);
+    }
+
+    this->k.run("mise_lake_fill",
+                n,
+                this->flow.wet,
+                this->flow.root,
+                this->flow.lake,
+                this->flow.zf,
+                this->target,
+                lo,
+                this->z,
+                this->sed,
+                n);
+  }
+
+  void relax(int nx, int ny, float talus_cell, int iterations)
+  {
+    cl::Buffer &amount = this->area; // not used any more in this step
+    cl::Buffer &share = this->steep;
+
+    for (int it = 0; it < iterations; ++it)
+    {
+      this->k.run_2d("mise_relax_share",
+                     nx,
+                     ny,
+                     this->z,
+                     this->sed,
+                     amount,
+                     share,
+                     nx,
+                     ny,
+                     talus_cell);
+      this->k.run_2d("mise_relax_apply",
+                     nx,
+                     ny,
+                     this->z,
+                     this->sed,
+                     amount,
+                     share,
+                     this->z_tmp,
+                     this->sed_tmp,
+                     nx,
+                     ny,
+                     talus_cell);
+      std::swap(this->z, this->z_tmp);
+      std::swap(this->sed, this->sed_tmp);
+    }
+  }
+
+  void erode_level(const LevelMaps  &maps,
+                   const MiseParams &P,
+                   int               nx,
+                   int               ny,
+                   float             share,
+                   int               iterations,
+                   uint32_t          seed,
+                   float             zmin)
+  {
+    if (iterations <= 0 || share <= 0.f) return;
+
+    const float dt = share / float(iterations);
+
+    for (int it = 0; it < iterations; ++it)
+    {
+      this->drain(maps, nx, ny, P.receiver_exp, seed, P.talus / float(nx));
+      this->incise(maps, P, nx, ny, dt);
+      this->deposit(P, nx, ny, zmin);
+      this->relax(nx, ny, P.sediment_talus / float(nx), P.sediment_relax_iters);
+    }
   }
 };
 

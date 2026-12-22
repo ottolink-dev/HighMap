@@ -275,4 +275,115 @@ void kernel mise_incision_apply(global float       *z,
   z[i] = zn;
   sed[i] = max(0.f, sed[i] - e);
 }
+
+// sediment carried downstream, deposited where the slope is below the
+// equilibrium slope and in the lakes (walkers, see flow_walk.cl)
+void kernel mise_sediment(volatile global float *z,
+                          global float          *sed,
+                          global const float    *ero,
+                          global const float    *zf,
+                          global const uchar    *wet,
+                          global const int      *rcv,
+                          global const uchar    *mask,
+                          global const int      *ndon,
+                          volatile global int   *arrived,
+                          global const int      *spill_head,
+                          global const int      *spill_next,
+                          global const int      *root,
+                          global const float    *area,
+                          global const float    *volume,
+                          volatile global float *q,
+                          global float          *target,
+                          const int              nx,
+                          const int              n,
+                          const float            deposition_slope,
+                          const float            deposition_exp,
+                          const float            deposition_area,
+                          const float            deposition_rate,
+                          const float            lake_fill)
+{
+  int c = get_global_id(0);
+  if (c >= n || ndon[c] != 0) return;
+
+  const float dx = 1.f / (float)nx;
+  const float cell_area = dx * dx;
+  const float fixed_scale = 1073741824.f;
+
+  while (true)
+  {
+    int   r = rcv[c];
+    float qs = 0.f;
+    float zdon = 3.0e38f;
+
+    uint m = mask[c];
+    for (int k = 0; k < 8; ++k)
+      if (m & (1u << k))
+      {
+        int   j = c + fr_dj[k] * nx + fr_di[k];
+        float qj = q[j];
+        if (qj > 0.f)
+        {
+          qs += qj;
+          if (!wet[j]) zdon = min(zdon, z[j]);
+        }
+      }
+
+    if (spill_head[c] >= 0)
+    {
+      long l = 0;
+      for (int j = spill_head[c]; j >= 0; j = spill_next[j])
+        l += convert_long(q[j] * fixed_scale);
+      qs += convert_float(l) / fixed_scale;
+    }
+
+    float out = 0.f;
+
+    if (r != c)
+    {
+      if (wet[c])
+      {
+        out = qs + ero[c];
+
+        // last pit of the lake: what does not fit in goes over the spill point
+        if (root[c] == c && !(wet[r] && zf[r] == zf[c]))
+        {
+          float fill = lake_fill * min(out, volume[c]);
+          target[c] = fill;
+          out = max(0.f, out - fill);
+        }
+      }
+      else
+      {
+        if (qs > 0.f)
+        {
+          float an = area[c] * cell_area;
+          float seq = deposition_slope;
+          if (an > deposition_area)
+            seq *= pow(an / deposition_area, -deposition_exp);
+
+          float d = max(1.f, fr_link_dist(c, r, nx));
+          float zc = z[c];
+          float room = min(z[r] + seq * d * dx, zdon) - zc;
+
+          if (room > 0.f)
+          {
+            float dep = min(qs, deposition_rate * room);
+            z[c] = zc + dep;
+            sed[c] += dep;
+            qs -= dep;
+          }
+        }
+        out = qs + ero[c];
+      }
+    }
+
+    q[c] = out;
+    if (r == c) return;
+
+    mem_fence(CLK_GLOBAL_MEM_FENCE);
+    if (atomic_inc(arrived + r) + 1 < ndon[r]) return;
+    mem_fence(CLK_GLOBAL_MEM_FENCE);
+    c = r;
+  }
+}
 )""
