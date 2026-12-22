@@ -40,7 +40,7 @@ std::unique_ptr<TileStorage> DiskLruTileStorage::clone() const
 {
   auto new_storage = std::make_unique<DiskLruTileStorage>(this->mode);
 
-  std::filesystem::path src_root;
+  std::filesystem::path                  src_root;
   std::vector<std::pair<TileKey, Array>> to_flush;
 
   {
@@ -84,8 +84,9 @@ std::unique_ptr<TileStorage> DiskLruTileStorage::clone() const
 
       for (const auto &[key, entry] : this->tiles)
       {
-        auto [it, _] = new_storage->tiles.emplace(key,
-                                                  LruTileEntry{Array(), 0, true});
+        auto [it,
+              _] = new_storage->tiles.emplace(key,
+                                              LruTileEntry{Array(), 0, true});
         copies.emplace_back(&entry.value, &it->second.value);
       }
 
@@ -251,9 +252,9 @@ Array &DiskLruTileStorage::get_tile_impl(const UvTile &region, bool read_only)
 
   lock.lock();
   this->io_in_flight.erase(key);
-  auto [inserted_it, _] = this->tiles.emplace(
-      key,
-      LruTileEntry{std::move(tile), 1, !read_only});
+  auto [inserted_it,
+        _] = this->tiles.emplace(key,
+                                 LruTileEntry{std::move(tile), 1, !read_only});
   this->io_cv.notify_all();
   return inserted_it->second.value;
 }

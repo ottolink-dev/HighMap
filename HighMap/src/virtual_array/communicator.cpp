@@ -558,8 +558,8 @@ void SequentialTileComm::sync_overlap_buffers(Array        &local_tile,
     {
       for (int p = 0; p < this->halo; ++p)
       {
-        east_buf[static_cast<size_t>(q) * this->halo +
-                 static_cast<size_t>(p)] = local_tile(pbuf_base + p, q);
+        east_buf[static_cast<size_t>(q) * this->halo + static_cast<size_t>(p)] =
+            local_tile(pbuf_base + p, q);
       }
     }
   }
@@ -631,10 +631,9 @@ void SequentialTileComm::run_cooperative_tiles(
   workers.reserve(static_cast<size_t>(n_tiles));
 
   {
-    WorkerJoinGuard join_guard{
-        workers,
-        [&]() { sched.abort(std::current_exception()); },
-        true};
+    WorkerJoinGuard join_guard{workers,
+                               [&]() { sched.abort(std::current_exception()); },
+                               true};
 
     for (int rank = 0; rank < n_tiles; ++rank)
     {
@@ -939,15 +938,14 @@ void ThreadedTileComm::sync_overlap_buffers(Array        &local_tile,
     Array *t1 = this->state->get_registered_tile(ty * nx + (tx + 1));
     if (!t0 || !t1) return;
 
-    detail::apply_sync_op(
-        *t0,
-        *t1,
-        halo,
-        false,
-        op,
-        blend,
-        [](Array &a, Array &b, int h, int w, bool ut, auto fn)
-        { detail::sync_x_overlap(a, b, h, w, ut, fn); });
+    detail::apply_sync_op(*t0,
+                          *t1,
+                          halo,
+                          false,
+                          op,
+                          blend,
+                          [](Array &a, Array &b, int h, int w, bool ut, auto fn)
+                          { detail::sync_x_overlap(a, b, h, w, ut, fn); });
   };
 
   auto stitch_y = [&]()
@@ -957,15 +955,14 @@ void ThreadedTileComm::sync_overlap_buffers(Array        &local_tile,
     Array *t1 = this->state->get_registered_tile((ty + 1) * nx + tx);
     if (!t0 || !t1) return;
 
-    detail::apply_sync_op(
-        *t0,
-        *t1,
-        halo,
-        false,
-        op,
-        blend,
-        [](Array &a, Array &b, int h, int w, bool ut, auto fn)
-        { detail::sync_y_overlap(a, b, h, w, ut, fn); });
+    detail::apply_sync_op(*t0,
+                          *t1,
+                          halo,
+                          false,
+                          op,
+                          blend,
+                          [](Array &a, Array &b, int h, int w, bool ut, auto fn)
+                          { detail::sync_y_overlap(a, b, h, w, ut, fn); });
   };
 
   // Pass 1: X-direction stitching in parallel
@@ -1145,8 +1142,8 @@ void SequentialTileComm::TileProxyComm::sync_overlap_buffers(
   // --- Fast path: RAM / FULL storage (no disk staging, no tile copies)
   if (!this->parent.use_disk_sync)
   {
-    this->parent.registered_tiles[static_cast<size_t>(this->my_rank)] =
-        &local_tile;
+    this->parent
+        .registered_tiles[static_cast<size_t>(this->my_rank)] = &local_tile;
     this->parent.pending_sync_op = op;
 
     sched->arrive_and_wait(
@@ -1159,9 +1156,9 @@ void SequentialTileComm::TileProxyComm::sync_overlap_buffers(
             return;
           }
 
-          const int nx = std::max(1, this->parent.grid_nx);
-          const int ny = ceil_div(this->parent.total_tiles, nx);
-          const int h = this->parent.halo;
+          const int           nx = std::max(1, this->parent.grid_nx);
+          const int           ny = ceil_div(this->parent.total_tiles, nx);
+          const int           h = this->parent.halo;
           const SyncOperation sync_op = this->parent.pending_sync_op;
 
           std::vector<float> blend;
@@ -1171,11 +1168,10 @@ void SequentialTileComm::TileProxyComm::sync_overlap_buffers(
           for (int ty = 0; ty < ny; ++ty)
             for (int tx = 0; tx < nx - 1; ++tx)
             {
-              Array *t0 = this->parent
-                              .registered_tiles[static_cast<size_t>(ty * nx + tx)];
-              Array *t1 =
-                  this->parent.registered_tiles[static_cast<size_t>(ty * nx +
-                                                                    tx + 1)];
+              Array *t0 = this->parent.registered_tiles[static_cast<size_t>(
+                  ty * nx + tx)];
+              Array *t1 = this->parent.registered_tiles[static_cast<size_t>(
+                  ty * nx + tx + 1)];
               if (!t0 || !t1) continue;
 
               detail::apply_sync_op(
@@ -1192,12 +1188,10 @@ void SequentialTileComm::TileProxyComm::sync_overlap_buffers(
           for (int ty = 0; ty < ny - 1; ++ty)
             for (int tx = 0; tx < nx; ++tx)
             {
-              Array *t0 = this->parent
-                              .registered_tiles[static_cast<size_t>(ty * nx + tx)];
-              Array *t1 =
-                  this->parent
-                      .registered_tiles[static_cast<size_t>((ty + 1) * nx +
-                                                            tx)];
+              Array *t0 = this->parent.registered_tiles[static_cast<size_t>(
+                  ty * nx + tx)];
+              Array *t1 = this->parent.registered_tiles[static_cast<size_t>(
+                  (ty + 1) * nx + tx)];
               if (!t0 || !t1) continue;
 
               detail::apply_sync_op(
@@ -1238,18 +1232,18 @@ void SequentialTileComm::TileProxyComm::sync_overlap_buffers(
   if (this->parent.on_suspend_rank) this->parent.on_suspend_rank(this->my_rank);
 
   // 2. Barrier: when all tiles arrive, execute sync_overlap_buffers on sync_va
-  sched->arrive_and_wait(
-      this->my_rank,
-      [&]()
-      {
-        if (this->parent.sync_shape_mismatch)
-        {
-          this->parent.sync_shape_mismatch = false;
-          return;
-        }
-        this->parent.sync_va->sync_overlap_buffers(this->parent.pending_sync_op);
-        this->parent.sync_va->trim_storage();
-      });
+  sched->arrive_and_wait(this->my_rank,
+                         [&]()
+                         {
+                           if (this->parent.sync_shape_mismatch)
+                           {
+                             this->parent.sync_shape_mismatch = false;
+                             return;
+                           }
+                           this->parent.sync_va->sync_overlap_buffers(
+                               this->parent.pending_sync_op);
+                           this->parent.sync_va->trim_storage();
+                         });
 
   // 3. Re-acquire tiles
   if (this->parent.on_resume_rank) this->parent.on_resume_rank(this->my_rank);

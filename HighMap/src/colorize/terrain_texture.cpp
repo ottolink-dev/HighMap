@@ -246,24 +246,22 @@ Texture terrain_texture_impl(const Array                &z,
     std::vector<float> dummy(1, 0.f);
     int                use_tex = 0;
 
-    auto bind_role = [&](const std::string &prefix,
-                         const Texture     *tex,
-                         int                bit)
+    auto bind_role = [&](const std::string &prefix, const Texture *tex, int bit)
     {
       const bool valid = (tex != nullptr && tex->shape == shape &&
                           tex->channels.size() >= 3);
       if (valid)
       {
         use_tex |= bit;
-        run_shade.bind_buffer<float>(prefix + "_r",
-                                     const_cast<std::vector<float> &>(
-                                         tex->channels[0].vector));
-        run_shade.bind_buffer<float>(prefix + "_g",
-                                     const_cast<std::vector<float> &>(
-                                         tex->channels[1].vector));
-        run_shade.bind_buffer<float>(prefix + "_b",
-                                     const_cast<std::vector<float> &>(
-                                         tex->channels[2].vector));
+        run_shade.bind_buffer<float>(
+            prefix + "_r",
+            const_cast<std::vector<float> &>(tex->channels[0].vector));
+        run_shade.bind_buffer<float>(
+            prefix + "_g",
+            const_cast<std::vector<float> &>(tex->channels[1].vector));
+        run_shade.bind_buffer<float>(
+            prefix + "_b",
+            const_cast<std::vector<float> &>(tex->channels[2].vector));
         run_shade.write_buffer(prefix + "_r");
         run_shade.write_buffer(prefix + "_g");
         run_shade.write_buffer(prefix + "_b");

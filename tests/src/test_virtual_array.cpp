@@ -903,7 +903,8 @@ TEST(VirtualArrayTest, DistributedCollectiveExceptionDoesNotDeadlock)
   VirtualArray     va(shape, tile_shape, 2, StorageMode::VA_RAM);
   ComputeMode      cm{.mode = ForEachMode::VA_DISTRIBUTED};
 
-  auto faulty_lambda = [](Array &tile, const UvTile &region, ICommunicator &comm)
+  auto faulty_lambda =
+      [](Array &tile, const UvTile &region, ICommunicator &comm)
   {
     if (region.key.tx == 1 && region.key.ty == 1)
     {

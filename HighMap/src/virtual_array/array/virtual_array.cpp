@@ -303,12 +303,11 @@ void VirtualArray::from_array_bicubic(const Array &array, const ComputeMode &cm)
       for (int i = 0; i < region.shape.x; ++i)
       {
         const int   k = ig0[i];
-        const float p[4] = {col[static_cast<size_t>(std::max(k - 1, 0) - cmin)],
-                            col[static_cast<size_t>(k - cmin)],
-                            col[static_cast<size_t>(std::min(k + 1, nx - 1) -
-                                                    cmin)],
-                            col[static_cast<size_t>(std::min(k + 2, nx - 1) -
-                                                    cmin)]};
+        const float p[4] = {
+            col[static_cast<size_t>(std::max(k - 1, 0) - cmin)],
+            col[static_cast<size_t>(k - cmin)],
+            col[static_cast<size_t>(std::min(k + 1, nx - 1) - cmin)],
+            col[static_cast<size_t>(std::min(k + 2, nx - 1) - cmin)]};
         dst[i] = cubic_interpolate(p, u[i]);
       }
     }
@@ -367,7 +366,7 @@ float VirtualArray::get_bilinear(float x, float y) const
   const float u = (global_i1 != global_i0) ? (xi - float(global_i0)) : 0.f;
   const float v = (global_j1 != global_j0) ? (yi - float(global_j0)) : 0.f;
 
-  const UvTile region = tile_region_from_global_index(global_i0, global_j0);
+  const UvTile     region = tile_region_from_global_index(global_i0, global_j0);
   const glm::ivec2 l0 = region.global_to_local(global_i0, global_j0);
   const glm::ivec2 l1 = region.global_to_local(global_i1, global_j1);
 
@@ -628,8 +627,8 @@ Array VirtualArray::to_array(const glm::ivec2  &array_shape,
     {
       const size_t k = static_cast<size_t>(ig - ig0);
       const float  xs = std::clamp(float(ig) * rx - float(ij0.x),
-                                   0.f,
-                                   float(region.shape.x - 1));
+                                  0.f,
+                                  float(region.shape.x - 1));
       const int    lo = int(std::floor(xs));
       i_lo[k] = lo;
       i_hi[k] = std::min(lo + 1, region.shape.x - 1);
@@ -698,7 +697,7 @@ Array VirtualArray::to_array_mean(const glm::ivec2  &array_shape,
   const double ry = double(this->shape.y) / double(array_shape.y);
 
   const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
-  const bool        direct_accum = (cm_tiled.mode == ForEachMode::VA_SEQUENTIAL);
+  const bool direct_accum = (cm_tiled.mode == ForEachMode::VA_SEQUENTIAL);
 
   Array                   array(array_shape);
   std::vector<Array>      blocks;

@@ -84,7 +84,7 @@ Array &RamTileStorage::get_tile_impl(const UvTile &region, bool read_only)
   if (!read_only && this->overlaps_synced.load(std::memory_order_relaxed))
     this->overlaps_synced.store(false, std::memory_order_release);
 
-  const int idx = region.linear_index();
+  const int  idx = region.linear_index();
   const bool in_grid = (this->num_slots > 0 && region.key.tx >= 0 &&
                         region.key.ty >= 0 &&
                         region.key.tx < region.tile_grid.x &&
@@ -112,7 +112,7 @@ Array &RamTileStorage::get_tile_impl(const UvTile &region, bool read_only)
   // fallback for tiles without static grid dimensions
   {
     std::lock_guard<std::mutex> lock(this->mtx);
-    auto it = this->overflow_tiles.find(region.key);
+    auto                        it = this->overflow_tiles.find(region.key);
     if (it != this->overflow_tiles.end()) return it->second;
   }
 
@@ -149,7 +149,8 @@ size_t RamTileStorage::live_memory_bytes() const
 
   for (size_t i = 0; i < this->num_slots; ++i)
   {
-    if (const Array *p = this->tile_slots[i].ptr.load(std::memory_order_relaxed))
+    if (const Array *p = this->tile_slots[i].ptr.load(
+            std::memory_order_relaxed))
       bytes += p->vector.capacity() * sizeof(float) + sizeof(Array);
   }
 
@@ -171,7 +172,7 @@ void RamTileStorage::put_tile(const UvTile &region, Array &&tile)
 {
   this->overlaps_synced.store(false, std::memory_order_release);
 
-  const int idx = region.linear_index();
+  const int  idx = region.linear_index();
   const bool in_grid = (this->num_slots > 0 && region.key.tx >= 0 &&
                         region.key.ty >= 0 &&
                         region.key.tx < region.tile_grid.x &&

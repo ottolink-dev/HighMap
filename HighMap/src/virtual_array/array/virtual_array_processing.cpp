@@ -20,9 +20,8 @@ namespace hmap
 void VirtualArray::inverse(const ComputeMode &cm)
 {
   const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
-  const bool        was_synced = this->storage &&
-                          this->storage->overlaps_synced.load(
-                              std::memory_order_acquire);
+  const bool was_synced = this->storage && this->storage->overlaps_synced.load(
+                                               std::memory_order_acquire);
   const float hmax = this->max(cm_tiled);
 
   for_each_tile(
@@ -190,8 +189,7 @@ glm::vec2 VirtualArray::range_percentile(float              p_low,
   const int   max_bin = static_cast<int>(bins) - 1;
 
   // global and per-tile histograms
-  const bool                       direct_hist = (cm_tiled.mode ==
-                            ForEachMode::VA_SEQUENTIAL);
+  const bool direct_hist = (cm_tiled.mode == ForEachMode::VA_SEQUENTIAL);
   std::vector<size_t>              global_hist(bins, 0);
   std::vector<std::vector<size_t>> hist_per_tile;
 
@@ -267,9 +265,8 @@ glm::vec2 VirtualArray::range_percentile(float              p_low,
 void VirtualArray::remap(float vmin, float vmax, const ComputeMode &cm)
 {
   const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
-  const bool        was_synced = this->storage &&
-                          this->storage->overlaps_synced.load(
-                              std::memory_order_acquire);
+  const bool was_synced = this->storage && this->storage->overlaps_synced.load(
+                                               std::memory_order_acquire);
 
   // minimum and maximum in one pass over the tiles
   const glm::vec2 range = this->range(cm_tiled);
@@ -315,9 +312,8 @@ void VirtualArray::remap(float              vmin,
                          const ComputeMode &cm)
 {
   const ComputeMode cm_tiled = tiled_compute_mode(*this, cm);
-  const bool        was_synced = this->storage &&
-                          this->storage->overlaps_synced.load(
-                              std::memory_order_acquire);
+  const bool was_synced = this->storage && this->storage->overlaps_synced.load(
+                                               std::memory_order_acquire);
 
   auto lambda = [vmin, vmax, from_min, from_max](Array &tile, const UvTile &)
   { hmap::remap(tile, vmin, vmax, from_min, from_max); };
@@ -368,7 +364,7 @@ std::vector<float> VirtualArray::unique_values(const ComputeMode &cm) const
 
   if (nt.x * nt.y == 0) return {};
 
-  const ComputeMode                cm_tiled = tiled_compute_mode(*this, cm);
+  const ComputeMode               cm_tiled = tiled_compute_mode(*this, cm);
   std::vector<std::vector<float>> unique_per_tile(nt.x * nt.y);
 
   auto lambda = [&unique_per_tile](const Array &tile, const UvTile &region)

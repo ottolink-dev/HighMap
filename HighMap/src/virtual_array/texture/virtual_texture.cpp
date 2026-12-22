@@ -54,21 +54,21 @@ ComputeMode texture_tiled_compute_mode(const VirtualTexture &vt,
 }
 
 template <typename DstT, typename QuantizeFn, size_t MaxCh>
-void rasterize_tiles_interleaved(const VirtualTexture          &vt,
-                                 const glm::ivec2              &dst_shape,
-                                 const ComputeMode             &cm,
-                                 bool                           flip_y,
-                                 const std::array<int, MaxCh>  &ch_map,
-                                 DstT                          *out_data,
-                                 QuantizeFn                   &&quantize)
+void rasterize_tiles_interleaved(const VirtualTexture         &vt,
+                                 const glm::ivec2             &dst_shape,
+                                 const ComputeMode            &cm,
+                                 bool                          flip_y,
+                                 const std::array<int, MaxCh> &ch_map,
+                                 DstT                         *out_data,
+                                 QuantizeFn                  &&quantize)
 {
   const int    nch = vt.channels();
   const size_t nch_u = static_cast<size_t>(nch);
   const size_t dst_nx = static_cast<size_t>(dst_shape.x);
   const bool   same_shape = (dst_shape == vt.shape);
 
-  auto lambda = [&](const std::vector<const Array *> &tiles,
-                    const UvTile                     &region)
+  auto lambda =
+      [&](const std::vector<const Array *> &tiles, const UvTile &region)
   {
     const glm::ivec2  ij0 = region.global_offset();
     const glm::ivec4 &b = region.halo;
@@ -85,12 +85,11 @@ void rasterize_tiles_interleaved(const VirtualTexture          &vt,
 
       for (int j = j_start; j < j_end; ++j)
       {
-        const int   gy = ij0.y + j;
-        const int   dst_y = flip_y ? (dst_shape.y - 1 - gy) : gy;
-        DstT       *dst = out_data +
-                    (static_cast<size_t>(dst_y) * dst_nx +
-                     static_cast<size_t>(gx0)) *
-                        nch_u;
+        const int gy = ij0.y + j;
+        const int dst_y = flip_y ? (dst_shape.y - 1 - gy) : gy;
+        DstT     *dst = out_data + (static_cast<size_t>(dst_y) * dst_nx +
+                                static_cast<size_t>(gx0)) *
+                                   nch_u;
 
         if (nch == 4)
         {
@@ -194,8 +193,8 @@ void rasterize_tiles_interleaved(const VirtualTexture          &vt,
     {
       const size_t k = static_cast<size_t>(ig - ig0);
       const float  xs = std::clamp(float(ig) * rx - float(ij0.x),
-                                   0.f,
-                                   float(region.shape.x - 1));
+                                  0.f,
+                                  float(region.shape.x - 1));
       const int    lo = int(std::floor(xs));
       i_lo[k] = lo;
       i_hi[k] = std::min(lo + 1, region.shape.x - 1);
@@ -222,10 +221,9 @@ void rasterize_tiles_interleaved(const VirtualTexture          &vt,
       }
 
       const int dst_y = flip_y ? (dst_shape.y - 1 - jg) : jg;
-      DstT     *dst = out_data +
-                  (static_cast<size_t>(dst_y) * dst_nx +
-                   static_cast<size_t>(ig0)) *
-                      nch_u;
+      DstT     *dst = out_data + (static_cast<size_t>(dst_y) * dst_nx +
+                              static_cast<size_t>(ig0)) *
+                                 nch_u;
 
       for (size_t k = 0; k < wn; ++k)
       {
@@ -239,7 +237,8 @@ void rasterize_tiles_interleaved(const VirtualTexture          &vt,
           const float *rhi = row_hi[static_cast<size_t>(c)];
           const float  v0 = rlo[lo] + u * (rlo[hi] - rlo[lo]);
           const float  v1 = rhi[lo] + u * (rhi[hi] - rhi[lo]);
-          dst[k * nch_u + static_cast<size_t>(c)] = quantize(v0 + ty * (v1 - v0));
+          dst[k * nch_u + static_cast<size_t>(c)] = quantize(v0 +
+                                                             ty * (v1 - v0));
         }
       }
     }
@@ -422,7 +421,7 @@ size_t VirtualTexture::live_tile_count() const
 
 std::vector<uint8_t> VirtualTexture::to_img_8bit(const glm::ivec2  &img_shape,
                                                  const ComputeMode &cm,
-                                                 bool               flip_y) const
+                                                 bool flip_y) const
 {
   HMAP_PROFILE_ZONE("HighMap::VirtualTexture::to_img_8bit");
   if (!validate_shape(img_shape) || this->empty()) return {};
@@ -495,7 +494,8 @@ void VirtualTexture::to_png(const glm::ivec2  &img_shape,
         true,
         bgr_map,
         mat.ptr<uint8_t>(0),
-        [](float v) -> uint8_t { return cv::saturate_cast<uint8_t>(v * 255.f); });
+        [](float v) -> uint8_t
+        { return cv::saturate_cast<uint8_t>(v * 255.f); });
   }
   else
   {
@@ -534,8 +534,8 @@ std::vector<float> VirtualTexture::to_raw(const ComputeMode &cm,
   std::vector<float> raw(nx * ny * nch_u);
   const ComputeMode  cm_tiled = texture_tiled_compute_mode(*this, cm);
 
-  auto lambda = [&](const std::vector<const Array *> &tiles,
-                    const UvTile                     &region)
+  auto lambda =
+      [&](const std::vector<const Array *> &tiles, const UvTile &region)
   {
     const glm::ivec2  ij0 = region.global_offset();
     const glm::ivec4 &b = region.halo;
@@ -549,11 +549,11 @@ std::vector<float> VirtualTexture::to_raw(const ComputeMode &cm,
 
     for (int j = j_start; j < j_end; ++j)
     {
-      const int    gy = ij0.y + j;
-      const int    dst_y = flip_y ? (this->shape.y - 1 - gy) : gy;
-      float       *dst = &raw[(static_cast<size_t>(dst_y) * nx +
-                         static_cast<size_t>(gx0)) *
-                        nch_u];
+      const int gy = ij0.y + j;
+      const int dst_y = flip_y ? (this->shape.y - 1 - gy) : gy;
+      float    *dst =
+          &raw[(static_cast<size_t>(dst_y) * nx + static_cast<size_t>(gx0)) *
+               nch_u];
 
       if (nch == 4)
       {

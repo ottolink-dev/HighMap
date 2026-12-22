@@ -531,8 +531,7 @@ TEST(VirtualTextureTest, ToRawMatchesTexture)
         for (bool flip_y : {false, true})
         {
           std::vector<float> got = vt.to_raw(cm, flip_y);
-          ASSERT_EQ(got.size(),
-                    static_cast<size_t>(shape.x) * shape.y * nch);
+          ASSERT_EQ(got.size(), static_cast<size_t>(shape.x) * shape.y * nch);
 
           size_t idx = 0;
           for (int j = 0; j < shape.y; ++j)
@@ -559,9 +558,8 @@ TEST(VirtualTextureTest, ToImg8BitMatchesTexture)
     for (int j = 0; j < shape.y; ++j)
       for (int i = 0; i < shape.x; ++i)
         for (int c = 0; c < nch; ++c)
-          src.channel(c)(i, j) = -0.2f +
-                                 1.4f * float(i + j + c * 3) /
-                                     float(shape.x + shape.y + 12);
+          src.channel(c)(i, j) = -0.2f + 1.4f * float(i + j + c * 3) /
+                                             float(shape.x + shape.y + 12);
 
     std::vector<const Array *> ptrs;
     for (int c = 0; c < nch; ++c)
@@ -572,7 +570,8 @@ TEST(VirtualTextureTest, ToImg8BitMatchesTexture)
       VirtualTexture vt(shape, tile_shape, 2, nch, storage);
       vt.from_arrays(ptrs, {.mode = ForEachMode::VA_SEQUENTIAL});
 
-      for (glm::ivec2 img_shape : {shape, glm::ivec2{20, 15}, glm::ivec2{50, 40}})
+      for (glm::ivec2 img_shape :
+           {shape, glm::ivec2{20, 15}, glm::ivec2{50, 40}})
       {
         for (auto mode : {ForEachMode::VA_SEQUENTIAL,
                           ForEachMode::VA_DISTRIBUTED,
@@ -599,9 +598,8 @@ TEST(VirtualTextureTest, ToPngMatchesTexture)
   ComputeMode      cm{.mode = ForEachMode::VA_DISTRIBUTED};
 
   const std::filesystem::path tmp_dir = std::filesystem::temp_directory_path();
-  const std::string           path_vt = (tmp_dir / "hm_vt_test_vt.png").string();
-  const std::string           path_ref = (tmp_dir / "hm_vt_test_ref.png")
-                                   .string();
+  const std::string path_vt = (tmp_dir / "hm_vt_test_vt.png").string();
+  const std::string path_ref = (tmp_dir / "hm_vt_test_ref.png").string();
 
   for (int nch : {3, 4})
   {
@@ -609,8 +607,7 @@ TEST(VirtualTextureTest, ToPngMatchesTexture)
     for (int j = 0; j < shape.y; ++j)
       for (int i = 0; i < shape.x; ++i)
         for (int c = 0; c < nch; ++c)
-          src.channel(c)(i, j) = float((i * 7 + j * 13 + c * 29) % 101) /
-                                 100.f;
+          src.channel(c)(i, j) = float((i * 7 + j * 13 + c * 29) % 101) / 100.f;
 
     std::vector<const Array *> ptrs;
     for (int c = 0; c < nch; ++c)
