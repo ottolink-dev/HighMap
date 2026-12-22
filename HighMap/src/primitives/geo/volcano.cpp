@@ -87,7 +87,7 @@ Array volcano(glm::ivec2    shape,
       const float dx_c = dx - crater_offset.x;
       const float r = std::hypot(dx, dy);
       const float r_c = std::hypot(dx_c, dy_c);
-      const float r_ratio = std::min(r / radius, 1.f);
+      const float r_ratio = r / radius;
       const float theta = std::atan2(dy, dx);
       const float cos_t = std::cos(theta);
       const float sin_t = std::sin(theta);
@@ -143,8 +143,7 @@ Array volcano(glm::ivec2    shape,
         float       d_theta = std::remainder(theta - breach_angle_rad,
                                        2.f * static_cast<float>(M_PI));
         const float angular = std::exp(-d_theta * d_theta * inv_2breach2);
-        const float radial = std::sin(static_cast<float>(M_PI) *
-                                      std::min(x * 1.25f, 1.f));
+        const float radial = std::sin(static_cast<float>(M_PI) * x);
         z_val -= breach_depth * angular * radial;
         z_val = std::max(0.f, z_val);
       }
