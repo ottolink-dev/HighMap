@@ -1045,3 +1045,60 @@ TEST(BasinUpliftGPU, SameBasinsAsCpu)
   EXPECT_EQ(ids_cpu.vector, ids_gpu.vector);
   EXPECT_TRUE(assert_almost_equal(uplift_cpu, uplift_gpu, 1e-4f));
 }
+
+TEST(HydraulicMiseGPU, CloseToCpu)
+{
+  const Array z0 = gpu_test_terrain({256, 192});
+  MiseParams  params;
+  Array       cpu = z0;
+  Array       gpu = z0;
+  Array       sediment, flow, erosion_map, deposition_map;
+
+  hydraulic_mise(cpu, params);
+  gpu::hydraulic_mise(gpu,
+                      params,
+                      nullptr,
+                      nullptr,
+                      nullptr,
+                      nullptr,
+                      &sediment,
+                      &flow,
+                      &erosion_map,
+                      &deposition_map);
+
+  const float change = rms(cpu - z0);
+  EXPECT_GT(change, 0.f);
+  EXPECT_LT(rms(gpu - cpu), 0.15f * change);
+  EXPECT_GE(sediment.min(), 0.f);
+  EXPECT_GT(flow.min(), 0.f);
+  EXPECT_GT(erosion_map.max(), 0.f);
+}
+
+TEST(HydraulicMiseGPU, Determinism)
+{
+  const Array z0 = gpu_test_terrain({256, 256});
+  Array       a = z0;
+  Array       b = z0;
+  gpu::hydraulic_mise(a);
+  gpu::hydraulic_mise(b);
+  EXPECT_EQ(a.vector, b.vector);
+}
+
+TEST(HydraulicMiseGPU, BedrockConstraint)
+{
+  const Array z0 = gpu_test_terrain({128, 128});
+  const Array bedrock = z0 - 0.01f;
+  Array       z = z0;
+  gpu::hydraulic_mise(z, MiseParams(), &bedrock);
+
+  for (size_t i = 0; i < z.vector.size(); ++i)
+    EXPECT_GE(z.vector[i], bedrock.vector[i] - 1e-5f);
+}
+
+TEST(HydraulicMiseGPU, FlatRegion)
+{
+  Array z({128, 128}, 0.5f);
+  gpu::hydraulic_mise(z);
+  EXPECT_NEAR(z.min(), 0.5f, 1e-4f);
+  EXPECT_NEAR(z.max(), 0.5f, 1e-4f);
+}

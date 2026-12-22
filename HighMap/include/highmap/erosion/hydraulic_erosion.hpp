@@ -98,6 +98,38 @@ namespace hmap::gpu
 {
 
 /**
+ * @brief GPU version of hmap::hydraulic_mise.
+ *
+ * Same model, parameters and random receivers as the CPU version. The passes
+ * which follow the drainage network are solved with parallel algorithms, so
+ * that the result is close to the one of the CPU version but not identical.
+ *
+ * @see hmap::hydraulic_mise
+ */
+void hydraulic_mise(Array            &z,
+                    const MiseParams &params = MiseParams(),
+                    const Array      *p_bedrock = nullptr,
+                    const Array      *p_erodibility = nullptr,
+                    const Array      *p_moisture_map = nullptr,
+                    const Array      *p_outlet = nullptr,
+                    Array            *p_sediment = nullptr,
+                    Array            *p_flow = nullptr,
+                    Array            *p_erosion_map = nullptr,
+                    Array            *p_deposition_map = nullptr);
+
+void hydraulic_mise(Array            &z,
+                    const Array      *p_mask,
+                    const MiseParams &params = MiseParams(),
+                    const Array      *p_bedrock = nullptr,
+                    const Array      *p_erodibility = nullptr,
+                    const Array      *p_moisture_map = nullptr,
+                    const Array      *p_outlet = nullptr,
+                    Array            *p_sediment = nullptr,
+                    Array            *p_flow = nullptr,
+                    Array            *p_erosion_map = nullptr,
+                    Array            *p_deposition_map = nullptr);
+
+/**
  * @brief Fill holes using Gaussian-based deposition.
  *
  * Applies a smoothing/deposition pass that fills local depressions while

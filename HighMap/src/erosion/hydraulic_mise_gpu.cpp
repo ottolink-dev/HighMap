@@ -367,6 +367,294 @@ struct MiseSolver
   }
 };
 
+// outlet flags of a level: the borders and the optional outlet map
+std::vector<uint8_t> outlet_flags(int nx, int ny, const Array *p_outlet)
+{
+  std::vector<uint8_t> flags(size_t(nx) * ny, 0);
+
+  for (int x = 0; x < nx; ++x)
+  {
+    flags[x] = 1;
+    flags[size_t(ny - 1) * nx + x] = 1;
+  }
+  for (int y = 0; y < ny; ++y)
+  {
+    flags[size_t(y) * nx] = 1;
+    flags[size_t(y) * nx + nx - 1] = 1;
+  }
+
+  if (p_outlet)
+    for (size_t i = 0; i < flags.size(); ++i)
+      if (p_outlet->vector[i] > 0.5f) flags[i] = 1;
+
+  return flags;
+}
+
 } // namespace
+
+void hydraulic_mise(Array            &z,
+                    const MiseParams &params,
+                    const Array      *p_bedrock,
+                    const Array      *p_erodibility,
+                    const Array      *p_moisture_map,
+                    const Array      *p_outlet,
+                    Array            *p_sediment,
+                    Array            *p_flow,
+                    Array            *p_erosion_map,
+                    Array            *p_deposition_map)
+{
+  if (!validate_non_empty(z)) return;
+  if (!validate_finite(z)) return;
+  if (p_bedrock && !validate_same_shape(z, *p_bedrock)) return;
+  if (p_erodibility && !validate_same_shape(z, *p_erodibility)) return;
+  if (p_moisture_map && !validate_same_shape(z, *p_moisture_map)) return;
+  if (p_outlet && !validate_same_shape(z, *p_outlet)) return;
+
+  const int nx = z.shape.x;
+  const int ny = z.shape.y;
+  const int n = nx * ny;
+
+  if (nx < 3 || ny < 3) return;
+
+  const Array z0 = z;
+  const float zfloor = z0.min();
+
+  // --- Same schedule of levels as the CPU version
+
+  const float ratio = float(std::min(nx, ny)) /
+                      float(std::max(params.base_res, 8));
+  const int levels = 1 + std::clamp(
+                             int(std::lround(std::log2(std::max(ratio, 1.f)))),
+                             0,
+                             9);
+  const int run_levels = levels -
+                         std::min(std::max(params.skip_finest, 0), levels - 1);
+
+  // --- Data on the device
+
+  Kernels    k;
+  MiseSolver solver(k, n);
+
+  cl::Buffer z_full = k.buffer<cl_float>(n);
+  cl::Buffer sed_full = k.buffer<cl_float>(n);
+  cl::Buffer z0_full = k.buffer<cl_float>(n);
+  cl::Buffer level_before = k.buffer<cl_float>(n);
+
+  Array sediment(z.shape);
+  k.write(z_full, z.vector);
+  k.write(z0_full, z.vector);
+  k.write(sed_full, sediment.vector);
+
+  LevelMaps  full;
+  cl::Buffer none = k.buffer<cl_float>(1);
+
+  auto upload_map = [&](const Array *p_map, cl::Buffer &b, bool &has_map)
+  {
+    has_map = p_map != nullptr;
+    b = has_map ? k.buffer<cl_float>(n) : none;
+    if (has_map) k.write(b, p_map->vector);
+  };
+
+  upload_map(p_erodibility, full.erodibility, full.has_erodibility);
+  upload_map(p_moisture_map, full.rain, full.has_rain);
+  upload_map(p_bedrock, full.bedrock, full.has_bedrock);
+  full.outlet = k.buffer<cl_uchar>(n);
+  k.write(full.outlet, outlet_flags(nx, ny, p_outlet));
+
+  // --- Coarse to fine
+
+  float share = 1.f - params.share_ratio;
+  float iters = float(params.iters0);
+
+  for (int l = 0; l < run_levels; ++l)
+  {
+    const int      f = 1 << (levels - 1 - l);
+    const int      it = std::max(params.iters_min, int(std::lround(iters)));
+    const int      lx = (nx + f - 1) / f;
+    const int      ly = (ny + f - 1) / f;
+    const uint32_t seed = params.seed * 7919u + 104729u * uint32_t(lx);
+    const size_t   bytes = sizeof(float) * size_t(lx) * ly;
+
+    if (f == 1)
+    {
+      k.copy(z_full, solver.z, bytes);
+      k.copy(sed_full, solver.sed, bytes);
+
+      solver.erode_level(full, params, nx, ny, share, it, seed, zfloor);
+
+      if (params.antialias > 0.f)
+        k.run_2d("mise_antialias",
+                 nx,
+                 ny,
+                 z_full,
+                 solver.z,
+                 solver.z_tmp,
+                 nx,
+                 ny,
+                 params.antialias,
+                 zfloor);
+
+      k.copy(params.antialias > 0.f ? solver.z_tmp : solver.z, z_full, bytes);
+      k.copy(solver.sed, sed_full, bytes);
+    }
+    else
+    {
+      auto downsample = [&](const cl::Buffer &src, const cl::Buffer &dst)
+      { k.run_2d("mise_downsample", lx, ly, src, dst, nx, ny, lx, ly); };
+
+      auto downsample_map =
+          [&](bool has_map, const cl::Buffer &src, cl::Buffer &dst)
+      {
+        dst = has_map ? k.buffer<cl_float>(size_t(lx) * ly) : none;
+        if (has_map) downsample(src, dst);
+      };
+
+      LevelMaps maps = full;
+      downsample_map(full.has_erodibility, full.erodibility, maps.erodibility);
+      downsample_map(full.has_rain, full.rain, maps.rain);
+      downsample_map(full.has_bedrock, full.bedrock, maps.bedrock);
+
+      Array        outlet_l;
+      const Array *p_outlet_l = nullptr;
+      if (p_outlet)
+      {
+        outlet_l = p_outlet->resample_to_shape({lx, ly});
+        p_outlet_l = &outlet_l;
+      }
+      maps.outlet = k.buffer<cl_uchar>(size_t(lx) * ly);
+      k.write(maps.outlet, outlet_flags(lx, ly, p_outlet_l));
+
+      downsample(z_full, solver.z);
+      downsample(sed_full, solver.sed);
+      k.run("fr_sub", lx * ly, solver.z, solver.sed, level_before, lx * ly);
+
+      solver.erode_level(maps, params, lx, ly, share, it, seed, zfloor);
+
+      k.run_2d("mise_upsample",
+               nx,
+               ny,
+               solver.z,
+               solver.sed,
+               level_before,
+               z_full,
+               sed_full,
+               z0_full,
+               full.bedrock,
+               lx,
+               ly,
+               nx,
+               ny,
+               int(full.has_bedrock),
+               params.warp,
+               cl_uint(seed),
+               zfloor);
+    }
+
+    share *= params.share_ratio;
+    iters *= params.iters_decay;
+  }
+
+  k.read(z_full, z.vector);
+  k.read(sed_full, sediment.vector);
+
+  // --- Fixed cells
+
+  auto restore = [&](size_t i)
+  {
+    z.vector[i] = z0.vector[i];
+    sediment.vector[i] = 0.f;
+  };
+
+  for (int x = 0; x < nx; ++x)
+  {
+    restore(size_t(x));
+    restore(size_t(ny - 1) * nx + x);
+  }
+  for (int y = 0; y < ny; ++y)
+  {
+    restore(size_t(y) * nx);
+    restore(size_t(y) * nx + nx - 1);
+  }
+
+  if (p_outlet)
+    for (size_t i = 0; i < z.vector.size(); ++i)
+      if (p_outlet->vector[i] > 0.5f) restore(i);
+
+  if (p_bedrock) clamp_min(z, minimum(z0, *p_bedrock));
+
+  if (params.extrapolate_border)
+  {
+    extrapolate_borders(z, 1, 0.9f);
+    if (p_bedrock) z = maximum(z, *p_bedrock);
+  }
+
+  // --- Outputs
+
+  if (p_flow)
+  {
+    // same network as the flow map of the CPU version: straighter than the one
+    // used for the erosion (exponent 4)
+    k.write(solver.z, z.vector);
+    solver.drain(full, nx, ny, 4.f, params.seed, 1.f);
+
+    p_flow->set_shape(z.shape);
+    k.read(solver.area, p_flow->vector);
+    *p_flow *= 1.f / float(n);
+  }
+
+  if (p_sediment) *p_sediment = sediment;
+
+  if (p_erosion_map)
+  {
+    *p_erosion_map = z0 - z;
+    clamp_min(*p_erosion_map, 0.f);
+  }
+
+  if (p_deposition_map)
+  {
+    *p_deposition_map = z - z0;
+    clamp_min(*p_deposition_map, 0.f);
+  }
+}
+
+void hydraulic_mise(Array            &z,
+                    const Array      *p_mask,
+                    const MiseParams &params,
+                    const Array      *p_bedrock,
+                    const Array      *p_erodibility,
+                    const Array      *p_moisture_map,
+                    const Array      *p_outlet,
+                    Array            *p_sediment,
+                    Array            *p_flow,
+                    Array            *p_erosion_map,
+                    Array            *p_deposition_map)
+{
+  if (!validate_non_empty(z)) return;
+  if (p_mask && !validate_same_shape(z, *p_mask)) return;
+
+  Array z_f = z;
+  gpu::hydraulic_mise(z_f,
+                      params,
+                      p_bedrock,
+                      p_erodibility,
+                      p_moisture_map,
+                      p_outlet,
+                      p_sediment,
+                      p_flow,
+                      p_erosion_map,
+                      p_deposition_map);
+
+  if (!p_mask)
+  {
+    z = z_f;
+    return;
+  }
+
+  z = lerp(z, z_f, *p_mask);
+
+  if (p_sediment) *p_sediment *= (*p_mask);
+  if (p_erosion_map) *p_erosion_map *= (*p_mask);
+  if (p_deposition_map) *p_deposition_map *= (*p_mask);
+}
 
 } // namespace hmap::gpu
