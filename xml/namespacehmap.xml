@@ -18957,7 +18957,7 @@ additional_depth)</computeroutput>.</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_mise.cpp" line="456" column="6" bodyfile="HighMap/src/erosion/hydraulic_mise.cpp" bodystart="456" bodyend="668" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="49" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_mise.cpp" line="502" column="6" bodyfile="HighMap/src/erosion/hydraulic_mise.cpp" bodystart="502" bodyend="714" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="49" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a7596adf5cfdf28ff37dbf1dcda09bb75" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -19115,7 +19115,167 @@ additional_depth)</computeroutput>.</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_mise.cpp" line="670" column="6" bodyfile="HighMap/src/erosion/hydraulic_mise.cpp" bodystart="670" bodyend="717" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="83" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_mise.cpp" line="716" column="6" bodyfile="HighMap/src/erosion/hydraulic_mise.cpp" bodystart="716" bodyend="763" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="83" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a14054573a0bea534d0e14e1461c2706d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::sediment_deposition_mise</definition>
+        <argsstring>(Array &amp;z, const MiseParams &amp;params=MiseParams(), const Array *p_source=nullptr, const Array *p_moisture_map=nullptr, const Array *p_outlet=nullptr, Array *p_sediment=nullptr, Array *p_flow=nullptr)</argsstring>
+        <name>sediment_deposition_mise</name>
+        <qualifiedname>hmap::sediment_deposition_mise</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1MiseParams" kindref="compound">MiseParams</ref> &amp;</type>
+          <declname>params</declname>
+          <defval><ref refid="structhmap_1_1MiseParams" kindref="compound">MiseParams</ref>()</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_source</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_moisture_map</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_outlet</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_sediment</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_flow</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Simulates multiscale sediment deposition using the MISE flow graph and sediment transport/lake-filling passes without bedrock erosion. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> array to receive deposited sediment in-place. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>params</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Solver parameters (uses <computeroutput>strength</computeroutput> as uniform supply when <computeroutput>p_source</computeroutput> is nullptr, plus deposition, flow routing, and multi-scale parameters). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_source</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional per-cell sediment supply rate (&gt;= 0). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_moisture_map</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional precipitation / moisture weight map. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_outlet</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional outlet mask (&gt;0 flags fixed base-level cells). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_sediment</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional output array receiving deposited sediment thickness. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_flow</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional output array receiving normalized drainage flow area. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/erosion/hydraulic_mise.cpp" line="765" column="6" bodyfile="HighMap/src/erosion/hydraulic_mise.cpp" bodystart="765" bodyend="938" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="111" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a877437b7110ca62420bf451e873a2282" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::sediment_deposition_mise</definition>
+        <argsstring>(Array &amp;z, const Array *p_mask, const MiseParams &amp;params=MiseParams(), const Array *p_source=nullptr, const Array *p_moisture_map=nullptr, const Array *p_outlet=nullptr, Array *p_sediment=nullptr, Array *p_flow=nullptr)</argsstring>
+        <name>sediment_deposition_mise</name>
+        <qualifiedname>hmap::sediment_deposition_mise</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_mask</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1MiseParams" kindref="compound">MiseParams</ref> &amp;</type>
+          <declname>params</declname>
+          <defval><ref refid="structhmap_1_1MiseParams" kindref="compound">MiseParams</ref>()</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_source</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_moisture_map</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_outlet</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_sediment</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_flow</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/erosion/hydraulic_mise.cpp" line="940" column="6" bodyfile="HighMap/src/erosion/hydraulic_mise.cpp" bodystart="940" bodyend="976" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="120" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aeb13d45b5259d26ac94c6f5b870eb612" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>

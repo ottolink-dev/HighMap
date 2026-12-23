@@ -2,6 +2,8 @@ var hydraulic__erosion_8hpp =
 [
     [ "hmap::hydraulic_mise", "namespacehmap.html#a7b0c1711fe9d99ae8bb573e099ddd5c8", null ],
     [ "hmap::hydraulic_mise", "namespacehmap.html#a7596adf5cfdf28ff37dbf1dcda09bb75", null ],
+    [ "hmap::sediment_deposition_mise", "namespacehmap.html#a14054573a0bea534d0e14e1461c2706d", null ],
+    [ "hmap::sediment_deposition_mise", "namespacehmap.html#a877437b7110ca62420bf451e873a2282", null ],
     [ "hmap::gpu::deposition_fill_holes", "namespacehmap_1_1gpu.html#a8497e2fce595293ea07e68eac1e5bce2", null ],
     [ "hmap::gpu::deposition_fill_holes", "namespacehmap_1_1gpu.html#a67fee4e11fb0b003d0ebb091e85533fe", null ],
     [ "hmap::gpu::hydraulic_particle", "namespacehmap_1_1gpu.html#a76acb93bf5aed29444816b7a03202f94", null ],
