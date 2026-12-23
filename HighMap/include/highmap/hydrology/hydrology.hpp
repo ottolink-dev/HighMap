@@ -1438,26 +1438,41 @@ Array flow_simulation(const Array   &z,
                       ICommunicator &comm = SingleArrayComm::instance());
 
 /**
- * @brief GPU viscous shallow-water flow simulation using non-linear thin-film
- * diffusion with upwind mobility.
+ * @brief GPU viscoplastic shallow-flow simulation using an unconditionally
+ * stable, exact-conservation 2-pass isotropic 8-neighbor flux-limited solver.
  *
- * @param  z                  Terrain height field.
- * @param  water_depth        Global initial water scaling factor.
- * @param  depth_map          Initial relative water distribution.
- * @param  iterations         Number of simulation steps.
- * @param  dt                 Time step size (-1 for adaptive).
- * @param  dry_out_ratio      Ratio for removing thin remaining water layers.
- * @param  viscosity          Fluid dynamic viscosity.
- * @param  power              Non-linear mobility depth exponent.
- * @param  evap_rate          Evaporation rate per timestep.
- * @param  outflow_boundaries Allows fluid to freely discharge outside domain at
- *                            boundaries.
- * @param  sync_interval      Number of iterations between communicator tile
- *                            syncs.
- * @param  region             Tile region geometry metadata.
- * @param  comm               Tiled communicator instance.
+ * Models viscous and viscoplastic flows such as lava, landslides, mudslides,
+ * and glaciers. Supports Bingham yield stress, Coulomb basal friction,
+ * thin-edge solidification/crusting (forming levees and stacked lobes), and
+ * progressive inflow from the source map.
  *
- * @return                    Array Final simulated water depth map.
+ * @param  z                   Terrain height field.
+ * @param  water_depth         Global initial/total material scaling factor.
+ * @param  depth_map           Relative material distribution (or source map
+ *                             when `inflow_ratio > 0`).
+ * @param  iterations          Number of simulation steps.
+ * @param  dt                  Time step size (-1 for automatic step sizing).
+ * @param  dry_out_ratio       Ratio for removing thin remaining layers.
+ * @param  viscosity           Fluid dynamic viscosity.
+ * @param  power               Non-linear mobility depth exponent.
+ * @param  evap_rate           Evaporation/ablation rate per timestep.
+ * @param  outflow_boundaries  Allows fluid to freely discharge outside domain
+ *                             at boundaries.
+ * @param  yield_stress        Bingham yield stress / cohesion (stops thin
+ *                             margins, creating bulbous fronts and levees).
+ * @param  friction_slope      Basal Coulomb friction slope (arrests flow on
+ *                             gentle terrain).
+ * @param  solidification_rate Rate at which mobile fluid freezes onto the bed
+ *                             (thin edges freeze faster than deep cores).
+ * @param  inflow_ratio        Fraction of iterations over which material is
+ *                             progressively fed from `depth_map` (0 = instant
+ *                             release, 1 = continuous feed).
+ * @param  sync_interval       Number of iterations between communicator tile
+ *                             syncs.
+ * @param  region              Tile region geometry metadata.
+ * @param  comm                Tiled communicator instance.
+ *
+ * @return                     Array Final simulated total material depth map.
  */
 Array flow_simulation_viscous(
     const Array   &z,
@@ -1470,6 +1485,10 @@ Array flow_simulation_viscous(
     float          power = 2.5f,
     float          evap_rate = 0.f,
     bool           outflow_boundaries = false,
+    float          yield_stress = 0.f,
+    float          friction_slope = 0.f,
+    float          solidification_rate = 0.f,
+    float          inflow_ratio = 0.f,
     int            sync_interval = 0,
     const UvTile  &region = UvTile::dummy(),
     ICommunicator &comm = SingleArrayComm::instance());
@@ -1740,6 +1759,31 @@ Path flow_stream(const ComputeMode       &cm,
                  float                    valley_radius = 0.02f,
                  float                    valley_factor = 0.35f,
                  bool                     truncate_at_intersection = false);
+
+/**
+ * @brief Computes viscous/viscoplastic flow on a tiled terrain using a
+ * coarse-to-fine multiscale pyramid.
+ *
+ * Up to `cutoff_resolution` the flow is solved globally over the whole domain.
+ * Above it, finer levels are refined tile by tile from the upsampled coarse
+ * solution with mass-conserving, surface-conforming interpolation.
+ */
+VirtualArray flow_simulation_viscous(const ComputeMode  &cm,
+                                     const VirtualArray &z,
+                                     float               water_depth,
+                                     const VirtualArray &depth_map,
+                                     int                 iterations,
+                                     int                 cutoff_resolution = 512,
+                                     float               dt = -1.f,
+                                     float               dry_out_ratio = 0.f,
+                                     float               viscosity = 1.f,
+                                     float               power = 2.5f,
+                                     float               evap_rate = 0.f,
+                                     bool                outflow_boundaries = false,
+                                     float               yield_stress = 0.f,
+                                     float               friction_slope = 0.f,
+                                     float solidification_rate = 0.f,
+                                     float inflow_ratio = 0.f);
 
 /**
  * @brief Computes the snowpack resting on a tiled terrain, see hmap::snowpack.

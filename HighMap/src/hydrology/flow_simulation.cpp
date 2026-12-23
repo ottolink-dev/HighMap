@@ -14,6 +14,7 @@
 #include "highmap/array.hpp"
 #include "highmap/hydrology/hydrology.hpp"
 #include "highmap/internal/validation.hpp"
+#include "highmap/multiscale/pyramid.hpp"
 #include "highmap/spatial/uv_tile.hpp"
 #include "highmap/virtual_array/communicator.hpp"
 
@@ -280,6 +281,10 @@ Array flow_simulation_viscous(const Array   &z,
                               float          power,
                               float          evap_rate,
                               bool           outflow_boundaries,
+                              float          yield_stress,
+                              float          friction_slope,
+                              float          solidification_rate,
+                              float          inflow_ratio,
                               int            sync_interval,
                               const UvTile  &region,
                               ICommunicator &comm)
@@ -289,17 +294,32 @@ Array flow_simulation_viscous(const Array   &z,
 
   const glm::ivec2 shape = z.shape;
 
-  Array d = water_height * depth_map;
+  const bool use_inflow = inflow_ratio > 0.f;
+  const int  inflow_iters = use_inflow
+                                ? std::max(
+                                     1,
+                                     int(std::clamp(inflow_ratio, 0.f, 1.f) *
+                                         float(iterations)))
+                                : 0;
+  const bool use_solid = solidification_rate > 0.f;
+
+  // mobile depth `d` and frozen/solidified bed layer `s`
+  Array d = use_inflow ? Array(shape, 0.f) : (water_height * depth_map);
+  Array s(shape, 0.f);
+  Array z_eff = z;
 
   auto finalize = [&]()
   {
-    // remove thin layer of remaining water
+    Array total = use_solid ? (d + s) : d;
+
+    // remove thin layer of remaining material
     if (dry_out_ratio != 0.f)
     {
-      float dmax = d.max();
-      water_depth_dry_out(d, dry_out_ratio, nullptr, dmax);
+      float dmax = total.max();
+      water_depth_dry_out(total, dry_out_ratio, nullptr, dmax);
     }
-    return d; // depth
+
+    return total;
   };
 
   if (iterations <= 0) return finalize();
@@ -310,10 +330,19 @@ Array flow_simulation_viscous(const Array   &z,
 
   using clwrapper::Direction;
 
-  if (dt <= 0.f)
-    dt = helper_vflow_compute_adaptive_dt(d, viscosity, power);
-  else
-    dt = std::min(dt, helper_vflow_compute_adaptive_dt(d, viscosity, power));
+  // normalized grid spacing (domain width = 1.0)
+  const float dx = 1.f / float(std::max(1, shape.x));
+
+  // with the rational flux limiter phi(r) = r / (1 + r), the solver is
+  // unconditionally stable for any positive dt; default scales safely with grid
+  // spacing
+  if (dt <= 0.f) dt = 0.05f;
+
+  const float h_ref = std::max(water_height * 0.25f, 1e-3f);
+  const float inflow_amount = use_inflow ? (water_height / float(inflow_iters))
+                                         : 0.f;
+
+  Array coeff(shape, 0.f);
 
   const int batch_size = (comm.size() > 1 && sync_interval > 0) ? sync_interval
                                                                 : iterations;
@@ -323,55 +352,391 @@ Array flow_simulation_viscous(const Array   &z,
     const int it_end = std::min(iterations, it_start + batch_size);
 
     {
-      auto run = clwrapper::Run("shallow_viscous_flow");
+      // pass 1: outgoing limited mobility coefficient `c`
+      auto run_coeff = clwrapper::Run("shallow_viscous_flow_coeff");
 
-      run.bind_imagef("z",
-                      const_cast<std::vector<float> &>(z.vector),
-                      shape.x,
-                      shape.y);
-      run.bind_imagef("d_a", d.vector, shape.x, shape.y, Direction::INOUT);
-      run.bind_imagef("d_b", d.vector, shape.x, shape.y, Direction::INOUT);
+      run_coeff.bind_imagef("z_a",
+                            const_cast<std::vector<float> &>(z_eff.vector),
+                            shape.x,
+                            shape.y,
+                            use_solid ? Direction::INOUT : Direction::IN);
+      run_coeff.bind_imagef("d_a",
+                            d.vector,
+                            shape.x,
+                            shape.y,
+                            Direction::INOUT);
+      run_coeff.bind_imagef("c",
+                            coeff.vector,
+                            shape.x,
+                            shape.y,
+                            Direction::INOUT);
 
-      run.bind_arguments(shape.x,
-                         shape.y,
-                         dt,
-                         viscosity,
-                         power,
-                         evap_rate,
-                         outflow_boundaries ? 1 : 0);
+      run_coeff.bind_arguments(shape.x,
+                               shape.y,
+                               dt,
+                               dx,
+                               viscosity,
+                               power,
+                               yield_stress,
+                               friction_slope,
+                               outflow_boundaries ? 1 : 0);
+
+      // pass 2: exact conservative gather
+      auto run_upd = clwrapper::Run("shallow_viscous_flow_update",
+                                    run_coeff.get_queue());
+
+      run_upd.bind_image2d("z_a", run_coeff.get_image2d("z_a"));
+      run_upd.bind_image2d("d_a", run_coeff.get_image2d("d_a"));
+      run_upd.bind_image2d("c", run_coeff.get_image2d("c"));
+      run_upd.bind_imagef("d_b", d.vector, shape.x, shape.y, Direction::INOUT);
+
+      run_upd.bind_arguments(shape.x,
+                             shape.y,
+                             dt,
+                             dx,
+                             yield_stress,
+                             friction_slope,
+                             evap_rate,
+                             outflow_boundaries ? 1 : 0);
+
+      // optional inflow pass (reuses hydraulic_vpipes_rain_pass)
+      std::unique_ptr<clwrapper::Run> run_inflow;
+      if (use_inflow)
+      {
+        run_inflow = std::make_unique<clwrapper::Run>(
+            "hydraulic_vpipes_rain_pass",
+            run_coeff.get_queue());
+
+        run_inflow->bind_image2d("d_a", run_coeff.get_image2d("d_a"));
+        run_inflow->bind_imagef(
+            "dmap",
+            const_cast<std::vector<float> &>(depth_map.vector),
+            shape.x,
+            shape.y);
+        run_inflow->bind_image2d("d_b", run_upd.get_image2d("d_b"));
+        run_inflow->bind_arguments(shape.x, shape.y, inflow_amount, 1);
+      }
+
+      // optional solidification pass
+      std::unique_ptr<clwrapper::Run> run_solid;
+      cl::Image2D                     img_z_base;
+      std::array<cl::Image2D, 2>      img_s;
+      std::array<cl::Image2D, 2>      img_z_eff = {
+          run_coeff.get_image2d("z_a").cl_image,
+          run_coeff.get_image2d("z_a").cl_image};
+
+      if (use_solid)
+      {
+        run_solid = std::make_unique<clwrapper::Run>(
+            "shallow_viscous_flow_solidify",
+            run_coeff.get_queue());
+
+        run_solid->bind_imagef("z_base",
+                               const_cast<std::vector<float> &>(z.vector),
+                               shape.x,
+                               shape.y);
+        run_solid->bind_image2d("d_a", run_coeff.get_image2d("d_a"));
+        run_solid->bind_imagef("s_a",
+                               s.vector,
+                               shape.x,
+                               shape.y,
+                               Direction::INOUT);
+        run_solid->bind_imagef("z_b",
+                               z_eff.vector,
+                               shape.x,
+                               shape.y,
+                               Direction::INOUT);
+        run_solid->bind_image2d("d_b", run_upd.get_image2d("d_b"));
+        run_solid->bind_imagef("s_b",
+                               s.vector,
+                               shape.x,
+                               shape.y,
+                               Direction::INOUT);
+
+        run_solid->bind_arguments(shape.x,
+                                  shape.y,
+                                  dt,
+                                  solidification_rate,
+                                  h_ref);
+
+        img_z_base = run_solid->get_image2d("z_base").cl_image;
+        img_s = {run_solid->get_image2d("s_a").cl_image,
+                 run_solid->get_image2d("s_b").cl_image};
+        img_z_eff[1] = run_solid->get_image2d("z_b").cl_image;
+      }
 
       // ping-pong handles
       const std::array<cl::Image2D, 2> img_d = {
-          run.get_image2d("d_a").cl_image,
-          run.get_image2d("d_b").cl_image};
+          run_coeff.get_image2d("d_a").cl_image,
+          run_upd.get_image2d("d_b").cl_image};
 
-      int dc = 0; // index of the current depth image
+      int dc = 0;
+      int sc = 0;
+      int zc = 0;
 
       for (int it = it_start; it < it_end; ++it)
       {
-        run.set_argument(1, img_d[dc]);
-        run.set_argument(2, img_d[1 - dc]);
+        if (use_inflow && it < inflow_iters)
+        {
+          run_inflow->set_argument(0, img_d[dc]);
+          run_inflow->set_argument(2, img_d[1 - dc]);
+          run_inflow->execute_async({shape.x, shape.y});
+          dc = 1 - dc;
+        }
 
-        run.execute_async({shape.x, shape.y});
+        run_coeff.set_argument(0, img_z_eff[zc]);
+        run_coeff.set_argument(1, img_d[dc]);
+        run_coeff.execute_async({shape.x, shape.y});
+
+        run_upd.set_argument(0, img_z_eff[zc]);
+        run_upd.set_argument(1, img_d[dc]);
+        run_upd.set_argument(3, img_d[1 - dc]);
+        run_upd.execute_async({shape.x, shape.y});
 
         dc = 1 - dc;
+
+        if (use_solid)
+        {
+          run_solid->set_argument(0, img_z_base);
+          run_solid->set_argument(1, img_d[dc]);
+          run_solid->set_argument(2, img_s[sc]);
+          run_solid->set_argument(3, img_z_eff[1 - zc]);
+          run_solid->set_argument(4, img_d[1 - dc]);
+          run_solid->set_argument(5, img_s[1 - sc]);
+          run_solid->execute_async({shape.x, shape.y});
+
+          dc = 1 - dc;
+          sc = 1 - sc;
+          zc = 1 - zc;
+        }
       }
 
-      run.finish();
+      run_upd.finish();
 
-      // retrieve results (both depth images map to the host array `d`)
-      run.read_imagef(dc == 0 ? "d_a" : "d_b");
+      // retrieve results
+      run_upd.read_imagef(dc == 0 ? "d_a" : "d_b");
+
+      if (use_solid)
+      {
+        run_solid->read_imagef(sc == 0 ? "s_a" : "s_b");
+        run_solid->read_imagef(zc == 0 ? "z_a" : "z_b");
+      }
     }
 
     if (it_end < iterations)
     {
       comm.sync_overlap_buffers(d, region, SyncOperation::SmoothBlend);
+
+      if (use_solid)
+      {
+        comm.sync_overlap_buffers(s, region, SyncOperation::SmoothBlend);
+        comm.sync_overlap_buffers(z_eff, region, SyncOperation::SmoothBlend);
+      }
     }
   }
 
   comm.sync_overlap_buffers(d, region, SyncOperation::SmoothBlend);
 
+  if (use_solid)
+  {
+    comm.sync_overlap_buffers(s, region, SyncOperation::SmoothBlend);
+  }
+
   return finalize();
 }
 
 } // namespace hmap::gpu
+
+namespace hmap::va
+{
+
+namespace
+{
+
+// mass-conserving, surface-conforming upsampling from coarse depth to fine grid
+Array upsample_depth_surface_conforming(const Array &z_coarse,
+                                        const Array &d_coarse,
+                                        const Array &z_fine)
+{
+  const glm::ivec2 shape_c = z_coarse.shape;
+  const glm::ivec2 shape_f = z_fine.shape;
+
+  Array H_coarse = z_coarse + d_coarse;
+  Array H_target = H_coarse.resample_to_shape_bilinear(shape_f);
+  Array d_fine(shape_f, 0.f);
+
+  const float sx = float(shape_f.x) / float(shape_c.x);
+  const float sy = float(shape_f.y) / float(shape_c.y);
+
+  for (int jc = 0; jc < shape_c.y; ++jc)
+  {
+    const int j0 = std::clamp(int(std::floor(jc * sy)), 0, shape_f.y);
+    const int j1 = std::clamp(int(std::floor((jc + 1) * sy)), 0, shape_f.y);
+
+    for (int ic = 0; ic < shape_c.x; ++ic)
+    {
+      const float dc = d_coarse(ic, jc);
+      if (dc <= 0.f) continue;
+
+      const int i0 = std::clamp(int(std::floor(ic * sx)), 0, shape_f.x);
+      const int i1 = std::clamp(int(std::floor((ic + 1) * sx)), 0, shape_f.x);
+
+      int   count = 0;
+      float sum_prop = 0.f;
+
+      for (int jf = j0; jf < j1; ++jf)
+        for (int if_ = i0; if_ < i1; ++if_)
+        {
+          const float h_prop = std::max(0.f,
+                                        H_target(if_, jf) - z_fine(if_, jf));
+          d_fine(if_, jf) = h_prop;
+          sum_prop += h_prop;
+          ++count;
+        }
+
+      if (count == 0) continue;
+
+      const float target_sum = dc * float(count);
+
+      if (sum_prop > 1e-8f)
+      {
+        const float scale = target_sum / sum_prop;
+        for (int jf = j0; jf < j1; ++jf)
+          for (int if_ = i0; if_ < i1; ++if_)
+            d_fine(if_, jf) *= scale;
+      }
+      else
+      {
+        for (int jf = j0; jf < j1; ++jf)
+          for (int if_ = i0; if_ < i1; ++if_)
+            d_fine(if_, jf) = dc;
+      }
+    }
+  }
+
+  return d_fine;
+}
+
+} // namespace
+
+VirtualArray flow_simulation_viscous(const ComputeMode  &cm,
+                                     const VirtualArray &z,
+                                     float               water_depth,
+                                     const VirtualArray &depth_map,
+                                     int                 iterations,
+                                     int                 cutoff_resolution,
+                                     float               dt,
+                                     float               dry_out_ratio,
+                                     float               viscosity,
+                                     float               power,
+                                     float               evap_rate,
+                                     bool                outflow_boundaries,
+                                     float               yield_stress,
+                                     float               friction_slope,
+                                     float               solidification_rate,
+                                     float               inflow_ratio)
+{
+  const glm::ivec2 shape = z.shape;
+  const int        max_dim = std::max(shape.x, shape.y);
+
+  // if the domain already fits inside cutoff_resolution, solve globally
+  if (max_dim <= cutoff_resolution)
+  {
+    Array z_full = z.to_array(cm);
+    Array dmap_full = depth_map.to_array(cm);
+
+    Array res = gpu::flow_simulation_viscous(z_full,
+                                             water_depth,
+                                             dmap_full,
+                                             iterations,
+                                             dt,
+                                             dry_out_ratio,
+                                             viscosity,
+                                             power,
+                                             evap_rate,
+                                             outflow_boundaries,
+                                             yield_stress,
+                                             friction_slope,
+                                             solidification_rate,
+                                             inflow_ratio);
+
+    VirtualArray out(shape, z.tile_shape, z.halo);
+    out.from_array(res, cm);
+    return out;
+  }
+
+  // global coarse solve via ArrayPyramid
+  const int coarse_dim = std::max(16, std::min(cutoff_resolution, max_dim));
+  const glm::ivec2 coarse_shape = {
+      std::max(16, int(std::round(float(shape.x) * coarse_dim / max_dim))),
+      std::max(16, int(std::round(float(shape.y) * coarse_dim / max_dim)))};
+
+  Array z_coarse = z.to_array(cm).resample_to_shape_mean(coarse_shape);
+  Array dmap_coarse = depth_map.to_array(cm).resample_to_shape_mean(
+      coarse_shape);
+
+  const int   coarse_iters = std::max(1, int(0.8f * float(iterations)));
+  const int   fine_iters = std::max(1, std::min(24, iterations - coarse_iters));
+  const float base_dt = dt > 0.f ? dt : 0.05f;
+
+  Array d_coarse = gpu::flow_simulation_viscous(z_coarse,
+                                                water_depth,
+                                                dmap_coarse,
+                                                coarse_iters,
+                                                base_dt,
+                                                0.f,
+                                                viscosity,
+                                                power,
+                                                evap_rate,
+                                                outflow_boundaries,
+                                                yield_stress,
+                                                friction_slope,
+                                                solidification_rate,
+                                                inflow_ratio);
+
+  Array z_fine_full = z.to_array(cm);
+  Array d_fine_init = upsample_depth_surface_conforming(z_coarse,
+                                                        d_coarse,
+                                                        z_fine_full);
+
+  VirtualArray d_init_va(shape, z.tile_shape, z.halo);
+  d_init_va.from_array(d_fine_init, cm);
+
+  VirtualArray out(shape, z.tile_shape, z.halo);
+
+  // tile-by-tile fine refinement
+  for_each_tile(
+      {&z, &d_init_va},
+      {&out},
+      [&](std::vector<const Array *> p_arrays_in,
+          std::vector<Array *>       p_arrays_out,
+          const UvTile              &region,
+          ICommunicator             &comm)
+      {
+        auto [pa_z, pa_d_init] = unpack<2>(p_arrays_in);
+        auto [pa_out] = unpack<1>(p_arrays_out);
+
+        *pa_out = gpu::flow_simulation_viscous(*pa_z,
+                                               1.f,
+                                               *pa_d_init,
+                                               fine_iters,
+                                               base_dt,
+                                               dry_out_ratio,
+                                               viscosity,
+                                               power,
+                                               evap_rate,
+                                               outflow_boundaries,
+                                               yield_stress,
+                                               friction_slope,
+                                               solidification_rate,
+                                               0.f,
+                                               0,
+                                               region,
+                                               comm);
+      },
+      cm);
+
+  return out;
+}
+
+} // namespace hmap::va
