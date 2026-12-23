@@ -386,6 +386,52 @@ void relax_sediment(Array   &z,
 
 // --- Single-level solver
 
+void deposit_level(const Level      &L,
+                   const MiseParams &P,
+                   const Array      *p_source,
+                   float             share,
+                   int               iters,
+                   uint32_t          seed,
+                   FlowGraph        &G,
+                   Scratch          &W)
+{
+  if (iters <= 0 || share <= 0.f) return;
+
+  G.resize(L.nx, L.ny);
+  W.resize(L.nx, L.ny);
+
+  const float dt = share / static_cast<float>(iters);
+  const float talus_cell = P.talus / static_cast<float>(L.nx);
+
+  for (int it = 0; it < iters; ++it)
+  {
+    G.flood(*L.z, L.outlet, !P.exact_flood);
+    G.receivers(P.receiver_exp, seed);
+    G.accumulate(*L.z, L.p_rain, talus_cell);
+
+    if (p_source)
+    {
+      for (int i = 0; i < G.n; ++i)
+        W.ero.vector[i] = std::max(0.f, p_source->vector[i]) * dt;
+    }
+    else
+    {
+      std::fill(W.ero.vector.begin(), W.ero.vector.end(), P.strength * dt);
+    }
+
+    sediment_pass(L, G, P, W);
+
+    if (P.sediment_relax_iters > 0)
+      relax_sediment(*L.z,
+                     *L.sed,
+                     L.nx,
+                     L.ny,
+                     P.sediment_talus / static_cast<float>(L.nx),
+                     P.sediment_relax_iters,
+                     W);
+  }
+}
+
 void erode_level(const Level      &L,
                  const MiseParams &P,
                  float             share,
@@ -713,6 +759,219 @@ void hydraulic_mise(Array            &z,
     if (p_sediment) *p_sediment *= (*p_mask);
     if (p_erosion_map) *p_erosion_map *= (*p_mask);
     if (p_deposition_map) *p_deposition_map *= (*p_mask);
+  }
+}
+
+void sediment_deposition_mise(Array            &z,
+                              const MiseParams &params,
+                              const Array      *p_source,
+                              const Array      *p_moisture_map,
+                              const Array      *p_outlet,
+                              Array            *p_sediment,
+                              Array            *p_flow)
+{
+  if (!validate_non_empty(z)) return;
+  if (!validate_finite(z)) return;
+  if (p_source && !validate_same_shape(z, *p_source)) return;
+  if (p_moisture_map && !validate_same_shape(z, *p_moisture_map)) return;
+  if (p_outlet && !validate_same_shape(z, *p_outlet)) return;
+
+  const int    nx = z.shape.x;
+  const int    ny = z.shape.y;
+  const size_t n = static_cast<size_t>(nx) * ny;
+
+  if (nx < 3 || ny < 3 || z.vector.size() != n) return;
+
+  const Array z0 = z;
+  Array       sediment(z.shape);
+
+  // setup outlet buffer if provided
+  std::vector<uint8_t> outlet_bytes;
+  const uint8_t       *p_outlet_ptr = nullptr;
+  if (p_outlet)
+  {
+    outlet_bytes.resize(n);
+    for (size_t i = 0; i < n; ++i)
+      outlet_bytes[i] = (p_outlet->vector[i] > 0.5f) ? 1 : 0;
+    p_outlet_ptr = outlet_bytes.data();
+  }
+
+  const float ratio = static_cast<float>(std::min(nx, ny)) /
+                      static_cast<float>(std::max(params.base_res, 8));
+  const int levels = 1 +
+                     std::min(9,
+                              std::max(0,
+                                       static_cast<int>(std::lround(
+                                           std::log2(std::max(ratio, 1.f))))));
+  const int run_levels = levels -
+                         std::min(std::max(params.skip_finest, 0), levels - 1);
+
+  FlowGraph G;
+  Scratch   W;
+  float     share = 1.f - params.share_ratio;
+  float     iters = static_cast<float>(params.iters0);
+
+  for (int l = 0; l < run_levels; ++l)
+  {
+    const int      f = 1 << (levels - 1 - l);
+    const int      it = std::max(params.iters_min,
+                            static_cast<int>(std::lround(iters)));
+    const int      lx = (nx + f - 1) / f;
+    const int      ly = (ny + f - 1) / f;
+    const uint32_t seed = params.seed * 7919u +
+                          104729u * static_cast<uint32_t>(lx);
+
+    if (f == 1)
+    {
+      // --- Full resolution level
+
+      Array before;
+      if (params.antialias > 0.f) before = z;
+
+      Level L{nx,
+              ny,
+              &z,
+              &sediment,
+              nullptr,
+              p_moisture_map,
+              nullptr,
+              p_outlet_ptr};
+      deposit_level(L, params, p_source, share, it, seed, G, W);
+
+      if (params.antialias > 0.f)
+      {
+        Array d = z - before;
+
+        const std::vector<float> kernel = {0.25f, 0.5f, 0.25f};
+        Array b = convolve1d_j(convolve1d_i(d, kernel), kernel);
+
+        z = before + d + params.antialias * (b - d);
+        sediment = maximum(z - z0, 0.f);
+      }
+    }
+    else
+    {
+      // --- Coarse resolution level
+
+      const glm::ivec2 coarse_shape{lx, ly};
+      Array            zl = z.resample_to_shape(coarse_shape);
+      Array            sl = sediment.resample_to_shape(coarse_shape);
+      Array            sl_before = sl;
+
+      Array                src_l;
+      Array                rl;
+      std::vector<uint8_t> ol;
+
+      const Array *p_src_l = downsample_optional(p_source, coarse_shape, src_l);
+      const Array *p_rl = downsample_optional(p_moisture_map, coarse_shape, rl);
+
+      if (p_outlet)
+      {
+        const Array oc = p_outlet->resample_to_shape(coarse_shape);
+        ol.resize(oc.vector.size());
+        for (size_t i = 0; i < oc.vector.size(); ++i)
+          ol[i] = oc.vector[i] > 0.5f;
+      }
+
+      Level L{lx,
+              ly,
+              &zl,
+              &sl,
+              nullptr,
+              p_rl,
+              nullptr,
+              p_outlet_ptr ? ol.data() : nullptr};
+      deposit_level(L, params, p_src_l, share, it, seed, G, W);
+
+      // upsample deposited sediment delta onto fine terrain (bedrock unchanged)
+      Array d_sed = resample_bicubic_warp(sl - sl_before,
+                                          z.shape,
+                                          params.warp,
+                                          seed);
+      clamp_min(d_sed, 0.f);
+      z += d_sed;
+      sediment += d_sed;
+    }
+
+    share *= params.share_ratio;
+    iters *= params.iters_decay;
+  }
+
+  // restore fixed outlet cells
+  auto restore = [&](size_t i)
+  {
+    z.vector[i] = z0.vector[i];
+    sediment.vector[i] = 0.f;
+  };
+
+  for (int x = 0; x < nx; ++x)
+  {
+    restore(static_cast<size_t>(x));
+    restore(static_cast<size_t>(ny - 1) * nx + x);
+  }
+
+  for (int y = 0; y < ny; ++y)
+  {
+    restore(static_cast<size_t>(y) * nx);
+    restore(static_cast<size_t>(y) * nx + nx - 1);
+  }
+
+  if (p_outlet_ptr)
+  {
+    for (size_t i = 0; i < n; ++i)
+      if (p_outlet_ptr[i]) restore(i);
+  }
+
+  if (params.extrapolate_border) extrapolate_borders(z, 1, 0.9f);
+
+  if (p_sediment) *p_sediment = sediment;
+
+  if (p_flow)
+  {
+    *p_flow = flow_map_impl(z,
+                            nx,
+                            ny,
+                            p_moisture_map,
+                            p_outlet_ptr,
+                            params.seed);
+  }
+}
+
+void sediment_deposition_mise(Array            &z,
+                              const Array      *p_mask,
+                              const MiseParams &params,
+                              const Array      *p_source,
+                              const Array      *p_moisture_map,
+                              const Array      *p_outlet,
+                              Array            *p_sediment,
+                              Array            *p_flow)
+{
+  if (!validate_non_empty(z)) return;
+  if (p_mask && !validate_same_shape(z, *p_mask)) return;
+
+  if (!p_mask)
+  {
+    sediment_deposition_mise(z,
+                             params,
+                             p_source,
+                             p_moisture_map,
+                             p_outlet,
+                             p_sediment,
+                             p_flow);
+  }
+  else
+  {
+    Array z_f = z;
+    sediment_deposition_mise(z_f,
+                             params,
+                             p_source,
+                             p_moisture_map,
+                             p_outlet,
+                             p_sediment,
+                             p_flow);
+    z = lerp(z, z_f, *p_mask);
+
+    if (p_sediment) *p_sediment *= (*p_mask);
   }
 }
 
