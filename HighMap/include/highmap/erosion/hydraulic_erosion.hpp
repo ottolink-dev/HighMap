@@ -92,6 +92,40 @@ void hydraulic_mise(Array            &z,
                     Array            *p_erosion_map = nullptr,
                     Array            *p_deposition_map = nullptr);
 
+/**
+ * @brief Simulates multiscale sediment deposition using the MISE flow graph and
+ * sediment transport/lake-filling passes without bedrock erosion.
+ *
+ * @param z              Heightmap array to receive deposited sediment in-place.
+ * @param params         Solver parameters (uses `strength` as uniform supply
+ *                       when @p p_source is nullptr, plus deposition, flow
+ *                       routing, and multi-scale parameters).
+ * @param p_source       Optional per-cell sediment supply rate (>= 0).
+ * @param p_moisture_map Optional precipitation / moisture weight map.
+ * @param p_outlet       Optional outlet mask (>0 flags fixed base-level cells).
+ * @param p_sediment     Optional output array receiving deposited sediment
+ *                       thickness.
+ * @param p_flow         Optional output array receiving normalized drainage
+ *                       flow area.
+ */
+void sediment_deposition_mise(Array            &z,
+                              const MiseParams &params = MiseParams(),
+                              const Array      *p_source = nullptr,
+                              const Array      *p_moisture_map = nullptr,
+                              const Array      *p_outlet = nullptr,
+                              Array            *p_sediment = nullptr,
+                              Array            *p_flow = nullptr);
+
+/// @overload
+void sediment_deposition_mise(Array            &z,
+                              const Array      *p_mask,
+                              const MiseParams &params = MiseParams(),
+                              const Array      *p_source = nullptr,
+                              const Array      *p_moisture_map = nullptr,
+                              const Array      *p_outlet = nullptr,
+                              Array            *p_sediment = nullptr,
+                              Array            *p_flow = nullptr);
+
 } // namespace hmap
 
 namespace hmap::gpu

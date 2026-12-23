@@ -1,0 +1,2 @@
+add_executable(ex_sediment_deposition_mise ex_sediment_deposition_mise.cpp)
+target_link_libraries(ex_sediment_deposition_mise highmap)
