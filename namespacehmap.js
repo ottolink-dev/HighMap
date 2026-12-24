@@ -7,6 +7,7 @@ var namespacehmap =
       [ "flow_fixing_mst_paths", "namespacehmap_1_1va.html#a050c3c7ecc102d86f566bf55b3a72c51", null ],
       [ "flow_fixing_mst_triangulated", "namespacehmap_1_1va.html#a79c8b1b0f1447fcb8f94f6e2cec8788b", null ],
       [ "flow_stream", "namespacehmap_1_1va.html#ae1f6f9589633a460dabd6bb44473d4fe", null ],
+      [ "flow_simulation_viscous", "namespacehmap_1_1va.html#a0a0b943cf6883504eacc502fa962435c", null ],
       [ "snowpack", "namespacehmap_1_1va.html#af7447e941883786f30726208ff067da0", null ]
     ] ],
     [ "neighborhood", "namespacehmap_1_1neighborhood.html", "namespacehmap_1_1neighborhood" ],

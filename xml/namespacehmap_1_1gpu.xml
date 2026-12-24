@@ -12715,12 +12715,12 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_simulation.cpp" line="36" column="7" bodyfile="HighMap/src/hydrology/flow_simulation.cpp" bodystart="36" bodyend="271" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1422" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_simulation.cpp" line="37" column="7" bodyfile="HighMap/src/hydrology/flow_simulation.cpp" bodystart="37" bodyend="272" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1422" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a7db34d23417f29971ec2c9b15a5bed43" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a21506840fb3753db63cb1dab6ae519da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::flow_simulation_viscous</definition>
-        <argsstring>(const Array &amp;z, float water_depth, const Array &amp;depth_map, int iterations, float dt=-1.f, float dry_out_ratio=0.f, float viscosity=1.f, float power=2.5f, float evap_rate=0.f, bool outflow_boundaries=false, int sync_interval=0, const UvTile &amp;region=UvTile::dummy(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
+        <argsstring>(const Array &amp;z, float water_depth, const Array &amp;depth_map, int iterations, float dt=-1.f, float dry_out_ratio=0.f, float viscosity=1.f, float power=2.5f, float evap_rate=0.f, bool outflow_boundaries=false, float yield_stress=0.f, float friction_slope=0.f, float solidification_rate=0.f, float inflow_ratio=0.f, int sync_interval=0, const UvTile &amp;region=UvTile::dummy(), ICommunicator &amp;comm=SingleArrayComm::instance())</argsstring>
         <name>flow_simulation_viscous</name>
         <qualifiedname>hmap::gpu::flow_simulation_viscous</qualifiedname>
         <param>
@@ -12770,6 +12770,26 @@ This is an overloaded member function, provided for convenience. It differs from
           <defval>false</defval>
         </param>
         <param>
+          <type>float</type>
+          <declname>yield_stress</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>friction_slope</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>solidification_rate</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>inflow_ratio</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
           <type>int</type>
           <declname>sync_interval</declname>
           <defval>0</defval>
@@ -12785,9 +12805,10 @@ This is an overloaded member function, provided for convenience. It differs from
           <defval><ref refid="classhmap_1_1SingleArrayComm_1a4cc8e4cdcf75624d4dbf641f4da8435a" kindref="member">SingleArrayComm::instance</ref>()</defval>
         </param>
         <briefdescription>
-<para>GPU viscous shallow-water flow simulation using non-linear thin-film diffusion with upwind mobility. </para>
+<para>GPU viscoplastic shallow-flow simulation using an unconditionally stable, exact-conservation 2-pass isotropic 8-neighbor flux-limited solver. </para>
         </briefdescription>
         <detaileddescription>
+<para>Models viscous and viscoplastic flows such as lava, landslides, mudslides, and glaciers. Supports Bingham yield stress, Coulomb basal friction, thin-edge solidification/crusting (forming levees and stacked lobes), and progressive inflow from the source map.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>z</parametername>
@@ -12801,7 +12822,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <parametername>water_depth</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Global initial water scaling factor. </para>
+<para>Global initial/total material scaling factor. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -12809,7 +12830,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <parametername>depth_map</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Initial relative water distribution. </para>
+<para>Relative material distribution (or source map when <computeroutput>inflow_ratio &gt; 0</computeroutput>). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -12825,7 +12846,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <parametername>dt</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Time step size (-1 for adaptive). </para>
+<para>Time step size (-1 for automatic step sizing). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -12833,7 +12854,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <parametername>dry_out_ratio</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Ratio for removing thin remaining water layers. </para>
+<para>Ratio for removing thin remaining layers. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -12857,7 +12878,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <parametername>evap_rate</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Evaporation rate per timestep. </para>
+<para>Evaporation/ablation rate per timestep. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -12866,6 +12887,38 @@ This is an overloaded member function, provided for convenience. It differs from
 </parameternamelist>
 <parameterdescription>
 <para>Allows fluid to freely discharge outside domain at boundaries. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>yield_stress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Bingham yield stress / cohesion (stops thin margins, creating bulbous fronts and levees). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>friction_slope</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Basal Coulomb friction slope (arrests flow on gentle terrain). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>solidification_rate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Rate at which mobile fluid freezes onto the bed (thin edges freeze faster than deep cores). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>inflow_ratio</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Fraction of iterations over which material is progressively fed from <computeroutput>depth_map</computeroutput> (0 = instant release, 1 = continuous feed). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -12893,13 +12946,13 @@ This is an overloaded member function, provided for convenience. It differs from
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> Final simulated water depth map. </para>
+<simplesect kind="return"><para><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> Final simulated total material depth map. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_simulation.cpp" line="273" column="7" bodyfile="HighMap/src/hydrology/flow_simulation.cpp" bodystart="273" bodyend="375" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1462" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_simulation.cpp" line="274" column="7" bodyfile="HighMap/src/hydrology/flow_simulation.cpp" bodystart="274" bodyend="546" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1477" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1aea79f51edd16a12994e0fd1d828043e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -12987,7 +13040,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/generate_riverbed_gpu.cpp" line="20" column="7" bodyfile="HighMap/src/hydrology/generate_riverbed_gpu.cpp" bodystart="20" bodyend="94" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1478" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/generate_riverbed_gpu.cpp" line="20" column="7" bodyfile="HighMap/src/hydrology/generate_riverbed_gpu.cpp" bodystart="20" bodyend="94" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1497" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ae2fae1e296687dd0fb94a4720b42e54d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -13247,7 +13300,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/include/highmap/hydrology/hydrology.hpp" line="1535" column="7" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1535" declcolumn="7"/>
+        <location file="HighMap/include/highmap/hydrology/hydrology.hpp" line="1554" column="7" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1554" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a2ba47d4e0c2e994445728af3f258a286" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -13549,7 +13602,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/snow_simulation.cpp" line="92" column="7" bodyfile="HighMap/src/hydrology/snow_simulation.cpp" bodystart="92" bodyend="262" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1589" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/snow_simulation.cpp" line="92" column="7" bodyfile="HighMap/src/hydrology/snow_simulation.cpp" bodystart="92" bodyend="262" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1608" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a687d85d20bee065ffabeecea9124f432" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -13649,7 +13702,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="369" column="6" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="369" bodyend="411" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1625" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="369" column="6" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="369" bodyend="411" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1644" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a4b9ba3dd7bc6c093329b262fd4ca8f6c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -13677,7 +13730,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="438" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="438" bodyend="468" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1633" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="438" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="438" bodyend="468" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1652" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a703eaf095338c94f1b6589a5b8a650fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -13715,7 +13768,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="413" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="413" bodyend="436" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1638" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="413" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="413" bodyend="436" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1657" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ad486628ecdc31d11dcca5d3b7baf97f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -26605,7 +26658,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_simulation.cpp" line="25" column="7" bodyfile="HighMap/src/hydrology/flow_simulation.cpp" bodystart="25" bodyend="34"/>
+        <location file="HighMap/src/hydrology/flow_simulation.cpp" line="26" column="7" bodyfile="HighMap/src/hydrology/flow_simulation.cpp" bodystart="26" bodyend="35"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a8810e49e921e19be16e041b28c83e229" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>glm::vec4</type>

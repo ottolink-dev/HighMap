@@ -1,5 +1,6 @@
 var NAVTREEINDEX22 =
 {
+"structhmap_1_1RadixHeap.html#aa617f543d25c80a3e296549141ec3b3e":[21,0,0,90,7],
 "structhmap_1_1RadixHeap.html#ae1bb7b356c1caba84edd4825835915e3":[20,0,0,92,4],
 "structhmap_1_1RadixHeap.html#ae1bb7b356c1caba84edd4825835915e3":[21,0,0,90,4],
 "structhmap_1_1RadixHeap.html#aecbd0957ae2041f90db7b73925a9000e":[20,0,0,92,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX22 =
 "structhmap_1_1StreamExportStats.html#a5e889545054f14df392dc1d1b4fcdd7f":[21,0,0,29,8],
 "structhmap_1_1StreamExportStats.html#a60dd2391d18e4245993529054e2c0859":[20,0,0,31,16],
 "structhmap_1_1StreamExportStats.html#a60dd2391d18e4245993529054e2c0859":[21,0,0,29,16],
-"structhmap_1_1StreamExportStats.html#a6672a22859f47b34a8a112fb0e8a3e83":[20,0,0,31,6],
-"structhmap_1_1StreamExportStats.html#a6672a22859f47b34a8a112fb0e8a3e83":[21,0,0,29,6]
+"structhmap_1_1StreamExportStats.html#a6672a22859f47b34a8a112fb0e8a3e83":[20,0,0,31,6]
 };

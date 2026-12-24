@@ -49,7 +49,7 @@ var hydrology_2hydrology_8hpp =
     [ "hmap::gpu::flow_accumulation_stochastic", "namespacehmap_1_1gpu.html#ae164e4dd12c68718bb1cc85ee2b2aad1", null ],
     [ "hmap::gpu::flow_direction_d8", "namespacehmap_1_1gpu.html#af794a4c54c3766ca86b7e4a06346ab91", null ],
     [ "hmap::gpu::flow_simulation", "namespacehmap_1_1gpu.html#a5225c7c3840aeb8979d88981d30d9360", null ],
-    [ "hmap::gpu::flow_simulation_viscous", "namespacehmap_1_1gpu.html#a7db34d23417f29971ec2c9b15a5bed43", null ],
+    [ "hmap::gpu::flow_simulation_viscous", "namespacehmap_1_1gpu.html#a21506840fb3753db63cb1dab6ae519da", null ],
     [ "hmap::gpu::generate_riverbed", "namespacehmap_1_1gpu.html#aea79f51edd16a12994e0fd1d828043e1", null ],
     [ "hmap::gpu::snow_mantle", "namespacehmap_1_1gpu.html#ae2fae1e296687dd0fb94a4720b42e54d", null ],
     [ "hmap::gpu::snow_simulation", "namespacehmap_1_1gpu.html#a2ba47d4e0c2e994445728af3f258a286", null ],
@@ -59,5 +59,6 @@ var hydrology_2hydrology_8hpp =
     [ "hmap::va::flow_fixing_mst_paths", "namespacehmap_1_1va.html#a050c3c7ecc102d86f566bf55b3a72c51", null ],
     [ "hmap::va::flow_fixing_mst_triangulated", "namespacehmap_1_1va.html#a79c8b1b0f1447fcb8f94f6e2cec8788b", null ],
     [ "hmap::va::flow_stream", "namespacehmap_1_1va.html#ae1f6f9589633a460dabd6bb44473d4fe", null ],
+    [ "hmap::va::flow_simulation_viscous", "namespacehmap_1_1va.html#a0a0b943cf6883504eacc502fa962435c", null ],
     [ "hmap::va::snowpack", "namespacehmap_1_1va.html#af7447e941883786f30726208ff067da0", null ]
 ];

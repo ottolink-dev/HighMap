@@ -254,18 +254,18 @@ var NAVTREEINDEX =
 "namespacehmap.html#ad3c6f230996ef2d2313278103b75fbd1",
 "namespacehmap_1_1gpu.html#a09d0e2893f6a37929500c8cc0b821f4e",
 "namespacehmap_1_1gpu.html#ae57a1e9bd94f218d4be17c9d8be012c3",
-"range_8hpp.html",
-"structhmap_1_1Biome.html#a41383e0fcd0cfb166176fa4fe3fb6799",
-"structhmap_1_1IVec2Hash.html#a05de5f485d21faecd327f50ba42d50a3",
-"structhmap_1_1RadixHeap.html#ae1bb7b356c1caba84edd4825835915e3",
-"structhmap_1_1StreamExportStats.html#a7544712349e8ad3ba44f85fd4bc20b12",
-"structhmap_1_1UvTile.html#aa028371e7dd28aa73bd92256c71bfcf6",
-"structhmap_1_1streaming__detail_1_1TileMesh.html#a8eea732a9f9f585490fd7f614c43aa78",
-"test__coord__frame_8cpp.html",
-"test__gradient_8cpp.html#a8d689795f8496a30a97d68edc99009a1",
-"test__point_8cpp.html#a14d69667ae35e6628b4b3b8be25944fa",
-"test__smooth__cpulse_8cpp.html#a9e355ba4af1cebd53ce3acaea257952e",
-"water__depth_8cpp.html"
+"range_8cpp.html",
+"structhmap_1_1Biome.html#a32b6f18f3440bf76442cc5280efc2954",
+"structhmap_1_1IVec2Hash.html",
+"structhmap_1_1RadixHeap.html#aa617f543d25c80a3e296549141ec3b3e",
+"structhmap_1_1StreamExportStats.html#a6672a22859f47b34a8a112fb0e8a3e83",
+"structhmap_1_1UvTile.html#a8a159e2a73698e0093e1b7d383584ba4",
+"structhmap_1_1streaming__detail_1_1TileMesh.html#a8c62625064fa814dc52793189cb7ea7e",
+"test__convolution__scaling_8cpp.html#aec412a187e599ae1f1e5536dccf4eb5e",
+"test__gradient_8cpp.html#a15394ac9c4dd69eda29482464f8d131f",
+"test__poi_8cpp.html#ae78944c143eb9f0395c769876c5f050a",
+"test__sls__deformation_8cpp.html#ad1a7d3c41bc02b10c2e4db7b421afaac",
+"volcano_8cpp.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

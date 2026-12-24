@@ -88,11 +88,12 @@ var NAVTREEINDEX18 =
 "namespacehmap_1_1streaming__detail.html#ae411d5078c731db4829b56f7ca5c3bc9":[20,0,0,6,8],
 "namespacehmap_1_1va.html":[20,0,0,1],
 "namespacehmap_1_1va.html#a050c3c7ecc102d86f566bf55b3a72c51":[20,0,0,1,2],
+"namespacehmap_1_1va.html#a0a0b943cf6883504eacc502fa962435c":[20,0,0,1,5],
 "namespacehmap_1_1va.html#a39ee127fce3d8250c7423d10a80ce890":[20,0,0,1,1],
 "namespacehmap_1_1va.html#a79c8b1b0f1447fcb8f94f6e2cec8788b":[20,0,0,1,3],
 "namespacehmap_1_1va.html#ac0d43b69e78ba45a62795d90f1f453fe":[20,0,0,1,0],
 "namespacehmap_1_1va.html#ae1f6f9589633a460dabd6bb44473d4fe":[20,0,0,1,4],
-"namespacehmap_1_1va.html#af7447e941883786f30726208ff067da0":[20,0,0,1,5],
+"namespacehmap_1_1va.html#af7447e941883786f30726208ff067da0":[20,0,0,1,6],
 "namespacemembers.html":[20,1,0],
 "namespacemembers.html":[20,1,0,0],
 "namespacemembers_a.html":[20,1,0,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX18 =
 "radix__heap_8hpp_source.html":[22,0,1,0,0,11,3],
 "ram__tile__storage_8cpp.html":[22,0,1,1,46,1,1],
 "random_8hpp.html":[22,0,1,0,0,53],
-"random_8hpp_source.html":[22,0,1,0,0,53],
-"range_8cpp.html":[22,0,1,1,32,0]
+"random_8hpp_source.html":[22,0,1,0,0,53]
 };
