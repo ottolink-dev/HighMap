@@ -21,12 +21,33 @@ int main(void)
       hmap::disk(shape, 0.05f, 32.f, nullptr, nullptr, nullptr, {0.5f, 0.45f});
 
   float amount = 1e-1f;
-  int   iterations = 5000;
+  int   iterations = 1000;
+  float dt = -1.f;
+  float dry_out_ratio = 0.f;
+  float viscosity = 1.f;
+  float power = 1.5f;
+  float evap_rate = 0.f;
+  bool  outflow_boundaries = false;
+  float yield_stress = 0.f;
+  float friction_slope = 0.f;
+  float solidification_rate = 0.f;
+  float inflow_ratio = 0.f;
 
-  hmap::Array water_depth = hmap::gpu::flow_simulation_viscous(z,
-                                                               amount,
-                                                               map,
-                                                               iterations);
+  hmap::Array water_depth = hmap::gpu::flow_simulation_viscous(
+      z,
+      amount,
+      map,
+      iterations,
+      dt,
+      dry_out_ratio,
+      viscosity,
+      power,
+      evap_rate,
+      outflow_boundaries,
+      yield_stress,
+      friction_slope,
+      solidification_rate,
+      inflow_ratio);
 
   z.dump("z.png");
   water_depth.dump("depth.png");

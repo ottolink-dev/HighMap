@@ -569,6 +569,10 @@ TEST(FlowSimulationViscous, TiledDistributedExecution)
                                                    2.5f,
                                                    0.f,
                                                    false,
+                                                   0.f,
+                                                   0.f,
+                                                   0.f,
+                                                   0.f,
                                                    10,
                                                    region,
                                                    comm);
@@ -585,4 +589,187 @@ TEST(FlowSimulationViscous, TiledDistributedExecution)
       EXPECT_LE(water_out.live_tile_count(), 2u);
     }
   }
+}
+
+TEST(FlowSimulationViscous, SteepCliffStabilityAndLargeDt)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape = {64, 64};
+  Array            z(shape, 0.f);
+
+  // steep cliff on left half
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x / 2; ++i)
+      z(i, j) = 5.f;
+
+  Array depth_map =
+      disk(shape, 0.15f, 8.f, nullptr, nullptr, nullptr, {0.35f, 0.5f});
+  const float water_height = 0.2f;
+  const float initial_vol = (water_height * depth_map).sum();
+
+  // deliberately large dt that would blow up an explicit PDE solver
+  Array res = gpu::flow_simulation_viscous(z,
+                                           water_height,
+                                           depth_map,
+                                           80,
+                                           /* dt */ 10.f,
+                                           /* dry_out_ratio */ 0.f,
+                                           /* viscosity */ 1.f,
+                                           /* power */ 2.5f);
+
+  EXPECT_GE(res.min(), 0.f);
+  EXPECT_TRUE(std::isfinite(res.sum()));
+  EXPECT_NEAR(res.sum(), initial_vol, initial_vol * 1e-3f);
+}
+
+TEST(FlowSimulationViscous, YieldStressArrestsFlow)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape = {64, 64};
+  Array            z(shape, 0.f);
+
+  Array depth_map =
+      disk(shape, 0.12f, 8.f, nullptr, nullptr, nullptr, {0.5f, 0.5f});
+  const float water_height = 0.1f;
+
+  Array d_free = gpu::flow_simulation_viscous(z,
+                                              water_height,
+                                              depth_map,
+                                              60,
+                                              0.1f,
+                                              0.f,
+                                              1.f,
+                                              2.5f,
+                                              0.f,
+                                              false,
+                                              /* yield_stress */ 0.f,
+                                              /* friction_slope */ 0.f);
+
+  Array d_yield = gpu::flow_simulation_viscous(z,
+                                               water_height,
+                                               depth_map,
+                                               60,
+                                               0.1f,
+                                               0.f,
+                                               1.f,
+                                               2.5f,
+                                               0.f,
+                                               false,
+                                               /* yield_stress */ 0.5f,
+                                               /* friction_slope */ 0.5f);
+
+  // yield stress + friction should keep peak depth higher (less spreading)
+  EXPECT_GT(d_yield.max(), d_free.max());
+  EXPECT_GE(d_yield.min(), 0.f);
+}
+
+TEST(FlowSimulationViscous, SolidificationConservesTotalMass)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape = {64, 64};
+  Array            z(shape, 0.f);
+
+  Array depth_map =
+      disk(shape, 0.15f, 8.f, nullptr, nullptr, nullptr, {0.5f, 0.5f});
+  const float water_height = 0.1f;
+  const float initial_vol = (water_height * depth_map).sum();
+
+  Array res = gpu::flow_simulation_viscous(z,
+                                           water_height,
+                                           depth_map,
+                                           60,
+                                           0.05f,
+                                           0.f,
+                                           1.f,
+                                           2.5f,
+                                           0.f,
+                                           false,
+                                           /* yield_stress */ 0.f,
+                                           /* friction_slope */ 0.f,
+                                           /* solidification_rate */ 0.5f,
+                                           /* inflow_ratio */ 0.f);
+
+  EXPECT_GE(res.min(), 0.f);
+  EXPECT_NEAR(res.sum(), initial_vol, initial_vol * 1e-3f);
+}
+
+TEST(FlowSimulationViscous, ProgressiveInflow)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape = {64, 64};
+  Array            z(shape, 0.f);
+
+  Array depth_map =
+      disk(shape, 0.1f, 8.f, nullptr, nullptr, nullptr, {0.5f, 0.5f});
+  const float water_height = 0.1f;
+  const float expected_vol = (water_height * depth_map).sum();
+
+  Array res = gpu::flow_simulation_viscous(z,
+                                           water_height,
+                                           depth_map,
+                                           40,
+                                           0.05f,
+                                           0.f,
+                                           1.f,
+                                           2.5f,
+                                           0.f,
+                                           false,
+                                           /* yield_stress */ 0.f,
+                                           /* friction_slope */ 0.f,
+                                           /* solidification_rate */ 0.f,
+                                           /* inflow_ratio */ 0.5f);
+
+  EXPECT_GE(res.min(), 0.f);
+  EXPECT_NEAR(res.sum(), expected_vol, expected_vol * 1e-2f);
+}
+
+TEST(FlowSimulationViscous, MultiscaleVirtualArray)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape = {128, 128};
+  const glm::ivec2 tile_shape = {64, 64};
+  const int        halo = 8;
+
+  Array z_arr = noise_fbm(NoiseType::PERLIN, shape, {2.f, 2.f}, 42);
+  remap(z_arr);
+
+  Array depth_map_arr =
+      disk(shape, 0.15f, 8.f, nullptr, nullptr, nullptr, {0.5f, 0.5f});
+  const float water_height = 0.1f;
+  const float initial_vol = (water_height * depth_map_arr).sum();
+
+  ComputeMode cm{.mode = ForEachMode::VA_SEQUENTIAL, .trim_storage = false};
+
+  VirtualArray z(shape, tile_shape, halo, StorageMode::VA_DISK_LRU_FULL);
+  VirtualArray dmap(shape, tile_shape, halo, StorageMode::VA_DISK_LRU_FULL);
+  z.from_array(z_arr, cm);
+  dmap.from_array(depth_map_arr, cm);
+
+  VirtualArray out = va::flow_simulation_viscous(cm,
+                                                 z,
+                                                 water_height,
+                                                 dmap,
+                                                 60,
+                                                 /* cutoff_resolution */ 64,
+                                                 0.05f,
+                                                 0.f,
+                                                 1.f,
+                                                 2.5f,
+                                                 0.f,
+                                                 false,
+                                                 0.05f,
+                                                 0.05f,
+                                                 0.f,
+                                                 0.f);
+
+  Array res = out.to_array(cm);
+
+  EXPECT_GE(res.min(), 0.f);
+  EXPECT_TRUE(std::isfinite(res.sum()));
+  EXPECT_NEAR(res.sum(), initial_vol, initial_vol * 0.05f);
 }

@@ -28,16 +28,20 @@ void kernel water_depth_filter(read_only image2d_t  depth,
   for (int r = -ir; r <= ir; r++)
     for (int s = -ir; s <= ir; s++)
     {
-      if (is_within_radius_and_inside(i, j, g.x, g.y, ir, nx, ny))
-      {
-        float current = TGET(depth, i + r, j + s);
+      const int ni = i + r;
+      const int nj = j + s;
 
-        // only taken into account "water" cells
-        if (current > 0.f)
+      if (is_within_radius_and_inside(ni, nj, g.x, g.y, ir, nx, ny))
+      {
+        const float current_depth = TGET(depth, ni, nj);
+
+        // only take into account "water" cells
+        if (current_depth > 0.f)
         {
-          float r = 1.f; // max(0.f, 1.f - hypot(r, s) / ir);
-          val += r * current;
-          sum += r;
+          const float current_zt = TGET(zt, ni, nj);
+          const float w = 1.f;
+          val += w * current_zt;
+          sum += w;
         }
       }
     }
