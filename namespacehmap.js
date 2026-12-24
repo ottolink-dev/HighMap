@@ -2,6 +2,7 @@ var namespacehmap =
 [
     [ "gpu", "namespacehmap_1_1gpu.html", "namespacehmap_1_1gpu" ],
     [ "va", "namespacehmap_1_1va.html", [
+      [ "aeolian_erosion", "namespacehmap_1_1va.html#a85fb5426bac7335491ec7df8f1d71d83", null ],
       [ "hydraulic_saleve", "namespacehmap_1_1va.html#ac0d43b69e78ba45a62795d90f1f453fe", null ],
       [ "hydraulic_mise", "namespacehmap_1_1va.html#a39ee127fce3d8250c7423d10a80ce890", null ],
       [ "flow_fixing_mst_paths", "namespacehmap_1_1va.html#a050c3c7ecc102d86f566bf55b3a72c51", null ],

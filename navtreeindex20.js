@@ -1,5 +1,6 @@
 var NAVTREEINDEX20 =
 {
+"structhmap_1_1Biome.html#a11a68b369e9633fa2406083002705f40":[21,0,0,126,2],
 "structhmap_1_1Biome.html#a32b6f18f3440bf76442cc5280efc2954":[20,0,0,128,0],
 "structhmap_1_1Biome.html#a32b6f18f3440bf76442cc5280efc2954":[21,0,0,126,0],
 "structhmap_1_1Biome.html#a41383e0fcd0cfb166176fa4fe3fb6799":[20,0,0,128,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX20 =
 "structhmap_1_1HeightmapTileMesh.html#af7c66248f9c34d58b2d6d43a7445e286":[21,0,0,85,0],
 "structhmap_1_1IVec2Eq.html":[20,0,0,10],
 "structhmap_1_1IVec2Eq.html":[21,0,0,8],
-"structhmap_1_1IVec2Eq.html#abb48599c0b275d1455a8bf47d8057a72":[20,0,0,10,0],
-"structhmap_1_1IVec2Eq.html#abb48599c0b275d1455a8bf47d8057a72":[21,0,0,8,0]
+"structhmap_1_1IVec2Eq.html#abb48599c0b275d1455a8bf47d8057a72":[20,0,0,10,0]
 };

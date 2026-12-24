@@ -254,18 +254,18 @@ var NAVTREEINDEX =
 "namespacehmap.html#ad3c6f230996ef2d2313278103b75fbd1",
 "namespacehmap_1_1gpu.html#a09d0e2893f6a37929500c8cc0b821f4e",
 "namespacehmap_1_1gpu.html#ae57a1e9bd94f218d4be17c9d8be012c3",
-"random_8hpp_source.html",
-"structhmap_1_1Biome.html#a32b6f18f3440bf76442cc5280efc2954",
-"structhmap_1_1IVec2Hash.html",
-"structhmap_1_1RadixHeap.html#aa617f543d25c80a3e296549141ec3b3e",
-"structhmap_1_1StreamExportStats.html#a6672a22859f47b34a8a112fb0e8a3e83",
-"structhmap_1_1UvTile.html#a8a159e2a73698e0093e1b7d383584ba4",
-"structhmap_1_1streaming__detail_1_1TileMesh.html#a8c62625064fa814dc52793189cb7ea7e",
-"test__convolution__scaling_8cpp.html#ab84810db0c8330909682edbc545f6df1",
-"test__gpu__cpu_8cpp.html#afcc19e2cd5708d3686cc1643568c4bd0",
-"test__poi_8cpp.html#acc090897692f5bc99105676d365f42e1",
-"test__sls__deformation_8cpp.html#a862a4a768a7c52aaf3962e6781d3d0e0",
-"virtual__texture__storage_8hpp.html"
+"random_8hpp.html",
+"structhmap_1_1Biome.html#a11a68b369e9633fa2406083002705f40",
+"structhmap_1_1IVec2Eq.html#abb48599c0b275d1455a8bf47d8057a72",
+"structhmap_1_1RadixHeap.html#a99165fe9a575fcb74774639f7805eceb",
+"structhmap_1_1StreamExportStats.html#a60dd2391d18e4245993529054e2c0859",
+"structhmap_1_1UvTile.html#a86ff2c1d3f3e89da0a7a98bcfa638ca4",
+"structhmap_1_1streaming__detail_1_1TileMesh.html#a5cfd9e4bee86ee8d56e50174cd105a37",
+"test__convolution__scaling_8cpp.html#a31d49750908670f25632492e17379d65",
+"test__gpu__cpu_8cpp.html#ab68ec3acee0ee4fccee1960479be5e77",
+"test__poi_8cpp.html#a12fee0981ecaaf54419bdb609ab02b77",
+"test__sls__deformation_8cpp.html#a41bf900595e0740dd912751b89fbbdd5",
+"virtual__texture_8inl.html#ab286c615c11ef126749a0a5b52d5aaa9"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

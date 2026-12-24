@@ -1,5 +1,8 @@
 var NAVTREEINDEX30 =
 {
+"virtual__texture_8inl.html#ab286c615c11ef126749a0a5b52d5aaa9":[22,0,1,0,0,21,6,3],
+"virtual__texture_8inl.html#ac8177181b343f820027e9c46cc22f146":[22,0,1,0,0,21,6,1],
+"virtual__texture__storage_8cpp.html":[22,0,1,1,46,2,2],
 "virtual__texture__storage_8hpp.html":[22,0,1,0,0,21,7],
 "virtual__texture__storage_8hpp_source.html":[22,0,1,0,0,21,7],
 "volcano_8cpp.html":[22,0,1,1,30,2,16],
