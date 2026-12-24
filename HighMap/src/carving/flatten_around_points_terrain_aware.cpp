@@ -57,7 +57,8 @@ inline bool get_upwind_axis(const std::vector<float>     &cost,
                             float                        &out_coeff_t,
                             float                        &out_t_min)
 {
-  auto pick_side = [&](int s, float &best_t, float &best_a) -> bool
+  auto pick_side =
+      [&](int s, float &best_t, float &best_a, float &best_t1) -> bool
   {
     const int i1 = li + s * step_i;
     const int j1 = lj + s * step_j;
@@ -69,6 +70,7 @@ inline bool get_upwind_axis(const std::vector<float>     &cost,
     if (state[idx1] != STATE_FROZEN) return false;
 
     const float t1 = cost[idx1];
+    best_t1 = t1;
 
     // check 2nd-order backward difference when monotone
     const int i2 = li + 2 * s * step_i;
@@ -99,27 +101,29 @@ inline bool get_upwind_axis(const std::vector<float>     &cost,
 
   float      t_pos = 0.f;
   float      a_pos = 0.f;
-  const bool has_pos = pick_side(1, t_pos, a_pos);
+  float      t1_pos = 0.f;
+  const bool has_pos = pick_side(1, t_pos, a_pos, t1_pos);
 
   float      t_neg = 0.f;
   float      a_neg = 0.f;
-  const bool has_neg = pick_side(-1, t_neg, a_neg);
+  float      t1_neg = 0.f;
+  const bool has_neg = pick_side(-1, t_neg, a_neg, t1_neg);
 
   if (!has_pos && !has_neg) return false;
 
   if (has_pos && has_neg)
   {
-    if (t_pos <= t_neg)
+    if (t1_pos <= t1_neg)
     {
       out_coeff_a = a_pos;
       out_coeff_t = t_pos;
-      out_t_min = t_pos;
+      out_t_min = t1_pos;
     }
     else
     {
       out_coeff_a = a_neg;
       out_coeff_t = t_neg;
-      out_t_min = t_neg;
+      out_t_min = t1_neg;
     }
     return true;
   }
@@ -128,13 +132,13 @@ inline bool get_upwind_axis(const std::vector<float>     &cost,
   {
     out_coeff_a = a_pos;
     out_coeff_t = t_pos;
-    out_t_min = t_pos;
+    out_t_min = t1_pos;
   }
   else
   {
     out_coeff_a = a_neg;
     out_coeff_t = t_neg;
-    out_t_min = t_neg;
+    out_t_min = t1_neg;
   }
 
   return true;
@@ -165,7 +169,7 @@ inline float solve_stencil(bool  has_u,
     {
       const float t = (-b + std::sqrt(disc)) / (2.f * a);
 
-      if (t > std::max(t_umin, t_vmin)) return t;
+      if (t > std::max(tu, tv)) return t;
     }
 
     return std::min(solve_eikonal_1d(t_umin, hu, slowness),
@@ -313,7 +317,7 @@ void flatten_around_points_terrain_aware(Array                    &z,
 
   // lightly smoothed terrain for isotropic slope estimation
   Array     z_cost = z;
-  const int ir_cost = std::clamp(int(std::round(0.02f * max_r_px)), 0, 3);
+  const int ir_cost = std::max(0, int(std::round(0.05f * max_r_px)));
   if (ir_cost > 0) smooth_cpulse(z_cost, ir_cost);
 
   // rotationally isotropic physical slope magnitude via Scharr kernel
@@ -381,27 +385,50 @@ void flatten_around_points_terrain_aware(Array                    &z,
     const float z_limit = has_height_limit ? zp[k] + max_height_above : inf;
     const float dh = has_height_limit ? std::max(0.15f * r, 1e-4f) : 0.f;
 
-    // local patch bounds covering the seed's Euclidean radius + padding
+    // extended geometric bound so blocked directions can redistribute area
+    constexpr float max_extent_factor = 2.5f;
+    const float     r_max = max_extent_factor * r;
+
+    // local patch bounds covering the seed's extended Euclidean radius + padding
     const int r_px = std::max(1, int(std::ceil(r / h_min)));
     const int ir_smooth = std::clamp(int(std::round(0.03f * float(r_px))),
                                      0,
                                      4);
     const int pad = ir_smooth + 2;
 
-    const int i_min = std::max(0, int(std::floor(fx_clamped - r / hx)) - pad);
+    const int i_min = std::max(0,
+                               int(std::floor(fx_clamped - r_max / hx)) - pad);
     const int i_max = std::min(nx - 1,
-                               int(std::ceil(fx_clamped + r / hx)) + pad);
-    const int j_min = std::max(0, int(std::floor(fy_clamped - r / hy)) - pad);
+                               int(std::ceil(fx_clamped + r_max / hx)) + pad);
+    const int j_min = std::max(0,
+                               int(std::floor(fy_clamped - r_max / hy)) - pad);
     const int j_max = std::min(ny - 1,
-                               int(std::ceil(fy_clamped + r / hy)) + pad);
+                               int(std::ceil(fy_clamped + r_max / hy)) + pad);
 
     const int pw = i_max - i_min + 1;
     const int ph = j_max - j_min + 1;
     const int psize = pw * ph;
 
+    // in-bounds target cell count corresponding to the isotropic disk of radius r
+    float target_area = 0.f;
+    for (int lj = 0; lj < ph; ++lj)
+    {
+      const int   gj = j_min + lj;
+      const float ey = uv_rect.v_min + float(gj) * dy - yp[k];
+
+      for (int li = 0; li < pw; ++li)
+      {
+        const int   gi = i_min + li;
+        const float ex = uv_rect.u_min + float(gi) * dx - xp[k];
+
+        if (ex * ex + ey * ey <= r * r) target_area += 1.f;
+      }
+    }
+
     std::vector<float>     cost(psize, inf);
     std::vector<CellState> state(psize, STATE_FAR);
     std::vector<float>     slowness(psize, 1.f);
+    std::vector<float>     height_gate(psize, 1.f);
 
     // precompute isotropic scalar slowness over the local patch
     for (int lj = 0; lj < ph; ++lj)
@@ -422,6 +449,7 @@ void flatten_around_points_terrain_aware(Array                    &z,
           // smooth barrier ramp as terrain approaches z_limit
           const float ramp = smoothstep_01(z_limit - dh, z_limit, zc);
           f += 20.f * ramp;
+          height_gate[lj * pw + li] = 1.f - ramp;
         }
 
         slowness[lj * pw + li] = f;
@@ -472,12 +500,14 @@ void flatten_around_points_terrain_aware(Array                    &z,
         const float ey = uv_rect.v_min + float(gj) * dy - yp[k];
         const float dist = std::hypot(ex, ey);
 
+        if (dist > r_max) continue;
+
         const int   li = gi - i_min;
         const int   lj = gj - j_min;
         const int   lidx = lj * pw + li;
         const float t_init = dist * 0.5f * (f_seed + slowness[lidx]);
 
-        if (t_init <= r && t_init < cost[lidx])
+        if (t_init < cost[lidx])
         {
           cost[lidx] = t_init;
           state[lidx] = STATE_TRIAL;
@@ -485,9 +515,12 @@ void flatten_around_points_terrain_aware(Array                    &z,
         }
       }
 
-    // --- Multi-Stencil Fast Marching (MSFM)
+    // --- Multi-Stencil Fast Marching (MSFM), area-calibrated
 
     const int n_nbrs = use_diagonal ? 8 : 4;
+    float     effective_area = 0.f;
+    float     c_last = 0.f;
+    float     c_max = 0.f;
 
     while (!queue.empty())
     {
@@ -497,6 +530,18 @@ void flatten_around_points_terrain_aware(Array                    &z,
       if (state[lidx] == STATE_FROZEN || c > cost[lidx]) continue;
 
       state[lidx] = STATE_FROZEN;
+      c_last = c;
+
+      const float gate = height_gate[lidx];
+      if (has_height_limit && gate <= 0.f) continue;
+
+      effective_area += gate;
+
+      if (effective_area >= target_area)
+      {
+        c_max = c;
+        break;
+      }
 
       const int li = lidx % pw;
       const int lj = lidx / pw;
@@ -511,13 +556,14 @@ void flatten_around_points_terrain_aware(Array                    &z,
         const int nlidx = nlj * pw + nli;
 
         if (state[nlidx] == STATE_FROZEN) continue;
+        if (has_height_limit && height_gate[nlidx] <= 0.f) continue;
 
         const int   ngi = i_min + nli;
         const int   ngj = j_min + nlj;
         const float ex = uv_rect.u_min + float(ngi) * dx - xp[k];
         const float ey = uv_rect.v_min + float(ngj) * dy - yp[k];
 
-        if (ex * ex + ey * ey > r * r) continue;
+        if (ex * ex + ey * ey > r_max * r_max) continue;
 
         const float nc = compute_msfm_update(cost,
                                              state,
@@ -530,7 +576,7 @@ void flatten_around_points_terrain_aware(Array                    &z,
                                              slowness[nlidx],
                                              use_diagonal);
 
-        if (nc <= r && nc < cost[nlidx])
+        if (nc < cost[nlidx])
         {
           cost[nlidx] = nc;
           state[nlidx] = STATE_TRIAL;
@@ -538,6 +584,8 @@ void flatten_around_points_terrain_aware(Array                    &z,
         }
       }
     }
+
+    if (c_max <= 0.f) c_max = std::max(c_last, 1e-6f);
 
     // --- Evaluate local falloff field with smooth height gate
 
@@ -550,25 +598,22 @@ void flatten_around_points_terrain_aware(Array                    &z,
       for (int li = 0; li < pw; ++li)
       {
         const int   gi = i_min + li;
-        const float c = cost[lj * pw + li];
+        const int   lidx = lj * pw + li;
+        const float c = cost[lidx];
 
-        if (c >= inf) continue;
+        if (c >= inf || c > c_max) continue;
 
         const float ex = uv_rect.u_min + float(gi) * dx - xp[k];
         const float ey = uv_rect.v_min + float(gj) * dy - yp[k];
         const float d_euclid = std::hypot(ex, ey);
 
-        // max(c, d_euclid) guarantees continuous cutoff at Euclidean radius r
-        const float u = std::clamp(std::max(c, d_euclid) / r, 0.f, 1.f);
+        // max(c / c_max, d_euclid / r_max) keeps cutoff continuous
+        const float u = std::clamp(std::max(c / c_max, d_euclid / r_max),
+                                   0.f,
+                                   1.f);
         float       falloff = 1.f - profile_fct(u);
 
-        if (has_height_limit)
-        {
-          const float gate = 1.f - smoothstep_01(z_limit - dh,
-                                                 z_limit,
-                                                 z_cost(gi, gj));
-          falloff *= gate;
-        }
+        if (has_height_limit) falloff *= height_gate[lidx];
 
         falloff_raw(li, lj) = falloff;
       }

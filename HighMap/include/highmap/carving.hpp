@@ -173,17 +173,20 @@ void flatten_around_points(
 /**
  * @brief Terrain-aware flattening around a set of seed points.
  *
- * From each seed, a Dijkstra propagation computes an accumulated cost distance
- * over the heightmap. The step cost is the step length multiplied by
+ * From each seed, a Multi-Stencil Fast Marching (MSFM) propagation computes an
+ * accumulated cost distance over the heightmap using the slowness field
  * `1 + slope_weight * slope + uphill_weight * climb / radius`, so the flattened
- * region follows valleys and spreads easily over flat areas but is reduced on
- * steep or higher terrain. Cells are reached only while the cost is below the
- * radius and the Euclidean distance is below the radius (the radius is thus a
- * maximum geometric extent) and the elevation is not above the height limit.
+ * region follows valleys and spreads easily over flat areas while resisting
+ * steep or higher terrain. Propagation is area-calibrated to cover a surface
+ * comparable to the isotropic disk of radius `radius`, with an extended
+ * geometric bound of `2.5 * radius` so blocked directions can redistribute area
+ * along flat terrain or valleys. Cells above `seed elevation +
+ * max_height_above` are smoothly gated out and never propagated through.
  *
- * The cost distance replaces the Euclidean distance in the radial profile. The
- * target surface is the seed elevation plus a fraction (`terrain_follow`) of
- * the smoothed terrain relief relative to the seed, so it is not an exact
+ * The normalized cost distance (`cost / c_max`, clamped against
+ * `d_euclid / r_max`) replaces the Euclidean distance in the radial profile.
+ * The target surface is the seed elevation plus a fraction (`terrain_follow`)
+ * of the smoothed terrain relief relative to the seed, so it is not an exact
  * plateau. Contributions of several seeds are combined as in
  * flatten_around_points.
  *
@@ -191,8 +194,8 @@ void flatten_around_points(
  * @param[in]     xp               Seed x coordinates (in the bounding box).
  * @param[in]     yp               Seed y coordinates.
  * @param[in]     zp               Seed reference elevations.
- * @param[in]     radius           Maximum geometric extent of each seed (bbox
- *                                 units).
+ * @param[in]     radius           Equivalent isotropic radius of each seed
+ *                                 (bbox units).
  * @param[in]     slope_weight     Penalty on the local slope (0: ignored).
  * @param[in]     uphill_weight    Penalty on climbing above the seed elevation
  *                                 (0: ignored).
@@ -206,7 +209,7 @@ void flatten_around_points(
  * @param[in]     radial_profile   Radial profile used for the falloff.
  * @param[in]     profile_param    Shape parameter of the radial profile.
  * @param[out]    p_mask           Optional output blending weights.
- * @param[in]     bbox             Bounding box of the heightmap.
+ * @param[in]     uv_rect          UV bounding rectangle of the heightmap.
  */
 void flatten_around_points_terrain_aware(
     Array                    &z,

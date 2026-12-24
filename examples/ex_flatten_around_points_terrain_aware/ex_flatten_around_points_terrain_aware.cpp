@@ -40,7 +40,7 @@ int main(void)
                                             xp,
                                             yp,
                                             zp,
-                                            2.f * radius, // force a bit...
+                                            radius,
                                             slope_weight,
                                             uphill_weight,
                                             max_height_above,
@@ -57,7 +57,7 @@ int main(void)
                                             xp,
                                             yp,
                                             zp,
-                                            2.f * radius,
+                                            radius,
                                             slope_weight,
                                             uphill_weight,
                                             max_height_above,

@@ -184,3 +184,89 @@ TEST(FlattenAroundPointsTerrainAware, MultiSeedOverlapSmooth)
 
   EXPECT_LT(max_d2, 0.1f);
 }
+
+TEST(FlattenAroundPointsTerrainAware, AreaComparableToIsotropicOnSlopedTerrain)
+{
+  const int   n = 129;
+  hmap::Array z = hmap::noise_fbm(hmap::NoiseType::PERLIN,
+                                  {n, n},
+                                  {4.f, 4.f},
+                                  1);
+
+  const float radius = 0.2f;
+  const float sx = 0.5f;
+  const float sy = 0.5f;
+  const float zp = z(64, 64);
+
+  hmap::Array z_iso = z;
+  hmap::Array mask_iso;
+  hmap::flatten_around_points(z_iso,
+                              {sx},
+                              {sy},
+                              {zp},
+                              radius,
+                              1.f,
+                              hmap::RadialProfile::RP_SMOOTHSTEP,
+                              1.f,
+                              &mask_iso);
+
+  hmap::Array z_ta = z;
+  hmap::Array mask_ta;
+  hmap::flatten_around_points_terrain_aware(z_ta,
+                                            {sx},
+                                            {sy},
+                                            {zp},
+                                            radius,
+                                            1.f,
+                                            2.f,
+                                            -1.f,
+                                            0.f,
+                                            1.f,
+                                            hmap::RadialProfile::RP_SMOOTHSTEP,
+                                            1.f,
+                                            &mask_ta);
+
+  int iso_support = 0;
+  int ta_support = 0;
+  for (int j = 0; j < n; ++j)
+    for (int i = 0; i < n; ++i)
+    {
+      if (mask_iso(i, j) > 0.01f) ++iso_support;
+      if (mask_ta(i, j) > 0.01f) ++ta_support;
+    }
+
+  EXPECT_GT(ta_support, int(0.75f * float(iso_support)));
+}
+
+TEST(FlattenAroundPointsTerrainAware, ExtendsBeyondRadiusAlongValley)
+{
+  // narrow valley along y at x = 0.5, steep walls on both sides
+  const int   n = 129;
+  hmap::Array z({n, n}, 0.f);
+
+  for (int j = 0; j < n; ++j)
+    for (int i = 0; i < n; ++i)
+      z(i, j) = 4.f * std::abs(float(i) / float(n - 1) - 0.5f);
+
+  const float radius = 0.15f;
+  hmap::Array mask;
+  hmap::flatten_around_points_terrain_aware(z,
+                                            {0.5f},
+                                            {0.5f},
+                                            {0.f},
+                                            radius,
+                                            5.f,
+                                            20.f,
+                                            -1.f,
+                                            0.f,
+                                            1.f,
+                                            hmap::RadialProfile::RP_SMOOTHSTEP,
+                                            1.f,
+                                            &mask);
+
+  // at d = 0.20 > radius (0.15), valley floor is still flattened while walls
+  // are untouched
+  const int d_px = int(std::round(0.20f * float(n - 1)));
+  EXPECT_GT(mask(64, 64 + d_px), 0.1f);
+  EXPECT_NEAR(mask(64 + d_px, 64), 0.f, 1e-4f);
+}
