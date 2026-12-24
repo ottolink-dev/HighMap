@@ -773,3 +773,53 @@ TEST(FlowSimulationViscous, MultiscaleVirtualArray)
   EXPECT_TRUE(std::isfinite(res.sum()));
   EXPECT_NEAR(res.sum(), initial_vol, initial_vol * 0.05f);
 }
+
+TEST(FlowSimulation, MultiscaleVirtualArray)
+{
+  gpu::init_opencl();
+
+  const glm::ivec2 shape = {128, 128};
+  const glm::ivec2 tile_shape = {64, 64};
+  const int        halo = 8;
+
+  Array z_arr = noise_fbm(NoiseType::PERLIN, shape, {2.f, 2.f}, 42);
+  remap(z_arr);
+
+  Array depth_map_arr(shape, 1.f);
+
+  ComputeMode cm{.mode = ForEachMode::VA_SEQUENTIAL, .trim_storage = false};
+
+  VirtualArray z(shape, tile_shape, halo, StorageMode::VA_DISK_LRU_FULL);
+  VirtualArray dmap(shape, tile_shape, halo, StorageMode::VA_DISK_LRU_FULL);
+  VirtualArray vel_u;
+  VirtualArray vel_v;
+  z.from_array(z_arr, cm);
+  dmap.from_array(depth_map_arr, cm);
+
+  VirtualArray out = va::flow_simulation(cm,
+                                         z,
+                                         0.05f,
+                                         dmap,
+                                         60,
+                                         /* cutoff_resolution */ 64,
+                                         0.5f,
+                                         true,
+                                         0.01f,
+                                         0.f,
+                                         nullptr,
+                                         0.f,
+                                         0.f,
+                                         false,
+                                         &vel_u,
+                                         &vel_v);
+
+  Array res = out.to_array(cm);
+  Array u = vel_u.to_array(cm);
+  Array v = vel_v.to_array(cm);
+
+  EXPECT_GT(res.sum(), 0.f);
+  EXPECT_GE(res.min(), 0.f);
+  EXPECT_TRUE(std::isfinite(res.sum()));
+  EXPECT_EQ(u.shape, shape);
+  EXPECT_EQ(v.shape, shape);
+}

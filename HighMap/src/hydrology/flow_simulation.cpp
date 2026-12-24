@@ -619,6 +619,185 @@ Array upsample_depth_surface_conforming(const Array &z_coarse,
 
 } // namespace
 
+VirtualArray flow_simulation(const ComputeMode  &cm,
+                             const VirtualArray &z,
+                             float               water_depth,
+                             const VirtualArray &depth_map,
+                             int                 iterations,
+                             int                 cutoff_resolution,
+                             float               dt,
+                             bool                flux_diffusion,
+                             float               flux_diffusion_strength,
+                             float               dry_out_ratio,
+                             const VirtualArray *p_rain_map,
+                             float               rain_rate,
+                             float               evap_rate,
+                             bool                outflow_boundaries,
+                             VirtualArray       *p_vel_u,
+                             VirtualArray       *p_vel_v)
+{
+  const glm::ivec2 shape = z.shape;
+  const int        max_dim = std::max(shape.x, shape.y);
+
+  // if the domain already fits inside cutoff_resolution, solve globally
+  if (max_dim <= cutoff_resolution)
+  {
+    Array z_full = z.to_array(cm);
+    Array dmap_full = depth_map.to_array(cm);
+    Array rain_full;
+    if (p_rain_map) rain_full = p_rain_map->to_array(cm);
+
+    Array u, v;
+    Array res = gpu::flow_simulation(z_full,
+                                     water_depth,
+                                     dmap_full,
+                                     iterations,
+                                     dt,
+                                     flux_diffusion,
+                                     flux_diffusion_strength,
+                                     dry_out_ratio,
+                                     p_rain_map ? &rain_full : nullptr,
+                                     rain_rate,
+                                     evap_rate,
+                                     outflow_boundaries,
+                                     p_vel_u ? &u : nullptr,
+                                     p_vel_v ? &v : nullptr);
+
+    VirtualArray out(shape, z.tile_shape, z.halo);
+    out.from_array(res, cm);
+
+    if (p_vel_u)
+    {
+      *p_vel_u = VirtualArray(shape, z.tile_shape, z.halo);
+      p_vel_u->from_array(u, cm);
+    }
+    if (p_vel_v)
+    {
+      *p_vel_v = VirtualArray(shape, z.tile_shape, z.halo);
+      p_vel_v->from_array(v, cm);
+    }
+
+    return out;
+  }
+
+  // global coarse-to-fine pyramid solve via ArrayPyramid
+  Array z_fine_full = z.to_array(cm);
+  Array dmap_fine_full = depth_map.to_array(cm);
+
+  ArrayPyramid z_pyr = ArrayPyramid::build(std::move(z_fine_full),
+                                           cutoff_resolution,
+                                           PyramidMode::MEAN);
+  ArrayPyramid dmap_pyr = ArrayPyramid::build_matching(
+      std::move(dmap_fine_full),
+      z_pyr.shapes(),
+      PyramidMode::MEAN);
+
+  ArrayPyramid rain_pyr;
+  if (p_rain_map)
+  {
+    Array rain_fine_full = p_rain_map->to_array(cm);
+    rain_pyr = ArrayPyramid::build_matching(std::move(rain_fine_full),
+                                            z_pyr.shapes(),
+                                            PyramidMode::MEAN);
+  }
+
+  const int n_levels = z_pyr.size();
+  const int fine_iters = std::min(24, std::max(8, iterations / (2 * n_levels)));
+  const int total_refine_iters = fine_iters * (n_levels - 1);
+  const int coarse_iters = std::max(1, iterations - total_refine_iters);
+
+  // coarsest level: bulk of iterations (including rainfall)
+  const int coarsest = n_levels - 1;
+  Array     d_level = gpu::flow_simulation(
+      z_pyr[coarsest],
+      water_depth,
+      dmap_pyr[coarsest],
+      coarse_iters,
+      dt,
+      flux_diffusion,
+      flux_diffusion_strength,
+      0.f,
+      p_rain_map ? &rain_pyr[coarsest] : nullptr,
+      rain_rate,
+      evap_rate,
+      outflow_boundaries);
+
+  // intermediate levels: step-by-step 2x surface-conforming upsampling +
+  // short refinement pass
+  for (int l = coarsest - 1; l >= 1; --l)
+  {
+    Array d_up = upsample_depth_surface_conforming(z_pyr[l + 1],
+                                                   d_level,
+                                                   z_pyr[l]);
+
+    d_level = gpu::flow_simulation(z_pyr[l],
+                                   1.f,
+                                   d_up,
+                                   fine_iters,
+                                   dt,
+                                   flux_diffusion,
+                                   flux_diffusion_strength,
+                                   0.f,
+                                   nullptr,
+                                   0.f,
+                                   evap_rate,
+                                   outflow_boundaries);
+  }
+
+  Array d_fine_init = upsample_depth_surface_conforming(z_pyr[1],
+                                                        d_level,
+                                                        z_pyr.finest());
+
+  VirtualArray d_init_va(shape, z.tile_shape, z.halo);
+  d_init_va.from_array(d_fine_init, cm);
+
+  VirtualArray out(shape, z.tile_shape, z.halo);
+  if (p_vel_u) *p_vel_u = VirtualArray(shape, z.tile_shape, z.halo);
+  if (p_vel_v) *p_vel_v = VirtualArray(shape, z.tile_shape, z.halo);
+
+  std::vector<const VirtualArray *> in_vas = {&z, &d_init_va};
+  std::vector<VirtualArray *>       out_vas = {&out};
+  if (p_vel_u) out_vas.push_back(p_vel_u);
+  if (p_vel_v) out_vas.push_back(p_vel_v);
+
+  // tile-by-tile fine refinement
+  for_each_tile(
+      in_vas,
+      out_vas,
+      [&](std::vector<const Array *> p_arrays_in,
+          std::vector<Array *>       p_arrays_out,
+          const UvTile              &region,
+          ICommunicator             &comm)
+      {
+        const Array *pa_z = p_arrays_in[0];
+        const Array *pa_d_init = p_arrays_in[1];
+        Array       *pa_out = p_arrays_out[0];
+        Array       *pa_u = p_vel_u ? p_arrays_out[1] : nullptr;
+        Array       *pa_v = p_vel_v ? p_arrays_out[p_vel_u ? 2 : 1] : nullptr;
+
+        *pa_out = gpu::flow_simulation(*pa_z,
+                                       1.f,
+                                       *pa_d_init,
+                                       fine_iters,
+                                       dt,
+                                       flux_diffusion,
+                                       flux_diffusion_strength,
+                                       dry_out_ratio,
+                                       nullptr,
+                                       0.f,
+                                       evap_rate,
+                                       outflow_boundaries,
+                                       pa_u,
+                                       pa_v,
+                                       0,
+                                       region,
+                                       comm);
+      },
+      cm);
+
+  return out;
+}
+
 VirtualArray flow_simulation_viscous(const ComputeMode  &cm,
                                      const VirtualArray &z,
                                      float               water_depth,

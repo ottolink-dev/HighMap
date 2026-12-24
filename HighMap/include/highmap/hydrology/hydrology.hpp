@@ -1761,6 +1761,31 @@ Path flow_stream(const ComputeMode       &cm,
                  bool                     truncate_at_intersection = false);
 
 /**
+ * @brief Computes non-viscous shallow-water flow on a tiled terrain using a
+ * coarse-to-fine multiscale pyramid.
+ *
+ * Up to `cutoff_resolution` the flow is solved globally over the whole domain.
+ * Above it, intermediate levels step up 2x at a time using mass-conserving
+ * surface-conforming upsampling, and the finest level is refined tile by tile.
+ */
+VirtualArray flow_simulation(const ComputeMode  &cm,
+                             const VirtualArray &z,
+                             float               water_depth,
+                             const VirtualArray &depth_map,
+                             int                 iterations,
+                             int                 cutoff_resolution = 512,
+                             float               dt = 0.5f,
+                             bool                flux_diffusion = true,
+                             float               flux_diffusion_strength = 0.01f,
+                             float               dry_out_ratio = 0.f,
+                             const VirtualArray *p_rain_map = nullptr,
+                             float               rain_rate = 0.f,
+                             float               evap_rate = 0.f,
+                             bool                outflow_boundaries = false,
+                             VirtualArray       *p_vel_u = nullptr,
+                             VirtualArray       *p_vel_v = nullptr);
+
+/**
  * @brief Computes viscous/viscoplastic flow on a tiled terrain using a
  * coarse-to-fine multiscale pyramid.
  *
