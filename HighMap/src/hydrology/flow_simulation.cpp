@@ -665,39 +665,68 @@ VirtualArray flow_simulation_viscous(const ComputeMode  &cm,
     return out;
   }
 
-  // global coarse solve via ArrayPyramid
-  const int coarse_dim = std::max(16, std::min(cutoff_resolution, max_dim));
-  const glm::ivec2 coarse_shape = {
-      std::max(16, int(std::round(float(shape.x) * coarse_dim / max_dim))),
-      std::max(16, int(std::round(float(shape.y) * coarse_dim / max_dim)))};
-
-  Array z_coarse = z.to_array(cm).resample_to_shape_mean(coarse_shape);
-  Array dmap_coarse = depth_map.to_array(cm).resample_to_shape_mean(
-      coarse_shape);
-
-  const int   coarse_iters = std::max(1, int(0.8f * float(iterations)));
-  const int   fine_iters = std::max(1, std::min(24, iterations - coarse_iters));
-  const float base_dt = dt > 0.f ? dt : 0.05f;
-
-  Array d_coarse = gpu::flow_simulation_viscous(z_coarse,
-                                                water_depth,
-                                                dmap_coarse,
-                                                coarse_iters,
-                                                base_dt,
-                                                0.f,
-                                                viscosity,
-                                                power,
-                                                evap_rate,
-                                                outflow_boundaries,
-                                                yield_stress,
-                                                friction_slope,
-                                                solidification_rate,
-                                                inflow_ratio);
-
+  // global coarse-to-fine pyramid solve via ArrayPyramid
   Array z_fine_full = z.to_array(cm);
-  Array d_fine_init = upsample_depth_surface_conforming(z_coarse,
-                                                        d_coarse,
-                                                        z_fine_full);
+  Array dmap_fine_full = depth_map.to_array(cm);
+
+  ArrayPyramid z_pyr = ArrayPyramid::build(std::move(z_fine_full),
+                                           cutoff_resolution,
+                                           PyramidMode::MEAN);
+  ArrayPyramid dmap_pyr = ArrayPyramid::build_matching(
+      std::move(dmap_fine_full),
+      z_pyr.shapes(),
+      PyramidMode::MEAN);
+
+  const int   n_levels = z_pyr.size();
+  const float base_dt = dt > 0.f ? dt : 0.05f;
+  const int fine_iters = std::min(24, std::max(8, iterations / (2 * n_levels)));
+  const int total_refine_iters = fine_iters * (n_levels - 1);
+  const int coarse_iters = std::max(1, iterations - total_refine_iters);
+
+  // coarsest level: bulk of iterations for macro-scale runout
+  const int coarsest = n_levels - 1;
+  Array     d_level = gpu::flow_simulation_viscous(z_pyr[coarsest],
+                                               water_depth,
+                                               dmap_pyr[coarsest],
+                                               coarse_iters,
+                                               base_dt,
+                                               0.f,
+                                               viscosity,
+                                               power,
+                                               evap_rate,
+                                               outflow_boundaries,
+                                               yield_stress,
+                                               friction_slope,
+                                               solidification_rate,
+                                               inflow_ratio);
+
+  // intermediate levels: step-by-step 2x surface-conforming upsampling +
+  // short refinement pass
+  for (int l = coarsest - 1; l >= 1; --l)
+  {
+    Array d_up = upsample_depth_surface_conforming(z_pyr[l + 1],
+                                                   d_level,
+                                                   z_pyr[l]);
+
+    d_level = gpu::flow_simulation_viscous(z_pyr[l],
+                                           1.f,
+                                           d_up,
+                                           fine_iters,
+                                           base_dt,
+                                           0.f,
+                                           viscosity,
+                                           power,
+                                           evap_rate,
+                                           outflow_boundaries,
+                                           yield_stress,
+                                           friction_slope,
+                                           solidification_rate,
+                                           0.f);
+  }
+
+  Array d_fine_init = upsample_depth_surface_conforming(z_pyr[1],
+                                                        d_level,
+                                                        z_pyr.finest());
 
   VirtualArray d_init_va(shape, z.tile_shape, z.halo);
   d_init_va.from_array(d_fine_init, cm);
