@@ -708,19 +708,19 @@ VirtualArray flow_simulation(const ComputeMode  &cm,
 
   // coarsest level: bulk of iterations (including rainfall)
   const int coarsest = n_levels - 1;
-  Array     d_level = gpu::flow_simulation(
-      z_pyr[coarsest],
-      water_depth,
-      dmap_pyr[coarsest],
-      coarse_iters,
-      dt,
-      flux_diffusion,
-      flux_diffusion_strength,
-      0.f,
-      p_rain_map ? &rain_pyr[coarsest] : nullptr,
-      rain_rate,
-      evap_rate,
-      outflow_boundaries);
+  Array     d_level = gpu::flow_simulation(z_pyr[coarsest],
+                                       water_depth,
+                                       dmap_pyr[coarsest],
+                                       coarse_iters,
+                                       dt,
+                                       flux_diffusion,
+                                       flux_diffusion_strength,
+                                       0.f,
+                                       p_rain_map ? &rain_pyr[coarsest]
+                                                      : nullptr,
+                                       rain_rate,
+                                       evap_rate,
+                                       outflow_boundaries);
 
   // intermediate levels: step-by-step 2x surface-conforming upsampling +
   // short refinement pass

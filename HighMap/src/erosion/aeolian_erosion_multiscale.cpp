@@ -263,30 +263,29 @@ void aeolian_erosion(const ComputeMode  &cm,
     if (p_vegetation) veg_full = p_vegetation->to_array(cm);
     if (p_abrasion_mask) abr_full = p_abrasion_mask->to_array(cm);
 
-    hmap::aeolian_erosion_multiscale(
-        z_full,
-        steps,
-        seed,
-        wind,
-        p_bedrock ? &bed_full : nullptr,
-        p_vegetation ? &veg_full : nullptr,
-        p_abrasion_mask ? &abr_full : nullptr,
-        p_sediment_map ? &sed_out : nullptr,
-        p_bedrock_map ? &bed_out : nullptr,
-        cell_size,
-        matter_to_move,
-        sand_repose_angle,
-        shadow_angle_min,
-        shadow_angle_max,
-        max_shadow_dist,
-        abrasion_rate,
-        repose_rate,
-        levels,
-        coarse_fraction,
-        min_level_size,
-        shadow_map_interval,
-        repose_interval,
-        max_abrasion_depth);
+    hmap::aeolian_erosion_multiscale(z_full,
+                                     steps,
+                                     seed,
+                                     wind,
+                                     p_bedrock ? &bed_full : nullptr,
+                                     p_vegetation ? &veg_full : nullptr,
+                                     p_abrasion_mask ? &abr_full : nullptr,
+                                     p_sediment_map ? &sed_out : nullptr,
+                                     p_bedrock_map ? &bed_out : nullptr,
+                                     cell_size,
+                                     matter_to_move,
+                                     sand_repose_angle,
+                                     shadow_angle_min,
+                                     shadow_angle_max,
+                                     max_shadow_dist,
+                                     abrasion_rate,
+                                     repose_rate,
+                                     levels,
+                                     coarse_fraction,
+                                     min_level_size,
+                                     shadow_map_interval,
+                                     repose_interval,
+                                     max_abrasion_depth);
 
     z.from_array(z_full, cm);
     if (p_sediment_map) p_sediment_map->from_array(sed_out, cm);
@@ -295,7 +294,7 @@ void aeolian_erosion(const ComputeMode  &cm,
   }
 
   // global coarse-to-fine solve at cutoff_resolution
-  const int        coarse_dim = std::max(16, std::min(cutoff_resolution, max_dim));
+  const int coarse_dim = std::max(16, std::min(cutoff_resolution, max_dim));
   const glm::ivec2 coarse_shape = {
       std::max(16, int(std::round(float(shape.x) * coarse_dim / max_dim))),
       std::max(16, int(std::round(float(shape.y) * coarse_dim / max_dim)))};
@@ -316,7 +315,8 @@ void aeolian_erosion(const ComputeMode  &cm,
 
   Array veg_coarse, abr_coarse;
   if (p_vegetation)
-    veg_coarse = p_vegetation->to_array(cm).resample_to_shape_mean(coarse_shape);
+    veg_coarse = p_vegetation->to_array(cm).resample_to_shape_mean(
+        coarse_shape);
   if (p_abrasion_mask)
     abr_coarse = p_abrasion_mask->to_array(cm).resample_to_shape_mean(
         coarse_shape);
@@ -335,7 +335,8 @@ void aeolian_erosion(const ComputeMode  &cm,
       p_abrasion_mask ? &abr_coarse : nullptr,
       &sed_coarse_out,
       &bed_coarse_out,
-      cell_size * (static_cast<float>(shape.x) / static_cast<float>(coarse_shape.x)),
+      cell_size *
+          (static_cast<float>(shape.x) / static_cast<float>(coarse_shape.x)),
       matter_to_move,
       sand_repose_angle,
       shadow_angle_min,
@@ -369,7 +370,8 @@ void aeolian_erosion(const ComputeMode  &cm,
   VirtualArray bed_va(shape, z.tile_shape, z.halo);
   bed_va.from_array(bed_full, cm);
 
-  if (p_sediment_map) *p_sediment_map = VirtualArray(shape, z.tile_shape, z.halo);
+  if (p_sediment_map)
+    *p_sediment_map = VirtualArray(shape, z.tile_shape, z.halo);
   if (p_bedrock_map) *p_bedrock_map = VirtualArray(shape, z.tile_shape, z.halo);
 
   // tile-by-tile fine refinement (contained within tile halo)
