@@ -108,6 +108,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a79c8b1b0f1447fcb8f94f6e2cec8788b" id="r_a79c8b1b0f1447fcb8f94f6e2cec8788b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79c8b1b0f1447fcb8f94f6e2cec8788b">flow_fixing_mst_triangulated</a> (const <a class="el" href="structhmap_1_1ComputeMode.html">ComputeMode</a> &amp;cm, const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;z, size_t control_points_count=2048, std::uint32_t seed=0, float riverbed_talus=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float elevation_ratio=0.95<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float distance_exponent=2.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float upward_penalization=0.1<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float minimum_depth=1e-4<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float merging_distance=8.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, <a class="el" href="namespacehmap.html#a2affc745bc33b7555352665745741f90">RadialProfile</a> radial_profile=<a class="el" href="namespacehmap.html#a2affc745bc33b7555352665745741f90acedc11502bd1441e893fdc5a699b6d59">RadialProfile::RP_SMOOTHSTEP_UPPER</a>, float radial_profile_parameter=2.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *p_noise_r=nullptr)</td></tr>
 <tr class="memitem:ae1f6f9589633a460dabd6bb44473d4fe" id="r_ae1f6f9589633a460dabd6bb44473d4fe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Path.html">Path</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1f6f9589633a460dabd6bb44473d4fe">flow_stream</a> (const <a class="el" href="structhmap_1_1ComputeMode.html">ComputeMode</a> &amp;cm, const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;z, glm::vec2 start, std::uint32_t seed=0, size_t control_points_count=2048, float elevation_ratio=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float distance_exponent=2.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float upward_penalization=100.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, bool favor_domain_center=false, const std::vector&lt; <a class="el" href="classhmap_1_1Path.html">Path</a> &gt; &amp;existing_streams={}, float valley_radius=0.02<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float valley_factor=0.35<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, bool truncate_at_intersection=false)</td></tr>
 <tr class="memdesc:ae1f6f9589633a460dabd6bb44473d4fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the optimal flow path from starting 2D coordinates across a <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> using an intermediate random terrain triangular mesh.  <br /></td></tr>
+<tr class="memitem:ade122f9a892f9025fa90ecd9f90f943e" id="r_ade122f9a892f9025fa90ecd9f90f943e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade122f9a892f9025fa90ecd9f90f943e">flow_simulation</a> (const <a class="el" href="structhmap_1_1ComputeMode.html">ComputeMode</a> &amp;cm, const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;z, float water_depth, const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;depth_map, int iterations, int cutoff_resolution=512, float dt=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, bool flux_diffusion=true, float flux_diffusion_strength=0.01<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float dry_out_ratio=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *p_rain_map=nullptr, float rain_rate=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float evap_rate=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, bool outflow_boundaries=false, <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *p_vel_u=nullptr, <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *p_vel_v=nullptr)</td></tr>
+<tr class="memdesc:ade122f9a892f9025fa90ecd9f90f943e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes non-viscous shallow-water flow on a tiled terrain using a coarse-to-fine multiscale pyramid.  <br /></td></tr>
 <tr class="memitem:a0a0b943cf6883504eacc502fa962435c" id="r_a0a0b943cf6883504eacc502fa962435c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a0b943cf6883504eacc502fa962435c">flow_simulation_viscous</a> (const <a class="el" href="structhmap_1_1ComputeMode.html">ComputeMode</a> &amp;cm, const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;z, float water_depth, const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;depth_map, int iterations, int cutoff_resolution=512, float dt=-1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float dry_out_ratio=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float viscosity=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float power=2.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float evap_rate=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, bool outflow_boundaries=false, float yield_stress=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float friction_slope=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float solidification_rate=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float inflow_ratio=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>)</td></tr>
 <tr class="memdesc:a0a0b943cf6883504eacc502fa962435c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes viscous/viscoplastic flow on a tiled terrain using a coarse-to-fine multiscale pyramid.  <br /></td></tr>
 <tr class="memitem:af7447e941883786f30726208ff067da0" id="r_af7447e941883786f30726208ff067da0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7447e941883786f30726208ff067da0">snowpack</a> (const <a class="el" href="structhmap_1_1ComputeMode.html">ComputeMode</a> &amp;cm, const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;z, int cutoff_resolution=1024, const <a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a> &amp;params={}, const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *p_depth_map=nullptr, const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *p_melting_map=nullptr, <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *p_coverage=nullptr, <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *p_wind=nullptr, <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *p_avalanche=nullptr, <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *p_melt=nullptr, float *p_repose_slope=nullptr)</td></tr>
@@ -553,6 +555,100 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A <a class="el" href="classhmap_1_1Path.html" title="Represents an ordered set of points in 2D, forming a polyline (open or closed).">Path</a> object representing the optimal flow path. </dd></dl>
+
+</div>
+</div>
+<a id="ade122f9a892f9025fa90ecd9f90f943e" name="ade122f9a892f9025fa90ecd9f90f943e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade122f9a892f9025fa90ecd9f90f943e">&#9670;&#160;</a></span>flow_simulation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> hmap::va::flow_simulation </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1ComputeMode.html">ComputeMode</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>cm</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>water_depth</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>depth_map</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iterations</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>cutoff_resolution</em></span><span class="paramdefsep"> = </span><span class="paramdefval">512</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>dt</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>flux_diffusion</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>flux_diffusion_strength</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.01<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>dry_out_ratio</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *</td>          <td class="paramname"><span class="paramname"><em>p_rain_map</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>rain_rate</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>evap_rate</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>outflow_boundaries</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *</td>          <td class="paramname"><span class="paramname"><em>p_vel_u</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> *</td>          <td class="paramname"><span class="paramname"><em>p_vel_v</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes non-viscous shallow-water flow on a tiled terrain using a coarse-to-fine multiscale pyramid. </p>
+<p>Up to <span class="tt">cutoff_resolution</span> the flow is solved globally over the whole domain. Above it, intermediate levels step up 2x at a time using mass-conserving surface-conforming upsampling, and the finest level is refined tile by tile. </p>
 
 </div>
 </div>

@@ -624,6 +624,97 @@
         </inbodydescription>
         <location file="HighMap/src/hydrology/flow_stream.cpp" line="628" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="628" bodyend="676" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1749" declcolumn="6"/>
       </memberdef>
+      <memberdef kind="function" id="namespacehmap_1_1va_1ade122f9a892f9025fa90ecd9f90f943e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref></type>
+        <definition>VirtualArray hmap::va::flow_simulation</definition>
+        <argsstring>(const ComputeMode &amp;cm, const VirtualArray &amp;z, float water_depth, const VirtualArray &amp;depth_map, int iterations, int cutoff_resolution=512, float dt=0.5f, bool flux_diffusion=true, float flux_diffusion_strength=0.01f, float dry_out_ratio=0.f, const VirtualArray *p_rain_map=nullptr, float rain_rate=0.f, float evap_rate=0.f, bool outflow_boundaries=false, VirtualArray *p_vel_u=nullptr, VirtualArray *p_vel_v=nullptr)</argsstring>
+        <name>flow_simulation</name>
+        <qualifiedname>hmap::va::flow_simulation</qualifiedname>
+        <param>
+          <type>const <ref refid="structhmap_1_1ComputeMode" kindref="compound">ComputeMode</ref> &amp;</type>
+          <declname>cm</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>water_depth</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> &amp;</type>
+          <declname>depth_map</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>iterations</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>cutoff_resolution</declname>
+          <defval>512</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>dt</declname>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>flux_diffusion</declname>
+          <defval>true</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>flux_diffusion_strength</declname>
+          <defval>0.01<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>dry_out_ratio</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> *</type>
+          <declname>p_rain_map</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rain_rate</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>evap_rate</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>outflow_boundaries</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> *</type>
+          <declname>p_vel_u</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> *</type>
+          <declname>p_vel_v</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Computes non-viscous shallow-water flow on a tiled terrain using a coarse-to-fine multiscale pyramid. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Up to <computeroutput>cutoff_resolution</computeroutput> the flow is solved globally over the whole domain. Above it, intermediate levels step up 2x at a time using mass-conserving surface-conforming upsampling, and the finest level is refined tile by tile. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/flow_simulation.cpp" line="622" column="14" bodyfile="HighMap/src/hydrology/flow_simulation.cpp" bodystart="622" bodyend="799" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1771" declcolumn="14"/>
+      </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1va_1a0a0b943cf6883504eacc502fa962435c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref></type>
         <definition>VirtualArray hmap::va::flow_simulation_viscous</definition>
@@ -713,7 +804,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_simulation.cpp" line="622" column="14" bodyfile="HighMap/src/hydrology/flow_simulation.cpp" bodystart="622" bodyend="740" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1771" declcolumn="14"/>
+        <location file="HighMap/src/hydrology/flow_simulation.cpp" line="801" column="14" bodyfile="HighMap/src/hydrology/flow_simulation.cpp" bodystart="801" bodyend="948" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1796" declcolumn="14"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1va_1af7447e941883786f30726208ff067da0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref></type>
@@ -874,7 +965,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/snowpack/snowpack.cpp" line="442" column="14" bodyfile="HighMap/src/hydrology/snowpack/snowpack.cpp" bodystart="442" bodyend="653" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1809" declcolumn="14"/>
+        <location file="HighMap/src/hydrology/snowpack/snowpack.cpp" line="442" column="14" bodyfile="HighMap/src/hydrology/snowpack/snowpack.cpp" bodystart="442" bodyend="653" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1834" declcolumn="14"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

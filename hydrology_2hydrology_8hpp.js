@@ -59,6 +59,7 @@ var hydrology_2hydrology_8hpp =
     [ "hmap::va::flow_fixing_mst_paths", "namespacehmap_1_1va.html#a050c3c7ecc102d86f566bf55b3a72c51", null ],
     [ "hmap::va::flow_fixing_mst_triangulated", "namespacehmap_1_1va.html#a79c8b1b0f1447fcb8f94f6e2cec8788b", null ],
     [ "hmap::va::flow_stream", "namespacehmap_1_1va.html#ae1f6f9589633a460dabd6bb44473d4fe", null ],
+    [ "hmap::va::flow_simulation", "namespacehmap_1_1va.html#ade122f9a892f9025fa90ecd9f90f943e", null ],
     [ "hmap::va::flow_simulation_viscous", "namespacehmap_1_1va.html#a0a0b943cf6883504eacc502fa962435c", null ],
     [ "hmap::va::snowpack", "namespacehmap_1_1va.html#af7447e941883786f30726208ff067da0", null ]
 ];
