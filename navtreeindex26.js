@@ -119,7 +119,9 @@ var NAVTREEINDEX26 =
 "test__flatten__around__points__terrain__aware_8cpp.html#a184aaad40ebb60c334269e8feba41b81":[22,0,2,0,37,2],
 "test__flatten__around__points__terrain__aware_8cpp.html#a274964ff6d100c508511bb17f1bc6c61":[22,0,2,0,37,0],
 "test__flatten__around__points__terrain__aware_8cpp.html#a3dfcafa248e7d4166307a178985331a6":[22,0,2,0,37,6],
+"test__flatten__around__points__terrain__aware_8cpp.html#a5309001e2197047671185c00980d0ad5":[22,0,2,0,37,7],
 "test__flatten__around__points__terrain__aware_8cpp.html#a59da6bfb27be3f59e134bedd92f94840":[22,0,2,0,37,5],
+"test__flatten__around__points__terrain__aware_8cpp.html#a5f5f1b62179814606402001031107830":[22,0,2,0,37,8],
 "test__flatten__around__points__terrain__aware_8cpp.html#a6b53e415c96690f113f78ee8524fbd63":[22,0,2,0,37,3],
 "test__flatten__around__points__terrain__aware_8cpp.html#a90d95f65a569843973f48e7e2d751cc7":[22,0,2,0,37,1],
 "test__flatten__around__points__terrain__aware_8cpp.html#aafa353b95d9a02ab9de2b7b829b9bab4":[22,0,2,0,37,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX26 =
 "test__forest__seeding_8cpp.html#ae5b152ecd8c280716b39a34994c30e2f":[22,0,2,0,44,22],
 "test__forest__seeding_8cpp.html#af3ee975d61f3e0c358cd5dbbea275766":[22,0,2,0,44,25],
 "test__forest__seeding_8cpp.html#af68121cff770f4377f879115b814775e":[22,0,2,0,44,27],
-"test__forest__seeding_8cpp.html#afabf5d00e010448330689e5e82679843":[22,0,2,0,44,21],
-"test__gpu__cpu_8cpp.html":[22,0,2,0,45],
-"test__gpu__cpu_8cpp.html#a061b2e2e43db8540c2f41ba1948caf3c":[22,0,2,0,45,2]
+"test__forest__seeding_8cpp.html#afabf5d00e010448330689e5e82679843":[22,0,2,0,44,21]
 };

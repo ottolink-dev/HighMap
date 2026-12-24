@@ -8947,15 +8947,16 @@ spacing</span> at their farthest interior point, or sink by the same amount when
 </div><div class="memdoc">
 
 <p>Terrain-aware flattening around a set of seed points. </p>
-<p>From each seed, a Dijkstra propagation computes an accumulated cost distance over the heightmap. The step cost is the step length multiplied by <span class="tt">1 + slope_weight * <a class="el" href="#abd67bb7436dac48375168e102f5cd48e" title="Return an array corresponding to a slope with a given overall.">slope</a> + uphill_weight * climb / radius</span>, so the flattened region follows valleys and spreads easily over flat areas but is reduced on steep or higher terrain. Cells are reached only while the cost is below the radius and the Euclidean distance is below the radius (the radius is thus a maximum geometric extent) and the elevation is not above the height limit.</p>
-<p>The cost distance replaces the Euclidean distance in the radial profile. The target surface is the seed elevation plus a fraction (<span class="tt">terrain_follow</span>) of the smoothed terrain relief relative to the seed, so it is not an exact plateau. Contributions of several seeds are combined as in flatten_around_points.</p>
+<p>From each seed, a Multi-Stencil Fast Marching (MSFM) propagation computes an accumulated cost distance over the heightmap using the slowness field <span class="tt">1 + slope_weight * <a class="el" href="#abd67bb7436dac48375168e102f5cd48e" title="Return an array corresponding to a slope with a given overall.">slope</a> + uphill_weight * climb / radius</span>, so the flattened region follows valleys and spreads easily over flat areas while resisting steep or higher terrain. Propagation is area-calibrated to cover a surface comparable to the isotropic disk of radius <span class="tt">radius</span>, with an extended geometric bound of <span class="tt">2.5 * radius</span> so blocked directions can redistribute area along flat terrain or valleys. Cells above <span class="tt">seed elevation +
+max_height_above</span> are smoothly gated out and never propagated through.</p>
+<p>The normalized cost distance (<span class="tt">cost / c_max</span>, clamped against <span class="tt">d_euclid / <a class="el" href="#aa8f3fda9e1dd32c7b8011c7f2b9cbc55" title="Generalized Rvachev R-function for smooth maximum / union (exact zero-set).">r_max</a></span>) replaces the Euclidean distance in the radial profile. The target surface is the seed elevation plus a fraction (<span class="tt">terrain_follow</span>) of the smoothed terrain relief relative to the seed, so it is not an exact plateau. Contributions of several seeds are combined as in flatten_around_points.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">z</td><td><a class="el" href="classhmap_1_1streaming__detail_1_1Heightmap.html">Heightmap</a> array to modify in place. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">xp</td><td>Seed x coordinates (in the bounding box). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">yp</td><td>Seed y coordinates. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">zp</td><td>Seed reference elevations. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">radius</td><td>Maximum geometric extent of each seed (bbox units). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">radius</td><td>Equivalent isotropic radius of each seed (bbox units). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">slope_weight</td><td>Penalty on the local slope (0: ignored). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">uphill_weight</td><td>Penalty on climbing above the seed elevation (0: ignored). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">max_height_above</td><td>Cells higher than <span class="tt">seed elevation +
@@ -8965,7 +8966,7 @@ spacing</span> at their farthest interior point, or sink by the same amount when
     <tr><td class="paramdir">[in]</td><td class="paramname">radial_profile</td><td>Radial profile used for the falloff. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">profile_param</td><td>Shape parameter of the radial profile. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">p_mask</td><td>Optional output blending weights. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">bbox</td><td>Bounding box of the heightmap. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">uv_rect</td><td>UV bounding rectangle of the heightmap. </td></tr>
   </table>
   </dd>
 </dl>

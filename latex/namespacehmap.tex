@@ -7211,9 +7211,9 @@ void hmap\+::flatten\+\_\+around\+\_\+points\+\_\+terrain\+\_\+aware (\begin{Dox
 
 Terrain-\/aware flattening around a set of seed points. 
 
-From each seed, a Dijkstra propagation computes an accumulated cost distance over the heightmap. The step cost is the step length multiplied by {\ttfamily 1 + slope\+\_\+weight \texorpdfstring{$\ast$}{*} \doxylink{namespacehmap_abd67bb7436dac48375168e102f5cd48e}{slope} + uphill\+\_\+weight \texorpdfstring{$\ast$}{*} climb / radius}, so the flattened region follows valleys and spreads easily over flat areas but is reduced on steep or higher terrain. Cells are reached only while the cost is below the radius and the Euclidean distance is below the radius (the radius is thus a maximum geometric extent) and the elevation is not above the height limit.
+From each seed, a Multi-\/\+Stencil Fast Marching (MSFM) propagation computes an accumulated cost distance over the heightmap using the slowness field {\ttfamily 1 + slope\+\_\+weight \texorpdfstring{$\ast$}{*} \doxylink{namespacehmap_abd67bb7436dac48375168e102f5cd48e}{slope} + uphill\+\_\+weight \texorpdfstring{$\ast$}{*} climb / radius}, so the flattened region follows valleys and spreads easily over flat areas while resisting steep or higher terrain. Propagation is area-\/calibrated to cover a surface comparable to the isotropic disk of radius {\ttfamily radius}, with an extended geometric bound of {\ttfamily 2.\+5 \texorpdfstring{$\ast$}{*} radius} so blocked directions can redistribute area along flat terrain or valleys. Cells above {\ttfamily seed elevation + max\+\_\+height\+\_\+above} are smoothly gated out and never propagated through.
 
-The cost distance replaces the Euclidean distance in the radial profile. The target surface is the seed elevation plus a fraction ({\ttfamily terrain\+\_\+follow}) of the smoothed terrain relief relative to the seed, so it is not an exact plateau. Contributions of several seeds are combined as in flatten\+\_\+around\+\_\+points.
+The normalized cost distance ({\ttfamily cost / c\+\_\+max}, clamped against {\ttfamily d\+\_\+euclid / \doxylink{namespacehmap_aa8f3fda9e1dd32c7b8011c7f2b9cbc55}{r\+\_\+max}}) replaces the Euclidean distance in the radial profile. The target surface is the seed elevation plus a fraction ({\ttfamily terrain\+\_\+follow}) of the smoothed terrain relief relative to the seed, so it is not an exact plateau. Contributions of several seeds are combined as in flatten\+\_\+around\+\_\+points.
 
 
 \begin{DoxyParams}[1]{Parameters}
@@ -7225,7 +7225,7 @@ The cost distance replaces the Euclidean distance in the radial profile. The tar
 \hline
 \mbox{\texttt{in}}  & {\em zp} & Seed reference elevations. \\
 \hline
-\mbox{\texttt{in}}  & {\em radius} & Maximum geometric extent of each seed (bbox units). \\
+\mbox{\texttt{in}}  & {\em radius} & Equivalent isotropic radius of each seed (bbox units). \\
 \hline
 \mbox{\texttt{in}}  & {\em slope\+\_\+weight} & Penalty on the local slope (0\+: ignored). \\
 \hline
@@ -7243,7 +7243,7 @@ The cost distance replaces the Euclidean distance in the radial profile. The tar
 \hline
 \mbox{\texttt{out}}  & {\em p\+\_\+mask} & Optional output blending weights. \\
 \hline
-\mbox{\texttt{in}}  & {\em bbox} & Bounding box of the heightmap. \\
+\mbox{\texttt{in}}  & {\em uv\+\_\+rect} & UV bounding rectangle of the heightmap. \\
 \hline
 \end{DoxyParams}
 \Hypertarget{namespacehmap_a618798819375446f6559358dfd115290}\index{hmap@{hmap}!flatten\_around\_points\_terrain\_aware@{flatten\_around\_points\_terrain\_aware}}

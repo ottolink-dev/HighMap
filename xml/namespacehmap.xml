@@ -9407,8 +9407,8 @@
 <para>Terrain-aware flattening around a set of seed points. </para>
         </briefdescription>
         <detaileddescription>
-<para>From each seed, a Dijkstra propagation computes an accumulated cost distance over the heightmap. The step cost is the step length multiplied by <computeroutput>1 + slope_weight * <ref refid="namespacehmap_1abd67bb7436dac48375168e102f5cd48e" kindref="member">slope</ref> + uphill_weight * climb / radius</computeroutput>, so the flattened region follows valleys and spreads easily over flat areas but is reduced on steep or higher terrain. Cells are reached only while the cost is below the radius and the Euclidean distance is below the radius (the radius is thus a maximum geometric extent) and the elevation is not above the height limit.</para>
-<para>The cost distance replaces the Euclidean distance in the radial profile. The target surface is the seed elevation plus a fraction (<computeroutput>terrain_follow</computeroutput>) of the smoothed terrain relief relative to the seed, so it is not an exact plateau. Contributions of several seeds are combined as in flatten_around_points.</para>
+<para>From each seed, a Multi-Stencil Fast Marching (MSFM) propagation computes an accumulated cost distance over the heightmap using the slowness field <computeroutput>1 + slope_weight * <ref refid="namespacehmap_1abd67bb7436dac48375168e102f5cd48e" kindref="member">slope</ref> + uphill_weight * climb / radius</computeroutput>, so the flattened region follows valleys and spreads easily over flat areas while resisting steep or higher terrain. Propagation is area-calibrated to cover a surface comparable to the isotropic disk of radius <computeroutput>radius</computeroutput>, with an extended geometric bound of <computeroutput>2.5 * radius</computeroutput> so blocked directions can redistribute area along flat terrain or valleys. Cells above <computeroutput>seed elevation + max_height_above</computeroutput> are smoothly gated out and never propagated through.</para>
+<para>The normalized cost distance (<computeroutput>cost / c_max</computeroutput>, clamped against <computeroutput>d_euclid / <ref refid="namespacehmap_1aa8f3fda9e1dd32c7b8011c7f2b9cbc55" kindref="member">r_max</ref></computeroutput>) replaces the Euclidean distance in the radial profile. The target surface is the seed elevation plus a fraction (<computeroutput>terrain_follow</computeroutput>) of the smoothed terrain relief relative to the seed, so it is not an exact plateau. Contributions of several seeds are combined as in flatten_around_points.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="inout">z</parametername>
@@ -9446,7 +9446,7 @@
 <parametername direction="in">radius</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Maximum geometric extent of each seed (bbox units). </para>
+<para>Equivalent isotropic radius of each seed (bbox units). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -9515,10 +9515,10 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername direction="in">bbox</parametername>
+<parametername direction="in">uv_rect</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Bounding box of the heightmap. </para>
+<para>UV bounding rectangle of the heightmap. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -9526,7 +9526,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" line="268" column="6" bodyfile="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" bodystart="268" bodyend="647" declfile="HighMap/include/highmap/carving.hpp" declline="211" declcolumn="6"/>
+        <location file="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" line="272" column="6" bodyfile="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" bodystart="272" bodyend="692" declfile="HighMap/include/highmap/carving.hpp" declline="214" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a618798819375446f6559358dfd115290" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9606,7 +9606,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" line="649" column="6" bodyfile="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" bodystart="649" bodyend="680" declfile="HighMap/include/highmap/carving.hpp" declline="228" declcolumn="6"/>
+        <location file="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" line="694" column="6" bodyfile="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" bodystart="694" bodyend="725" declfile="HighMap/include/highmap/carving.hpp" declline="231" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a503c81c6f38031b62d4d72130f102e8f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9856,7 +9856,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/flatbed_carve.cpp" line="120" column="6" bodyfile="HighMap/src/carving/flatbed_carve.cpp" bodystart="120" bodyend="157" declfile="HighMap/include/highmap/carving.hpp" declline="271" declcolumn="6"/>
+        <location file="HighMap/src/carving/flatbed_carve.cpp" line="120" column="6" bodyfile="HighMap/src/carving/flatbed_carve.cpp" bodystart="120" bodyend="157" declfile="HighMap/include/highmap/carving.hpp" declline="274" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa93edf684d68d948c71cadf70171760b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10159,7 +10159,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/trench.cpp" line="538" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="538" bodyend="584" declfile="HighMap/include/highmap/carving.hpp" declline="345" declcolumn="6"/>
+        <location file="HighMap/src/carving/trench.cpp" line="538" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="538" bodyend="584" declfile="HighMap/include/highmap/carving.hpp" declline="348" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a822dd36258ad5832b039081720cddb20" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10275,7 +10275,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/trench.cpp" line="321" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="321" bodyend="536" declfile="HighMap/include/highmap/carving.hpp" declline="368" declcolumn="6"/>
+        <location file="HighMap/src/carving/trench.cpp" line="321" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="321" bodyend="536" declfile="HighMap/include/highmap/carving.hpp" declline="371" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad1fcb1d3241665a0ebcdfff043fcee01" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10472,7 +10472,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/trench.cpp" line="586" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="586" bodyend="835" declfile="HighMap/include/highmap/carving.hpp" declline="421" declcolumn="6"/>
+        <location file="HighMap/src/carving/trench.cpp" line="586" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="586" bodyend="835" declfile="HighMap/include/highmap/carving.hpp" declline="424" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a421330fcfa5474c78d5e302d1bf42946" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10668,7 +10668,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/trench.cpp" line="837" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="837" bodyend="869" declfile="HighMap/include/highmap/carving.hpp" declline="461" declcolumn="6"/>
+        <location file="HighMap/src/carving/trench.cpp" line="837" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="837" bodyend="869" declfile="HighMap/include/highmap/carving.hpp" declline="464" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a179d1982e7d8a31f24e1f995795268ee" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
