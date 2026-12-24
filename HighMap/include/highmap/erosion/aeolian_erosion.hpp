@@ -8,6 +8,7 @@
 #include <glm/glm.hpp>
 
 #include "highmap/array.hpp"
+#include "highmap/virtual_array/virtual_array.hpp"
 #include "highmap/spatial/uv_tile.hpp"
 
 namespace hmap
@@ -177,3 +178,44 @@ void aeolian_erosion_multiscale(Array        &z,
                                 float         max_abrasion_depth = 0.02f);
 
 } // namespace hmap
+
+namespace hmap::va
+{
+
+/**
+ * @brief Computes wind-driven aeolian terrain erosion on a tiled terrain using
+ * a coarse-to-fine multiscale pyramid.
+ *
+ * Up to `cutoff_resolution` the erosion is solved globally over the whole
+ * domain using `hmap::aeolian_erosion_multiscale`. Above it, the coarse
+ * levels solve the macro-scale dune fields and wind shadows, the sediment and
+ * bedrock deltas are upsampled to the full grid, and the finest level is
+ * refined tile by tile.
+ */
+void aeolian_erosion(const ComputeMode  &cm,
+                     VirtualArray       &z,
+                     int                 steps = 300,
+                     int                 cutoff_resolution = 512,
+                     std::uint32_t       seed = 1337u,
+                     glm::vec2           wind = {3.f, 0.f},
+                     const VirtualArray *p_bedrock = nullptr,
+                     const VirtualArray *p_vegetation = nullptr,
+                     const VirtualArray *p_abrasion_mask = nullptr,
+                     VirtualArray       *p_sediment_map = nullptr,
+                     VirtualArray       *p_bedrock_map = nullptr,
+                     float               cell_size = -1.f,
+                     float               matter_to_move = 0.001f,
+                     float               sand_repose_angle = 33.f,
+                     float               shadow_angle_min = 5.f,
+                     float               shadow_angle_max = 15.f,
+                     float               max_shadow_dist = 12.f,
+                     float               abrasion_rate = 0.f,
+                     float               repose_rate = 0.35f,
+                     int                 levels = 3,
+                     float               coarse_fraction = 0.7f,
+                     int                 min_level_size = 64,
+                     int                 shadow_map_interval = 1,
+                     int                 repose_interval = 2,
+                     float               max_abrasion_depth = 0.02f);
+
+} // namespace hmap::va
