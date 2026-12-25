@@ -1,3 +1,6 @@
+#include <algorithm>
+#include <cmath>
+
 #include "highmap/colormaps.hpp"
 #include "highmap/erosion.hpp"
 #include "highmap/export/image.hpp"
@@ -7,6 +10,7 @@
 #include "highmap/morphology.hpp"
 #include "highmap/opencl/gpu_opencl.hpp"
 #include "highmap/primitives.hpp"
+#include "highmap/range.hpp"
 #include "highmap/virtual_array/virtual_array.hpp"
 
 #include <gtest/gtest.h>
@@ -929,4 +933,78 @@ TEST(Strata, NoNaNAtHighResolution)
       ASSERT_FALSE(std::isinf(v));
     }
   }
+}
+
+// --- GPU versions against the CPU versions
+
+namespace
+{
+
+Array gpu_test_terrain(const glm::ivec2 &shape)
+{
+  Array z = noise_fbm(NoiseType::PERLIN, shape, {4.f, 4.f}, 1);
+  remap(z);
+  return z;
+}
+
+float rms(const Array &a)
+{
+  double sum = 0.0;
+  for (const float v : a.vector)
+    sum += double(v) * double(v);
+  return float(std::sqrt(sum / double(a.vector.size())));
+}
+
+} // namespace
+
+TEST(CoastalErosionDiffusionGPU, MatchesCpuOnRoughTerrain)
+{
+  // white noise: the water runs down into pits deeper than the additional depth
+  const Array z0 = white({96, 70}, 0.f, 1.f, 1);
+  Array       depth0(z0.shape);
+  for (size_t i = 0; i < z0.vector.size(); ++i)
+    depth0.vector[i] = std::max(0.f, 0.35f - z0.vector[i]);
+
+  Array cpu = z0;
+  Array gpu = z0;
+  Array depth_cpu = depth0;
+  Array depth_gpu = depth0;
+  coastal_erosion_diffusion(cpu, depth_cpu, 0.02f, 10);
+  gpu::coastal_erosion_diffusion(gpu, depth_gpu, 0.02f, 10);
+
+  EXPECT_GT(rms(cpu - z0), 0.f);
+  EXPECT_LT(rms(gpu - cpu), 0.01f * rms(cpu - z0));
+  EXPECT_LT(rms(depth_gpu - depth_cpu), 0.001f);
+}
+
+TEST(DepressionFillingGPU, MatchesPriorityFlood)
+{
+  // not square, with a side which is not a multiple of the work group size
+  const Array z = gpu_test_terrain({201, 134});
+
+  for (const bool post_filter : {false, true})
+  {
+    Array cpu = z;
+    Array gpu = z;
+    depression_filling_priority_flood(cpu, post_filter);
+    gpu::depression_filling(gpu, post_filter);
+    EXPECT_LT(rms(gpu - z), 1.f);
+    EXPECT_GT(rms(gpu - z), 0.f);
+    EXPECT_TRUE(assert_almost_equal(cpu, gpu, 1e-4f));
+  }
+
+  // a single open border
+  Array cpu = z;
+  Array gpu = z;
+  depression_filling_priority_flood(cpu, false, true, false, false, false);
+  gpu::depression_filling(gpu, false, true, false, false, false);
+  EXPECT_TRUE(assert_almost_equal(cpu, gpu, 1e-4f));
+}
+
+TEST(DepressionFillingGPU, FlatRegionUnchanged)
+{
+  const Array z({64, 64}, 0.5f);
+  Array       filled = z;
+  gpu::depression_filling(filled);
+  EXPECT_TRUE(assert_almost_equal(filled, z, 1e-4f));
 }
