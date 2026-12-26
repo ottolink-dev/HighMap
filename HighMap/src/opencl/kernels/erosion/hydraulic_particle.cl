@@ -64,11 +64,26 @@ inline float helper_value_noise_2d(float x, float y, uint seed)
   return 2.f * val - 1.f;
 }
 
-inline float helper_two_scale_hash(float x, float y, uint seed)
+inline float helper_multiscale_hash(float x,
+                                    float y,
+                                    float base_step,
+                                    uint  seed)
 {
-  float n0 = helper_value_noise_2d(x, y, seed);
-  float n1 = helper_value_noise_2d(0.5f * x + 13.7f, 0.5f * y + 7.3f, seed + 17u);
-  return clamp(0.6f * n0 + 0.4f * n1, -1.f, 1.f);
+  // 4-octave resolution-aware cell value hash in [-1, 1] (zero extra buffers)
+  float s0 = max(1.f, base_step);
+  float s1 = max(1.f, 0.5f * s0);
+  float s2 = max(1.f, 0.25f * s0);
+
+  float n0 = helper_value_noise_2d(x / s0, y / s0, seed);
+  float n1 = helper_value_noise_2d(x / s1 + 13.7f,
+                                   y / s1 + 7.3f,
+                                   seed + 17u);
+  float n2 = helper_value_noise_2d(x / s2 + 31.1f,
+                                   y / s2 + 19.9f,
+                                   seed + 53u);
+  float n3 = helper_value_noise_2d(x + 59.3f, y + 41.7f, seed + 97u);
+
+  return clamp(0.42f * n0 + 0.28f * n1 + 0.18f * n2 + 0.12f * n3, -1.f, 1.f);
 }
 
 inline void helper_bilinear_erosion(global float *z,
@@ -145,7 +160,10 @@ inline void helper_bank_collapse(global float *z,
                                  int           ny,
                                  float         talus_slope,
                                  float         collapse_rate,
-                                 int           has_bedrock)
+                                 int           has_bedrock,
+                                 float         ridge_sharpening,
+                                 float         flow_noise,
+                                 uint          seed)
 {
   if (collapse_rate <= 0.f) return;
   if (!is_inside(i, j, nx, ny)) return;
@@ -158,6 +176,21 @@ inline void helper_bank_collapse(global float *z,
   float inv_dist[8] =
       {1.f, 1.f, 1.f, 1.f, 0.70710678f, 0.70710678f, 0.70710678f, 0.70710678f};
 
+  float talus_loc = talus_slope;
+  if (flow_noise > 0.f)
+  {
+    float noise_scale = max(2.f, (float)max(nx, ny) / 96.f);
+    float h = helper_multiscale_hash((float)i,
+                                     (float)j,
+                                     noise_scale,
+                                     seed + 104729u);
+    talus_loc *= exp(0.5f * flow_noise * h);
+  }
+
+  // when ridge_sharpening > 0, use one-sided bank retreat (avoid dumping
+  // material back onto the incised gully floor)
+  float floor_share = 0.5f * (1.f - clamp(ridge_sharpening, 0.f, 1.f));
+
   for (int k = 0; k < 8; ++k)
   {
     int ni = i + di[k];
@@ -169,17 +202,17 @@ inline void helper_bank_collapse(global float *z,
       float z_n = z[idx_n];
       float slope = (z_n - z_c) * inv_dist[k];
 
-      if (slope > talus_slope)
+      if (slope > talus_loc)
       {
-        float excess = (slope - talus_slope) * collapse_rate;
+        float excess = (slope - talus_loc) * collapse_rate;
         if (has_bedrock != 0)
         {
           float max_avail = max(0.f, z_n - bedrock[idx_n]);
           excess = min(excess, max_avail);
         }
         z[idx_n] -= excess * 0.5f;
-        z[idx_c] += excess * 0.5f;
-        z_c += excess * 0.5f;
+        z[idx_c] += excess * floor_share;
+        z_c += excess * floor_share;
       }
     }
   }
@@ -210,14 +243,17 @@ void kernel hydraulic_particle(global float *z_in,
                                const int     has_elevation_shift,
                                const int     has_erodibility,
                                const float   ridge_sharpening,
-                               const float   flow_noise)
+                               const float   flow_noise,
+                               const uint    pass_id)
 {
   float dt = 1.f;
 
   int id = get_global_id(0); // particle id
   if (id >= nparticles) return;
 
-  uint   rng = pcg_hash(seed + id * 2u);
+  // vary particle spawn RNG per pass while keeping `seed` fixed for
+  // geologically persistent rock hardness and flow deflection
+  uint   rng = pcg_hash(seed + ((uint)id + pass_id * 1664525u) * 2u);
   float2 pos = {(nx - 2) * rand(&rng), (ny - 2) * rand(&rng)};
   int    i, j;
   float  u, v;
@@ -227,6 +263,19 @@ void kernel hydraulic_particle(global float *z_in,
   float vel = VELOCITY_INIT;
   float volume = has_moisture_map > 0 ? moisture_map[linear_index(i, j, nx)]
                                       : 1.f;
+  float noise_scale = max(2.f, (float)max(nx, ny) / 96.f);
+
+  // spatially coherent multi-scale rainfall clustering concentrates stream
+  // power into uneven dendritic channels (MISE-like flow variance, zero effect
+  // on flat ground)
+  if (flow_noise > 0.f)
+  {
+    float h_rain = helper_multiscale_hash(pos.x,
+                                          pos.y,
+                                          noise_scale * 2.f,
+                                          seed + 31337u);
+    volume *= exp(flow_noise * 1.2f * h_rain);
+  }
 
   float2 dir = {0.f, 0.f};
 
@@ -279,12 +328,12 @@ void kernel hydraulic_particle(global float *z_in,
     {
       downhill_dir = (float2)(-gz.x / gz_norm, -gz.y / gz_norm);
 
-      // spatially coherent cell-hashed deflection so nearby particles agree
-      // on bifurcations and carve dendritic rills (MISE-style)
+      // spatially coherent multi-scale cell-hashed deflection so nearby
+      // particles agree on bifurcations and carve dendritic rills (MISE-style)
       if (flow_noise > 0.f)
       {
-        float theta = helper_two_scale_hash(pos.x, pos.y, seed);
-        float angle = flow_noise * 0.55f * theta;
+        float theta = helper_multiscale_hash(pos.x, pos.y, noise_scale, seed);
+        float angle = flow_noise * 1.15f * theta;
         float ca = cos(angle);
         float sa = sin(angle);
         downhill_dir = (float2)(ca * downhill_dir.x - sa * downhill_dir.y,
@@ -369,17 +418,21 @@ void kernel hydraulic_particle(global float *z_in,
         eff_c_erosion *= max(0.f, ke);
       }
 
+      float erode_boost = 1.f;
       if (flow_noise > 0.f)
       {
-        float h_erode = helper_two_scale_hash((float)ip,
-                                              (float)jp,
-                                              seed + 7919u);
-        eff_c_erosion *= clamp(1.f + flow_noise * 0.6f * h_erode, 0.25f, 1.75f);
+        float h_erode = helper_multiscale_hash(pos.x,
+                                               pos.y,
+                                               noise_scale,
+                                               seed + 7919u);
+        erode_boost = exp(flow_noise * 2.4f * h_erode);
+        eff_c_erosion *= erode_boost;
       }
 
       float step_ramp = min(1.f, (float)count * 0.35f);
-      float max_erode = (dz > 0.f) ? dz : delta_sc;
+      float max_erode = (dz > 0.f) ? dz * max(1.f, erode_boost) : delta_sc;
       amount = step_ramp * eff_c_erosion * min(delta_sc, max_erode);
+      if (dz > 0.f) amount = min(amount, 2.f * dz);
 
       if (ridge_sharpening > 0.f)
         helper_bilinear_erosion(z_in,
@@ -413,9 +466,9 @@ void kernel hydraulic_particle(global float *z_in,
       z_in[idx11] = max(bedrock[idx11], z_in[idx11]);
     }
 
-    // bank collapse across the bilinear footprint (legacy fallback when
-    // planar talus retreat is disabled)
-    if (amount > 0.f && collapse_rate > 0.f && ridge_sharpening <= 0.f)
+    // local bank collapse across the eroded bilinear footprint (one-sided when
+    // ridge_sharpening > 0 so incised gullies stay sharp)
+    if (amount > 0.f && collapse_rate > 0.f)
     {
       int i0 = ip;
       int j0 = jp;
@@ -436,7 +489,10 @@ void kernel hydraulic_particle(global float *z_in,
                              ny,
                              talus_slope,
                              collapse_rate * d1,
-                             has_bedrock);
+                             has_bedrock,
+                             ridge_sharpening,
+                             flow_noise,
+                             seed);
       if (d2 > 0.f)
         helper_bank_collapse(z_in,
                              bedrock,
@@ -446,7 +502,10 @@ void kernel hydraulic_particle(global float *z_in,
                              ny,
                              talus_slope,
                              collapse_rate * d2,
-                             has_bedrock);
+                             has_bedrock,
+                             ridge_sharpening,
+                             flow_noise,
+                             seed);
       if (d3 > 0.f)
         helper_bank_collapse(z_in,
                              bedrock,
@@ -456,7 +515,10 @@ void kernel hydraulic_particle(global float *z_in,
                              ny,
                              talus_slope,
                              collapse_rate * d3,
-                             has_bedrock);
+                             has_bedrock,
+                             ridge_sharpening,
+                             flow_noise,
+                             seed);
       if (d4 > 0.f)
         helper_bank_collapse(z_in,
                              bedrock,
@@ -466,7 +528,10 @@ void kernel hydraulic_particle(global float *z_in,
                              ny,
                              talus_slope,
                              collapse_rate * d4,
-                             has_bedrock);
+                             has_bedrock,
+                             ridge_sharpening,
+                             flow_noise,
+                             seed);
     }
 
     // Velocity update:
@@ -490,17 +555,16 @@ void kernel hydraulic_particle(global float *z_in,
   }
 }
 
-// --- PLANAR TALUS RETREAT KERNEL
+// --- PLANAR RIDGE INWARD NORMAL PINCHING KERNEL (CONVEX RIDGES ONLY)
 
-void kernel hydraulic_particle_talus_retreat(global const float *z_in,
+void kernel hydraulic_particle_ridge_sharpen(global const float *z_in,
                                              global float       *z_out,
                                              global const float *bedrock,
                                              global const float *erodibility,
                                              const int           nx,
                                              const int           ny,
                                              const uint          seed,
-                                             const float         talus_slope,
-                                             const float         rate,
+                                             const float         step_px,
                                              const float         flow_noise,
                                              const int           has_bedrock,
                                              const int has_erodibility)
@@ -525,93 +589,42 @@ void kernel hydraulic_particle_talus_retreat(global const float *z_in,
     return;
   }
 
-  // isotropic L2 Godunov upwind gradient along cardinal and diagonal axes
   float z_xm = z_in[linear_index(i - 1, j, nx)];
   float z_xp = z_in[linear_index(i + 1, j, nx)];
   float z_ym = z_in[linear_index(i, j - 1, nx)];
   float z_yp = z_in[linear_index(i, j + 1, nx)];
-
-  float dx_c = max(0.f, max(z_c - z_xm, z_c - z_xp));
-  float dy_c = max(0.f, max(z_c - z_ym, z_c - z_yp));
-  float g_card = sqrt(dx_c * dx_c + dy_c * dy_c);
-
-  const float inv_sqrt2 = 0.70710678f;
 
   float z_mm = z_in[linear_index(i - 1, j - 1, nx)];
   float z_pp = z_in[linear_index(i + 1, j + 1, nx)];
   float z_pm = z_in[linear_index(i + 1, j - 1, nx)];
   float z_mp = z_in[linear_index(i - 1, j + 1, nx)];
 
-  float d1 = max(0.f, max(z_c - z_mm, z_c - z_pp)) * inv_sqrt2;
-  float d2 = max(0.f, max(z_c - z_pm, z_c - z_mp)) * inv_sqrt2;
-  float g_diag = sqrt(d1 * d1 + d2 * d2);
-
-  float g_upwind = max(g_card, g_diag);
-
-  float talus_loc = talus_slope;
-  if (flow_noise > 0.f)
-  {
-    float h_talus = helper_two_scale_hash((float)i, (float)j, seed + 104729u);
-    talus_loc *= (1.f + 0.35f * flow_noise * h_talus);
-  }
-
-  float excess = max(0.f, g_upwind - talus_loc);
-  float eff_rate = min(0.5f, rate * ke);
-  float z_new = z_c - eff_rate * excess;
-
-  if (has_bedrock != 0) z_new = max(bedrock[idx], z_new);
-
-  z_out[idx] = z_new;
-}
-
-// --- PLANAR RIDGE SHOCK SHARPENING KERNEL (CONVEX RIDGES ONLY)
-
-void kernel hydraulic_particle_ridge_sharpen(global const float *z_in,
-                                             global float       *z_out,
-                                             global const float *bedrock,
-                                             global const float *erodibility,
-                                             const int           nx,
-                                             const int           ny,
-                                             const float         strength,
-                                             const int           has_bedrock,
-                                             const int has_erodibility)
-{
-  int i = get_global_id(0);
-  int j = get_global_id(1);
-  if (i >= nx || j >= ny) return;
-
-  int   idx = linear_index(i, j, nx);
-  float z_c = z_in[idx];
-
-  if (i == 0 || j == 0 || i == nx - 1 || j == ny - 1)
+  // preserve peaks and descending 1D ridge spines (strict local max across any
+  // of the 4 antipodal axes) so flanks pinch inward into sharp planar ridges
+  // without lowering crest elevation
+  if ((z_c > z_xm && z_c > z_xp) || (z_c > z_ym && z_c > z_yp) ||
+      (z_c > z_mm && z_c > z_pp) || (z_c > z_pm && z_c > z_mp))
   {
     z_out[idx] = z_c;
     return;
   }
 
-  float ke = (has_erodibility != 0) ? max(0.f, erodibility[idx]) : 1.f;
-  if (ke <= 0.f)
+  float z_xx = z_xp - 2.f * z_c + z_xm;
+  float z_yy = z_yp - 2.f * z_c + z_ym;
+  float z_xy = 0.25f * (z_pp - z_pm - z_mp + z_mm);
+
+  // sharpen convex ridges only; leave planar slopes, concave valleys, and
+  // flats untouched
+  float lap = z_xx + z_yy;
+  if (lap >= 0.f)
   {
     z_out[idx] = z_c;
     return;
   }
 
-  float z_xm = z_in[linear_index(i - 1, j, nx)];
-  float z_xp = z_in[linear_index(i + 1, j, nx)];
-  float z_ym = z_in[linear_index(i, j - 1, nx)];
-  float z_yp = z_in[linear_index(i, j + 1, nx)];
-
-  // preserve ridge crests (local maxima along cardinal axes) so shoulders
-  // pinch inward into sharp planar V-ridges without lowering peaks
-  float z_max_nbr = max(max(z_xm, z_xp), max(z_ym, z_yp));
-  if (z_c >= z_max_nbr)
-  {
-    z_out[idx] = z_c;
-    return;
-  }
-
-  float gx = 0.5f * (z_xp - z_xm);
-  float gy = 0.5f * (z_yp - z_ym);
+  // horizontal downhill normal (same geometric basis as ridge_accentuate)
+  float gx = 0.5f * (z_xp - z_xm) * (float)(nx - 1);
+  float gy = 0.5f * (z_yp - z_ym) * (float)(ny - 1);
   float g2 = gx * gx + gy * gy;
 
   if (g2 < 1e-12f)
@@ -620,44 +633,45 @@ void kernel hydraulic_particle_ridge_sharpen(global const float *z_in,
     return;
   }
 
-  float z_mm = z_in[linear_index(i - 1, j - 1, nx)];
-  float z_pp = z_in[linear_index(i + 1, j + 1, nx)];
-  float z_pm = z_in[linear_index(i + 1, j - 1, nx)];
-  float z_mp = z_in[linear_index(i - 1, j + 1, nx)];
+  float  inv_n = rsqrt(g2 + 1.f);
+  float2 dir = (float2)(-gx * inv_n, -gy * inv_n);
 
-  float z_xx = z_xp - 2.f * z_c + z_xm;
-  float z_yy = z_yp - 2.f * z_c + z_ym;
-  float z_xy = 0.25f * (z_pp - z_pm - z_mp + z_mm);
-
-  // second derivative across contour lines (negative on convex ridges)
-  float z_eta_eta = (gx * gx * z_xx + 2.f * gx * gy * z_xy + gy * gy * z_yy) /
-                    (g2 + 1e-12f);
-
-  // sharpen convex ridges only; leave planar slopes, concave valleys, and
-  // flats untouched
-  if (z_eta_eta >= 0.f)
+  // subtle erosion-coupled directional cragging along pinching flanks
+  if (flow_noise > 0.f)
   {
-    z_out[idx] = z_c;
-    return;
+    float noise_scale = max(2.f, (float)max(nx, ny) / 96.f);
+    float h = helper_multiscale_hash((float)i,
+                                     (float)j,
+                                     noise_scale,
+                                     seed + 224737u);
+    float ang = 0.65f * flow_noise * h;
+    float ca = cos(ang);
+    float sa = sin(ang);
+    dir = (float2)(ca * dir.x - sa * dir.y, sa * dir.x + ca * dir.y);
   }
 
-  // upwind erosion gradient pulls convex shoulders down toward planar flanks
-  float dx_minus = max(0.f, max(z_c - z_xm, z_c - z_xp));
-  float dy_minus = max(0.f, max(z_c - z_ym, z_c - z_yp));
-  float g_minus = sqrt(dx_minus * dx_minus + dy_minus * dy_minus);
+  float hess_scale = fabs(z_xx) + fabs(z_yy) + 2.f * fabs(z_xy) + 1e-7f;
+  float phi = clamp((-lap) / hess_scale, 0.f, 1.f);
+  float disp = min(0.75f, step_px * min(1.5f, ke)) * phi;
 
-  if (g_minus <= 0.f)
-  {
-    z_out[idx] = z_c;
-    return;
-  }
+  float sx = clamp((float)i + disp * dir.x, 0.f, (float)(nx - 1));
+  float sy = clamp((float)j + disp * dir.y, 0.f, (float)(ny - 1));
 
-  float z_min_nbr = min(min(z_xm, z_xp), min(z_ym, z_yp));
-  float curv = -z_eta_eta;
-  float phi = curv / (curv + 0.5f * g_minus + 1e-6f);
-  float eff_strength = min(0.5f, strength * ke);
+  int   si = min((int)sx, nx - 2);
+  int   sj = min((int)sy, ny - 2);
+  float u = sx - (float)si;
+  float v = sy - (float)sj;
 
-  float z_new = max(z_c - eff_strength * phi * g_minus, z_min_nbr);
+  float z_sampled = helper_bilinear_interp(z_in[linear_index(si, sj, nx)],
+                                           z_in[linear_index(si + 1, sj, nx)],
+                                           z_in[linear_index(si, sj + 1, nx)],
+                                           z_in[linear_index(si + 1, sj + 1, nx)],
+                                           u,
+                                           v);
+
+  // strictly pull convex shoulders downward toward planar facets (never raise
+  // above z_c)
+  float z_new = min(z_c, z_sampled);
   if (has_bedrock != 0) z_new = max(bedrock[idx], z_new);
 
   z_out[idx] = z_new;

@@ -60,20 +60,49 @@ void hydraulic_particle(Array        &z,
 
   // B1: multi-pass — split particles across iterations so each pass
   // sees the terrain modifications of the previous one, allowing
-  // later particles to follow channels carved by earlier ones
+  // later particles to follow channels carved by earlier ones.
+  // When sharpening or flow noise is active, ensure at least 4 interleaved
+  // passes (for sufficient particle count) so channels and planar flanks
+  // feed back on each other.
   iterations = std::max(1, iterations);
-  int particles_per_pass = std::max(1, nparticles / iterations);
+  const int eff_iterations = ((ridge_sharpening > 0.f || flow_noise > 0.f) &&
+                              nparticles >= 4096)
+                                 ? std::max(iterations, 4)
+                                 : iterations;
+  int       particles_per_pass = std::max(1, nparticles / eff_iterations);
 
   const float cell_talus = talus_slope / static_cast<float>(shape.x);
-  const float talus_retreat_rate = std::clamp(collapse_rate, 0.f, 0.5f) *
-                                   (0.5f + 0.5f * ridge_sharpening);
-  const float shock_strength = 0.12f * ridge_sharpening /
-                               std::sqrt(static_cast<float>(iterations));
 
-  // even number of ping-pong sub-steps so output always lands back in z
-  const int sub_pairs = (ridge_sharpening > 0.f) ? (iterations == 1 ? 2 : 1)
-                                                 : 0;
+  // resolution-aware total inward normal ridge-pinching displacement budget
+  // distributed across passes (preserves peaks, zero thermal flattening)
+  const int target_total_steps = (ridge_sharpening > 0.f)
+                                     ? std::clamp(
+                                           static_cast<int>(std::round(
+                                               ridge_sharpening *
+                                               static_cast<float>(
+                                                   std::max(shape.x, shape.y)) /
+                                               16.f)),
+                                           6,
+                                           64)
+                                     : 0;
+  const int total_pairs = (target_total_steps + 1) / 2;
+  const int sub_pairs = (ridge_sharpening > 0.f)
+                            ? std::max(1,
+                                       (total_pairs + eff_iterations - 1) /
+                                           eff_iterations)
+                            : 0;
   const int sub_iters = 2 * sub_pairs;
+
+  const float actual_total_steps = static_cast<float>(eff_iterations *
+                                                      sub_iters);
+  const float ridge_step_px =
+      (ridge_sharpening > 0.f && actual_total_steps > 0.f)
+          ? std::min(0.65f,
+                     0.55f * ridge_sharpening *
+                         std::min(1.f,
+                                  static_cast<float>(target_total_steps) /
+                                      actual_total_steps))
+          : 0.f;
 
   // keep z and auxiliary buffers resident on the GPU across all passes
   auto run = clwrapper::Run("hydraulic_particle");
@@ -102,119 +131,69 @@ void hydraulic_particle(Array        &z,
                      p_elevation_shift ? 1 : 0,
                      p_erodibility ? 1 : 0,
                      ridge_sharpening,
-                     flow_noise);
+                     flow_noise,
+                     static_cast<std::uint32_t>(0));
 
   run.write_buffer("z");
 
   std::vector<float> z_tmp;
-  const bool use_talus = (ridge_sharpening > 0.f && talus_retreat_rate > 0.f &&
-                          sub_iters > 0);
-  const bool use_shock = (ridge_sharpening > 0.f && shock_strength > 0.f &&
+  const bool use_ridge = (ridge_sharpening > 0.f && ridge_step_px > 0.f &&
                           sub_iters > 0);
 
-  if (use_talus || use_shock) z_tmp.resize(z.vector.size());
+  if (use_ridge) z_tmp.resize(z.vector.size());
 
-  auto run_talus_ab = clwrapper::Run("hydraulic_particle_talus_retreat",
+  auto run_ridge_ab = clwrapper::Run("hydraulic_particle_ridge_sharpen",
                                      run.get_queue());
-  auto run_talus_ba = clwrapper::Run("hydraulic_particle_talus_retreat",
+  auto run_ridge_ba = clwrapper::Run("hydraulic_particle_ridge_sharpen",
                                      run.get_queue());
 
-  if (use_talus)
+  if (use_ridge)
   {
-    run_talus_ab.bind_buffer("z_in", run.get_buffer("z"));
-    run_talus_ab.bind_buffer<float>("z_out", z_tmp);
-    run_talus_ab.bind_buffer("bedrock", run.get_buffer("bedrock"));
-    run_talus_ab.bind_buffer("erodibility", run.get_buffer("erodibility"));
-    run_talus_ab.bind_arguments(shape.x,
+    run_ridge_ab.bind_buffer("z_in", run.get_buffer("z"));
+    run_ridge_ab.bind_buffer<float>("z_out", z_tmp);
+    run_ridge_ab.bind_buffer("bedrock", run.get_buffer("bedrock"));
+    run_ridge_ab.bind_buffer("erodibility", run.get_buffer("erodibility"));
+    run_ridge_ab.bind_arguments(shape.x,
                                 shape.y,
                                 seed,
-                                cell_talus,
-                                talus_retreat_rate,
+                                ridge_step_px,
                                 flow_noise,
                                 p_bedrock ? 1 : 0,
                                 p_erodibility ? 1 : 0);
 
-    run_talus_ba.bind_buffer("z_in", run_talus_ab.get_buffer("z_out"));
-    run_talus_ba.bind_buffer("z_out", run.get_buffer("z"));
-    run_talus_ba.bind_buffer("bedrock", run.get_buffer("bedrock"));
-    run_talus_ba.bind_buffer("erodibility", run.get_buffer("erodibility"));
-    run_talus_ba.bind_arguments(shape.x,
+    run_ridge_ba.bind_buffer("z_in", run_ridge_ab.get_buffer("z_out"));
+    run_ridge_ba.bind_buffer("z_out", run.get_buffer("z"));
+    run_ridge_ba.bind_buffer("bedrock", run.get_buffer("bedrock"));
+    run_ridge_ba.bind_buffer("erodibility", run.get_buffer("erodibility"));
+    run_ridge_ba.bind_arguments(shape.x,
                                 shape.y,
                                 seed,
-                                cell_talus,
-                                talus_retreat_rate,
+                                ridge_step_px,
                                 flow_noise,
                                 p_bedrock ? 1 : 0,
                                 p_erodibility ? 1 : 0);
   }
 
-  auto run_shock_ab = clwrapper::Run("hydraulic_particle_ridge_sharpen",
-                                     run.get_queue());
-  auto run_shock_ba = clwrapper::Run("hydraulic_particle_ridge_sharpen",
-                                     run.get_queue());
-
-  if (use_shock)
-  {
-    run_shock_ab.bind_buffer("z_in", run.get_buffer("z"));
-    if (use_talus)
-      run_shock_ab.bind_buffer("z_out", run_talus_ab.get_buffer("z_out"));
-    else
-      run_shock_ab.bind_buffer<float>("z_out", z_tmp);
-    run_shock_ab.bind_buffer("bedrock", run.get_buffer("bedrock"));
-    run_shock_ab.bind_buffer("erodibility", run.get_buffer("erodibility"));
-    run_shock_ab.bind_arguments(shape.x,
-                                shape.y,
-                                shock_strength,
-                                p_bedrock ? 1 : 0,
-                                p_erodibility ? 1 : 0);
-
-    run_shock_ba.bind_buffer("z_in", run_shock_ab.get_buffer("z_out"));
-    run_shock_ba.bind_buffer("z_out", run.get_buffer("z"));
-    run_shock_ba.bind_buffer("bedrock", run.get_buffer("bedrock"));
-    run_shock_ba.bind_buffer("erodibility", run.get_buffer("erodibility"));
-    run_shock_ba.bind_arguments(shape.x,
-                                shape.y,
-                                shock_strength,
-                                p_bedrock ? 1 : 0,
-                                p_erodibility ? 1 : 0);
-  }
-
-  for (int iter = 0; iter < iterations; ++iter)
+  for (int iter = 0; iter < eff_iterations; ++iter)
   {
     // last pass gets the remainder so total == nparticles
-    int pass_particles = (iter == iterations - 1)
+    int pass_particles = (iter == eff_iterations - 1)
                              ? nparticles - iter * particles_per_pass
                              : particles_per_pass;
     if (pass_particles <= 0) break;
 
-    // vary seed per pass to avoid repeating the same particle paths
-    std::uint32_t pass_seed = seed +
-                              static_cast<std::uint32_t>(iter) *
-                                  static_cast<std::uint32_t>(pass_particles) *
-                                  2u;
-
+    // vary particle spawn stream per pass while keeping `seed` fixed so
+    // rock hardness and flow deflections persist coherently across passes
     run.set_argument(7, pass_particles);
-    run.set_argument(8, pass_seed);
+    run.set_argument(24, static_cast<std::uint32_t>(iter));
     run.execute_async(pass_particles);
 
-    if (use_talus)
-    {
-      run_talus_ab.set_argument(6, pass_seed);
-      run_talus_ba.set_argument(6, pass_seed);
-
-      for (int s = 0; s < sub_pairs; ++s)
-      {
-        run_talus_ab.execute_async({shape.x, shape.y});
-        run_talus_ba.execute_async({shape.x, shape.y});
-      }
-    }
-
-    if (use_shock)
+    if (use_ridge)
     {
       for (int s = 0; s < sub_pairs; ++s)
       {
-        run_shock_ab.execute_async({shape.x, shape.y});
-        run_shock_ba.execute_async({shape.x, shape.y});
+        run_ridge_ab.execute_async({shape.x, shape.y});
+        run_ridge_ba.execute_async({shape.x, shape.y});
       }
     }
   }
@@ -380,16 +359,17 @@ void hydraulic_particle_multiscale(Array                  &z,
 
       // preserve both erosion and deposition with MISE-style
       // detail-attenuated blending
+      const float eff_warp = warp * (1.f + std::clamp(flow_noise, 0.f, 1.f));
       const Array delta_l = z_coarse - z_coarse_before;
       const Array delta_full = resample_bicubic_warp(
           delta_l,
           z.shape,
-          warp,
+          eff_warp,
           seed + static_cast<std::uint32_t>(i * 37));
       const Array z_up = resample_bicubic_warp(
           z_coarse,
           z.shape,
-          warp,
+          eff_warp,
           seed + static_cast<std::uint32_t>(i * 37));
       const float mix_c = std::clamp(mix, 0.f, 1.f);
 
@@ -403,7 +383,7 @@ void hydraulic_particle_multiscale(Array                  &z,
           const float d_val = delta_full.vector[k];
           const float detail = z.vector[k] - (z_up.vector[k] - d_val);
           const float ad = std::fabs(detail);
-          const float cut = std::fabs(d_val);
+          const float cut = 0.35f * std::fabs(d_val);
           const float z_blend = z_up.vector[k] +
                                 (ad > 0.f ? detail * ad / (ad + cut) : 0.f);
           z.vector[k] = z.vector[k] + mix_c * (z_blend - z.vector[k]);
