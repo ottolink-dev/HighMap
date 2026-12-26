@@ -262,10 +262,10 @@ var NAVTREEINDEX =
 "structhmap_1_1UvTile.html#a86ff2c1d3f3e89da0a7a98bcfa638ca4",
 "structhmap_1_1streaming__detail_1_1TileMesh.html#a5cfd9e4bee86ee8d56e50174cd105a37",
 "test__convolution__scaling_8cpp.html#a31d49750908670f25632492e17379d65",
-"test__gpu__cpu_8cpp.html",
-"test__pdf__sampler_8cpp.html#a4600a1127503cadf4efd2d2cc3e17d46",
-"test__skeleton_8cpp.html#a68e57f8d1eb5cde92fa1d211e08f4985",
-"virtual__texture_8cpp.html"
+"test__forest__seeding_8cpp.html#ae52f610669253c9adf9e2589c80edb39",
+"test__path__squiggle_8cpp.html#af2ea86154b62c3abe45e45e53ee8f0f9",
+"test__skeleton_8cpp.html#a1685dbff31ad4aa6963c4cd4ae8dfeb4",
+"virtual__array_8inl.html#ab533899554e393dbefccf9a5602faa39"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

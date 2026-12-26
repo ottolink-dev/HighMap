@@ -1170,10 +1170,10 @@
         </inbodydescription>
         <location file="HighMap/src/erosion/deposition_fill_holes.cpp" line="33" column="6" bodyfile="HighMap/src/erosion/deposition_fill_holes.cpp" bodystart="33" bodyend="48" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="151" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a76acb93bf5aed29444816b7a03202f94" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1ad9f5bb5b2b6d150237d53eeb034d1245" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::gpu::hydraulic_particle</definition>
-        <argsstring>(Array &amp;z, int nparticles, std::uint32_t seed, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, int iterations=1)</argsstring>
+        <argsstring>(Array &amp;z, int nparticles, std::uint32_t seed, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, int iterations=1, float ridge_sharpening=0.5f, float flow_noise=0.35f)</argsstring>
         <name>hydraulic_particle</name>
         <qualifiedname>hmap::gpu::hydraulic_particle</qualifiedname>
         <param>
@@ -1267,6 +1267,16 @@
           <type>int</type>
           <declname>iterations</declname>
           <defval>1</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>flow_noise</declname>
+          <defval>0.35<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <briefdescription>
 <para>Simulates hydraulic erosion on a heightmap using particle-based flow. </para>
@@ -1422,7 +1432,23 @@
 <parametername>iterations</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Number of multi-pass iterations.</para>
+<para>Number of multi-pass iterations. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ridge_sharpening</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Planar-ridge sharpening strength in [0, 1] (focused erosion, one-sided bank collapse, convex inward normal ridge pinching). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>flow_noise</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Inherent erosion-coupled noise strength in [0, 1] (persistent multi-scale flow deflection, rainfall clustering, and rock-hardness heterogeneity).</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1449,7 +1475,7 @@
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>nparticles<sp/>=<sp/>int(0.5f<sp/>*<sp/>shape.x<sp/>*<sp/>shape.y);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z1<sp/>=<sp/>z0;</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a76acb93bf5aed29444816b7a03202f94" kindref="member">hmap::gpu::hydraulic_particle</ref>(z1,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1ad9f5bb5b2b6d150237d53eeb034d1245" kindref="member">hmap::gpu::hydraulic_particle</ref>(z1,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>nparticles,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>p_bedrock<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,</highlight></codeline>
@@ -1461,12 +1487,15 @@
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>c_capacity<sp/>*/</highlight><highlight class="normal"><sp/>10.f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>c_erosion<sp/>*/</highlight><highlight class="normal"><sp/>0.1f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>c_deposition<sp/>*/</highlight><highlight class="normal"><sp/>0.1f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>c_inertia<sp/>*/</highlight><highlight class="normal"><sp/>0.01f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>c_gravity<sp/>*/</highlight><highlight class="normal"><sp/>1.f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>drag_rate<sp/>*/</highlight><highlight class="normal"><sp/>0.001f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>evap_rate<sp/>*/</highlight><highlight class="normal"><sp/>0.001f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>talus_slope<sp/>*/</highlight><highlight class="normal"><sp/>2.f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>collapse_rate<sp/>*/</highlight><highlight class="normal"><sp/>0.25f,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>iterations<sp/>*/</highlight><highlight class="normal"><sp/>1);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>iterations<sp/>*/</highlight><highlight class="normal"><sp/>1,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>ridge_sharpening<sp/>*/</highlight><highlight class="normal"><sp/>0.5f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>flow_noise<sp/>*/</highlight><highlight class="normal"><sp/>0.35f);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>z1.dump();</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
@@ -1475,17 +1504,17 @@
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>elevation_strength<sp/>*/</highlight><highlight class="normal"><sp/>0.05f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>slope_strength<sp/>*/</highlight><highlight class="normal"><sp/>0.f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>slope_limit<sp/>*/</highlight><highlight class="normal"><sp/>0.f);</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a76acb93bf5aed29444816b7a03202f94" kindref="member">hmap::gpu::hydraulic_particle</ref>(z2,<sp/>nparticles,<sp/>seed,<sp/>&amp;zb2);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1ad9f5bb5b2b6d150237d53eeb034d1245" kindref="member">hmap::gpu::hydraulic_particle</ref>(z2,<sp/>nparticles,<sp/>seed,<sp/>&amp;zb2);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z3<sp/>=<sp/>z0;</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>zb3<sp/>=<sp/><ref refid="namespacehmap_1ae80026143790cc7a8f0dd1f4c7bc8e24" kindref="member">hmap::generate_bedrock</ref>(z3,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>elevation_strength<sp/>*/</highlight><highlight class="normal"><sp/>0.f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>slope_strength<sp/>*/</highlight><highlight class="normal"><sp/>0.1f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>slope_limit<sp/>*/</highlight><highlight class="normal"><sp/>2.f<sp/>/<sp/>shape.x);</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a76acb93bf5aed29444816b7a03202f94" kindref="member">hmap::gpu::hydraulic_particle</ref>(z3,<sp/>nparticles,<sp/>seed,<sp/>&amp;zb3);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1ad9f5bb5b2b6d150237d53eeb034d1245" kindref="member">hmap::gpu::hydraulic_particle</ref>(z3,<sp/>nparticles,<sp/>seed,<sp/>&amp;zb3);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z4<sp/>=<sp/>z0;</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a4f810f2fc8d07817fd3dd6e13df3fac2" kindref="member">hmap::gpu::hydraulic_particle_multiscale</ref>(</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a4ee9ea39c6c2548422b8cd8caa38fc21" kindref="member">hmap::gpu::hydraulic_particle_multiscale</ref>(</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>z4,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>steps_per_level<sp/>*/</highlight><highlight class="normal"><sp/>{16,<sp/>8,<sp/>4,<sp/>2,<sp/>1},</highlight></codeline>
@@ -1505,7 +1534,10 @@
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>evap_rate<sp/>*/</highlight><highlight class="normal"><sp/>0.001f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>talus_slope<sp/>*/</highlight><highlight class="normal"><sp/>2.f,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>collapse_rate<sp/>*/</highlight><highlight class="normal"><sp/>0.25f,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>mix<sp/>*/</highlight><highlight class="normal"><sp/>0.8f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>mix<sp/>*/</highlight><highlight class="normal"><sp/>0.8f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>warp<sp/>*/</highlight><highlight class="normal"><sp/>0.35f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>ridge_sharpening<sp/>*/</highlight><highlight class="normal"><sp/>0.9f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>flow_noise<sp/>*/</highlight><highlight class="normal"><sp/>0.95f);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>output</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
@@ -1526,12 +1558,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_particle.cpp" line="24" column="6" bodyfile="HighMap/src/erosion/hydraulic_particle.cpp" bodystart="24" bodyend="122" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="189" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_particle.cpp" line="48" column="6" bodyfile="HighMap/src/erosion/hydraulic_particle.cpp" bodystart="48" bodyend="239" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="195" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1adfe5eed8a424f9bf4fcbccf87027016e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a3c59960603058ebdf67ea7dfddb470bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::gpu::hydraulic_particle</definition>
-        <argsstring>(Array &amp;z, const Array *p_mask, int nparticles, std::uint32_t seed, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, int iterations=1)</argsstring>
+        <argsstring>(Array &amp;z, const Array *p_mask, int nparticles, std::uint32_t seed, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, int iterations=1, float ridge_sharpening=0.5f, float flow_noise=0.35f)</argsstring>
         <name>hydraulic_particle</name>
         <qualifiedname>hmap::gpu::hydraulic_particle</qualifiedname>
         <param>
@@ -1630,18 +1662,28 @@
           <declname>iterations</declname>
           <defval>1</defval>
         </param>
+        <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>flow_noise</declname>
+          <defval>0.35<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_particle.cpp" line="124" column="6" bodyfile="HighMap/src/erosion/hydraulic_particle.cpp" bodystart="124" bodyend="169" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="209" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_particle.cpp" line="241" column="6" bodyfile="HighMap/src/erosion/hydraulic_particle.cpp" bodystart="241" bodyend="290" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="217" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a4f810f2fc8d07817fd3dd6e13df3fac2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a4ee9ea39c6c2548422b8cd8caa38fc21" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::gpu::hydraulic_particle_multiscale</definition>
-        <argsstring>(Array &amp;z, std::uint32_t seed, const std::vector&lt; int &gt; &amp;steps_per_level={4, 2, 1}, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float particles_ratio=0.5f, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, float mix=1.f, float warp=0.35f)</argsstring>
+        <argsstring>(Array &amp;z, std::uint32_t seed, const std::vector&lt; int &gt; &amp;steps_per_level={4, 2, 1}, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float particles_ratio=0.5f, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, float mix=1.f, float warp=0.35f, float ridge_sharpening=0.5f, float flow_noise=0.35f)</argsstring>
         <name>hydraulic_particle_multiscale</name>
         <qualifiedname>hmap::gpu::hydraulic_particle_multiscale</qualifiedname>
         <param>
@@ -1745,6 +1787,16 @@
         <param>
           <type>float</type>
           <declname>warp</declname>
+          <defval>0.35<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>flow_noise</declname>
           <defval>0.35<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <briefdescription>
@@ -1920,17 +1972,33 @@
 <para>Domain warp amplitude during upsampling. </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ridge_sharpening</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Planar-ridge sharpening strength in [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>flow_noise</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Inherent erosion-coupled noise strength in [0, 1]. </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_particle.cpp" line="171" column="6" bodyfile="HighMap/src/erosion/hydraulic_particle.cpp" bodystart="171" bodyend="300" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="259" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_particle.cpp" line="292" column="6" bodyfile="HighMap/src/erosion/hydraulic_particle.cpp" bodystart="292" bodyend="450" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="271" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a2203794d5be3398404871a11d42236c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a12b3a04ceb2123ed1420fe3dc7cc7451" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::gpu::hydraulic_particle_multiscale</definition>
-        <argsstring>(Array &amp;z, const Array *p_mask, std::uint32_t seed, const std::vector&lt; int &gt; &amp;steps_per_level={4, 2, 1}, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float particles_ratio=0.5f, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, float mix=1.f, float warp=0.35f)</argsstring>
+        <argsstring>(Array &amp;z, const Array *p_mask, std::uint32_t seed, const std::vector&lt; int &gt; &amp;steps_per_level={4, 2, 1}, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float particles_ratio=0.5f, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, float mix=1.f, float warp=0.35f, float ridge_sharpening=0.5f, float flow_noise=0.35f)</argsstring>
         <name>hydraulic_particle_multiscale</name>
         <qualifiedname>hmap::gpu::hydraulic_particle_multiscale</qualifiedname>
         <param>
@@ -2040,13 +2108,23 @@
           <declname>warp</declname>
           <defval>0.35<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
+        <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>flow_noise</declname>
+          <defval>0.35<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_particle.cpp" line="302" column="6" bodyfile="HighMap/src/erosion/hydraulic_particle.cpp" bodystart="302" bodyend="351" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="282" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_particle.cpp" line="452" column="6" bodyfile="HighMap/src/erosion/hydraulic_particle.cpp" bodystart="452" bodyend="505" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="296" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a824f35d738bc4854524ede1f5663ab39" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2227,7 +2305,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" line="157" column="6" bodyfile="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" bodystart="157" bodyend="189" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="326" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" line="157" column="6" bodyfile="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" bodystart="157" bodyend="189" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="342" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1af8893c7f1ae300a5bd801d4e8a2bf425" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2353,7 +2431,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" line="191" column="6" bodyfile="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" bodystart="191" bodyend="252" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="334" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" line="191" column="6" bodyfile="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" bodystart="191" bodyend="252" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="350" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a44a762380f00cd1edc09f98468095215" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2475,7 +2553,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" line="254" column="6" bodyfile="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" bodystart="254" bodyend="286" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="367" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" line="254" column="6" bodyfile="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" bodystart="254" bodyend="286" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="383" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a3cda61667294854da3121eb533b5e09f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2602,7 +2680,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" line="288" column="6" bodyfile="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" bodystart="288" bodyend="373" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="375" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" line="288" column="6" bodyfile="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" bodystart="288" bodyend="373" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="391" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a4a29a21e5ac10606f3c627634e05239e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2794,7 +2872,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_procedural.cpp" line="28" column="6" bodyfile="HighMap/src/erosion/hydraulic_procedural.cpp" bodystart="28" bodyend="220" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="409" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_procedural.cpp" line="28" column="6" bodyfile="HighMap/src/erosion/hydraulic_procedural.cpp" bodystart="28" bodyend="220" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="425" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a94d19b56021e80f12c84d4a2f181ce2b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3001,7 +3079,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_procedural.cpp" line="222" column="6" bodyfile="HighMap/src/erosion/hydraulic_procedural.cpp" bodystart="222" bodyend="297" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="442" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_procedural.cpp" line="222" column="6" bodyfile="HighMap/src/erosion/hydraulic_procedural.cpp" bodystart="222" bodyend="297" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="458" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a52a140338d8fb6156048e4ddd2fe3e50" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3140,7 +3218,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_procedural.cpp" line="299" column="6" bodyfile="HighMap/src/erosion/hydraulic_procedural.cpp" bodystart="299" bodyend="391" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="469" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_procedural.cpp" line="299" column="6" bodyfile="HighMap/src/erosion/hydraulic_procedural.cpp" bodystart="299" bodyend="391" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="485" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a9749d24b9dd9bed8ee333910951db395" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3253,7 +3331,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_schott_gpu.cpp" line="19" column="6" bodyfile="HighMap/src/erosion/hydraulic_schott_gpu.cpp" bodystart="19" bodyend="129" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="507" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_schott_gpu.cpp" line="19" column="6" bodyfile="HighMap/src/erosion/hydraulic_schott_gpu.cpp" bodystart="19" bodyend="129" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="523" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a5c1876b2e51810f38bc75c192187c8cc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3329,7 +3407,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_schott_gpu.cpp" line="131" column="6" bodyfile="HighMap/src/erosion/hydraulic_schott_gpu.cpp" bodystart="131" bodyend="179" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="521" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_schott_gpu.cpp" line="131" column="6" bodyfile="HighMap/src/erosion/hydraulic_schott_gpu.cpp" bodystart="131" bodyend="179" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="537" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1aa3c0fc5295f81856967feed8cf87f711" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3377,7 +3455,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_schott_gpu.cpp" line="181" column="6" bodyfile="HighMap/src/erosion/hydraulic_schott_gpu.cpp" bodystart="181" bodyend="261" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="536" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_schott_gpu.cpp" line="181" column="6" bodyfile="HighMap/src/erosion/hydraulic_schott_gpu.cpp" bodystart="181" bodyend="261" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="552" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ac453b718c9bf142a8b4966c505ddde13" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3464,7 +3542,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="26" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="26" bodyend="128" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="545" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="26" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="26" bodyend="128" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="561" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a812cf69847ece965fcbbac7eb57eac00" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3555,7 +3633,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="130" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="130" bodyend="189" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="562" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="130" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="130" bodyend="189" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="578" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a4d3af5c9b4e93ddbf5bcc37ea41c6df4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3662,7 +3740,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="191" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="191" bodyend="312" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="580" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="191" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="191" bodyend="312" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="596" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a1d7d7824eaac491f9f5f4c79d7b41d0a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3773,7 +3851,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="314" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="314" bodyend="385" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="601" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="314" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="314" bodyend="385" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="617" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a548895d6665a5466b8541122338b59a9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3877,7 +3955,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_vpipes_gpu.cpp" line="21" column="6" bodyfile="HighMap/src/erosion/hydraulic_vpipes_gpu.cpp" bodystart="21" bodyend="275" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="623" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_vpipes_gpu.cpp" line="21" column="6" bodyfile="HighMap/src/erosion/hydraulic_vpipes_gpu.cpp" bodystart="21" bodyend="275" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="639" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a3faa3e769849fbcc7784d130c05f99a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>

@@ -15222,7 +15222,7 @@ additional_depth)</span>.</li>
 <div class="line">  <span class="keywordtype">int</span> nparticles = int(0.5f * shape.x * shape.y);</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> z1 = z0;</div>
-<div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#a76acb93bf5aed29444816b7a03202f94">hmap::gpu::hydraulic_particle</a>(z1,</div>
+<div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#ad9f5bb5b2b6d150237d53eeb034d1245">hmap::gpu::hydraulic_particle</a>(z1,</div>
 <div class="line">                                nparticles,</div>
 <div class="line">                                seed,</div>
 <div class="line">                                <span class="comment">/* p_bedrock */</span> <span class="keyword">nullptr</span>,</div>
@@ -15234,12 +15234,15 @@ additional_depth)</span>.</li>
 <div class="line">                                <span class="comment">/* c_capacity */</span> 10.f,</div>
 <div class="line">                                <span class="comment">/* c_erosion */</span> 0.1f,</div>
 <div class="line">                                <span class="comment">/* c_deposition */</span> 0.1f,</div>
+<div class="line">                                <span class="comment">/* c_inertia */</span> 0.01f,</div>
 <div class="line">                                <span class="comment">/* c_gravity */</span> 1.f,</div>
 <div class="line">                                <span class="comment">/* drag_rate */</span> 0.001f,</div>
 <div class="line">                                <span class="comment">/* evap_rate */</span> 0.001f,</div>
 <div class="line">                                <span class="comment">/* talus_slope */</span> 2.f,</div>
 <div class="line">                                <span class="comment">/* collapse_rate */</span> 0.25f,</div>
-<div class="line">                                <span class="comment">/* iterations */</span> 1);</div>
+<div class="line">                                <span class="comment">/* iterations */</span> 1,</div>
+<div class="line">                                <span class="comment">/* ridge_sharpening */</span> 0.5f,</div>
+<div class="line">                                <span class="comment">/* flow_noise */</span> 0.35f);</div>
 <div class="line"> </div>
 <div class="line">  z1.dump();</div>
 <div class="line"> </div>
@@ -15248,17 +15251,17 @@ additional_depth)</span>.</li>
 <div class="line">                                    <span class="comment">/* elevation_strength */</span> 0.05f,</div>
 <div class="line">                                    <span class="comment">/* slope_strength */</span> 0.f,</div>
 <div class="line">                                    <span class="comment">/* slope_limit */</span> 0.f);</div>
-<div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#a76acb93bf5aed29444816b7a03202f94">hmap::gpu::hydraulic_particle</a>(z2, nparticles, seed, &amp;zb2);</div>
+<div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#ad9f5bb5b2b6d150237d53eeb034d1245">hmap::gpu::hydraulic_particle</a>(z2, nparticles, seed, &amp;zb2);</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> z3 = z0;</div>
 <div class="line">  <span class="keyword">auto</span> zb3 = <a class="code hl_function" href="#ae80026143790cc7a8f0dd1f4c7bc8e24">hmap::generate_bedrock</a>(z3,</div>
 <div class="line">                                    <span class="comment">/* elevation_strength */</span> 0.f,</div>
 <div class="line">                                    <span class="comment">/* slope_strength */</span> 0.1f,</div>
 <div class="line">                                    <span class="comment">/* slope_limit */</span> 2.f / shape.x);</div>
-<div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#a76acb93bf5aed29444816b7a03202f94">hmap::gpu::hydraulic_particle</a>(z3, nparticles, seed, &amp;zb3);</div>
+<div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#ad9f5bb5b2b6d150237d53eeb034d1245">hmap::gpu::hydraulic_particle</a>(z3, nparticles, seed, &amp;zb3);</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> z4 = z0;</div>
-<div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#a4f810f2fc8d07817fd3dd6e13df3fac2">hmap::gpu::hydraulic_particle_multiscale</a>(</div>
+<div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#a4ee9ea39c6c2548422b8cd8caa38fc21">hmap::gpu::hydraulic_particle_multiscale</a>(</div>
 <div class="line">      z4,</div>
 <div class="line">      seed,</div>
 <div class="line">      <span class="comment">/* steps_per_level */</span> {16, 8, 4, 2, 1},</div>
@@ -15278,7 +15281,10 @@ additional_depth)</span>.</li>
 <div class="line">      <span class="comment">/* evap_rate */</span> 0.001f,</div>
 <div class="line">      <span class="comment">/* talus_slope */</span> 2.f,</div>
 <div class="line">      <span class="comment">/* collapse_rate */</span> 0.25f,</div>
-<div class="line">      <span class="comment">/* mix */</span> 0.8f);</div>
+<div class="line">      <span class="comment">/* mix */</span> 0.8f,</div>
+<div class="line">      <span class="comment">/* warp */</span> 0.35f,</div>
+<div class="line">      <span class="comment">/* ridge_sharpening */</span> 0.9f,</div>
+<div class="line">      <span class="comment">/* flow_noise */</span> 0.95f);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// --- output</span></div>
 <div class="line"> </div>
@@ -15293,8 +15299,8 @@ additional_depth)</span>.</li>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9">hmap::Cmap::TERRAIN</a>,</div>
 <div class="line">                          <span class="keyword">true</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_1_1gpu_html_a4f810f2fc8d07817fd3dd6e13df3fac2"><div class="ttname"><a href="namespacehmap_1_1gpu.html#a4f810f2fc8d07817fd3dd6e13df3fac2">hmap::gpu::hydraulic_particle_multiscale</a></div><div class="ttdeci">void hydraulic_particle_multiscale(Array &amp;z, std::uint32_t seed, const std::vector&lt; int &gt; &amp;steps_per_level={4, 2, 1}, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float particles_ratio=0.5f, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, float mix=1.f, float warp=0.35f)</div><div class="ttdoc">Multiscale particle-based hydraulic erosion cascade.</div><div class="ttdef"><b>Definition</b> hydraulic_particle.cpp:171</div></div>
-<div class="ttc" id="anamespacehmap_1_1gpu_html_a76acb93bf5aed29444816b7a03202f94"><div class="ttname"><a href="namespacehmap_1_1gpu.html#a76acb93bf5aed29444816b7a03202f94">hmap::gpu::hydraulic_particle</a></div><div class="ttdeci">void hydraulic_particle(Array &amp;z, int nparticles, std::uint32_t seed, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, int iterations=1)</div><div class="ttdoc">Simulates hydraulic erosion on a heightmap using particle-based flow.</div><div class="ttdef"><b>Definition</b> hydraulic_particle.cpp:24</div></div>
+<div class="ttc" id="anamespacehmap_1_1gpu_html_a4ee9ea39c6c2548422b8cd8caa38fc21"><div class="ttname"><a href="namespacehmap_1_1gpu.html#a4ee9ea39c6c2548422b8cd8caa38fc21">hmap::gpu::hydraulic_particle_multiscale</a></div><div class="ttdeci">void hydraulic_particle_multiscale(Array &amp;z, std::uint32_t seed, const std::vector&lt; int &gt; &amp;steps_per_level={4, 2, 1}, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float particles_ratio=0.5f, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, float mix=1.f, float warp=0.35f, float ridge_sharpening=0.5f, float flow_noise=0.35f)</div><div class="ttdoc">Multiscale particle-based hydraulic erosion cascade.</div><div class="ttdef"><b>Definition</b> hydraulic_particle.cpp:292</div></div>
+<div class="ttc" id="anamespacehmap_1_1gpu_html_ad9f5bb5b2b6d150237d53eeb034d1245"><div class="ttname"><a href="namespacehmap_1_1gpu.html#ad9f5bb5b2b6d150237d53eeb034d1245">hmap::gpu::hydraulic_particle</a></div><div class="ttdeci">void hydraulic_particle(Array &amp;z, int nparticles, std::uint32_t seed, const Array *p_bedrock=nullptr, const Array *p_erodibility=nullptr, const Array *p_moisture_map=nullptr, const Array *p_elevation_shift=nullptr, Array *p_erosion_map=nullptr, Array *p_deposition_map=nullptr, float c_capacity=10.f, float c_erosion=0.05f, float c_deposition=0.05f, float c_inertia=0.01f, float c_gravity=1.f, float drag_rate=0.001f, float evap_rate=0.001f, float talus_slope=2.f, float collapse_rate=0.1f, int iterations=1, float ridge_sharpening=0.5f, float flow_noise=0.35f)</div><div class="ttdoc">Simulates hydraulic erosion on a heightmap using particle-based flow.</div><div class="ttdef"><b>Definition</b> hydraulic_particle.cpp:48</div></div>
 <div class="ttc" id="anamespacehmap_html_a55542a66f890ef9ecf5f82af2c23a0cfa71a3d57896b6c2d066433962e74e8961"><div class="ttname"><a href="#a55542a66f890ef9ecf5f82af2c23a0cfa71a3d57896b6c2d066433962e74e8961">hmap::PRIM_CONE_SMOOTH</a></div><div class="ttdeci">@ PRIM_CONE_SMOOTH</div><div class="ttdef"><b>Definition</b> functions.hpp:27</div></div>
 <div class="ttc" id="anamespacehmap_html_ae80026143790cc7a8f0dd1f4c7bc8e24"><div class="ttname"><a href="#ae80026143790cc7a8f0dd1f4c7bc8e24">hmap::generate_bedrock</a></div><div class="ttdeci">Array generate_bedrock(const Array &amp;z, float elevation_strength, float slope_strength, float slope_limit, float zmin=0.f, float zmax=-1.f)</div><div class="ttdoc">Generates a modified bedrock heightmap from an input elevation array.</div><div class="ttdef"><b>Definition</b> generate_bedrock.cpp:12</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
@@ -57800,7 +57806,7 @@ off" values that fall below the threshold, which can be useful for filtering out
 <div class="line">                                  shape,</div>
 <div class="line">                                  {4.f, 4.f},</div>
 <div class="line">                                  seed);</div>
-<div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#a76acb93bf5aed29444816b7a03202f94">hmap::gpu::hydraulic_particle</a>(z, 30000, seed);</div>
+<div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#ad9f5bb5b2b6d150237d53eeb034d1245">hmap::gpu::hydraulic_particle</a>(z, 30000, seed);</div>
 <div class="line">  <a class="code hl_function" href="#a262e6495cb2d02598f36a2b46114b2b4">hmap::remap</a>(z);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// loose symmetry parameters</span></div>
@@ -58958,7 +58964,7 @@ factor)^2</span>: large exemplars with small <span class="tt">analysis_stride</s
 <div class="line">                                         {2.f, 2.f},</div>
 <div class="line">                                         seed + 1);</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#a76acb93bf5aed29444816b7a03202f94">hmap::gpu::hydraulic_particle</a>(exemplar, 500000, seed);</div>
+<div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#ad9f5bb5b2b6d150237d53eeb034d1245">hmap::gpu::hydraulic_particle</a>(exemplar, 500000, seed);</div>
 <div class="line">  <a class="code hl_function" href="#a262e6495cb2d02598f36a2b46114b2b4">hmap::remap</a>(exemplar);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// smooth, low-resolution input terrain to amplify</span></div>

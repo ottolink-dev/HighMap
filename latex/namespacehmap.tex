@@ -10566,7 +10566,7 @@ This function adjusts elevations based on overall height and local slope\+:
 \DoxyCodeLine{\ \ \textcolor{keywordtype}{int}\ nparticles\ =\ int(0.5f\ *\ shape.x\ *\ shape.y);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ z1\ =\ z0;}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_a76acb93bf5aed29444816b7a03202f94}{hmap::gpu::hydraulic\_particle}}(z1,}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_ad9f5bb5b2b6d150237d53eeb034d1245}{hmap::gpu::hydraulic\_particle}}(z1,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nparticles,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ p\_bedrock\ */}\ \textcolor{keyword}{nullptr},}
@@ -10578,12 +10578,15 @@ This function adjusts elevations based on overall height and local slope\+:
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ c\_capacity\ */}\ 10.f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ c\_erosion\ */}\ 0.1f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ c\_deposition\ */}\ 0.1f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ c\_inertia\ */}\ 0.01f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ c\_gravity\ */}\ 1.f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ drag\_rate\ */}\ 0.001f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ evap\_rate\ */}\ 0.001f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ talus\_slope\ */}\ 2.f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ collapse\_rate\ */}\ 0.25f,}
-\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ iterations\ */}\ 1);}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ iterations\ */}\ 1,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ ridge\_sharpening\ */}\ 0.5f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ flow\_noise\ */}\ 0.35f);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ z1.dump();}
 \DoxyCodeLine{}
@@ -10592,17 +10595,17 @@ This function adjusts elevations based on overall height and local slope\+:
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ elevation\_strength\ */}\ 0.05f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ slope\_strength\ */}\ 0.f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ slope\_limit\ */}\ 0.f);}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_a76acb93bf5aed29444816b7a03202f94}{hmap::gpu::hydraulic\_particle}}(z2,\ nparticles,\ seed,\ \&zb2);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_ad9f5bb5b2b6d150237d53eeb034d1245}{hmap::gpu::hydraulic\_particle}}(z2,\ nparticles,\ seed,\ \&zb2);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ z3\ =\ z0;}
 \DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ zb3\ =\ \mbox{\hyperlink{namespacehmap_ae80026143790cc7a8f0dd1f4c7bc8e24}{hmap::generate\_bedrock}}(z3,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ elevation\_strength\ */}\ 0.f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ slope\_strength\ */}\ 0.1f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ slope\_limit\ */}\ 2.f\ /\ shape.x);}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_a76acb93bf5aed29444816b7a03202f94}{hmap::gpu::hydraulic\_particle}}(z3,\ nparticles,\ seed,\ \&zb3);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_ad9f5bb5b2b6d150237d53eeb034d1245}{hmap::gpu::hydraulic\_particle}}(z3,\ nparticles,\ seed,\ \&zb3);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ z4\ =\ z0;}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_a4f810f2fc8d07817fd3dd6e13df3fac2}{hmap::gpu::hydraulic\_particle\_multiscale}}(}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_a4ee9ea39c6c2548422b8cd8caa38fc21}{hmap::gpu::hydraulic\_particle\_multiscale}}(}
 \DoxyCodeLine{\ \ \ \ \ \ z4,}
 \DoxyCodeLine{\ \ \ \ \ \ seed,}
 \DoxyCodeLine{\ \ \ \ \ \ \textcolor{comment}{/*\ steps\_per\_level\ */}\ \{16,\ 8,\ 4,\ 2,\ 1\},}
@@ -10622,7 +10625,10 @@ This function adjusts elevations based on overall height and local slope\+:
 \DoxyCodeLine{\ \ \ \ \ \ \textcolor{comment}{/*\ evap\_rate\ */}\ 0.001f,}
 \DoxyCodeLine{\ \ \ \ \ \ \textcolor{comment}{/*\ talus\_slope\ */}\ 2.f,}
 \DoxyCodeLine{\ \ \ \ \ \ \textcolor{comment}{/*\ collapse\_rate\ */}\ 0.25f,}
-\DoxyCodeLine{\ \ \ \ \ \ \textcolor{comment}{/*\ mix\ */}\ 0.8f);}
+\DoxyCodeLine{\ \ \ \ \ \ \textcolor{comment}{/*\ mix\ */}\ 0.8f,}
+\DoxyCodeLine{\ \ \ \ \ \ \textcolor{comment}{/*\ warp\ */}\ 0.35f,}
+\DoxyCodeLine{\ \ \ \ \ \ \textcolor{comment}{/*\ ridge\_sharpening\ */}\ 0.9f,}
+\DoxyCodeLine{\ \ \ \ \ \ \textcolor{comment}{/*\ flow\_noise\ */}\ 0.95f);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{comment}{//\ -\/-\/-\/\ output}}
 \DoxyCodeLine{}
@@ -38106,7 +38112,7 @@ This function creates a heightmap with recognizable symmetrical macro features w
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ shape,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{4.f,\ 4.f\},}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed);}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_a76acb93bf5aed29444816b7a03202f94}{hmap::gpu::hydraulic\_particle}}(z,\ 30000,\ seed);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_ad9f5bb5b2b6d150237d53eeb034d1245}{hmap::gpu::hydraulic\_particle}}(z,\ 30000,\ seed);}
 \DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a262e6495cb2d02598f36a2b46114b2b4}{hmap::remap}}(z);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{comment}{//\ loose\ symmetry\ parameters}}
@@ -39015,7 +39021,7 @@ Memory usage scales with the number of atoms times {\ttfamily (patch\+\_\+size \
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{2.f,\ 2.f\},}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed\ +\ 1);}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_a76acb93bf5aed29444816b7a03202f94}{hmap::gpu::hydraulic\_particle}}(exemplar,\ 500000,\ seed);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_ad9f5bb5b2b6d150237d53eeb034d1245}{hmap::gpu::hydraulic\_particle}}(exemplar,\ 500000,\ seed);}
 \DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a262e6495cb2d02598f36a2b46114b2b4}{hmap::remap}}(exemplar);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{comment}{//\ smooth,\ low-\/resolution\ input\ terrain\ to\ amplify}}
