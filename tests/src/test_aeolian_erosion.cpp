@@ -1,9 +1,9 @@
+#include <cmath>
+
 #include "highmap.hpp"
 #include "highmap/erosion/aeolian_erosion.hpp"
 
 #include <gtest/gtest.h>
-
-#include <cmath>
 
 using namespace hmap;
 

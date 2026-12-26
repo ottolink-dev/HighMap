@@ -636,6 +636,225 @@ TEST(HydraulicParticleGPU, ErodibilityInput)
   EXPECT_GT(erosion_right, erosion_left * 5.f);
 }
 
+TEST(HydraulicParticleGPU, FlatTerrainUnchangedWithNoiseAndSharpening)
+{
+  hmap::gpu::init_opencl();
+
+  glm::ivec2 shape = {64, 64};
+  Array      z0(shape, 0.5f);
+  Array      z = z0;
+
+  gpu::hydraulic_particle(z,
+                          2000,
+                          42,
+                          /* p_bedrock */ nullptr,
+                          /* p_erodibility */ nullptr,
+                          /* p_moisture_map */ nullptr,
+                          /* p_elevation_shift */ nullptr,
+                          /* p_erosion_map */ nullptr,
+                          /* p_deposition_map */ nullptr,
+                          /* c_capacity */ 10.f,
+                          /* c_erosion */ 0.05f,
+                          /* c_deposition */ 0.05f,
+                          /* c_inertia */ 0.01f,
+                          /* c_gravity */ 1.f,
+                          /* drag_rate */ 0.001f,
+                          /* evap_rate */ 0.001f,
+                          /* talus_slope */ 2.f,
+                          /* collapse_rate */ 0.1f,
+                          /* iterations */ 2,
+                          /* ridge_sharpening */ 0.8f,
+                          /* flow_noise */ 0.8f);
+
+  EXPECT_TRUE(assert_almost_equal(z, z0, 1e-5f));
+}
+
+TEST(HydraulicParticleGPU, RidgeSharpeningMaximumPrincipleAndFinite)
+{
+  hmap::gpu::init_opencl();
+
+  glm::ivec2 shape = {64, 64};
+  glm::vec2  kw = {4.f, 4.f};
+  Array      z0 = noise_fbm(NoiseType::PERLIN, shape, kw, 42);
+  Array      z_base = z0;
+  Array      z_sharp = z0;
+
+  gpu::hydraulic_particle(z_base,
+                          3000,
+                          123,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          10.f,
+                          0.05f,
+                          0.05f,
+                          0.01f,
+                          1.f,
+                          0.001f,
+                          0.001f,
+                          2.f,
+                          0.1f,
+                          2,
+                          /* ridge_sharpening */ 0.f,
+                          /* flow_noise */ 0.f);
+
+  gpu::hydraulic_particle(z_sharp,
+                          3000,
+                          123,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          10.f,
+                          0.05f,
+                          0.05f,
+                          0.01f,
+                          1.f,
+                          0.001f,
+                          0.001f,
+                          2.f,
+                          0.1f,
+                          2,
+                          /* ridge_sharpening */ 0.6f,
+                          /* flow_noise */ 0.35f);
+
+  const float z0_max = z0.max();
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+    {
+      EXPECT_FALSE(std::isnan(z_sharp(i, j)));
+      EXPECT_FALSE(std::isinf(z_sharp(i, j)));
+      EXPECT_LE(z_sharp(i, j), z0_max + 1e-4f);
+    }
+
+  EXPECT_FALSE(assert_almost_equal(z_base, z_sharp, 1e-5f));
+}
+
+TEST(HydraulicParticleGPU, MultiscaleFiniteAndRespectsBedrock)
+{
+  hmap::gpu::init_opencl();
+
+  glm::ivec2 shape = {64, 64};
+  glm::vec2  kw = {4.f, 4.f};
+  Array      z0 = noise_fbm(NoiseType::PERLIN, shape, kw, 7);
+  Array      bedrock = z0 - 0.1f;
+  Array      z = z0;
+
+  gpu::hydraulic_particle_multiscale(z, 7, {2, 1}, &bedrock);
+
+  EXPECT_EQ(z.shape, shape);
+  EXPECT_FALSE(assert_almost_equal(z, z0));
+
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+    {
+      EXPECT_FALSE(std::isnan(z(i, j)));
+      EXPECT_FALSE(std::isinf(z(i, j)));
+      EXPECT_GE(z(i, j), bedrock(i, j) - 1e-5f);
+    }
+}
+
+TEST(HydraulicParticleGPU, RidgeSharpeningSharpensSmoothRidgeAndRespectsMax)
+{
+  hmap::gpu::init_opencl();
+
+  // smooth 1D Gaussian ridge along x (uniform along y)
+  glm::ivec2 shape = {64, 64};
+  Array      z0(shape);
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+    {
+      float dx = (static_cast<float>(i) - 31.5f) / 10.f;
+      z0(i, j) = std::exp(-0.5f * dx * dx);
+    }
+
+  Array z_base = z0;
+  Array z_sharp = z0;
+  Array erodibility_high(shape, 3.f); // test CFL/max-principle safety when > 1
+
+  gpu::hydraulic_particle(z_base,
+                          2000,
+                          42,
+                          nullptr,
+                          &erodibility_high,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          10.f,
+                          0.05f,
+                          0.05f,
+                          0.01f,
+                          1.f,
+                          0.001f,
+                          0.001f,
+                          2.f,
+                          0.1f,
+                          2,
+                          /* ridge_sharpening */ 0.f,
+                          /* flow_noise */ 0.f);
+
+  gpu::hydraulic_particle(z_sharp,
+                          2000,
+                          42,
+                          nullptr,
+                          &erodibility_high,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          10.f,
+                          0.05f,
+                          0.05f,
+                          0.01f,
+                          1.f,
+                          0.001f,
+                          0.001f,
+                          2.f,
+                          0.1f,
+                          2,
+                          /* ridge_sharpening */ 0.8f,
+                          /* flow_noise */ 0.35f);
+
+  // discrete maximum principle (interior, excluding linear border
+  // extrapolation) & finite values everywhere even with erodibility = 3.f
+  const float z0_max = z0.max();
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+    {
+      EXPECT_FALSE(std::isnan(z_sharp(i, j)));
+      EXPECT_FALSE(std::isinf(z_sharp(i, j)));
+      if (i > 0 && i < shape.x - 1 && j > 0 && j < shape.y - 1)
+      {
+        EXPECT_LE(z_sharp(i, j), z0_max + 1e-4f);
+      }
+    }
+
+  // ridge crest should have stronger negative second derivative (sharper V
+  // crest) when ridge_sharpening > 0
+  auto mean_crest_laplacian = [&](const Array &a)
+  {
+    float sum = 0.f;
+    int   cnt = 0;
+    for (int j = 8; j < shape.y - 8; ++j)
+    {
+      for (int i = 30; i <= 33; ++i)
+      {
+        sum += -(a(i + 1, j) - 2.f * a(i, j) + a(i - 1, j));
+        ++cnt;
+      }
+    }
+    return sum / static_cast<float>(cnt);
+  };
+
+  EXPECT_GT(mean_crest_laplacian(z_sharp), mean_crest_laplacian(z_base));
+}
+
 TEST(HydraulicStreamLogGPU, ErodibilityInput)
 {
   hmap::gpu::init_opencl();

@@ -39,7 +39,9 @@ void hydraulic_particle(Array        &z,
                         float         evap_rate,
                         float         talus_slope,
                         float         collapse_rate,
-                        int           iterations)
+                        int           iterations,
+                        float         ridge_sharpening,
+                        float         flow_noise)
 {
   if (!validate_non_empty(z)) return;
   if (p_bedrock && !validate_same_shape(z, *p_bedrock)) return;
@@ -48,15 +50,134 @@ void hydraulic_particle(Array        &z,
   if (p_elevation_shift && !validate_same_shape(z, *p_elevation_shift)) return;
 
   const glm::ivec2 shape = z.shape;
+  ridge_sharpening = std::clamp(ridge_sharpening, 0.f, 1.f);
+  flow_noise = std::clamp(flow_noise, 0.f, 1.f);
 
   Array z_bckp = Array();
   if ((p_erosion_map != nullptr) || (p_deposition_map != nullptr)) z_bckp = z;
+
+  const float zfloor = z.min();
 
   // B1: multi-pass — split particles across iterations so each pass
   // sees the terrain modifications of the previous one, allowing
   // later particles to follow channels carved by earlier ones
   iterations = std::max(1, iterations);
   int particles_per_pass = std::max(1, nparticles / iterations);
+
+  const float cell_talus = talus_slope / static_cast<float>(shape.x);
+  const float talus_retreat_rate = std::clamp(collapse_rate, 0.f, 0.5f) *
+                                   (0.5f + 0.5f * ridge_sharpening);
+  const float shock_strength = 0.12f * ridge_sharpening /
+                               std::sqrt(static_cast<float>(iterations));
+
+  // even number of ping-pong sub-steps so output always lands back in z
+  const int sub_pairs = (ridge_sharpening > 0.f) ? (iterations == 1 ? 2 : 1)
+                                                 : 0;
+  const int sub_iters = 2 * sub_pairs;
+
+  // keep z and auxiliary buffers resident on the GPU across all passes
+  auto run = clwrapper::Run("hydraulic_particle");
+
+  run.bind_buffer<float>("z", z.vector);
+  helper_bind_optional_buffer(run, "bedrock", p_bedrock);
+  helper_bind_optional_buffer(run, "moisture_map", p_moisture_map);
+  helper_bind_optional_buffer(run, "elevation_shift", p_elevation_shift);
+  helper_bind_optional_buffer(run, "erodibility", p_erodibility);
+
+  run.bind_arguments(shape.x,
+                     shape.y,
+                     particles_per_pass,
+                     seed,
+                     c_capacity,
+                     c_erosion,
+                     c_deposition,
+                     c_inertia,
+                     c_gravity,
+                     drag_rate,
+                     evap_rate,
+                     cell_talus,
+                     collapse_rate,
+                     p_bedrock ? 1 : 0,
+                     p_moisture_map ? 1 : 0,
+                     p_elevation_shift ? 1 : 0,
+                     p_erodibility ? 1 : 0,
+                     ridge_sharpening,
+                     flow_noise);
+
+  run.write_buffer("z");
+
+  std::vector<float> z_tmp;
+  const bool use_talus = (ridge_sharpening > 0.f && talus_retreat_rate > 0.f &&
+                          sub_iters > 0);
+  const bool use_shock = (ridge_sharpening > 0.f && shock_strength > 0.f &&
+                          sub_iters > 0);
+
+  if (use_talus || use_shock) z_tmp.resize(z.vector.size());
+
+  auto run_talus_ab = clwrapper::Run("hydraulic_particle_talus_retreat",
+                                     run.get_queue());
+  auto run_talus_ba = clwrapper::Run("hydraulic_particle_talus_retreat",
+                                     run.get_queue());
+
+  if (use_talus)
+  {
+    run_talus_ab.bind_buffer("z_in", run.get_buffer("z"));
+    run_talus_ab.bind_buffer<float>("z_out", z_tmp);
+    run_talus_ab.bind_buffer("bedrock", run.get_buffer("bedrock"));
+    run_talus_ab.bind_buffer("erodibility", run.get_buffer("erodibility"));
+    run_talus_ab.bind_arguments(shape.x,
+                                shape.y,
+                                seed,
+                                cell_talus,
+                                talus_retreat_rate,
+                                flow_noise,
+                                p_bedrock ? 1 : 0,
+                                p_erodibility ? 1 : 0);
+
+    run_talus_ba.bind_buffer("z_in", run_talus_ab.get_buffer("z_out"));
+    run_talus_ba.bind_buffer("z_out", run.get_buffer("z"));
+    run_talus_ba.bind_buffer("bedrock", run.get_buffer("bedrock"));
+    run_talus_ba.bind_buffer("erodibility", run.get_buffer("erodibility"));
+    run_talus_ba.bind_arguments(shape.x,
+                                shape.y,
+                                seed,
+                                cell_talus,
+                                talus_retreat_rate,
+                                flow_noise,
+                                p_bedrock ? 1 : 0,
+                                p_erodibility ? 1 : 0);
+  }
+
+  auto run_shock_ab = clwrapper::Run("hydraulic_particle_ridge_sharpen",
+                                     run.get_queue());
+  auto run_shock_ba = clwrapper::Run("hydraulic_particle_ridge_sharpen",
+                                     run.get_queue());
+
+  if (use_shock)
+  {
+    run_shock_ab.bind_buffer("z_in", run.get_buffer("z"));
+    if (use_talus)
+      run_shock_ab.bind_buffer("z_out", run_talus_ab.get_buffer("z_out"));
+    else
+      run_shock_ab.bind_buffer<float>("z_out", z_tmp);
+    run_shock_ab.bind_buffer("bedrock", run.get_buffer("bedrock"));
+    run_shock_ab.bind_buffer("erodibility", run.get_buffer("erodibility"));
+    run_shock_ab.bind_arguments(shape.x,
+                                shape.y,
+                                shock_strength,
+                                p_bedrock ? 1 : 0,
+                                p_erodibility ? 1 : 0);
+
+    run_shock_ba.bind_buffer("z_in", run_shock_ab.get_buffer("z_out"));
+    run_shock_ba.bind_buffer("z_out", run.get_buffer("z"));
+    run_shock_ba.bind_buffer("bedrock", run.get_buffer("bedrock"));
+    run_shock_ba.bind_buffer("erodibility", run.get_buffer("erodibility"));
+    run_shock_ba.bind_arguments(shape.x,
+                                shape.y,
+                                shock_strength,
+                                p_bedrock ? 1 : 0,
+                                p_erodibility ? 1 : 0);
+  }
 
   for (int iter = 0; iter < iterations; ++iter)
   {
@@ -72,40 +193,37 @@ void hydraulic_particle(Array        &z,
                                   static_cast<std::uint32_t>(pass_particles) *
                                   2u;
 
-    auto run = clwrapper::Run("hydraulic_particle");
+    run.set_argument(7, pass_particles);
+    run.set_argument(8, pass_seed);
+    run.execute_async(pass_particles);
 
-    run.bind_buffer<float>("z", z.vector);
-    helper_bind_optional_buffer(run, "bedrock", p_bedrock);
-    helper_bind_optional_buffer(run, "moisture_map", p_moisture_map);
-    helper_bind_optional_buffer(run, "elevation_shift", p_elevation_shift);
-    helper_bind_optional_buffer(run, "erodibility", p_erodibility);
+    if (use_talus)
+    {
+      run_talus_ab.set_argument(6, pass_seed);
+      run_talus_ba.set_argument(6, pass_seed);
 
-    float cell_talus = talus_slope / static_cast<float>(shape.x);
+      for (int s = 0; s < sub_pairs; ++s)
+      {
+        run_talus_ab.execute_async({shape.x, shape.y});
+        run_talus_ba.execute_async({shape.x, shape.y});
+      }
+    }
 
-    run.bind_arguments(shape.x,
-                       shape.y,
-                       pass_particles,
-                       pass_seed,
-                       c_capacity,
-                       c_erosion,
-                       c_deposition,
-                       c_inertia,
-                       c_gravity,
-                       drag_rate,
-                       evap_rate,
-                       cell_talus,
-                       collapse_rate,
-                       p_bedrock ? 1 : 0,
-                       p_moisture_map ? 1 : 0,
-                       p_elevation_shift ? 1 : 0,
-                       p_erodibility ? 1 : 0);
-
-    run.write_buffer("z");
-    run.execute(pass_particles);
-    run.read_buffer("z");
+    if (use_shock)
+    {
+      for (int s = 0; s < sub_pairs; ++s)
+      {
+        run_shock_ab.execute_async({shape.x, shape.y});
+        run_shock_ba.execute_async({shape.x, shape.y});
+      }
+    }
   }
 
+  run.read_buffer("z");
+
   extrapolate_borders(z);
+  clamp_min(z, zfloor);
+  if (p_bedrock) z = maximum(*p_bedrock, z);
 
   // splatmaps
   if (p_erosion_map)
@@ -140,7 +258,9 @@ void hydraulic_particle(Array        &z,
                         float         evap_rate,
                         float         talus_slope,
                         float         collapse_rate,
-                        int           iterations)
+                        int           iterations,
+                        float         ridge_sharpening,
+                        float         flow_noise)
 {
   apply_with_mask(z,
                   p_mask,
@@ -164,7 +284,9 @@ void hydraulic_particle(Array        &z,
                                             evap_rate,
                                             talus_slope,
                                             collapse_rate,
-                                            iterations);
+                                            iterations,
+                                            ridge_sharpening,
+                                            flow_noise);
                   });
 }
 
@@ -188,7 +310,9 @@ void hydraulic_particle_multiscale(Array                  &z,
                                    float                   talus_slope,
                                    float                   collapse_rate,
                                    float                   mix,
-                                   float                   warp)
+                                   float                   warp,
+                                   float                   ridge_sharpening,
+                                   float                   flow_noise)
 {
   if (!validate_non_empty(z)) return;
   if (p_bedrock && !validate_same_shape(z, *p_bedrock)) return;
@@ -201,6 +325,8 @@ void hydraulic_particle_multiscale(Array                  &z,
 
   Array z_bckp = Array();
   if ((p_erosion_map != nullptr) || (p_deposition_map != nullptr)) z_bckp = z;
+
+  const float zfloor = z.min();
 
   std::vector<glm::ivec2> ladder = halving_shapes_n(z.shape, nlevels, 2, true);
   nlevels = static_cast<int>(ladder.size());
@@ -248,17 +374,43 @@ void hydraulic_particle_multiscale(Array                  &z,
                               evap_rate,
                               talus_slope,
                               collapse_rate,
-                              level_iterations);
+                              level_iterations,
+                              ridge_sharpening,
+                              flow_noise);
 
-      const Array delta_full = upsample_delta_warp(
-          z_coarse_before,
+      // preserve both erosion and deposition with MISE-style
+      // detail-attenuated blending
+      const Array delta_l = z_coarse - z_coarse_before;
+      const Array delta_full = resample_bicubic_warp(
+          delta_l,
+          z.shape,
+          warp,
+          seed + static_cast<std::uint32_t>(i * 37));
+      const Array z_up = resample_bicubic_warp(
           z_coarse,
           z.shape,
           warp,
-          seed + static_cast<std::uint32_t>(i * 37),
-          true);
+          seed + static_cast<std::uint32_t>(i * 37));
+      const float mix_c = std::clamp(mix, 0.f, 1.f);
 
-      z -= std::clamp(mix, 0.f, 1.f) * delta_full;
+#pragma omp parallel for if (z.shape.y >= 64)
+      for (int y = 0; y < z.shape.y; ++y)
+      {
+        for (size_t k = static_cast<size_t>(y) * z.shape.x;
+             k < static_cast<size_t>(y + 1) * z.shape.x;
+             ++k)
+        {
+          const float d_val = delta_full.vector[k];
+          const float detail = z.vector[k] - (z_up.vector[k] - d_val);
+          const float ad = std::fabs(detail);
+          const float cut = std::fabs(d_val);
+          const float z_blend = z_up.vector[k] +
+                                (ad > 0.f ? detail * ad / (ad + cut) : 0.f);
+          z.vector[k] = z.vector[k] + mix_c * (z_blend - z.vector[k]);
+        }
+      }
+
+      clamp_min(z, zfloor);
       if (p_bedrock) z = maximum(*p_bedrock, z);
     }
     else
@@ -281,7 +433,9 @@ void hydraulic_particle_multiscale(Array                  &z,
                               evap_rate,
                               talus_slope,
                               collapse_rate,
-                              level_iterations);
+                              level_iterations,
+                              ridge_sharpening,
+                              flow_noise);
     }
   }
 
@@ -320,7 +474,9 @@ void hydraulic_particle_multiscale(Array                  &z,
                                    float                   talus_slope,
                                    float                   collapse_rate,
                                    float                   mix,
-                                   float                   warp)
+                                   float                   warp,
+                                   float                   ridge_sharpening,
+                                   float                   flow_noise)
 {
   apply_with_mask(z,
                   p_mask,
@@ -346,7 +502,9 @@ void hydraulic_particle_multiscale(Array                  &z,
                                                        talus_slope,
                                                        collapse_rate,
                                                        mix,
-                                                       warp);
+                                                       warp,
+                                                       ridge_sharpening,
+                                                       flow_noise);
                   });
 }
 
