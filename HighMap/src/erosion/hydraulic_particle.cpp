@@ -2,8 +2,9 @@
  * Public License. The full license is in the file LICENSE, distributed with
  * this software. */
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
-#include <string>
+#include <optional>
 #include <vector>
 
 #include "cl_wrapper/run.hpp"
@@ -20,6 +21,29 @@
 
 namespace hmap::gpu
 {
+
+namespace
+{
+
+void compute_erosion_splatmaps(const Array &z_before,
+                               const Array &z_after,
+                               Array       *p_erosion_map,
+                               Array       *p_deposition_map)
+{
+  if (p_erosion_map)
+  {
+    *p_erosion_map = z_before - z_after;
+    clamp_min(*p_erosion_map, 0.f);
+  }
+
+  if (p_deposition_map)
+  {
+    *p_deposition_map = z_after - z_before;
+    clamp_min(*p_deposition_map, 0.f);
+  }
+}
+
+} // namespace
 
 void hydraulic_particle(Array        &z,
                         int           nparticles,
@@ -50,6 +74,12 @@ void hydraulic_particle(Array        &z,
   if (p_elevation_shift && !validate_same_shape(z, *p_elevation_shift)) return;
 
   const glm::ivec2 shape = z.shape;
+  if (shape.x < 3 || shape.y < 3 || nparticles <= 0)
+  {
+    compute_erosion_splatmaps(z, z, p_erosion_map, p_deposition_map);
+    return;
+  }
+
   ridge_sharpening = std::clamp(ridge_sharpening, 0.f, 1.f);
   flow_noise = std::clamp(flow_noise, 0.f, 1.f);
 
@@ -58,12 +88,10 @@ void hydraulic_particle(Array        &z,
 
   const float zfloor = z.min();
 
-  // B1: multi-pass — split particles across iterations so each pass
-  // sees the terrain modifications of the previous one, allowing
-  // later particles to follow channels carved by earlier ones.
-  // When sharpening or flow noise is active, ensure at least 4 interleaved
-  // passes (for sufficient particle count) so channels and planar flanks
-  // feed back on each other.
+  // multi-pass: split particles across iterations so each pass sees the
+  // terrain modifications of the previous one. When sharpening or flow noise
+  // is active, ensure at least 4 interleaved passes (for sufficient particle
+  // count) so channels and planar flanks feed back on each other.
   iterations = std::max(1, iterations);
   const int eff_iterations = ((ridge_sharpening > 0.f || flow_noise > 0.f) &&
                               nparticles >= 4096)
@@ -104,7 +132,12 @@ void hydraulic_particle(Array        &z,
                                       actual_total_steps))
           : 0.f;
 
-  // keep z and auxiliary buffers resident on the GPU across all passes
+  // --- Setup GPU kernels (buffers remain resident on device across passes)
+
+  // kernel parameter indices matching hydraulic_particle.cl (buffers 0..4)
+  constexpr int ARG_IDX_NPARTICLES = 7;
+  constexpr int ARG_IDX_PASS_ID = 24;
+
   auto run = clwrapper::Run("hydraulic_particle");
 
   run.bind_buffer<float>("z", z.vector);
@@ -136,43 +169,41 @@ void hydraulic_particle(Array        &z,
 
   run.write_buffer("z");
 
-  std::vector<float> z_tmp;
   const bool use_ridge = (ridge_sharpening > 0.f && ridge_step_px > 0.f &&
                           sub_iters > 0);
-
-  if (use_ridge) z_tmp.resize(z.vector.size());
-
-  auto run_ridge_ab = clwrapper::Run("hydraulic_particle_ridge_sharpen",
-                                     run.get_queue());
-  auto run_ridge_ba = clwrapper::Run("hydraulic_particle_ridge_sharpen",
-                                     run.get_queue());
+  std::vector<float>            z_tmp;
+  std::optional<clwrapper::Run> run_ridge_ab;
+  std::optional<clwrapper::Run> run_ridge_ba;
 
   if (use_ridge)
   {
-    run_ridge_ab.bind_buffer("z_in", run.get_buffer("z"));
-    run_ridge_ab.bind_buffer<float>("z_out", z_tmp);
-    run_ridge_ab.bind_buffer("bedrock", run.get_buffer("bedrock"));
-    run_ridge_ab.bind_buffer("erodibility", run.get_buffer("erodibility"));
-    run_ridge_ab.bind_arguments(shape.x,
-                                shape.y,
-                                seed,
-                                ridge_step_px,
-                                flow_noise,
-                                p_bedrock ? 1 : 0,
-                                p_erodibility ? 1 : 0);
+    z_tmp.resize(z.vector.size());
+    run_ridge_ab.emplace("hydraulic_particle_ridge_sharpen", run.get_queue());
+    run_ridge_ba.emplace("hydraulic_particle_ridge_sharpen", run.get_queue());
 
-    run_ridge_ba.bind_buffer("z_in", run_ridge_ab.get_buffer("z_out"));
-    run_ridge_ba.bind_buffer("z_out", run.get_buffer("z"));
-    run_ridge_ba.bind_buffer("bedrock", run.get_buffer("bedrock"));
-    run_ridge_ba.bind_buffer("erodibility", run.get_buffer("erodibility"));
-    run_ridge_ba.bind_arguments(shape.x,
-                                shape.y,
-                                seed,
-                                ridge_step_px,
-                                flow_noise,
-                                p_bedrock ? 1 : 0,
-                                p_erodibility ? 1 : 0);
+    auto bind_ridge_args = [&](clwrapper::Run &r)
+    {
+      r.bind_buffer("bedrock", run.get_buffer("bedrock"));
+      r.bind_buffer("erodibility", run.get_buffer("erodibility"));
+      r.bind_arguments(shape.x,
+                       shape.y,
+                       seed,
+                       ridge_step_px,
+                       flow_noise,
+                       p_bedrock ? 1 : 0,
+                       p_erodibility ? 1 : 0);
+    };
+
+    run_ridge_ab->bind_buffer("z_in", run.get_buffer("z"));
+    run_ridge_ab->bind_buffer<float>("z_out", z_tmp);
+    bind_ridge_args(*run_ridge_ab);
+
+    run_ridge_ba->bind_buffer("z_in", run_ridge_ab->get_buffer("z_out"));
+    run_ridge_ba->bind_buffer("z_out", run.get_buffer("z"));
+    bind_ridge_args(*run_ridge_ba);
   }
+
+  // --- Execute interleaved erosion and ridge-pinching passes
 
   for (int iter = 0; iter < eff_iterations; ++iter)
   {
@@ -184,16 +215,16 @@ void hydraulic_particle(Array        &z,
 
     // vary particle spawn stream per pass while keeping `seed` fixed so
     // rock hardness and flow deflections persist coherently across passes
-    run.set_argument(7, pass_particles);
-    run.set_argument(24, static_cast<std::uint32_t>(iter));
+    run.set_argument(ARG_IDX_NPARTICLES, pass_particles);
+    run.set_argument(ARG_IDX_PASS_ID, static_cast<std::uint32_t>(iter));
     run.execute_async(pass_particles);
 
     if (use_ridge)
     {
       for (int s = 0; s < sub_pairs; ++s)
       {
-        run_ridge_ab.execute_async({shape.x, shape.y});
-        run_ridge_ba.execute_async({shape.x, shape.y});
+        run_ridge_ab->execute_async({shape.x, shape.y});
+        run_ridge_ba->execute_async({shape.x, shape.y});
       }
     }
   }
@@ -204,18 +235,7 @@ void hydraulic_particle(Array        &z,
   clamp_min(z, zfloor);
   if (p_bedrock) z = maximum(*p_bedrock, z);
 
-  // splatmaps
-  if (p_erosion_map)
-  {
-    *p_erosion_map = z_bckp - z;
-    clamp_min(*p_erosion_map, 0.f);
-  }
-
-  if (p_deposition_map)
-  {
-    *p_deposition_map = z - z_bckp;
-    clamp_min(*p_deposition_map, 0.f);
-  }
+  compute_erosion_splatmaps(z_bckp, z, p_erosion_map, p_deposition_map);
 }
 
 void hydraulic_particle(Array        &z,
@@ -300,21 +320,27 @@ void hydraulic_particle_multiscale(Array                  &z,
   if (p_elevation_shift && !validate_same_shape(z, *p_elevation_shift)) return;
 
   int nlevels = static_cast<int>(steps_per_level.size());
-  if (nlevels == 0) return;
+  if (nlevels == 0 || z.shape.x < 3 || z.shape.y < 3 || particles_ratio <= 0.f)
+  {
+    compute_erosion_splatmaps(z, z, p_erosion_map, p_deposition_map);
+    return;
+  }
 
   Array z_bckp = Array();
   if ((p_erosion_map != nullptr) || (p_deposition_map != nullptr)) z_bckp = z;
 
   const float zfloor = z.min();
 
-  std::vector<glm::ivec2> ladder = halving_shapes_n(z.shape, nlevels, 2, true);
+  std::vector<glm::ivec2> ladder = halving_shapes_n(z.shape, nlevels, 3, true);
   nlevels = static_cast<int>(ladder.size());
+  const int step_offset = static_cast<int>(steps_per_level.size()) - nlevels;
 
   for (int i = 0; i < nlevels; ++i)
   {
-    const int level_particles = static_cast<int>(particles_ratio * ladder[i].x *
-                                                 ladder[i].y);
-    const int level_iterations = std::max(1, steps_per_level[i]);
+    const int level_particles = std::max(
+        1,
+        static_cast<int>(particles_ratio * ladder[i].x * ladder[i].y));
+    const int level_iterations = std::max(1, steps_per_level[step_offset + i]);
 
     Array        lvl_bedrock, lvl_erodibility, lvl_moisture, lvl_shift;
     const Array *p_lvl_bedrock = downsample_optional(p_bedrock,
@@ -419,18 +445,8 @@ void hydraulic_particle_multiscale(Array                  &z,
     }
   }
 
-  // Splatmaps at final full resolution
-  if (p_erosion_map)
-  {
-    *p_erosion_map = z_bckp - z;
-    clamp_min(*p_erosion_map, 0.f);
-  }
-
-  if (p_deposition_map)
-  {
-    *p_deposition_map = z - z_bckp;
-    clamp_min(*p_deposition_map, 0.f);
-  }
+  // splatmaps at final full resolution
+  compute_erosion_splatmaps(z_bckp, z, p_erosion_map, p_deposition_map);
 }
 
 void hydraulic_particle_multiscale(Array                  &z,

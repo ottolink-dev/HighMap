@@ -855,6 +855,45 @@ TEST(HydraulicParticleGPU, RidgeSharpeningSharpensSmoothRidgeAndRespectsMax)
   EXPECT_GT(mean_crest_laplacian(z_sharp), mean_crest_laplacian(z_base));
 }
 
+TEST(HydraulicParticleGPU, NonSquareAndEdgeCases)
+{
+  hmap::gpu::init_opencl();
+
+  // non-square array + zero-erodibility region stays untouched
+  glm::ivec2 shape = {96, 48};
+  Array      z0 = noise_fbm(NoiseType::PERLIN, shape, {4.f, 2.f}, 11);
+  Array      z = z0;
+  Array      erodibility(shape, 0.f);
+
+  gpu::hydraulic_particle(z, 2000, 11, nullptr, &erodibility);
+  for (int j = 1; j < shape.y - 1; ++j)
+    for (int i = 1; i < shape.x - 1; ++i)
+      EXPECT_NEAR(z(i, j), z0(i, j), 1e-6f);
+
+  // non-square multiscale execution produces finite output
+  Array z_ms = z0;
+  gpu::hydraulic_particle_multiscale(z_ms, 11, {2, 1});
+  EXPECT_EQ(z_ms.shape, shape);
+  EXPECT_FALSE(assert_almost_equal(z_ms, z0, 1e-5f));
+
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+    {
+      EXPECT_FALSE(std::isnan(z_ms(i, j)));
+      EXPECT_FALSE(std::isinf(z_ms(i, j)));
+    }
+
+  // tiny 2x2 array and zero particles return cleanly without crashing
+  Array z_tiny(glm::ivec2{2, 2}, 0.5f);
+  Array z_tiny_ref = z_tiny;
+  gpu::hydraulic_particle(z_tiny, 100, 1);
+  EXPECT_TRUE(assert_almost_equal(z_tiny, z_tiny_ref, 1e-6f));
+
+  Array z_zero = z0;
+  gpu::hydraulic_particle(z_zero, 0, 1);
+  EXPECT_TRUE(assert_almost_equal(z_zero, z0, 1e-6f));
+}
+
 TEST(HydraulicStreamLogGPU, ErodibilityInput)
 {
   hmap::gpu::init_opencl();

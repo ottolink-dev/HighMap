@@ -70,31 +70,31 @@ inline float helper_multiscale_hash(float x,
                                     uint  seed)
 {
   // 4-octave resolution-aware cell value hash in [-1, 1] (zero extra buffers)
-  float s0 = max(1.f, base_step);
-  float s1 = max(1.f, 0.5f * s0);
-  float s2 = max(1.f, 0.25f * s0);
+  float inv_s0 = native_recip(max(1.f, base_step));
+  float inv_s1 = min(1.f, 2.f * inv_s0);
+  float inv_s2 = min(1.f, 4.f * inv_s0);
 
-  float n0 = helper_value_noise_2d(x / s0, y / s0, seed);
-  float n1 = helper_value_noise_2d(x / s1 + 13.7f,
-                                   y / s1 + 7.3f,
+  float n0 = helper_value_noise_2d(x * inv_s0, y * inv_s0, seed);
+  float n1 = helper_value_noise_2d(x * inv_s1 + 13.7f,
+                                   y * inv_s1 + 7.3f,
                                    seed + 17u);
-  float n2 = helper_value_noise_2d(x / s2 + 31.1f,
-                                   y / s2 + 19.9f,
+  float n2 = helper_value_noise_2d(x * inv_s2 + 31.1f,
+                                   y * inv_s2 + 19.9f,
                                    seed + 53u);
   float n3 = helper_value_noise_2d(x + 59.3f, y + 41.7f, seed + 97u);
 
   return clamp(0.42f * n0 + 0.28f * n1 + 0.18f * n2 + 0.12f * n3, -1.f, 1.f);
 }
 
-inline void helper_bilinear_erosion(global float *z,
-                                    int           i,
-                                    int           j,
-                                    int           nx,
-                                    int           ny,
-                                    float         u,
-                                    float         v,
-                                    float         amount,
-                                    float         sharpness)
+inline void helper_bilinear_update(global float *z,
+                                   int           i,
+                                   int           j,
+                                   int           nx,
+                                   int           ny,
+                                   float         u,
+                                   float         v,
+                                   float         amount,
+                                   float         sharpness)
 {
   if (i == nx - 1) i--;
   if (j == ny - 1) j--;
@@ -107,15 +107,15 @@ inline void helper_bilinear_erosion(global float *z,
   if (sharpness > 0.f)
   {
     float p = 1.f + 2.f * clamp(sharpness, 0.f, 1.f);
-    w1 = pow(max(w1, 0.f), p);
-    w2 = pow(max(w2, 0.f), p);
-    w3 = pow(max(w3, 0.f), p);
-    w4 = pow(max(w4, 0.f), p);
+    w1 = native_powr(max(w1, 1e-7f), p);
+    w2 = native_powr(max(w2, 1e-7f), p);
+    w3 = native_powr(max(w3, 1e-7f), p);
+    w4 = native_powr(max(w4, 1e-7f), p);
 
     float sum = w1 + w2 + w3 + w4;
     if (sum > 0.f)
     {
-      float inv_sum = 1.f / sum;
+      float inv_sum = native_recip(sum);
       w1 *= inv_sum;
       w2 *= inv_sum;
       w3 *= inv_sum;
@@ -129,41 +129,16 @@ inline void helper_bilinear_erosion(global float *z,
   z[linear_index(i + 1, j + 1, nx)] -= amount * w4;
 }
 
-inline void helper_bilinear_deposition(global float *z,
-                                       int           i,
-                                       int           j,
-                                       int           nx,
-                                       int           ny,
-                                       float         u,
-                                       float         v,
-                                       float         amount)
-{
-  if (i == nx - 1) i--;
-  if (j == ny - 1) j--;
-
-  float d1 = (1.f - u) * (1.f - v);
-  float d2 = u * (1.f - v);
-  float d3 = (1.f - u) * v;
-  float d4 = u * v;
-
-  z[linear_index(i, j, nx)] -= amount * d1;
-  z[linear_index(i + 1, j, nx)] -= amount * d2;
-  z[linear_index(i, j + 1, nx)] -= amount * d3;
-  z[linear_index(i + 1, j + 1, nx)] -= amount * d4;
-}
-
 inline void helper_bank_collapse(global float *z,
                                  global float *bedrock,
                                  int           i,
                                  int           j,
                                  int           nx,
                                  int           ny,
-                                 float         talus_slope,
+                                 float         talus_loc,
                                  float         collapse_rate,
                                  int           has_bedrock,
-                                 float         ridge_sharpening,
-                                 float         flow_noise,
-                                 uint          seed)
+                                 float         floor_share)
 {
   if (collapse_rate <= 0.f) return;
   if (!is_inside(i, j, nx, ny)) return;
@@ -171,25 +146,10 @@ inline void helper_bank_collapse(global float *z,
   int   idx_c = linear_index(i, j, nx);
   float z_c = z[idx_c];
 
-  int   di[8] = {-1, 1, 0, 0, -1, 1, -1, 1};
-  int   dj[8] = {0, 0, -1, 1, -1, -1, 1, 1};
-  float inv_dist[8] =
+  const int   di[8] = {-1, 1, 0, 0, -1, 1, -1, 1};
+  const int   dj[8] = {0, 0, -1, 1, -1, -1, 1, 1};
+  const float inv_dist[8] =
       {1.f, 1.f, 1.f, 1.f, 0.70710678f, 0.70710678f, 0.70710678f, 0.70710678f};
-
-  float talus_loc = talus_slope;
-  if (flow_noise > 0.f)
-  {
-    float noise_scale = max(2.f, (float)max(nx, ny) / 96.f);
-    float h = helper_multiscale_hash((float)i,
-                                     (float)j,
-                                     noise_scale,
-                                     seed + 104729u);
-    talus_loc *= exp(0.5f * flow_noise * h);
-  }
-
-  // when ridge_sharpening > 0, use one-sided bank retreat (avoid dumping
-  // material back onto the incised gully floor)
-  float floor_share = 0.5f * (1.f - clamp(ridge_sharpening, 0.f, 1.f));
 
   for (int k = 0; k < 8; ++k)
   {
@@ -274,13 +234,14 @@ void kernel hydraulic_particle(global float *z_in,
                                           pos.y,
                                           noise_scale * 2.f,
                                           seed + 31337u);
-    volume *= exp(flow_noise * 1.2f * h_rain);
+    volume *= native_exp(flow_noise * 1.2f * h_rain);
   }
 
   float2 dir = {0.f, 0.f};
 
   float s = 0.f;
   float evap_factor = 1.f - evap_rate;
+  float bank_floor_share = 0.5f * (1.f - clamp(ridge_sharpening, 0.f, 1.f));
   int   count = 0;
 
   while (volume > 1e-3f && count < MAX_IT)
@@ -334,8 +295,8 @@ void kernel hydraulic_particle(global float *z_in,
       {
         float theta = helper_multiscale_hash(pos.x, pos.y, noise_scale, seed);
         float angle = flow_noise * 1.15f * theta;
-        float ca = cos(angle);
-        float sa = sin(angle);
+        float ca;
+        float sa = sincos(angle, &ca);
         downhill_dir = (float2)(ca * downhill_dir.x - sa * downhill_dir.y,
                                 sa * downhill_dir.x + ca * downhill_dir.y);
       }
@@ -396,18 +357,17 @@ void kernel hydraulic_particle(global float *z_in,
       // height to z_in, and adding amount to s decreases sediment carried.
       float to_deposit = (dz < 0.f) ? max(-dz, -delta_sc) : -delta_sc;
       amount = -c_deposition * min(s, to_deposit);
-      helper_bilinear_deposition(z_in, ip, jp, nx, ny, up, vp, amount);
+      helper_bilinear_update(z_in, ip, jp, nx, ny, up, vp, amount, 0.f);
     }
     else
     {
-      // Erosion: amount is positive so helper_bilinear_deposition subtracts
-      // height from z_in.
-      // Soft sediment / deposited alluvium has higher erodibility than hard
-      // bedrock.
+      // erosion: amount is positive so helper_bilinear_update subtracts
+      // height from z_in. Soft deposited alluvium has higher erodibility than
+      // hard bedrock.
       float eff_c_erosion = c_erosion;
       if (has_bedrock != 0 && local_sed > 1e-4f)
       {
-        // Boost erosion rate on loose deposited sediment so depressions are
+        // boost erosion rate on loose deposited sediment so depressions are
         // easily flushed
         eff_c_erosion = min(1.f, c_erosion * 4.f);
       }
@@ -425,7 +385,7 @@ void kernel hydraulic_particle(global float *z_in,
                                                pos.y,
                                                noise_scale,
                                                seed + 7919u);
-        erode_boost = exp(flow_noise * 2.4f * h_erode);
+        erode_boost = native_exp(flow_noise * 2.4f * h_erode);
         eff_c_erosion *= erode_boost;
       }
 
@@ -434,18 +394,15 @@ void kernel hydraulic_particle(global float *z_in,
       amount = step_ramp * eff_c_erosion * min(delta_sc, max_erode);
       if (dz > 0.f) amount = min(amount, 2.f * dz);
 
-      if (ridge_sharpening > 0.f)
-        helper_bilinear_erosion(z_in,
-                                ip,
-                                jp,
-                                nx,
-                                ny,
-                                up,
-                                vp,
-                                amount,
-                                ridge_sharpening);
-      else
-        helper_bilinear_deposition(z_in, ip, jp, nx, ny, up, vp, amount);
+      helper_bilinear_update(z_in,
+                             ip,
+                             jp,
+                             nx,
+                             ny,
+                             up,
+                             vp,
+                             amount,
+                             ridge_sharpening);
     }
 
     s += amount;
@@ -475,63 +432,37 @@ void kernel hydraulic_particle(global float *z_in,
       if (i0 == nx - 1) i0--;
       if (j0 == ny - 1) j0--;
 
-      float d1 = (1.f - up) * (1.f - vp);
-      float d2 = up * (1.f - vp);
-      float d3 = (1.f - up) * vp;
-      float d4 = up * vp;
+      float talus_loc = talus_slope;
+      if (flow_noise > 0.f)
+      {
+        float h_talus = helper_multiscale_hash((float)i0 + up,
+                                               (float)j0 + vp,
+                                               noise_scale,
+                                               seed + 104729u);
+        talus_loc *= native_exp(0.5f * flow_noise * h_talus);
+      }
 
-      if (d1 > 0.f)
-        helper_bank_collapse(z_in,
-                             bedrock,
-                             i0,
-                             j0,
-                             nx,
-                             ny,
-                             talus_slope,
-                             collapse_rate * d1,
-                             has_bedrock,
-                             ridge_sharpening,
-                             flow_noise,
-                             seed);
-      if (d2 > 0.f)
-        helper_bank_collapse(z_in,
-                             bedrock,
-                             i0 + 1,
-                             j0,
-                             nx,
-                             ny,
-                             talus_slope,
-                             collapse_rate * d2,
-                             has_bedrock,
-                             ridge_sharpening,
-                             flow_noise,
-                             seed);
-      if (d3 > 0.f)
-        helper_bank_collapse(z_in,
-                             bedrock,
-                             i0,
-                             j0 + 1,
-                             nx,
-                             ny,
-                             talus_slope,
-                             collapse_rate * d3,
-                             has_bedrock,
-                             ridge_sharpening,
-                             flow_noise,
-                             seed);
-      if (d4 > 0.f)
-        helper_bank_collapse(z_in,
-                             bedrock,
-                             i0 + 1,
-                             j0 + 1,
-                             nx,
-                             ny,
-                             talus_slope,
-                             collapse_rate * d4,
-                             has_bedrock,
-                             ridge_sharpening,
-                             flow_noise,
-                             seed);
+      const int   ci[4] = {i0, i0 + 1, i0, i0 + 1};
+      const int   cj[4] = {j0, j0, j0 + 1, j0 + 1};
+      const float dw[4] = {(1.f - up) * (1.f - vp),
+                           up * (1.f - vp),
+                           (1.f - up) * vp,
+                           up * vp};
+
+      for (int c = 0; c < 4; ++c)
+      {
+        if (dw[c] > 0.f)
+          helper_bank_collapse(z_in,
+                               bedrock,
+                               ci[c],
+                               cj[c],
+                               nx,
+                               ny,
+                               talus_loc,
+                               collapse_rate * dw[c],
+                               has_bedrock,
+                               bank_floor_share);
+      }
     }
 
     // Velocity update:
@@ -645,8 +576,8 @@ void kernel hydraulic_particle_ridge_sharpen(global const float *z_in,
                                      noise_scale,
                                      seed + 224737u);
     float ang = 0.65f * flow_noise * h;
-    float ca = cos(ang);
-    float sa = sin(ang);
+    float ca;
+    float sa = sincos(ang, &ca);
     dir = (float2)(ca * dir.x - sa * dir.y, sa * dir.x + ca * dir.y);
   }
 

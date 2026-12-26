@@ -180,9 +180,11 @@ void deposition_fill_holes(Array       &z,
  * @param collapse_rate     Collapse rate.
  * @param iterations        Number of multi-pass iterations.
  * @param ridge_sharpening  Planar-ridge sharpening strength in [0, 1] (focused
- *                          erosion, upwind talus retreat, convex ridge shock).
+ *                          erosion, one-sided bank collapse, convex inward
+ *                          normal ridge pinching).
  * @param flow_noise        Inherent erosion-coupled noise strength in [0, 1]
- *                          (cell-hashed flow deflection and resistance jitter).
+ *                          (persistent multi-scale flow deflection, rainfall
+ *                          clustering, and rock-hardness heterogeneity).
  *
  *  **Example**
  * @include ex_hydraulic_particle.cpp
