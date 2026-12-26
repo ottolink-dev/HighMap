@@ -179,6 +179,10 @@ void deposition_fill_holes(Array       &z,
  * @param talus_slope       Talus slope angle.
  * @param collapse_rate     Collapse rate.
  * @param iterations        Number of multi-pass iterations.
+ * @param ridge_sharpening  Planar-ridge sharpening strength in [0, 1] (focused
+ *                          erosion, upwind talus retreat, convex ridge shock).
+ * @param flow_noise        Inherent erosion-coupled noise strength in [0, 1]
+ *                          (cell-hashed flow deflection and resistance jitter).
  *
  *  **Example**
  * @include ex_hydraulic_particle.cpp
@@ -204,7 +208,9 @@ void hydraulic_particle(Array        &z,
                         float         evap_rate = 0.001f,
                         float         talus_slope = 2.f,
                         float         collapse_rate = 0.1f,
-                        int           iterations = 1);
+                        int           iterations = 1,
+                        float         ridge_sharpening = 0.5f,
+                        float         flow_noise = 0.35f);
 
 void hydraulic_particle(Array        &z,
                         const Array  *p_mask,
@@ -225,7 +231,9 @@ void hydraulic_particle(Array        &z,
                         float         evap_rate = 0.001f,
                         float         talus_slope = 2.f,
                         float         collapse_rate = 0.1f,
-                        int           iterations = 1);
+                        int           iterations = 1,
+                        float         ridge_sharpening = 0.5f,
+                        float         flow_noise = 0.35f);
 
 /**
  * @brief Multiscale particle-based hydraulic erosion cascade.
@@ -255,6 +263,8 @@ void hydraulic_particle(Array        &z,
  * @param collapse_rate     Bank collapse rate.
  * @param mix               Interpolation blend factor.
  * @param warp              Domain warp amplitude during upsampling.
+ * @param ridge_sharpening  Planar-ridge sharpening strength in [0, 1].
+ * @param flow_noise        Inherent erosion-coupled noise strength in [0, 1].
  */
 void hydraulic_particle_multiscale(
     Array                  &z,
@@ -277,7 +287,9 @@ void hydraulic_particle_multiscale(
     float                   talus_slope = 2.f,
     float                   collapse_rate = 0.1f,
     float                   mix = 1.f,
-    float                   warp = 0.35f);
+    float                   warp = 0.35f,
+    float                   ridge_sharpening = 0.5f,
+    float                   flow_noise = 0.35f);
 
 void hydraulic_particle_multiscale(
     Array                  &z,
@@ -301,7 +313,9 @@ void hydraulic_particle_multiscale(
     float                   talus_slope = 2.f,
     float                   collapse_rate = 0.1f,
     float                   mix = 1.f,
-    float                   warp = 0.35f);
+    float                   warp = 0.35f,
+    float                   ridge_sharpening = 0.5f,
+    float                   flow_noise = 0.35f);
 
 /**
  * @brief Particle-based hydraulic erosion with flow-field coupling (McDonald's

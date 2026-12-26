@@ -389,7 +389,8 @@ void flatten_around_points_terrain_aware(Array                    &z,
     constexpr float max_extent_factor = 2.5f;
     const float     r_max = max_extent_factor * r;
 
-    // local patch bounds covering the seed's extended Euclidean radius + padding
+    // local patch bounds covering the seed's extended Euclidean radius +
+    // padding
     const int r_px = std::max(1, int(std::ceil(r / h_min)));
     const int ir_smooth = std::clamp(int(std::round(0.03f * float(r_px))),
                                      0,
@@ -409,7 +410,8 @@ void flatten_around_points_terrain_aware(Array                    &z,
     const int ph = j_max - j_min + 1;
     const int psize = pw * ph;
 
-    // in-bounds target cell count corresponding to the isotropic disk of radius r
+    // in-bounds target cell count corresponding to the isotropic disk of radius
+    // r
     float target_area = 0.f;
     for (int lj = 0; lj < ph; ++lj)
     {

@@ -33,12 +33,15 @@ int main(void)
                                 /* c_capacity */ 10.f,
                                 /* c_erosion */ 0.1f,
                                 /* c_deposition */ 0.1f,
+                                /* c_inertia */ 0.01f,
                                 /* c_gravity */ 1.f,
                                 /* drag_rate */ 0.001f,
                                 /* evap_rate */ 0.001f,
                                 /* talus_slope */ 2.f,
                                 /* collapse_rate */ 0.25f,
-                                /* iterations */ 1);
+                                /* iterations */ 1,
+                                /* ridge_sharpening */ 0.5f,
+                                /* flow_noise */ 0.35f);
 
   z1.dump();
 
@@ -77,7 +80,10 @@ int main(void)
       /* evap_rate */ 0.001f,
       /* talus_slope */ 2.f,
       /* collapse_rate */ 0.25f,
-      /* mix */ 0.8f);
+      /* mix */ 0.8f,
+      /* warp */ 0.35f,
+      /* ridge_sharpening */ 0.9f,
+      /* flow_noise */ 0.95f);
 
   // --- output
 
