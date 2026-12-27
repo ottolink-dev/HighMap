@@ -52,6 +52,23 @@ namespace hmap
 Array divergence_from_gradients(const Array &dx, const Array &dy);
 
 /**
+ * @brief Compute the conservative finite-volume divergence of a 2D gradient
+ * field with homogeneous Neumann boundary fluxes.
+ *
+ * Uses face-averaged fluxes \f$F_{x+}(i,j) = \tfrac{1}{2}(dx(i,j) +
+ * dx(i+1,j))\f$ with zero flux across domain borders. Unlike double central
+ * differences (@ref divergence_from_gradients), this discrete divergence
+ * satisfies \f$\sum \text{div} = 0\f$ identically, avoids odd-even checkerboard
+ * decoupling, and matches the 5-point finite-volume Laplacian inverted by
+ * @ref gpu::solve_poisson_multigrid.
+ *
+ * @param  dx Horizontal gradient array (\f$\partial h / \partial x\f$).
+ * @param  dy Vertical gradient array (\f$\partial h / \partial y\f$).
+ * @return    Conservative divergence field of the same shape.
+ */
+Array divergence_from_gradients_fv(const Array &dx, const Array &dy);
+
+/**
  * @brief Compute the gradient of a 1D vector.
  *
  * This function calculates the gradient of a 1D vector by computing the
@@ -319,6 +336,23 @@ Array gradient_y(const Array &array);
 void gradient_y(const Array &array, Array &dy);
 
 /**
+ * @brief Convert slope magnitude and aspect angle fields into Cartesian
+ * gradient components `(gx, gy)`.
+ *
+ * Computes `gx = slope * cos(aspect)` and `gy = slope * sin(aspect)`, matching
+ * the convention of @ref gradient_norm and @ref gradient_angle.
+ *
+ * @param slope  Gradient magnitude (slope) field.
+ * @param aspect Gradient direction (aspect) field in radians.
+ * @param gx     Output x-gradient array (resized if shape differs).
+ * @param gy     Output y-gradient array (resized if shape differs).
+ */
+void gradients_from_slope_aspect(const Array &slope,
+                                 const Array &aspect,
+                                 Array       &gx,
+                                 Array       &gy);
+
+/**
  * @brief Compute the Laplacian of a 2D array.
  *
  * The Laplacian is a measure of the second-order spatial derivative of the
@@ -567,6 +601,109 @@ Array phase_field_angle(const Array     &angle, // rads
                         Array           *p_modulus = nullptr,
                         Array           *p_angle_jump_mask = nullptr,
                         const UvRect    &uv_rect = UvRect::unit());
+
+/**
+ * @brief Reconstruct a terrain heightmap from gradient fields and optional
+ * elevation constraints using a GPU Full-Multigrid Poisson solver.
+ *
+ * Implements gradient-domain terrain authoring/reconstruction (Guérin et al.,
+ * *Gradient Terrain Authoring*, Eurographics 2022) with Hesiod-compatible
+ * constraint conventions:
+ * - Gradient fields `(p_gx, p_gy)` are in per-pixel units by default (exact
+ *   inverse of @ref gradient_x / @ref gradient_y); scale via @p gradient_scale
+ *   (e.g. `1.f / shape.x` for unit-domain world slopes). Either or both may be
+ *   null (treated as zero gradient).
+ * - Elevation mask @p p_elevation_mask values are in `[0, 1]` with `0` = free
+ *   Poisson cell, `1` = hard Dirichlet pin (`h = elevation`), and `(0, 1)` =
+ *   soft screened constraint with strength controlled by @p
+ *   elevation_stiffness.
+ * - Optional gradient mask @p p_gradient_mask in `[0, 1]` scales the target
+ *   gradients (`0` yields harmonic interpolation bridging elevation
+ *   constraints).
+ * - When no elevation constraints are active, the solver solves a pure-Neumann
+ *   Poisson problem with zero-mean (or reference-mean) centering.
+ *
+ * @param  p_gx                Optional horizontal gradient field (`dh/di`).
+ * @param  p_gy                Optional vertical gradient field (`dh/dj`).
+ * @param  p_elevation         Optional Dirichlet / soft target elevation field.
+ * @param  p_elevation_mask    Optional elevation constraint weight in `[0, 1]`
+ *                             (`0` = free, `1` = fixed).
+ * @param  p_gradient_mask     Optional gradient constraint weight in `[0, 1]`.
+ * @param  gradient_scale      Multiplier applied to `(gx, gy)` before
+ *                             computing divergence (default: `1.f`).
+ * @param  elevation_stiffness Strength multiplier for soft elevation
+ *                             constraints `0 < mask < 1` (default: `1.f`).
+ * @param  fix_domain_borders  If true, pin the 1-pixel outer domain border to
+ *                             @p p_elevation (or `0` if null).
+ * @param  v_cycles            Number of finest-level V-cycles after FMG init.
+ * @param  pre_sweeps          Red-Black SOR sweeps before restriction.
+ * @param  post_sweeps         Red-Black SOR sweeps after prolongation.
+ * @param  omega               SOR relaxation parameter (default: `1.2f`).
+ * @return                     Reconstructed heightmap array, or empty if no
+ *                             valid input was provided.
+ */
+Array reconstruct_from_gradients(const Array *p_gx,
+                                 const Array *p_gy,
+                                 const Array *p_elevation = nullptr,
+                                 const Array *p_elevation_mask = nullptr,
+                                 const Array *p_gradient_mask = nullptr,
+                                 float        gradient_scale = 1.f,
+                                 float        elevation_stiffness = 1.f,
+                                 bool         fix_domain_borders = false,
+                                 int          v_cycles = 6,
+                                 int          pre_sweeps = 3,
+                                 int          post_sweeps = 3,
+                                 float        omega = 1.2f);
+
+/// @overload
+Array reconstruct_from_gradients(const Array &gx,
+                                 const Array &gy,
+                                 const Array *p_elevation = nullptr,
+                                 const Array *p_elevation_mask = nullptr,
+                                 const Array *p_gradient_mask = nullptr,
+                                 float        gradient_scale = 1.f,
+                                 float        elevation_stiffness = 1.f,
+                                 bool         fix_domain_borders = false,
+                                 int          v_cycles = 6,
+                                 int          pre_sweeps = 3,
+                                 int          post_sweeps = 3,
+                                 float        omega = 1.2f);
+
+/**
+ * @brief Solve the mixed Dirichlet / screened Poisson equation
+ * \f$L[h] - \sigma (h - h_0) = \text{rhs}\f$ on GPU using a Full-Multigrid
+ * V-cycle solver with natural (homogeneous Neumann) domain boundaries.
+ *
+ * Supports arbitrary grid dimensions `(nx, ny)` and Hesiod-native mask
+ * polarity (`0` = free Poisson, `1` = hard Dirichlet `h = h_0`, `(0, 1)` =
+ * soft screened constraint \f$\sigma = k \frac{m}{1 - m}\f$). When no
+ * constraints are active, the RHS mean is removed internally and the output is
+ * centered to zero mean (or to `p_elevation->mean()` when provided).
+ *
+ * @param rhs                 Right-hand side field (e.g. finite-volume
+ *                            divergence or Laplacian).
+ * @param h                   Output heightmap (also used as warm-start guess
+ *                            if non-zero; resized if shape differs).
+ * @param p_elevation         Optional elevation constraint values \f$h_0\f$.
+ * @param p_elevation_mask    Optional elevation constraint weights in `[0, 1]`.
+ * @param elevation_stiffness Stiffness multiplier for soft constraints.
+ * @param fix_domain_borders  If true, pin the 1-pixel domain perimeter to
+ *                            @p p_elevation (or `0` if null).
+ * @param v_cycles            Number of finest-level V-cycles after FMG init.
+ * @param pre_sweeps          Red-Black SOR sweeps before restriction.
+ * @param post_sweeps         Red-Black SOR sweeps after prolongation.
+ * @param omega               SOR relaxation factor (default: `1.2f`).
+ */
+void solve_poisson_multigrid(const Array &rhs,
+                             Array       &h,
+                             const Array *p_elevation = nullptr,
+                             const Array *p_elevation_mask = nullptr,
+                             float        elevation_stiffness = 1.f,
+                             bool         fix_domain_borders = false,
+                             int          v_cycles = 6,
+                             int          pre_sweeps = 3,
+                             int          post_sweeps = 3,
+                             float        omega = 1.2f);
 
 /**
  * @brief Solve the variable-coefficient elliptic Poisson equation

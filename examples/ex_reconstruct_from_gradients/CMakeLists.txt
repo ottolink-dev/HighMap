@@ -1,0 +1,2 @@
+add_executable(ex_reconstruct_from_gradients ex_reconstruct_from_gradients.cpp)
+target_link_libraries(ex_reconstruct_from_gradients highmap)

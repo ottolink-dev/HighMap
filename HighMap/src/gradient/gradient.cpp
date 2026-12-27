@@ -84,6 +84,32 @@ Array divergence_from_gradients(const Array &dx, const Array &dy)
   return ddx + ddy;
 }
 
+Array divergence_from_gradients_fv(const Array &dx, const Array &dy)
+{
+  if (!validate_non_empty(dx) || !validate_same_shape(dx, dy)) return Array();
+
+  const int  nx = dx.shape.x;
+  const int  ny = dx.shape.y;
+  Array      div(dx.shape, 0.f);
+  const bool use_threads = helper_use_threads(dx);
+
+#pragma omp parallel for schedule(static) if (use_threads)
+  for (int j = 0; j < ny; ++j)
+    for (int i = 0; i < nx; ++i)
+    {
+      const float flux_xp = (i + 1 < nx) ? 0.5f * (dx(i, j) + dx(i + 1, j))
+                                         : 0.f;
+      const float flux_xm = (i > 0) ? 0.5f * (dx(i - 1, j) + dx(i, j)) : 0.f;
+      const float flux_yp = (j + 1 < ny) ? 0.5f * (dy(i, j) + dy(i, j + 1))
+                                         : 0.f;
+      const float flux_ym = (j > 0) ? 0.5f * (dy(i, j - 1) + dy(i, j)) : 0.f;
+
+      div(i, j) = (flux_xp - flux_xm) + (flux_yp - flux_ym);
+    }
+
+  return div;
+}
+
 Array gradient_angle(const Array &array, bool downward)
 {
   if (!validate_non_empty(array)) return Array();
@@ -271,6 +297,30 @@ void gradient_y(const Array &array, Array &dy)
     dy(i, 0) = array(i, 1) - array(i, 0);
     dy(i, array.shape.y - 1) = array(i, array.shape.y - 1) -
                                array(i, array.shape.y - 2);
+  }
+}
+
+void gradients_from_slope_aspect(const Array &slope,
+                                 const Array &aspect,
+                                 Array       &gx,
+                                 Array       &gy)
+{
+  if (!validate_non_empty(slope) || !validate_same_shape(slope, aspect)) return;
+
+  if (gx.shape != slope.shape) gx = Array(slope.shape);
+  if (gy.shape != slope.shape) gy = Array(slope.shape);
+
+  const int  n = slope.size();
+  const bool use_threads = helper_use_threads(slope);
+
+#pragma omp parallel for schedule(static) if (use_threads)
+  for (int k = 0; k < n; ++k)
+  {
+    const float s = slope.vector[k];
+    const float a = aspect.vector[k];
+
+    gx.vector[k] = s * std::cos(a);
+    gy.vector[k] = s * std::sin(a);
   }
 }
 
