@@ -507,12 +507,6 @@ void kernel hydraulic_particle_ridge_sharpen(global const float *z_in,
   int   idx = linear_index(i, j, nx);
   float z_c = z_in[idx];
 
-  if (i == 0 || j == 0 || i == nx - 1 || j == ny - 1)
-  {
-    z_out[idx] = z_c;
-    return;
-  }
-
   float ke = (has_erodibility != 0) ? max(0.f, erodibility[idx]) : 1.f;
   if (ke <= 0.f)
   {
@@ -520,52 +514,15 @@ void kernel hydraulic_particle_ridge_sharpen(global const float *z_in,
     return;
   }
 
-  float z_xm = z_in[linear_index(i - 1, j, nx)];
-  float z_xp = z_in[linear_index(i + 1, j, nx)];
-  float z_ym = z_in[linear_index(i, j - 1, nx)];
-  float z_yp = z_in[linear_index(i, j + 1, nx)];
-
-  float z_mm = z_in[linear_index(i - 1, j - 1, nx)];
-  float z_pp = z_in[linear_index(i + 1, j + 1, nx)];
-  float z_pm = z_in[linear_index(i + 1, j - 1, nx)];
-  float z_mp = z_in[linear_index(i - 1, j + 1, nx)];
-
-  // preserve peaks and descending 1D ridge spines (strict local max across any
-  // of the 4 antipodal axes) so flanks pinch inward into sharp planar ridges
-  // without lowering crest elevation
-  if ((z_c > z_xm && z_c > z_xp) || (z_c > z_ym && z_c > z_yp) ||
-      (z_c > z_mm && z_c > z_pp) || (z_c > z_pm && z_c > z_mp))
+  float3 dp = ridge_pinch_direction(z_in, i, j, nx, ny, 0);
+  if (dp.z <= 0.f)
   {
     z_out[idx] = z_c;
     return;
   }
 
-  float z_xx = z_xp - 2.f * z_c + z_xm;
-  float z_yy = z_yp - 2.f * z_c + z_ym;
-  float z_xy = 0.25f * (z_pp - z_pm - z_mp + z_mm);
-
-  // sharpen convex ridges only; leave planar slopes, concave valleys, and
-  // flats untouched
-  float lap = z_xx + z_yy;
-  if (lap >= 0.f)
-  {
-    z_out[idx] = z_c;
-    return;
-  }
-
-  // horizontal downhill normal (same geometric basis as ridge_accentuate)
-  float gx = 0.5f * (z_xp - z_xm) * (float)(nx - 1);
-  float gy = 0.5f * (z_yp - z_ym) * (float)(ny - 1);
-  float g2 = gx * gx + gy * gy;
-
-  if (g2 < 1e-12f)
-  {
-    z_out[idx] = z_c;
-    return;
-  }
-
-  float  inv_n = rsqrt(g2 + 1.f);
-  float2 dir = (float2)(-gx * inv_n, -gy * inv_n);
+  float2 dir = dp.xy;
+  float  phi = dp.z;
 
   // subtle erosion-coupled directional cragging along pinching flanks
   if (flow_noise > 0.f)
@@ -581,28 +538,9 @@ void kernel hydraulic_particle_ridge_sharpen(global const float *z_in,
     dir = (float2)(ca * dir.x - sa * dir.y, sa * dir.x + ca * dir.y);
   }
 
-  float hess_scale = fabs(z_xx) + fabs(z_yy) + 2.f * fabs(z_xy) + 1e-7f;
-  float phi = clamp((-lap) / hess_scale, 0.f, 1.f);
   float disp = min(0.75f, step_px * min(1.5f, ke)) * phi;
+  float z_new = ridge_pinch_advect(z_in, i, j, nx, ny, z_c, dir, disp, 0);
 
-  float sx = clamp((float)i + disp * dir.x, 0.f, (float)(nx - 1));
-  float sy = clamp((float)j + disp * dir.y, 0.f, (float)(ny - 1));
-
-  int   si = min((int)sx, nx - 2);
-  int   sj = min((int)sy, ny - 2);
-  float u = sx - (float)si;
-  float v = sy - (float)sj;
-
-  float z_sampled = helper_bilinear_interp(z_in[linear_index(si, sj, nx)],
-                                           z_in[linear_index(si + 1, sj, nx)],
-                                           z_in[linear_index(si, sj + 1, nx)],
-                                           z_in[linear_index(si + 1, sj + 1, nx)],
-                                           u,
-                                           v);
-
-  // strictly pull convex shoulders downward toward planar facets (never raise
-  // above z_c)
-  float z_new = min(z_c, z_sampled);
   if (has_bedrock != 0) z_new = max(bedrock[idx], z_new);
 
   z_out[idx] = z_new;

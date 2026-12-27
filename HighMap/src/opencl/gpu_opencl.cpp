@@ -70,6 +70,9 @@ bool init_opencl()
   add(
 #include "kernels/common/_common_d8.cl"
   );
+  add(
+#include "kernels/common/_common_ridge.cl"
+  );
 
   // --- Noise and procedural primitives
 
