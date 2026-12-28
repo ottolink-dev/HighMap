@@ -1268,9 +1268,9 @@ void \mbox{\hyperlink{namespacehmap_a4b4c16f9dcd3cdb8e4e53c7cb6a44ed7}{reverse\+
 \begin{DoxyCompactList}\small\item\em This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a56f425774168f76ab81c2c8a06145761}{reverse\+\_\+above\+\_\+theshold}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, float \mbox{\hyperlink{namespacehmap_a30b11da38799224ac6d138dce87278b9}{threshold}}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+mask, float scaling=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float transition\+\_\+extent=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
 \begin{DoxyCompactList}\small\item\em This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{namespacehmap_a99a2046c1536aef27a965709811898fc}{ridge\+\_\+accentuate}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, float strength=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int ir=0, bool reverse=false)
+void \mbox{\hyperlink{namespacehmap_ab3b19f96eca3bb1b8e96d4c35cc5fb1c}{ridge\+\_\+accentuate}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, float strength=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int ir=0, bool reverse=false, const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region=\mbox{\hyperlink{structhmap_1_1UvTile_a3a8878fea7b8e8885ab62c31fcc0d4ac}{Uv\+Tile\+::dummy}}())
 \begin{DoxyCompactList}\small\item\em Accentuate ridges by multiscale iterative convex inward-\/normal pinching. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{namespacehmap_ae9761a6d8d3b32eda18f767d10489e73}{ridge\+\_\+accentuate}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+mask, float strength=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int ir=0, bool reverse=false)
+void \mbox{\hyperlink{namespacehmap_a441056ae0f3e661cc06b62d3260f0f7b}{ridge\+\_\+accentuate}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+mask, float strength=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int ir=0, bool reverse=false, const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&region=\mbox{\hyperlink{structhmap_1_1UvTile_a3a8878fea7b8e8885ab62c31fcc0d4ac}{Uv\+Tile\+::dummy}}())
 \begin{DoxyCompactList}\small\item\em This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a2e4283dd5da8add89788c5023c73042c}{saturate}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, float vmin, float vmax, float from\+\_\+min, float from\+\_\+max, float k=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
 \begin{DoxyCompactList}\small\item\em Saturate the array values based on the input interval \mbox{[}vmin, vmax\mbox{]} (the output amplitude is not modified). \end{DoxyCompactList}\item 
@@ -10566,7 +10566,7 @@ This function adjusts elevations based on overall height and local slope\+:
 \DoxyCodeLine{\ \ \textcolor{keywordtype}{int}\ nparticles\ =\ int(0.5f\ *\ shape.x\ *\ shape.y);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ z1\ =\ z0;}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_ad9f5bb5b2b6d150237d53eeb034d1245}{hmap::gpu::hydraulic\_particle}}(z1,}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_aa384b1b38429bc190544c645b9707124}{hmap::gpu::hydraulic\_particle}}(z1,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nparticles,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ p\_bedrock\ */}\ \textcolor{keyword}{nullptr},}
@@ -10595,17 +10595,17 @@ This function adjusts elevations based on overall height and local slope\+:
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ elevation\_strength\ */}\ 0.05f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ slope\_strength\ */}\ 0.f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ slope\_limit\ */}\ 0.f);}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_ad9f5bb5b2b6d150237d53eeb034d1245}{hmap::gpu::hydraulic\_particle}}(z2,\ nparticles,\ seed,\ \&zb2);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_aa384b1b38429bc190544c645b9707124}{hmap::gpu::hydraulic\_particle}}(z2,\ nparticles,\ seed,\ \&zb2);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ z3\ =\ z0;}
 \DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ zb3\ =\ \mbox{\hyperlink{namespacehmap_ae80026143790cc7a8f0dd1f4c7bc8e24}{hmap::generate\_bedrock}}(z3,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ elevation\_strength\ */}\ 0.f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ slope\_strength\ */}\ 0.1f,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ slope\_limit\ */}\ 2.f\ /\ shape.x);}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_ad9f5bb5b2b6d150237d53eeb034d1245}{hmap::gpu::hydraulic\_particle}}(z3,\ nparticles,\ seed,\ \&zb3);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_aa384b1b38429bc190544c645b9707124}{hmap::gpu::hydraulic\_particle}}(z3,\ nparticles,\ seed,\ \&zb3);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ z4\ =\ z0;}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_a4ee9ea39c6c2548422b8cd8caa38fc21}{hmap::gpu::hydraulic\_particle\_multiscale}}(}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_ac9682fc71b2a954d985e36bea16281ac}{hmap::gpu::hydraulic\_particle\_multiscale}}(}
 \DoxyCodeLine{\ \ \ \ \ \ z4,}
 \DoxyCodeLine{\ \ \ \ \ \ seed,}
 \DoxyCodeLine{\ \ \ \ \ \ \textcolor{comment}{/*\ steps\_per\_level\ */}\ \{16,\ 8,\ 4,\ 2,\ 1\},}
@@ -15168,11 +15168,11 @@ void hmap\+::reverse\+\_\+above\+\_\+theshold (\begin{DoxyParamCaption}\item[{\m
 
 This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. 
 
-\Hypertarget{namespacehmap_a99a2046c1536aef27a965709811898fc}\index{hmap@{hmap}!ridge\_accentuate@{ridge\_accentuate}}
+\Hypertarget{namespacehmap_ab3b19f96eca3bb1b8e96d4c35cc5fb1c}\index{hmap@{hmap}!ridge\_accentuate@{ridge\_accentuate}}
 \index{ridge\_accentuate@{ridge\_accentuate}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{ridge\_accentuate()}{ridge\_accentuate()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
-{\footnotesize\ttfamily \label{namespacehmap_a99a2046c1536aef27a965709811898fc} 
-void hmap\+::ridge\+\_\+accentuate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{float}]{strength}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{int}]{ir}{ = {\ttfamily 0}, }\item[{bool}]{reverse}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespacehmap_ab3b19f96eca3bb1b8e96d4c35cc5fb1c} 
+void hmap\+::ridge\+\_\+accentuate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{float}]{strength}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{int}]{ir}{ = {\ttfamily 0}, }\item[{bool}]{reverse}{ = {\ttfamily false}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvTile_a3a8878fea7b8e8885ab62c31fcc0d4ac}{Uv\+Tile\+::dummy}}()}}\end{DoxyParamCaption})}
 
 
 
@@ -15216,8 +15216,8 @@ When {\ttfamily reverse} is true, the dual operation is performed\+: concave val
 \DoxyCodeLine{\ \ \textcolor{keywordtype}{float}\ strength\ =\ 0.5f;}
 \DoxyCodeLine{\ \ \textcolor{keywordtype}{int}\ \ \ ir\ =\ 0;}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a99a2046c1536aef27a965709811898fc}{hmap::ridge\_accentuate}}(z2,\ strength,\ ir);}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_af3c4a498eabdcccc53e6ad750e069e79}{hmap::gpu::ridge\_accentuate}}(z3,\ strength,\ ir);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_ab3b19f96eca3bb1b8e96d4c35cc5fb1c}{hmap::ridge\_accentuate}}(z2,\ strength,\ ir);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_ad04bafdea220e9ad2fba22aac643f730}{hmap::gpu::ridge\_accentuate}}(z3,\ strength,\ ir);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ z1.\mbox{\hyperlink{classhmap_1_1Array_a00b8f7462c1e22b1da8a67ec62d4c8c8}{dump}}(\textcolor{stringliteral}{"{}z1.png"{}});}
 \DoxyCodeLine{\ \ z2.\mbox{\hyperlink{classhmap_1_1Array_a00b8f7462c1e22b1da8a67ec62d4c8c8}{dump}}(\textcolor{stringliteral}{"{}z2.png"{}});}
@@ -15233,11 +15233,11 @@ When {\ttfamily reverse} is true, the dual operation is performed\+: concave val
 \end{DoxyCodeInclude}
 
 
-{\bfseries{Result}}  \Hypertarget{namespacehmap_ae9761a6d8d3b32eda18f767d10489e73}\index{hmap@{hmap}!ridge\_accentuate@{ridge\_accentuate}}
+{\bfseries{Result}}  \Hypertarget{namespacehmap_a441056ae0f3e661cc06b62d3260f0f7b}\index{hmap@{hmap}!ridge\_accentuate@{ridge\_accentuate}}
 \index{ridge\_accentuate@{ridge\_accentuate}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{ridge\_accentuate()}{ridge\_accentuate()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
-{\footnotesize\ttfamily \label{namespacehmap_ae9761a6d8d3b32eda18f767d10489e73} 
-void hmap\+::ridge\+\_\+accentuate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+mask}{, }\item[{float}]{strength}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{int}]{ir}{ = {\ttfamily 0}, }\item[{bool}]{reverse}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespacehmap_a441056ae0f3e661cc06b62d3260f0f7b} 
+void hmap\+::ridge\+\_\+accentuate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{array}{, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+mask}{, }\item[{float}]{strength}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{int}]{ir}{ = {\ttfamily 0}, }\item[{bool}]{reverse}{ = {\ttfamily false}, }\item[{const \mbox{\hyperlink{structhmap_1_1UvTile}{Uv\+Tile}} \&}]{region}{ = {\ttfamily \mbox{\hyperlink{structhmap_1_1UvTile_a3a8878fea7b8e8885ab62c31fcc0d4ac}{Uv\+Tile\+::dummy}}()}}\end{DoxyParamCaption})}
 
 
 
@@ -38114,7 +38114,7 @@ This function creates a heightmap with recognizable symmetrical macro features w
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ shape,}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{4.f,\ 4.f\},}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed);}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_ad9f5bb5b2b6d150237d53eeb034d1245}{hmap::gpu::hydraulic\_particle}}(z,\ 30000,\ seed);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_aa384b1b38429bc190544c645b9707124}{hmap::gpu::hydraulic\_particle}}(z,\ 30000,\ seed);}
 \DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a262e6495cb2d02598f36a2b46114b2b4}{hmap::remap}}(z);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{comment}{//\ loose\ symmetry\ parameters}}
@@ -39023,7 +39023,7 @@ Memory usage scales with the number of atoms times {\ttfamily (patch\+\_\+size \
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{2.f,\ 2.f\},}
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed\ +\ 1);}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_ad9f5bb5b2b6d150237d53eeb034d1245}{hmap::gpu::hydraulic\_particle}}(exemplar,\ 500000,\ seed);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_aa384b1b38429bc190544c645b9707124}{hmap::gpu::hydraulic\_particle}}(exemplar,\ 500000,\ seed);}
 \DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a262e6495cb2d02598f36a2b46114b2b4}{hmap::remap}}(exemplar);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{comment}{//\ smooth,\ low-\/resolution\ input\ terrain\ to\ amplify}}
