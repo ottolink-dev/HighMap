@@ -536,6 +536,13 @@ Array hydraulic_saleve(const Array          &z,
 namespace hmap::gpu
 {
 
+/// GPU version of hmap::hydraulic_blur.
+[[deprecated("This function is going to be removed at some point.")]]
+void hydraulic_blur(Array &z,
+                    float  radius,
+                    float  vmax,
+                    float  k_smoothing = 0.1f);
+
 // --- Deprecated GPU Hydraulic Functions
 
 /**
