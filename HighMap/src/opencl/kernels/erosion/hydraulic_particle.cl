@@ -178,6 +178,7 @@ inline void helper_bank_collapse(global float *z,
   }
 }
 
+)"" R""(
 // --- MAIN KERNEL
 
 void kernel hydraulic_particle(global float *z_in,
