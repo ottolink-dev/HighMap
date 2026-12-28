@@ -68,8 +68,8 @@ void compute_multiscale_strengths(const std::vector<glm::ivec2> &shapes,
     s *= norm;
 }
 
-void compute_ridge_pinch_schedule(int    nx,
-                                  int    ny,
+void compute_ridge_pinch_schedule(float  domain_scale_x,
+                                  float  domain_scale_y,
                                   float  strength,
                                   int   &out_pairs,
                                   float &out_step_px)
@@ -77,14 +77,29 @@ void compute_ridge_pinch_schedule(int    nx,
   constexpr float max_step_px = 0.65f;
   constexpr int   max_pairs = 128;
 
-  const float total_disp_px = strength *
-                              static_cast<float>(std::max(nx, ny) - 1);
+  const float total_disp_px = strength * std::max(domain_scale_x, domain_scale_y);
   out_pairs = std::clamp(
       static_cast<int>(std::ceil(total_disp_px / (2.f * max_step_px))),
       1,
       max_pairs);
   out_step_px = std::min(max_step_px,
                          total_disp_px / static_cast<float>(2 * out_pairs));
+}
+
+glm::vec2 get_domain_scales(int nx, int ny, const UvTile &region)
+{
+  const float local_sx = static_cast<float>(nx - 1);
+  const float local_sy = static_cast<float>(ny - 1);
+
+  if (!region.is_valid() || region.global_shape.x <= 1 ||
+      region.global_shape.y <= 1 || region.shape.x <= 1 || region.shape.y <= 1)
+    return {local_sx, local_sy};
+
+  const float ratio_x = local_sx / static_cast<float>(region.shape.x - 1);
+  const float ratio_y = local_sy / static_cast<float>(region.shape.y - 1);
+
+  return {static_cast<float>(region.global_shape.x - 1) * ratio_x,
+          static_cast<float>(region.global_shape.y - 1) * ratio_y};
 }
 
 // bit-level finiteness check that remains valid under -ffast-math
@@ -95,11 +110,12 @@ bool is_finite_float(float val) noexcept
 }
 
 template <typename LevelFn>
-void ridge_accentuate_multiscale(Array  &array,
-                                 float   strength,
-                                 int     ir,
-                                 bool    reverse,
-                                 LevelFn level_fn)
+void ridge_accentuate_multiscale(Array        &array,
+                                 float         strength,
+                                 int           ir,
+                                 bool          reverse,
+                                 const UvTile &region,
+                                 LevelFn       level_fn)
 {
   if (!validate_non_empty(array)) return;
   if (!is_finite_float(strength)) return;
@@ -143,7 +159,7 @@ void ridge_accentuate_multiscale(Array  &array,
 
     if (l == 0)
     {
-      level_fn(array, level_strengths[0], reverse);
+      level_fn(array, level_strengths[0], reverse, region);
     }
     else
     {
@@ -152,7 +168,7 @@ void ridge_accentuate_multiscale(Array  &array,
         z_coarse = downsample_mean_2x2(z_coarse);
 
       Array z_before = z_coarse;
-      level_fn(z_coarse, level_strengths[l], reverse);
+      level_fn(z_coarse, level_strengths[l], reverse, region);
 
       Array delta = z_coarse - z_before;
       Array delta_full = upsample_to_shapes(delta, shapes, l, 0);
@@ -172,14 +188,16 @@ void ridge_accentuate_multiscale(Array  &array,
 
 void ridge_pinch_step(const Array &z_in,
                       Array       &z_out,
+                      float        scale_x,
+                      float        scale_y,
                       float        step_px,
                       bool         reverse)
 {
   const int nx = z_in.shape.x;
   const int ny = z_in.shape.y;
 
-  const float scale_x = static_cast<float>(nx - 1);
-  const float scale_y = static_cast<float>(ny - 1);
+  const float max_i = static_cast<float>(nx - 1);
+  const float max_j = static_cast<float>(ny - 1);
   const float dir_sign = reverse ? 1.f : -1.f;
   const float max_disp = std::min(0.75f, step_px);
   const bool  use_threads = should_parallelize(z_in.size());
@@ -279,10 +297,10 @@ void ridge_pinch_step(const Array &z_in,
 
       const float sx = std::clamp(static_cast<float>(i) + disp * dir_x,
                                   0.f,
-                                  scale_x);
+                                  max_i);
       const float sy = std::clamp(static_cast<float>(j) + disp * dir_y,
                                   0.f,
-                                  scale_y);
+                                  max_j);
 
       const int   si = std::min(static_cast<int>(sx), nx - 2);
       const int   sj = std::min(static_cast<int>(sy), ny - 2);
@@ -302,36 +320,46 @@ void ridge_pinch_step(const Array &z_in,
   }
 }
 
-void ridge_pinch_level_cpu(Array &array, float strength, bool reverse)
+void ridge_pinch_level_cpu(Array        &array,
+                           float         strength,
+                           bool          reverse,
+                           const UvTile &region)
 {
   const int nx = array.shape.x;
   const int ny = array.shape.y;
 
   if (nx < 3 || ny < 3 || strength <= 0.f) return;
 
+  const glm::vec2 scales = get_domain_scales(nx, ny, region);
+
   int   pairs = 0;
   float step_px = 0.f;
-  compute_ridge_pinch_schedule(nx, ny, strength, pairs, step_px);
+  compute_ridge_pinch_schedule(scales.x, scales.y, strength, pairs, step_px);
 
   Array z_tmp(array.shape);
 
   for (int p = 0; p < pairs; ++p)
   {
-    ridge_pinch_step(array, z_tmp, step_px, reverse);
-    ridge_pinch_step(z_tmp, array, step_px, reverse);
+    ridge_pinch_step(array, z_tmp, scales.x, scales.y, step_px, reverse);
+    ridge_pinch_step(z_tmp, array, scales.x, scales.y, step_px, reverse);
   }
 }
 
-void ridge_pinch_level_gpu(Array &array, float strength, bool reverse)
+void ridge_pinch_level_gpu(Array        &array,
+                           float         strength,
+                           bool          reverse,
+                           const UvTile &region)
 {
   const int nx = array.shape.x;
   const int ny = array.shape.y;
 
   if (nx < 3 || ny < 3 || strength <= 0.f) return;
 
+  const glm::vec2 scales = get_domain_scales(nx, ny, region);
+
   int   pairs = 0;
   float step_px = 0.f;
-  compute_ridge_pinch_schedule(nx, ny, strength, pairs, step_px);
+  compute_ridge_pinch_schedule(scales.x, scales.y, strength, pairs, step_px);
 
   std::vector<float> z_tmp(array.vector.size());
 
@@ -342,11 +370,11 @@ void ridge_pinch_level_gpu(Array &array, float strength, bool reverse)
 
   run_ab.bind_buffer<float>("z_in", array.vector);
   run_ab.bind_buffer<float>("z_out", z_tmp);
-  run_ab.bind_arguments(nx, ny, step_px, rev_flag);
+  run_ab.bind_arguments(nx, ny, scales.x, scales.y, step_px, rev_flag);
 
   run_ba.bind_buffer("z_in", run_ab.get_buffer("z_out"));
   run_ba.bind_buffer("z_out", run_ab.get_buffer("z_in"));
-  run_ba.bind_arguments(nx, ny, step_px, rev_flag);
+  run_ba.bind_arguments(nx, ny, scales.x, scales.y, step_px, rev_flag);
 
   run_ab.write_buffer("z_in");
 
@@ -363,20 +391,26 @@ void ridge_pinch_level_gpu(Array &array, float strength, bool reverse)
 
 // --- CPU implementation
 
-void ridge_accentuate(Array &array, float strength, int ir, bool reverse)
+void ridge_accentuate(Array        &array,
+                      float         strength,
+                      int           ir,
+                      bool          reverse,
+                      const UvTile &region)
 {
   ridge_accentuate_multiscale(array,
                               strength,
                               ir,
                               reverse,
+                              region,
                               ridge_pinch_level_cpu);
 }
 
-void ridge_accentuate(Array       &array,
-                      const Array *p_mask,
-                      float        strength,
-                      int          ir,
-                      bool         reverse)
+void ridge_accentuate(Array        &array,
+                      const Array  *p_mask,
+                      float         strength,
+                      int           ir,
+                      bool          reverse,
+                      const UvTile &region)
 {
   if (!validate_non_empty(array)) return;
   if (p_mask && !validate_same_shape(array, *p_mask)) return;
@@ -384,7 +418,7 @@ void ridge_accentuate(Array       &array,
   apply_with_mask(array,
                   p_mask,
                   [&](Array &a)
-                  { ridge_accentuate(a, strength, ir, reverse); });
+                  { ridge_accentuate(a, strength, ir, reverse, region); });
 }
 
 // --- GPU implementation
@@ -392,20 +426,26 @@ void ridge_accentuate(Array       &array,
 namespace gpu
 {
 
-void ridge_accentuate(Array &array, float strength, int ir, bool reverse)
+void ridge_accentuate(Array        &array,
+                      float         strength,
+                      int           ir,
+                      bool          reverse,
+                      const UvTile &region)
 {
   ridge_accentuate_multiscale(array,
                               strength,
                               ir,
                               reverse,
+                              region,
                               ridge_pinch_level_gpu);
 }
 
-void ridge_accentuate(Array       &array,
-                      const Array *p_mask,
-                      float        strength,
-                      int          ir,
-                      bool         reverse)
+void ridge_accentuate(Array        &array,
+                      const Array  *p_mask,
+                      float         strength,
+                      int           ir,
+                      bool          reverse,
+                      const UvTile &region)
 {
   if (!validate_non_empty(array)) return;
   if (p_mask && !validate_same_shape(array, *p_mask)) return;
@@ -413,7 +453,7 @@ void ridge_accentuate(Array       &array,
   apply_with_mask(array,
                   p_mask,
                   [&](Array &a)
-                  { gpu::ridge_accentuate(a, strength, ir, reverse); });
+                  { gpu::ridge_accentuate(a, strength, ir, reverse, region); });
 }
 
 } // namespace gpu

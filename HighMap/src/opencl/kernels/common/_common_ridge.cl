@@ -47,6 +47,8 @@ inline float3 ridge_pinch_direction(global const float *z_in,
                                     const int           j,
                                     const int           nx,
                                     const int           ny,
+                                    const float         scale_x,
+                                    const float         scale_y,
                                     const int           reverse)
 {
   if (i == 0 || j == 0 || i == nx - 1 || j == ny - 1)
@@ -100,8 +102,8 @@ inline float3 ridge_pinch_direction(global const float *z_in,
   if (signed_lap >= -eps) return (float3)(0.f, 0.f, 0.f);
 
   // horizontal surface normal in domain units
-  float gx = 0.5f * (z_xp - z_xm) * (float)(nx - 1);
-  float gy = 0.5f * (z_yp - z_ym) * (float)(ny - 1);
+  float gx = 0.5f * (z_xp - z_xm) * scale_x;
+  float gy = 0.5f * (z_yp - z_ym) * scale_y;
   float g2 = gx * gx + gy * gy;
 
   if (g2 < 1e-12f) return (float3)(0.f, 0.f, 0.f);

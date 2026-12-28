@@ -6,6 +6,8 @@ void kernel ridge_accentuate(global const float *z_in,
                              global float       *z_out,
                              const int           nx,
                              const int           ny,
+                             const float         scale_x,
+                             const float         scale_y,
                              const float         step_px,
                              const int           reverse)
 {
@@ -16,7 +18,7 @@ void kernel ridge_accentuate(global const float *z_in,
   int   idx = linear_index(i, j, nx);
   float z_c = z_in[idx];
 
-  float3 dp = ridge_pinch_direction(z_in, i, j, nx, ny, reverse);
+  float3 dp = ridge_pinch_direction(z_in, i, j, nx, ny, scale_x, scale_y, reverse);
   if (dp.z <= 0.f)
   {
     z_out[idx] = z_c;

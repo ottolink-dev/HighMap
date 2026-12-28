@@ -65,7 +65,8 @@ void hydraulic_particle(Array        &z,
                         float         collapse_rate,
                         int           iterations,
                         float         ridge_sharpening,
-                        float         flow_noise)
+                        float         flow_noise,
+                        bool          ridge_reverse)
 {
   if (!validate_non_empty(z)) return;
   if (p_bedrock && !validate_same_shape(z, *p_bedrock)) return;
@@ -191,7 +192,8 @@ void hydraulic_particle(Array        &z,
                        ridge_step_px,
                        flow_noise,
                        p_bedrock ? 1 : 0,
-                       p_erodibility ? 1 : 0);
+                       p_erodibility ? 1 : 0,
+                       ridge_reverse ? 1 : 0);
     };
 
     run_ridge_ab->bind_buffer("z_in", run.get_buffer("z"));
@@ -259,7 +261,8 @@ void hydraulic_particle(Array        &z,
                         float         collapse_rate,
                         int           iterations,
                         float         ridge_sharpening,
-                        float         flow_noise)
+                        float         flow_noise,
+                        bool          ridge_reverse)
 {
   apply_with_mask(z,
                   p_mask,
@@ -285,7 +288,8 @@ void hydraulic_particle(Array        &z,
                                             collapse_rate,
                                             iterations,
                                             ridge_sharpening,
-                                            flow_noise);
+                                            flow_noise,
+                                            ridge_reverse);
                   });
 }
 
@@ -311,7 +315,8 @@ void hydraulic_particle_multiscale(Array                  &z,
                                    float                   mix,
                                    float                   warp,
                                    float                   ridge_sharpening,
-                                   float                   flow_noise)
+                                   float                   flow_noise,
+                                   bool                    ridge_reverse)
 {
   if (!validate_non_empty(z)) return;
   if (p_bedrock && !validate_same_shape(z, *p_bedrock)) return;
@@ -381,7 +386,8 @@ void hydraulic_particle_multiscale(Array                  &z,
                               collapse_rate,
                               level_iterations,
                               ridge_sharpening,
-                              flow_noise);
+                              flow_noise,
+                              ridge_reverse);
 
       // preserve both erosion and deposition with MISE-style
       // detail-attenuated blending
@@ -441,7 +447,8 @@ void hydraulic_particle_multiscale(Array                  &z,
                               collapse_rate,
                               level_iterations,
                               ridge_sharpening,
-                              flow_noise);
+                              flow_noise,
+                              ridge_reverse);
     }
   }
 
@@ -472,7 +479,8 @@ void hydraulic_particle_multiscale(Array                  &z,
                                    float                   mix,
                                    float                   warp,
                                    float                   ridge_sharpening,
-                                   float                   flow_noise)
+                                   float                   flow_noise,
+                                   bool                    ridge_reverse)
 {
   apply_with_mask(z,
                   p_mask,
@@ -500,7 +508,8 @@ void hydraulic_particle_multiscale(Array                  &z,
                                                        mix,
                                                        warp,
                                                        ridge_sharpening,
-                                                       flow_noise);
+                                                       flow_noise,
+                                                       ridge_reverse);
                   });
 }
 

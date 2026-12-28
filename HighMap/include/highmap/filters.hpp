@@ -1711,17 +1711,19 @@ void reverse_above_theshold(Array       &array,
  * **Result**
  * @image html ex_ridge_accentuate.png
  */
-void ridge_accentuate(Array &array,
-                      float  strength = 0.1f,
-                      int    ir = 0,
-                      bool   reverse = false);
+void ridge_accentuate(Array        &array,
+                      float         strength = 0.1f,
+                      int           ir = 0,
+                      bool          reverse = false,
+                      const UvTile &region = UvTile::dummy());
 
 /// @overload
-void ridge_accentuate(Array       &array,
-                      const Array *p_mask,
-                      float        strength = 0.1f,
-                      int          ir = 0,
-                      bool         reverse = false);
+void ridge_accentuate(Array        &array,
+                      const Array  *p_mask,
+                      float         strength = 0.1f,
+                      int           ir = 0,
+                      bool          reverse = false,
+                      const UvTile &region = UvTile::dummy());
 
 /**
  * @brief Saturate the array values based on the input interval [vmin, vmax]
@@ -2902,17 +2904,19 @@ void recast_cliff_directional(
     ICommunicator &comm = SingleArrayComm::instance());
 
 /*! @brief See hmap::ridge_accentuate */
-void ridge_accentuate(Array &array,
-                      float  strength = 0.1f,
-                      int    ir = 0,
-                      bool   reverse = false);
+void ridge_accentuate(Array        &array,
+                      float         strength = 0.1f,
+                      int           ir = 0,
+                      bool          reverse = false,
+                      const UvTile &region = UvTile::dummy());
 
 /*! @brief See hmap::ridge_accentuate */
-void ridge_accentuate(Array       &array,
-                      const Array *p_mask,
-                      float        strength = 0.1f,
-                      int          ir = 0,
-                      bool         reverse = false);
+void ridge_accentuate(Array        &array,
+                      const Array  *p_mask,
+                      float         strength = 0.1f,
+                      int           ir = 0,
+                      bool          reverse = false,
+                      const UvTile &region = UvTile::dummy());
 
 /*! @brief See hmap::shrink */
 void shrink(Array &array, int ir, int iterations = 1);

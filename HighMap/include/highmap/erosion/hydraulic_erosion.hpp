@@ -185,6 +185,8 @@ void deposition_fill_holes(Array       &z,
  * @param flow_noise        Inherent erosion-coupled noise strength in [0, 1]
  *                          (persistent multi-scale flow deflection, rainfall
  *                          clustering, and rock-hardness heterogeneity).
+ * @param ridge_reverse     If true, sharpens concave valleys/channels instead
+ *                          of convex ridges (default is false).
  *
  *  **Example**
  * @include ex_hydraulic_particle.cpp
@@ -212,7 +214,8 @@ void hydraulic_particle(Array        &z,
                         float         collapse_rate = 0.1f,
                         int           iterations = 1,
                         float         ridge_sharpening = 0.5f,
-                        float         flow_noise = 0.35f);
+                        float         flow_noise = 0.35f,
+                        bool          ridge_reverse = false);
 
 void hydraulic_particle(Array        &z,
                         const Array  *p_mask,
@@ -235,7 +238,8 @@ void hydraulic_particle(Array        &z,
                         float         collapse_rate = 0.1f,
                         int           iterations = 1,
                         float         ridge_sharpening = 0.5f,
-                        float         flow_noise = 0.35f);
+                        float         flow_noise = 0.35f,
+                        bool          ridge_reverse = false);
 
 /**
  * @brief Multiscale particle-based hydraulic erosion cascade.
@@ -267,6 +271,8 @@ void hydraulic_particle(Array        &z,
  * @param warp              Domain warp amplitude during upsampling.
  * @param ridge_sharpening  Planar-ridge sharpening strength in [0, 1].
  * @param flow_noise        Inherent erosion-coupled noise strength in [0, 1].
+ * @param ridge_reverse     If true, sharpens concave valleys/channels instead
+ *                          of convex ridges (default is false).
  */
 void hydraulic_particle_multiscale(
     Array                  &z,
@@ -291,7 +297,8 @@ void hydraulic_particle_multiscale(
     float                   mix = 1.f,
     float                   warp = 0.35f,
     float                   ridge_sharpening = 0.5f,
-    float                   flow_noise = 0.35f);
+    float                   flow_noise = 0.35f,
+    bool                    ridge_reverse = false);
 
 void hydraulic_particle_multiscale(
     Array                  &z,
@@ -317,7 +324,8 @@ void hydraulic_particle_multiscale(
     float                   mix = 1.f,
     float                   warp = 0.35f,
     float                   ridge_sharpening = 0.5f,
-    float                   flow_noise = 0.35f);
+    float                   flow_noise = 0.35f,
+    bool                    ridge_reverse = false);
 
 /**
  * @brief Particle-based hydraulic erosion with flow-field coupling (McDonald's

@@ -498,7 +498,8 @@ void kernel hydraulic_particle_ridge_sharpen(global const float *z_in,
                                              const float         step_px,
                                              const float         flow_noise,
                                              const int           has_bedrock,
-                                             const int has_erodibility)
+                                             const int           has_erodibility,
+                                             const int           reverse)
 {
   int i = get_global_id(0);
   int j = get_global_id(1);
@@ -514,7 +515,14 @@ void kernel hydraulic_particle_ridge_sharpen(global const float *z_in,
     return;
   }
 
-  float3 dp = ridge_pinch_direction(z_in, i, j, nx, ny, 0);
+  float3 dp = ridge_pinch_direction(z_in,
+                                    i,
+                                    j,
+                                    nx,
+                                    ny,
+                                    (float)(nx - 1),
+                                    (float)(ny - 1),
+                                    reverse);
   if (dp.z <= 0.f)
   {
     z_out[idx] = z_c;
@@ -539,7 +547,7 @@ void kernel hydraulic_particle_ridge_sharpen(global const float *z_in,
   }
 
   float disp = min(0.75f, step_px * min(1.5f, ke)) * phi;
-  float z_new = ridge_pinch_advect(z_in, i, j, nx, ny, z_c, dir, disp, 0);
+  float z_new = ridge_pinch_advect(z_in, i, j, nx, ny, z_c, dir, disp, reverse);
 
   if (has_bedrock != 0) z_new = max(bedrock[idx], z_new);
 
