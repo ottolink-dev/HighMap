@@ -13,6 +13,8 @@ var classhmap_1_1BiomeLUT =
     [ "eval", "classhmap_1_1BiomeLUT.html#a2b548323a839aa36a66064d8fe05b55b", null ],
     [ "eval_weights", "classhmap_1_1BiomeLUT.html#a8052ae92a4be000d45d942257656b49b", null ],
     [ "eval_weights", "classhmap_1_1BiomeLUT.html#ae945e432e462cfa4aaeb74f238480c1d", null ],
+    [ "eval_weights_delaunay", "classhmap_1_1BiomeLUT.html#a82ac1827bdd95efc63de9265f6a2945f", null ],
+    [ "eval_weights_delaunay", "classhmap_1_1BiomeLUT.html#a1f4a4d111795012939f75a3df2ff9a8c", null ],
     [ "nearest_id", "classhmap_1_1BiomeLUT.html#a57bfe7d78a224982801d5874528db70f", null ],
     [ "nearest_id", "classhmap_1_1BiomeLUT.html#afd6e78960072f6e171b58aa91950a7d9", null ],
     [ "weights", "classhmap_1_1BiomeLUT.html#a5b734f065c8901d137379584f2156faa", null ],

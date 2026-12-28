@@ -91,20 +91,45 @@
 \DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \&field\_y,}
 \DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}\ =\ 0.1f)\ \textcolor{keyword}{const};}
 \DoxyCodeLine{00192\ }
-\DoxyCodeLine{00198\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classhmap_1_1BiomeLUT_a57bfe7d78a224982801d5874528db70f}{nearest\_id}}(\textcolor{keyword}{const}\ std::vector<float>\ \&coords)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00199\ }
-\DoxyCodeLine{00206\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classhmap_1_1BiomeLUT_a57bfe7d78a224982801d5874528db70f}{nearest\_id}}(\textcolor{keywordtype}{float}\ x,\ \textcolor{keywordtype}{float}\ y)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00207\ }
-\DoxyCodeLine{00214\ \ \ std::vector<float>\ \mbox{\hyperlink{classhmap_1_1BiomeLUT_a5b734f065c8901d137379584f2156faa}{weights}}(\textcolor{keyword}{const}\ std::vector<float>\ \&coords,}
-\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}\ =\ 0.1f)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00216\ }
-\DoxyCodeLine{00225\ \ \ std::vector<float>\ \mbox{\hyperlink{classhmap_1_1BiomeLUT_a5b734f065c8901d137379584f2156faa}{weights}}(\textcolor{keywordtype}{float}\ x,\ \textcolor{keywordtype}{float}\ y,\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}\ =\ 0.1f)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00226\ }
-\DoxyCodeLine{00227\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00228\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ dim\_;}
-\DoxyCodeLine{00229\ \ \ std::vector<BiomeLUTEntry>\ entries\_;}
-\DoxyCodeLine{00230\ \};}
-\DoxyCodeLine{00231\ }
-\DoxyCodeLine{00232\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
+\DoxyCodeLine{00217\ \ \ std::vector<Array>\ \mbox{\hyperlink{classhmap_1_1BiomeLUT_a82ac1827bdd95efc63de9265f6a2945f}{eval\_weights\_delaunay}}(}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<const\ Array\ *>\ \&fields,}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ control\_points\_count,}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ std::uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed,}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed\_ratio\ =\ 0.1f,}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ max\_iterations\ =\ 0,}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed\_random\_proba\ =\ 0.0f,}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ propagate\_random\_proba\ =\ 0.0f,}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}\ =\ 0.1f,}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&region\ =\ \mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{UvTile::unit}}(),}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *p\_comm\ =\ \textcolor{keyword}{nullptr})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00233\ \ \ std::vector<Array>\ \mbox{\hyperlink{classhmap_1_1BiomeLUT_a82ac1827bdd95efc63de9265f6a2945f}{eval\_weights\_delaunay}}(}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \&field\_x,}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \&field\_y,}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ control\_points\_count,}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ std::uint32\_t\ \ seed,}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ seed\_ratio\ =\ 0.1f,}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ max\_iterations\ =\ 0,}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ seed\_random\_proba\ =\ 0.0f,}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ propagate\_random\_proba\ =\ 0.0f,}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}\ =\ 0.1f,}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1UvTile}{UvTile}}\ \ \&region\ =\ \mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{UvTile::unit}}(),}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1ICommunicator}{ICommunicator}}\ *p\_comm\ =\ \textcolor{keyword}{nullptr})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00251\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classhmap_1_1BiomeLUT_a57bfe7d78a224982801d5874528db70f}{nearest\_id}}(\textcolor{keyword}{const}\ std::vector<float>\ \&coords)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00259\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classhmap_1_1BiomeLUT_a57bfe7d78a224982801d5874528db70f}{nearest\_id}}(\textcolor{keywordtype}{float}\ x,\ \textcolor{keywordtype}{float}\ y)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00260\ }
+\DoxyCodeLine{00267\ \ \ std::vector<float>\ \mbox{\hyperlink{classhmap_1_1BiomeLUT_a5b734f065c8901d137379584f2156faa}{weights}}(\textcolor{keyword}{const}\ std::vector<float>\ \&coords,}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}\ =\ 0.1f)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00278\ \ \ std::vector<float>\ \mbox{\hyperlink{classhmap_1_1BiomeLUT_a5b734f065c8901d137379584f2156faa}{weights}}(\textcolor{keywordtype}{float}\ x,\ \textcolor{keywordtype}{float}\ y,\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{namespacehmap_a3fb85b232ac623b181f1cb3560be2206}{temperature}}\ =\ 0.1f)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00281\ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ dim\_;}
+\DoxyCodeLine{00282\ \ \ std::vector<BiomeLUTEntry>\ entries\_;}
+\DoxyCodeLine{00283\ \};}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00285\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
 
 \end{DoxyCode}
