@@ -191,6 +191,59 @@ public:
                                   float        temperature = 0.1f) const;
 
   /**
+   * @brief Evaluates spatially propagated biome weights using Delaunay
+   * triangulation, partial seeding, and neighbor propagation.
+   * @param  fields                 Input arrays (size must match dim(), all
+   *                                same shape).
+   * @param  control_points_count   Number of Delaunay control points.
+   * @param  seed                   Random seed for control points and seeding.
+   * @param  seed_ratio             Fraction of control points initially seeded
+   *                                (default 0.1f).
+   * @param  max_iterations         Maximum propagation iterations (0 = until
+   *                                convergence).
+   * @param  seed_random_proba      Probability in [0, 1] of picking a random
+   *                                biome during seeding (default 0.0f).
+   * @param  propagate_random_proba Probability in [0, 1] of picking a random
+   *                                biome during neighbor propagation (default
+   *                                0.0f).
+   * @param  temperature            Softmax temperature (> 0, smaller = sharper).
+   * @param  region                 UV tile region for tiled/distributed
+   *                                execution.
+   * @param  p_comm                 Optional communicator for distributed
+   *                                execution.
+   * @return                        One weight Array per biome in entries(), or
+   *                                empty if no biomes are registered.
+   */
+  std::vector<Array> eval_weights_delaunay(
+      const std::vector<const Array *> &fields,
+      int                               control_points_count,
+      std::uint32_t                     seed,
+      float                             seed_ratio = 0.1f,
+      int                               max_iterations = 0,
+      float                             seed_random_proba = 0.0f,
+      float                             propagate_random_proba = 0.0f,
+      float                             temperature = 0.1f,
+      const UvTile                     &region = UvTile::unit(),
+      ICommunicator                    *p_comm = nullptr) const;
+
+  /**
+   * @brief Convenience overload for evaluating 2D Delaunay-propagated biome
+   * weights.
+   */
+  std::vector<Array> eval_weights_delaunay(
+      const Array   &field_x,
+      const Array   &field_y,
+      int            control_points_count,
+      std::uint32_t  seed,
+      float          seed_ratio = 0.1f,
+      int            max_iterations = 0,
+      float          seed_random_proba = 0.0f,
+      float          propagate_random_proba = 0.0f,
+      float          temperature = 0.1f,
+      const UvTile  &region = UvTile::unit(),
+      ICommunicator *p_comm = nullptr) const;
+
+  /**
    * @brief Returns the nearest biome ID for a single N-dimensional point.
    * @param  coords Input coordinates (clamped to [0, 1]).
    * @return        Index of the nearest biome in entries(), or -1 if empty.
