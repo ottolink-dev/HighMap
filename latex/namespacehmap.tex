@@ -1269,7 +1269,7 @@ void \mbox{\hyperlink{namespacehmap_a4b4c16f9dcd3cdb8e4e53c7cb6a44ed7}{reverse\+
 void \mbox{\hyperlink{namespacehmap_a56f425774168f76ab81c2c8a06145761}{reverse\+\_\+above\+\_\+theshold}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, float \mbox{\hyperlink{namespacehmap_a30b11da38799224ac6d138dce87278b9}{threshold}}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+mask, float scaling=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float transition\+\_\+extent=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
 \begin{DoxyCompactList}\small\item\em This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a99a2046c1536aef27a965709811898fc}{ridge\+\_\+accentuate}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, float strength=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int ir=0, bool reverse=false)
-\begin{DoxyCompactList}\small\item\em Accentuate ridges by gradient-\/directed resampling along the normal direction. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Accentuate ridges by multiscale iterative convex inward-\/normal pinching. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_ae9761a6d8d3b32eda18f767d10489e73}{ridge\+\_\+accentuate}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+mask, float strength=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, int ir=0, bool reverse=false)
 \begin{DoxyCompactList}\small\item\em This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a2e4283dd5da8add89788c5023c73042c}{saturate}} (\mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array, float vmin, float vmax, float from\+\_\+min, float from\+\_\+max, float k=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
@@ -15176,19 +15176,21 @@ void hmap\+::ridge\+\_\+accentuate (\begin{DoxyParamCaption}\item[{\mbox{\hyperl
 
 
 
-Accentuate ridges by gradient-\/directed resampling along the normal direction. 
+Accentuate ridges by multiscale iterative convex inward-\/normal pinching. 
 
-This filter sharpens and accentuates ridgelines in a heightmap. For each pixel, the terrain surface normal is computed at a scale controlled by {\ttfamily ir}. The sampling position is displaced along the horizontal normal direction by an amount proportional to {\ttfamily strength}, and the original heightmap is resampled.
+This filter sharpens ridgelines into crisp planar facets using a coarse-\/to-\/fine multiresolution delta cascade. At each active pyramid level, convex ridge shoulders are pinched inward along the horizontal downhill normal in CFL-\/safe sub-\/pixel steps while peaks and descending 1D ridge spines remain pinned; only the monotone pinching delta is upsampled and added back, preserving fine terrain detail without blurring.
+
+When {\ttfamily reverse} is true, the dual operation is performed\+: concave valley shoulders are pinched upward along the uphill normal while preserving valley thalwegs.
 
 
 \begin{DoxyParams}{Parameters}
 {\em array} & Input array representing the terrain (modified in place). \\
 \hline
-{\em strength} & Displacement amount / ridge intensity (default is 0.\+1f). \\
+{\em strength} & Normalized displacement budget controlling sharpening intensity in domain units (default is 0.\+1f). \\
 \hline
-{\em ir} & Filter radius used to smooth terrain before computing the normal (default is 0). \\
+{\em ir} & Fine-\/scale cutoff radius in pixels\+: pyramid levels finer than {\ttfamily ir} are attenuated or skipped so fine detail/noise is left untouched and unblurred (default is 0, all scales active). \\
 \hline
-{\em reverse} & If true, inverts displacement direction to form valleys/channels (default is false).\\
+{\em reverse} & If true, sharpens concave valleys/channels instead of convex ridges (default is false).\\
 \hline
 \end{DoxyParams}
 {\bfseries{Example}} 
@@ -15207,12 +15209,12 @@ This filter sharpens and accentuates ridgelines in a heightmap. For each pixel, 
 \DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ z1\ =\ \mbox{\hyperlink{namespacehmap_a041b03657bcd71d20dcf2b95cd1618dd}{hmap::noise\_fbm}}(\mbox{\hyperlink{namespacehmap_ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581}{hmap::NoiseType::PERLIN}},\ shape,\ res,\ seed);}
 \DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a262e6495cb2d02598f36a2b46114b2b4}{hmap::remap}}(z1);}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ \textcolor{comment}{//\ accentuate\ ridges\ using\ gradient-\/directed\ resampling}}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ accentuate\ ridges\ using\ multiscale\ iterative\ inward-\/normal\ pinching}}
 \DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ z2\ =\ z1;}
 \DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ z3\ =\ z1;}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ \textcolor{keywordtype}{float}\ strength\ =\ 0.01f;}
-\DoxyCodeLine{\ \ \textcolor{keywordtype}{int}\ \ \ ir\ =\ 32;}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{float}\ strength\ =\ 0.5f;}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{int}\ \ \ ir\ =\ 0;}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a99a2046c1536aef27a965709811898fc}{hmap::ridge\_accentuate}}(z2,\ strength,\ ir);}
 \DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_1_1gpu_af3c4a498eabdcccc53e6ad750e069e79}{hmap::gpu::ridge\_accentuate}}(z3,\ strength,\ ir);}

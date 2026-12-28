@@ -19,8 +19,6 @@ var filters__gpu_8cpp =
     [ "hmap::gpu::plateau", "namespacehmap_1_1gpu.html#afac304e88619a3d6fb35f7ff959368dd", null ],
     [ "hmap::gpu::project_talus_along_direction", "namespacehmap_1_1gpu.html#a0925ea6d4015309249863be8076af45f", null ],
     [ "hmap::gpu::project_talus_along_direction", "namespacehmap_1_1gpu.html#ae6c94ff5fe464c75e5ef05b05d5ccacf", null ],
-    [ "hmap::gpu::ridge_accentuate", "namespacehmap_1_1gpu.html#af3c4a498eabdcccc53e6ad750e069e79", null ],
-    [ "hmap::gpu::ridge_accentuate", "namespacehmap_1_1gpu.html#a02adff51ac10629e93424abc5451d535", null ],
     [ "hmap::gpu::shrink", "namespacehmap_1_1gpu.html#a5639aa9dbe4048e12f83ff5c5660db07", null ],
     [ "hmap::gpu::shrink", "namespacehmap_1_1gpu.html#a551b9d1203331ed95e472c57a6e439c4", null ],
     [ "hmap::gpu::shrink", "namespacehmap_1_1gpu.html#a95377c44e7202205d867d42fe4cfa93d", null ],

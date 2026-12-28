@@ -264,8 +264,8 @@ var NAVTREEINDEX =
 "test__connected__components_8cpp.html#ad5263bee605b95b6b01f2e4a73469c0c",
 "test__forest__seeding_8cpp.html#ad0cd659a395276274fe2e7ba463be38f",
 "test__path__squiggle_8cpp.html#a7e7178a2baaf2cb4e4951001cd8a8d17",
-"test__shade__color_8cpp.html#af6aa42cf199e1a433cedb3b1b7c0b465",
-"virtual__array_8inl.html#a22b2c2c836594a23051ee27f190ea4f1"
+"test__select__angle_8cpp.html#af96e654c57308ae5ce21c393eea75e28",
+"virtual__array_2virtual__array_8hpp_source.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -28387,10 +28387,11 @@ This is an overloaded member function, provided for convenience. It differs from
           <defval>false</defval>
         </param>
         <briefdescription>
-<para>Accentuate ridges by gradient-directed resampling along the normal direction. </para>
+<para>Accentuate ridges by multiscale iterative convex inward-normal pinching. </para>
         </briefdescription>
         <detaileddescription>
-<para>This filter sharpens and accentuates ridgelines in a heightmap. For each pixel, the terrain surface normal is computed at a scale controlled by <computeroutput>ir</computeroutput>. The sampling position is displaced along the horizontal normal direction by an amount proportional to <computeroutput>strength</computeroutput>, and the original heightmap is resampled.</para>
+<para>This filter sharpens ridgelines into crisp planar facets using a coarse-to-fine multiresolution delta cascade. At each active pyramid level, convex ridge shoulders are pinched inward along the horizontal downhill normal in CFL-safe sub-pixel steps while peaks and descending 1D ridge spines remain pinned; only the monotone pinching delta is upsampled and added back, preserving fine terrain detail without blurring.</para>
+<para>When <computeroutput>reverse</computeroutput> is true, the dual operation is performed: concave valley shoulders are pinched upward along the uphill normal while preserving valley thalwegs.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>array</parametername>
@@ -28404,7 +28405,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <parametername>strength</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Displacement amount / ridge intensity (default is 0.1f). </para>
+<para>Normalized displacement budget controlling sharpening intensity in domain units (default is 0.1f). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -28412,7 +28413,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <parametername>ir</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Filter radius used to smooth terrain before computing the normal (default is 0). </para>
+<para>Fine-scale cutoff radius in pixels: pyramid levels finer than <computeroutput>ir</computeroutput> are attenuated or skipped so fine detail/noise is left untouched and unblurred (default is 0, all scales active). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -28420,7 +28421,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <parametername>reverse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>If true, inverts displacement direction to form valleys/channels (default is false).</para>
+<para>If true, sharpens concave valleys/channels instead of convex ridges (default is false).</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -28438,12 +28439,12 @@ This is an overloaded member function, provided for convenience. It differs from
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z1<sp/>=<sp/><ref refid="namespacehmap_1a041b03657bcd71d20dcf2b95cd1618dd" kindref="member">hmap::noise_fbm</ref>(<ref refid="namespacehmap_1ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581" kindref="member">hmap::NoiseType::PERLIN</ref>,<sp/>shape,<sp/>res,<sp/>seed);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(z1);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>accentuate<sp/>ridges<sp/>using<sp/>gradient-directed<sp/>resampling</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>accentuate<sp/>ridges<sp/>using<sp/>multiscale<sp/>iterative<sp/>inward-normal<sp/>pinching</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z2<sp/>=<sp/>z1;</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z3<sp/>=<sp/>z1;</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>strength<sp/>=<sp/>0.01f;</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/>ir<sp/>=<sp/>32;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>strength<sp/>=<sp/>0.5f;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/>ir<sp/>=<sp/>0;</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a99a2046c1536aef27a965709811898fc" kindref="member">hmap::ridge_accentuate</ref>(z2,<sp/>strength,<sp/>ir);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1af3c4a498eabdcccc53e6ad750e069e79" kindref="member">hmap::gpu::ridge_accentuate</ref>(z3,<sp/>strength,<sp/>ir);</highlight></codeline>
@@ -28464,7 +28465,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/ridge_accentuate.cpp" line="15" column="6" bodyfile="HighMap/src/filters/ridge_accentuate.cpp" bodystart="15" bodyend="74" declfile="HighMap/include/highmap/filters.hpp" declline="1707" declcolumn="6"/>
+        <location file="HighMap/src/filters/ridge_accentuate.cpp" line="366" column="6" bodyfile="HighMap/src/filters/ridge_accentuate.cpp" bodystart="366" bodyend="373" declfile="HighMap/include/highmap/filters.hpp" declline="1714" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ae9761a6d8d3b32eda18f767d10489e73" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -28502,7 +28503,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/ridge_accentuate.cpp" line="76" column="6" bodyfile="HighMap/src/filters/ridge_accentuate.cpp" bodystart="76" bodyend="89" declfile="HighMap/include/highmap/filters.hpp" declline="1713" declcolumn="6"/>
+        <location file="HighMap/src/filters/ridge_accentuate.cpp" line="375" column="6" bodyfile="HighMap/src/filters/ridge_accentuate.cpp" bodystart="375" bodyend="388" declfile="HighMap/include/highmap/filters.hpp" declline="1720" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2e4283dd5da8add89788c5023c73042c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -28610,7 +28611,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/recurve.cpp" line="173" column="6" bodyfile="HighMap/src/filters/recurve.cpp" bodystart="173" bodyend="188" declfile="HighMap/include/highmap/filters.hpp" declline="1741" declcolumn="6"/>
+        <location file="HighMap/src/filters/recurve.cpp" line="173" column="6" bodyfile="HighMap/src/filters/recurve.cpp" bodystart="173" bodyend="188" declfile="HighMap/include/highmap/filters.hpp" declline="1748" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad4c8b8b2361aa1fec5c984287a837461" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -28641,7 +28642,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/recurve.cpp" line="190" column="6" bodyfile="HighMap/src/filters/recurve.cpp" bodystart="190" bodyend="203" declfile="HighMap/include/highmap/filters.hpp" declline="1748" declcolumn="6"/>
+        <location file="HighMap/src/filters/recurve.cpp" line="190" column="6" bodyfile="HighMap/src/filters/recurve.cpp" bodystart="190" bodyend="203" declfile="HighMap/include/highmap/filters.hpp" declline="1755" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa5afebf536169cd294d771fa2d6f7756" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -28733,7 +28734,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/recurve.cpp" line="205" column="6" bodyfile="HighMap/src/filters/recurve.cpp" bodystart="205" bodyend="214" declfile="HighMap/include/highmap/filters.hpp" declline="1769" declcolumn="6"/>
+        <location file="HighMap/src/filters/recurve.cpp" line="205" column="6" bodyfile="HighMap/src/filters/recurve.cpp" bodystart="205" bodyend="214" declfile="HighMap/include/highmap/filters.hpp" declline="1776" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a738bcdb6b3493bf7f2cbfcfc03a00159" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -28801,7 +28802,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="909" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="909" bodyend="923" declfile="HighMap/include/highmap/filters.hpp" declline="1798" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="909" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="909" bodyend="923" declfile="HighMap/include/highmap/filters.hpp" declline="1805" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aae4699340c68bc39efae13b0e81eea3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -28829,7 +28830,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="925" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="925" bodyend="931" declfile="HighMap/include/highmap/filters.hpp" declline="1801" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="925" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="925" bodyend="931" declfile="HighMap/include/highmap/filters.hpp" declline="1808" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a6190b6dde2fd6a6bf9e98eecec10e5f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -28910,7 +28911,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="933" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="933" bodyend="940" declfile="HighMap/include/highmap/filters.hpp" declline="1828" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="933" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="933" bodyend="940" declfile="HighMap/include/highmap/filters.hpp" declline="1835" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a1857226aa04d2a7d7e3bfbb7af9a12c9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -28942,7 +28943,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="942" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="942" bodyend="948" declfile="HighMap/include/highmap/filters.hpp" declline="1831" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="942" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="942" bodyend="948" declfile="HighMap/include/highmap/filters.hpp" declline="1838" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1acde2b4e7bac6ebfe2c2dcfe3f0a369f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29043,7 +29044,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="950" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="950" bodyend="958" declfile="HighMap/include/highmap/filters.hpp" declline="1864" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="950" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="950" bodyend="958" declfile="HighMap/include/highmap/filters.hpp" declline="1871" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a64fd39fbc155858c359b051c1a2dff8c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29075,7 +29076,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="960" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="960" bodyend="966" declfile="HighMap/include/highmap/filters.hpp" declline="1867" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="960" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="960" bodyend="966" declfile="HighMap/include/highmap/filters.hpp" declline="1874" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a8d49313d4730d6d6ccdbb4f033031f4f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29103,7 +29104,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="968" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="968" bodyend="977" declfile="HighMap/include/highmap/filters.hpp" declline="1870" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="968" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="968" bodyend="977" declfile="HighMap/include/highmap/filters.hpp" declline="1877" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aae53d6bf5f363d9a108b55004e8fb68f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29135,7 +29136,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="979" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="979" bodyend="991" declfile="HighMap/include/highmap/filters.hpp" declline="1873" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="979" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="979" bodyend="991" declfile="HighMap/include/highmap/filters.hpp" declline="1880" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5cfbd685a2042726fdcd7faa460273a3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29258,7 +29259,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="993" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="993" bodyend="1008" declfile="HighMap/include/highmap/filters.hpp" declline="1907" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="993" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="993" bodyend="1008" declfile="HighMap/include/highmap/filters.hpp" declline="1914" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1abeab23d26e0e9cb4563b221193ca6041" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29326,7 +29327,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1010" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1010" bodyend="1036" declfile="HighMap/include/highmap/filters.hpp" declline="1934" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1010" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1010" bodyend="1036" declfile="HighMap/include/highmap/filters.hpp" declline="1941" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a9d8b2a9245ce9b774f4fe0cb06460b13" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29353,7 +29354,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1038" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1038" bodyend="1044" declfile="HighMap/include/highmap/filters.hpp" declline="1937" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1038" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1038" bodyend="1044" declfile="HighMap/include/highmap/filters.hpp" declline="1944" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a0deafd4fd8bfb59cb848201e4d41fce2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29445,7 +29446,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1046" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1046" bodyend="1097" declfile="HighMap/include/highmap/filters.hpp" declline="1964" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1046" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1046" bodyend="1097" declfile="HighMap/include/highmap/filters.hpp" declline="1971" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa2de65aa233324cf294faf2421ccec2a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29511,7 +29512,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1099" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1099" bodyend="1110" declfile="HighMap/include/highmap/filters.hpp" declline="1989" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1099" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1099" bodyend="1110" declfile="HighMap/include/highmap/filters.hpp" declline="1996" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a81647bbf7183fed5cbfc468c8fa75b62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29553,7 +29554,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1112" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1112" bodyend="1125" declfile="HighMap/include/highmap/filters.hpp" declline="2007" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1112" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1112" bodyend="1125" declfile="HighMap/include/highmap/filters.hpp" declline="2014" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a4e3cbe9e4b43341148c170f34bd462fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29623,7 +29624,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1127" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1127" bodyend="1156" declfile="HighMap/include/highmap/filters.hpp" declline="2031" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1127" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1127" bodyend="1156" declfile="HighMap/include/highmap/filters.hpp" declline="2038" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a6a2f30cadb25b5e8b20d73c5447e4c56" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29650,7 +29651,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1158" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1158" bodyend="1164" declfile="HighMap/include/highmap/filters.hpp" declline="2034" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1158" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1158" bodyend="1164" declfile="HighMap/include/highmap/filters.hpp" declline="2041" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ae9fece3e5896d3a5fe4a89d76d6b9dba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29751,7 +29752,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1166" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1166" bodyend="1185" declfile="HighMap/include/highmap/filters.hpp" declline="2068" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1166" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1166" bodyend="1185" declfile="HighMap/include/highmap/filters.hpp" declline="2075" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a0102d286095deba3f4df0ec95c4b5c63" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29788,7 +29789,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1187" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1187" bodyend="1199" declfile="HighMap/include/highmap/filters.hpp" declline="2074" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1187" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1187" bodyend="1199" declfile="HighMap/include/highmap/filters.hpp" declline="2081" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a1be0dea3638a072678a860c798f4f271" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29866,7 +29867,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1201" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1201" bodyend="1217" declfile="HighMap/include/highmap/filters.hpp" declline="2103" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1201" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1201" bodyend="1217" declfile="HighMap/include/highmap/filters.hpp" declline="2110" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a3215e4b5edc94421956595835fb986f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29893,7 +29894,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1219" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1219" bodyend="1225" declfile="HighMap/include/highmap/filters.hpp" declline="2106" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1219" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1219" bodyend="1225" declfile="HighMap/include/highmap/filters.hpp" declline="2113" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1afa6f07541841c674663141d84ec4d000" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29971,7 +29972,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1227" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1227" bodyend="1243" declfile="HighMap/include/highmap/filters.hpp" declline="2131" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1227" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1227" bodyend="1243" declfile="HighMap/include/highmap/filters.hpp" declline="2138" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a3c5dc6759079cece03fad3d2c40813b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -29998,7 +29999,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1245" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1245" bodyend="1253" declfile="HighMap/include/highmap/filters.hpp" declline="2134" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1245" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1245" bodyend="1253" declfile="HighMap/include/highmap/filters.hpp" declline="2141" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa0d8c9cba830c501ac318cf6510a78ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -30061,7 +30062,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1255" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1255" bodyend="1271" declfile="HighMap/include/highmap/filters.hpp" declline="2152" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1255" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1255" bodyend="1271" declfile="HighMap/include/highmap/filters.hpp" declline="2159" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ac4ed13c5d45906009461972781263b06" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -30136,7 +30137,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1273" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1273" bodyend="1279" declfile="HighMap/include/highmap/filters.hpp" declline="2174" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1273" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1273" bodyend="1279" declfile="HighMap/include/highmap/filters.hpp" declline="2181" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a38fb422e7a9cd383d40c9a25a06767d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -30221,7 +30222,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1281" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1281" bodyend="1292" declfile="HighMap/include/highmap/filters.hpp" declline="2201" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1281" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1281" bodyend="1292" declfile="HighMap/include/highmap/filters.hpp" declline="2208" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a3dac1291a901a399f36a17476859353a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -30253,7 +30254,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1294" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1294" bodyend="1300" declfile="HighMap/include/highmap/filters.hpp" declline="2204" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1294" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1294" bodyend="1300" declfile="HighMap/include/highmap/filters.hpp" declline="2211" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a8a7a083e583afe812239d1fe6aa479cd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -30368,7 +30369,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1302" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1302" bodyend="1335" declfile="HighMap/include/highmap/filters.hpp" declline="2234" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1302" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1302" bodyend="1335" declfile="HighMap/include/highmap/filters.hpp" declline="2241" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab46e625ea919327a4e2899dd53fff18d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -30410,7 +30411,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1337" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1337" bodyend="1351" declfile="HighMap/include/highmap/filters.hpp" declline="2241" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1337" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1337" bodyend="1351" declfile="HighMap/include/highmap/filters.hpp" declline="2248" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a28f780839b065c2ec7243fa40b6c74e7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -30552,7 +30553,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1353" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1353" bodyend="1420" declfile="HighMap/include/highmap/filters.hpp" declline="2281" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1353" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1353" bodyend="1420" declfile="HighMap/include/highmap/filters.hpp" declline="2288" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a12781eab09d5662bd5490c167c03c8d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -30711,7 +30712,7 @@ This function:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/filters/filters.cpp" line="1422" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1422" bodyend="1441" declfile="HighMap/include/highmap/filters.hpp" declline="2330" declcolumn="6"/>
+        <location file="HighMap/src/filters/filters.cpp" line="1422" column="6" bodyfile="HighMap/src/filters/filters.cpp" bodystart="1422" bodyend="1441" declfile="HighMap/include/highmap/filters.hpp" declline="2337" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a3af768293b6ac4b1c084a3271264e73b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::function&lt; float(float, float)&gt;</type>

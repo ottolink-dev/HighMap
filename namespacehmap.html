@@ -1329,7 +1329,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a56f425774168f76ab81c2c8a06145761" id="r_a56f425774168f76ab81c2c8a06145761"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56f425774168f76ab81c2c8a06145761">reverse_above_theshold</a> (<a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, float <a class="el" href="#a30b11da38799224ac6d138dce87278b9">threshold</a>, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_mask, float scaling=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float transition_extent=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>)</td></tr>
 <tr class="memdesc:a56f425774168f76ab81c2c8a06145761"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.  <br /></td></tr>
 <tr class="memitem:a99a2046c1536aef27a965709811898fc" id="r_a99a2046c1536aef27a965709811898fc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a99a2046c1536aef27a965709811898fc">ridge_accentuate</a> (<a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, float strength=0.1<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, int ir=0, bool reverse=false)</td></tr>
-<tr class="memdesc:a99a2046c1536aef27a965709811898fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accentuate ridges by gradient-directed resampling along the normal direction.  <br /></td></tr>
+<tr class="memdesc:a99a2046c1536aef27a965709811898fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accentuate ridges by multiscale iterative convex inward-normal pinching.  <br /></td></tr>
 <tr class="memitem:ae9761a6d8d3b32eda18f767d10489e73" id="r_ae9761a6d8d3b32eda18f767d10489e73"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9761a6d8d3b32eda18f767d10489e73">ridge_accentuate</a> (<a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_mask, float strength=0.1<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, int ir=0, bool reverse=false)</td></tr>
 <tr class="memdesc:ae9761a6d8d3b32eda18f767d10489e73"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.  <br /></td></tr>
 <tr class="memitem:a2e4283dd5da8add89788c5023c73042c" id="r_a2e4283dd5da8add89788c5023c73042c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e4283dd5da8add89788c5023c73042c">saturate</a> (<a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array, float vmin, float vmax, float from_min, float from_max, float k=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>)</td></tr>
@@ -22575,14 +22575,15 @@ The y-axis is flipped so that higher indices appear lower in the text output. </
       </table>
 </div><div class="memdoc">
 
-<p>Accentuate ridges by gradient-directed resampling along the normal direction. </p>
-<p>This filter sharpens and accentuates ridgelines in a heightmap. For each pixel, the terrain surface normal is computed at a scale controlled by <span class="tt">ir</span>. The sampling position is displaced along the horizontal normal direction by an amount proportional to <span class="tt">strength</span>, and the original heightmap is resampled.</p>
+<p>Accentuate ridges by multiscale iterative convex inward-normal pinching. </p>
+<p>This filter sharpens ridgelines into crisp planar facets using a coarse-to-fine multiresolution delta cascade. At each active pyramid level, convex ridge shoulders are pinched inward along the horizontal downhill normal in CFL-safe sub-pixel steps while peaks and descending 1D ridge spines remain pinned; only the monotone pinching delta is upsampled and added back, preserving fine terrain detail without blurring.</p>
+<p>When <span class="tt">reverse</span> is true, the dual operation is performed: concave valley shoulders are pinched upward along the uphill normal while preserving valley thalwegs.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">array</td><td>Input array representing the terrain (modified in place). </td></tr>
-    <tr><td class="paramname">strength</td><td>Displacement amount / ridge intensity (default is 0.1f). </td></tr>
-    <tr><td class="paramname">ir</td><td>Filter radius used to smooth terrain before computing the normal (default is 0). </td></tr>
-    <tr><td class="paramname">reverse</td><td>If true, inverts displacement direction to form valleys/channels (default is false).</td></tr>
+    <tr><td class="paramname">strength</td><td>Normalized displacement budget controlling sharpening intensity in domain units (default is 0.1f). </td></tr>
+    <tr><td class="paramname">ir</td><td>Fine-scale cutoff radius in pixels: pyramid levels finer than <span class="tt">ir</span> are attenuated or skipped so fine detail/noise is left untouched and unblurred (default is 0, all scales active). </td></tr>
+    <tr><td class="paramname">reverse</td><td>If true, sharpens concave valleys/channels instead of convex ridges (default is false).</td></tr>
   </table>
   </dd>
 </dl>
@@ -22600,12 +22601,12 @@ The y-axis is flipped so that higher indices appear lower in the text output. </
 <div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z1 = <a class="code hl_function" href="#a041b03657bcd71d20dcf2b95cd1618dd">hmap::noise_fbm</a>(<a class="code hl_enumvalue" href="#ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581">hmap::NoiseType::PERLIN</a>, shape, res, seed);</div>
 <div class="line">  <a class="code hl_function" href="#a262e6495cb2d02598f36a2b46114b2b4">hmap::remap</a>(z1);</div>
 <div class="line"> </div>
-<div class="line">  <span class="comment">// accentuate ridges using gradient-directed resampling</span></div>
+<div class="line">  <span class="comment">// accentuate ridges using multiscale iterative inward-normal pinching</span></div>
 <div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z2 = z1;</div>
 <div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z3 = z1;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordtype">float</span> strength = 0.01f;</div>
-<div class="line">  <span class="keywordtype">int</span>   ir = 32;</div>
+<div class="line">  <span class="keywordtype">float</span> strength = 0.5f;</div>
+<div class="line">  <span class="keywordtype">int</span>   ir = 0;</div>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_function" href="#a99a2046c1536aef27a965709811898fc">hmap::ridge_accentuate</a>(z2, strength, ir);</div>
 <div class="line">  <a class="code hl_function" href="namespacehmap_1_1gpu.html#af3c4a498eabdcccc53e6ad750e069e79">hmap::gpu::ridge_accentuate</a>(z3, strength, ir);</div>
@@ -22620,8 +22621,8 @@ The y-axis is flipped so that higher indices appear lower in the text output. </
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9">hmap::Cmap::TERRAIN</a>,</div>
 <div class="line">                          <span class="keyword">true</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_1_1gpu_html_af3c4a498eabdcccc53e6ad750e069e79"><div class="ttname"><a href="namespacehmap_1_1gpu.html#af3c4a498eabdcccc53e6ad750e069e79">hmap::gpu::ridge_accentuate</a></div><div class="ttdeci">void ridge_accentuate(Array &amp;array, float strength=0.1f, int ir=0, bool reverse=false)</div><div class="ttdoc">See hmap::ridge_accentuate.</div><div class="ttdef"><b>Definition</b> filters_gpu.cpp:410</div></div>
-<div class="ttc" id="anamespacehmap_html_a99a2046c1536aef27a965709811898fc"><div class="ttname"><a href="#a99a2046c1536aef27a965709811898fc">hmap::ridge_accentuate</a></div><div class="ttdeci">void ridge_accentuate(Array &amp;array, float strength=0.1f, int ir=0, bool reverse=false)</div><div class="ttdoc">Accentuate ridges by gradient-directed resampling along the normal direction.</div><div class="ttdef"><b>Definition</b> ridge_accentuate.cpp:15</div></div>
+<div class="ttc" id="anamespacehmap_1_1gpu_html_af3c4a498eabdcccc53e6ad750e069e79"><div class="ttname"><a href="namespacehmap_1_1gpu.html#af3c4a498eabdcccc53e6ad750e069e79">hmap::gpu::ridge_accentuate</a></div><div class="ttdeci">void ridge_accentuate(Array &amp;array, float strength=0.1f, int ir=0, bool reverse=false)</div><div class="ttdoc">See hmap::ridge_accentuate.</div><div class="ttdef"><b>Definition</b> ridge_accentuate.cpp:395</div></div>
+<div class="ttc" id="anamespacehmap_html_a99a2046c1536aef27a965709811898fc"><div class="ttname"><a href="#a99a2046c1536aef27a965709811898fc">hmap::ridge_accentuate</a></div><div class="ttdeci">void ridge_accentuate(Array &amp;array, float strength=0.1f, int ir=0, bool reverse=false)</div><div class="ttdoc">Accentuate ridges by multiscale iterative convex inward-normal pinching.</div><div class="ttdef"><b>Definition</b> ridge_accentuate.cpp:366</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_ridge_accentuate.png" alt=""/>
 </div>
@@ -23421,7 +23422,7 @@ The y-axis is flipped so that higher indices appear lower in the text output. </
 <div class="line">                          <span class="keyword">false</span>,</div>
 <div class="line">                          <span class="keyword">true</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_1_1gpu_html_aabdca5cdda030f3c6edaa82841fdaff6"><div class="ttname"><a href="namespacehmap_1_1gpu.html#aabdca5cdda030f3c6edaa82841fdaff6">hmap::gpu::smooth_cpulse</a></div><div class="ttdeci">void smooth_cpulse(Array &amp;array, int ir, const Array *p_mask=nullptr, const UvTile &amp;region=UvTile::dummy(), ICommunicator &amp;comm=SingleArrayComm::instance())</div><div class="ttdoc">See hmap::smooth_cpulse.</div><div class="ttdef"><b>Definition</b> filters_gpu.cpp:519</div></div>
+<div class="ttc" id="anamespacehmap_1_1gpu_html_aabdca5cdda030f3c6edaa82841fdaff6"><div class="ttname"><a href="namespacehmap_1_1gpu.html#aabdca5cdda030f3c6edaa82841fdaff6">hmap::gpu::smooth_cpulse</a></div><div class="ttdeci">void smooth_cpulse(Array &amp;array, int ir, const Array *p_mask=nullptr, const UvTile &amp;region=UvTile::dummy(), ICommunicator &amp;comm=SingleArrayComm::instance())</div><div class="ttdoc">See hmap::smooth_cpulse.</div><div class="ttdef"><b>Definition</b> filters_gpu.cpp:483</div></div>
 <div class="ttc" id="anamespacehmap_html_a0deafd4fd8bfb59cb848201e4d41fce2"><div class="ttname"><a href="#a0deafd4fd8bfb59cb848201e4d41fce2">hmap::smooth_cpulse</a></div><div class="ttdeci">void smooth_cpulse(Array &amp;array, int ir, const Array *p_mask=nullptr, const UvTile &amp;region=UvTile::dummy(), ICommunicator &amp;comm=SingleArrayComm::instance())</div><div class="ttdoc">Apply filtering to the array using convolution with a cubic pulse kernel.</div><div class="ttdef"><b>Definition</b> filters.cpp:1046</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_smooth_cpulse.png" alt=""/>
