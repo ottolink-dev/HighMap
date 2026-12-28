@@ -1682,21 +1682,28 @@ void reverse_above_theshold(Array       &array,
                             float        transition_extent = 0.f);
 
 /**
- * @brief Accentuate ridges by gradient-directed resampling along the normal
- * direction.
+ * @brief Accentuate ridges by multiscale iterative convex inward-normal
+ * pinching.
  *
- * This filter sharpens and accentuates ridgelines in a heightmap. For each
- * pixel, the terrain surface normal is computed at a scale controlled by
- * `ir`. The sampling position is displaced along the horizontal normal
- * direction by an amount proportional to `strength`, and the original heightmap
- * is resampled.
+ * This filter sharpens ridgelines into crisp planar facets using a
+ * coarse-to-fine multiresolution delta cascade. At each active pyramid level,
+ * convex ridge shoulders are pinched inward along the horizontal downhill
+ * normal in CFL-safe sub-pixel steps while peaks and descending 1D ridge spines
+ * remain pinned; only the monotone pinching delta is upsampled and added back,
+ * preserving fine terrain detail without blurring.
+ *
+ * When `reverse` is true, the dual operation is performed: concave valley
+ * shoulders are pinched upward along the uphill normal while preserving valley
+ * thalwegs.
  *
  * @param array    Input array representing the terrain (modified in place).
- * @param strength Displacement amount / ridge intensity (default is 0.1f).
- * @param ir       Filter radius used to smooth terrain before computing the
- *                 normal (default is 0).
- * @param reverse  If true, inverts displacement direction to form
- *                 valleys/channels (default is false).
+ * @param strength Normalized displacement budget controlling sharpening
+ *                 intensity in domain units (default is 0.1f).
+ * @param ir       Fine-scale cutoff radius in pixels: pyramid levels finer than
+ *                 `ir` are attenuated or skipped so fine detail/noise is left
+ *                 untouched and unblurred (default is 0, all scales active).
+ * @param reverse  If true, sharpens concave valleys/channels instead of convex
+ *                 ridges (default is false).
  *
  * **Example**
  * @include ex_ridge_accentuate.cpp

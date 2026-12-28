@@ -12,12 +12,12 @@ int main(void)
   hmap::Array z1 = hmap::noise_fbm(hmap::NoiseType::PERLIN, shape, res, seed);
   hmap::remap(z1);
 
-  // accentuate ridges using gradient-directed resampling
+  // accentuate ridges using multiscale iterative inward-normal pinching
   hmap::Array z2 = z1;
   hmap::Array z3 = z1;
 
-  float strength = 0.01f;
-  int   ir = 32;
+  float strength = 0.5f;
+  int   ir = 0;
 
   hmap::ridge_accentuate(z2, strength, ir);
   hmap::gpu::ridge_accentuate(z3, strength, ir);
