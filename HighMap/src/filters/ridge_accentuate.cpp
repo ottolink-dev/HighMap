@@ -3,6 +3,7 @@
  * this software. */
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <vector>
 
@@ -148,8 +149,9 @@ void ridge_accentuate_multiscale(Array        &array,
   std::vector<float> level_strengths;
   compute_multiscale_strengths(shapes, strength, ir, level_strengths);
 
-  const bool   use_threads = should_parallelize(array.size());
-  const size_t n_cells = array.vector.size();
+  const bool           use_threads = should_parallelize(array.size());
+  const std::ptrdiff_t n_cells = static_cast<std::ptrdiff_t>(
+      array.vector.size());
 
   // --- Coarse-to-fine detail-preserving delta cascade
 
@@ -177,7 +179,7 @@ void ridge_accentuate_multiscale(Array        &array,
       const float *src = delta_full.vector.data();
 
 #pragma omp parallel for schedule(static) if (use_threads)
-      for (size_t k = 0; k < n_cells; ++k)
+      for (std::ptrdiff_t k = 0; k < n_cells; ++k)
       {
         const float d = reverse ? std::max(0.f, src[k]) : std::min(0.f, src[k]);
         dst[k] += d;

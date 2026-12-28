@@ -33,7 +33,7 @@ Array spectral_equalizer(const Array              &array,
 
   std::vector<float> tmp = logspace(float(ir_min),
                                     float(ir_max),
-                                    nbands - 1,
+                                    static_cast<int>(nbands - 1),
                                     true);
 
   std::vector<int> irs;
