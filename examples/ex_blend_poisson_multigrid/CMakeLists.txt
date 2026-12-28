@@ -1,0 +1,2 @@
+add_executable(ex_blend_poisson_multigrid ex_blend_poisson_multigrid.cpp)
+target_link_libraries(ex_blend_poisson_multigrid highmap)
