@@ -144,3 +144,16 @@ void coastal_erosion_profile(Array       &z,
                              Array       *p_scarp_mask = nullptr);
 
 } // namespace hmap
+
+namespace hmap::gpu
+{
+
+/// GPU version of hmap::coastal_erosion_diffusion.
+void coastal_erosion_diffusion(Array       &z,
+                               Array       &water_depth,
+                               float        additional_depth,
+                               int          iterations = 10,
+                               const Array *p_mask = nullptr,
+                               Array       *p_water_mask = nullptr);
+
+} // namespace hmap::gpu
