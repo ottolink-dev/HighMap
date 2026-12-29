@@ -111,22 +111,9 @@ void relax_river_banks_monotonic(Array                    &z,
 
   constexpr int   dx8[8] = {1, 1, 0, -1, -1, -1, 0, 1};
   constexpr int   dy8[8] = {0, 1, 1, 1, 0, -1, -1, -1};
-  constexpr float d8[8] = {1.f,
-                           cte::sqrt2,
-                           1.f,
-                           cte::sqrt2,
-                           1.f,
-                           cte::sqrt2,
-                           1.f,
-                           cte::sqrt2};
-  const int       off8[8] = {1,
-                             nx + 1,
-                             nx,
-                             nx - 1,
-                             -1,
-                             -nx - 1,
-                             -nx,
-                             -nx + 1};
+  constexpr float d8[8] =
+      {1.f, cte::sqrt2, 1.f, cte::sqrt2, 1.f, cte::sqrt2, 1.f, cte::sqrt2};
+  const int off8[8] = {1, nx + 1, nx, nx - 1, -1, -nx - 1, -nx, -nx + 1};
 
   auto relax_neighbor = [&](int j, float z_j, int i, float d)
   {
