@@ -728,10 +728,10 @@ Array flow_fixing_mst_triangulated(
  *                           x-fastest). When `nullptr`, all border cells act as
  *                           outlets.
  * @param  outlet_width      Maximum riverbed half-width in pixels at the
- *                           farthest downstream outlet (`0.f` disables
+ *                           highest flow-accumulation outlet (`0.f` disables
  *                           downstream channel widening).
  * @param  width_exponent    Scaling exponent controlling how channel half-width
- *                           grows with distance from headwater sources.
+ *                           grows with flow accumulation.
  * @return                   Array with guaranteed unbroken flow paths.
  */
 Array flow_fixing_priority_flood(const Array        &z,

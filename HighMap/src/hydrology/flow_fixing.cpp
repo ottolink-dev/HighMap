@@ -821,37 +821,31 @@ Array flow_fixing_priority_flood(const Array        &z,
 
     if (outlet_width > 0.f && !seed_indices.empty())
     {
-      // compute longest upstream distance from headwater sources along tree
-      std::vector<float> dist_from_source(n, 0.f);
+      // compute flow accumulation (drainage area) along the spanning tree
+      std::vector<float> accum(n, 1.f);
 
       for (int o = visited_count - 1; o >= 0; --o)
       {
         const int i = order[o];
         const int p = parent[i];
 
-        if (p == i) continue;
-
-        const float d = neighbor_distance(i, p, nx);
-        const float cand = dist_from_source[i] + d;
-
-        if (cand > dist_from_source[p]) dist_from_source[p] = cand;
+        if (p != i) accum[p] += accum[i];
       }
 
-      float max_dist = 0.f;
+      float max_accum = 0.f;
       for (int idx : seed_indices)
-        if (dist_from_source[idx] > max_dist) max_dist = dist_from_source[idx];
+        if (accum[idx] > max_accum) max_accum = accum[idx];
 
       seed_half_width.resize(seed_indices.size(), 0.f);
 
-      if (max_dist > 1e-6f)
+      if (max_accum > 1e-6f)
       {
-        const float inv_max_dist = 1.f / max_dist;
+        const float inv_max_accum = 1.f / max_accum;
         const float w_exp = std::max(width_exponent, 0.f);
 
         for (size_t s = 0; s < seed_indices.size(); ++s)
         {
-          const float norm = std::clamp(dist_from_source[seed_indices[s]] *
-                                            inv_max_dist,
+          const float norm = std::clamp(accum[seed_indices[s]] * inv_max_accum,
                                         0.f,
                                         1.f);
           seed_half_width[s] = outlet_width * std::pow(norm, w_exp);
