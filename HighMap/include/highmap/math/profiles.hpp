@@ -8,6 +8,8 @@
  * @copyright Copyright (c) 2023
  */
 #pragma once
+#include <algorithm>
+#include <array>
 #include <functional>
 
 namespace hmap
@@ -131,5 +133,34 @@ std::function<float(float)> get_phasor_profile_function(
 std::function<float(float)> get_radial_profile_function(
     RadialProfile radial_profile,
     float         delta);
+
+/**
+ * @brief Lookup table for fast radial profile evaluation without per-pixel
+ * std::function calls.
+ */
+struct RadialProfileLut
+{
+  static constexpr int              TABLE_SIZE = 64;
+  std::array<float, TABLE_SIZE + 1> values{};
+
+  void init(const std::function<float(float)> &profile_fct)
+  {
+    for (int k = 0; k <= TABLE_SIZE; ++k)
+    {
+      const float r = static_cast<float>(k) / static_cast<float>(TABLE_SIZE);
+      values[k] = std::clamp(profile_fct(r), 0.f, 1.f);
+    }
+  }
+
+  inline float eval(float r) const
+  {
+    const float clamped = std::clamp(r, 0.f, 1.f);
+    const float scaled = clamped * static_cast<float>(TABLE_SIZE);
+    const int   idx = std::min(static_cast<int>(scaled), TABLE_SIZE - 1);
+    const float frac = scaled - static_cast<float>(idx);
+
+    return values[idx] + frac * (values[idx + 1] - values[idx]);
+  }
+};
 
 } // namespace hmap

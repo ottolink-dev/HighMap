@@ -6,21 +6,213 @@
 #include <cstddef>
 #include <cstdint>
 #include <limits>
-#include <utility>
 #include <vector>
 
 #include "highmap/array.hpp"
 #include "highmap/carving.hpp"
-#include "highmap/filters.hpp"
-#include "highmap/geometry/bvh.hpp"
 #include "highmap/geometry/graph.hpp"
-#include "highmap/geometry/grids.hpp"
+#include "highmap/internal/radix_heap.hpp"
 #include "highmap/internal/validation.hpp"
+#include "highmap/math/constants.hpp"
 #include "highmap/math/core.hpp"
 #include "highmap/math/profiles.hpp"
 
 namespace hmap
 {
+
+namespace
+{
+
+inline std::uint32_t float_key_clean(float f)
+{
+  return float_key((f == 0.f) ? 0.f : f);
+}
+
+// normal-only float stepping so -Ofast / FTZ-DAZ cannot collapse neighbors
+inline float next_above_normal(float f)
+{
+  const float flt_min = std::numeric_limits<float>::min();
+
+  if (std::fabs(f) < flt_min) return flt_min;
+  if (f == -flt_min) return 0.f;
+
+  return key_float(float_key(f) + 1u);
+}
+
+// fast deterministic per-cell hash in [-1, 1] for talus roughness
+inline float cell_noise_signed(int idx, std::uint32_t seed)
+{
+  std::uint32_t h = static_cast<std::uint32_t>(idx) * 747796405u +
+                    seed * 2891336453u + 277803737u;
+  h = ((h >> ((h >> 28u) + 4u)) ^ h) * 277803737u;
+  h = (h >> 22u) ^ h;
+
+  constexpr float inv = 1.f / 8388607.5f;
+  return static_cast<float>(h >> 8u) * inv - 1.f;
+}
+
+void carve_river_bounded_talus(Array                    &z,
+                               const std::vector<int>   &seed_indices,
+                               const std::vector<float> &seed_z,
+                               const std::vector<float> &seed_radius,
+                               float                     talus,
+                               std::uint32_t             seed,
+                               float                     talus_noise_ratio,
+                               const RadialProfileLut   &profile_lut,
+                               Array                    *p_river_mask)
+{
+  if (seed_indices.empty()) return;
+
+  const int nx = z.shape.x;
+  const int ny = z.shape.y;
+  const int n = nx * ny;
+
+  const float bank_talus = std::max(talus, 0.f);
+  const bool  use_noise = (talus_noise_ratio > 0.f);
+
+  constexpr float flt_max = std::numeric_limits<float>::max();
+
+  std::vector<float>        z_bed(n, flt_max);
+  std::vector<float>        dist_from_seed(n, flt_max);
+  std::vector<float>        cell_radius(n, 0.f);
+  std::vector<std::uint8_t> is_seeded(n, 0);
+
+  RadixHeap<int> heap;
+
+  std::vector<int> unique_seeds;
+  unique_seeds.reserve(seed_indices.size());
+
+  for (size_t s = 0; s < seed_indices.size(); ++s)
+  {
+    const int   idx = seed_indices[s];
+    const float zs = seed_z[s];
+    const float rad = std::max(0.f, seed_radius[s]);
+
+    if (!is_seeded[idx])
+    {
+      is_seeded[idx] = 1;
+      unique_seeds.push_back(idx);
+      z_bed[idx] = zs;
+      dist_from_seed[idx] = 0.f;
+      cell_radius[idx] = rad;
+    }
+    else
+    {
+      if (zs < z_bed[idx]) z_bed[idx] = zs;
+      if (rad > cell_radius[idx]) cell_radius[idx] = rad;
+    }
+  }
+
+  for (int idx : unique_seeds)
+    heap.push(float_key_clean(z_bed[idx]), idx);
+
+  std::vector<std::uint8_t> visited(n, 0);
+
+  constexpr int   dx8[8] = {1, 1, 0, -1, -1, -1, 0, 1};
+  constexpr int   dy8[8] = {0, 1, 1, 1, 0, -1, -1, -1};
+  constexpr float d8[8] =
+      {1.f, cte::sqrt2, 1.f, cte::sqrt2, 1.f, cte::sqrt2, 1.f, cte::sqrt2};
+  const int off8[8] = {1, nx + 1, nx, nx - 1, -1, -nx - 1, -nx, -nx + 1};
+
+  auto &z_vec = z.vector;
+
+  Array  river_mask;
+  float *p_mask_vec = nullptr;
+
+  if (p_river_mask)
+  {
+    river_mask = Array(z.shape, 0.f);
+    p_mask_vec = river_mask.vector.data();
+  }
+
+  auto relax_neighbor = [&](int j, float z_j, int i, float d)
+  {
+    const float rad_j = cell_radius[j];
+    const float dist_i = dist_from_seed[j] + d;
+
+    if (rad_j <= 0.f || dist_i >= rad_j) return;
+
+    float slope = bank_talus;
+
+    if (use_noise)
+    {
+      const float rd = cell_noise_signed(i, seed);
+      slope *= std::max(0.1f, 1.f + talus_noise_ratio * rd);
+    }
+
+    float cand = z_j + slope * d;
+    if (cand <= z_j) cand = next_above_normal(z_j);
+
+    if (cand < z_bed[i])
+    {
+      z_bed[i] = cand;
+      dist_from_seed[i] = dist_i;
+      cell_radius[i] = rad_j;
+      heap.push(float_key_clean(cand), i);
+    }
+    else if (dist_i < dist_from_seed[i] && rad_j >= cell_radius[i])
+    {
+      dist_from_seed[i] = dist_i;
+      cell_radius[i] = rad_j;
+    }
+  };
+
+  while (!heap.empty())
+  {
+    const auto [key, j] = heap.pop();
+    const float z_j = z_bed[j];
+
+    if (visited[j] || key != float_key_clean(z_j)) continue;
+    visited[j] = 1;
+
+    const float rad_j = cell_radius[j];
+
+    if (rad_j > 0.f)
+    {
+      const float r = dist_from_seed[j] / rad_j;
+
+      if (r < 1.f)
+      {
+        const float profile_t = profile_lut.eval(r);
+        const float orig_z = z_vec[j];
+        const float candidate_z = lerp(z_j, orig_z, profile_t);
+
+        if (candidate_z < orig_z) z_vec[j] = candidate_z;
+
+        if (p_mask_vec)
+        {
+          const float weight = 1.f - profile_t;
+          if (weight > p_mask_vec[j]) p_mask_vec[j] = weight;
+        }
+      }
+    }
+
+    const int jy = j / nx;
+    const int jx = j - jy * nx;
+
+    if (jx > 0 && jx < nx - 1 && jy > 0 && jy < ny - 1)
+    {
+      for (int k = 0; k < 8; ++k)
+        relax_neighbor(j, z_j, j + off8[k], d8[k]);
+    }
+    else
+    {
+      for (int k = 0; k < 8; ++k)
+      {
+        const int xx = jx + dx8[k];
+        const int yy = jy + dy8[k];
+
+        if (xx < 0 || yy < 0 || xx >= nx || yy >= ny) continue;
+
+        relax_neighbor(j, z_j, yy * nx + xx, d8[k]);
+      }
+    }
+  }
+
+  if (p_river_mask) *p_river_mask = std::move(river_mask);
+}
+
+} // namespace
 
 void carve_river(Array        &z,
                  const Graph  &graph,
@@ -43,16 +235,16 @@ void carve_river(Array        &z,
   const size_t n = graph.size();
   const auto  &edges = graph.get_edges();
 
-  // compute flow accumulation along the graph
+  // --- Compute flow accumulation and per-node widths / depths
+
   std::vector<float> accum = graph.compute_flow_accumulation();
 
   float max_accum = 0.f;
   for (float a : accum)
     if (a > max_accum) max_accum = a;
 
-  // compute per-node bed widths and depths
-  float min_w = std::max(0.f, headwater_width);
-  float max_w = std::max(min_w, outlet_width);
+  const float min_w = std::max(0.f, headwater_width);
+  const float max_w = std::max(min_w, outlet_width);
 
   if (max_w <= 0.f) return;
 
@@ -64,45 +256,46 @@ void carve_river(Array        &z,
     float norm = (max_accum > 1e-6f) ? (accum[i] / max_accum) : 0.f;
     norm = std::clamp(norm, 0.f, 1.f);
 
-    float w_factor = std::pow(norm, width_exponent);
+    const float w_factor = std::pow(norm, width_exponent);
     node_widths[i] = min_w + (max_w - min_w) * w_factor;
 
-    float d_factor = (depth_exponent > 0.f) ? std::pow(norm, depth_exponent)
-                                            : 1.f;
+    const float d_factor = (depth_exponent > 0.f)
+                               ? std::pow(norm, depth_exponent)
+                               : 1.f;
     node_depths[i] = depth * std::max(0.1f, d_factor);
   }
 
+  // --- Rasterize graph segments into riverbed seeds
+
   const glm::ivec2 &shape = z.shape;
-  float             dx = (uv_rect.u_max - uv_rect.u_min) / float(shape.x);
-  float             dy = (uv_rect.v_max - uv_rect.v_min) / float(shape.y);
+  const int         nx = shape.x;
+  const int         ny = shape.y;
 
-  // --- 1. Rasterize river bottom elevation and seed mask
-  Array z_bed(shape, 0.f);
-  Array mask(shape, 0.f);
+  const float lx = uv_rect.u_max - uv_rect.u_min;
+  const float ly = uv_rect.v_max - uv_rect.v_min;
+  const float ppu = std::max(static_cast<float>(nx) / lx,
+                             static_cast<float>(ny) / ly);
 
-  std::vector<Segment2D> all_segments;
-  all_segments.reserve(edges.size());
+  const float ai = static_cast<float>(nx - 1) / lx;
+  const float bi = -uv_rect.u_min * ai;
+  const float aj = static_cast<float>(ny - 1) / ly;
+  const float bj = -uv_rect.v_min * aj;
 
-  float lx = uv_rect.u_max - uv_rect.u_min;
-  float ly = uv_rect.v_max - uv_rect.v_min;
-  float ppu = std::max(shape.x / lx, shape.y / ly);
-
-  float ai = (shape.x - 1) / lx;
-  float bi = -uv_rect.u_min * (shape.x - 1) / lx;
-  float aj = (shape.y - 1) / ly;
-  float bj = -uv_rect.v_min * (shape.y - 1) / ly;
+  std::vector<int>   seed_indices;
+  std::vector<float> seed_z;
+  std::vector<float> seed_radius;
 
   for (const auto &edge : edges)
   {
-    int u = edge.u;
-    int v = edge.v;
+    const int u = edge.u;
+    const int v = edge.v;
 
     if (u < 0 || static_cast<size_t>(u) >= n || v < 0 ||
         static_cast<size_t>(v) >= n || u == v)
       continue;
 
-    float vu = graph[u].v;
-    float vv = graph[v].v;
+    const float vu = graph[u].v;
+    const float vv = graph[v].v;
 
     int from = u;
     int to = v;
@@ -116,172 +309,60 @@ void carve_river(Array        &z,
     const auto &p0 = graph[from];
     const auto &p1 = graph[to];
 
-    Segment2D seg;
-    seg.p0 = glm::vec2(p0.x, p0.y);
-    seg.p1 = glm::vec2(p1.x, p1.y);
-    seg.v0 = p0.v - node_depths[from];
-    seg.v1 = p1.v - node_depths[to];
-    seg.s0 = node_widths[from];
-    seg.s1 = node_widths[to];
-    seg.k0 = static_cast<size_t>(from);
-    seg.k1 = static_cast<size_t>(to);
-    seg.path_index = 0;
-    seg.id = static_cast<uint32_t>(all_segments.size());
-    seg.d = seg.p1 - seg.p0;
+    const float dx_seg = p1.x - p0.x;
+    const float dy_seg = p1.y - p0.y;
+    const float seg_len = std::hypot(dx_seg, dy_seg);
+    const int   npixels = static_cast<int>(std::ceil(seg_len * ppu)) + 1;
 
-    float len_sq = seg.d.x * seg.d.x + seg.d.y * seg.d.y;
-    seg.inv_len_sq = (len_sq > 1e-12f) ? (1.f / len_sq) : 0.f;
-
-    all_segments.push_back(seg);
-
-    // Rasterize segment into z_bed and mask
-    float seg_len = std::sqrt(len_sq);
-    int   npixels = static_cast<int>(std::ceil(seg_len * ppu)) + 1;
+    const float v0 = p0.v - node_depths[from];
+    const float v1 = p1.v - node_depths[to];
+    const float r0 = node_widths[from] * ppu;
+    const float r1 = node_widths[to] * ppu;
 
     for (int k = 0; k < npixels; ++k)
     {
-      float t = (npixels > 1)
-                    ? (static_cast<float>(k) / static_cast<float>(npixels - 1))
-                    : 0.f;
-      float px = seg.p0.x + t * seg.d.x;
-      float py = seg.p0.y + t * seg.d.y;
-      float pz = (1.f - t) * seg.v0 + t * seg.v1;
+      const float t = (npixels > 1) ? (static_cast<float>(k) /
+                                       static_cast<float>(npixels - 1))
+                                    : 0.f;
 
-      int pi = static_cast<int>(std::round(ai * px + bi));
-      int pj = static_cast<int>(std::round(aj * py + bj));
+      const float px = p0.x + t * dx_seg;
+      const float py = p0.y + t * dy_seg;
+      const float pz = (1.f - t) * v0 + t * v1;
+      const float pr = (1.f - t) * r0 + t * r1;
 
-      if (pi >= 0 && pi < shape.x && pj >= 0 && pj < shape.y)
+      const int pi = static_cast<int>(std::round(ai * px + bi));
+      const int pj = static_cast<int>(std::round(aj * py + bj));
+
+      if (pi >= 0 && pi < nx && pj >= 0 && pj < ny)
       {
-        if (mask(pi, pj) == 0.f)
-        {
-          z_bed(pi, pj) = pz;
-          mask(pi, pj) = 1.f;
-        }
-        else
-        {
-          z_bed(pi, pj) = std::min(z_bed(pi, pj), pz);
-        }
+        seed_indices.push_back(pj * nx + pi);
+        seed_z.push_back(pz);
+        seed_radius.push_back(pr);
       }
     }
   }
 
-  if (all_segments.empty()) return;
-
-  // --- 2. Expand talus upward from riverbed seeds
-  int ir = 2;
-  expand_talus(z_bed, mask, talus, seed, ir, talus_noise_ratio);
-
-  // --- 3. Build BVH for exact network SDF and per-segment width interpolation
-  BVH2D bvh(all_segments, max_w);
-
-  AABB2D domain_aabb(uv_rect.u_min,
-                     uv_rect.v_min,
-                     uv_rect.u_max,
-                     uv_rect.v_max);
-  if (!bvh.root_bbox().overlaps(domain_aabb)) return;
-
-  int tile_size = 32;
-  int num_tiles_x = (shape.x + tile_size - 1) / tile_size;
-  int num_tiles_y = (shape.y + tile_size - 1) / tile_size;
-  int total_tiles = num_tiles_x * num_tiles_y;
-
-  std::vector<std::vector<uint32_t>> tile_segments(total_tiles);
-
-#pragma omp parallel for schedule(static)
-  for (int tile_idx = 0; tile_idx < total_tiles; ++tile_idx)
+  if (seed_indices.empty())
   {
-    int tx = tile_idx % num_tiles_x;
-    int ty = tile_idx / num_tiles_x;
-
-    float tile_xmin = uv_rect.u_min + float(tx * tile_size) * dx;
-    float tile_xmax = uv_rect.u_min +
-                      float(std::min((tx + 1) * tile_size, shape.x)) * dx;
-    float tile_ymin = uv_rect.v_min + float(ty * tile_size) * dy;
-    float tile_ymax = uv_rect.v_min +
-                      float(std::min((ty + 1) * tile_size, shape.y)) * dy;
-
-    AABB2D tile_box(tile_xmin, tile_ymin, tile_xmax, tile_ymax);
-    bvh.query_box(tile_box, tile_segments[tile_idx]);
+    if (p_river_mask) *p_river_mask = Array(shape, 0.f);
+    return;
   }
 
-  auto profile_fct = get_radial_profile_function(radial_profile,
-                                                 radial_profile_parameter);
+  // --- Bounded RadixHeap talus expansion and radial-profile blending
 
-  Array river_mask;
-  if (p_river_mask) river_mask = Array(shape, 0.f);
+  RadialProfileLut profile_lut;
+  profile_lut.init(
+      get_radial_profile_function(radial_profile, radial_profile_parameter));
 
-  std::vector<float> xg, yg;
-  grid_xy_vector(xg, yg, shape, uv_rect, false);
-
-  // --- 4. Merge z_bed with original z using SDF and local width scaling
-#pragma omp parallel for schedule(dynamic, 8)
-  for (int tile_idx = 0; tile_idx < total_tiles; ++tile_idx)
-  {
-    const auto &segs = tile_segments[tile_idx];
-    if (segs.empty()) continue;
-
-    int tx = tile_idx % num_tiles_x;
-    int ty = tile_idx / num_tiles_x;
-
-    int i_start = tx * tile_size;
-    int i_end = std::min(i_start + tile_size, shape.x);
-    int j_start = ty * tile_size;
-    int j_end = std::min(j_start + tile_size, shape.y);
-
-    for (int j = j_start; j < j_end; ++j)
-    {
-      float y = yg[j];
-
-      for (int i = i_start; i < i_end; ++i)
-      {
-        float x = xg[i];
-        float orig_z = z(i, j);
-        float valley_z = z_bed(i, j);
-
-        float min_carved_z = orig_z;
-        float max_river_weight = 0.f;
-
-        for (uint32_t seg_idx : segs)
-        {
-          const auto &seg = all_segments[seg_idx];
-
-          float qx = x - seg.p0.x;
-          float qy = y - seg.p0.y;
-
-          float t = std::clamp((qx * seg.d.x + qy * seg.d.y) * seg.inv_len_sq,
-                               0.f,
-                               1.f);
-
-          float proj_x = seg.p0.x + t * seg.d.x;
-          float proj_y = seg.p0.y + t * seg.d.y;
-
-          float d_sq = (x - proj_x) * (x - proj_x) +
-                       (y - proj_y) * (y - proj_y);
-
-          float w_local = (1.f - t) * seg.s0 + t * seg.s1;
-
-          if (w_local <= 0.f || d_sq >= w_local * w_local) continue;
-
-          float dist = std::sqrt(d_sq);
-          float r = dist / w_local;
-          float profile_t = profile_fct(r);
-
-          float candidate_z = lerp(valley_z, orig_z, profile_t);
-
-          if (candidate_z < min_carved_z) min_carved_z = candidate_z;
-
-          float weight = 1.f - profile_t;
-          if (weight > max_river_weight) max_river_weight = weight;
-        }
-
-        z(i, j) = min_carved_z;
-
-        if (p_river_mask) river_mask(i, j) = max_river_weight;
-      }
-    }
-  }
-
-  if (p_river_mask) *p_river_mask = std::move(river_mask);
+  carve_river_bounded_talus(z,
+                            seed_indices,
+                            seed_z,
+                            seed_radius,
+                            talus,
+                            seed,
+                            talus_noise_ratio,
+                            profile_lut,
+                            p_river_mask);
 }
 
 } // namespace hmap

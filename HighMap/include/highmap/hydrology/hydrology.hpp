@@ -727,6 +727,11 @@ Array flow_fixing_mst_triangulated(
  * @param  p_outlets         Optional binary outlet mask (row-major `nx * ny`,
  *                           x-fastest). When `nullptr`, all border cells act as
  *                           outlets.
+ * @param  outlet_width      Maximum riverbed half-width in pixels at the
+ *                           farthest downstream outlet (`0.f` disables
+ *                           downstream channel widening).
+ * @param  width_exponent    Scaling exponent controlling how channel half-width
+ *                           grows with distance from headwater sources.
  * @return                   Array with guaranteed unbroken flow paths.
  */
 Array flow_fixing_priority_flood(const Array        &z,
@@ -737,7 +742,9 @@ Array flow_fixing_priority_flood(const Array        &z,
                                  float               talus_riverbank = 0.05f,
                                  float               shoulder_height = 0.02f,
                                  const Array        *p_noise_r = nullptr,
-                                 const std::uint8_t *p_outlets = nullptr);
+                                 const std::uint8_t *p_outlets = nullptr,
+                                 float               outlet_width = 0.f,
+                                 float               width_exponent = 0.5f);
 
 /**
  * @brief Computes the optimal flow path from a starting point to the boundary

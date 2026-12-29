@@ -88,6 +88,19 @@ int main(void)
       0.02f,
       &noise_r);
 
+  const hmap::Array z_banks_wide = hmap::flow_fixing_priority_flood(
+      z0,
+      riverbed_talus,
+      1.f,
+      true,
+      true,
+      0.05f,
+      0.02f,
+      &noise_r,
+      nullptr,
+      8.f,
+      0.5f);
+
   // --- Verify unbroken flow paths
 
   print_drainage_stats("z0 (input)", z0);
@@ -97,6 +110,7 @@ int main(void)
   print_drainage_stats("z_hybrid", z_hybrid);
   print_drainage_stats("z_banks", z_banks);
   print_drainage_stats("z_banks_noise", z_banks_noise);
+  print_drainage_stats("z_banks_wide", z_banks_wide);
 
   // --- Export comparison banners
 
@@ -107,7 +121,8 @@ int main(void)
                            z_carve_minheap,
                            z_hybrid,
                            z_banks,
-                           z_banks_noise},
+                           z_banks_noise,
+                           z_banks_wide},
                           hmap::Cmap::TERRAIN,
                           true);
 
@@ -117,6 +132,7 @@ int main(void)
   hmap::Array diff_hybrid = hmap::abs(z_hybrid - z0);
   hmap::Array diff_banks = hmap::abs(z_banks - z0);
   hmap::Array diff_banks_noise = hmap::abs(z_banks_noise - z0);
+  hmap::Array diff_banks_wide = hmap::abs(z_banks_wide - z0);
 
   hmap::export_banner_png("ex_flow_fixing_priority_flood_diff.png",
                           {diff_fill,
@@ -124,7 +140,8 @@ int main(void)
                            diff_carve_minheap,
                            diff_hybrid,
                            diff_banks,
-                           diff_banks_noise},
+                           diff_banks_noise,
+                           diff_banks_wide},
                           hmap::Cmap::INFERNO,
                           false);
 
@@ -135,6 +152,7 @@ int main(void)
   const hmap::Array facc_hybrid = log_flow_accumulation(z_hybrid);
   const hmap::Array facc_banks = log_flow_accumulation(z_banks);
   const hmap::Array facc_banks_noise = log_flow_accumulation(z_banks_noise);
+  const hmap::Array facc_banks_wide = log_flow_accumulation(z_banks_wide);
 
   hmap::export_banner_png("ex_flow_fixing_priority_flood_facc.png",
                           {facc0,
@@ -143,7 +161,8 @@ int main(void)
                            facc_carve_minheap,
                            facc_hybrid,
                            facc_banks,
-                           facc_banks_noise},
+                           facc_banks_noise,
+                           facc_banks_wide},
                           hmap::Cmap::JET,
                           false);
 }
