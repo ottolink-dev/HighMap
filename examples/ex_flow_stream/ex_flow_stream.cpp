@@ -68,7 +68,7 @@ int main(void)
   // carve river network into terrain with expand_talus and SDF blending
   hmap::Array z_carved = z;
   hmap::Array river_mask;
-  float       talus = 0.5f / float(shape.x);
+  float       talus = 0.05f;
   float       outlet_width = 0.05f;
   float       headwater_width = 0.001f;
   float       depth = 0.1f;
@@ -81,10 +81,8 @@ int main(void)
                     /* width_exponent */ 0.5f,
                     depth,
                     /* depth_exponent */ 0.3f,
-                    seed,
-                    /* talus_noise_ratio */ 0.05f,
-                    hmap::RadialProfile::RP_SMOOTHSTEP_UPPER,
-                    2.0f,
+                    /* shoulder_height */ 0.02f,
+                    /* p_noise_r */ nullptr,
                     &river_mask);
 
   hmap::export_banner_png("ex_flow_stream.png",
