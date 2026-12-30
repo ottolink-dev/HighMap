@@ -411,6 +411,44 @@ TEST(FlowFixingPriorityFlood, BankWideningAndNoisePreserveDrainage)
                                                           0.05f,
                                                           0.02f,
                                                           &noise_r));
+
+  // downstream distance-to-source channel widening preserves drainage and
+  // carves wider valleys than constant-width bank relaxation
+  const hmap::Array z_narrow = hmap::flow_fixing_priority_flood(z,
+                                                                1e-4f,
+                                                                1.f,
+                                                                true,
+                                                                true,
+                                                                0.05f,
+                                                                0.02f,
+                                                                nullptr,
+                                                                nullptr,
+                                                                0.f);
+  const hmap::Array z_wide = hmap::flow_fixing_priority_flood(z,
+                                                              1e-4f,
+                                                              1.f,
+                                                              true,
+                                                              true,
+                                                              0.05f,
+                                                              0.02f,
+                                                              nullptr,
+                                                              nullptr,
+                                                              8.f,
+                                                              0.5f);
+  expect_all_cells_drain(z_wide);
+
+  int carved_narrow = 0;
+  int carved_wide = 0;
+
+  for (int idx = 0; idx < shape.x * shape.y; ++idx)
+  {
+    EXPECT_LE(z_wide.vector[idx], z_narrow.vector[idx] + 1e-6f);
+
+    if (z_narrow.vector[idx] < z.vector[idx] - 1e-5f) ++carved_narrow;
+    if (z_wide.vector[idx] < z.vector[idx] - 1e-5f) ++carved_wide;
+  }
+
+  EXPECT_GT(carved_wide, carved_narrow);
 }
 
 TEST(FlowFixingPriorityFlood, AdversarialPlateausPrecisionAndSignCrossing)
