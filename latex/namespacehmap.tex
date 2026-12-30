@@ -214,6 +214,8 @@ class \mbox{\hyperlink{classhmap_1_1ChebyshevEvaluator}{Chebyshev\+Evaluator}}
 \begin{DoxyCompactList}\small\item\em Evaluates a Chebyshev polynomial series using Clenshaw recurrence. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structhmap_1_1ArrayPyramid}{Array\+Pyramid}}
 \begin{DoxyCompactList}\small\item\em Multiresolution pyramid of \doxylink{classhmap_1_1Array}{Array} levels, ordered finest-\/first. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1TileInput}{Tile\+Input}}
+\begin{DoxyCompactList}\small\item\em Single input tile with its known (tx, ty) coordinates in the tiling grid. \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{classhmap_1_1ArrayControlFunction}{Array\+Control\+Function}}
 \item 
 class \mbox{\hyperlink{classhmap_1_1XyControlFunction}{Xy\+Control\+Function}}
@@ -2131,6 +2133,10 @@ void \mbox{\hyperlink{namespacehmap_a81ae845564fe0e6f2f641451c063bc65}{swap}} (\
 \begin{DoxyCompactList}\small\item\em Swaps the contents of two \doxylink{classhmap_1_1Array}{Array} objects. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a462f8b6ebc7b8ab79c619987e0ddfce4}{vstack}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array1, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&array2)
 \begin{DoxyCompactList}\small\item\em Vertically stack two arrays. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a07bc90586640e069151cea129315bb09}{stitch\+\_\+tiles}} (const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1TileInput}{Tile\+Input}} $>$ \&tiles, bool reverse\+\_\+tile\+\_\+y\+\_\+indexing=false, float overlap\+\_\+tolerance=1e-\/3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float max\+\_\+overlap\+\_\+ratio=0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, glm\+::ivec2 \texorpdfstring{$\ast$}{*}p\+\_\+overlap=nullptr)
+\begin{DoxyCompactList}\small\item\em Reconstructs a single \doxylink{classhmap_1_1Array}{Array} by automatically detecting uniform tile overlaps and stitching all tiles together. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} \mbox{\hyperlink{namespacehmap_ab8842d38ee86ab29540a684f183e0fd5}{stitch\+\_\+tiles\+\_\+virtual}} (const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1TileInput}{Tile\+Input}} $>$ \&tiles, const glm\+::ivec2 \&tile\+\_\+shape, int halo, const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&cm, \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{Storage\+Mode}} storage\+\_\+mode=\mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce}{Storage\+Mode\+::\+VA\+\_\+\+RAM}}, bool reverse\+\_\+tile\+\_\+y\+\_\+indexing=false, float overlap\+\_\+tolerance=1e-\/3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float max\+\_\+overlap\+\_\+ratio=0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, glm\+::ivec2 \texorpdfstring{$\ast$}{*}p\+\_\+overlap=nullptr)
+\begin{DoxyCompactList}\small\item\em Reconstructs a distributed \doxylink{structhmap_1_1VirtualArray}{Virtual\+Array} from tiled input arrays using \doxylink{structhmap_1_1UvTile}{Uv\+Tile} and \doxylink{classhmap_1_1ICommunicator}{ICommunicator} dispatch. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a5ce4730da029e81504f3eec245ab17f2}{dendry}} (glm\+::ivec2 shape, glm\+::vec2 kw, std\+::uint32\+\_\+t seed, \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&control\+\_\+function, float eps=0.\+05, int resolution=1, float displacement=0.\+075, int primitives\+\_\+resolution\+\_\+steps=3, float slope\+\_\+power=2.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float noise\+\_\+amplitude\+\_\+proportion=0.\+01, bool add\+\_\+control\+\_\+function=true, float control\+\_\+function\+\_\+overlap=0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise\+\_\+x=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise\+\_\+y=nullptr, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}(), int subsampling=1)
 \begin{DoxyCompactList}\small\item\em Dendry is a locally computable procedural function that generates branching patterns at various scales (see {\bfseries \mbox{[}\+Gaillard2019\mbox{]}}). \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_a78a2718d57c875169f7279de196537e3}{dendry}} (glm\+::ivec2 shape, glm\+::vec2 kw, std\+::uint32\+\_\+t seed, const std\+::function$<$ float(float, float, float)$>$ \&noise\+\_\+function, float noise\+\_\+function\+\_\+offset=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float noise\+\_\+function\+\_\+scaling=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float eps=0.\+05, int resolution=1, float displacement=0.\+075, int primitives\+\_\+resolution\+\_\+steps=3, float slope\+\_\+power=2.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float noise\+\_\+amplitude\+\_\+proportion=0.\+01, bool add\+\_\+control\+\_\+function=true, float control\+\_\+function\+\_\+overlap=0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise\+\_\+x=nullptr, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+noise\+\_\+y=nullptr, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect=\mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}())
@@ -30078,6 +30084,73 @@ This function concatenates two arrays along their rows, resulting in a new array
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
 \doxylink{classhmap_1_1Array}{Array} The resulting array with {\ttfamily array1} stacked on top of {\ttfamily array2}. 
+\end{DoxyReturn}
+\Hypertarget{namespacehmap_a07bc90586640e069151cea129315bb09}\index{hmap@{hmap}!stitch\_tiles@{stitch\_tiles}}
+\index{stitch\_tiles@{stitch\_tiles}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{stitch\_tiles()}{stitch\_tiles()}}
+{\footnotesize\ttfamily \label{namespacehmap_a07bc90586640e069151cea129315bb09} 
+\mbox{\hyperlink{classhmap_1_1Array}{Array}} hmap\+::stitch\+\_\+tiles (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1TileInput}{Tile\+Input}} $>$ \&}]{tiles}{, }\item[{bool}]{reverse\+\_\+tile\+\_\+y\+\_\+indexing}{ = {\ttfamily false}, }\item[{float}]{overlap\+\_\+tolerance}{ = {\ttfamily 1e-\/3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{max\+\_\+overlap\+\_\+ratio}{ = {\ttfamily 0.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{glm\+::ivec2 \texorpdfstring{$\ast$}{*}}]{p\+\_\+overlap}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Reconstructs a single \doxylink{classhmap_1_1Array}{Array} by automatically detecting uniform tile overlaps and stitching all tiles together. 
+
+Logs an error and returns an empty \doxylink{classhmap_1_1Array}{Array} if reconstruction is not possible.
+
+
+\begin{DoxyParams}{Parameters}
+{\em tiles} & Input tiles with known (tx, ty) grid coordinates. \\
+\hline
+{\em reverse\+\_\+tile\+\_\+y\+\_\+indexing} & If true, tile y indices run top-\/to-\/bottom. \\
+\hline
+{\em overlap\+\_\+tolerance} & Max overlap RMSE relative to value range. \\
+\hline
+{\em max\+\_\+overlap\+\_\+ratio} & Max candidate overlap as fraction of min tile dimension. \\
+\hline
+{\em p\+\_\+overlap} & Optional output pointer for detected (ox, oy) overlap in cells. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Reconstructed \doxylink{classhmap_1_1Array}{Array}, or an empty \doxylink{classhmap_1_1Array}{Array} on error. 
+\end{DoxyReturn}
+\Hypertarget{namespacehmap_ab8842d38ee86ab29540a684f183e0fd5}\index{hmap@{hmap}!stitch\_tiles\_virtual@{stitch\_tiles\_virtual}}
+\index{stitch\_tiles\_virtual@{stitch\_tiles\_virtual}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{stitch\_tiles\_virtual()}{stitch\_tiles\_virtual()}}
+{\footnotesize\ttfamily \label{namespacehmap_ab8842d38ee86ab29540a684f183e0fd5} 
+\mbox{\hyperlink{structhmap_1_1VirtualArray}{Virtual\+Array}} hmap\+::stitch\+\_\+tiles\+\_\+virtual (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1TileInput}{Tile\+Input}} $>$ \&}]{tiles}{, }\item[{const glm\+::ivec2 \&}]{tile\+\_\+shape}{, }\item[{int}]{halo}{, }\item[{const \mbox{\hyperlink{structhmap_1_1ComputeMode}{Compute\+Mode}} \&}]{cm}{, }\item[{\mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6e}{Storage\+Mode}}}]{storage\+\_\+mode}{ = {\ttfamily \mbox{\hyperlink{namespacehmap_ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce}{Storage\+Mode\+::\+VA\+\_\+\+RAM}}}, }\item[{bool}]{reverse\+\_\+tile\+\_\+y\+\_\+indexing}{ = {\ttfamily false}, }\item[{float}]{overlap\+\_\+tolerance}{ = {\ttfamily 1e-\/3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{max\+\_\+overlap\+\_\+ratio}{ = {\ttfamily 0.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{glm\+::ivec2 \texorpdfstring{$\ast$}{*}}]{p\+\_\+overlap}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Reconstructs a distributed \doxylink{structhmap_1_1VirtualArray}{Virtual\+Array} from tiled input arrays using \doxylink{structhmap_1_1UvTile}{Uv\+Tile} and \doxylink{classhmap_1_1ICommunicator}{ICommunicator} dispatch. 
+
+Logs an error and returns an empty \doxylink{structhmap_1_1VirtualArray}{Virtual\+Array} if reconstruction is not possible.
+
+\begin{DoxyNote}{Note}
+The output \doxylink{structhmap_1_1VirtualArray}{Virtual\+Array}\textquotesingle{}s {\ttfamily tile\+\_\+shape} and {\ttfamily halo} are independent of the input tiles\textquotesingle{} dimensions and detected overlaps; each output \doxylink{structhmap_1_1UvTile}{Uv\+Tile} composites only the input tiles intersecting its global footprint.
+\end{DoxyNote}
+
+\begin{DoxyParams}{Parameters}
+{\em tiles} & Input tiles with known (tx, ty) grid coordinates. \\
+\hline
+{\em tile\+\_\+shape} & Target \doxylink{structhmap_1_1VirtualArray}{Virtual\+Array} tile shape. \\
+\hline
+{\em halo} & Target \doxylink{structhmap_1_1VirtualArray}{Virtual\+Array} halo width. \\
+\hline
+{\em cm} & \doxylink{structhmap_1_1ComputeMode}{Compute\+Mode} controlling sequential/distributed dispatch. \\
+\hline
+{\em storage\+\_\+mode} & \doxylink{classhmap_1_1TileStorage}{Tile\+Storage} backing mode (default VA\+\_\+\+RAM). \\
+\hline
+{\em reverse\+\_\+tile\+\_\+y\+\_\+indexing} & If true, tile y indices run top-\/to-\/bottom. \\
+\hline
+{\em overlap\+\_\+tolerance} & Max overlap RMSE relative to value range. \\
+\hline
+{\em max\+\_\+overlap\+\_\+ratio} & Max candidate overlap as fraction of min tile dimension. \\
+\hline
+{\em p\+\_\+overlap} & Optional output pointer for detected (ox, oy) overlap in cells. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Reconstructed \doxylink{structhmap_1_1VirtualArray}{Virtual\+Array}, or an empty \doxylink{structhmap_1_1VirtualArray}{Virtual\+Array} on error. 
 \end{DoxyReturn}
 \Hypertarget{namespacehmap_a5ce4730da029e81504f3eec245ab17f2}\index{hmap@{hmap}!dendry@{dendry}}
 \index{dendry@{dendry}!hmap@{hmap}}

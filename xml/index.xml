@@ -1915,6 +1915,10 @@
     <member refid="structhmap_1_1TiledMeshVertex_1a8fb4a9640c9d999940ff65efbc9d798a" kind="variable"><name>z</name></member>
     <member refid="structhmap_1_1TiledMeshVertex_1aada0822f554f9b89822d1361002275d1" kind="variable"><name>id</name></member>
   </compound>
+  <compound refid="structhmap_1_1TileInput" kind="struct"><name>hmap::TileInput</name>
+    <member refid="structhmap_1_1TileInput_1a1bd978baf385b070dd03e94428ece335" kind="variable"><name>key</name></member>
+    <member refid="structhmap_1_1TileInput_1a3c8fcd4f9f6a6cb868ded3393337a29a" kind="variable"><name>p_array</name></member>
+  </compound>
   <compound refid="structhmap_1_1TileKey" kind="struct"><name>hmap::TileKey</name>
     <member refid="structhmap_1_1TileKey_1aa1b61a92a4562444455e7461cd65d642" kind="variable"><name>tx</name></member>
     <member refid="structhmap_1_1TileKey_1a0c2bad93215283eb8baedc5cbc2fa2f1" kind="variable"><name>ty</name></member>
@@ -2358,6 +2362,8 @@
   <compound refid="namespace_0d333271053245121003114237055070306164273367316325" kind="namespace"><name>@333271053245121003114237055070306164273367316325</name>
   </compound>
   <compound refid="namespace_0d340002127173102235233214276313233015352164004266" kind="namespace"><name>@340002127173102235233214276313233015352164004266</name>
+  </compound>
+  <compound refid="namespace_0d347220142363377346360155166272176227200261314055" kind="namespace"><name>@347220142363377346360155166272176227200261314055</name>
   </compound>
   <compound refid="namespace_0d352101221006067267161326102221336203142262366117" kind="namespace"><name>@352101221006067267161326102221336203142262366117</name>
   </compound>
@@ -3399,6 +3405,8 @@
     <member refid="namespacehmap_1a43889ea697d52a1da5cdab14d446e794" kind="function"><name>rescaled_vector</name></member>
     <member refid="namespacehmap_1a81ae845564fe0e6f2f641451c063bc65" kind="function"><name>swap</name></member>
     <member refid="namespacehmap_1a462f8b6ebc7b8ab79c619987e0ddfce4" kind="function"><name>vstack</name></member>
+    <member refid="namespacehmap_1a07bc90586640e069151cea129315bb09" kind="function"><name>stitch_tiles</name></member>
+    <member refid="namespacehmap_1ab8842d38ee86ab29540a684f183e0fd5" kind="function"><name>stitch_tiles_virtual</name></member>
     <member refid="namespacehmap_1a5ce4730da029e81504f3eec245ab17f2" kind="function"><name>dendry</name></member>
     <member refid="namespacehmap_1a78a2718d57c875169f7279de196537e3" kind="function"><name>dendry</name></member>
     <member refid="namespacehmap_1a43cf2b960fc4f48be0548d87e78cdcb2" kind="function"><name>diffusion_limited_aggregation</name></member>
@@ -3807,6 +3815,8 @@
   <compound refid="namespacehmap_1_1_0d361020170272115210224020164352305212065303065116" kind="namespace"><name>hmap::@361020170272115210224020164352305212065303065116</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d364223024327072320260366064274036012327377142351" kind="namespace"><name>hmap::@364223024327072320260366064274036012327377142351</name>
+  </compound>
+  <compound refid="namespacehmap_1_1_0d374170050125273025010176306161366377201044317171" kind="namespace"><name>hmap::@374170050125273025010176306161366377201044317171</name>
   </compound>
   <compound refid="namespacehmap_1_1cte" kind="namespace"><name>hmap::cte</name>
     <member refid="namespacehmap_1_1cte_1a9edce6cabd0187e5d9afc9f30caacbf3" kind="variable"><name>pi</name></member>
@@ -4451,6 +4461,8 @@
   </compound>
   <compound refid="operator_2operator_8hpp" kind="file"><name>operator.hpp</name>
   </compound>
+  <compound refid="stitching_8hpp" kind="file"><name>stitching.hpp</name>
+  </compound>
   <compound refid="primitives_8hpp" kind="file"><name>primitives.hpp</name>
   </compound>
   <compound refid="coherent__noise_8hpp" kind="file"><name>coherent_noise.hpp</name>
@@ -5053,6 +5065,8 @@
   <compound refid="inpainting__gaussian_8cpp" kind="file"><name>inpainting_gaussian.cpp</name>
   </compound>
   <compound refid="operator_8cpp" kind="file"><name>operator.cpp</name>
+  </compound>
+  <compound refid="stitching_8cpp" kind="file"><name>stitching.cpp</name>
   </compound>
   <compound refid="stitching__helpers_8cpp" kind="file"><name>stitching_helpers.cpp</name>
   </compound>
@@ -6420,6 +6434,16 @@
     <member refid="test__texture_8cpp_1a13d31192b2f2ad7bcbf6609fa1f9c898" kind="function"><name>TEST</name></member>
     <member refid="test__texture_8cpp_1a5d64660ed7dcca6f7846c42a97593004" kind="function"><name>TEST</name></member>
     <member refid="test__texture_8cpp_1ad55c35b73b9a827ec835c26700ae8c34" kind="function"><name>TEST</name></member>
+  </compound>
+  <compound refid="test__tile__stitching_8cpp" kind="file"><name>test_tile_stitching.cpp</name>
+    <member refid="test__tile__stitching_8cpp_1a99a9b17bbcbe3db939af21c7689ef9b8" kind="function"><name>TEST</name></member>
+    <member refid="test__tile__stitching_8cpp_1a3760bd7ca6ea97fa5b588eeda5987b4d" kind="function"><name>TEST</name></member>
+    <member refid="test__tile__stitching_8cpp_1a6611215b5c10bc5032b500da14424196" kind="function"><name>TEST</name></member>
+    <member refid="test__tile__stitching_8cpp_1ad30cdfa354d5ca609a0770a69f936251" kind="function"><name>TEST</name></member>
+    <member refid="test__tile__stitching_8cpp_1afe69e94ec85a5e84c3db48d2c758cc6e" kind="function"><name>TEST</name></member>
+    <member refid="test__tile__stitching_8cpp_1a46a0829ecfebce75aa35b4672cacb8b6" kind="function"><name>TEST</name></member>
+    <member refid="test__tile__stitching_8cpp_1a098d5cb66e8fbcaeb9de7e9a0a654a58" kind="function"><name>TEST</name></member>
+    <member refid="test__tile__stitching_8cpp_1a3440de7bf85abb1b2a6087ff671f6965" kind="function"><name>TEST</name></member>
   </compound>
   <compound refid="test__tiled__heightmap_8cpp" kind="file"><name>test_tiled_heightmap.cpp</name>
   </compound>

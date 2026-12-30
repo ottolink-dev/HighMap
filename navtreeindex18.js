@@ -1,5 +1,7 @@
 var NAVTREEINDEX18 =
 {
+"namespacehmap_1_1gpu.html#ad486628ecdc31d11dcca5d3b7baf97f6":[20,0,0,0,152],
+"namespacehmap_1_1gpu.html#ad4f4bf91f0acf068f5dbc4af926f3e07":[20,0,0,0,202],
 "namespacehmap_1_1gpu.html#ad529acb1ff8e7e45565cbe3169c1ad1f":[20,0,0,0,106],
 "namespacehmap_1_1gpu.html#ad56c16fd1788fd4e3e2cbfed3e0c658a":[20,0,0,0,233],
 "namespacehmap_1_1gpu.html#ad6240ccabf3a0f858698dc0b77ab619e":[20,0,0,0,75],
@@ -247,7 +249,5 @@ var NAVTREEINDEX18 =
 "point__sampling_8cpp.html":[22,0,1,1,17,13],
 "point__sampling_8hpp.html":[22,0,1,0,0,9,9],
 "point__sampling_8hpp_source.html":[22,0,1,0,0,9,9],
-"points_8cpp.html":[22,0,1,1,17,14],
-"polar__shape_8cpp.html":[22,0,1,1,30,1,4],
-"primitives_2functions_8hpp.html":[22,0,1,0,0,17,2]
+"points_8cpp.html":[22,0,1,1,17,14]
 };

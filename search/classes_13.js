@@ -9,13 +9,14 @@ var searchData=
   ['tileaccess_6',['TileAccess',['../structTileAccess.html',1,'']]],
   ['tiledmeshoptions_7',['TiledMeshOptions',['../structhmap_1_1TiledMeshOptions.html',1,'hmap']]],
   ['tiledmeshvertex_8',['TiledMeshVertex',['../structhmap_1_1TiledMeshVertex.html',1,'hmap']]],
-  ['tilekey_9',['TileKey',['../structhmap_1_1TileKey.html',1,'hmap']]],
-  ['tilekeyhash_10',['TileKeyHash',['../structhmap_1_1TileKeyHash.html',1,'hmap']]],
-  ['tilemesh_11',['TileMesh',['../structhmap_1_1streaming__detail_1_1TileMesh.html',1,'hmap::streaming_detail']]],
-  ['tilepinguard_12',['TilePinGuard',['../structTilePinGuard.html',1,'']]],
-  ['tileproxycomm_13',['TileProxyComm',['../classhmap_1_1SequentialTileComm_1_1TileProxyComm.html',1,'hmap::SequentialTileComm']]],
-  ['tilestorage_14',['TileStorage',['../classhmap_1_1TileStorage.html',1,'hmap']]],
-  ['timer_15',['Timer',['../classhmap_1_1Timer.html',1,'hmap']]],
-  ['triangle_16',['Triangle',['../structhmap_1_1TerrainTriMesh_1_1Triangle.html',1,'hmap::TerrainTriMesh']]],
-  ['triangulator_17',['Triangulator',['../classhmap_1_1detail_1_1tiled_1_1Triangulator.html',1,'hmap::detail::tiled::Triangulator'],['../classhmap_1_1streaming__detail_1_1Triangulator.html',1,'hmap::streaming_detail::Triangulator']]]
+  ['tileinput_9',['TileInput',['../structhmap_1_1TileInput.html',1,'hmap']]],
+  ['tilekey_10',['TileKey',['../structhmap_1_1TileKey.html',1,'hmap']]],
+  ['tilekeyhash_11',['TileKeyHash',['../structhmap_1_1TileKeyHash.html',1,'hmap']]],
+  ['tilemesh_12',['TileMesh',['../structhmap_1_1streaming__detail_1_1TileMesh.html',1,'hmap::streaming_detail']]],
+  ['tilepinguard_13',['TilePinGuard',['../structTilePinGuard.html',1,'']]],
+  ['tileproxycomm_14',['TileProxyComm',['../classhmap_1_1SequentialTileComm_1_1TileProxyComm.html',1,'hmap::SequentialTileComm']]],
+  ['tilestorage_15',['TileStorage',['../classhmap_1_1TileStorage.html',1,'hmap']]],
+  ['timer_16',['Timer',['../classhmap_1_1Timer.html',1,'hmap']]],
+  ['triangle_17',['Triangle',['../structhmap_1_1TerrainTriMesh_1_1Triangle.html',1,'hmap::TerrainTriMesh']]],
+  ['triangulator_18',['Triangulator',['../classhmap_1_1detail_1_1tiled_1_1Triangulator.html',1,'hmap::detail::tiled::Triangulator'],['../classhmap_1_1streaming__detail_1_1Triangulator.html',1,'hmap::streaming_detail::Triangulator']]]
 ];

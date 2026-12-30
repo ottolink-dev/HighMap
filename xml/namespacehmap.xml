@@ -97,6 +97,7 @@
     <innerclass refid="classhmap_1_1InterpolatorCurve" prot="public">hmap::InterpolatorCurve</innerclass>
     <innerclass refid="classhmap_1_1ChebyshevEvaluator" prot="public">hmap::ChebyshevEvaluator</innerclass>
     <innerclass refid="structhmap_1_1ArrayPyramid" prot="public">hmap::ArrayPyramid</innerclass>
+    <innerclass refid="structhmap_1_1TileInput" prot="public">hmap::TileInput</innerclass>
     <innerclass refid="classhmap_1_1ArrayControlFunction" prot="public">hmap::ArrayControlFunction</innerclass>
     <innerclass refid="classhmap_1_1XyControlFunction" prot="public">hmap::XyControlFunction</innerclass>
     <innerclass refid="classhmap_1_1PdfSampler" prot="public">hmap::PdfSampler</innerclass>
@@ -57253,6 +57254,225 @@ The kernel is truncated to ensure it fits within the bounds of the array. After 
         <inbodydescription>
         </inbodydescription>
         <location file="HighMap/src/operator/operator.cpp" line="119" column="7" bodyfile="HighMap/src/operator/operator.cpp" bodystart="119" bodyend="148" declfile="HighMap/include/highmap/operator/operator.hpp" declline="315" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a07bc90586640e069151cea129315bb09" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>Array hmap::stitch_tiles</definition>
+        <argsstring>(const std::vector&lt; TileInput &gt; &amp;tiles, bool reverse_tile_y_indexing=false, float overlap_tolerance=1e-3f, float max_overlap_ratio=0.5f, glm::ivec2 *p_overlap=nullptr)</argsstring>
+        <name>stitch_tiles</name>
+        <qualifiedname>hmap::stitch_tiles</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="structhmap_1_1TileInput" kindref="compound">TileInput</ref> &gt; &amp;</type>
+          <declname>tiles</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>reverse_tile_y_indexing</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>overlap_tolerance</declname>
+          <defval>1e-3<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>max_overlap_ratio</declname>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>glm::ivec2 *</type>
+          <declname>p_overlap</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Reconstructs a single <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> by automatically detecting uniform tile overlaps and stitching all tiles together. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Logs an error and returns an empty <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> if reconstruction is not possible.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tiles</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input tiles with known (tx, ty) grid coordinates. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>reverse_tile_y_indexing</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If true, tile y indices run top-to-bottom. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>overlap_tolerance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Max overlap RMSE relative to value range. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_overlap_ratio</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Max candidate overlap as fraction of min tile dimension. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_overlap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional output pointer for detected (ox, oy) overlap in cells. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reconstructed <ref refid="classhmap_1_1Array" kindref="compound">Array</ref>, or an empty <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> on error. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/operator/stitching.cpp" line="620" column="7" bodyfile="HighMap/src/operator/stitching.cpp" bodystart="620" bodyend="647" declfile="HighMap/include/highmap/operator/stitching.hpp" declline="55" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1ab8842d38ee86ab29540a684f183e0fd5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref></type>
+        <definition>VirtualArray hmap::stitch_tiles_virtual</definition>
+        <argsstring>(const std::vector&lt; TileInput &gt; &amp;tiles, const glm::ivec2 &amp;tile_shape, int halo, const ComputeMode &amp;cm, StorageMode storage_mode=StorageMode::VA_RAM, bool reverse_tile_y_indexing=false, float overlap_tolerance=1e-3f, float max_overlap_ratio=0.5f, glm::ivec2 *p_overlap=nullptr)</argsstring>
+        <name>stitch_tiles_virtual</name>
+        <qualifiedname>hmap::stitch_tiles_virtual</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="structhmap_1_1TileInput" kindref="compound">TileInput</ref> &gt; &amp;</type>
+          <declname>tiles</declname>
+        </param>
+        <param>
+          <type>const glm::ivec2 &amp;</type>
+          <declname>tile_shape</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>halo</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1ComputeMode" kindref="compound">ComputeMode</ref> &amp;</type>
+          <declname>cm</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6e" kindref="member">StorageMode</ref></type>
+          <declname>storage_mode</declname>
+          <defval><ref refid="namespacehmap_1ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce" kindref="member">StorageMode::VA_RAM</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>reverse_tile_y_indexing</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>overlap_tolerance</declname>
+          <defval>1e-3<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>max_overlap_ratio</declname>
+          <defval>0.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>glm::ivec2 *</type>
+          <declname>p_overlap</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Reconstructs a distributed <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> from tiled input arrays using <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> and <ref refid="classhmap_1_1ICommunicator" kindref="compound">ICommunicator</ref> dispatch. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Logs an error and returns an empty <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> if reconstruction is not possible.</para>
+<para><simplesect kind="note"><para>The output <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref>&apos;s <computeroutput>tile_shape</computeroutput> and <computeroutput>halo</computeroutput> are independent of the input tiles&apos; dimensions and detected overlaps; each output <ref refid="structhmap_1_1UvTile" kindref="compound">UvTile</ref> composites only the input tiles intersecting its global footprint.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tiles</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input tiles with known (tx, ty) grid coordinates. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>tile_shape</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> tile shape. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>halo</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> halo width. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="structhmap_1_1ComputeMode" kindref="compound">ComputeMode</ref> controlling sequential/distributed dispatch. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>storage_mode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="classhmap_1_1TileStorage" kindref="compound">TileStorage</ref> backing mode (default VA_RAM). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>reverse_tile_y_indexing</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If true, tile y indices run top-to-bottom. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>overlap_tolerance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Max overlap RMSE relative to value range. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_overlap_ratio</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Max candidate overlap as fraction of min tile dimension. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_overlap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional output pointer for detected (ox, oy) overlap in cells. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reconstructed <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref>, or an empty <ref refid="structhmap_1_1VirtualArray" kindref="compound">VirtualArray</ref> on error. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/operator/stitching.cpp" line="651" column="14" bodyfile="HighMap/src/operator/stitching.cpp" bodystart="651" bodyend="694" declfile="HighMap/include/highmap/operator/stitching.hpp" declline="88" declcolumn="14"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a5ce4730da029e81504f3eec245ab17f2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>

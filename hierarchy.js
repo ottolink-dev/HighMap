@@ -159,6 +159,7 @@ var hierarchy =
     [ "TileAccess", "structTileAccess.html", null ],
     [ "hmap::TiledMeshOptions", "structhmap_1_1TiledMeshOptions.html", null ],
     [ "hmap::TiledMeshVertex", "structhmap_1_1TiledMeshVertex.html", null ],
+    [ "hmap::TileInput", "structhmap_1_1TileInput.html", null ],
     [ "hmap::TileKey", "structhmap_1_1TileKey.html", null ],
     [ "hmap::TileKeyHash", "structhmap_1_1TileKeyHash.html", null ],
     [ "hmap::streaming_detail::TileMesh", "structhmap_1_1streaming__detail_1_1TileMesh.html", null ],

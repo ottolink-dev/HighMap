@@ -282,6 +282,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates a Chebyshev polynomial series using Clenshaw recurrence.  <a href="classhmap_1_1ChebyshevEvaluator.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ArrayPyramid" id="r_ArrayPyramid"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1ArrayPyramid.html">ArrayPyramid</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiresolution pyramid of <a class="el" href="classhmap_1_1Array.html">Array</a> levels, ordered finest-first.  <a href="structhmap_1_1ArrayPyramid.html#details">More...</a><br /></td></tr>
+<tr class="memitem:TileInput" id="r_TileInput"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1TileInput.html">TileInput</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Single input tile with its known (tx, ty) coordinates in the tiling grid.  <a href="structhmap_1_1TileInput.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ArrayControlFunction" id="r_ArrayControlFunction"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhmap_1_1ArrayControlFunction.html">ArrayControlFunction</a></td></tr>
 <tr class="memitem:XyControlFunction" id="r_XyControlFunction"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhmap_1_1XyControlFunction.html">XyControlFunction</a></td></tr>
 <tr class="memitem:PdfSampler" id="r_PdfSampler"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classhmap_1_1PdfSampler.html">PdfSampler</a></td></tr>
@@ -2169,6 +2171,10 @@ requires requires(const T &amp;t) { { t.size() } -&gt; std::convertible_to&lt;si
 <tr class="memdesc:a81ae845564fe0e6f2f641451c063bc65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swaps the contents of two <a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a> objects.  <br /></td></tr>
 <tr class="memitem:a462f8b6ebc7b8ab79c619987e0ddfce4" id="r_a462f8b6ebc7b8ab79c619987e0ddfce4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a462f8b6ebc7b8ab79c619987e0ddfce4">vstack</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array1, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;array2)</td></tr>
 <tr class="memdesc:a462f8b6ebc7b8ab79c619987e0ddfce4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vertically stack two arrays.  <br /></td></tr>
+<tr class="memitem:a07bc90586640e069151cea129315bb09" id="r_a07bc90586640e069151cea129315bb09"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07bc90586640e069151cea129315bb09">stitch_tiles</a> (const std::vector&lt; <a class="el" href="structhmap_1_1TileInput.html">TileInput</a> &gt; &amp;tiles, bool reverse_tile_y_indexing=false, float overlap_tolerance=1e-3<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float max_overlap_ratio=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, glm::ivec2 *p_overlap=nullptr)</td></tr>
+<tr class="memdesc:a07bc90586640e069151cea129315bb09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reconstructs a single <a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a> by automatically detecting uniform tile overlaps and stitching all tiles together.  <br /></td></tr>
+<tr class="memitem:ab8842d38ee86ab29540a684f183e0fd5" id="r_ab8842d38ee86ab29540a684f183e0fd5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8842d38ee86ab29540a684f183e0fd5">stitch_tiles_virtual</a> (const std::vector&lt; <a class="el" href="structhmap_1_1TileInput.html">TileInput</a> &gt; &amp;tiles, const glm::ivec2 &amp;tile_shape, int halo, const <a class="el" href="structhmap_1_1ComputeMode.html">ComputeMode</a> &amp;cm, <a class="el" href="#ad21b93a34c88a47d6b54f3a4d5b65e6e">StorageMode</a> storage_mode=<a class="el" href="#ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce">StorageMode::VA_RAM</a>, bool reverse_tile_y_indexing=false, float overlap_tolerance=1e-3<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float max_overlap_ratio=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, glm::ivec2 *p_overlap=nullptr)</td></tr>
+<tr class="memdesc:ab8842d38ee86ab29540a684f183e0fd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reconstructs a distributed <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> from tiled input arrays using <a class="el" href="structhmap_1_1UvTile.html" title="Describes an Array tile&#39;s position within the normalized [0, 1]^2 UV domain and global index grid.">UvTile</a> and <a class="el" href="classhmap_1_1ICommunicator.html" title="Abstract communicator interface providing MPI-style collective directives for single-source SPMD Arra...">ICommunicator</a> dispatch.  <br /></td></tr>
 <tr class="memitem:a5ce4730da029e81504f3eec245ab17f2" id="r_a5ce4730da029e81504f3eec245ab17f2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ce4730da029e81504f3eec245ab17f2">dendry</a> (glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;control_function, float eps=0.05, int resolution=1, float displacement=0.075, int primitives_resolution_steps=3, float slope_power=2.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float noise_amplitude_proportion=0.01, bool add_control_function=true, float control_function_overlap=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_noise_x=nullptr, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_noise_y=nullptr, const <a class="el" href="structhmap_1_1UvRect.html">UvRect</a> &amp;uv_rect=<a class="el" href="structhmap_1_1UvRect.html#a031dbc2efbe88f08444b62fd0d841a28">UvRect::unit</a>(), int subsampling=1)</td></tr>
 <tr class="memdesc:a5ce4730da029e81504f3eec245ab17f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dendry is a locally computable procedural function that generates branching patterns at various scales (see <b>[Gaillard2019]</b>).  <br /></td></tr>
 <tr class="memitem:a78a2718d57c875169f7279de196537e3" id="r_a78a2718d57c875169f7279de196537e3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78a2718d57c875169f7279de196537e3">dendry</a> (glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, const std::function&lt; float(float, float, float)&gt; &amp;noise_function, float noise_function_offset=0.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float noise_function_scaling=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float eps=0.05, int resolution=1, float displacement=0.075, int primitives_resolution_steps=3, float slope_power=2.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, float noise_amplitude_proportion=0.01, bool add_control_function=true, float control_function_overlap=0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_noise_x=nullptr, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_noise_y=nullptr, const <a class="el" href="structhmap_1_1UvRect.html">UvRect</a> &amp;uv_rect=<a class="el" href="structhmap_1_1UvRect.html#a031dbc2efbe88f08444b62fd0d841a28">UvRect::unit</a>())</td></tr>
@@ -44804,6 +44810,131 @@ f_1 f_2}}{1 + \alpha} \]
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a> The resulting array with <span class="tt">array1</span> stacked on top of <span class="tt">array2</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a07bc90586640e069151cea129315bb09" name="a07bc90586640e069151cea129315bb09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07bc90586640e069151cea129315bb09">&#9670;&#160;</a></span>stitch_tiles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Array.html">Array</a> hmap::stitch_tiles </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structhmap_1_1TileInput.html">TileInput</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>tiles</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>reverse_tile_y_indexing</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>overlap_tolerance</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1e-3<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>max_overlap_ratio</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::ivec2 *</td>          <td class="paramname"><span class="paramname"><em>p_overlap</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reconstructs a single <a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a> by automatically detecting uniform tile overlaps and stitching all tiles together. </p>
+<p>Logs an error and returns an empty <a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a> if reconstruction is not possible.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tiles</td><td>Input tiles with known (tx, ty) grid coordinates. </td></tr>
+    <tr><td class="paramname">reverse_tile_y_indexing</td><td>If true, tile y indices run top-to-bottom. </td></tr>
+    <tr><td class="paramname">overlap_tolerance</td><td>Max overlap RMSE relative to value range. </td></tr>
+    <tr><td class="paramname">max_overlap_ratio</td><td>Max candidate overlap as fraction of min tile dimension. </td></tr>
+    <tr><td class="paramname">p_overlap</td><td>Optional output pointer for detected (ox, oy) overlap in cells. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reconstructed <a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a>, or an empty <a class="el" href="classhmap_1_1Array.html" title="Array class, helper to manipulate 2D float array with &quot;(i, j)&quot; indexing.">Array</a> on error. </dd></dl>
+
+</div>
+</div>
+<a id="ab8842d38ee86ab29540a684f183e0fd5" name="ab8842d38ee86ab29540a684f183e0fd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8842d38ee86ab29540a684f183e0fd5">&#9670;&#160;</a></span>stitch_tiles_virtual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> hmap::stitch_tiles_virtual </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structhmap_1_1TileInput.html">TileInput</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>tiles</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::ivec2 &amp;</td>          <td class="paramname"><span class="paramname"><em>tile_shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>halo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1ComputeMode.html">ComputeMode</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>cm</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ad21b93a34c88a47d6b54f3a4d5b65e6e">StorageMode</a></td>          <td class="paramname"><span class="paramname"><em>storage_mode</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#ad21b93a34c88a47d6b54f3a4d5b65e6eae10df7db812e0abe9bc94fc28ae907ce">StorageMode::VA_RAM</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>reverse_tile_y_indexing</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>overlap_tolerance</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1e-3<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>max_overlap_ratio</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::ivec2 *</td>          <td class="paramname"><span class="paramname"><em>p_overlap</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reconstructs a distributed <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> from tiled input arrays using <a class="el" href="structhmap_1_1UvTile.html" title="Describes an Array tile&#39;s position within the normalized [0, 1]^2 UV domain and global index grid.">UvTile</a> and <a class="el" href="classhmap_1_1ICommunicator.html" title="Abstract communicator interface providing MPI-style collective directives for single-source SPMD Arra...">ICommunicator</a> dispatch. </p>
+<p>Logs an error and returns an empty <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> if reconstruction is not possible.</p>
+<dl class="section note"><dt>Note</dt><dd>The output <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a>'s <code class="param">tile_shape</code> and <code class="param">halo</code> are independent of the input tiles' dimensions and detected overlaps; each output <a class="el" href="structhmap_1_1UvTile.html" title="Describes an Array tile&#39;s position within the normalized [0, 1]^2 UV domain and global index grid.">UvTile</a> composites only the input tiles intersecting its global footprint.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tiles</td><td>Input tiles with known (tx, ty) grid coordinates. </td></tr>
+    <tr><td class="paramname">tile_shape</td><td>Target <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> tile shape. </td></tr>
+    <tr><td class="paramname">halo</td><td>Target <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> halo width. </td></tr>
+    <tr><td class="paramname">cm</td><td><a class="el" href="structhmap_1_1ComputeMode.html">ComputeMode</a> controlling sequential/distributed dispatch. </td></tr>
+    <tr><td class="paramname">storage_mode</td><td><a class="el" href="classhmap_1_1TileStorage.html">TileStorage</a> backing mode (default VA_RAM). </td></tr>
+    <tr><td class="paramname">reverse_tile_y_indexing</td><td>If true, tile y indices run top-to-bottom. </td></tr>
+    <tr><td class="paramname">overlap_tolerance</td><td>Max overlap RMSE relative to value range. </td></tr>
+    <tr><td class="paramname">max_overlap_ratio</td><td>Max candidate overlap as fraction of min tile dimension. </td></tr>
+    <tr><td class="paramname">p_overlap</td><td>Optional output pointer for detected (ox, oy) overlap in cells. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reconstructed <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a>, or an empty <a class="el" href="structhmap_1_1VirtualArray.html">VirtualArray</a> on error. </dd></dl>
 
 </div>
 </div>
