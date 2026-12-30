@@ -1,5 +1,9 @@
 var NAVTREEINDEX19 =
 {
+"pyramid_8cpp.html":[22,0,1,1,26,0],
+"pyramid_8hpp.html":[22,0,1,0,0,14,0],
+"pyramid_8hpp_source.html":[22,0,1,0,0,14,0],
+"quilting_8cpp.html":[22,0,1,1,40,3],
 "radial__profile__function_8cpp.html":[22,0,1,1,24,5],
 "radix__heap_8hpp.html":[22,0,1,0,0,11,3],
 "radix__heap_8hpp_source.html":[22,0,1,0,0,11,3],
@@ -13,6 +17,7 @@ var NAVTREEINDEX19 =
 "recast_8cpp.html":[22,0,1,1,15,12],
 "recast__cliff_8cpp.html":[22,0,1,1,15,13],
 "recurve_8cpp.html":[22,0,1,1,15,14],
+"relax__river__banks__monotonic_8cpp.html":[22,0,1,1,5,5],
 "reverse__midpoint_8cpp.html":[22,0,1,1,2,4],
 "ridge__accentuate_8cpp.html":[22,0,1,1,15,15],
 "ridgelines_8cpp.html":[22,0,1,1,2,5],
@@ -83,8 +88,8 @@ var NAVTREEINDEX19 =
 "snowpack__colorize_8cpp.html":[22,0,1,1,19,0,1],
 "snowpack__levels_8cpp.html":[22,0,1,1,19,0,2],
 "snowpack__melt_8cpp.html":[22,0,1,1,19,0,3],
-"snowpack__parameters_8hpp.html":[22,0,1,0,0,10,2],
-"snowpack__parameters_8hpp_source.html":[22,0,1,0,0,10,2],
+"snowpack__parameters_8hpp.html":[22,0,1,0,0,10,3],
+"snowpack__parameters_8hpp_source.html":[22,0,1,0,0,10,3],
 "snowpack__relaxation_8cpp.html":[22,0,1,1,19,0,4],
 "snowpack__solver_8hpp.html":[22,0,1,1,19,0,5],
 "snowpack__solver_8hpp_source.html":[22,0,1,1,19,0,5],
@@ -244,10 +249,5 @@ var NAVTREEINDEX19 =
 "structhmap_1_1BigTiffWriter_1_1Impl.html#a2ca2d9db0f80f71bdf9d47d1181330f1":[20,0,0,25,0,0],
 "structhmap_1_1BigTiffWriter_1_1Impl.html#a2ca2d9db0f80f71bdf9d47d1181330f1":[21,0,0,23,0,0],
 "structhmap_1_1BigTiffWriter_1_1Impl.html#a8bf913a264952038398bca582e956847":[20,0,0,25,0,1],
-"structhmap_1_1BigTiffWriter_1_1Impl.html#a8bf913a264952038398bca582e956847":[21,0,0,23,0,1],
-"structhmap_1_1BigTiffWriter_1_1Impl.html#a9a59266ba0cbe1c3cfd75d5985db8666":[20,0,0,25,0,2],
-"structhmap_1_1BigTiffWriter_1_1Impl.html#a9a59266ba0cbe1c3cfd75d5985db8666":[21,0,0,23,0,2],
-"structhmap_1_1BigTiffWriter_1_1Impl.html#aacf4c1d9e3c003bc403ae356c837576f":[20,0,0,25,0,4],
-"structhmap_1_1BigTiffWriter_1_1Impl.html#aacf4c1d9e3c003bc403ae356c837576f":[21,0,0,23,0,4],
-"structhmap_1_1Biome.html":[20,0,0,128]
+"structhmap_1_1BigTiffWriter_1_1Impl.html#a8bf913a264952038398bca582e956847":[21,0,0,23,0,1]
 };

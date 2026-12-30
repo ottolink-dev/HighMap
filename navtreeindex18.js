@@ -1,5 +1,9 @@
 var NAVTREEINDEX18 =
 {
+"namespacehmap_1_1gpu.html#adbd9b0c8ffca1f51b735d77972a0b828":[20,0,0,0,16],
+"namespacehmap_1_1gpu.html#adc6356d5b5690f553d33810380417805":[20,0,0,0,118],
+"namespacehmap_1_1gpu.html#ae009181cccaea0d4b151eca85b5d21dd":[20,0,0,0,166],
+"namespacehmap_1_1gpu.html#ae164e4dd12c68718bb1cc85ee2b2aad1":[20,0,0,0,142],
 "namespacehmap_1_1gpu.html#ae20d5b7f78d4c3eb5064490a3a407533":[20,0,0,0,241],
 "namespacehmap_1_1gpu.html#ae2fae1e296687dd0fb94a4720b42e54d":[20,0,0,0,147],
 "namespacehmap_1_1gpu.html#ae3402d591c3b13ef13cece96cdab85b4":[20,0,0,0,56],
@@ -245,9 +249,5 @@ var NAVTREEINDEX18 =
 "profiles_8hpp.html":[22,0,1,0,0,13,6],
 "profiles_8hpp_source.html":[22,0,1,0,0,13,6],
 "profiling_8hpp.html":[22,0,1,0,0,52],
-"profiling_8hpp_source.html":[22,0,1,0,0,52],
-"pyramid_8cpp.html":[22,0,1,1,26,0],
-"pyramid_8hpp.html":[22,0,1,0,0,14,0],
-"pyramid_8hpp_source.html":[22,0,1,0,0,14,0],
-"quilting_8cpp.html":[22,0,1,1,40,3]
+"profiling_8hpp_source.html":[22,0,1,0,0,52]
 };

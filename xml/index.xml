@@ -2719,13 +2719,14 @@
     <member refid="namespacehmap_1a2e43da799378e294ea448a498aa1d386" kind="function"><name>sym_borders</name></member>
     <member refid="namespacehmap_1ae8bdfc965780305d1d26ff8b84e1dced" kind="function"><name>zeroed_borders</name></member>
     <member refid="namespacehmap_1a0d2c5bcec4e544a5865c73e649e56be0" kind="function"><name>zeroed_edges</name></member>
-    <member refid="namespacehmap_1ab3532193379c64c275ca26467c7c9fdc" kind="function"><name>carve_river</name></member>
+    <member refid="namespacehmap_1ad23bf5b2e2012112265dc0dc9efd8bab" kind="function"><name>carve_river</name></member>
     <member refid="namespacehmap_1af29c81ff670bbdea45895341f511dab6" kind="function"><name>dig_path</name></member>
     <member refid="namespacehmap_1a37d59a6b7b24a1c5e9db4c473559f03b" kind="function"><name>flatten_around_points</name></member>
     <member refid="namespacehmap_1a9ab630c25884b101a19db87fe81bc9b5" kind="function"><name>flatten_around_points</name></member>
     <member refid="namespacehmap_1a82c0840d4478f199aea5d18209874a86" kind="function"><name>flatten_around_points_terrain_aware</name></member>
     <member refid="namespacehmap_1a618798819375446f6559358dfd115290" kind="function"><name>flatten_around_points_terrain_aware</name></member>
     <member refid="namespacehmap_1a503c81c6f38031b62d4d72130f102e8f" kind="function"><name>flatbed_carve</name></member>
+    <member refid="namespacehmap_1afba12c8a99955800eed403dd447a800d" kind="function"><name>relax_river_banks_monotonic</name></member>
     <member refid="namespacehmap_1aa93edf684d68d948c71cadf70171760b" kind="function"><name>trench</name></member>
     <member refid="namespacehmap_1a822dd36258ad5832b039081720cddb20" kind="function"><name>trench</name></member>
     <member refid="namespacehmap_1ad1fcb1d3241665a0ebcdfff043fcee01" kind="function"><name>trench</name></member>
@@ -3064,6 +3065,11 @@
     <member refid="namespacehmap_1a0bcc84aa462aee73e1a3a52729f21ea6" kind="function"><name>solve_poisson_gauss_seidel</name></member>
     <member refid="namespacehmap_1a3f8dc201377b61428eba8daa4a03a65f" kind="function"><name>unwrap_phase</name></member>
     <member refid="namespacehmap_1a184b9eed77a8732a8631f8dd73d75a44" kind="function"><name>talus_jump_mask</name></member>
+    <member refid="namespacehmap_1a20cb460ecf96e4608610b5ab9fe8f1b0" kind="function"><name>flow_fixing_mst</name></member>
+    <member refid="namespacehmap_1a397d5d081862e6eca1551acfe0198624" kind="function"><name>flow_fixing_mst_paths</name></member>
+    <member refid="namespacehmap_1ab0fe57b3afd4499d08c362d8acd5f6f9" kind="function"><name>flow_fixing_mst_paths</name></member>
+    <member refid="namespacehmap_1a5fbbe4a3db33c7783faa794c3051ddb4" kind="function"><name>flow_fixing_mst_triangulated</name></member>
+    <member refid="namespacehmap_1ae52237fb82ac5f0d188aa89b57e68824" kind="function"><name>flow_fixing_priority_flood</name></member>
     <member refid="namespacehmap_1aab4bf155fbf1998bd707be00152650d0" kind="function"><name>basin_id</name></member>
     <member refid="namespacehmap_1a70e5aa1009c3de1d301e0a8994dd8b03" kind="function"><name>carve_riverbed</name></member>
     <member refid="namespacehmap_1a2e0533063a77bfc047472d1d85f3f63c" kind="function"><name>d8_compute_ndip</name></member>
@@ -3084,13 +3090,6 @@
     <member refid="namespacehmap_1a819fc20190d598c4664d442ee824fc96" kind="function"><name>flow_direction_dinf</name></member>
     <member refid="namespacehmap_1aa84fc9cbd0704c16abf21ef12c9c5fad" kind="function"><name>flow_direction_dinf_flat</name></member>
     <member refid="namespacehmap_1ad1d77ab375dfcca54183bbb687c82e9d" kind="function"><name>flow_direction_dinf_angle</name></member>
-    <member refid="namespacehmap_1ab4a40ce8de82f97aeaa1dea7a36f94c6" kind="function"><name>flow_fixing</name></member>
-    <member refid="namespacehmap_1aa2b32e5f722d0196c2384a5e3e418c17" kind="function"><name>flow_fixing_drainage_basin</name></member>
-    <member refid="namespacehmap_1a20cb460ecf96e4608610b5ab9fe8f1b0" kind="function"><name>flow_fixing_mst</name></member>
-    <member refid="namespacehmap_1a397d5d081862e6eca1551acfe0198624" kind="function"><name>flow_fixing_mst_paths</name></member>
-    <member refid="namespacehmap_1ab0fe57b3afd4499d08c362d8acd5f6f9" kind="function"><name>flow_fixing_mst_paths</name></member>
-    <member refid="namespacehmap_1a5fbbe4a3db33c7783faa794c3051ddb4" kind="function"><name>flow_fixing_mst_triangulated</name></member>
-    <member refid="namespacehmap_1af731b0894d185dd1b761b00b381dadcf" kind="function"><name>flow_fixing_priority_flood</name></member>
     <member refid="namespacehmap_1a4cbd6dd7622a26e446901e1608cc3a87" kind="function"><name>flow_stream</name></member>
     <member refid="namespacehmap_1a73c8de9d1feb25ccd5400352662c19dc" kind="function"><name>flow_stream</name></member>
     <member refid="namespacehmap_1a8ec1a8c4669cf56b6f9213102e719d3f" kind="function"><name>flow_stream</name></member>
@@ -3114,7 +3113,10 @@
     <member refid="namespacehmap_1a0c9524ea6c9e8eeacd7628c1cc4dbead" kind="function"><name>draw_random_patch</name></member>
     <member refid="namespacehmap_1a90fb3243b59c59c38bc18477b38bf3ca" kind="function"><name>float_key</name></member>
     <member refid="namespacehmap_1a017cf38d6df0c6fb066b61fd54d3cb5a" kind="function"><name>key_float</name></member>
+    <member refid="namespacehmap_1a45b4fa111bae8e45b880295c88da4152" kind="function"><name>float_key_clean</name></member>
     <member refid="namespacehmap_1a6503b05d83425c53c99042301cdc41d2" kind="function"><name>next_up</name></member>
+    <member refid="namespacehmap_1a1c4da9a3bf0f233f274abf3bcd6a7861" kind="function"><name>next_above_normal</name></member>
+    <member refid="namespacehmap_1aa9b814dd92c016aae0441b397bce19e5" kind="function"><name>next_below_normal</name></member>
     <member refid="namespacehmap_1a67eae4546cbed6a804eaddcde9350e1c" kind="function"><name>add_filename_suffix</name></member>
     <member refid="namespacehmap_1a0a506d871b395e49e6175499dfa1e903" kind="function"><name>make_unique_temp_dir</name></member>
     <member refid="namespacehmap_1a3f38b7faedc76835a0a902eb48e3d94b" kind="function"><name>zfill</name></member>
@@ -4307,6 +4309,8 @@
   </compound>
   <compound refid="gradient_8hpp" kind="file"><name>gradient.hpp</name>
   </compound>
+  <compound refid="flow__fixing_8hpp" kind="file"><name>flow_fixing.hpp</name>
+  </compound>
   <compound refid="flow__graph_8hpp" kind="file"><name>flow_graph.hpp</name>
   </compound>
   <compound refid="hydrology_8hpp" kind="file"><name>hydrology.hpp</name>
@@ -4555,6 +4559,8 @@
   <compound refid="flatten__around__points_8cpp" kind="file"><name>flatten_around_points.cpp</name>
   </compound>
   <compound refid="flatten__around__points__terrain__aware_8cpp" kind="file"><name>flatten_around_points_terrain_aware.cpp</name>
+  </compound>
+  <compound refid="relax__river__banks__monotonic_8cpp" kind="file"><name>relax_river_banks_monotonic.cpp</name>
   </compound>
   <compound refid="trench_8cpp" kind="file"><name>trench.cpp</name>
   </compound>
