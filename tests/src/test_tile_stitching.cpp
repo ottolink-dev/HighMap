@@ -249,3 +249,23 @@ TEST(TileStitching, DistributedVirtualArrayMatchesMonolithic)
   VirtualArray bad_va = stitch_tiles_virtual({}, {64, 64}, 0, cm);
   EXPECT_TRUE(bad_va.empty());
 }
+
+TEST(TileStitching, SingleRowAndInvalidParams)
+{
+  const glm::ivec2 shape{150, 64};
+  const Array      ref = noise_fbm(NoiseType::PERLIN, shape, {3.f, 2.f}, 11);
+
+  std::vector<TileInput> inputs;
+  auto storage = slice_with_overlap(ref, {3, 1}, {5, 0}, inputs);
+
+  glm::ivec2  overlap{-1, -1};
+  const Array out = stitch_tiles(inputs, false, 1e-3f, 0.5f, &overlap);
+
+  EXPECT_EQ(overlap, glm::ivec2(5, 0));
+  EXPECT_EQ(out.shape, shape);
+  EXPECT_LT(max_abs_diff(out, ref), 1e-6f);
+
+  // invalid tolerance / ratio
+  EXPECT_EQ(stitch_tiles(inputs, false, -0.1f, 0.5f).shape, glm::ivec2(0, 0));
+  EXPECT_EQ(stitch_tiles(inputs, false, 1e-3f, 0.f).shape, glm::ivec2(0, 0));
+}
