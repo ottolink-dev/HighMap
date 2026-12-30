@@ -10,3 +10,4 @@
 #pragma once
 
 #include "highmap/operator/operator.hpp"
+#include "highmap/operator/stitching.hpp"
