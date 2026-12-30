@@ -1,0 +1,2 @@
+add_executable(ex_river_network ex_river_network.cpp)
+target_link_libraries(ex_river_network highmap)

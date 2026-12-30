@@ -8,6 +8,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <functional>
+#include <queue>
 #include <vector>
 
 #include "highmap/hydrology/hydrology.hpp"
@@ -55,7 +57,8 @@ bool FlowGraph::submerged(int i, const Array &z) const
 void FlowGraph::flood(const Array   &z_arr,
                       const uint8_t *outlet,
                       bool           fast,
-                      bool           seed_borders)
+                      bool           seed_borders,
+                      bool           order_depressions)
 {
   const auto &z = z_arr.vector;
   auto       &zf_v = zf.vector;
@@ -141,18 +144,44 @@ void FlowGraph::flood(const Array   &z_arr,
       if (outlet[i]) seed_cell(i);
   }
 
+  struct PitNode
+  {
+    float z;
+    int   idx;
+
+    bool operator>(const PitNode &other) const
+    {
+      return z > other.z;
+    }
+  };
+
+  std::priority_queue<PitNode, std::vector<PitNode>, std::greater<PitNode>>
+      pit_heap;
+
   size_t head = 0;
   size_t tail = 0;
   int    count = 0;
   int    cur_lake = -1;
 
-  while (head < tail || (fast ? open > 0 : heap.count > 0))
+  auto has_pit = [&]() -> bool
+  { return order_depressions ? !pit_heap.empty() : (head < tail); };
+
+  while (has_pit() || (fast ? open > 0 : heap.count > 0))
   {
     int c = 0;
 
-    if (head < tail)
+    if (has_pit())
     {
-      c = pitq[head++];
+      if (order_depressions)
+      {
+        c = pit_heap.top().idx;
+        pit_heap.pop();
+        pitq[tail++] = c;
+      }
+      else
+      {
+        c = pitq[head++];
+      }
     }
     else
     {
@@ -192,10 +221,14 @@ void FlowGraph::flood(const Array   &z_arr,
       if (z[j] <= zc_eps)
       {
         // cell is inside a depression: raise to spill level and enqueue in
-        // pitq
+        // pit queue or min-heap
         flag[j] = F_CLOSED | F_PIT;
         zf_v[j] = zc_eps;
-        pitq[tail++] = j;
+
+        if (order_depressions)
+          pit_heap.push({z[j], j});
+        else
+          pitq[tail++] = j;
 
         if (cur_lake < 0)
         {

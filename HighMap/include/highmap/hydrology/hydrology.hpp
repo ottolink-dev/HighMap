@@ -31,6 +31,7 @@
 #include "highmap/geometry/path.hpp"
 #include "highmap/hydrology/flow_fixing.hpp"
 #include "highmap/hydrology/flow_graph.hpp"
+#include "highmap/hydrology/river_network.hpp"
 #include "highmap/hydrology/snowpack_parameters.hpp"
 #include "highmap/math/profiles.hpp"
 #include "highmap/texture.hpp"
