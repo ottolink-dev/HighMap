@@ -55,7 +55,8 @@ struct FlowGraph
   void  flood(const Array   &z_arr,
               const uint8_t *outlet,
               bool           fast,
-              bool           seed_borders = true);
+              bool           seed_borders = true,
+              bool           order_depressions = false);
   void  receivers(float p, uint32_t seed);
   void  receivers_steepest();
   void  accumulate(const Array &z_arr, const Array *p_rain, float talus_cell);
