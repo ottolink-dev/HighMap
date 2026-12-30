@@ -253,3 +253,39 @@ TEST(RiverNetwork, MaxBasinsAndPrecomputedFlowGraph)
   verify_network_invariants(net);
   EXPECT_LE(net.get_outlets().size(), 2u);
 }
+
+TEST(RiverNetwork, MeanderizeBeforeCarve)
+{
+  const glm::ivec2 shape = {128, 128};
+  hmap::Array      z = hmap::noise_fbm(hmap::NoiseType::PERLIN,
+                                  shape,
+                                       {4.f, 4.f},
+                                  42);
+  hmap::remap(z);
+
+  hmap::RiverNetworkConfig cfg;
+  cfg.area_threshold = 0.005f;
+  cfg.lake_handling = hmap::LakeHandling::BREACH_THROUGH;
+
+  hmap::RiverNetwork net = hmap::extract_river_network(z, cfg);
+  ASSERT_FALSE(net.empty());
+
+  hmap::Graph gm = hmap::meanderize(net.graph, 0.15f, 0.1f, 1, 1, 4);
+  EXPECT_GT(gm.size(), net.graph.size());
+
+  hmap::Array z_carved = z;
+  hmap::Array mask;
+  hmap::carve_river(z_carved,
+                    gm,
+                    0.05f,
+                    0.03f,
+                    0.002f,
+                    0.5f,
+                    0.05f,
+                    0.3f,
+                    0.02f,
+                    nullptr,
+                    &mask);
+
+  EXPECT_GT(mask.max(), 0.f);
+}

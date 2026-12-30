@@ -283,3 +283,81 @@ TEST(GraphTest, FlowAccumulation)
   EXPECT_NEAR(accum[3], accum[2] + len_23, 1e-4f);
   EXPECT_GT(accum[3], accum[2]);
 }
+
+TEST(GraphTest, MeanderizePreservesJunctionsAndMonotonicity)
+{
+  // Y-shaped river graph with an interior degree-2 vertex on each branch
+  Graph g;
+  g.push_back(Point(0.0f, 1.0f, 1.0f));   // 0: headwater 1
+  g.push_back(Point(0.25f, 0.75f, 0.8f)); // 1: interior
+  g.push_back(Point(1.0f, 1.0f, 0.9f));   // 2: headwater 2
+  g.push_back(Point(0.75f, 0.75f, 0.7f)); // 3: interior
+  g.push_back(Point(0.5f, 0.5f, 0.5f));   // 4: confluence (deg 3)
+  g.push_back(Point(0.5f, 0.25f, 0.3f));  // 5: interior
+  g.push_back(Point(0.5f, 0.0f, 0.1f));   // 6: outlet
+
+  g.add_edge(0, 1);
+  g.add_edge(1, 4);
+  g.add_edge(2, 3);
+  g.add_edge(3, 4);
+  g.add_edge(4, 5);
+  g.add_edge(5, 6);
+
+  Graph gm = meanderize(g, 0.2f, 0.1f, 42, 1, 6);
+
+  // meandered graph should have more nodes and edges than original
+  EXPECT_GT(gm.size(), g.size());
+  EXPECT_GT(gm.num_edges(), g.num_edges());
+
+  // topological degrees: 3 degree-1 endpoints and 1 degree-3 confluence
+  int deg1_count = 0;
+  int deg3_count = 0;
+  int confluence_idx = -1;
+
+  for (size_t i = 0; i < gm.size(); ++i)
+  {
+    const size_t d = gm.degree(static_cast<int>(i));
+
+    if (d == 1) ++deg1_count;
+    if (d == 3)
+    {
+      ++deg3_count;
+      confluence_idx = static_cast<int>(i);
+    }
+  }
+
+  EXPECT_EQ(deg1_count, 3);
+  EXPECT_EQ(deg3_count, 1);
+  ASSERT_GE(confluence_idx, 0);
+
+  // confluence position and elevation must remain pinned
+  EXPECT_FLOAT_EQ(gm[confluence_idx].x, 0.5f);
+  EXPECT_FLOAT_EQ(gm[confluence_idx].y, 0.5f);
+  EXPECT_FLOAT_EQ(gm[confluence_idx].v, 0.5f);
+
+  // every edge must have strictly distinct elevations (monotonic downhill)
+  for (const auto &e : gm.get_edges())
+    EXPECT_NE(gm[e.u].v, gm[e.v].v);
+}
+
+TEST(GraphTest, MeanderizeClosedCycle)
+{
+  Graph g;
+  g.push_back(Point(0.2f, 0.2f, 0.f));
+  g.push_back(Point(0.8f, 0.2f, 0.f));
+  g.push_back(Point(0.8f, 0.8f, 0.f));
+  g.push_back(Point(0.2f, 0.8f, 0.f));
+
+  g.add_edge(0, 1);
+  g.add_edge(1, 2);
+  g.add_edge(2, 3);
+  g.add_edge(3, 0);
+
+  Graph gm = meanderize(g, 0.15f, 0.1f, 7, 1, 5);
+
+  EXPECT_GT(gm.size(), g.size());
+  EXPECT_EQ(gm.size(), gm.num_edges());
+
+  for (size_t i = 0; i < gm.size(); ++i)
+    EXPECT_EQ(gm.degree(static_cast<int>(i)), 2u);
+}

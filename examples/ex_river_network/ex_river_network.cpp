@@ -55,13 +55,20 @@ int main(void)
   hmap::Array z_graph_manual(shape, 0.f);
   net_manual.graph.to_array(z_graph_manual, bbox, false);
 
-  // --- Carve breached river network into terrain
+  // --- Carve meandered breached river network into terrain
+
+  hmap::Graph graph_meandered = hmap::meanderize(net_breach.graph,
+                                                 /* ratio */ 0.3f,
+                                                 /* noise_ratio */ 0.1f,
+                                                 seed,
+                                                 /* iterations */ 1,
+                                                 /* edge_divisions */ 4);
 
   hmap::Array z_carved = z;
   hmap::Array river_mask;
 
   hmap::carve_river(z_carved,
-                    net_breach.graph,
+                    graph_meandered,
                     /* talus */ 0.05f,
                     /* outlet_width */ 0.01f,
                     /* headwater_width */ 0.002f,

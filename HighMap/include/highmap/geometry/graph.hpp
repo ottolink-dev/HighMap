@@ -24,6 +24,7 @@
 
 #include "highmap/array.hpp"
 #include "highmap/geometry/cloud.hpp"
+#include "highmap/geometry/path.hpp"
 #include "highmap/geometry/point.hpp"
 
 namespace hmap
@@ -378,5 +379,38 @@ private:
 
   void ensure_adj_capacity(size_t node_count);
 };
+
+/**
+ * @brief Apply meandering to every unbranched chain of a 2D Graph while keeping
+ * topological junctions and endpoints pinned.
+ *
+ * Decomposes the graph into maximal chains between nodes of degree != 2
+ * (headwaters, outlets, confluences) as well as any isolated closed loops,
+ * applies @ref meanderize to each chain independently, and reassembles a
+ * connected Graph with exact shared junction nodes. Monotonic downhill
+ * elevation profiles (stored in node `v`) are preserved along each chain so the
+ * resulting graph can be passed directly to @ref carve_river.
+ *
+ * @param  graph          Input 2D graph.
+ * @param  ratio          Amplitude ratio of the meanders.
+ * @param  noise_ratio    Ratio of randomness introduced during meandering
+ *                        (default: 0.1).
+ * @param  seed           Base seed for deterministic per-chain meandering
+ *                        (default: 1).
+ * @param  iterations     Number of meandering iterations per chain (default:
+ *                        1).
+ * @param  edge_divisions Number of B-spline subdivisions per edge (default:
+ *                        10).
+ * @param  edm            Edge division mode (default: EDM_PER_EDGE).
+ * @return                Meandered Graph with preserved junctions.
+ */
+Graph meanderize(
+    const Graph           &graph,
+    float                  ratio,
+    float                  noise_ratio = 0.1f,
+    std::uint32_t          seed = 1,
+    int                    iterations = 1,
+    int                    edge_divisions = 10,
+    Path::EdgeDivisionMode edm = Path::EdgeDivisionMode::EDM_PER_EDGE);
 
 } // namespace hmap
