@@ -6,13 +6,12 @@
 #include <cstddef>
 #include <cstdint>
 #include <limits>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
 #include "highmap/hydrology/river_network.hpp"
 #include "highmap/internal/validation.hpp"
-
-#include <unordered_map>
 
 namespace hmap
 {
@@ -236,6 +235,17 @@ float compute_reach_length(const std::vector<ReachVertex> &pts)
   return len;
 }
 
+std::vector<int> get_nodes_by_kind(const std::vector<RiverNodeKind> &node_kind,
+                                   RiverNodeKind                     kind)
+{
+  std::vector<int> out;
+
+  for (size_t i = 0; i < node_kind.size(); ++i)
+    if (node_kind[i] == kind) out.push_back(static_cast<int>(i));
+
+  return out;
+}
+
 } // namespace
 
 // --- RiverNetwork helpers
@@ -247,46 +257,22 @@ bool RiverNetwork::empty() const noexcept
 
 std::vector<int> RiverNetwork::get_confluences() const
 {
-  std::vector<int> out;
-
-  for (size_t i = 0; i < node_kind.size(); ++i)
-    if (node_kind[i] == RiverNodeKind::CONFLUENCE)
-      out.push_back(static_cast<int>(i));
-
-  return out;
+  return get_nodes_by_kind(node_kind, RiverNodeKind::CONFLUENCE);
 }
 
 std::vector<int> RiverNetwork::get_headwaters() const
 {
-  std::vector<int> out;
-
-  for (size_t i = 0; i < node_kind.size(); ++i)
-    if (node_kind[i] == RiverNodeKind::HEADWATER)
-      out.push_back(static_cast<int>(i));
-
-  return out;
+  return get_nodes_by_kind(node_kind, RiverNodeKind::HEADWATER);
 }
 
 std::vector<int> RiverNetwork::get_lake_inlets() const
 {
-  std::vector<int> out;
-
-  for (size_t i = 0; i < node_kind.size(); ++i)
-    if (node_kind[i] == RiverNodeKind::LAKE_INLET)
-      out.push_back(static_cast<int>(i));
-
-  return out;
+  return get_nodes_by_kind(node_kind, RiverNodeKind::LAKE_INLET);
 }
 
 std::vector<int> RiverNetwork::get_outlets() const
 {
-  std::vector<int> out;
-
-  for (size_t i = 0; i < node_kind.size(); ++i)
-    if (node_kind[i] == RiverNodeKind::OUTLET)
-      out.push_back(static_cast<int>(i));
-
-  return out;
+  return get_nodes_by_kind(node_kind, RiverNodeKind::OUTLET);
 }
 
 std::vector<Path> RiverNetwork::get_paths() const
@@ -754,7 +740,7 @@ RiverNetwork extract_river_network(const Array              &z,
   {
     const int r = fg.rcv[cell_idx];
     if (r != cell_idx && stop_at_lake && is_sig_lake_cell[r]) return fg.lake[r];
-    return fg.lake[cell_idx];
+    return -1;
   };
 
   struct RawReach

@@ -1044,6 +1044,21 @@ Graph meanderize(const Graph           &graph,
 
   std::uint32_t chain_index = 0;
 
+  auto find_next_unvisited = [&](int curr) -> std::pair<int, int>
+  {
+    for (const Neighbor &cn : graph.neighbors(curr))
+    {
+      if (cn.edge_index >= 0 &&
+          static_cast<size_t>(cn.edge_index) < n_edges &&
+          !edge_visited[cn.edge_index])
+      {
+        return {cn.target, cn.edge_index};
+      }
+    }
+
+    return {-1, -1};
+  };
+
   // 1. Open chains starting and ending at topological nodes (degree != 2)
   for (size_t u = 0; u < n_nodes; ++u)
   {
@@ -1066,20 +1081,7 @@ Graph meanderize(const Graph           &graph,
 
       while (graph.degree(curr) == 2)
       {
-        int next_node = -1;
-        int next_edge = -1;
-
-        for (const Neighbor &cn : graph.neighbors(curr))
-        {
-          if (cn.edge_index >= 0 &&
-              static_cast<size_t>(cn.edge_index) < n_edges &&
-              !edge_visited[cn.edge_index])
-          {
-            next_node = cn.target;
-            next_edge = cn.edge_index;
-            break;
-          }
-        }
+        const auto [next_node, next_edge] = find_next_unvisited(curr);
 
         if (next_node < 0 || next_edge < 0) break;
 
@@ -1190,20 +1192,7 @@ Graph meanderize(const Graph           &graph,
     {
       cycle_nodes.push_back(curr);
 
-      int next_node = -1;
-      int next_edge = -1;
-
-      for (const Neighbor &cn : graph.neighbors(curr))
-      {
-        if (cn.edge_index >= 0 &&
-            static_cast<size_t>(cn.edge_index) < n_edges &&
-            !edge_visited[cn.edge_index])
-        {
-          next_node = cn.target;
-          next_edge = cn.edge_index;
-          break;
-        }
-      }
+      const auto [next_node, next_edge] = find_next_unvisited(curr);
 
       if (next_node < 0 || next_edge < 0) break;
 

@@ -10,7 +10,7 @@
 namespace
 {
 
-// Helper: verify that every reach is strictly downhill and has consistent graph
+// helper: verify that every reach is strictly downhill and has consistent graph
 // node references.
 void verify_network_invariants(const hmap::RiverNetwork &net)
 {
@@ -40,7 +40,7 @@ void verify_network_invariants(const hmap::RiverNetwork &net)
   }
 }
 
-// Helper: create a tilted valley terrain with a central bowl/lake depression.
+// helper: create a tilted valley terrain with a central bowl/lake depression.
 hmap::Array make_terrain_with_lake(int nx, int ny)
 {
   hmap::Array z({nx, ny}, 0.f);
