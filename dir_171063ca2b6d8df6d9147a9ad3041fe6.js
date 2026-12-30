@@ -84,6 +84,7 @@ var dir_171063ca2b6d8df6d9147a9ad3041fe6 =
     [ "test_remap_bounds.cpp", "test__remap__bounds_8cpp.html", "test__remap__bounds_8cpp" ],
     [ "test_remove_endpoints.cpp", "test__remove__endpoints_8cpp.html", "test__remove__endpoints_8cpp" ],
     [ "test_ridge_accentuate.cpp", "test__ridge__accentuate_8cpp.html", "test__ridge__accentuate_8cpp" ],
+    [ "test_river_network.cpp", "test__river__network_8cpp.html", "test__river__network_8cpp" ],
     [ "test_rocks.cpp", "test__rocks_8cpp.html", "test__rocks_8cpp" ],
     [ "test_saturate.cpp", "test__saturate_8cpp.html", "test__saturate_8cpp" ],
     [ "test_scatter.cpp", "test__scatter_8cpp.html", "test__scatter_8cpp" ],

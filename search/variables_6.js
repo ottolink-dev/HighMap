@@ -5,5 +5,6 @@ var searchData=
   ['geomorphon_5f8_2',['GEOMORPHON_8',['../namespacehmap_1_1neighborhood.html#a15866a380d109861d405904760c17264',1,'hmap::neighborhood']]],
   ['global_5fshape_3',['global_shape',['../structhmap_1_1UvTile.html#a6f755077f5128ef7536659bd964cec8e',1,'hmap::UvTile']]],
   ['gradient_5fscale_4',['gradient_scale',['../classhmap_1_1FbmIqFunction.html#aef5a7ca0f98520a57de8c058849630c7',1,'hmap::FbmIqFunction::gradient_scale'],['../classhmap_1_1FbmSlopeFunction.html#a6211081174880b9a13cf75cd5e3c0bd7',1,'hmap::FbmSlopeFunction::gradient_scale']]],
-  ['gravity_5',['gravity',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#ae295be74dc93b1b5e8c0ab5eb0b83944',1,'hmap::gpu::McDonaldParams::PhysicalParams::gravity'],['../structhmap_1_1RockSimulationOptions.html#a07864448efb70a86c51b096ec365e69c',1,'hmap::RockSimulationOptions::gravity']]]
+  ['graph_5',['graph',['../structhmap_1_1RiverNetwork.html#a5b892fd26adbedcb960a231b08b1983c',1,'hmap::RiverNetwork']]],
+  ['gravity_6',['gravity',['../structhmap_1_1gpu_1_1McDonaldParams_1_1PhysicalParams.html#ae295be74dc93b1b5e8c0ab5eb0b83944',1,'hmap::gpu::McDonaldParams::PhysicalParams::gravity'],['../structhmap_1_1RockSimulationOptions.html#a07864448efb70a86c51b096ec365e69c',1,'hmap::RockSimulationOptions::gravity']]]
 ];

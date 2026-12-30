@@ -82,6 +82,9 @@
     <innerclass refid="structhmap_1_1TiledMeshVertex" prot="public">hmap::TiledMeshVertex</innerclass>
     <innerclass refid="structhmap_1_1HeightmapTileMesh" prot="public">hmap::HeightmapTileMesh</innerclass>
     <innerclass refid="structhmap_1_1FlowGraph" prot="public">hmap::FlowGraph</innerclass>
+    <innerclass refid="structhmap_1_1RiverNetworkConfig" prot="public">hmap::RiverNetworkConfig</innerclass>
+    <innerclass refid="structhmap_1_1RiverReach" prot="public">hmap::RiverReach</innerclass>
+    <innerclass refid="structhmap_1_1RiverNetwork" prot="public">hmap::RiverNetwork</innerclass>
     <innerclass refid="structhmap_1_1SnowpackParams" prot="public">hmap::SnowpackParams</innerclass>
     <innerclass refid="structhmap_1_1AssertResults" prot="public">hmap::AssertResults</innerclass>
     <innerclass refid="structhmap_1_1PatchMap" prot="public">hmap::PatchMap</innerclass>
@@ -1634,6 +1637,95 @@
         <inbodydescription>
         </inbodydescription>
         <location file="HighMap/include/highmap/hydrology/flow_graph.hpp" line="21" column="1" bodyfile="HighMap/include/highmap/hydrology/flow_graph.hpp" bodystart="22" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacehmap_1a735565563f729e999a591136d36b00cb" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>RiverNodeKind</name>
+        <qualifiedname>hmap::RiverNodeKind</qualifiedname>
+        <enumvalue id="namespacehmap_1a735565563f729e999a591136d36b00cba3df1248236b8f1c709cd80bd1f9ec128" prot="public">
+          <name>HEADWATER</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>Upstream river source (in-degree 0). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacehmap_1a735565563f729e999a591136d36b00cbaff6036f8ea763cda3177ef14f633e396" prot="public">
+          <name>INTERIOR</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>Regular interior channel vertex. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacehmap_1a735565563f729e999a591136d36b00cba4a4a684867ebb1a8760955f374a9fe97" prot="public">
+          <name>CONFLUENCE</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>Junction where two or more streams merge (in-degree &gt;= 2). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacehmap_1a735565563f729e999a591136d36b00cba9ce2d7c30472ecce8db1fb991ace7a57" prot="public">
+          <name>OUTLET</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+<para>Terminal river mouth at domain border or sea level. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacehmap_1a735565563f729e999a591136d36b00cbaaa0aaac9c35aedf76c92a1c5e0cd0887" prot="public">
+          <name>LAKE_INLET</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+<para>Terminal point where a river enters a closed lake. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Topological role of a node within an extracted river network. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/hydrology/river_network.hpp" line="29" column="1" bodyfile="HighMap/include/highmap/hydrology/river_network.hpp" bodystart="30" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespacehmap_1a4b3d8dc9ef09782200d3225960556af2" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>LakeHandling</name>
+        <qualifiedname>hmap::LakeHandling</qualifiedname>
+        <enumvalue id="namespacehmap_1a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0" prot="public">
+          <name>STOP_AT_LAKE</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>Stop river reaches upon entering a significant lake. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacehmap_1a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2" prot="public">
+          <name>BREACH_THROUGH</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>Route continuously across depressions to their spill outlet. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Policy for handling closed depressions (lakes) during river extraction. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/include/highmap/hydrology/river_network.hpp" line="41" column="1" bodyfile="HighMap/include/highmap/hydrology/river_network.hpp" bodystart="42" bodyend="45"/>
       </memberdef>
       <memberdef kind="enum" id="namespacehmap_1a46291bb4766800deacc1ce9b45a9ea6b" prot="public" static="no" strong="no">
         <type>int</type>
@@ -33548,6 +33640,115 @@ This function:<itemizedlist>
         </inbodydescription>
         <location file="HighMap/src/geometry/cloud_functions.cpp" line="173" column="7" bodyfile="HighMap/src/geometry/cloud_functions.cpp" bodystart="173" bodyend="176" declfile="HighMap/include/highmap/geometry/cloud.hpp" declline="992" declcolumn="7"/>
       </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a65ac914e447e37b43c132cbb46dc841d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref></type>
+        <definition>Graph hmap::meanderize</definition>
+        <argsstring>(const Graph &amp;graph, float ratio, float noise_ratio=0.1f, std::uint32_t seed=1, int iterations=1, int edge_divisions=10, Path::EdgeDivisionMode edm=Path::EdgeDivisionMode::EDM_PER_EDGE)</argsstring>
+        <name>meanderize</name>
+        <qualifiedname>hmap::meanderize</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref> &amp;</type>
+          <declname>graph</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>ratio</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>noise_ratio</declname>
+          <defval>0.1<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>std::uint32_t</type>
+          <declname>seed</declname>
+          <defval>1</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>iterations</declname>
+          <defval>1</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>edge_divisions</declname>
+          <defval>10</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Path_1a52c62bad1cdef88e8793d9c022357787" kindref="member">Path::EdgeDivisionMode</ref></type>
+          <declname>edm</declname>
+          <defval><ref refid="classhmap_1_1Path_1a52c62bad1cdef88e8793d9c022357787a5192c60669f946857f5bed6f43c212ee" kindref="member">Path::EdgeDivisionMode::EDM_PER_EDGE</ref></defval>
+        </param>
+        <briefdescription>
+<para>Apply meandering to every unbranched chain of a 2D <ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref> while keeping topological junctions and endpoints pinned. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Decomposes the graph into maximal chains between nodes of degree != 2 (headwaters, outlets, confluences) as well as any isolated closed loops, applies <ref refid="namespacehmap_1a65ac914e447e37b43c132cbb46dc841d" kindref="member">meanderize</ref> to each chain independently, and reassembles a connected <ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref> with exact shared junction nodes. Monotonic downhill elevation profiles (stored in node <computeroutput>v</computeroutput>) are preserved along each chain so the resulting graph can be passed directly to <ref refid="namespacehmap_1ad23bf5b2e2012112265dc0dc9efd8bab" kindref="member">carve_river</ref>.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>graph</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input 2D graph. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ratio</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Amplitude ratio of the meanders. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>noise_ratio</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Ratio of randomness introduced during meandering (default: 0.1). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Base seed for deterministic per-chain meandering (default: 1). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>iterations</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of meandering iterations per chain (default: 1). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>edge_divisions</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of B-spline subdivisions per edge (default: 10). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>edm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="structhmap_1_1Edge" kindref="compound">Edge</ref> division mode (default: EDM_PER_EDGE). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Meandered <ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref> with preserved junctions. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/geometry/graph.cpp" line="1008" column="7" bodyfile="HighMap/src/geometry/graph.cpp" bodystart="1008" bodyend="1245" declfile="HighMap/include/highmap/geometry/graph.hpp" declline="407" declcolumn="7"/>
+      </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab085d07bc0e897729ca16c0dd2035fe1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
         <definition>int hmap::convert_length_to_pixel</definition>
@@ -34584,7 +34785,7 @@ See unit tests: <ref refid="test__splines_8cpp" kindref="compound">test_splines.
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>ratio<sp/>=<sp/>0.2f;</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/>path_c<sp/>=<sp/><ref refid="namespacehmap_1a46a5e09cd5db9de358dd50a590215294" kindref="member">hmap::meanderize</ref>(path,<sp/>ratio);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path_c<sp/>=<sp/><ref refid="namespacehmap_1a65ac914e447e37b43c132cbb46dc841d" kindref="member">hmap::meanderize</ref>(path,<sp/>ratio);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z2<sp/>=<sp/>path_c.<ref refid="classhmap_1_1Path_1a584e8b744dcfaddc8f161bc2fbc62bd1" kindref="member">to_array</ref>(shape,<sp/>bbox);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
@@ -34593,7 +34794,7 @@ See unit tests: <ref refid="test__splines_8cpp" kindref="compound">test_splines.
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/>iterations<sp/>=<sp/>3;</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>path.<ref refid="classhmap_1_1Path_1aeb2890d2ffbbf4291baf255c621095de" kindref="member">set_closed</ref>(</highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/>path_c<sp/>=<sp/><ref refid="namespacehmap_1a46a5e09cd5db9de358dd50a590215294" kindref="member">hmap::meanderize</ref>(path,<sp/>ratio,<sp/>noise_ratio,<sp/>seed,<sp/>iterations);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path_c<sp/>=<sp/><ref refid="namespacehmap_1a65ac914e447e37b43c132cbb46dc841d" kindref="member">hmap::meanderize</ref>(path,<sp/>ratio,<sp/>noise_ratio,<sp/>seed,<sp/>iterations);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z3<sp/>=<sp/>path_c.<ref refid="classhmap_1_1Path_1a584e8b744dcfaddc8f161bc2fbc62bd1" kindref="member">to_array</ref>(shape,<sp/>bbox);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ac2452e568959bc21c9b7b09202e5977a" kindref="member">hmap::export_banner_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_path_meanderize.png&quot;</highlight><highlight class="normal">,</highlight></codeline>
@@ -40240,7 +40441,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/basin_id.cpp" line="14" column="7" bodyfile="HighMap/src/hydrology/basin_id.cpp" bodystart="14" bodyend="43" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="64" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/basin_id.cpp" line="14" column="7" bodyfile="HighMap/src/hydrology/basin_id.cpp" bodystart="14" bodyend="43" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="65" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a70e5aa1009c3de1d301e0a8994dd8b03" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40375,7 +40576,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/carve_riverbed.cpp" line="18" column="7" bodyfile="HighMap/src/hydrology/carve_riverbed.cpp" bodystart="18" bodyend="57" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="93" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/carve_riverbed.cpp" line="18" column="7" bodyfile="HighMap/src/hydrology/carve_riverbed.cpp" bodystart="18" bodyend="57" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="94" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2e0533063a77bfc047472d1d85f3f63c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40407,7 +40608,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_d8.cpp" line="26" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_d8.cpp" bodystart="26" bodyend="48" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="118" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_d8.cpp" line="26" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_d8.cpp" bodystart="26" bodyend="48" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="119" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a05b9777b63947937181d7b7406e4b50d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -40461,7 +40662,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="17" column="6" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="17" bodyend="38" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="131" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="17" column="6" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="17" bodyend="38" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="132" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ae42a874864d2d8f1a7b580f428395c01" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -40533,7 +40734,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="40" column="6" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="40" bodyend="68" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="147" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="40" column="6" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="40" bodyend="68" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="148" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1add95813f31b18511fc6eeb672c3a056c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; glm::ivec2 &gt;</type>
@@ -40565,7 +40766,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="70" column="13" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="70" bodyend="96" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="160" declcolumn="13"/>
+        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="70" column="13" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="70" bodyend="96" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="161" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a823804201f4a5d9d2f2ada14120a6c8c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; glm::ivec2 &gt;</type>
@@ -40597,7 +40798,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="98" column="13" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="98" bodyend="139" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="171" declcolumn="13"/>
+        <location file="HighMap/src/hydrology/find_flow_sinks.cpp" line="98" column="13" bodyfile="HighMap/src/hydrology/find_flow_sinks.cpp" bodystart="98" bodyend="139" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="172" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2318944325d02f3969aa7fa58b500278" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40686,7 +40887,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flooding.cpp" line="66" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="66" bodyend="76" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="189" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flooding.cpp" line="66" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="66" bodyend="76" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="190" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab7163130aa2dda2f4ce7293ec4b28751" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40853,7 +41054,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flooding.cpp" line="78" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="78" bodyend="434" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="213" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flooding.cpp" line="78" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="78" bodyend="434" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="214" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa9640f5effa9ab2cf639f20d1db2940d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -40977,7 +41178,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flooding.cpp" line="436" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="436" bodyend="562" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="241" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flooding.cpp" line="436" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="436" bodyend="562" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="242" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a78e56ff8ef77c1e2309db3b46e66971e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41117,7 +41318,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flooding.cpp" line="564" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="564" bodyend="637" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="267" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flooding.cpp" line="564" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="564" bodyend="637" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="268" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a2d02a8fce7d4c8fc8b75c7aa9a47d166" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41209,7 +41410,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flooding.cpp" line="639" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="639" bodyend="675" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="303" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flooding.cpp" line="639" column="7" bodyfile="HighMap/src/hydrology/flooding.cpp" bodystart="639" bodyend="675" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="304" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a27b43e17baebd07ebb43808ca0dceb42" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41262,7 +41463,7 @@ See unit tests: <ref refid="test__gradient_8cpp" kindref="compound">test_gradien
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_d8.cpp" line="50" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_d8.cpp" bodystart="50" bodyend="100" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="330" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_d8.cpp" line="50" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_d8.cpp" bodystart="50" bodyend="100" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="331" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa774e7d04ba3c90c4d76dedfd8f76245" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41410,7 +41611,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_stochastic.cpp" line="43" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_stochastic.cpp" bodystart="43" bodyend="129" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="368" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_stochastic.cpp" line="43" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_stochastic.cpp" bodystart="43" bodyend="129" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="369" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa57d9b915210c8b6f9463693b0252ee1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41536,7 +41737,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="29" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="29" bodyend="259" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="406" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="29" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="29" bodyend="259" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="407" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a33958e179938b34cae43dfd31dd5b476" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41725,7 +41926,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="261" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="261" bodyend="302" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="448" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="261" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="261" bodyend="302" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="449" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1af8f580c9d50a07585257569bd1160891" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41760,7 +41961,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_d8.cpp" line="102" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_d8.cpp" bodystart="102" bodyend="134" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="477" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_d8.cpp" line="102" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_d8.cpp" bodystart="102" bodyend="134" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="478" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a819fc20190d598c4664d442ee824fc96" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &gt;</type>
@@ -41804,7 +42005,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="304" column="13" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="304" bodyend="347" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="496" declcolumn="13"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="304" column="13" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="304" bodyend="347" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="497" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa84fc9cbd0704c16abf21ef12c9c5fad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; float &gt;</type>
@@ -41826,7 +42027,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="349" column="13" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="349" bodyend="406" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="498" declcolumn="13"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="349" column="13" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="349" bodyend="406" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="499" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad1d77ab375dfcca54183bbb687c82e9d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -41849,7 +42050,7 @@ Transport for Terrain Erosion Simulation&quot; (N. McDonald, G. Cordonnier), <ul
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="408" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="408" bodyend="457" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="504" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/flow_accumulation_dinf.cpp" line="408" column="7" bodyfile="HighMap/src/hydrology/flow_accumulation_dinf.cpp" bodystart="408" bodyend="457" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="505" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a4cbd6dd7622a26e446901e1608cc3a87" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Path" kindref="compound">Path</ref></type>
@@ -42084,7 +42285,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_stream.cpp" line="27" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="27" bodyend="232" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="548" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/flow_stream.cpp" line="27" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="27" bodyend="232" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="549" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a73c8de9d1feb25ccd5400352662c19dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Path" kindref="compound">Path</ref></type>
@@ -42231,7 +42432,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_stream.cpp" line="564" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="564" bodyend="621" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="583" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/flow_stream.cpp" line="564" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="564" bodyend="621" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="584" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a8ec1a8c4669cf56b6f9213102e719d3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Path" kindref="compound">Path</ref></type>
@@ -42378,7 +42579,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_stream.cpp" line="536" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="536" bodyend="562" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="619" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/flow_stream.cpp" line="536" column="6" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="536" bodyend="562" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="620" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1acda7b14bb532fdc4624fe5e0feab0af5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classhmap_1_1Path" kindref="compound">Path</ref> &gt;</type>
@@ -42526,7 +42727,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/flow_stream.cpp" line="469" column="13" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="469" bodyend="534" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="658" declcolumn="13"/>
+        <location file="HighMap/src/hydrology/flow_stream.cpp" line="469" column="13" bodyfile="HighMap/src/hydrology/flow_stream.cpp" bodystart="469" bodyend="534" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="659" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad520fcdbb47fc012dfea450ed2e7fbe0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -42781,7 +42982,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/generate_riverbed.cpp" line="20" column="7" bodyfile="HighMap/src/hydrology/generate_riverbed.cpp" bodystart="20" bodyend="89" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="715" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/generate_riverbed.cpp" line="20" column="7" bodyfile="HighMap/src/hydrology/generate_riverbed.cpp" bodystart="20" bodyend="89" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="716" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a0cb5cc8e5f2cb010a50bda6c17dfb12d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref></type>
@@ -42826,7 +43027,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/hydrology_paths_to_graph.cpp" line="22" column="7" bodyfile="HighMap/src/hydrology/hydrology_paths_to_graph.cpp" bodystart="22" bodyend="156" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="742" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/hydrology_paths_to_graph.cpp" line="22" column="7" bodyfile="HighMap/src/hydrology/hydrology_paths_to_graph.cpp" bodystart="22" bodyend="156" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="743" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a64fbc0261e13ea842762efd3ac6bcc53" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -42883,7 +43084,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="30" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="30" bodyend="45" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="755" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="30" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="30" bodyend="45" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="756" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a78419f7981186b40c4a2d04456e4e63f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -43074,7 +43275,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/snow_simulation.cpp" line="29" column="7" bodyfile="HighMap/src/hydrology/snow_simulation.cpp" bodystart="29" bodyend="85" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="784" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/snow_simulation.cpp" line="29" column="7" bodyfile="HighMap/src/hydrology/snow_simulation.cpp" bodystart="29" bodyend="85" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="785" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ae4d7cc3cb0193ba9c9964c21daf4b016" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -43257,7 +43458,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/snowpack/snowpack.cpp" line="368" column="7" bodyfile="HighMap/src/hydrology/snowpack/snowpack.cpp" bodystart="368" bodyend="435" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="831" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/snowpack/snowpack.cpp" line="368" column="7" bodyfile="HighMap/src/hydrology/snowpack/snowpack.cpp" bodystart="368" bodyend="435" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="832" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a3a5454dd7547ce6b9d995be17a2ac410" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -43367,7 +43568,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="78" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="78" bodyend="98" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="877" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="78" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="78" bodyend="98" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="878" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a3aebd62906b90ccfde11140e13b0853f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -43466,7 +43667,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="47" column="6" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="47" bodyend="76" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="907" declcolumn="6"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="47" column="6" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="47" bodyend="76" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="908" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a136f042ce2ad8c14033f4d839f56265d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -43557,7 +43758,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="100" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="100" bodyend="242" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="947" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="100" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="100" bodyend="242" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="948" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1afad09b723c82dd7f0a0f7365e74b1edf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -43648,7 +43849,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="244" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="244" bodyend="302" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="985" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="244" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="244" bodyend="302" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="986" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ab562e00b361d918c52dd5860fc88ae06" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -43734,7 +43935,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="304" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="304" bodyend="334" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1011" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="304" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="304" bodyend="334" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1012" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad39c72e2b4c07d3013f7b0143c31137c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -43789,7 +43990,7 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="336" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="336" bodyend="343" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1031" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="336" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="336" bodyend="343" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1032" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1abc5928f49e530927c8fb61a9afea3274" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -43868,7 +44069,247 @@ The output path consists of:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/hydrology/water_depth.cpp" line="345" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="345" bodyend="362" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1055" declcolumn="7"/>
+        <location file="HighMap/src/hydrology/water_depth.cpp" line="345" column="7" bodyfile="HighMap/src/hydrology/water_depth.cpp" bodystart="345" bodyend="362" declfile="HighMap/include/highmap/hydrology/hydrology.hpp" declline="1056" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a84ee9fc651baed2ee591ecafb72a4876" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1RiverNetwork" kindref="compound">RiverNetwork</ref></type>
+        <definition>RiverNetwork hmap::extract_river_network</definition>
+        <argsstring>(const Array &amp;z, const RiverNetworkConfig &amp;config={}, const Array *p_rain=nullptr, const std::uint8_t *p_outlets=nullptr)</argsstring>
+        <name>extract_river_network</name>
+        <qualifiedname>hmap::extract_river_network</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1RiverNetworkConfig" kindref="compound">RiverNetworkConfig</ref> &amp;</type>
+          <declname>config</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_rain</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const std::uint8_t *</type>
+          <declname>p_outlets</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Extract a topologically consistent river network from a heightmap. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Builds a global <ref refid="structhmap_1_1FlowGraph" kindref="compound">FlowGraph</ref> (Priority-Flood + single-receiver drainage tree + drainage area accumulation), selects active channels automatically and/or from optional user-supplied sources, decomposes the active forest into unbranched reaches between headwaters, confluences, outlets, and lake inlets, and refines reach geometry with pinned junctions.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input elevation array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>River network extraction and refinement configuration. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_rain</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional per-cell precipitation/runoff weight array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p_outlets</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional binary outlet mask (row-major nx * ny, x-fastest). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Extracted <ref refid="structhmap_1_1RiverNetwork" kindref="compound">RiverNetwork</ref>.</para>
+</simplesect>
+<bold>Example</bold> <programlisting filename="ex_river_network.cpp"><codeline><highlight class="preprocessor">#include<sp/>&lt;random&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="highmap_8hpp" kindref="compound">highmap.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="main_8cpp_1a3c04138a5bfe5d72780bb7e82a18e627" kindref="member">main</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal">{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>glm::ivec2<sp/>shape<sp/>=<sp/>{256,<sp/>256};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>glm::vec2<sp/><sp/>kw<sp/>=<sp/>{4.f,<sp/>4.f};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed<sp/>=<sp/>1;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>base<sp/>terrain<sp/>with<sp/>Perlin<sp/>noise<sp/>+<sp/>circus<sp/>basin</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1a041b03657bcd71d20dcf2b95cd1618dd" kindref="member">hmap::noise_fbm</ref>(<ref refid="namespacehmap_1ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581" kindref="member">hmap::NoiseType::PERLIN</ref>,<sp/>shape,<sp/>kw,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>z<sp/>+=<sp/><ref refid="namespacehmap_1ad2e085b23ad635104ac5689167047e97" kindref="member">hmap::circus</ref>(shape);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1BBox2D" kindref="compound">hmap::BBox2D</ref><sp/>bbox(0.f,<sp/>1.f,<sp/>0.f,<sp/>1.f);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>1.<sp/>Automatic<sp/>river<sp/>network<sp/>(default:<sp/>stop<sp/>at<sp/>lakes)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1RiverNetworkConfig" kindref="compound">hmap::RiverNetworkConfig</ref><sp/>cfg_stop;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>cfg_stop.<ref refid="structhmap_1_1RiverNetworkConfig_1af93251764ff308bd5c9e69d49e83ed34" kindref="member">area_threshold</ref><sp/>=<sp/>0.005f;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>cfg_stop.<ref refid="structhmap_1_1RiverNetworkConfig_1a4e9e2fbd7806a4dc23b8cb2f12055a08" kindref="member">lake_handling</ref><sp/>=<sp/><ref refid="namespacehmap_1a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0" kindref="member">hmap::LakeHandling::STOP_AT_LAKE</ref>;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>cfg_stop.<ref refid="structhmap_1_1RiverNetworkConfig_1a81c3b03ae77eb93808860db503b0849c" kindref="member">min_lake_cells</ref><sp/>=<sp/>16;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1RiverNetwork" kindref="compound">hmap::RiverNetwork</ref><sp/>net_stop<sp/>=<sp/><ref refid="namespacehmap_1a84ee9fc651baed2ee591ecafb72a4876" kindref="member">hmap::extract_river_network</ref>(z,<sp/>cfg_stop);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_graph_stop(shape,<sp/>0.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>net_stop.<ref refid="structhmap_1_1RiverNetwork_1a5b892fd26adbedcb960a231b08b1983c" kindref="member">graph</ref>.<ref refid="classhmap_1_1Graph_1a20244f878e3779ea165b43ad8f0e0dfe" kindref="member">to_array</ref>(z_graph_stop,<sp/>bbox,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>2.<sp/>Automatic<sp/>river<sp/>network<sp/>(breach<sp/>through<sp/>lakes)<sp/>+<sp/>carving</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1RiverNetworkConfig" kindref="compound">hmap::RiverNetworkConfig</ref><sp/>cfg_breach<sp/>=<sp/>cfg_stop;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>cfg_breach.<ref refid="structhmap_1_1RiverNetworkConfig_1a4e9e2fbd7806a4dc23b8cb2f12055a08" kindref="member">lake_handling</ref><sp/>=<sp/><ref refid="namespacehmap_1a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2" kindref="member">hmap::LakeHandling::BREACH_THROUGH</ref>;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1RiverNetwork" kindref="compound">hmap::RiverNetwork</ref><sp/>net_breach<sp/>=<sp/><ref refid="namespacehmap_1a84ee9fc651baed2ee591ecafb72a4876" kindref="member">hmap::extract_river_network</ref>(z,<sp/>cfg_breach);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_graph_breach(shape,<sp/>0.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>net_breach.<ref refid="structhmap_1_1RiverNetwork_1a5b892fd26adbedcb960a231b08b1983c" kindref="member">graph</ref>.<ref refid="classhmap_1_1Graph_1a20244f878e3779ea165b43ad8f0e0dfe" kindref="member">to_array</ref>(z_graph_breach,<sp/>bbox,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>3.<sp/>Manual<sp/>river<sp/>network<sp/>(3<sp/>random<sp/>sources)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>std::mt19937<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>rng(seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>std::uniform_real_distribution&lt;float&gt;<sp/>dist(0.15f,<sp/>0.85f);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1RiverNetworkConfig" kindref="compound">hmap::RiverNetworkConfig</ref><sp/>cfg_manual;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>cfg_manual.<ref refid="structhmap_1_1RiverNetworkConfig_1af7466126dd9c92186bf4c435373c8634" kindref="member">auto_extract</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>cfg_manual.<ref refid="structhmap_1_1RiverNetworkConfig_1a4e9e2fbd7806a4dc23b8cb2f12055a08" kindref="member">lake_handling</ref><sp/>=<sp/><ref refid="namespacehmap_1a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2" kindref="member">hmap::LakeHandling::BREACH_THROUGH</ref>;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>cfg_manual.<ref refid="structhmap_1_1RiverNetworkConfig_1a4d96e3344f34c6f6fb76667c1013788a" kindref="member">source_snap_radius</ref><sp/>=<sp/>0.02f;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>k<sp/>=<sp/>0;<sp/>k<sp/>&lt;<sp/>3;<sp/>++k)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>cfg_manual.<ref refid="structhmap_1_1RiverNetworkConfig_1a8ab5fbaccaae244f6d89c7eb8d2c2d23" kindref="member">sources</ref>.emplace_back(dist(rng),<sp/>dist(rng));</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1RiverNetwork" kindref="compound">hmap::RiverNetwork</ref><sp/>net_manual<sp/>=<sp/><ref refid="namespacehmap_1a84ee9fc651baed2ee591ecafb72a4876" kindref="member">hmap::extract_river_network</ref>(z,<sp/>cfg_manual);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_graph_manual(shape,<sp/>0.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>net_manual.<ref refid="structhmap_1_1RiverNetwork_1a5b892fd26adbedcb960a231b08b1983c" kindref="member">graph</ref>.<ref refid="classhmap_1_1Graph_1a20244f878e3779ea165b43ad8f0e0dfe" kindref="member">to_array</ref>(z_graph_manual,<sp/>bbox,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>Carve<sp/>meandered<sp/>breached<sp/>river<sp/>network<sp/>into<sp/>terrain</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Graph" kindref="compound">hmap::Graph</ref><sp/>graph_meandered<sp/>=<sp/><ref refid="namespacehmap_1a65ac914e447e37b43c132cbb46dc841d" kindref="member">hmap::meanderize</ref>(net_breach.<ref refid="structhmap_1_1RiverNetwork_1a5b892fd26adbedcb960a231b08b1983c" kindref="member">graph</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>ratio<sp/>*/</highlight><highlight class="normal"><sp/>0.3f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>noise_ratio<sp/>*/</highlight><highlight class="normal"><sp/>0.1f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>iterations<sp/>*/</highlight><highlight class="normal"><sp/>1,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>edge_divisions<sp/>*/</highlight><highlight class="normal"><sp/>4);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_carved<sp/>=<sp/>z;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>river_mask;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ad23bf5b2e2012112265dc0dc9efd8bab" kindref="member">hmap::carve_river</ref>(z_carved,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>graph_meandered,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>talus<sp/>*/</highlight><highlight class="normal"><sp/>0.05f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>outlet_width<sp/>*/</highlight><highlight class="normal"><sp/>0.01f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>headwater_width<sp/>*/</highlight><highlight class="normal"><sp/>0.002f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>width_exponent<sp/>*/</highlight><highlight class="normal"><sp/>0.5f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>depth<sp/>*/</highlight><highlight class="normal"><sp/>0.08f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>depth_exponent<sp/>*/</highlight><highlight class="normal"><sp/>0.3f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>shoulder_height<sp/>*/</highlight><highlight class="normal"><sp/>0.02f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>p_noise_r<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;river_mask);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>Carve<sp/>manual<sp/>river<sp/>network<sp/>into<sp/>terrain</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_carved_manual<sp/>=<sp/>z;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>river_mask_manual;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ad23bf5b2e2012112265dc0dc9efd8bab" kindref="member">hmap::carve_river</ref>(z_carved_manual,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>net_manual.<ref refid="structhmap_1_1RiverNetwork_1a5b892fd26adbedcb960a231b08b1983c" kindref="member">graph</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>talus<sp/>*/</highlight><highlight class="normal"><sp/>0.05f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>outlet_width<sp/>*/</highlight><highlight class="normal"><sp/>0.01f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>headwater_width<sp/>*/</highlight><highlight class="normal"><sp/>0.002f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>width_exponent<sp/>*/</highlight><highlight class="normal"><sp/>0.5f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>depth<sp/>*/</highlight><highlight class="normal"><sp/>0.08f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>depth_exponent<sp/>*/</highlight><highlight class="normal"><sp/>0.3f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>shoulder_height<sp/>*/</highlight><highlight class="normal"><sp/>0.02f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>p_noise_r<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;river_mask_manual);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ac2452e568959bc21c9b7b09202e5977a" kindref="member">hmap::export_banner_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_river_network.png&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{z,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_graph_stop,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_graph_breach,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_graph_manual,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_carved,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_carved_manual},</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced" kindref="member">hmap::Cmap::JET</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting></para>
+<para><bold>Result</bold> <image type="html" name="ex_river_network.png"></image>
+ </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/river_network.cpp" line="291" column="14" bodyfile="HighMap/src/hydrology/river_network.cpp" bodystart="291" bodyend="339" declfile="HighMap/include/highmap/hydrology/river_network.hpp" declline="155" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1ac5193c256d65f9493c4605fb05bc6a3e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structhmap_1_1RiverNetwork" kindref="compound">RiverNetwork</ref></type>
+        <definition>RiverNetwork hmap::extract_river_network</definition>
+        <argsstring>(const Array &amp;z, const FlowGraph &amp;fg, const RiverNetworkConfig &amp;config={})</argsstring>
+        <name>extract_river_network</name>
+        <qualifiedname>hmap::extract_river_network</qualifiedname>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1FlowGraph" kindref="compound">FlowGraph</ref> &amp;</type>
+          <declname>fg</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1RiverNetworkConfig" kindref="compound">RiverNetworkConfig</ref> &amp;</type>
+          <declname>config</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Extract a topologically consistent river network from a precomputed <ref refid="structhmap_1_1FlowGraph" kindref="compound">FlowGraph</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The <ref refid="structhmap_1_1FlowGraph" kindref="compound">FlowGraph</ref> must already have had <computeroutput>flood()</computeroutput>, <computeroutput>receivers()</computeroutput> / <computeroutput>receivers_steepest()</computeroutput>, and <computeroutput>accumulate()</computeroutput> called on <computeroutput>z</computeroutput>.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input elevation array matching <computeroutput>fg</computeroutput> dimensions. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Precomputed <ref refid="structhmap_1_1FlowGraph" kindref="compound">FlowGraph</ref>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>River network extraction and refinement configuration. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Extracted <ref refid="structhmap_1_1RiverNetwork" kindref="compound">RiverNetwork</ref>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/hydrology/river_network.cpp" line="341" column="14" bodyfile="HighMap/src/hydrology/river_network.cpp" bodystart="341" bodyend="971" declfile="HighMap/include/highmap/hydrology/river_network.hpp" declline="172" declcolumn="14"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a7d7c20120bea803d47a9a8394007e383" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>

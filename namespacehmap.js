@@ -108,6 +108,9 @@ var namespacehmap =
     [ "TiledMeshVertex", "structhmap_1_1TiledMeshVertex.html", "structhmap_1_1TiledMeshVertex" ],
     [ "HeightmapTileMesh", "structhmap_1_1HeightmapTileMesh.html", "structhmap_1_1HeightmapTileMesh" ],
     [ "FlowGraph", "structhmap_1_1FlowGraph.html", "structhmap_1_1FlowGraph" ],
+    [ "RiverNetworkConfig", "structhmap_1_1RiverNetworkConfig.html", "structhmap_1_1RiverNetworkConfig" ],
+    [ "RiverReach", "structhmap_1_1RiverReach.html", "structhmap_1_1RiverReach" ],
+    [ "RiverNetwork", "structhmap_1_1RiverNetwork.html", "structhmap_1_1RiverNetwork" ],
     [ "SnowpackParams", "structhmap_1_1SnowpackParams.html", "structhmap_1_1SnowpackParams" ],
     [ "AssertResults", "structhmap_1_1AssertResults.html", "structhmap_1_1AssertResults" ],
     [ "PatchMap", "structhmap_1_1PatchMap.html", "structhmap_1_1PatchMap" ],
@@ -367,6 +370,17 @@ var namespacehmap =
       [ "F_CLOSED", "namespacehmap.html#a1cae7ad40a92544fc0a6772e0a4db606afef920d9d1e1d716998fa87a9dfab325", null ],
       [ "F_PIT", "namespacehmap.html#a1cae7ad40a92544fc0a6772e0a4db606ab80cec5342c6b95d390617cee004b9ce", null ],
       [ "F_OUTLET", "namespacehmap.html#a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a", null ]
+    ] ],
+    [ "RiverNodeKind", "namespacehmap.html#a735565563f729e999a591136d36b00cb", [
+      [ "HEADWATER", "namespacehmap.html#a735565563f729e999a591136d36b00cba3df1248236b8f1c709cd80bd1f9ec128", null ],
+      [ "INTERIOR", "namespacehmap.html#a735565563f729e999a591136d36b00cbaff6036f8ea763cda3177ef14f633e396", null ],
+      [ "CONFLUENCE", "namespacehmap.html#a735565563f729e999a591136d36b00cba4a4a684867ebb1a8760955f374a9fe97", null ],
+      [ "OUTLET", "namespacehmap.html#a735565563f729e999a591136d36b00cba9ce2d7c30472ecce8db1fb991ace7a57", null ],
+      [ "LAKE_INLET", "namespacehmap.html#a735565563f729e999a591136d36b00cbaaa0aaac9c35aedf76c92a1c5e0cd0887", null ]
+    ] ],
+    [ "LakeHandling", "namespacehmap.html#a4b3d8dc9ef09782200d3225960556af2", [
+      [ "STOP_AT_LAKE", "namespacehmap.html#a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0", null ],
+      [ "BREACH_THROUGH", "namespacehmap.html#a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2", null ]
     ] ],
     [ "InterpolationMethod1D", "namespacehmap.html#a46291bb4766800deacc1ce9b45a9ea6b", [
       [ "AKIMA", "namespacehmap.html#a46291bb4766800deacc1ce9b45a9ea6ba55d2df97f3e8f051fb84453093374c96", null ],
@@ -863,6 +877,7 @@ var namespacehmap =
     [ "rejection_filter_density", "namespacehmap.html#adc2dddf3dbeb30eeed881a4e8249ef12", null ],
     [ "scale", "namespacehmap.html#a7e352e19687bc236a6360e56ec92251e", null ],
     [ "scale", "namespacehmap.html#a9a638ac47c11caaa7cc00ad151cd8356", null ],
+    [ "meanderize", "namespacehmap.html#a65ac914e447e37b43c132cbb46dc841d", null ],
     [ "convert_length_to_pixel", "namespacehmap.html#ab085d07bc0e897729ca16c0dd2035fe1", null ],
     [ "rescale_grid_from_unit_square_to_bbox", "namespacehmap.html#a24a82a4ea6276f4de7321697b327add4", null ],
     [ "bezier", "namespacehmap.html#ac39b5e32d90e0351f4124ea61334461d", null ],
@@ -998,6 +1013,8 @@ var namespacehmap =
     [ "water_frontier_curvature", "namespacehmap.html#ab562e00b361d918c52dd5860fc88ae06", null ],
     [ "water_mask", "namespacehmap.html#ad39c72e2b4c07d3013f7b0143c31137c", null ],
     [ "water_mask", "namespacehmap.html#abc5928f49e530927c8fb61a9afea3274", null ],
+    [ "extract_river_network", "namespacehmap.html#a84ee9fc651baed2ee591ecafb72a4876", null ],
+    [ "extract_river_network", "namespacehmap.html#ac5193c256d65f9493c4605fb05bc6a3e", null ],
     [ "assert_almost_equal", "namespacehmap.html#a7d7c20120bea803d47a9a8394007e383", null ],
     [ "is_subset", "namespacehmap.html#a199fe70937b1653266fe9c9bedc4653d", null ],
     [ "print_array", "namespacehmap.html#a8198f43613e6d5926a01fd7e44444094", null ],

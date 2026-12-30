@@ -184,6 +184,12 @@ struct \mbox{\hyperlink{structhmap_1_1HeightmapTileMesh}{Heightmap\+Tile\+Mesh}}
 \begin{DoxyCompactList}\small\item\em One tile of a heightmap triangulation. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structhmap_1_1FlowGraph}{Flow\+Graph}}
 \item 
+struct \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{River\+Network\+Config}}
+\begin{DoxyCompactList}\small\item\em Configuration parameters for Flow\+Graph-\/driven river network extraction. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1RiverReach}{River\+Reach}}
+\begin{DoxyCompactList}\small\item\em A single unbranched river reach between two topological nodes. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1RiverNetwork}{River\+Network}}
+\begin{DoxyCompactList}\small\item\em Topologically consistent river network extracted from a \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph}. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structhmap_1_1SnowpackParams}{Snowpack\+Params}}
 \begin{DoxyCompactList}\small\item\em Parameters for the multiresolution snowpack solver. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structhmap_1_1AssertResults}{Assert\+Results}}
@@ -538,6 +544,19 @@ enum \mbox{\hyperlink{namespacehmap_a1cae7ad40a92544fc0a6772e0a4db606}{Flow\+Gra
 , \mbox{\hyperlink{namespacehmap_a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a}{F\+\_\+\+OUTLET}} = 4
  \}
 \item 
+enum class \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cb}{River\+Node\+Kind}} \+: std\+::uint8\+\_\+t \{ \newline
+\mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cba3df1248236b8f1c709cd80bd1f9ec128}{HEADWATER}} = 0
+, \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cbaff6036f8ea763cda3177ef14f633e396}{INTERIOR}} = 1
+, \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cba4a4a684867ebb1a8760955f374a9fe97}{CONFLUENCE}} = 2
+, \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cba9ce2d7c30472ecce8db1fb991ace7a57}{OUTLET}} = 3
+, \newline
+\mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cbaaa0aaac9c35aedf76c92a1c5e0cd0887}{LAKE\+\_\+\+INLET}} = 4
+ \}
+\begin{DoxyCompactList}\small\item\em Topological role of a node within an extracted river network. \end{DoxyCompactList}\item 
+enum class \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2}{Lake\+Handling}} \+: std\+::uint8\+\_\+t \{ \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0}{STOP\+\_\+\+AT\+\_\+\+LAKE}} = 0
+, \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2}{BREACH\+\_\+\+THROUGH}} = 1
+ \}
+\begin{DoxyCompactList}\small\item\em Policy for handling closed depressions (lakes) during river extraction. \end{DoxyCompactList}\item 
 enum \mbox{\hyperlink{namespacehmap_a46291bb4766800deacc1ce9b45a9ea6b}{Interpolation\+Method1D}} \+: int \{ \newline
 \mbox{\hyperlink{namespacehmap_a46291bb4766800deacc1ce9b45a9ea6ba55d2df97f3e8f051fb84453093374c96}{AKIMA}}
 , \mbox{\hyperlink{namespacehmap_a46291bb4766800deacc1ce9b45a9ea6bac3c354b92a241b06cbe768faa834b85e}{AKIMA\+\_\+\+PERIODIC}}
@@ -1384,6 +1403,8 @@ void \mbox{\hyperlink{namespacehmap_adc2dddf3dbeb30eeed881a4e8249ef12}{rejection
 \begin{DoxyCompactList}\small\item\em Scales the point coordinates in a cloud relative to a center point. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Cloud}{Cloud}} \mbox{\hyperlink{namespacehmap_a9a638ac47c11caaa7cc00ad151cd8356}{scale}} (const \mbox{\hyperlink{classhmap_1_1Cloud}{Cloud}} \&cloud, float scale, glm\+::vec2 center=\{0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, 0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\})
 \item 
+\mbox{\hyperlink{classhmap_1_1Graph}{Graph}} \mbox{\hyperlink{namespacehmap_a65ac914e447e37b43c132cbb46dc841d}{meanderize}} (const \mbox{\hyperlink{classhmap_1_1Graph}{Graph}} \&graph, float ratio, float noise\+\_\+ratio=0.\+1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, std\+::uint32\+\_\+t seed=1, int iterations=1, int edge\+\_\+divisions=10, \mbox{\hyperlink{classhmap_1_1Path_a52c62bad1cdef88e8793d9c022357787}{Path\+::\+Edge\+Division\+Mode}} edm=\mbox{\hyperlink{classhmap_1_1Path_a52c62bad1cdef88e8793d9c022357787a5192c60669f946857f5bed6f43c212ee}{Path\+::\+Edge\+Division\+Mode\+::\+EDM\+\_\+\+PER\+\_\+\+EDGE}})
+\begin{DoxyCompactList}\small\item\em Apply meandering to every unbranched chain of a 2D \doxylink{classhmap_1_1Graph}{Graph} while keeping topological junctions and endpoints pinned. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{namespacehmap_ab085d07bc0e897729ca16c0dd2035fe1}{convert\+\_\+length\+\_\+to\+\_\+pixel}} (float x, int nx, bool lim\+\_\+inf=true, bool lim\+\_\+sup=false, float \mbox{\hyperlink{namespacehmap_a7e352e19687bc236a6360e56ec92251e}{scale}}=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})
 \begin{DoxyCompactList}\small\item\em Converts a length value to a pixel index in a discretized space. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespacehmap_a24a82a4ea6276f4de7321697b327add4}{rescale\+\_\+grid\+\_\+from\+\_\+unit\+\_\+square\+\_\+to\+\_\+bbox}} (std\+::vector$<$ float $>$ \&x, std\+::vector$<$ float $>$ \&y, const \mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \&uv\+\_\+rect)
@@ -1654,6 +1675,10 @@ void \mbox{\hyperlink{namespacehmap_a3aebd62906b90ccfde11140e13b0853f}{water\+\_
 \begin{DoxyCompactList}\small\item\em Generates a binary mask representing water presence. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classhmap_1_1Array}{Array}} \mbox{\hyperlink{namespacehmap_abc5928f49e530927c8fb61a9afea3274}{water\+\_\+mask}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&water\+\_\+depth, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, float additional\+\_\+depth)
 \begin{DoxyCompactList}\small\item\em Computes a gradient-\/based water mask using an extended water depth model. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structhmap_1_1RiverNetwork}{River\+Network}} \mbox{\hyperlink{namespacehmap_a84ee9fc651baed2ee591ecafb72a4876}{extract\+\_\+river\+\_\+network}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{River\+Network\+Config}} \&config=\{\}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+rain=nullptr, const std\+::uint8\+\_\+t \texorpdfstring{$\ast$}{*}p\+\_\+outlets=nullptr)
+\begin{DoxyCompactList}\small\item\em Extract a topologically consistent river network from a heightmap. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structhmap_1_1RiverNetwork}{River\+Network}} \mbox{\hyperlink{namespacehmap_ac5193c256d65f9493c4605fb05bc6a3e}{extract\+\_\+river\+\_\+network}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{structhmap_1_1FlowGraph}{Flow\+Graph}} \&fg, const \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{River\+Network\+Config}} \&config=\{\})
+\begin{DoxyCompactList}\small\item\em Extract a topologically consistent river network from a precomputed \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph}. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{namespacehmap_a7d7c20120bea803d47a9a8394007e383}{assert\+\_\+almost\+\_\+equal}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&a, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&b, float tolerance=1e-\/6\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, const std\+::string \&fname="{}"{}, \mbox{\hyperlink{structhmap_1_1AssertResults}{Assert\+Results}} \texorpdfstring{$\ast$}{*}p\+\_\+results=nullptr)
 \item 
 bool \mbox{\hyperlink{namespacehmap_a199fe70937b1653266fe9c9bedc4653d}{is\+\_\+subset}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&a, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&b)
@@ -3650,6 +3675,58 @@ F\+\_\+\+PIT&\\
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{F\_OUTLET@{F\_OUTLET}!hmap@{hmap}}\index{hmap@{hmap}!F\_OUTLET@{F\_OUTLET}}}\Hypertarget{namespacehmap_a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a}\label{namespacehmap_a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a} 
 F\+\_\+\+OUTLET&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{namespacehmap_a735565563f729e999a591136d36b00cb}\index{hmap@{hmap}!RiverNodeKind@{RiverNodeKind}}
+\index{RiverNodeKind@{RiverNodeKind}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{RiverNodeKind}{RiverNodeKind}}
+{\footnotesize\ttfamily \label{namespacehmap_a735565563f729e999a591136d36b00cb} 
+enum class \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cb}{hmap\+::\+River\+Node\+Kind}} \+: std\+::uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Topological role of a node within an extracted river network. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HEADWATER@{HEADWATER}!hmap@{hmap}}\index{hmap@{hmap}!HEADWATER@{HEADWATER}}}\Hypertarget{namespacehmap_a735565563f729e999a591136d36b00cba3df1248236b8f1c709cd80bd1f9ec128}\label{namespacehmap_a735565563f729e999a591136d36b00cba3df1248236b8f1c709cd80bd1f9ec128} 
+HEADWATER&Upstream river source (in-\/degree 0). \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{INTERIOR@{INTERIOR}!hmap@{hmap}}\index{hmap@{hmap}!INTERIOR@{INTERIOR}}}\Hypertarget{namespacehmap_a735565563f729e999a591136d36b00cbaff6036f8ea763cda3177ef14f633e396}\label{namespacehmap_a735565563f729e999a591136d36b00cbaff6036f8ea763cda3177ef14f633e396} 
+INTERIOR&Regular interior channel vertex. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CONFLUENCE@{CONFLUENCE}!hmap@{hmap}}\index{hmap@{hmap}!CONFLUENCE@{CONFLUENCE}}}\Hypertarget{namespacehmap_a735565563f729e999a591136d36b00cba4a4a684867ebb1a8760955f374a9fe97}\label{namespacehmap_a735565563f729e999a591136d36b00cba4a4a684867ebb1a8760955f374a9fe97} 
+CONFLUENCE&Junction where two or more streams merge (in-\/degree \texorpdfstring{$>$}{>}= 2). \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{OUTLET@{OUTLET}!hmap@{hmap}}\index{hmap@{hmap}!OUTLET@{OUTLET}}}\Hypertarget{namespacehmap_a735565563f729e999a591136d36b00cba9ce2d7c30472ecce8db1fb991ace7a57}\label{namespacehmap_a735565563f729e999a591136d36b00cba9ce2d7c30472ecce8db1fb991ace7a57} 
+OUTLET&Terminal river mouth at domain border or sea level. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LAKE\_INLET@{LAKE\_INLET}!hmap@{hmap}}\index{hmap@{hmap}!LAKE\_INLET@{LAKE\_INLET}}}\Hypertarget{namespacehmap_a735565563f729e999a591136d36b00cbaaa0aaac9c35aedf76c92a1c5e0cd0887}\label{namespacehmap_a735565563f729e999a591136d36b00cbaaa0aaac9c35aedf76c92a1c5e0cd0887} 
+LAKE\+\_\+\+INLET&Terminal point where a river enters a closed lake. \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{namespacehmap_a4b3d8dc9ef09782200d3225960556af2}\index{hmap@{hmap}!LakeHandling@{LakeHandling}}
+\index{LakeHandling@{LakeHandling}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{LakeHandling}{LakeHandling}}
+{\footnotesize\ttfamily \label{namespacehmap_a4b3d8dc9ef09782200d3225960556af2} 
+enum class \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2}{hmap\+::\+Lake\+Handling}} \+: std\+::uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Policy for handling closed depressions (lakes) during river extraction. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{STOP\_AT\_LAKE@{STOP\_AT\_LAKE}!hmap@{hmap}}\index{hmap@{hmap}!STOP\_AT\_LAKE@{STOP\_AT\_LAKE}}}\Hypertarget{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0}\label{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0} 
+STOP\+\_\+\+AT\+\_\+\+LAKE&Stop river reaches upon entering a significant lake. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BREACH\_THROUGH@{BREACH\_THROUGH}!hmap@{hmap}}\index{hmap@{hmap}!BREACH\_THROUGH@{BREACH\_THROUGH}}}\Hypertarget{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2}\label{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2} 
+BREACH\+\_\+\+THROUGH&Route continuously across depressions to their spill outlet. \\
 \hline
 
 \end{DoxyEnumFields}
@@ -18276,6 +18353,38 @@ Scales the (x, y) coordinates of all points in the cloud relative to a specified
 {\footnotesize\ttfamily \label{namespacehmap_a9a638ac47c11caaa7cc00ad151cd8356} 
 \mbox{\hyperlink{classhmap_1_1Cloud}{Cloud}} hmap\+::scale (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Cloud}{Cloud}} \&}]{cloud}{, }\item[{float}]{scale}{, }\item[{glm\+::vec2}]{center}{ = {\ttfamily \{0.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},~0.5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}\}}}\end{DoxyParamCaption})}
 
+\Hypertarget{namespacehmap_a65ac914e447e37b43c132cbb46dc841d}\index{hmap@{hmap}!meanderize@{meanderize}}
+\index{meanderize@{meanderize}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{meanderize()}{meanderize()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacehmap_a65ac914e447e37b43c132cbb46dc841d} 
+\mbox{\hyperlink{classhmap_1_1Graph}{Graph}} hmap\+::meanderize (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Graph}{Graph}} \&}]{graph}{, }\item[{float}]{ratio}{, }\item[{float}]{noise\+\_\+ratio}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{std\+::uint32\+\_\+t}]{seed}{ = {\ttfamily 1}, }\item[{int}]{iterations}{ = {\ttfamily 1}, }\item[{int}]{edge\+\_\+divisions}{ = {\ttfamily 10}, }\item[{\mbox{\hyperlink{classhmap_1_1Path_a52c62bad1cdef88e8793d9c022357787}{Path\+::\+Edge\+Division\+Mode}}}]{edm}{ = {\ttfamily \mbox{\hyperlink{classhmap_1_1Path_a52c62bad1cdef88e8793d9c022357787a5192c60669f946857f5bed6f43c212ee}{Path\+::\+Edge\+Division\+Mode\+::\+EDM\+\_\+\+PER\+\_\+\+EDGE}}}}\end{DoxyParamCaption})}
+
+
+
+Apply meandering to every unbranched chain of a 2D \doxylink{classhmap_1_1Graph}{Graph} while keeping topological junctions and endpoints pinned. 
+
+Decomposes the graph into maximal chains between nodes of degree != 2 (headwaters, outlets, confluences) as well as any isolated closed loops, applies \doxylink{namespacehmap_a65ac914e447e37b43c132cbb46dc841d}{meanderize} to each chain independently, and reassembles a connected \doxylink{classhmap_1_1Graph}{Graph} with exact shared junction nodes. Monotonic downhill elevation profiles (stored in node {\ttfamily v}) are preserved along each chain so the resulting graph can be passed directly to \doxylink{namespacehmap_ad23bf5b2e2012112265dc0dc9efd8bab}{carve\+\_\+river}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & Input 2D graph. \\
+\hline
+{\em ratio} & Amplitude ratio of the meanders. \\
+\hline
+{\em noise\+\_\+ratio} & Ratio of randomness introduced during meandering (default\+: 0.\+1). \\
+\hline
+{\em seed} & Base seed for deterministic per-\/chain meandering (default\+: 1). \\
+\hline
+{\em iterations} & Number of meandering iterations per chain (default\+: 1). \\
+\hline
+{\em edge\+\_\+divisions} & Number of B-\/spline subdivisions per edge (default\+: 10). \\
+\hline
+{\em edm} & \doxylink{structhmap_1_1Edge}{Edge} division mode (default\+: EDM\+\_\+\+PER\+\_\+\+EDGE). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Meandered \doxylink{classhmap_1_1Graph}{Graph} with preserved junctions. 
+\end{DoxyReturn}
 \Hypertarget{namespacehmap_ab085d07bc0e897729ca16c0dd2035fe1}\index{hmap@{hmap}!convert\_length\_to\_pixel@{convert\_length\_to\_pixel}}
 \index{convert\_length\_to\_pixel@{convert\_length\_to\_pixel}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{convert\_length\_to\_pixel()}{convert\_length\_to\_pixel()}}
@@ -18820,7 +18929,7 @@ Inflated path
 
 {\bfseries{Result}}  \Hypertarget{namespacehmap_a46a5e09cd5db9de358dd50a590215294}\index{hmap@{hmap}!meanderize@{meanderize}}
 \index{meanderize@{meanderize}!hmap@{hmap}}
-\doxysubsubsection{\texorpdfstring{meanderize()}{meanderize()}}
+\doxysubsubsection{\texorpdfstring{meanderize()}{meanderize()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
 {\footnotesize\ttfamily \label{namespacehmap_a46a5e09cd5db9de358dd50a590215294} 
 \mbox{\hyperlink{classhmap_1_1Path}{Path}} hmap\+::meanderize (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Path}{Path}} \&}]{path}{, }\item[{float}]{ratio}{, }\item[{float}]{noise\+\_\+ratio}{ = {\ttfamily 0.1\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{std\+::uint32\+\_\+t}]{seed}{ = {\ttfamily 1}, }\item[{int}]{iterations}{ = {\ttfamily 1}, }\item[{int}]{edge\+\_\+divisions}{ = {\ttfamily 10}, }\item[{\mbox{\hyperlink{classhmap_1_1Path_a52c62bad1cdef88e8793d9c022357787}{Path\+::\+Edge\+Division\+Mode}}}]{edm}{ = {\ttfamily \mbox{\hyperlink{classhmap_1_1Path_a52c62bad1cdef88e8793d9c022357787a5192c60669f946857f5bed6f43c212ee}{Path\+::\+Edge\+Division\+Mode\+::\+EDM\+\_\+\+PER\+\_\+\+EDGE}}}}\end{DoxyParamCaption})}
 
@@ -18871,7 +18980,7 @@ This method introduces meandering effects to the path by adding random deviation
 \DoxyCodeLine{\ \ \textcolor{comment}{//}}
 \DoxyCodeLine{\ \ \textcolor{keywordtype}{float}\ ratio\ =\ 0.2f;}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ path\_c\ =\ \mbox{\hyperlink{namespacehmap_a46a5e09cd5db9de358dd50a590215294}{hmap::meanderize}}(path,\ ratio);}
+\DoxyCodeLine{\ \ path\_c\ =\ \mbox{\hyperlink{namespacehmap_a65ac914e447e37b43c132cbb46dc841d}{hmap::meanderize}}(path,\ ratio);}
 \DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ z2\ =\ path\_c.\mbox{\hyperlink{classhmap_1_1Path_a584e8b744dcfaddc8f161bc2fbc62bd1}{to\_array}}(shape,\ bbox);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{comment}{//}}
@@ -18880,7 +18989,7 @@ This method introduces meandering effects to the path by adding random deviation
 \DoxyCodeLine{\ \ \textcolor{keywordtype}{int}\ \ \ iterations\ =\ 3;}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ path.\mbox{\hyperlink{classhmap_1_1Path_aeb2890d2ffbbf4291baf255c621095de}{set\_closed}}(\textcolor{keyword}{true});}
-\DoxyCodeLine{\ \ path\_c\ =\ \mbox{\hyperlink{namespacehmap_a46a5e09cd5db9de358dd50a590215294}{hmap::meanderize}}(path,\ ratio,\ noise\_ratio,\ seed,\ iterations);}
+\DoxyCodeLine{\ \ path\_c\ =\ \mbox{\hyperlink{namespacehmap_a65ac914e447e37b43c132cbb46dc841d}{hmap::meanderize}}(path,\ ratio,\ noise\_ratio,\ seed,\ iterations);}
 \DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ z3\ =\ path\_c.\mbox{\hyperlink{classhmap_1_1Path_a584e8b744dcfaddc8f161bc2fbc62bd1}{to\_array}}(shape,\ bbox);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_ac2452e568959bc21c9b7b09202e5977a}{hmap::export\_banner\_png}}(\textcolor{stringliteral}{"{}ex\_path\_meanderize.png"{}},}
@@ -23166,7 +23275,173 @@ An \doxylink{classhmap_1_1Array}{Array} representing the normalized water extens
 \end{DoxyCodeInclude}
 
 
-{\bfseries{Result}}  \Hypertarget{namespacehmap_a7d7c20120bea803d47a9a8394007e383}\index{hmap@{hmap}!assert\_almost\_equal@{assert\_almost\_equal}}
+{\bfseries{Result}}  \Hypertarget{namespacehmap_a84ee9fc651baed2ee591ecafb72a4876}\index{hmap@{hmap}!extract\_river\_network@{extract\_river\_network}}
+\index{extract\_river\_network@{extract\_river\_network}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{extract\_river\_network()}{extract\_river\_network()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacehmap_a84ee9fc651baed2ee591ecafb72a4876} 
+\mbox{\hyperlink{structhmap_1_1RiverNetwork}{River\+Network}} hmap\+::extract\+\_\+river\+\_\+network (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z}{, }\item[{const \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{River\+Network\+Config}} \&}]{config}{ = {\ttfamily \{\}}, }\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}}]{p\+\_\+rain}{ = {\ttfamily nullptr}, }\item[{const std\+::uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{p\+\_\+outlets}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Extract a topologically consistent river network from a heightmap. 
+
+Builds a global \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph} (Priority-\/\+Flood + single-\/receiver drainage tree + drainage area accumulation), selects active channels automatically and/or from optional user-\/supplied sources, decomposes the active forest into unbranched reaches between headwaters, confluences, outlets, and lake inlets, and refines reach geometry with pinned junctions.
+
+
+\begin{DoxyParams}{Parameters}
+{\em z} & Input elevation array. \\
+\hline
+{\em config} & River network extraction and refinement configuration. \\
+\hline
+{\em p\+\_\+rain} & Optional per-\/cell precipitation/runoff weight array. \\
+\hline
+{\em p\+\_\+outlets} & Optional binary outlet mask (row-\/major nx \texorpdfstring{$\ast$}{*} ny, x-\/fastest). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Extracted \doxylink{structhmap_1_1RiverNetwork}{River\+Network}.
+\end{DoxyReturn}
+{\bfseries{Example}} 
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{highmap_8hpp}{highmap.hpp}}"{}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ \mbox{\hyperlink{main_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}{main}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ glm::ivec2\ shape\ =\ \{256,\ 256\};}
+\DoxyCodeLine{\ \ glm::vec2\ \ kw\ =\ \{4.f,\ 4.f\};}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ seed\ =\ 1;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ base\ terrain\ with\ Perlin\ noise\ +\ circus\ basin}}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ z\ =\ \mbox{\hyperlink{namespacehmap_a041b03657bcd71d20dcf2b95cd1618dd}{hmap::noise\_fbm}}(\mbox{\hyperlink{namespacehmap_ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581}{hmap::NoiseType::PERLIN}},\ shape,\ kw,\ seed);}
+\DoxyCodeLine{\ \ z\ +=\ \mbox{\hyperlink{namespacehmap_ad2e085b23ad635104ac5689167047e97}{hmap::circus}}(shape);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_a262e6495cb2d02598f36a2b46114b2b4}{hmap::remap}}(z);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{structhmap_1_1BBox2D}{hmap::BBox2D}}\ bbox(0.f,\ 1.f,\ 0.f,\ 1.f);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ -\/-\/-\/\ 1.\ Automatic\ river\ network\ (default:\ stop\ at\ lakes)}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{hmap::RiverNetworkConfig}}\ cfg\_stop;}
+\DoxyCodeLine{\ \ cfg\_stop.\mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_af93251764ff308bd5c9e69d49e83ed34}{area\_threshold}}\ =\ 0.005f;}
+\DoxyCodeLine{\ \ cfg\_stop.\mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a4e9e2fbd7806a4dc23b8cb2f12055a08}{lake\_handling}}\ =\ \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0}{hmap::LakeHandling::STOP\_AT\_LAKE}};}
+\DoxyCodeLine{\ \ cfg\_stop.\mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a81c3b03ae77eb93808860db503b0849c}{min\_lake\_cells}}\ =\ 16;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork}{hmap::RiverNetwork}}\ net\_stop\ =\ \mbox{\hyperlink{namespacehmap_a84ee9fc651baed2ee591ecafb72a4876}{hmap::extract\_river\_network}}(z,\ cfg\_stop);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ z\_graph\_stop(shape,\ 0.f);}
+\DoxyCodeLine{\ \ net\_stop.\mbox{\hyperlink{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c}{graph}}.\mbox{\hyperlink{classhmap_1_1Graph_a20244f878e3779ea165b43ad8f0e0dfe}{to\_array}}(z\_graph\_stop,\ bbox,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ -\/-\/-\/\ 2.\ Automatic\ river\ network\ (breach\ through\ lakes)\ +\ carving}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{hmap::RiverNetworkConfig}}\ cfg\_breach\ =\ cfg\_stop;}
+\DoxyCodeLine{\ \ cfg\_breach.\mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a4e9e2fbd7806a4dc23b8cb2f12055a08}{lake\_handling}}\ =\ \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2}{hmap::LakeHandling::BREACH\_THROUGH}};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork}{hmap::RiverNetwork}}\ net\_breach\ =\ \mbox{\hyperlink{namespacehmap_a84ee9fc651baed2ee591ecafb72a4876}{hmap::extract\_river\_network}}(z,\ cfg\_breach);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ z\_graph\_breach(shape,\ 0.f);}
+\DoxyCodeLine{\ \ net\_breach.\mbox{\hyperlink{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c}{graph}}.\mbox{\hyperlink{classhmap_1_1Graph_a20244f878e3779ea165b43ad8f0e0dfe}{to\_array}}(z\_graph\_breach,\ bbox,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ -\/-\/-\/\ 3.\ Manual\ river\ network\ (3\ random\ sources)}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ std::mt19937\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rng(seed);}
+\DoxyCodeLine{\ \ std::uniform\_real\_distribution<float>\ dist(0.15f,\ 0.85f);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{hmap::RiverNetworkConfig}}\ cfg\_manual;}
+\DoxyCodeLine{\ \ cfg\_manual.\mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_af7466126dd9c92186bf4c435373c8634}{auto\_extract}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\ \ cfg\_manual.\mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a4e9e2fbd7806a4dc23b8cb2f12055a08}{lake\_handling}}\ =\ \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2}{hmap::LakeHandling::BREACH\_THROUGH}};}
+\DoxyCodeLine{\ \ cfg\_manual.\mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a4d96e3344f34c6f6fb76667c1013788a}{source\_snap\_radius}}\ =\ 0.02f;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ k\ =\ 0;\ k\ <\ 3;\ ++k)}
+\DoxyCodeLine{\ \ \ \ cfg\_manual.\mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a8ab5fbaccaae244f6d89c7eb8d2c2d23}{sources}}.emplace\_back(dist(rng),\ dist(rng));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork}{hmap::RiverNetwork}}\ net\_manual\ =\ \mbox{\hyperlink{namespacehmap_a84ee9fc651baed2ee591ecafb72a4876}{hmap::extract\_river\_network}}(z,\ cfg\_manual);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ z\_graph\_manual(shape,\ 0.f);}
+\DoxyCodeLine{\ \ net\_manual.\mbox{\hyperlink{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c}{graph}}.\mbox{\hyperlink{classhmap_1_1Graph_a20244f878e3779ea165b43ad8f0e0dfe}{to\_array}}(z\_graph\_manual,\ bbox,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ -\/-\/-\/\ Carve\ meandered\ breached\ river\ network\ into\ terrain}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Graph}{hmap::Graph}}\ graph\_meandered\ =\ \mbox{\hyperlink{namespacehmap_a65ac914e447e37b43c132cbb46dc841d}{hmap::meanderize}}(net\_breach.\mbox{\hyperlink{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c}{graph}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ ratio\ */}\ 0.3f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ noise\_ratio\ */}\ 0.1f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ seed,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ iterations\ */}\ 1,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ edge\_divisions\ */}\ 4);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ z\_carved\ =\ z;}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ river\_mask;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_ad23bf5b2e2012112265dc0dc9efd8bab}{hmap::carve\_river}}(z\_carved,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ graph\_meandered,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ talus\ */}\ 0.05f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ outlet\_width\ */}\ 0.01f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ headwater\_width\ */}\ 0.002f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ width\_exponent\ */}\ 0.5f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ depth\ */}\ 0.08f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ depth\_exponent\ */}\ 0.3f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ shoulder\_height\ */}\ 0.02f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ p\_noise\_r\ */}\ \textcolor{keyword}{nullptr},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&river\_mask);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ -\/-\/-\/\ Carve\ manual\ river\ network\ into\ terrain}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ z\_carved\_manual\ =\ z;}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{classhmap_1_1Array}{hmap::Array}}\ river\_mask\_manual;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_ad23bf5b2e2012112265dc0dc9efd8bab}{hmap::carve\_river}}(z\_carved\_manual,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ net\_manual.\mbox{\hyperlink{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c}{graph}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ talus\ */}\ 0.05f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ outlet\_width\ */}\ 0.01f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ headwater\_width\ */}\ 0.002f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ width\_exponent\ */}\ 0.5f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ depth\ */}\ 0.08f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ depth\_exponent\ */}\ 0.3f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ shoulder\_height\ */}\ 0.02f,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ p\_noise\_r\ */}\ \textcolor{keyword}{nullptr},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&river\_mask\_manual);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{namespacehmap_ac2452e568959bc21c9b7b09202e5977a}{hmap::export\_banner\_png}}(\textcolor{stringliteral}{"{}ex\_river\_network.png"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{z,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ z\_graph\_stop,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ z\_graph\_breach,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ z\_graph\_manual,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ z\_carved,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ z\_carved\_manual\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacehmap_ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced}{hmap::Cmap::JET}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{true});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+
+
+{\bfseries{Result}}  \Hypertarget{namespacehmap_ac5193c256d65f9493c4605fb05bc6a3e}\index{hmap@{hmap}!extract\_river\_network@{extract\_river\_network}}
+\index{extract\_river\_network@{extract\_river\_network}!hmap@{hmap}}
+\doxysubsubsection{\texorpdfstring{extract\_river\_network()}{extract\_river\_network()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacehmap_ac5193c256d65f9493c4605fb05bc6a3e} 
+\mbox{\hyperlink{structhmap_1_1RiverNetwork}{River\+Network}} hmap\+::extract\+\_\+river\+\_\+network (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&}]{z}{, }\item[{const \mbox{\hyperlink{structhmap_1_1FlowGraph}{Flow\+Graph}} \&}]{fg}{, }\item[{const \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{River\+Network\+Config}} \&}]{config}{ = {\ttfamily \{\}}}\end{DoxyParamCaption})}
+
+
+
+Extract a topologically consistent river network from a precomputed \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph}. 
+
+The \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph} must already have had {\ttfamily flood()}, {\ttfamily receivers()} / {\ttfamily receivers\+\_\+steepest()}, and {\ttfamily accumulate()} called on {\ttfamily z}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em z} & Input elevation array matching {\ttfamily fg} dimensions. \\
+\hline
+{\em fg} & Precomputed \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph}. \\
+\hline
+{\em config} & River network extraction and refinement configuration. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Extracted \doxylink{structhmap_1_1RiverNetwork}{River\+Network}. 
+\end{DoxyReturn}
+\Hypertarget{namespacehmap_a7d7c20120bea803d47a9a8394007e383}\index{hmap@{hmap}!assert\_almost\_equal@{assert\_almost\_equal}}
 \index{assert\_almost\_equal@{assert\_almost\_equal}!hmap@{hmap}}
 \doxysubsubsection{\texorpdfstring{assert\_almost\_equal()}{assert\_almost\_equal()}}
 {\footnotesize\ttfamily \label{namespacehmap_a7d7c20120bea803d47a9a8394007e383} 

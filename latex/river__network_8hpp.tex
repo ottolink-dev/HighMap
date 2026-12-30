@@ -1,0 +1,55 @@
+\doxysection{High\+Map/include/highmap/hydrology/river\+\_\+network.hpp File Reference}
+\hypertarget{river__network_8hpp}{}\label{river__network_8hpp}\index{HighMap/include/highmap/hydrology/river\_network.hpp@{HighMap/include/highmap/hydrology/river\_network.hpp}}
+
+
+Flow\+Graph-\/driven river network extraction and geometry refinement.  
+
+
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{hmap\+::\+River\+Network\+Config}}
+\begin{DoxyCompactList}\small\item\em Configuration parameters for Flow\+Graph-\/driven river network extraction. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1RiverReach}{hmap\+::\+River\+Reach}}
+\begin{DoxyCompactList}\small\item\em A single unbranched river reach between two topological nodes. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structhmap_1_1RiverNetwork}{hmap\+::\+River\+Network}}
+\begin{DoxyCompactList}\small\item\em Topologically consistent river network extracted from a \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacehmap}{hmap}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cb}{hmap\+::\+River\+Node\+Kind}} \+: std\+::uint8\+\_\+t \{ \newline
+\mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cba3df1248236b8f1c709cd80bd1f9ec128}{hmap\+::\+HEADWATER}} = 0
+, \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cbaff6036f8ea763cda3177ef14f633e396}{hmap\+::\+INTERIOR}} = 1
+, \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cba4a4a684867ebb1a8760955f374a9fe97}{hmap\+::\+CONFLUENCE}} = 2
+, \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cba9ce2d7c30472ecce8db1fb991ace7a57}{hmap\+::\+OUTLET}} = 3
+, \newline
+\mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cbaaa0aaac9c35aedf76c92a1c5e0cd0887}{hmap\+::\+LAKE\+\_\+\+INLET}} = 4
+ \}
+\begin{DoxyCompactList}\small\item\em Topological role of a node within an extracted river network. \end{DoxyCompactList}\item 
+enum class \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2}{hmap\+::\+Lake\+Handling}} \+: std\+::uint8\+\_\+t \{ \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0}{hmap\+::\+STOP\+\_\+\+AT\+\_\+\+LAKE}} = 0
+, \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2}{hmap\+::\+BREACH\+\_\+\+THROUGH}} = 1
+ \}
+\begin{DoxyCompactList}\small\item\em Policy for handling closed depressions (lakes) during river extraction. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structhmap_1_1RiverNetwork}{River\+Network}} \mbox{\hyperlink{namespacehmap_a84ee9fc651baed2ee591ecafb72a4876}{hmap\+::extract\+\_\+river\+\_\+network}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{River\+Network\+Config}} \&config=\{\}, const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \texorpdfstring{$\ast$}{*}p\+\_\+rain=nullptr, const std\+::uint8\+\_\+t \texorpdfstring{$\ast$}{*}p\+\_\+outlets=nullptr)
+\begin{DoxyCompactList}\small\item\em Extract a topologically consistent river network from a heightmap. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structhmap_1_1RiverNetwork}{River\+Network}} \mbox{\hyperlink{namespacehmap_ac5193c256d65f9493c4605fb05bc6a3e}{hmap\+::extract\+\_\+river\+\_\+network}} (const \mbox{\hyperlink{classhmap_1_1Array}{Array}} \&z, const \mbox{\hyperlink{structhmap_1_1FlowGraph}{Flow\+Graph}} \&fg, const \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{River\+Network\+Config}} \&config=\{\})
+\begin{DoxyCompactList}\small\item\em Extract a topologically consistent river network from a precomputed \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Flow\+Graph-\/driven river network extraction and geometry refinement. 
+
+\begin{DoxyAuthor}{Author}
+Otto Link (\href{mailto:otto.link.bv@gmail.com}{\texttt{otto.\+link.\+bv@gmail.\+com}}) 
+\end{DoxyAuthor}
+\begin{DoxyCopyright}{Copyright}
+Copyright (c) 2026 Otto Link 
+\end{DoxyCopyright}

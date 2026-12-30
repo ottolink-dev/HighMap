@@ -1,0 +1,178 @@
+\doxysection{hmap\+::River\+Network Struct Reference}
+\hypertarget{structhmap_1_1RiverNetwork}{}\label{structhmap_1_1RiverNetwork}\index{hmap::RiverNetwork@{hmap::RiverNetwork}}
+
+
+Topologically consistent river network extracted from a \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph}.  
+
+
+
+
+{\ttfamily \#include $<$river\+\_\+network.\+hpp$>$}
+
+
+
+Collaboration diagram for hmap\+::River\+Network\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structhmap_1_1RiverNetwork__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{structhmap_1_1RiverNetwork_a5b3e9bb5fca19bd04f29a8a91b8fcd67}{empty}} () const noexcept
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a5ac50e8901f94e6ca79a536ba0504927}{get\+\_\+confluences}} () const
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{structhmap_1_1RiverNetwork_aecccfa01bcae9e887070fd2461ebab91}{get\+\_\+headwaters}} () const
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a3d8dc9f9d96466d1602aeab290d982ee}{get\+\_\+lake\+\_\+inlets}} () const
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{structhmap_1_1RiverNetwork_aba764ded4ac32537753b5ff3a3c2bb04}{get\+\_\+outlets}} () const
+\item 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Path}{Path}} $>$ \mbox{\hyperlink{structhmap_1_1RiverNetwork_afd49fd4f48b622d7dfbbde19eba2dc77}{get\+\_\+paths}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classhmap_1_1Graph}{Graph}} \mbox{\hyperlink{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c}{graph}}
+\begin{DoxyCompactList}\small\item\em Connected river graph (directly usable by carve\+\_\+river). \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structhmap_1_1RiverReach}{River\+Reach}} $>$ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a34fe9bf42ae5e711a0774d19c336dbc6}{reaches}}
+\begin{DoxyCompactList}\small\item\em Unbranched reaches between topological nodes. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cb}{River\+Node\+Kind}} $>$ \mbox{\hyperlink{structhmap_1_1RiverNetwork_ae8e8db50b01d56bfa905fe284dd2c95e}{node\+\_\+kind}}
+\begin{DoxyCompactList}\small\item\em Per-\/node topological role (size == graph.\+size()). \end{DoxyCompactList}\item 
+std\+::vector$<$ float $>$ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a689618a8e88a53889c4bbff7255e019e}{drainage\+\_\+area}}
+\begin{DoxyCompactList}\small\item\em Per-\/node \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph} drainage area (size == graph.\+size()). \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a9c706f78185be6eba7a4a44d94f016ce}{strahler}}
+\begin{DoxyCompactList}\small\item\em Per-\/node Strahler order (size == graph.\+size()). \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{structhmap_1_1RiverNetwork_aa7d824b7886d06031ff886e48f9b765c}{outlet\+\_\+id}}
+\begin{DoxyCompactList}\small\item\em Per-\/node basin/outlet group id (size == graph.\+size()). \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a35d99623dad4e8e3b5a8bb0d09714980}{lake\+\_\+id}}
+\begin{DoxyCompactList}\small\item\em Per-\/node \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph} lake index, or -\/1 (size == graph.\+size()). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Topologically consistent river network extracted from a \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph}. 
+
+\label{doc-func-members}
+\Hypertarget{structhmap_1_1RiverNetwork_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structhmap_1_1RiverNetwork_a5b3e9bb5fca19bd04f29a8a91b8fcd67}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!empty@{empty}}
+\index{empty@{empty}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_a5b3e9bb5fca19bd04f29a8a91b8fcd67} 
+bool hmap\+::\+River\+Network\+::empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+\Hypertarget{structhmap_1_1RiverNetwork_a5ac50e8901f94e6ca79a536ba0504927}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!get\_confluences@{get\_confluences}}
+\index{get\_confluences@{get\_confluences}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{get\_confluences()}{get\_confluences()}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_a5ac50e8901f94e6ca79a536ba0504927} 
+std\+::vector$<$ int $>$ hmap\+::\+River\+Network\+::get\+\_\+confluences (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{structhmap_1_1RiverNetwork_aecccfa01bcae9e887070fd2461ebab91}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!get\_headwaters@{get\_headwaters}}
+\index{get\_headwaters@{get\_headwaters}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{get\_headwaters()}{get\_headwaters()}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_aecccfa01bcae9e887070fd2461ebab91} 
+std\+::vector$<$ int $>$ hmap\+::\+River\+Network\+::get\+\_\+headwaters (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{structhmap_1_1RiverNetwork_a3d8dc9f9d96466d1602aeab290d982ee}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!get\_lake\_inlets@{get\_lake\_inlets}}
+\index{get\_lake\_inlets@{get\_lake\_inlets}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{get\_lake\_inlets()}{get\_lake\_inlets()}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_a3d8dc9f9d96466d1602aeab290d982ee} 
+std\+::vector$<$ int $>$ hmap\+::\+River\+Network\+::get\+\_\+lake\+\_\+inlets (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{structhmap_1_1RiverNetwork_aba764ded4ac32537753b5ff3a3c2bb04}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!get\_outlets@{get\_outlets}}
+\index{get\_outlets@{get\_outlets}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{get\_outlets()}{get\_outlets()}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_aba764ded4ac32537753b5ff3a3c2bb04} 
+std\+::vector$<$ int $>$ hmap\+::\+River\+Network\+::get\+\_\+outlets (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{structhmap_1_1RiverNetwork_afd49fd4f48b622d7dfbbde19eba2dc77}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!get\_paths@{get\_paths}}
+\index{get\_paths@{get\_paths}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{get\_paths()}{get\_paths()}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_afd49fd4f48b622d7dfbbde19eba2dc77} 
+std\+::vector$<$ \mbox{\hyperlink{classhmap_1_1Path}{Path}} $>$ hmap\+::\+River\+Network\+::get\+\_\+paths (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{structhmap_1_1RiverNetwork_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!graph@{graph}}
+\index{graph@{graph}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{graph}{graph}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c} 
+\mbox{\hyperlink{classhmap_1_1Graph}{Graph}} hmap\+::\+River\+Network\+::graph}
+
+
+
+Connected river graph (directly usable by carve\+\_\+river). 
+
+\Hypertarget{structhmap_1_1RiverNetwork_a34fe9bf42ae5e711a0774d19c336dbc6}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!reaches@{reaches}}
+\index{reaches@{reaches}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{reaches}{reaches}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_a34fe9bf42ae5e711a0774d19c336dbc6} 
+std\+::vector$<$\mbox{\hyperlink{structhmap_1_1RiverReach}{River\+Reach}}$>$ hmap\+::\+River\+Network\+::reaches}
+
+
+
+Unbranched reaches between topological nodes. 
+
+\Hypertarget{structhmap_1_1RiverNetwork_ae8e8db50b01d56bfa905fe284dd2c95e}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!node\_kind@{node\_kind}}
+\index{node\_kind@{node\_kind}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{node\_kind}{node\_kind}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_ae8e8db50b01d56bfa905fe284dd2c95e} 
+std\+::vector$<$\mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cb}{River\+Node\+Kind}}$>$ hmap\+::\+River\+Network\+::node\+\_\+kind}
+
+
+
+Per-\/node topological role (size == graph.\+size()). 
+
+\Hypertarget{structhmap_1_1RiverNetwork_a689618a8e88a53889c4bbff7255e019e}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!drainage\_area@{drainage\_area}}
+\index{drainage\_area@{drainage\_area}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{drainage\_area}{drainage\_area}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_a689618a8e88a53889c4bbff7255e019e} 
+std\+::vector$<$float$>$ hmap\+::\+River\+Network\+::drainage\+\_\+area}
+
+
+
+Per-\/node \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph} drainage area (size == graph.\+size()). 
+
+\Hypertarget{structhmap_1_1RiverNetwork_a9c706f78185be6eba7a4a44d94f016ce}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!strahler@{strahler}}
+\index{strahler@{strahler}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{strahler}{strahler}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_a9c706f78185be6eba7a4a44d94f016ce} 
+std\+::vector$<$int$>$ hmap\+::\+River\+Network\+::strahler}
+
+
+
+Per-\/node Strahler order (size == graph.\+size()). 
+
+\Hypertarget{structhmap_1_1RiverNetwork_aa7d824b7886d06031ff886e48f9b765c}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!outlet\_id@{outlet\_id}}
+\index{outlet\_id@{outlet\_id}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{outlet\_id}{outlet\_id}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_aa7d824b7886d06031ff886e48f9b765c} 
+std\+::vector$<$int$>$ hmap\+::\+River\+Network\+::outlet\+\_\+id}
+
+
+
+Per-\/node basin/outlet group id (size == graph.\+size()). 
+
+\Hypertarget{structhmap_1_1RiverNetwork_a35d99623dad4e8e3b5a8bb0d09714980}\index{hmap::RiverNetwork@{hmap::RiverNetwork}!lake\_id@{lake\_id}}
+\index{lake\_id@{lake\_id}!hmap::RiverNetwork@{hmap::RiverNetwork}}
+\doxysubsubsection{\texorpdfstring{lake\_id}{lake\_id}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetwork_a35d99623dad4e8e3b5a8bb0d09714980} 
+std\+::vector$<$int$>$ hmap\+::\+River\+Network\+::lake\+\_\+id}
+
+
+
+Per-\/node \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph} lake index, or -\/1 (size == graph.\+size()). 
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+High\+Map/include/highmap/hydrology/\mbox{\hyperlink{river__network_8hpp}{river\+\_\+network.\+hpp}}\item 
+High\+Map/src/hydrology/\mbox{\hyperlink{river__network_8cpp}{river\+\_\+network.\+cpp}}\end{DoxyCompactItemize}

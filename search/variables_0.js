@@ -14,7 +14,9 @@ var searchData=
   ['antialias_11',['antialias',['../structhmap_1_1MiseParams.html#ad3df43a436e2f42796eb2e3012c26cc6',1,'hmap::MiseParams']]],
   ['area_12',['area',['../structhmap_1_1FlowGraph.html#a7aed44ede924a62d354b3a0f5e723e72',1,'hmap::FlowGraph']]],
   ['area_5fexp_13',['area_exp',['../structhmap_1_1MiseParams.html#a356f5adb117f44de2077df80a0b7aef7',1,'hmap::MiseParams']]],
-  ['aspect_14',['aspect',['../structhmap_1_1PointOfInterest.html#a15c6c48b35856d881f6347a8e08f6acc',1,'hmap::PointOfInterest']]],
-  ['ax_15',['ax',['../structhmap_1_1AffineTransform2D.html#af0e4c5b5bffa4f6a3f4ff8b746e9394e',1,'hmap::AffineTransform2D']]],
-  ['ay_16',['ay',['../structhmap_1_1AffineTransform2D.html#aee88f7d6309d07001cecdda29cb1e4e0',1,'hmap::AffineTransform2D']]]
+  ['area_5fthreshold_14',['area_threshold',['../structhmap_1_1RiverNetworkConfig.html#af93251764ff308bd5c9e69d49e83ed34',1,'hmap::RiverNetworkConfig']]],
+  ['aspect_15',['aspect',['../structhmap_1_1PointOfInterest.html#a15c6c48b35856d881f6347a8e08f6acc',1,'hmap::PointOfInterest']]],
+  ['auto_5fextract_16',['auto_extract',['../structhmap_1_1RiverNetworkConfig.html#af7466126dd9c92186bf4c435373c8634',1,'hmap::RiverNetworkConfig']]],
+  ['ax_17',['ax',['../structhmap_1_1AffineTransform2D.html#af0e4c5b5bffa4f6a3f4ff8b746e9394e',1,'hmap::AffineTransform2D']]],
+  ['ay_18',['ay',['../structhmap_1_1AffineTransform2D.html#aee88f7d6309d07001cecdda29cb1e4e0',1,'hmap::AffineTransform2D']]]
 ];

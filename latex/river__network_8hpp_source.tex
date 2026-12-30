@@ -1,0 +1,128 @@
+\doxysection{river\+\_\+network.\+hpp}
+\hypertarget{river__network_8hpp_source}{}\label{river__network_8hpp_source}\index{HighMap/include/highmap/hydrology/river\_network.hpp@{HighMap/include/highmap/hydrology/river\_network.hpp}}
+\mbox{\hyperlink{river__network_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ Copyright\ (c)\ 2026\ Otto\ Link.\ Distributed\ under\ the\ terms\ of\ the\ GNU\ General}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ Public\ License.\ The\ full\ license\ is\ in\ the\ file\ LICENSE,\ distributed\ with}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ this\ software.\ */}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <glm/glm.hpp>}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{array_8hpp}{highmap/array.hpp}}"{}}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{graph_8hpp}{highmap/geometry/graph.hpp}}"{}}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{path_8hpp}{highmap/geometry/path.hpp}}"{}}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{flow__graph_8hpp}{highmap/hydrology/flow\_graph.hpp}}"{}}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
+\DoxyCodeLine{00024\ \{}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cb}{RiverNodeKind}}\ :\ std::uint8\_t}
+\DoxyCodeLine{00030\ \{}
+\DoxyCodeLine{00031\ \ \ \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cba3df1248236b8f1c709cd80bd1f9ec128}{HEADWATER}}\ =\ 0,\ \ }
+\DoxyCodeLine{00032\ \ \ \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cbaff6036f8ea763cda3177ef14f633e396}{INTERIOR}}\ =\ 1,\ \ \ }
+\DoxyCodeLine{00033\ \ \ \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cba4a4a684867ebb1a8760955f374a9fe97}{CONFLUENCE}}\ =\ 2,\ }
+\DoxyCodeLine{00034\ \ \ \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cba9ce2d7c30472ecce8db1fb991ace7a57}{OUTLET}}\ =\ 3,\ \ \ \ \ }
+\DoxyCodeLine{00035\ \ \ \mbox{\hyperlink{namespacehmap_a735565563f729e999a591136d36b00cbaaa0aaac9c35aedf76c92a1c5e0cd0887}{LAKE\_INLET}}\ =\ 4\ \ }
+\DoxyCodeLine{00036\ \};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2}{LakeHandling}}\ :\ std::uint8\_t}
+\DoxyCodeLine{00042\ \{}
+\DoxyCodeLine{00043\ \ \ \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0}{STOP\_AT\_LAKE}}\ =\ 0,\ \ }
+\DoxyCodeLine{00044\ \ \ \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2}{BREACH\_THROUGH}}\ =\ 1\ }
+\DoxyCodeLine{00045\ \};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00050\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{RiverNetworkConfig}}}
+\DoxyCodeLine{00051\ \{}
+\DoxyCodeLine{00052\ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Hydrology\ \&\ outlets}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a83dd0cf9d36aaf44bae51b0e663e6ecc}{use\_sea\_level}}\ =\ \textcolor{keyword}{false};\ \ \ \ \ \ }
+\DoxyCodeLine{00055\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_af652820162deed54f91b62da2317a051}{sea\_level}}\ =\ 0.f;\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00056\ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a440c79906864ba033fdbf1c4c2373afb}{seed\_borders}}\ =\ \textcolor{keyword}{true};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00057\ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a22eca63dba4b3b9cf185ff23f948569c}{order\_depressions}}\ =\ \textcolor{keyword}{true};\ \ \ }
+\DoxyCodeLine{00058\ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_adc3affc4843d54a6de32dd154413d0d9}{fast\_flood}}\ =\ \textcolor{keyword}{false};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00059\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_acf770114053c61e60f752b8a79befbc4}{stochastic\_exponent}}\ =\ 0.f;\ \ }
+\DoxyCodeLine{00060\ \ \ std::uint32\_t\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a703906fea583236a0eb102a6d65f256e}{seed}}\ =\ 0;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Lake\ handling}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2}{LakeHandling}}\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a4e9e2fbd7806a4dc23b8cb2f12055a08}{lake\_handling}}\ =\ \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0}{LakeHandling::STOP\_AT\_LAKE}};\ }
+\DoxyCodeLine{00065\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a13ebb9ccc330b3279d24fa647478c7a1}{min\_lake\_depth}}\ =\ 1e-\/4f;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00066\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a81c3b03ae77eb93808860db503b0849c}{min\_lake\_cells}}\ =\ 16;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Automatic\ channel\ initiation\ \&\ pruning}}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \textcolor{keywordtype}{bool}\ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_af7466126dd9c92186bf4c435373c8634}{auto\_extract}}\ =\ \textcolor{keyword}{true};\ \ \ \ \ \ }
+\DoxyCodeLine{00071\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_af93251764ff308bd5c9e69d49e83ed34}{area\_threshold}}\ =\ 0.005f;\ \ }
+\DoxyCodeLine{00072\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a6fe91f39cab29eb7d05f3bde61c9ade2}{slope\_exponent}}\ =\ 0.f;\ \ \ \ \ }
+\DoxyCodeLine{00073\ \ \ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a6cf3cd2b7cab0cc515e7cc005ab4185d}{min\_strahler\_order}}\ =\ 1;\ \ \ }
+\DoxyCodeLine{00074\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_ae398ea59d2f504942d109ba86dcb2d9f}{min\_reach\_length}}\ =\ 0.01f;\ }
+\DoxyCodeLine{00075\ \ \ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a8a9b6923efe151d2fe61f9f7a030eb41}{max\_basins}}\ =\ 0;\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Optional\ user-\/provided\ sources}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ std::vector<glm::vec2>\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a8ab5fbaccaae244f6d89c7eb8d2c2d23}{sources}}\ =\ \{\};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00080\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a4d96e3344f34c6f6fb76667c1013788a}{source\_snap\_radius}}\ =\ 0.02f;\ }
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Path\ geometry\ refinement}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a502fab02c1b707960d1cd9463b249ce3}{simplify\_tolerance}}\ =\ 0.002f;\ }
+\DoxyCodeLine{00085\ \ \ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a74bba7507f2bdab662d9f6bb2d502a53}{smooth\_iterations}}\ =\ 3;\ \ \ \ \ \ \ }
+\DoxyCodeLine{00086\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a6faacc2a1833b580f3aa86189260ed53}{smooth\_strength}}\ =\ 0.5f;\ \ \ \ \ \ }
+\DoxyCodeLine{00087\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_af269b3c07879fdda8f3d47b2a13abf7e}{slope\_pin\_factor}}\ =\ 0.f;\ \ \ \ \ \ }
+\DoxyCodeLine{00088\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_af2a9dcf3b6be2a41b2cbfebb583fda87}{min\_downhill\_slope}}\ =\ 1e-\/4f;\ \ }
+\DoxyCodeLine{00089\ \ \ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_ab30f83e5e558222700fa61862734da63}{elevation\_sample\_radius}}\ =\ 1;\ }
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Coordinate\ mapping}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \mbox{\hyperlink{structhmap_1_1UvRect}{UvRect}}\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_aa99c700431e916c4b2b9e10aa159dfc9}{uv\_rect}}\ =\ \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{UvRect::unit}}();}
+\DoxyCodeLine{00094\ \};}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00099\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1RiverReach}{RiverReach}}}
+\DoxyCodeLine{00100\ \{}
+\DoxyCodeLine{00101\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverReach_a4f8a9ad351fcc2de0a9e012d3807e651}{start\_node}}\ =\ -\/1;\ }
+\DoxyCodeLine{00102\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverReach_a44d212c0c39ac190dd6f6e929f2fef98}{end\_node}}\ =\ -\/1;\ \ \ }
+\DoxyCodeLine{00103\ \ \ std::vector<int>\ \mbox{\hyperlink{structhmap_1_1RiverReach_a534881490442fa817bc8b3dae0fb84cc}{node\_indices}};\ \ \ \ }
+\DoxyCodeLine{00104\ \ \ \mbox{\hyperlink{classhmap_1_1Path}{Path}}\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverReach_a36498753f77b9531fff622d6e2e5262f}{path}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00105\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverReach_a598829f0adec95af8730a92e32c16286}{strahler\_order}}\ =\ 1;}
+\DoxyCodeLine{00106\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverReach_aeb415588e969752d2fde8b97c2a2dccf}{drainage\_area\_start}}\ =\ 0.f;}
+\DoxyCodeLine{00107\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverReach_a6b46cbca669458468f1ac80adfa19bd1}{drainage\_area\_end}}\ =\ 0.f;}
+\DoxyCodeLine{00108\ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverReach_a4901551978bbaa703cfcacadeb003400}{length}}\ =\ 0.f;}
+\DoxyCodeLine{00109\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverReach_aec3d96c6e83b031ed12237bd1023d16c}{outlet\_id}}\ =\ -\/1;\ \ }
+\DoxyCodeLine{00110\ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverReach_ab2fb0e4ccad700e05e1730bc37839b1f}{lake\_id}}\ =\ -\/1;\ \ \ \ }
+\DoxyCodeLine{00111\ \};}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00116\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1RiverNetwork}{RiverNetwork}}}
+\DoxyCodeLine{00117\ \{}
+\DoxyCodeLine{00118\ \ \ \mbox{\hyperlink{classhmap_1_1Graph}{Graph}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c}{graph}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00119\ \ \ std::vector<RiverReach>\ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a34fe9bf42ae5e711a0774d19c336dbc6}{reaches}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00120\ \ \ std::vector<RiverNodeKind>\ \mbox{\hyperlink{structhmap_1_1RiverNetwork_ae8e8db50b01d56bfa905fe284dd2c95e}{node\_kind}};\ \ \ \ \ }
+\DoxyCodeLine{00121\ \ \ std::vector<float>\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a689618a8e88a53889c4bbff7255e019e}{drainage\_area}};\ }
+\DoxyCodeLine{00122\ \ \ std::vector<int>\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a9c706f78185be6eba7a4a44d94f016ce}{strahler}};\ \ \ \ \ \ }
+\DoxyCodeLine{00123\ \ \ std::vector<int>\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork_aa7d824b7886d06031ff886e48f9b765c}{outlet\_id}};\ \ \ \ \ }
+\DoxyCodeLine{00124\ \ \ std::vector<int>\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a35d99623dad4e8e3b5a8bb0d09714980}{lake\_id}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a5b3e9bb5fca19bd04f29a8a91b8fcd67}{empty}}()\ const\ noexcept;}
+\DoxyCodeLine{00127\ \ \ std::vector<\textcolor{keywordtype}{int}>\ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a5ac50e8901f94e6ca79a536ba0504927}{get\_confluences}}()\ const;}
+\DoxyCodeLine{00128\ \ \ std::vector<\textcolor{keywordtype}{int}>\ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork_aecccfa01bcae9e887070fd2461ebab91}{get\_headwaters}}()\ const;}
+\DoxyCodeLine{00129\ \ \ std::vector<\textcolor{keywordtype}{int}>\ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork_a3d8dc9f9d96466d1602aeab290d982ee}{get\_lake\_inlets}}()\ const;}
+\DoxyCodeLine{00130\ \ \ std::vector<\textcolor{keywordtype}{int}>\ \ \mbox{\hyperlink{structhmap_1_1RiverNetwork_aba764ded4ac32537753b5ff3a3c2bb04}{get\_outlets}}()\ const;}
+\DoxyCodeLine{00131\ \ \ std::vector<\mbox{\hyperlink{classhmap_1_1Path}{Path}}>\ \mbox{\hyperlink{structhmap_1_1RiverNetwork_afd49fd4f48b622d7dfbbde19eba2dc77}{get\_paths}}()\ const;}
+\DoxyCodeLine{00132\ \};}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00155\ \mbox{\hyperlink{structhmap_1_1RiverNetwork}{RiverNetwork}}\ \mbox{\hyperlink{namespacehmap_a84ee9fc651baed2ee591ecafb72a4876}{extract\_river\_network}}(const\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \&z,}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ const\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{RiverNetworkConfig}}\ \&config\ =\ \{\},}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ *p\_rain\ =\ \textcolor{keyword}{nullptr},}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::uint8\_t\ \ \ \ \ \ \ *p\_outlets\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00172\ \mbox{\hyperlink{structhmap_1_1RiverNetwork}{RiverNetwork}}\ \mbox{\hyperlink{namespacehmap_a84ee9fc651baed2ee591ecafb72a4876}{extract\_river\_network}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \&z,}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1FlowGraph}{FlowGraph}}\ \ \ \ \ \ \ \ \ \ \&fg,}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig}{RiverNetworkConfig}}\ \&config\ =\ \{\});}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
+
+\end{DoxyCode}

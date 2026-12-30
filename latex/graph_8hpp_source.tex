@@ -11,125 +11,135 @@
 \DoxyCodeLine{00024\ }
 \DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{array_8hpp}{highmap/array.hpp}}"{}}}
 \DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{cloud_8hpp}{highmap/geometry/cloud.hpp}}"{}}}
-\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{point_8hpp}{highmap/geometry/point.hpp}}"{}}}
-\DoxyCodeLine{00028\ }
-\DoxyCodeLine{00029\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
-\DoxyCodeLine{00030\ \{}
-\DoxyCodeLine{00031\ }
-\DoxyCodeLine{00032\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1Cloud}{Cloud}};}
-\DoxyCodeLine{00033\ }
-\DoxyCodeLine{00037\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1Edge}{Edge}}}
-\DoxyCodeLine{00038\ \{}
-\DoxyCodeLine{00039\ \ \ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{structhmap_1_1Edge_a47ef0094cf5374e9e613a9d0035e5c72}{u}}\{0\};\ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00040\ \ \ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{structhmap_1_1Edge_a98358a23447279dde010430f00e4d139}{v}}\{0\};\ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1Edge_a736107901733cccc302516a0890641f1}{weight}}\{0.f\};\ }
-\DoxyCodeLine{00042\ \};}
-\DoxyCodeLine{00043\ }
-\DoxyCodeLine{00047\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1Neighbor}{Neighbor}}}
-\DoxyCodeLine{00048\ \{}
-\DoxyCodeLine{00049\ \ \ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{structhmap_1_1Neighbor_ad43e7775a0d228ae83f32c3791910a13}{target}}\{0\};\ \ \ \ \ \ }
-\DoxyCodeLine{00050\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1Neighbor_abeac6e2a972df3974ec72ca954577941}{weight}}\{0.f\};\ \ \ \ }
-\DoxyCodeLine{00051\ \ \ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{structhmap_1_1Neighbor_af89fb109a74f9648d04cb4dc6e1d941e}{edge\_index}}\{-\/1\};\ }
-\DoxyCodeLine{00052\ \};}
-\DoxyCodeLine{00053\ }
-\DoxyCodeLine{00069\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classhmap_1_1Cloud_a710bdb9a8b189d0886682dcc785c0bc5}{Cloud}}}
-\DoxyCodeLine{00070\ \{}
-\DoxyCodeLine{00071\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00075\ \ \ \mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}()\ =\ \textcolor{keywordflow}{default};}
-\DoxyCodeLine{00076\ }
-\DoxyCodeLine{00081\ \ \ \mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}(\mbox{\hyperlink{classhmap_1_1Cloud_a710bdb9a8b189d0886682dcc785c0bc5}{Cloud}}\ cloud);}
-\DoxyCodeLine{00082\ }
-\DoxyCodeLine{00087\ \ \ \mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}(std::vector<Point>\ \mbox{\hyperlink{classhmap_1_1Cloud_aad75fb7bcfa7a2c3f139d2e3d3d6cc54}{points}});}
-\DoxyCodeLine{00088\ }
-\DoxyCodeLine{00094\ \ \ \mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}(std::vector<float>\ x,\ std::vector<float>\ y);}
-\DoxyCodeLine{00095\ }
-\DoxyCodeLine{00102\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a85e17398e3cd9215ef189f8bbc03f73f}{add\_edge}}(\textcolor{keywordtype}{int}\ u,\ \textcolor{keywordtype}{int}\ v,\ \textcolor{keywordtype}{float}\ weight);}
-\DoxyCodeLine{00103\ }
-\DoxyCodeLine{00110\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a85e17398e3cd9215ef189f8bbc03f73f}{add\_edge}}(\textcolor{keywordtype}{int}\ u,\ \textcolor{keywordtype}{int}\ v);}
-\DoxyCodeLine{00111\ }
-\DoxyCodeLine{00117\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a85e17398e3cd9215ef189f8bbc03f73f}{add\_edge}}(glm::ivec2\ edge,\ \textcolor{keywordtype}{float}\ weight);}
-\DoxyCodeLine{00118\ }
-\DoxyCodeLine{00123\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a85e17398e3cd9215ef189f8bbc03f73f}{add\_edge}}(glm::ivec2\ edge);}
-\DoxyCodeLine{00124\ }
-\DoxyCodeLine{00128\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_ad191d0d38350b42a95a9ecb58652ffd9}{clear\_edges}}()\ noexcept;}
-\DoxyCodeLine{00129\ }
-\DoxyCodeLine{00140\ \ \ std::vector<\textcolor{keywordtype}{float}>\ \mbox{\hyperlink{classhmap_1_1Graph_a54a9c0555a9d6056771ec940cbea37cd}{compute\_distance\_to\_outlet}}()\ const;}
-\DoxyCodeLine{00141\ }
-\DoxyCodeLine{00155\ \ \ std::vector<\textcolor{keywordtype}{float}>\ \mbox{\hyperlink{classhmap_1_1Graph_a11f688454a89eef4f83c01ed8a1c90fb}{compute\_flow\_accumulation}}()\ const;}
-\DoxyCodeLine{00156\ }
-\DoxyCodeLine{00169\ \ \ std::vector<\textcolor{keywordtype}{float}>\ \mbox{\hyperlink{classhmap_1_1Graph_a8bd325cd601128ea8e4008b97934f389}{compute\_relative\_widths}}(\textcolor{keywordtype}{float}\ exponent\ =\ 1.0\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})\ const;}
-\DoxyCodeLine{00170\ }
-\DoxyCodeLine{00180\ \ \ std::vector<\textcolor{keywordtype}{int}>\ \mbox{\hyperlink{classhmap_1_1Graph_acd7202cfee0df9d971c0420542a94beb}{compute\_strahler\_order}}()\ const;}
-\DoxyCodeLine{00181\ }
-\DoxyCodeLine{00187\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classhmap_1_1Graph_aa47c8285e9c489fe7794d60eb19a3c7c}{degree}}(\textcolor{keywordtype}{int}\ u)\ const;}
-\DoxyCodeLine{00188\ }
-\DoxyCodeLine{00201\ \ \ std::vector<\textcolor{keywordtype}{int}>\ \mbox{\hyperlink{classhmap_1_1Graph_aec94f282ad2c0633edaf14ee782ff3a7}{dijkstra}}(\textcolor{keywordtype}{int}\ source\_point\_index,}
-\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ target\_point\_index)\ const;}
-\DoxyCodeLine{00203\ }
-\DoxyCodeLine{00208\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classhmap_1_1Graph_a452a1e8102c63bbb4988d9d4c2690287}{empty\_edges}}()\ const\ noexcept;}
-\DoxyCodeLine{00209\ }
-\DoxyCodeLine{00220\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a231644afacc52964b79dfe909963b818}{enforce\_downhill\_elevation}}(\textcolor{keywordtype}{float}\ min\_slope\ =\ 0.001\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}});}
-\DoxyCodeLine{00221\ }
-\DoxyCodeLine{00227\ \ \ \mbox{\hyperlink{structhmap_1_1Edge}{Edge}}\ \mbox{\hyperlink{classhmap_1_1Graph_a8ce4c44596c11ae0bbd651ad78967ca5}{get\_edge}}(\textcolor{keywordtype}{size\_t}\ k)\ const;}
-\DoxyCodeLine{00228\ }
-\DoxyCodeLine{00234\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classhmap_1_1Graph_ae2948bc10a491b6b36dbe5140d1231ea}{get\_edge\_length}}(\textcolor{keywordtype}{size\_t}\ k)\ const;}
-\DoxyCodeLine{00235\ }
-\DoxyCodeLine{00240\ \ \ std::vector<\textcolor{keywordtype}{float}>\ \mbox{\hyperlink{classhmap_1_1Graph_a018064b7d9f27f1c4af7bb9bc6f56357}{get\_edge\_x\_pairs}}()\ const;}
-\DoxyCodeLine{00241\ }
-\DoxyCodeLine{00246\ \ \ std::vector<\textcolor{keywordtype}{float}>\ \mbox{\hyperlink{classhmap_1_1Graph_a62793a11ad97333cace3aa81c39d65b1}{get\_edge\_y\_pairs}}()\ const;}
-\DoxyCodeLine{00247\ }
-\DoxyCodeLine{00252\ \ \ const\ std::vector<\mbox{\hyperlink{structhmap_1_1Edge}{Edge}}>\ \&\mbox{\hyperlink{classhmap_1_1Graph_a7b1a701b472365f39736aef20e2ce1cc}{get\_edges}}()\ const\ noexcept;}
-\DoxyCodeLine{00253\ }
-\DoxyCodeLine{00258\ \ \ std::vector<\textcolor{keywordtype}{float}>\ \mbox{\hyperlink{classhmap_1_1Graph_a03ec3725fe8c6bb78149118fad041d43}{get\_lengths}}()\ const;}
-\DoxyCodeLine{00259\ }
-\DoxyCodeLine{00264\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classhmap_1_1Graph_ae9b2fd0dd4c63e88a2ecec9e4abec04c}{get\_nedges}}()\ const\ noexcept;}
-\DoxyCodeLine{00265\ }
-\DoxyCodeLine{00273\ \ \ \mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}\ \mbox{\hyperlink{classhmap_1_1Graph_a8b18f90110d46fb650b73d8410856c1c}{minimum\_spanning\_tree\_prim}}()\ const;}
-\DoxyCodeLine{00274\ }
-\DoxyCodeLine{00280\ \ \ const\ std::vector<\mbox{\hyperlink{structhmap_1_1Neighbor}{Neighbor}}>\ \&\mbox{\hyperlink{classhmap_1_1Graph_a83be20f4cc52c15ed7773d81cf304c2f}{neighbors}}(\textcolor{keywordtype}{int}\ u)\ const;}
-\DoxyCodeLine{00281\ }
-\DoxyCodeLine{00286\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classhmap_1_1Graph_a99a6f2b1940db4c49cbf51dcb592a198}{num\_edges}}()\ const\ noexcept;}
-\DoxyCodeLine{00287\ }
-\DoxyCodeLine{00291\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a3c549606a34f49273461999caf5c5ecd}{print}}()\ const;}
-\DoxyCodeLine{00292\ }
-\DoxyCodeLine{00297\ \ \ \mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}\ \mbox{\hyperlink{classhmap_1_1Graph_a9342d61be778e7fd8525334b5e3b4e00}{remove\_orphan\_points}}()\ const;}
-\DoxyCodeLine{00298\ }
-\DoxyCodeLine{00304\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_af9dd5d2b3ff699e1e064f4d189d74d55}{set\_edge\_weight}}(\textcolor{keywordtype}{size\_t}\ k,\ \textcolor{keywordtype}{float}\ weight);}
-\DoxyCodeLine{00305\ }
-\DoxyCodeLine{00312\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_af9dd5d2b3ff699e1e064f4d189d74d55}{set\_edge\_weight}}(\textcolor{keywordtype}{int}\ u,\ \textcolor{keywordtype}{int}\ v,\ \textcolor{keywordtype}{float}\ weight);}
-\DoxyCodeLine{00313\ }
-\DoxyCodeLine{00320\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a20244f878e3779ea165b43ad8f0e0dfe}{to\_array}}(\mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \&array,}
-\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ const\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\ \&bbox,}
-\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ color\_by\_edge\_weight\ =\ true)\ const;}
-\DoxyCodeLine{00323\ }
-\DoxyCodeLine{00334\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a9e4efadbbec941e251263cf749b14b34}{to\_array\_fractalize}}(\mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \&array,}
-\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ const\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\ \&bbox,}
-\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ iterations,}
-\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::uint32\_t\ seed,}
-\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ sigma\ =\ 0.3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},}
-\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ orientation\ =\ 0,}
-\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ persistence\ =\ 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})\ const;}
-\DoxyCodeLine{00341\ }
-\DoxyCodeLine{00352\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \mbox{\hyperlink{classhmap_1_1Graph_ab22496c1c4fd0f49660614ad1fe6151a}{to\_array\_sdf}}(glm::ivec2\ \ \ \ shape,}
-\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ const\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\ \&bbox,}
-\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ *p\_noise\_x\ =\ \textcolor{keywordtype}{nullptr},}
-\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ *p\_noise\_y\ =\ \textcolor{keywordtype}{nullptr},}
-\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ const\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\ \&bbox\_array\ =\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\{\})\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00357\ }
-\DoxyCodeLine{00363\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a7b092be3bef180b012ab3d68bbe793e1}{to\_csv}}(\textcolor{keyword}{const}\ std::string\ \&fname\_xy,}
-\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \&fname\_edges)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00365\ }
-\DoxyCodeLine{00371\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a10acc9e91285887d95ab12a42f2d1869}{to\_png}}(\textcolor{keyword}{const}\ std::string\ \&fname,\ glm::ivec2\ shape\ =\ \{512,\ 512\})\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00372\ }
-\DoxyCodeLine{00373\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00374\ \ \ std::vector<Edge>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ edge\_list;}
-\DoxyCodeLine{00375\ \ \ std::vector<std::vector<Neighbor>>\ adj\_list;}
-\DoxyCodeLine{00376\ }
-\DoxyCodeLine{00377\ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ std::vector<Neighbor>\ empty\_neighbors;}
-\DoxyCodeLine{00378\ }
-\DoxyCodeLine{00379\ \ \ \textcolor{keywordtype}{void}\ ensure\_adj\_capacity(\textcolor{keywordtype}{size\_t}\ node\_count);}
-\DoxyCodeLine{00380\ \};}
-\DoxyCodeLine{00381\ }
-\DoxyCodeLine{00382\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{path_8hpp}{highmap/geometry/path.hpp}}"{}}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{point_8hpp}{highmap/geometry/point.hpp}}"{}}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacehmap}{hmap}}}
+\DoxyCodeLine{00031\ \{}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1Cloud}{Cloud}};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1Edge}{Edge}}}
+\DoxyCodeLine{00039\ \{}
+\DoxyCodeLine{00040\ \ \ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{structhmap_1_1Edge_a47ef0094cf5374e9e613a9d0035e5c72}{u}}\{0\};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{structhmap_1_1Edge_a98358a23447279dde010430f00e4d139}{v}}\{0\};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00042\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1Edge_a736107901733cccc302516a0890641f1}{weight}}\{0.f\};\ }
+\DoxyCodeLine{00043\ \};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00048\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhmap_1_1Neighbor}{Neighbor}}}
+\DoxyCodeLine{00049\ \{}
+\DoxyCodeLine{00050\ \ \ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{structhmap_1_1Neighbor_ad43e7775a0d228ae83f32c3791910a13}{target}}\{0\};\ \ \ \ \ \ }
+\DoxyCodeLine{00051\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structhmap_1_1Neighbor_abeac6e2a972df3974ec72ca954577941}{weight}}\{0.f\};\ \ \ \ }
+\DoxyCodeLine{00052\ \ \ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{structhmap_1_1Neighbor_af89fb109a74f9648d04cb4dc6e1d941e}{edge\_index}}\{-\/1\};\ }
+\DoxyCodeLine{00053\ \};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00070\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classhmap_1_1Cloud_a710bdb9a8b189d0886682dcc785c0bc5}{Cloud}}}
+\DoxyCodeLine{00071\ \{}
+\DoxyCodeLine{00072\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00076\ \ \ \mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00082\ \ \ \mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}(\mbox{\hyperlink{classhmap_1_1Cloud_a710bdb9a8b189d0886682dcc785c0bc5}{Cloud}}\ cloud);}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00088\ \ \ \mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}(std::vector<Point>\ \mbox{\hyperlink{classhmap_1_1Cloud_aad75fb7bcfa7a2c3f139d2e3d3d6cc54}{points}});}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00095\ \ \ \mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}(std::vector<float>\ x,\ std::vector<float>\ y);}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00103\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a85e17398e3cd9215ef189f8bbc03f73f}{add\_edge}}(\textcolor{keywordtype}{int}\ u,\ \textcolor{keywordtype}{int}\ v,\ \textcolor{keywordtype}{float}\ weight);}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00111\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a85e17398e3cd9215ef189f8bbc03f73f}{add\_edge}}(\textcolor{keywordtype}{int}\ u,\ \textcolor{keywordtype}{int}\ v);}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00118\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a85e17398e3cd9215ef189f8bbc03f73f}{add\_edge}}(glm::ivec2\ edge,\ \textcolor{keywordtype}{float}\ weight);}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00124\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a85e17398e3cd9215ef189f8bbc03f73f}{add\_edge}}(glm::ivec2\ edge);}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00129\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_ad191d0d38350b42a95a9ecb58652ffd9}{clear\_edges}}()\ noexcept;}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00141\ \ \ std::vector<\textcolor{keywordtype}{float}>\ \mbox{\hyperlink{classhmap_1_1Graph_a54a9c0555a9d6056771ec940cbea37cd}{compute\_distance\_to\_outlet}}()\ const;}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00156\ \ \ std::vector<\textcolor{keywordtype}{float}>\ \mbox{\hyperlink{classhmap_1_1Graph_a11f688454a89eef4f83c01ed8a1c90fb}{compute\_flow\_accumulation}}()\ const;}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00170\ \ \ std::vector<\textcolor{keywordtype}{float}>\ \mbox{\hyperlink{classhmap_1_1Graph_a8bd325cd601128ea8e4008b97934f389}{compute\_relative\_widths}}(\textcolor{keywordtype}{float}\ exponent\ =\ 1.0\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})\ const;}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00181\ \ \ std::vector<\textcolor{keywordtype}{int}>\ \mbox{\hyperlink{classhmap_1_1Graph_acd7202cfee0df9d971c0420542a94beb}{compute\_strahler\_order}}()\ const;}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00188\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classhmap_1_1Graph_aa47c8285e9c489fe7794d60eb19a3c7c}{degree}}(\textcolor{keywordtype}{int}\ u)\ const;}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00202\ \ \ std::vector<\textcolor{keywordtype}{int}>\ \mbox{\hyperlink{classhmap_1_1Graph_aec94f282ad2c0633edaf14ee782ff3a7}{dijkstra}}(\textcolor{keywordtype}{int}\ source\_point\_index,}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ target\_point\_index)\ const;}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00209\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classhmap_1_1Graph_a452a1e8102c63bbb4988d9d4c2690287}{empty\_edges}}()\ const\ noexcept;}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00221\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a231644afacc52964b79dfe909963b818}{enforce\_downhill\_elevation}}(\textcolor{keywordtype}{float}\ min\_slope\ =\ 0.001\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}});}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00228\ \ \ \mbox{\hyperlink{structhmap_1_1Edge}{Edge}}\ \mbox{\hyperlink{classhmap_1_1Graph_a8ce4c44596c11ae0bbd651ad78967ca5}{get\_edge}}(\textcolor{keywordtype}{size\_t}\ k)\ const;}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00235\ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classhmap_1_1Graph_ae2948bc10a491b6b36dbe5140d1231ea}{get\_edge\_length}}(\textcolor{keywordtype}{size\_t}\ k)\ const;}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00241\ \ \ std::vector<\textcolor{keywordtype}{float}>\ \mbox{\hyperlink{classhmap_1_1Graph_a018064b7d9f27f1c4af7bb9bc6f56357}{get\_edge\_x\_pairs}}()\ const;}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00247\ \ \ std::vector<\textcolor{keywordtype}{float}>\ \mbox{\hyperlink{classhmap_1_1Graph_a62793a11ad97333cace3aa81c39d65b1}{get\_edge\_y\_pairs}}()\ const;}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00253\ \ \ const\ std::vector<\mbox{\hyperlink{structhmap_1_1Edge}{Edge}}>\ \&\mbox{\hyperlink{classhmap_1_1Graph_a7b1a701b472365f39736aef20e2ce1cc}{get\_edges}}()\ const\ noexcept;}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00259\ \ \ std::vector<\textcolor{keywordtype}{float}>\ \mbox{\hyperlink{classhmap_1_1Graph_a03ec3725fe8c6bb78149118fad041d43}{get\_lengths}}()\ const;}
+\DoxyCodeLine{00260\ }
+\DoxyCodeLine{00265\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classhmap_1_1Graph_ae9b2fd0dd4c63e88a2ecec9e4abec04c}{get\_nedges}}()\ const\ noexcept;}
+\DoxyCodeLine{00266\ }
+\DoxyCodeLine{00274\ \ \ \mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}\ \mbox{\hyperlink{classhmap_1_1Graph_a8b18f90110d46fb650b73d8410856c1c}{minimum\_spanning\_tree\_prim}}()\ const;}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00281\ \ \ const\ std::vector<\mbox{\hyperlink{structhmap_1_1Neighbor}{Neighbor}}>\ \&\mbox{\hyperlink{classhmap_1_1Graph_a83be20f4cc52c15ed7773d81cf304c2f}{neighbors}}(\textcolor{keywordtype}{int}\ u)\ const;}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00287\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classhmap_1_1Graph_a99a6f2b1940db4c49cbf51dcb592a198}{num\_edges}}()\ const\ noexcept;}
+\DoxyCodeLine{00288\ }
+\DoxyCodeLine{00292\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a3c549606a34f49273461999caf5c5ecd}{print}}()\ const;}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00298\ \ \ \mbox{\hyperlink{classhmap_1_1Graph_a797c61ded419bf16cd47dd20728bf918}{Graph}}\ \mbox{\hyperlink{classhmap_1_1Graph_a9342d61be778e7fd8525334b5e3b4e00}{remove\_orphan\_points}}()\ const;}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00305\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_af9dd5d2b3ff699e1e064f4d189d74d55}{set\_edge\_weight}}(\textcolor{keywordtype}{size\_t}\ k,\ \textcolor{keywordtype}{float}\ weight);}
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00313\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_af9dd5d2b3ff699e1e064f4d189d74d55}{set\_edge\_weight}}(\textcolor{keywordtype}{int}\ u,\ \textcolor{keywordtype}{int}\ v,\ \textcolor{keywordtype}{float}\ weight);}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00321\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a20244f878e3779ea165b43ad8f0e0dfe}{to\_array}}(\mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \&array,}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ const\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\ \&bbox,}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ color\_by\_edge\_weight\ =\ true)\ const;}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00335\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a9e4efadbbec941e251263cf749b14b34}{to\_array\_fractalize}}(\mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ \&array,}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ const\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\ \&bbox,}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ iterations,}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::uint32\_t\ seed,}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ sigma\ =\ 0.3\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}},}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ orientation\ =\ 0,}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ persistence\ =\ 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}})\ const;}
+\DoxyCodeLine{00342\ }
+\DoxyCodeLine{00353\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \mbox{\hyperlink{classhmap_1_1Graph_ab22496c1c4fd0f49660614ad1fe6151a}{to\_array\_sdf}}(glm::ivec2\ \ \ \ shape,}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ const\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\ \&bbox,}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ *p\_noise\_x\ =\ \textcolor{keywordtype}{nullptr},}
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \ \ \ \ \ \ \ *p\_noise\_y\ =\ \textcolor{keywordtype}{nullptr},}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ const\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\ \&bbox\_array\ =\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\{\})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00358\ }
+\DoxyCodeLine{00364\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a7b092be3bef180b012ab3d68bbe793e1}{to\_csv}}(\textcolor{keyword}{const}\ std::string\ \&fname\_xy,}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \&fname\_edges)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00366\ }
+\DoxyCodeLine{00372\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1Graph_a10acc9e91285887d95ab12a42f2d1869}{to\_png}}(\textcolor{keyword}{const}\ std::string\ \&fname,\ glm::ivec2\ shape\ =\ \{512,\ 512\})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00373\ }
+\DoxyCodeLine{00374\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00375\ \ \ std::vector<Edge>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ edge\_list;}
+\DoxyCodeLine{00376\ \ \ std::vector<std::vector<Neighbor>>\ adj\_list;}
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00378\ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ std::vector<Neighbor>\ empty\_neighbors;}
+\DoxyCodeLine{00379\ }
+\DoxyCodeLine{00380\ \ \ \textcolor{keywordtype}{void}\ ensure\_adj\_capacity(\textcolor{keywordtype}{size\_t}\ node\_count);}
+\DoxyCodeLine{00381\ \};}
+\DoxyCodeLine{00382\ }
+\DoxyCodeLine{00407\ \mbox{\hyperlink{classhmap_1_1Graph}{Graph}}\ \mbox{\hyperlink{namespacehmap_a65ac914e447e37b43c132cbb46dc841d}{meanderize}}(}
+\DoxyCodeLine{00408\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classhmap_1_1Graph}{Graph}}\ \ \ \ \ \ \ \ \ \ \ \&graph,}
+\DoxyCodeLine{00409\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ratio,}
+\DoxyCodeLine{00410\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ noise\_ratio\ =\ 0.1f,}
+\DoxyCodeLine{00411\ \ \ \ \ std::uint32\_t\ \ \ \ \ \ \ \ \ \ seed\ =\ 1,}
+\DoxyCodeLine{00412\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ iterations\ =\ 1,}
+\DoxyCodeLine{00413\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ edge\_divisions\ =\ 10,}
+\DoxyCodeLine{00414\ \ \ \ \ \mbox{\hyperlink{classhmap_1_1Path_a52c62bad1cdef88e8793d9c022357787}{Path::EdgeDivisionMode}}\ edm\ =\ \mbox{\hyperlink{classhmap_1_1Path_a52c62bad1cdef88e8793d9c022357787a5192c60669f946857f5bed6f43c212ee}{Path::EdgeDivisionMode::EDM\_PER\_EDGE}});}
+\DoxyCodeLine{00415\ }
+\DoxyCodeLine{00416\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
 
 \end{DoxyCode}

@@ -11,5 +11,6 @@ var searchData=
   ['boundary_5fleft_8',['BOUNDARY_LEFT',['../namespacehmap.html#a1ba9d4ce7afe3309f8ae8e617f7154eea760545322569136cd3be89e004ab10d4',1,'hmap']]],
   ['boundary_5fright_9',['BOUNDARY_RIGHT',['../namespacehmap.html#a1ba9d4ce7afe3309f8ae8e617f7154eeadb9a04ab3508704543b5dd43ae495fe7',1,'hmap']]],
   ['boundary_5ftop_10',['BOUNDARY_TOP',['../namespacehmap.html#a1ba9d4ce7afe3309f8ae8e617f7154eea1bda4002f204a3b745ea70dab2b6b6d8',1,'hmap']]],
-  ['bspline_11',['BSPLINE',['../namespacehmap.html#aa78bf111867e13c63d8bd2ec005ad6c8a60f62532461a103e7680bba841871635',1,'hmap']]]
+  ['breach_5fthrough_11',['BREACH_THROUGH',['../namespacehmap.html#a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2',1,'hmap']]],
+  ['bspline_12',['BSPLINE',['../namespacehmap.html#aa78bf111867e13c63d8bd2ec005ad6c8a60f62532461a103e7680bba841871635',1,'hmap']]]
 ];

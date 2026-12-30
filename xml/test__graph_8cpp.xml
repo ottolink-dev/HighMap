@@ -174,6 +174,44 @@
         </inbodydescription>
         <location file="tests/src/test_graph.cpp" line="254" column="1" bodyfile="tests/src/test_graph.cpp" bodystart="254" bodyend="285"/>
       </memberdef>
+      <memberdef kind="function" id="test__graph_8cpp_1ac7ae41d0b95a1a0a2f737c4f9dd807b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>TEST</definition>
+        <argsstring>(GraphTest, MeanderizePreservesJunctionsAndMonotonicity)</argsstring>
+        <name>TEST</name>
+        <param>
+          <type>GraphTest</type>
+        </param>
+        <param>
+          <type>MeanderizePreservesJunctionsAndMonotonicity</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="tests/src/test_graph.cpp" line="287" column="1" bodyfile="tests/src/test_graph.cpp" bodystart="287" bodyend="341"/>
+      </memberdef>
+      <memberdef kind="function" id="test__graph_8cpp_1a7a0ae020d119cfe37d69cb438ae7e87f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>TEST</definition>
+        <argsstring>(GraphTest, MeanderizeClosedCycle)</argsstring>
+        <name>TEST</name>
+        <param>
+          <type>GraphTest</type>
+        </param>
+        <param>
+          <type>MeanderizeClosedCycle</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="tests/src/test_graph.cpp" line="343" column="1" bodyfile="tests/src/test_graph.cpp" bodystart="343" bodyend="363"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
@@ -465,6 +503,84 @@
 <codeline lineno="283"><highlight class="normal"><sp/><sp/>EXPECT_NEAR(accum[3],<sp/>accum[2]<sp/>+<sp/>len_23,<sp/>1e-4f);</highlight></codeline>
 <codeline lineno="284"><highlight class="normal"><sp/><sp/>EXPECT_GT(accum[3],<sp/>accum[2]);</highlight></codeline>
 <codeline lineno="285"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"></highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><ref refid="test__graph_8cpp_1ac20850ac7ca37af017fd4133bb14b8d0" kindref="member">TEST</ref>(GraphTest,<sp/>MeanderizePreservesJunctionsAndMonotonicity)</highlight></codeline>
+<codeline lineno="288"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Y-shaped<sp/>river<sp/>graph<sp/>with<sp/>an<sp/>interior<sp/>degree-2<sp/>vertex<sp/>on<sp/>each<sp/>branch</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref><sp/>g;</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Cloud_1ac9ab31444357a0a0c3922b4d16ccef7f" kindref="member">push_back</ref>(<ref refid="classhmap_1_1Point" kindref="compound">Point</ref>(0.0f,<sp/>1.0f,<sp/>1.0f));<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>0:<sp/>headwater<sp/>1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Cloud_1ac9ab31444357a0a0c3922b4d16ccef7f" kindref="member">push_back</ref>(<ref refid="classhmap_1_1Point" kindref="compound">Point</ref>(0.25f,<sp/>0.75f,<sp/>0.8f));<sp/></highlight><highlight class="comment">//<sp/>1:<sp/>interior</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Cloud_1ac9ab31444357a0a0c3922b4d16ccef7f" kindref="member">push_back</ref>(<ref refid="classhmap_1_1Point" kindref="compound">Point</ref>(1.0f,<sp/>1.0f,<sp/>0.9f));<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>2:<sp/>headwater<sp/>2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="294"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Cloud_1ac9ab31444357a0a0c3922b4d16ccef7f" kindref="member">push_back</ref>(<ref refid="classhmap_1_1Point" kindref="compound">Point</ref>(0.75f,<sp/>0.75f,<sp/>0.7f));<sp/></highlight><highlight class="comment">//<sp/>3:<sp/>interior</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Cloud_1ac9ab31444357a0a0c3922b4d16ccef7f" kindref="member">push_back</ref>(<ref refid="classhmap_1_1Point" kindref="compound">Point</ref>(0.5f,<sp/>0.5f,<sp/>0.5f));<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>4:<sp/>confluence<sp/>(deg<sp/>3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Cloud_1ac9ab31444357a0a0c3922b4d16ccef7f" kindref="member">push_back</ref>(<ref refid="classhmap_1_1Point" kindref="compound">Point</ref>(0.5f,<sp/>0.25f,<sp/>0.3f));<sp/><sp/></highlight><highlight class="comment">//<sp/>5:<sp/>interior</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Cloud_1ac9ab31444357a0a0c3922b4d16ccef7f" kindref="member">push_back</ref>(<ref refid="classhmap_1_1Point" kindref="compound">Point</ref>(0.5f,<sp/>0.0f,<sp/>0.1f));<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>6:<sp/>outlet</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="298"><highlight class="normal"></highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(0,<sp/>1);</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(1,<sp/>4);</highlight></codeline>
+<codeline lineno="301"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(2,<sp/>3);</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(3,<sp/>4);</highlight></codeline>
+<codeline lineno="303"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(4,<sp/>5);</highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(5,<sp/>6);</highlight></codeline>
+<codeline lineno="305"><highlight class="normal"></highlight></codeline>
+<codeline lineno="306"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref><sp/>gm<sp/>=<sp/><ref refid="namespacehmap_1a65ac914e447e37b43c132cbb46dc841d" kindref="member">meanderize</ref>(g,<sp/>0.2f,<sp/>0.1f,<sp/>42,<sp/>1,<sp/>6);</highlight></codeline>
+<codeline lineno="307"><highlight class="normal"></highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>meandered<sp/>graph<sp/>should<sp/>have<sp/>more<sp/>nodes<sp/>and<sp/>edges<sp/>than<sp/>original</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/>EXPECT_GT(gm.<ref refid="classhmap_1_1Cloud_1adc675e8b2769a94b4c23bf7e69348f84" kindref="member">size</ref>(),<sp/>g.<ref refid="classhmap_1_1Cloud_1adc675e8b2769a94b4c23bf7e69348f84" kindref="member">size</ref>());</highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/>EXPECT_GT(gm.<ref refid="classhmap_1_1Graph_1a99a6f2b1940db4c49cbf51dcb592a198" kindref="member">num_edges</ref>(),<sp/>g.<ref refid="classhmap_1_1Graph_1a99a6f2b1940db4c49cbf51dcb592a198" kindref="member">num_edges</ref>());</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"></highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>topological<sp/>degrees:<sp/>3<sp/>degree-1<sp/>endpoints<sp/>and<sp/>1<sp/>degree-3<sp/>confluence</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>deg1_count<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>deg3_count<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>confluence_idx<sp/>=<sp/>-1;</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"></highlight></codeline>
+<codeline lineno="317"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>gm.<ref refid="classhmap_1_1Cloud_1adc675e8b2769a94b4c23bf7e69348f84" kindref="member">size</ref>();<sp/>++i)</highlight></codeline>
+<codeline lineno="318"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="319"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>d<sp/>=<sp/>gm.<ref refid="classhmap_1_1Graph_1aa47c8285e9c489fe7794d60eb19a3c7c" kindref="member">degree</ref>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(i));</highlight></codeline>
+<codeline lineno="320"><highlight class="normal"></highlight></codeline>
+<codeline lineno="321"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(d<sp/>==<sp/>1)<sp/>++deg1_count;</highlight></codeline>
+<codeline lineno="322"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(d<sp/>==<sp/>3)</highlight></codeline>
+<codeline lineno="323"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="324"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>++deg3_count;</highlight></codeline>
+<codeline lineno="325"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>confluence_idx<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(i);</highlight></codeline>
+<codeline lineno="326"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="327"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="328"><highlight class="normal"></highlight></codeline>
+<codeline lineno="329"><highlight class="normal"><sp/><sp/>EXPECT_EQ(deg1_count,<sp/>3);</highlight></codeline>
+<codeline lineno="330"><highlight class="normal"><sp/><sp/>EXPECT_EQ(deg3_count,<sp/>1);</highlight></codeline>
+<codeline lineno="331"><highlight class="normal"><sp/><sp/>ASSERT_GE(confluence_idx,<sp/>0);</highlight></codeline>
+<codeline lineno="332"><highlight class="normal"></highlight></codeline>
+<codeline lineno="333"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>confluence<sp/>position<sp/>and<sp/>elevation<sp/>must<sp/>remain<sp/>pinned</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="334"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(gm[confluence_idx].x,<sp/>0.5f);</highlight></codeline>
+<codeline lineno="335"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(gm[confluence_idx].y,<sp/>0.5f);</highlight></codeline>
+<codeline lineno="336"><highlight class="normal"><sp/><sp/>EXPECT_FLOAT_EQ(gm[confluence_idx].v,<sp/>0.5f);</highlight></codeline>
+<codeline lineno="337"><highlight class="normal"></highlight></codeline>
+<codeline lineno="338"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>every<sp/>edge<sp/>must<sp/>have<sp/>strictly<sp/>distinct<sp/>elevations<sp/>(monotonic<sp/>downhill)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="339"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>&amp;e<sp/>:<sp/>gm.<ref refid="classhmap_1_1Graph_1a7b1a701b472365f39736aef20e2ce1cc" kindref="member">get_edges</ref>())</highlight></codeline>
+<codeline lineno="340"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_NE(gm[e.u].v,<sp/>gm[e.v].v);</highlight></codeline>
+<codeline lineno="341"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="342"><highlight class="normal"></highlight></codeline>
+<codeline lineno="343"><highlight class="normal"><ref refid="test__graph_8cpp_1ac20850ac7ca37af017fd4133bb14b8d0" kindref="member">TEST</ref>(GraphTest,<sp/>MeanderizeClosedCycle)</highlight></codeline>
+<codeline lineno="344"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="345"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref><sp/>g;</highlight></codeline>
+<codeline lineno="346"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Cloud_1ac9ab31444357a0a0c3922b4d16ccef7f" kindref="member">push_back</ref>(<ref refid="classhmap_1_1Point" kindref="compound">Point</ref>(0.2f,<sp/>0.2f,<sp/>0.f));</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Cloud_1ac9ab31444357a0a0c3922b4d16ccef7f" kindref="member">push_back</ref>(<ref refid="classhmap_1_1Point" kindref="compound">Point</ref>(0.8f,<sp/>0.2f,<sp/>0.f));</highlight></codeline>
+<codeline lineno="348"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Cloud_1ac9ab31444357a0a0c3922b4d16ccef7f" kindref="member">push_back</ref>(<ref refid="classhmap_1_1Point" kindref="compound">Point</ref>(0.8f,<sp/>0.8f,<sp/>0.f));</highlight></codeline>
+<codeline lineno="349"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Cloud_1ac9ab31444357a0a0c3922b4d16ccef7f" kindref="member">push_back</ref>(<ref refid="classhmap_1_1Point" kindref="compound">Point</ref>(0.2f,<sp/>0.8f,<sp/>0.f));</highlight></codeline>
+<codeline lineno="350"><highlight class="normal"></highlight></codeline>
+<codeline lineno="351"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(0,<sp/>1);</highlight></codeline>
+<codeline lineno="352"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(1,<sp/>2);</highlight></codeline>
+<codeline lineno="353"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(2,<sp/>3);</highlight></codeline>
+<codeline lineno="354"><highlight class="normal"><sp/><sp/>g.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(3,<sp/>0);</highlight></codeline>
+<codeline lineno="355"><highlight class="normal"></highlight></codeline>
+<codeline lineno="356"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref><sp/>gm<sp/>=<sp/><ref refid="namespacehmap_1a65ac914e447e37b43c132cbb46dc841d" kindref="member">meanderize</ref>(g,<sp/>0.15f,<sp/>0.1f,<sp/>7,<sp/>1,<sp/>5);</highlight></codeline>
+<codeline lineno="357"><highlight class="normal"></highlight></codeline>
+<codeline lineno="358"><highlight class="normal"><sp/><sp/>EXPECT_GT(gm.<ref refid="classhmap_1_1Cloud_1adc675e8b2769a94b4c23bf7e69348f84" kindref="member">size</ref>(),<sp/>g.<ref refid="classhmap_1_1Cloud_1adc675e8b2769a94b4c23bf7e69348f84" kindref="member">size</ref>());</highlight></codeline>
+<codeline lineno="359"><highlight class="normal"><sp/><sp/>EXPECT_EQ(gm.<ref refid="classhmap_1_1Cloud_1adc675e8b2769a94b4c23bf7e69348f84" kindref="member">size</ref>(),<sp/>gm.<ref refid="classhmap_1_1Graph_1a99a6f2b1940db4c49cbf51dcb592a198" kindref="member">num_edges</ref>());</highlight></codeline>
+<codeline lineno="360"><highlight class="normal"></highlight></codeline>
+<codeline lineno="361"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>gm.<ref refid="classhmap_1_1Cloud_1adc675e8b2769a94b4c23bf7e69348f84" kindref="member">size</ref>();<sp/>++i)</highlight></codeline>
+<codeline lineno="362"><highlight class="normal"><sp/><sp/><sp/><sp/>EXPECT_EQ(gm.<ref refid="classhmap_1_1Graph_1aa47c8285e9c489fe7794d60eb19a3c7c" kindref="member">degree</ref>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(i)),<sp/>2u);</highlight></codeline>
+<codeline lineno="363"><highlight class="normal">}</highlight></codeline>
     </programlisting>
     <location file="tests/src/test_graph.cpp"/>
   </compounddef>

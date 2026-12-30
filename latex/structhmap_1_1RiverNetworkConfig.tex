@@ -1,0 +1,331 @@
+\doxysection{hmap\+::River\+Network\+Config Struct Reference}
+\hypertarget{structhmap_1_1RiverNetworkConfig}{}\label{structhmap_1_1RiverNetworkConfig}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+
+
+Configuration parameters for Flow\+Graph-\/driven river network extraction.  
+
+
+
+
+{\ttfamily \#include $<$river\+\_\+network.\+hpp$>$}
+
+
+
+Collaboration diagram for hmap\+::River\+Network\+Config\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=322pt]{structhmap_1_1RiverNetworkConfig__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a83dd0cf9d36aaf44bae51b0e663e6ecc}{use\+\_\+sea\+\_\+level}} = false
+\begin{DoxyCompactList}\small\item\em Treat cells with z \texorpdfstring{$<$}{<}= sea\+\_\+level as outlets. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_af652820162deed54f91b62da2317a051}{sea\+\_\+level}} = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\begin{DoxyCompactList}\small\item\em Sea-\/level elevation threshold. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a440c79906864ba033fdbf1c4c2373afb}{seed\+\_\+borders}} = true
+\begin{DoxyCompactList}\small\item\em Domain borders act as outlets. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a22eca63dba4b3b9cf185ff23f948569c}{order\+\_\+depressions}} = true
+\begin{DoxyCompactList}\small\item\em Min-\/heap inside depressions for valley-\/floor paths. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_adc3affc4843d54a6de32dd154413d0d9}{fast\+\_\+flood}} = false
+\begin{DoxyCompactList}\small\item\em Use bucket queue instead of exact \doxylink{structhmap_1_1RadixHeap}{Radix\+Heap}. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_acf770114053c61e60f752b8a79befbc4}{stochastic\+\_\+exponent}} = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\begin{DoxyCompactList}\small\item\em 0 = steepest descent; \texorpdfstring{$>$}{>} 0 = Flow\+Graph\+::receivers(p, seed). \end{DoxyCompactList}\item 
+std\+::uint32\+\_\+t \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a703906fea583236a0eb102a6d65f256e}{seed}} = 0
+\begin{DoxyCompactList}\small\item\em Random seed when stochastic\+\_\+exponent \texorpdfstring{$>$}{>} 0. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2}{Lake\+Handling}} \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a4e9e2fbd7806a4dc23b8cb2f12055a08}{lake\+\_\+handling}} = \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0}{Lake\+Handling\+::\+STOP\+\_\+\+AT\+\_\+\+LAKE}}
+\begin{DoxyCompactList}\small\item\em Stop at lakes (default) or breach through. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a13ebb9ccc330b3279d24fa647478c7a1}{min\+\_\+lake\+\_\+depth}} = 1e-\/4\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\begin{DoxyCompactList}\small\item\em Minimum depression depth (zf -\/ z) for lake cells. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a81c3b03ae77eb93808860db503b0849c}{min\+\_\+lake\+\_\+cells}} = 16
+\begin{DoxyCompactList}\small\item\em Minimum cell count to treat a depression as a lake. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_af7466126dd9c92186bf4c435373c8634}{auto\+\_\+extract}} = true
+\begin{DoxyCompactList}\small\item\em Extract channels automatically from \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph}. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_af93251764ff308bd5c9e69d49e83ed34}{area\+\_\+threshold}} = 0.\+005\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\begin{DoxyCompactList}\small\item\em Drainage area threshold (fraction of cells if \texorpdfstring{$<$}{<}= 1, else cell count). \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a6fe91f39cab29eb7d05f3bde61c9ade2}{slope\+\_\+exponent}} = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\begin{DoxyCompactList}\small\item\em Slope weighting exponent beta in A \texorpdfstring{$\ast$}{*} (S / S\+\_\+ref)\texorpdfstring{$^\wedge$}{\string^}beta. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a6cf3cd2b7cab0cc515e7cc005ab4185d}{min\+\_\+strahler\+\_\+order}} = 1
+\begin{DoxyCompactList}\small\item\em Prune automatic channels below this Strahler order. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_ae398ea59d2f504942d109ba86dcb2d9f}{min\+\_\+reach\+\_\+length}} = 0.\+01\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\begin{DoxyCompactList}\small\item\em Prune automatic headwater stubs shorter than this (UV units). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a8a9b6923efe151d2fe61f9f7a030eb41}{max\+\_\+basins}} = 0
+\begin{DoxyCompactList}\small\item\em 0 = keep all basins; \texorpdfstring{$>$}{>} 0 = keep top-\/K basins by outlet drainage area. \end{DoxyCompactList}\item 
+std\+::vector$<$ glm\+::vec2 $>$ \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a8ab5fbaccaae244f6d89c7eb8d2c2d23}{sources}} = \{\}
+\begin{DoxyCompactList}\small\item\em Optional source coordinates in uv\+\_\+rect. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a4d96e3344f34c6f6fb76667c1013788a}{source\+\_\+snap\+\_\+radius}} = 0.\+02\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\begin{DoxyCompactList}\small\item\em Snap radius to local max drainage area (UV units; 0 = off). \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a502fab02c1b707960d1cd9463b249ce3}{simplify\+\_\+tolerance}} = 0.\+002\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\begin{DoxyCompactList}\small\item\em Douglas-\/\+Peucker tolerance in UV units (0 = disabled). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a74bba7507f2bdab662d9f6bb2d502a53}{smooth\+\_\+iterations}} = 3
+\begin{DoxyCompactList}\small\item\em Junction-\/preserving smoothing passes per reach. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_a6faacc2a1833b580f3aa86189260ed53}{smooth\+\_\+strength}} = 0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\begin{DoxyCompactList}\small\item\em Blend factor in \mbox{[}0, 1\mbox{]} per smoothing pass. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_af269b3c07879fdda8f3d47b2a13abf7e}{slope\+\_\+pin\+\_\+factor}} = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\item 
+float \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_af2a9dcf3b6be2a41b2cbfebb583fda87}{min\+\_\+downhill\+\_\+slope}} = 1e-\/4\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\begin{DoxyCompactList}\small\item\em Enforced monotonic downhill slope along graph edges. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_ab30f83e5e558222700fa61862734da63}{elevation\+\_\+sample\+\_\+radius}} = 1
+\begin{DoxyCompactList}\small\item\em Local min-\/z window radius (pixels) when resampling elevations. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} \mbox{\hyperlink{structhmap_1_1RiverNetworkConfig_aa99c700431e916c4b2b9e10aa159dfc9}{uv\+\_\+rect}} = \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Configuration parameters for Flow\+Graph-\/driven river network extraction. 
+
+\label{doc-variable-members}
+\Hypertarget{structhmap_1_1RiverNetworkConfig_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a83dd0cf9d36aaf44bae51b0e663e6ecc}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!use\_sea\_level@{use\_sea\_level}}
+\index{use\_sea\_level@{use\_sea\_level}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{use\_sea\_level}{use\_sea\_level}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a83dd0cf9d36aaf44bae51b0e663e6ecc} 
+bool hmap\+::\+River\+Network\+Config\+::use\+\_\+sea\+\_\+level = false}
+
+
+
+Treat cells with z \texorpdfstring{$<$}{<}= sea\+\_\+level as outlets. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_af652820162deed54f91b62da2317a051}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!sea\_level@{sea\_level}}
+\index{sea\_level@{sea\_level}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{sea\_level}{sea\_level}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_af652820162deed54f91b62da2317a051} 
+float hmap\+::\+River\+Network\+Config\+::sea\+\_\+level = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+
+
+Sea-\/level elevation threshold. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a440c79906864ba033fdbf1c4c2373afb}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!seed\_borders@{seed\_borders}}
+\index{seed\_borders@{seed\_borders}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{seed\_borders}{seed\_borders}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a440c79906864ba033fdbf1c4c2373afb} 
+bool hmap\+::\+River\+Network\+Config\+::seed\+\_\+borders = true}
+
+
+
+Domain borders act as outlets. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a22eca63dba4b3b9cf185ff23f948569c}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!order\_depressions@{order\_depressions}}
+\index{order\_depressions@{order\_depressions}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{order\_depressions}{order\_depressions}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a22eca63dba4b3b9cf185ff23f948569c} 
+bool hmap\+::\+River\+Network\+Config\+::order\+\_\+depressions = true}
+
+
+
+Min-\/heap inside depressions for valley-\/floor paths. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_adc3affc4843d54a6de32dd154413d0d9}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!fast\_flood@{fast\_flood}}
+\index{fast\_flood@{fast\_flood}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{fast\_flood}{fast\_flood}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_adc3affc4843d54a6de32dd154413d0d9} 
+bool hmap\+::\+River\+Network\+Config\+::fast\+\_\+flood = false}
+
+
+
+Use bucket queue instead of exact \doxylink{structhmap_1_1RadixHeap}{Radix\+Heap}. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_acf770114053c61e60f752b8a79befbc4}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!stochastic\_exponent@{stochastic\_exponent}}
+\index{stochastic\_exponent@{stochastic\_exponent}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{stochastic\_exponent}{stochastic\_exponent}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_acf770114053c61e60f752b8a79befbc4} 
+float hmap\+::\+River\+Network\+Config\+::stochastic\+\_\+exponent = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+
+
+0 = steepest descent; \texorpdfstring{$>$}{>} 0 = Flow\+Graph\+::receivers(p, seed). 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a703906fea583236a0eb102a6d65f256e}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!seed@{seed}}
+\index{seed@{seed}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{seed}{seed}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a703906fea583236a0eb102a6d65f256e} 
+std\+::uint32\+\_\+t hmap\+::\+River\+Network\+Config\+::seed = 0}
+
+
+
+Random seed when stochastic\+\_\+exponent \texorpdfstring{$>$}{>} 0. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a4e9e2fbd7806a4dc23b8cb2f12055a08}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!lake\_handling@{lake\_handling}}
+\index{lake\_handling@{lake\_handling}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{lake\_handling}{lake\_handling}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a4e9e2fbd7806a4dc23b8cb2f12055a08} 
+\mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2}{Lake\+Handling}} hmap\+::\+River\+Network\+Config\+::lake\+\_\+handling = \mbox{\hyperlink{namespacehmap_a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0}{Lake\+Handling\+::\+STOP\+\_\+\+AT\+\_\+\+LAKE}}}
+
+
+
+Stop at lakes (default) or breach through. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a13ebb9ccc330b3279d24fa647478c7a1}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!min\_lake\_depth@{min\_lake\_depth}}
+\index{min\_lake\_depth@{min\_lake\_depth}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{min\_lake\_depth}{min\_lake\_depth}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a13ebb9ccc330b3279d24fa647478c7a1} 
+float hmap\+::\+River\+Network\+Config\+::min\+\_\+lake\+\_\+depth = 1e-\/4\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+
+
+Minimum depression depth (zf -\/ z) for lake cells. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a81c3b03ae77eb93808860db503b0849c}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!min\_lake\_cells@{min\_lake\_cells}}
+\index{min\_lake\_cells@{min\_lake\_cells}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{min\_lake\_cells}{min\_lake\_cells}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a81c3b03ae77eb93808860db503b0849c} 
+int hmap\+::\+River\+Network\+Config\+::min\+\_\+lake\+\_\+cells = 16}
+
+
+
+Minimum cell count to treat a depression as a lake. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_af7466126dd9c92186bf4c435373c8634}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!auto\_extract@{auto\_extract}}
+\index{auto\_extract@{auto\_extract}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{auto\_extract}{auto\_extract}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_af7466126dd9c92186bf4c435373c8634} 
+bool hmap\+::\+River\+Network\+Config\+::auto\+\_\+extract = true}
+
+
+
+Extract channels automatically from \doxylink{structhmap_1_1FlowGraph}{Flow\+Graph}. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_af93251764ff308bd5c9e69d49e83ed34}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!area\_threshold@{area\_threshold}}
+\index{area\_threshold@{area\_threshold}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{area\_threshold}{area\_threshold}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_af93251764ff308bd5c9e69d49e83ed34} 
+float hmap\+::\+River\+Network\+Config\+::area\+\_\+threshold = 0.\+005\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+
+
+Drainage area threshold (fraction of cells if \texorpdfstring{$<$}{<}= 1, else cell count). 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a6fe91f39cab29eb7d05f3bde61c9ade2}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!slope\_exponent@{slope\_exponent}}
+\index{slope\_exponent@{slope\_exponent}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{slope\_exponent}{slope\_exponent}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a6fe91f39cab29eb7d05f3bde61c9ade2} 
+float hmap\+::\+River\+Network\+Config\+::slope\+\_\+exponent = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+
+
+Slope weighting exponent beta in A \texorpdfstring{$\ast$}{*} (S / S\+\_\+ref)\texorpdfstring{$^\wedge$}{\string^}beta. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a6cf3cd2b7cab0cc515e7cc005ab4185d}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!min\_strahler\_order@{min\_strahler\_order}}
+\index{min\_strahler\_order@{min\_strahler\_order}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{min\_strahler\_order}{min\_strahler\_order}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a6cf3cd2b7cab0cc515e7cc005ab4185d} 
+int hmap\+::\+River\+Network\+Config\+::min\+\_\+strahler\+\_\+order = 1}
+
+
+
+Prune automatic channels below this Strahler order. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_ae398ea59d2f504942d109ba86dcb2d9f}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!min\_reach\_length@{min\_reach\_length}}
+\index{min\_reach\_length@{min\_reach\_length}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{min\_reach\_length}{min\_reach\_length}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_ae398ea59d2f504942d109ba86dcb2d9f} 
+float hmap\+::\+River\+Network\+Config\+::min\+\_\+reach\+\_\+length = 0.\+01\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+
+
+Prune automatic headwater stubs shorter than this (UV units). 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a8a9b6923efe151d2fe61f9f7a030eb41}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!max\_basins@{max\_basins}}
+\index{max\_basins@{max\_basins}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{max\_basins}{max\_basins}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a8a9b6923efe151d2fe61f9f7a030eb41} 
+int hmap\+::\+River\+Network\+Config\+::max\+\_\+basins = 0}
+
+
+
+0 = keep all basins; \texorpdfstring{$>$}{>} 0 = keep top-\/K basins by outlet drainage area. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a8ab5fbaccaae244f6d89c7eb8d2c2d23}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!sources@{sources}}
+\index{sources@{sources}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{sources}{sources}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a8ab5fbaccaae244f6d89c7eb8d2c2d23} 
+std\+::vector$<$glm\+::vec2$>$ hmap\+::\+River\+Network\+Config\+::sources = \{\}}
+
+
+
+Optional source coordinates in uv\+\_\+rect. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a4d96e3344f34c6f6fb76667c1013788a}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!source\_snap\_radius@{source\_snap\_radius}}
+\index{source\_snap\_radius@{source\_snap\_radius}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{source\_snap\_radius}{source\_snap\_radius}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a4d96e3344f34c6f6fb76667c1013788a} 
+float hmap\+::\+River\+Network\+Config\+::source\+\_\+snap\+\_\+radius = 0.\+02\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+
+
+Snap radius to local max drainage area (UV units; 0 = off). 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a502fab02c1b707960d1cd9463b249ce3}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!simplify\_tolerance@{simplify\_tolerance}}
+\index{simplify\_tolerance@{simplify\_tolerance}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{simplify\_tolerance}{simplify\_tolerance}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a502fab02c1b707960d1cd9463b249ce3} 
+float hmap\+::\+River\+Network\+Config\+::simplify\+\_\+tolerance = 0.\+002\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+
+
+Douglas-\/\+Peucker tolerance in UV units (0 = disabled). 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a74bba7507f2bdab662d9f6bb2d502a53}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!smooth\_iterations@{smooth\_iterations}}
+\index{smooth\_iterations@{smooth\_iterations}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{smooth\_iterations}{smooth\_iterations}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a74bba7507f2bdab662d9f6bb2d502a53} 
+int hmap\+::\+River\+Network\+Config\+::smooth\+\_\+iterations = 3}
+
+
+
+Junction-\/preserving smoothing passes per reach. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_a6faacc2a1833b580f3aa86189260ed53}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!smooth\_strength@{smooth\_strength}}
+\index{smooth\_strength@{smooth\_strength}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{smooth\_strength}{smooth\_strength}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_a6faacc2a1833b580f3aa86189260ed53} 
+float hmap\+::\+River\+Network\+Config\+::smooth\+\_\+strength = 0.\+5\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+
+
+Blend factor in \mbox{[}0, 1\mbox{]} per smoothing pass. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_af269b3c07879fdda8f3d47b2a13abf7e}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!slope\_pin\_factor@{slope\_pin\_factor}}
+\index{slope\_pin\_factor@{slope\_pin\_factor}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{slope\_pin\_factor}{slope\_pin\_factor}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_af269b3c07879fdda8f3d47b2a13abf7e} 
+float hmap\+::\+River\+Network\+Config\+::slope\+\_\+pin\+\_\+factor = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+\begin{quote}
+0 pins vertices more strongly on steep slopes. \end{quote}
+\Hypertarget{structhmap_1_1RiverNetworkConfig_af2a9dcf3b6be2a41b2cbfebb583fda87}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!min\_downhill\_slope@{min\_downhill\_slope}}
+\index{min\_downhill\_slope@{min\_downhill\_slope}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{min\_downhill\_slope}{min\_downhill\_slope}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_af2a9dcf3b6be2a41b2cbfebb583fda87} 
+float hmap\+::\+River\+Network\+Config\+::min\+\_\+downhill\+\_\+slope = 1e-\/4\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+
+
+Enforced monotonic downhill slope along graph edges. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_ab30f83e5e558222700fa61862734da63}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!elevation\_sample\_radius@{elevation\_sample\_radius}}
+\index{elevation\_sample\_radius@{elevation\_sample\_radius}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{elevation\_sample\_radius}{elevation\_sample\_radius}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_ab30f83e5e558222700fa61862734da63} 
+int hmap\+::\+River\+Network\+Config\+::elevation\+\_\+sample\+\_\+radius = 1}
+
+
+
+Local min-\/z window radius (pixels) when resampling elevations. 
+
+\Hypertarget{structhmap_1_1RiverNetworkConfig_aa99c700431e916c4b2b9e10aa159dfc9}\index{hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}!uv\_rect@{uv\_rect}}
+\index{uv\_rect@{uv\_rect}!hmap::RiverNetworkConfig@{hmap::RiverNetworkConfig}}
+\doxysubsubsection{\texorpdfstring{uv\_rect}{uv\_rect}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverNetworkConfig_aa99c700431e916c4b2b9e10aa159dfc9} 
+\mbox{\hyperlink{structhmap_1_1UvRect}{Uv\+Rect}} hmap\+::\+River\+Network\+Config\+::uv\+\_\+rect = \mbox{\hyperlink{structhmap_1_1UvRect_a031dbc2efbe88f08444b62fd0d841a28}{Uv\+Rect\+::unit}}()}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+High\+Map/include/highmap/hydrology/\mbox{\hyperlink{river__network_8hpp}{river\+\_\+network.\+hpp}}\end{DoxyCompactItemize}

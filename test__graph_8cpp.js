@@ -8,5 +8,7 @@ var test__graph_8cpp =
     [ "TEST", "test__graph_8cpp.html#ab0f9281bd865e5bc60a6115d4971a80e", null ],
     [ "TEST", "test__graph_8cpp.html#ac5ed5bb5b69420f7dad47a80903142bd", null ],
     [ "TEST", "test__graph_8cpp.html#ad253afab5caaa309f1909b17d9ecb755", null ],
-    [ "TEST", "test__graph_8cpp.html#a567d61cf008799f2cd8db270997d2217", null ]
+    [ "TEST", "test__graph_8cpp.html#a567d61cf008799f2cd8db270997d2217", null ],
+    [ "TEST", "test__graph_8cpp.html#ac7ae41d0b95a1a0a2f737c4f9dd807b9", null ],
+    [ "TEST", "test__graph_8cpp.html#a7a0ae020d119cfe37d69cb438ae7e87f", null ]
 ];

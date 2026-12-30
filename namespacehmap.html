@@ -257,6 +257,12 @@ Classes</h2></td></tr>
 <tr class="memitem:HeightmapTileMesh" id="r_HeightmapTileMesh"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1HeightmapTileMesh.html">HeightmapTileMesh</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One tile of a heightmap triangulation.  <a href="structhmap_1_1HeightmapTileMesh.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FlowGraph" id="r_FlowGraph"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1FlowGraph.html">FlowGraph</a></td></tr>
+<tr class="memitem:RiverNetworkConfig" id="r_RiverNetworkConfig"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1RiverNetworkConfig.html">RiverNetworkConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration parameters for FlowGraph-driven river network extraction.  <a href="structhmap_1_1RiverNetworkConfig.html#details">More...</a><br /></td></tr>
+<tr class="memitem:RiverReach" id="r_RiverReach"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1RiverReach.html">RiverReach</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A single unbranched river reach between two topological nodes.  <a href="structhmap_1_1RiverReach.html#details">More...</a><br /></td></tr>
+<tr class="memitem:RiverNetwork" id="r_RiverNetwork"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1RiverNetwork.html">RiverNetwork</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Topologically consistent river network extracted from a <a class="el" href="structhmap_1_1FlowGraph.html">FlowGraph</a>.  <a href="structhmap_1_1RiverNetwork.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SnowpackParams" id="r_SnowpackParams"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1SnowpackParams.html">SnowpackParams</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parameters for the multiresolution snowpack solver.  <a href="structhmap_1_1SnowpackParams.html#details">More...</a><br /></td></tr>
 <tr class="memitem:AssertResults" id="r_AssertResults"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhmap_1_1AssertResults.html">AssertResults</a></td></tr>
@@ -595,6 +601,20 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a1cae7ad40a92544fc0a6772e0a4db606ab80cec5342c6b95d390617cee004b9ce">F_PIT</a> = 2
 , <a class="el" href="#a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a">F_OUTLET</a> = 4
  }</td></tr>
+<tr class="memitem:a735565563f729e999a591136d36b00cb" id="r_a735565563f729e999a591136d36b00cb"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a735565563f729e999a591136d36b00cb">RiverNodeKind</a> : std::uint8_t { <br />
+&#160;&#160;<a class="el" href="#a735565563f729e999a591136d36b00cba3df1248236b8f1c709cd80bd1f9ec128">HEADWATER</a> = 0
+, <a class="el" href="#a735565563f729e999a591136d36b00cbaff6036f8ea763cda3177ef14f633e396">INTERIOR</a> = 1
+, <a class="el" href="#a735565563f729e999a591136d36b00cba4a4a684867ebb1a8760955f374a9fe97">CONFLUENCE</a> = 2
+, <a class="el" href="#a735565563f729e999a591136d36b00cba9ce2d7c30472ecce8db1fb991ace7a57">OUTLET</a> = 3
+, <br />
+&#160;&#160;<a class="el" href="#a735565563f729e999a591136d36b00cbaaa0aaac9c35aedf76c92a1c5e0cd0887">LAKE_INLET</a> = 4
+<br />
+ }</td></tr>
+<tr class="memdesc:a735565563f729e999a591136d36b00cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Topological role of a node within an extracted river network.  <a href="#a735565563f729e999a591136d36b00cb">More...</a><br /></td></tr>
+<tr class="memitem:a4b3d8dc9ef09782200d3225960556af2" id="r_a4b3d8dc9ef09782200d3225960556af2"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b3d8dc9ef09782200d3225960556af2">LakeHandling</a> : std::uint8_t { <a class="el" href="#a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0">STOP_AT_LAKE</a> = 0
+, <a class="el" href="#a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2">BREACH_THROUGH</a> = 1
+ }</td></tr>
+<tr class="memdesc:a4b3d8dc9ef09782200d3225960556af2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Policy for handling closed depressions (lakes) during river extraction.  <a href="#a4b3d8dc9ef09782200d3225960556af2">More...</a><br /></td></tr>
 <tr class="memitem:a46291bb4766800deacc1ce9b45a9ea6b" id="r_a46291bb4766800deacc1ce9b45a9ea6b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46291bb4766800deacc1ce9b45a9ea6b">InterpolationMethod1D</a> : int { <br />
 &#160;&#160;<a class="el" href="#a46291bb4766800deacc1ce9b45a9ea6ba55d2df97f3e8f051fb84453093374c96">AKIMA</a>
 , <a class="el" href="#a46291bb4766800deacc1ce9b45a9ea6bac3c354b92a241b06cbe768faa834b85e">AKIMA_PERIODIC</a>
@@ -1443,6 +1463,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a7e352e19687bc236a6360e56ec92251e" id="r_a7e352e19687bc236a6360e56ec92251e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Cloud.html">Cloud</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e352e19687bc236a6360e56ec92251e">scale</a> (const <a class="el" href="classhmap_1_1Cloud.html">Cloud</a> &amp;cloud, glm::vec2 scale, glm::vec2 center={0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>})</td></tr>
 <tr class="memdesc:a7e352e19687bc236a6360e56ec92251e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scales the point coordinates in a cloud relative to a center point.  <br /></td></tr>
 <tr class="memitem:a9a638ac47c11caaa7cc00ad151cd8356" id="r_a9a638ac47c11caaa7cc00ad151cd8356"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Cloud.html">Cloud</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a638ac47c11caaa7cc00ad151cd8356">scale</a> (const <a class="el" href="classhmap_1_1Cloud.html">Cloud</a> &amp;cloud, float scale, glm::vec2 center={0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, 0.5<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>})</td></tr>
+<tr class="memitem:a65ac914e447e37b43c132cbb46dc841d" id="r_a65ac914e447e37b43c132cbb46dc841d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Graph.html">Graph</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65ac914e447e37b43c132cbb46dc841d">meanderize</a> (const <a class="el" href="classhmap_1_1Graph.html">Graph</a> &amp;graph, float ratio, float noise_ratio=0.1<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, std::uint32_t seed=1, int iterations=1, int edge_divisions=10, <a class="el" href="classhmap_1_1Path.html#a52c62bad1cdef88e8793d9c022357787">Path::EdgeDivisionMode</a> edm=<a class="el" href="classhmap_1_1Path.html#a52c62bad1cdef88e8793d9c022357787a5192c60669f946857f5bed6f43c212ee">Path::EdgeDivisionMode::EDM_PER_EDGE</a>)</td></tr>
+<tr class="memdesc:a65ac914e447e37b43c132cbb46dc841d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply meandering to every unbranched chain of a 2D <a class="el" href="classhmap_1_1Graph.html" title="Graph class, to manipulate graphs in 2D.">Graph</a> while keeping topological junctions and endpoints pinned.  <br /></td></tr>
 <tr class="memitem:ab085d07bc0e897729ca16c0dd2035fe1" id="r_ab085d07bc0e897729ca16c0dd2035fe1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab085d07bc0e897729ca16c0dd2035fe1">convert_length_to_pixel</a> (float x, int nx, bool lim_inf=true, bool lim_sup=false, float <a class="el" href="#a7e352e19687bc236a6360e56ec92251e">scale</a>=1.<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>)</td></tr>
 <tr class="memdesc:ab085d07bc0e897729ca16c0dd2035fe1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a length value to a pixel index in a discretized space.  <br /></td></tr>
 <tr class="memitem:a24a82a4ea6276f4de7321697b327add4" id="r_a24a82a4ea6276f4de7321697b327add4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24a82a4ea6276f4de7321697b327add4">rescale_grid_from_unit_square_to_bbox</a> (std::vector&lt; float &gt; &amp;x, std::vector&lt; float &gt; &amp;y, const <a class="el" href="structhmap_1_1UvRect.html">UvRect</a> &amp;uv_rect)</td></tr>
@@ -1705,6 +1727,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:ad39c72e2b4c07d3013f7b0143c31137c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a binary mask representing water presence.  <br /></td></tr>
 <tr class="memitem:abc5928f49e530927c8fb61a9afea3274" id="r_abc5928f49e530927c8fb61a9afea3274"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classhmap_1_1Array.html">Array</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc5928f49e530927c8fb61a9afea3274">water_mask</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;water_depth, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, float additional_depth)</td></tr>
 <tr class="memdesc:abc5928f49e530927c8fb61a9afea3274"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes a gradient-based water mask using an extended water depth model.  <br /></td></tr>
+<tr class="memitem:a84ee9fc651baed2ee591ecafb72a4876" id="r_a84ee9fc651baed2ee591ecafb72a4876"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structhmap_1_1RiverNetwork.html">RiverNetwork</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84ee9fc651baed2ee591ecafb72a4876">extract_river_network</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, const <a class="el" href="structhmap_1_1RiverNetworkConfig.html">RiverNetworkConfig</a> &amp;config={}, const <a class="el" href="classhmap_1_1Array.html">Array</a> *p_rain=nullptr, const std::uint8_t *p_outlets=nullptr)</td></tr>
+<tr class="memdesc:a84ee9fc651baed2ee591ecafb72a4876"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extract a topologically consistent river network from a heightmap.  <br /></td></tr>
+<tr class="memitem:ac5193c256d65f9493c4605fb05bc6a3e" id="r_ac5193c256d65f9493c4605fb05bc6a3e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structhmap_1_1RiverNetwork.html">RiverNetwork</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5193c256d65f9493c4605fb05bc6a3e">extract_river_network</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;z, const <a class="el" href="structhmap_1_1FlowGraph.html">FlowGraph</a> &amp;fg, const <a class="el" href="structhmap_1_1RiverNetworkConfig.html">RiverNetworkConfig</a> &amp;config={})</td></tr>
+<tr class="memdesc:ac5193c256d65f9493c4605fb05bc6a3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extract a topologically consistent river network from a precomputed <a class="el" href="structhmap_1_1FlowGraph.html">FlowGraph</a>.  <br /></td></tr>
 <tr class="memitem:a7d7c20120bea803d47a9a8394007e383" id="r_a7d7c20120bea803d47a9a8394007e383"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d7c20120bea803d47a9a8394007e383">assert_almost_equal</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;a, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;b, float tolerance=1e-6<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a>, const std::string &amp;fname=&quot;&quot;, <a class="el" href="structhmap_1_1AssertResults.html">AssertResults</a> *p_results=nullptr)</td></tr>
 <tr class="memitem:a199fe70937b1653266fe9c9bedc4653d" id="r_a199fe70937b1653266fe9c9bedc4653d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a199fe70937b1653266fe9c9bedc4653d">is_subset</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;a, const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;b)</td></tr>
 <tr class="memitem:a8198f43613e6d5926a01fd7e44444094" id="r_a8198f43613e6d5926a01fd7e44444094"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8198f43613e6d5926a01fd7e44444094">print_array</a> (const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;arr, bool show_coords=false, int width=6, int precision=2)</td></tr>
@@ -3526,6 +3552,72 @@ Variables</h2></td></tr>
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a1cae7ad40a92544fc0a6772e0a4db606afef920d9d1e1d716998fa87a9dfab325" name="a1cae7ad40a92544fc0a6772e0a4db606afef920d9d1e1d716998fa87a9dfab325"></a>F_CLOSED&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a1cae7ad40a92544fc0a6772e0a4db606ab80cec5342c6b95d390617cee004b9ce" name="a1cae7ad40a92544fc0a6772e0a4db606ab80cec5342c6b95d390617cee004b9ce"></a>F_PIT&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a" name="a1cae7ad40a92544fc0a6772e0a4db606aa1c457a366a87f3b9338269de4d1ec6a"></a>F_OUTLET&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a735565563f729e999a591136d36b00cb" name="a735565563f729e999a591136d36b00cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a735565563f729e999a591136d36b00cb">&#9670;&#160;</a></span>RiverNodeKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a735565563f729e999a591136d36b00cb">hmap::RiverNodeKind</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Topological role of a node within an extracted river network. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a735565563f729e999a591136d36b00cba3df1248236b8f1c709cd80bd1f9ec128" name="a735565563f729e999a591136d36b00cba3df1248236b8f1c709cd80bd1f9ec128"></a>HEADWATER&#160;</td><td class="fielddoc"><p>Upstream river source (in-degree 0). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a735565563f729e999a591136d36b00cbaff6036f8ea763cda3177ef14f633e396" name="a735565563f729e999a591136d36b00cbaff6036f8ea763cda3177ef14f633e396"></a>INTERIOR&#160;</td><td class="fielddoc"><p>Regular interior channel vertex. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a735565563f729e999a591136d36b00cba4a4a684867ebb1a8760955f374a9fe97" name="a735565563f729e999a591136d36b00cba4a4a684867ebb1a8760955f374a9fe97"></a>CONFLUENCE&#160;</td><td class="fielddoc"><p>Junction where two or more streams merge (in-degree &gt;= 2). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a735565563f729e999a591136d36b00cba9ce2d7c30472ecce8db1fb991ace7a57" name="a735565563f729e999a591136d36b00cba9ce2d7c30472ecce8db1fb991ace7a57"></a>OUTLET&#160;</td><td class="fielddoc"><p>Terminal river mouth at domain border or sea level. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a735565563f729e999a591136d36b00cbaaa0aaac9c35aedf76c92a1c5e0cd0887" name="a735565563f729e999a591136d36b00cbaaa0aaac9c35aedf76c92a1c5e0cd0887"></a>LAKE_INLET&#160;</td><td class="fielddoc"><p>Terminal point where a river enters a closed lake. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="a4b3d8dc9ef09782200d3225960556af2" name="a4b3d8dc9ef09782200d3225960556af2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b3d8dc9ef09782200d3225960556af2">&#9670;&#160;</a></span>LakeHandling</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a4b3d8dc9ef09782200d3225960556af2">hmap::LakeHandling</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Policy for handling closed depressions (lakes) during river extraction. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0" name="a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0"></a>STOP_AT_LAKE&#160;</td><td class="fielddoc"><p>Stop river reaches upon entering a significant lake. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2" name="a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2"></a>BREACH_THROUGH&#160;</td><td class="fielddoc"><p>Route continuously across depressions to their spill outlet. </p>
+</td></tr>
 </table>
 
 </div>
@@ -26792,6 +26884,68 @@ template&lt;typename Fn&gt; </div>
 
 </div>
 </div>
+<a id="a65ac914e447e37b43c132cbb46dc841d" name="a65ac914e447e37b43c132cbb46dc841d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65ac914e447e37b43c132cbb46dc841d">&#9670;&#160;</a></span>meanderize() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classhmap_1_1Graph.html">Graph</a> hmap::meanderize </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Graph.html">Graph</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>graph</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>ratio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>noise_ratio</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.1<a class="el" href="distance__transform_8cpp.html#abcb9259cf91bfd25e92a72cdf18c285e">f</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t</td>          <td class="paramname"><span class="paramname"><em>seed</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iterations</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>edge_divisions</em></span><span class="paramdefsep"> = </span><span class="paramdefval">10</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classhmap_1_1Path.html#a52c62bad1cdef88e8793d9c022357787">Path::EdgeDivisionMode</a></td>          <td class="paramname"><span class="paramname"><em>edm</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="classhmap_1_1Path.html#a52c62bad1cdef88e8793d9c022357787a5192c60669f946857f5bed6f43c212ee">Path::EdgeDivisionMode::EDM_PER_EDGE</a></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply meandering to every unbranched chain of a 2D <a class="el" href="classhmap_1_1Graph.html" title="Graph class, to manipulate graphs in 2D.">Graph</a> while keeping topological junctions and endpoints pinned. </p>
+<p>Decomposes the graph into maximal chains between nodes of degree != 2 (headwaters, outlets, confluences) as well as any isolated closed loops, applies <a class="el" href="#a65ac914e447e37b43c132cbb46dc841d">meanderize</a> to each chain independently, and reassembles a connected <a class="el" href="classhmap_1_1Graph.html" title="Graph class, to manipulate graphs in 2D.">Graph</a> with exact shared junction nodes. Monotonic downhill elevation profiles (stored in node <span class="tt">v</span>) are preserved along each chain so the resulting graph can be passed directly to <a class="el" href="#ad23bf5b2e2012112265dc0dc9efd8bab">carve_river</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">graph</td><td>Input 2D graph. </td></tr>
+    <tr><td class="paramname">ratio</td><td>Amplitude ratio of the meanders. </td></tr>
+    <tr><td class="paramname">noise_ratio</td><td>Ratio of randomness introduced during meandering (default: 0.1). </td></tr>
+    <tr><td class="paramname">seed</td><td>Base seed for deterministic per-chain meandering (default: 1). </td></tr>
+    <tr><td class="paramname">iterations</td><td>Number of meandering iterations per chain (default: 1). </td></tr>
+    <tr><td class="paramname">edge_divisions</td><td>Number of B-spline subdivisions per edge (default: 10). </td></tr>
+    <tr><td class="paramname">edm</td><td><a class="el" href="structhmap_1_1Edge.html" title="Graph edge connecting two node indices with an associated weight.">Edge</a> division mode (default: EDM_PER_EDGE). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Meandered <a class="el" href="classhmap_1_1Graph.html" title="Graph class, to manipulate graphs in 2D.">Graph</a> with preserved junctions. </dd></dl>
+
+</div>
+</div>
 <a id="ab085d07bc0e897729ca16c0dd2035fe1" name="ab085d07bc0e897729ca16c0dd2035fe1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab085d07bc0e897729ca16c0dd2035fe1">&#9670;&#160;</a></span>convert_length_to_pixel()</h2>
 
@@ -27511,7 +27665,7 @@ template&lt;typename Fn&gt; </div>
 </div>
 </div>
 <a id="a46a5e09cd5db9de358dd50a590215294" name="a46a5e09cd5db9de358dd50a590215294"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a46a5e09cd5db9de358dd50a590215294">&#9670;&#160;</a></span>meanderize()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a46a5e09cd5db9de358dd50a590215294">&#9670;&#160;</a></span>meanderize() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -27590,7 +27744,7 @@ template&lt;typename Fn&gt; </div>
 <div class="line">  <span class="comment">//</span></div>
 <div class="line">  <span class="keywordtype">float</span> ratio = 0.2f;</div>
 <div class="line"> </div>
-<div class="line">  path_c = <a class="code hl_function" href="#a46a5e09cd5db9de358dd50a590215294">hmap::meanderize</a>(path, ratio);</div>
+<div class="line">  path_c = <a class="code hl_function" href="#a65ac914e447e37b43c132cbb46dc841d">hmap::meanderize</a>(path, ratio);</div>
 <div class="line">  <span class="keyword">auto</span> z2 = path_c.<a class="code hl_function" href="classhmap_1_1Path.html#a584e8b744dcfaddc8f161bc2fbc62bd1">to_array</a>(shape, bbox);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">//</span></div>
@@ -27599,14 +27753,14 @@ template&lt;typename Fn&gt; </div>
 <div class="line">  <span class="keywordtype">int</span>   iterations = 3;</div>
 <div class="line"> </div>
 <div class="line">  path.<a class="code hl_function" href="classhmap_1_1Path.html#aeb2890d2ffbbf4291baf255c621095de">set_closed</a>(<span class="keyword">true</span>);</div>
-<div class="line">  path_c = <a class="code hl_function" href="#a46a5e09cd5db9de358dd50a590215294">hmap::meanderize</a>(path, ratio, noise_ratio, seed, iterations);</div>
+<div class="line">  path_c = <a class="code hl_function" href="#a65ac914e447e37b43c132cbb46dc841d">hmap::meanderize</a>(path, ratio, noise_ratio, seed, iterations);</div>
 <div class="line">  <span class="keyword">auto</span> z3 = path_c.<a class="code hl_function" href="classhmap_1_1Path.html#a584e8b744dcfaddc8f161bc2fbc62bd1">to_array</a>(shape, bbox);</div>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_function" href="#ac2452e568959bc21c9b7b09202e5977a">hmap::export_banner_png</a>(<span class="stringliteral">&quot;ex_path_meanderize.png&quot;</span>,</div>
 <div class="line">                          {z1, z2, z3},</div>
 <div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369afd0b9cd53cbae62c25ef686ba527d143">hmap::Cmap::INFERNO</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacehmap_html_a46a5e09cd5db9de358dd50a590215294"><div class="ttname"><a href="#a46a5e09cd5db9de358dd50a590215294">hmap::meanderize</a></div><div class="ttdeci">Path meanderize(const Path &amp;path, float ratio, float noise_ratio=0.1f, std::uint32_t seed=1, int iterations=1, int edge_divisions=10, Path::EdgeDivisionMode edm=Path::EdgeDivisionMode::EDM_PER_EDGE)</div><div class="ttdoc">Add &quot;meanders&quot; to the path.</div><div class="ttdef"><b>Definition</b> path_functions.cpp:356</div></div>
+<div class="ttc" id="anamespacehmap_html_a65ac914e447e37b43c132cbb46dc841d"><div class="ttname"><a href="#a65ac914e447e37b43c132cbb46dc841d">hmap::meanderize</a></div><div class="ttdeci">Graph meanderize(const Graph &amp;graph, float ratio, float noise_ratio=0.1f, std::uint32_t seed=1, int iterations=1, int edge_divisions=10, Path::EdgeDivisionMode edm=Path::EdgeDivisionMode::EDM_PER_EDGE)</div><div class="ttdoc">Apply meandering to every unbranched chain of a 2D Graph while keeping topological junctions and endp...</div><div class="ttdef"><b>Definition</b> graph.cpp:1008</div></div>
 </div><!-- fragment --><p><b>Result</b> </p><div class="image">
 <img src="ex_path_meanderize.png" alt=""/>
 </div>
@@ -33004,7 +33158,7 @@ Transport for Terrain Erosion Simulation" (N. McDonald, G. Cordonnier), <a href=
 <div class="line">                          <span class="keyword">true</span>);</div>
 <div class="line">}</div>
 <div class="ttc" id="aclasshmap_1_1Cloud_html_a89f21637cf9c4857bf65ad6a6009eff9"><div class="ttname"><a href="classhmap_1_1Cloud.html#a89f21637cf9c4857bf65ad6a6009eff9">hmap::Cloud::empty</a></div><div class="ttdeci">bool empty() const</div><div class="ttdoc">Check whether the cloud has no points.</div><div class="ttdef"><b>Definition</b> cloud.cpp:606</div></div>
-<div class="ttc" id="aclasshmap_1_1Graph_html"><div class="ttname"><a href="classhmap_1_1Graph.html">hmap::Graph</a></div><div class="ttdoc">Graph class, to manipulate graphs in 2D.</div><div class="ttdef"><b>Definition</b> graph.hpp:70</div></div>
+<div class="ttc" id="aclasshmap_1_1Graph_html"><div class="ttname"><a href="classhmap_1_1Graph.html">hmap::Graph</a></div><div class="ttdoc">Graph class, to manipulate graphs in 2D.</div><div class="ttdef"><b>Definition</b> graph.hpp:71</div></div>
 <div class="ttc" id="aclasshmap_1_1Graph_html_a20244f878e3779ea165b43ad8f0e0dfe"><div class="ttname"><a href="classhmap_1_1Graph.html#a20244f878e3779ea165b43ad8f0e0dfe">hmap::Graph::to_array</a></div><div class="ttdeci">void to_array(Array &amp;array, const BBox2D &amp;bbox, bool color_by_edge_weight=true) const</div><div class="ttdoc">Project the graph to an array and optionally color by edge weight.</div><div class="ttdef"><b>Definition</b> graph.cpp:902</div></div>
 <div class="ttc" id="aclasshmap_1_1Graph_html_a231644afacc52964b79dfe909963b818"><div class="ttname"><a href="classhmap_1_1Graph.html#a231644afacc52964b79dfe909963b818">hmap::Graph::enforce_downhill_elevation</a></div><div class="ttdeci">void enforce_downhill_elevation(float min_slope=0.001f)</div><div class="ttdoc">Enforce monotonic downhill elevations on all graph nodes.</div><div class="ttdef"><b>Definition</b> graph.cpp:520</div></div>
 <div class="ttc" id="aclasshmap_1_1TerrainTriMesh_html"><div class="ttname"><a href="classhmap_1_1TerrainTriMesh.html">hmap::TerrainTriMesh</a></div><div class="ttdoc">Triangle mesh representation of a terrain surface.</div><div class="ttdef"><b>Definition</b> terrain_tri_mesh.hpp:32</div></div>
@@ -34225,6 +34379,213 @@ This function is more physically plausible than <a class="el" href="#a136f042ce2
 <img src="ex_water_mask.png" alt=""/>
 </div>
  
+</div>
+</div>
+<a id="a84ee9fc651baed2ee591ecafb72a4876" name="a84ee9fc651baed2ee591ecafb72a4876"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84ee9fc651baed2ee591ecafb72a4876">&#9670;&#160;</a></span>extract_river_network() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structhmap_1_1RiverNetwork.html">RiverNetwork</a> hmap::extract_river_network </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1RiverNetworkConfig.html">RiverNetworkConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> *</td>          <td class="paramname"><span class="paramname"><em>p_rain</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::uint8_t *</td>          <td class="paramname"><span class="paramname"><em>p_outlets</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Extract a topologically consistent river network from a heightmap. </p>
+<p>Builds a global <a class="el" href="structhmap_1_1FlowGraph.html">FlowGraph</a> (Priority-Flood + single-receiver drainage tree + drainage area accumulation), selects active channels automatically and/or from optional user-supplied sources, decomposes the active forest into unbranched reaches between headwaters, confluences, outlets, and lake inlets, and refines reach geometry with pinned junctions.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">z</td><td>Input elevation array. </td></tr>
+    <tr><td class="paramname">config</td><td>River network extraction and refinement configuration. </td></tr>
+    <tr><td class="paramname">p_rain</td><td>Optional per-cell precipitation/runoff weight array. </td></tr>
+    <tr><td class="paramname">p_outlets</td><td>Optional binary outlet mask (row-major nx * ny, x-fastest). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Extracted <a class="el" href="structhmap_1_1RiverNetwork.html" title="Topologically consistent river network extracted from a FlowGraph.">RiverNetwork</a>.</dd></dl>
+<p><b>Example</b> </p><div class="fragment"><div class="line"><span class="preprocessor">#include &lt;random&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="highmap_8hpp.html">highmap.hpp</a>&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">void</span>)</div>
+<div class="line">{</div>
+<div class="line">  glm::ivec2 shape = {256, 256};</div>
+<div class="line">  glm::vec2  kw = {4.f, 4.f};</div>
+<div class="line">  <span class="keywordtype">int</span>        seed = 1;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// base terrain with Perlin noise + circus basin</span></div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z = <a class="code hl_function" href="#a041b03657bcd71d20dcf2b95cd1618dd">hmap::noise_fbm</a>(<a class="code hl_enumvalue" href="#ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581">hmap::NoiseType::PERLIN</a>, shape, kw, seed);</div>
+<div class="line">  z += <a class="code hl_function" href="#ad2e085b23ad635104ac5689167047e97">hmap::circus</a>(shape);</div>
+<div class="line">  <a class="code hl_function" href="#a262e6495cb2d02598f36a2b46114b2b4">hmap::remap</a>(z);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_struct" href="structhmap_1_1BBox2D.html">hmap::BBox2D</a> bbox(0.f, 1.f, 0.f, 1.f);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// --- 1. Automatic river network (default: stop at lakes)</span></div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_struct" href="structhmap_1_1RiverNetworkConfig.html">hmap::RiverNetworkConfig</a> cfg_stop;</div>
+<div class="line">  cfg_stop.<a class="code hl_variable" href="structhmap_1_1RiverNetworkConfig.html#af93251764ff308bd5c9e69d49e83ed34">area_threshold</a> = 0.005f;</div>
+<div class="line">  cfg_stop.<a class="code hl_variable" href="structhmap_1_1RiverNetworkConfig.html#a4e9e2fbd7806a4dc23b8cb2f12055a08">lake_handling</a> = <a class="code hl_enumvalue" href="#a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0">hmap::LakeHandling::STOP_AT_LAKE</a>;</div>
+<div class="line">  cfg_stop.<a class="code hl_variable" href="structhmap_1_1RiverNetworkConfig.html#a81c3b03ae77eb93808860db503b0849c">min_lake_cells</a> = 16;</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_struct" href="structhmap_1_1RiverNetwork.html">hmap::RiverNetwork</a> net_stop = <a class="code hl_function" href="#a84ee9fc651baed2ee591ecafb72a4876">hmap::extract_river_network</a>(z, cfg_stop);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z_graph_stop(shape, 0.f);</div>
+<div class="line">  net_stop.<a class="code hl_variable" href="structhmap_1_1RiverNetwork.html#a5b892fd26adbedcb960a231b08b1983c">graph</a>.<a class="code hl_function" href="classhmap_1_1Graph.html#a20244f878e3779ea165b43ad8f0e0dfe">to_array</a>(z_graph_stop, bbox, <span class="keyword">false</span>);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// --- 2. Automatic river network (breach through lakes) + carving</span></div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_struct" href="structhmap_1_1RiverNetworkConfig.html">hmap::RiverNetworkConfig</a> cfg_breach = cfg_stop;</div>
+<div class="line">  cfg_breach.<a class="code hl_variable" href="structhmap_1_1RiverNetworkConfig.html#a4e9e2fbd7806a4dc23b8cb2f12055a08">lake_handling</a> = <a class="code hl_enumvalue" href="#a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2">hmap::LakeHandling::BREACH_THROUGH</a>;</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_struct" href="structhmap_1_1RiverNetwork.html">hmap::RiverNetwork</a> net_breach = <a class="code hl_function" href="#a84ee9fc651baed2ee591ecafb72a4876">hmap::extract_river_network</a>(z, cfg_breach);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z_graph_breach(shape, 0.f);</div>
+<div class="line">  net_breach.<a class="code hl_variable" href="structhmap_1_1RiverNetwork.html#a5b892fd26adbedcb960a231b08b1983c">graph</a>.<a class="code hl_function" href="classhmap_1_1Graph.html#a20244f878e3779ea165b43ad8f0e0dfe">to_array</a>(z_graph_breach, bbox, <span class="keyword">false</span>);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// --- 3. Manual river network (3 random sources)</span></div>
+<div class="line"> </div>
+<div class="line">  std::mt19937                          rng(seed);</div>
+<div class="line">  std::uniform_real_distribution&lt;float&gt; dist(0.15f, 0.85f);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_struct" href="structhmap_1_1RiverNetworkConfig.html">hmap::RiverNetworkConfig</a> cfg_manual;</div>
+<div class="line">  cfg_manual.<a class="code hl_variable" href="structhmap_1_1RiverNetworkConfig.html#af7466126dd9c92186bf4c435373c8634">auto_extract</a> = <span class="keyword">false</span>;</div>
+<div class="line">  cfg_manual.<a class="code hl_variable" href="structhmap_1_1RiverNetworkConfig.html#a4e9e2fbd7806a4dc23b8cb2f12055a08">lake_handling</a> = <a class="code hl_enumvalue" href="#a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2">hmap::LakeHandling::BREACH_THROUGH</a>;</div>
+<div class="line">  cfg_manual.<a class="code hl_variable" href="structhmap_1_1RiverNetworkConfig.html#a4d96e3344f34c6f6fb76667c1013788a">source_snap_radius</a> = 0.02f;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; 3; ++k)</div>
+<div class="line">    cfg_manual.<a class="code hl_variable" href="structhmap_1_1RiverNetworkConfig.html#a8ab5fbaccaae244f6d89c7eb8d2c2d23">sources</a>.emplace_back(dist(rng), dist(rng));</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_struct" href="structhmap_1_1RiverNetwork.html">hmap::RiverNetwork</a> net_manual = <a class="code hl_function" href="#a84ee9fc651baed2ee591ecafb72a4876">hmap::extract_river_network</a>(z, cfg_manual);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z_graph_manual(shape, 0.f);</div>
+<div class="line">  net_manual.<a class="code hl_variable" href="structhmap_1_1RiverNetwork.html#a5b892fd26adbedcb960a231b08b1983c">graph</a>.<a class="code hl_function" href="classhmap_1_1Graph.html#a20244f878e3779ea165b43ad8f0e0dfe">to_array</a>(z_graph_manual, bbox, <span class="keyword">false</span>);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// --- Carve meandered breached river network into terrain</span></div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Graph.html">hmap::Graph</a> graph_meandered = <a class="code hl_function" href="#a65ac914e447e37b43c132cbb46dc841d">hmap::meanderize</a>(net_breach.<a class="code hl_variable" href="structhmap_1_1RiverNetwork.html#a5b892fd26adbedcb960a231b08b1983c">graph</a>,</div>
+<div class="line">                                                 <span class="comment">/* ratio */</span> 0.3f,</div>
+<div class="line">                                                 <span class="comment">/* noise_ratio */</span> 0.1f,</div>
+<div class="line">                                                 seed,</div>
+<div class="line">                                                 <span class="comment">/* iterations */</span> 1,</div>
+<div class="line">                                                 <span class="comment">/* edge_divisions */</span> 4);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z_carved = z;</div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> river_mask;</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="#ad23bf5b2e2012112265dc0dc9efd8bab">hmap::carve_river</a>(z_carved,</div>
+<div class="line">                    graph_meandered,</div>
+<div class="line">                    <span class="comment">/* talus */</span> 0.05f,</div>
+<div class="line">                    <span class="comment">/* outlet_width */</span> 0.01f,</div>
+<div class="line">                    <span class="comment">/* headwater_width */</span> 0.002f,</div>
+<div class="line">                    <span class="comment">/* width_exponent */</span> 0.5f,</div>
+<div class="line">                    <span class="comment">/* depth */</span> 0.08f,</div>
+<div class="line">                    <span class="comment">/* depth_exponent */</span> 0.3f,</div>
+<div class="line">                    <span class="comment">/* shoulder_height */</span> 0.02f,</div>
+<div class="line">                    <span class="comment">/* p_noise_r */</span> <span class="keyword">nullptr</span>,</div>
+<div class="line">                    &amp;river_mask);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// --- Carve manual river network into terrain</span></div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> z_carved_manual = z;</div>
+<div class="line">  <a class="code hl_class" href="classhmap_1_1Array.html">hmap::Array</a> river_mask_manual;</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="#ad23bf5b2e2012112265dc0dc9efd8bab">hmap::carve_river</a>(z_carved_manual,</div>
+<div class="line">                    net_manual.<a class="code hl_variable" href="structhmap_1_1RiverNetwork.html#a5b892fd26adbedcb960a231b08b1983c">graph</a>,</div>
+<div class="line">                    <span class="comment">/* talus */</span> 0.05f,</div>
+<div class="line">                    <span class="comment">/* outlet_width */</span> 0.01f,</div>
+<div class="line">                    <span class="comment">/* headwater_width */</span> 0.002f,</div>
+<div class="line">                    <span class="comment">/* width_exponent */</span> 0.5f,</div>
+<div class="line">                    <span class="comment">/* depth */</span> 0.08f,</div>
+<div class="line">                    <span class="comment">/* depth_exponent */</span> 0.3f,</div>
+<div class="line">                    <span class="comment">/* shoulder_height */</span> 0.02f,</div>
+<div class="line">                    <span class="comment">/* p_noise_r */</span> <span class="keyword">nullptr</span>,</div>
+<div class="line">                    &amp;river_mask_manual);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="#ac2452e568959bc21c9b7b09202e5977a">hmap::export_banner_png</a>(<span class="stringliteral">&quot;ex_river_network.png&quot;</span>,</div>
+<div class="line">                          {z,</div>
+<div class="line">                           z_graph_stop,</div>
+<div class="line">                           z_graph_breach,</div>
+<div class="line">                           z_graph_manual,</div>
+<div class="line">                           z_carved,</div>
+<div class="line">                           z_carved_manual},</div>
+<div class="line">                          <a class="code hl_enumvalue" href="#ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced">hmap::Cmap::JET</a>,</div>
+<div class="line">                          <span class="keyword">true</span>);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> 0;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacehmap_html_a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0"><div class="ttname"><a href="#a4b3d8dc9ef09782200d3225960556af2a15e0d160091c64a4760ed40c98e369e0">hmap::LakeHandling::STOP_AT_LAKE</a></div><div class="ttdeci">@ STOP_AT_LAKE</div><div class="ttdoc">Stop river reaches upon entering a significant lake.</div><div class="ttdef"><b>Definition</b> river_network.hpp:43</div></div>
+<div class="ttc" id="anamespacehmap_html_a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2"><div class="ttname"><a href="#a4b3d8dc9ef09782200d3225960556af2a769a9461cd2c7dfc501b2e101bd13ed2">hmap::LakeHandling::BREACH_THROUGH</a></div><div class="ttdeci">@ BREACH_THROUGH</div><div class="ttdoc">Route continuously across depressions to their spill outlet.</div><div class="ttdef"><b>Definition</b> river_network.hpp:44</div></div>
+<div class="ttc" id="anamespacehmap_html_a84ee9fc651baed2ee591ecafb72a4876"><div class="ttname"><a href="#a84ee9fc651baed2ee591ecafb72a4876">hmap::extract_river_network</a></div><div class="ttdeci">RiverNetwork extract_river_network(const Array &amp;z, const RiverNetworkConfig &amp;config={}, const Array *p_rain=nullptr, const std::uint8_t *p_outlets=nullptr)</div><div class="ttdoc">Extract a topologically consistent river network from a heightmap.</div><div class="ttdef"><b>Definition</b> river_network.cpp:291</div></div>
+<div class="ttc" id="astructhmap_1_1RiverNetworkConfig_html"><div class="ttname"><a href="structhmap_1_1RiverNetworkConfig.html">hmap::RiverNetworkConfig</a></div><div class="ttdoc">Configuration parameters for FlowGraph-driven river network extraction.</div><div class="ttdef"><b>Definition</b> river_network.hpp:51</div></div>
+<div class="ttc" id="astructhmap_1_1RiverNetworkConfig_html_a4d96e3344f34c6f6fb76667c1013788a"><div class="ttname"><a href="structhmap_1_1RiverNetworkConfig.html#a4d96e3344f34c6f6fb76667c1013788a">hmap::RiverNetworkConfig::source_snap_radius</a></div><div class="ttdeci">float source_snap_radius</div><div class="ttdoc">Snap radius to local max drainage area (UV units; 0 = off).</div><div class="ttdef"><b>Definition</b> river_network.hpp:80</div></div>
+<div class="ttc" id="astructhmap_1_1RiverNetworkConfig_html_a4e9e2fbd7806a4dc23b8cb2f12055a08"><div class="ttname"><a href="structhmap_1_1RiverNetworkConfig.html#a4e9e2fbd7806a4dc23b8cb2f12055a08">hmap::RiverNetworkConfig::lake_handling</a></div><div class="ttdeci">LakeHandling lake_handling</div><div class="ttdoc">Stop at lakes (default) or breach through.</div><div class="ttdef"><b>Definition</b> river_network.hpp:64</div></div>
+<div class="ttc" id="astructhmap_1_1RiverNetworkConfig_html_a81c3b03ae77eb93808860db503b0849c"><div class="ttname"><a href="structhmap_1_1RiverNetworkConfig.html#a81c3b03ae77eb93808860db503b0849c">hmap::RiverNetworkConfig::min_lake_cells</a></div><div class="ttdeci">int min_lake_cells</div><div class="ttdoc">Minimum cell count to treat a depression as a lake.</div><div class="ttdef"><b>Definition</b> river_network.hpp:66</div></div>
+<div class="ttc" id="astructhmap_1_1RiverNetworkConfig_html_a8ab5fbaccaae244f6d89c7eb8d2c2d23"><div class="ttname"><a href="structhmap_1_1RiverNetworkConfig.html#a8ab5fbaccaae244f6d89c7eb8d2c2d23">hmap::RiverNetworkConfig::sources</a></div><div class="ttdeci">std::vector&lt; glm::vec2 &gt; sources</div><div class="ttdoc">Optional source coordinates in uv_rect.</div><div class="ttdef"><b>Definition</b> river_network.hpp:79</div></div>
+<div class="ttc" id="astructhmap_1_1RiverNetworkConfig_html_af7466126dd9c92186bf4c435373c8634"><div class="ttname"><a href="structhmap_1_1RiverNetworkConfig.html#af7466126dd9c92186bf4c435373c8634">hmap::RiverNetworkConfig::auto_extract</a></div><div class="ttdeci">bool auto_extract</div><div class="ttdoc">Extract channels automatically from FlowGraph.</div><div class="ttdef"><b>Definition</b> river_network.hpp:70</div></div>
+<div class="ttc" id="astructhmap_1_1RiverNetworkConfig_html_af93251764ff308bd5c9e69d49e83ed34"><div class="ttname"><a href="structhmap_1_1RiverNetworkConfig.html#af93251764ff308bd5c9e69d49e83ed34">hmap::RiverNetworkConfig::area_threshold</a></div><div class="ttdeci">float area_threshold</div><div class="ttdoc">Drainage area threshold (fraction of cells if &lt;= 1, else cell count).</div><div class="ttdef"><b>Definition</b> river_network.hpp:71</div></div>
+<div class="ttc" id="astructhmap_1_1RiverNetwork_html"><div class="ttname"><a href="structhmap_1_1RiverNetwork.html">hmap::RiverNetwork</a></div><div class="ttdoc">Topologically consistent river network extracted from a FlowGraph.</div><div class="ttdef"><b>Definition</b> river_network.hpp:117</div></div>
+<div class="ttc" id="astructhmap_1_1RiverNetwork_html_a5b892fd26adbedcb960a231b08b1983c"><div class="ttname"><a href="structhmap_1_1RiverNetwork.html#a5b892fd26adbedcb960a231b08b1983c">hmap::RiverNetwork::graph</a></div><div class="ttdeci">Graph graph</div><div class="ttdoc">Connected river graph (directly usable by carve_river).</div><div class="ttdef"><b>Definition</b> river_network.hpp:118</div></div>
+</div><!-- fragment --><p><b>Result</b> </p><div class="image">
+<img src="ex_river_network.png" alt=""/>
+</div>
+ 
+</div>
+</div>
+<a id="ac5193c256d65f9493c4605fb05bc6a3e" name="ac5193c256d65f9493c4605fb05bc6a3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5193c256d65f9493c4605fb05bc6a3e">&#9670;&#160;</a></span>extract_river_network() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structhmap_1_1RiverNetwork.html">RiverNetwork</a> hmap::extract_river_network </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classhmap_1_1Array.html">Array</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1FlowGraph.html">FlowGraph</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>fg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structhmap_1_1RiverNetworkConfig.html">RiverNetworkConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Extract a topologically consistent river network from a precomputed <a class="el" href="structhmap_1_1FlowGraph.html">FlowGraph</a>. </p>
+<p>The <a class="el" href="structhmap_1_1FlowGraph.html">FlowGraph</a> must already have had <span class="tt">flood()</span>, <span class="tt">receivers()</span> / <span class="tt">receivers_steepest()</span>, and <span class="tt">accumulate()</span> called on <span class="tt">z</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">z</td><td>Input elevation array matching <span class="tt">fg</span> dimensions. </td></tr>
+    <tr><td class="paramname">fg</td><td>Precomputed <a class="el" href="structhmap_1_1FlowGraph.html">FlowGraph</a>. </td></tr>
+    <tr><td class="paramname">config</td><td>River network extraction and refinement configuration. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Extracted <a class="el" href="structhmap_1_1RiverNetwork.html" title="Topologically consistent river network extracted from a FlowGraph.">RiverNetwork</a>. </dd></dl>
+
 </div>
 </div>
 <a id="a7d7c20120bea803d47a9a8394007e383" name="a7d7c20120bea803d47a9a8394007e383"></a>

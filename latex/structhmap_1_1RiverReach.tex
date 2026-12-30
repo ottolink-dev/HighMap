@@ -1,0 +1,141 @@
+\doxysection{hmap\+::River\+Reach Struct Reference}
+\hypertarget{structhmap_1_1RiverReach}{}\label{structhmap_1_1RiverReach}\index{hmap::RiverReach@{hmap::RiverReach}}
+
+
+A single unbranched river reach between two topological nodes.  
+
+
+
+
+{\ttfamily \#include $<$river\+\_\+network.\+hpp$>$}
+
+
+
+Collaboration diagram for hmap\+::River\+Reach\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=293pt]{structhmap_1_1RiverReach__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{structhmap_1_1RiverReach_a4f8a9ad351fcc2de0a9e012d3807e651}{start\+\_\+node}} = -\/1
+\begin{DoxyCompactList}\small\item\em Upstream topological node index in \doxylink{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c}{River\+Network\+::graph}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structhmap_1_1RiverReach_a44d212c0c39ac190dd6f6e929f2fef98}{end\+\_\+node}} = -\/1
+\begin{DoxyCompactList}\small\item\em Downstream topological node index in \doxylink{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c}{River\+Network\+::graph}. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{structhmap_1_1RiverReach_a534881490442fa817bc8b3dae0fb84cc}{node\+\_\+indices}}
+\begin{DoxyCompactList}\small\item\em Ordered node indices in graph (upstream -\/\texorpdfstring{$>$}{>} downstream). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classhmap_1_1Path}{Path}} \mbox{\hyperlink{structhmap_1_1RiverReach_a36498753f77b9531fff622d6e2e5262f}{path}}
+\begin{DoxyCompactList}\small\item\em Geometric polyline (x, y in uv\+\_\+rect, v = elevation). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structhmap_1_1RiverReach_a598829f0adec95af8730a92e32c16286}{strahler\+\_\+order}} = 1
+\item 
+float \mbox{\hyperlink{structhmap_1_1RiverReach_aeb415588e969752d2fde8b97c2a2dccf}{drainage\+\_\+area\+\_\+start}} = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\item 
+float \mbox{\hyperlink{structhmap_1_1RiverReach_a6b46cbca669458468f1ac80adfa19bd1}{drainage\+\_\+area\+\_\+end}} = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\item 
+float \mbox{\hyperlink{structhmap_1_1RiverReach_a4901551978bbaa703cfcacadeb003400}{length}} = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}
+\item 
+int \mbox{\hyperlink{structhmap_1_1RiverReach_aec3d96c6e83b031ed12237bd1023d16c}{outlet\+\_\+id}} = -\/1
+\begin{DoxyCompactList}\small\item\em Basin / outlet group index. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structhmap_1_1RiverReach_ab2fb0e4ccad700e05e1730bc37839b1f}{lake\+\_\+id}} = -\/1
+\begin{DoxyCompactList}\small\item\em Lake index if reach terminates at a lake, else -\/1. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A single unbranched river reach between two topological nodes. 
+
+\label{doc-variable-members}
+\Hypertarget{structhmap_1_1RiverReach_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structhmap_1_1RiverReach_a4f8a9ad351fcc2de0a9e012d3807e651}\index{hmap::RiverReach@{hmap::RiverReach}!start\_node@{start\_node}}
+\index{start\_node@{start\_node}!hmap::RiverReach@{hmap::RiverReach}}
+\doxysubsubsection{\texorpdfstring{start\_node}{start\_node}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverReach_a4f8a9ad351fcc2de0a9e012d3807e651} 
+int hmap\+::\+River\+Reach\+::start\+\_\+node = -\/1}
+
+
+
+Upstream topological node index in \doxylink{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c}{River\+Network\+::graph}. 
+
+\Hypertarget{structhmap_1_1RiverReach_a44d212c0c39ac190dd6f6e929f2fef98}\index{hmap::RiverReach@{hmap::RiverReach}!end\_node@{end\_node}}
+\index{end\_node@{end\_node}!hmap::RiverReach@{hmap::RiverReach}}
+\doxysubsubsection{\texorpdfstring{end\_node}{end\_node}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverReach_a44d212c0c39ac190dd6f6e929f2fef98} 
+int hmap\+::\+River\+Reach\+::end\+\_\+node = -\/1}
+
+
+
+Downstream topological node index in \doxylink{structhmap_1_1RiverNetwork_a5b892fd26adbedcb960a231b08b1983c}{River\+Network\+::graph}. 
+
+\Hypertarget{structhmap_1_1RiverReach_a534881490442fa817bc8b3dae0fb84cc}\index{hmap::RiverReach@{hmap::RiverReach}!node\_indices@{node\_indices}}
+\index{node\_indices@{node\_indices}!hmap::RiverReach@{hmap::RiverReach}}
+\doxysubsubsection{\texorpdfstring{node\_indices}{node\_indices}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverReach_a534881490442fa817bc8b3dae0fb84cc} 
+std\+::vector$<$int$>$ hmap\+::\+River\+Reach\+::node\+\_\+indices}
+
+
+
+Ordered node indices in graph (upstream -\/\texorpdfstring{$>$}{>} downstream). 
+
+\Hypertarget{structhmap_1_1RiverReach_a36498753f77b9531fff622d6e2e5262f}\index{hmap::RiverReach@{hmap::RiverReach}!path@{path}}
+\index{path@{path}!hmap::RiverReach@{hmap::RiverReach}}
+\doxysubsubsection{\texorpdfstring{path}{path}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverReach_a36498753f77b9531fff622d6e2e5262f} 
+\mbox{\hyperlink{classhmap_1_1Path}{Path}} hmap\+::\+River\+Reach\+::path}
+
+
+
+Geometric polyline (x, y in uv\+\_\+rect, v = elevation). 
+
+\Hypertarget{structhmap_1_1RiverReach_a598829f0adec95af8730a92e32c16286}\index{hmap::RiverReach@{hmap::RiverReach}!strahler\_order@{strahler\_order}}
+\index{strahler\_order@{strahler\_order}!hmap::RiverReach@{hmap::RiverReach}}
+\doxysubsubsection{\texorpdfstring{strahler\_order}{strahler\_order}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverReach_a598829f0adec95af8730a92e32c16286} 
+int hmap\+::\+River\+Reach\+::strahler\+\_\+order = 1}
+
+\Hypertarget{structhmap_1_1RiverReach_aeb415588e969752d2fde8b97c2a2dccf}\index{hmap::RiverReach@{hmap::RiverReach}!drainage\_area\_start@{drainage\_area\_start}}
+\index{drainage\_area\_start@{drainage\_area\_start}!hmap::RiverReach@{hmap::RiverReach}}
+\doxysubsubsection{\texorpdfstring{drainage\_area\_start}{drainage\_area\_start}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverReach_aeb415588e969752d2fde8b97c2a2dccf} 
+float hmap\+::\+River\+Reach\+::drainage\+\_\+area\+\_\+start = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+\Hypertarget{structhmap_1_1RiverReach_a6b46cbca669458468f1ac80adfa19bd1}\index{hmap::RiverReach@{hmap::RiverReach}!drainage\_area\_end@{drainage\_area\_end}}
+\index{drainage\_area\_end@{drainage\_area\_end}!hmap::RiverReach@{hmap::RiverReach}}
+\doxysubsubsection{\texorpdfstring{drainage\_area\_end}{drainage\_area\_end}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverReach_a6b46cbca669458468f1ac80adfa19bd1} 
+float hmap\+::\+River\+Reach\+::drainage\+\_\+area\+\_\+end = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+\Hypertarget{structhmap_1_1RiverReach_a4901551978bbaa703cfcacadeb003400}\index{hmap::RiverReach@{hmap::RiverReach}!length@{length}}
+\index{length@{length}!hmap::RiverReach@{hmap::RiverReach}}
+\doxysubsubsection{\texorpdfstring{length}{length}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverReach_a4901551978bbaa703cfcacadeb003400} 
+float hmap\+::\+River\+Reach\+::length = 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}
+
+\Hypertarget{structhmap_1_1RiverReach_aec3d96c6e83b031ed12237bd1023d16c}\index{hmap::RiverReach@{hmap::RiverReach}!outlet\_id@{outlet\_id}}
+\index{outlet\_id@{outlet\_id}!hmap::RiverReach@{hmap::RiverReach}}
+\doxysubsubsection{\texorpdfstring{outlet\_id}{outlet\_id}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverReach_aec3d96c6e83b031ed12237bd1023d16c} 
+int hmap\+::\+River\+Reach\+::outlet\+\_\+id = -\/1}
+
+
+
+Basin / outlet group index. 
+
+\Hypertarget{structhmap_1_1RiverReach_ab2fb0e4ccad700e05e1730bc37839b1f}\index{hmap::RiverReach@{hmap::RiverReach}!lake\_id@{lake\_id}}
+\index{lake\_id@{lake\_id}!hmap::RiverReach@{hmap::RiverReach}}
+\doxysubsubsection{\texorpdfstring{lake\_id}{lake\_id}}
+{\footnotesize\ttfamily \label{structhmap_1_1RiverReach_ab2fb0e4ccad700e05e1730bc37839b1f} 
+int hmap\+::\+River\+Reach\+::lake\+\_\+id = -\/1}
+
+
+
+Lake index if reach terminates at a lake, else -\/1. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+High\+Map/include/highmap/hydrology/\mbox{\hyperlink{river__network_8hpp}{river\+\_\+network.\+hpp}}\end{DoxyCompactItemize}
