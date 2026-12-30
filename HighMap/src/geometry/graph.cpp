@@ -1005,13 +1005,11 @@ void Graph::to_png(const std::string &fname, glm::ivec2 shape) const
 
 // --- Graph functions
 
-Graph meanderize(const Graph           &graph,
-                 float                  ratio,
-                 float                  noise_ratio,
-                 std::uint32_t          seed,
-                 int                    iterations,
-                 int                    edge_divisions,
-                 Path::EdgeDivisionMode edm)
+namespace
+{
+
+template <typename ChainModifier>
+Graph apply_to_chains(const Graph &graph, ChainModifier &&modifier)
 {
   const size_t n_nodes = graph.size();
   const size_t n_edges = graph.num_edges();
@@ -1048,8 +1046,7 @@ Graph meanderize(const Graph           &graph,
   {
     for (const Neighbor &cn : graph.neighbors(curr))
     {
-      if (cn.edge_index >= 0 &&
-          static_cast<size_t>(cn.edge_index) < n_edges &&
+      if (cn.edge_index >= 0 && static_cast<size_t>(cn.edge_index) < n_edges &&
           !edge_visited[cn.edge_index])
       {
         return {cn.target, cn.edge_index};
@@ -1111,20 +1108,12 @@ Graph meanderize(const Graph           &graph,
         chain_pts.push_back(graph[idx]);
 
       Path chain_path(std::move(chain_pts));
-
-      const std::uint32_t chain_seed = seed + 2654435761u * (++chain_index);
-      Path                meandered = meanderize(chain_path,
-                                  ratio,
-                                  noise_ratio,
-                                  chain_seed,
-                                  iterations,
-                                  edge_divisions,
-                                  edm);
+      Path modified = modifier(chain_path, ++chain_index);
 
       const int out_start = get_or_create_pinned(chain_nodes.front());
       const int out_end = get_or_create_pinned(chain_nodes.back());
 
-      if (meandered.size() <= 2)
+      if (modified.size() <= 2)
       {
         if (out_start != out_end) out_edges.push_back({out_start, out_end});
         continue;
@@ -1138,35 +1127,35 @@ Graph meanderize(const Graph           &graph,
         const float v_end = graph[chain_nodes.back()].v;
         const float dv = v_start - v_end;
         const float eps = std::max(dv * 1e-6f /
-                                       static_cast<float>(meandered.size()),
+                                       static_cast<float>(modified.size()),
                                    1e-7f);
 
         float v_prev = v_start;
 
-        for (size_t k = 1; k + 1 < meandered.size(); ++k)
+        for (size_t k = 1; k + 1 < modified.size(); ++k)
         {
-          const float remaining = static_cast<float>(meandered.size() - 1 - k);
+          const float remaining = static_cast<float>(modified.size() - 1 - k);
           const float v_min = v_end + remaining * eps;
           const float v_max = v_prev - eps;
 
-          float v_cur = meandered[k].v;
+          float v_cur = modified[k].v;
 
           if (v_max > v_min)
             v_cur = std::clamp(v_cur, v_min, v_max);
           else
             v_cur = 0.5f * (v_min + v_max);
 
-          meandered[k].v = v_cur;
+          modified[k].v = v_cur;
           v_prev = v_cur;
         }
       }
 
       int prev_out = out_start;
 
-      for (size_t k = 1; k + 1 < meandered.size(); ++k)
+      for (size_t k = 1; k + 1 < modified.size(); ++k)
       {
         const int cur_out = static_cast<int>(out_points.size());
-        out_points.push_back(meandered[k]);
+        out_points.push_back(modified[k]);
         out_edges.push_back({prev_out, cur_out});
         prev_out = cur_out;
       }
@@ -1211,27 +1200,19 @@ Graph meanderize(const Graph           &graph,
     Path cycle_path(std::move(cycle_pts));
     cycle_path.set_closed(true);
 
-    const std::uint32_t chain_seed = seed + 2654435761u * (++chain_index);
-    Path                meandered = meanderize(cycle_path,
-                                ratio,
-                                noise_ratio,
-                                chain_seed,
-                                iterations,
-                                edge_divisions,
-                                edm);
+    Path modified = modifier(cycle_path, ++chain_index);
 
-    if (meandered.size() < 2) continue;
+    if (modified.size() < 2) continue;
 
     const int first_out = static_cast<int>(out_points.size());
 
-    for (size_t k = 0; k < meandered.size(); ++k)
-      out_points.push_back(meandered[k]);
+    for (size_t k = 0; k < modified.size(); ++k)
+      out_points.push_back(modified[k]);
 
-    for (size_t k = 0; k < meandered.size(); ++k)
+    for (size_t k = 0; k < modified.size(); ++k)
     {
       const int u_out = first_out + static_cast<int>(k);
-      const int v_out = first_out +
-                        static_cast<int>((k + 1) % meandered.size());
+      const int v_out = first_out + static_cast<int>((k + 1) % modified.size());
       out_edges.push_back({u_out, v_out});
     }
   }
@@ -1242,6 +1223,141 @@ Graph meanderize(const Graph           &graph,
     out_graph.add_edge(e.first, e.second);
 
   return out_graph;
+}
+
+} // namespace
+
+Graph bezier(const Graph           &graph,
+             float                  curvature_ratio,
+             int                    edge_divisions,
+             Path::EdgeDivisionMode edm)
+{
+  return apply_to_chains(
+      graph,
+      [&](const Path &chain, std::uint32_t)
+      { return bezier(chain, curvature_ratio, edge_divisions, edm); });
+}
+
+Graph bezier_round(const Graph           &graph,
+                   float                  curvature_ratio,
+                   int                    edge_divisions,
+                   Path::EdgeDivisionMode edm)
+{
+  return apply_to_chains(
+      graph,
+      [&](const Path &chain, std::uint32_t)
+      { return bezier_round(chain, curvature_ratio, edge_divisions, edm); });
+}
+
+Graph bspline(const Graph           &graph,
+              int                    edge_divisions,
+              Path::EdgeDivisionMode edm)
+{
+  return apply_to_chains(graph,
+                         [&](const Path &chain, std::uint32_t)
+                         { return bspline(chain, edge_divisions, edm); });
+}
+
+Graph catmullrom(const Graph           &graph,
+                 int                    edge_divisions,
+                 Path::EdgeDivisionMode edm)
+{
+  return apply_to_chains(graph,
+                         [&](const Path &chain, std::uint32_t)
+                         { return catmullrom(chain, edge_divisions, edm); });
+}
+
+Graph decimate_vw(const Graph &graph, int n_points_target)
+{
+  return apply_to_chains(graph,
+                         [&](const Path &chain, std::uint32_t)
+                         { return decimate_vw(chain, n_points_target); });
+}
+
+Graph fractalize(const Graph  &graph,
+                 int           iterations,
+                 std::uint32_t seed,
+                 float         sigma,
+                 int           orientation,
+                 float         persistence,
+                 Array        *p_control_field,
+                 const BBox2D &bbox,
+                 bool          bounded)
+{
+  return apply_to_chains(
+      graph,
+      [&](const Path &chain, std::uint32_t chain_index)
+      {
+        const std::uint32_t chain_seed = seed + 2654435761u * chain_index;
+        return fractalize(chain,
+                          iterations,
+                          chain_seed,
+                          sigma,
+                          orientation,
+                          persistence,
+                          p_control_field,
+                          bbox,
+                          bounded);
+      });
+}
+
+Graph meanderize(const Graph           &graph,
+                 float                  ratio,
+                 float                  noise_ratio,
+                 std::uint32_t          seed,
+                 int                    iterations,
+                 int                    edge_divisions,
+                 Path::EdgeDivisionMode edm)
+{
+  return apply_to_chains(
+      graph,
+      [&](const Path &chain, std::uint32_t chain_index)
+      {
+        const std::uint32_t chain_seed = seed + 2654435761u * chain_index;
+        return meanderize(chain,
+                          ratio,
+                          noise_ratio,
+                          chain_seed,
+                          iterations,
+                          edge_divisions,
+                          edm);
+      });
+}
+
+Graph smooth(const Graph &graph,
+             int          navg,
+             float        averaging_intensity,
+             float        inertia)
+{
+  return apply_to_chains(
+      graph,
+      [&](const Path &chain, std::uint32_t)
+      { return smooth(chain, navg, averaging_intensity, inertia); });
+}
+
+Graph squiggle(const Graph  &graph,
+               int           iterations,
+               std::uint32_t seed,
+               float         height_ratio,
+               int           orientation,
+               const Array  *p_weights,
+               const Array  *p_mask,
+               const BBox2D &bbox)
+{
+  return apply_to_chains(
+      graph,
+      [&](const Path &chain, std::uint32_t chain_index)
+      {
+        const std::uint32_t chain_seed = seed + 2654435761u * chain_index;
+        return squiggle(chain,
+                        iterations,
+                        chain_seed,
+                        height_ratio,
+                        orientation,
+                        p_weights,
+                        p_mask,
+                        bbox);
+      });
 }
 
 } // namespace hmap

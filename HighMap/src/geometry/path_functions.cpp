@@ -64,10 +64,19 @@ Path bezier(const Path            &path,
   for (size_t k = 0; k < end; k++)
   {
     size_t knext = (k + 1) % npoints;
-    size_t knext_after = (k + 2) % npoints;
 
     Point pc1 = lerp(path[k], path[knext], curvature_ratio);
-    Point pc2 = lerp(path[knext], path[knext_after], -curvature_ratio);
+    Point pc2;
+
+    if (!path.is_closed() && k + 2 >= npoints)
+    {
+      pc2 = lerp(path[k], path[knext], 1.f - curvature_ratio);
+    }
+    else
+    {
+      size_t knext_after = (k + 2) % npoints;
+      pc2 = lerp(path[knext], path[knext_after], -curvature_ratio);
+    }
 
     new_points.push_back(path[k]);
     new_points.push_back(pc1);
@@ -107,12 +116,25 @@ Path bezier_round(const Path            &path,
 
   for (size_t k = 0; k < end; k++)
   {
-    size_t kprev = (k + npoints - 1) % npoints;
     size_t knext = (k + 1) % npoints;
-    size_t knext_after = (k + 2) % npoints;
 
-    Point delta_p1 = path[knext] - path[kprev];
-    Point delta_p2 = path[k] - path[knext_after];
+    Point delta_p1;
+    if (!path.is_closed() && k == 0)
+      delta_p1 = path[knext] - path[k];
+    else
+    {
+      size_t kprev = (k + npoints - 1) % npoints;
+      delta_p1 = path[knext] - path[kprev];
+    }
+
+    Point delta_p2;
+    if (!path.is_closed() && k + 2 >= npoints)
+      delta_p2 = path[k] - path[knext];
+    else
+    {
+      size_t knext_after = (k + 2) % npoints;
+      delta_p2 = path[k] - path[knext_after];
+    }
 
     Point pc1 = path[k] + curvature_ratio * delta_p1;
     Point pc2 = path[knext] + curvature_ratio * delta_p2;

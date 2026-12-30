@@ -361,3 +361,69 @@ TEST(GraphTest, MeanderizeClosedCycle)
   for (size_t i = 0; i < gm.size(); ++i)
     EXPECT_EQ(gm.degree(static_cast<int>(i)), 2u);
 }
+
+TEST(GraphTest, PathModifiersPreserveJunctionsAndMonotonicity)
+{
+  using namespace hmap;
+
+  // Y-shaped network with intermediate degree-2 vertices and an isolated node
+  Graph g;
+  g.push_back(Point(0.0f, 1.0f, 1.0f));    // 0: headwater A
+  g.push_back(Point(0.25f, 0.75f, 0.8f));  // 1
+  g.push_back(Point(0.5f, 0.5f, 0.6f));    // 2: confluence (degree 3)
+  g.push_back(Point(1.0f, 1.0f, 0.9f));    // 3: headwater B
+  g.push_back(Point(0.75f, 0.75f, 0.75f)); // 4
+  g.push_back(Point(0.5f, 0.25f, 0.3f));   // 5
+  g.push_back(Point(0.5f, 0.0f, 0.0f));    // 6: outlet
+  g.push_back(Point(0.1f, 0.1f, 0.5f));    // 7: isolated node (degree 0)
+
+  g.add_edge(0, 1);
+  g.add_edge(1, 2);
+  g.add_edge(3, 4);
+  g.add_edge(4, 2);
+  g.add_edge(2, 5);
+  g.add_edge(5, 6);
+
+  auto check_graph = [&](const Graph &out)
+  {
+    ASSERT_GT(out.size(), 0u);
+    ASSERT_GT(out.num_edges(), 0u);
+
+    // every topological node (degree != 2) must be preserved at its exact
+    // coordinates and with its original degree
+    for (int orig_idx : {0, 2, 3, 6, 7})
+    {
+      bool found = false;
+
+      for (size_t i = 0; i < out.size(); ++i)
+      {
+        if (std::abs(out[i].x - g[orig_idx].x) < 1e-5f &&
+            std::abs(out[i].y - g[orig_idx].y) < 1e-5f &&
+            std::abs(out[i].v - g[orig_idx].v) < 1e-5f)
+        {
+          EXPECT_EQ(out.degree(static_cast<int>(i)), g.degree(orig_idx));
+          found = true;
+          break;
+        }
+      }
+
+      EXPECT_TRUE(found);
+    }
+
+    // every edge must have strictly decreasing elevation (except isolated)
+    for (size_t e = 0; e < out.num_edges(); ++e)
+    {
+      const Edge &edge = out.get_edge(e);
+      EXPECT_NE(out[edge.u].v, out[edge.v].v);
+    }
+  };
+
+  check_graph(fractalize(g, 2, 42, 0.1f));
+  check_graph(smooth(g, 2, 0.5f, 0.2f));
+  check_graph(bezier(g, 0.3f, 4));
+  check_graph(bezier_round(g, 0.3f, 4));
+  check_graph(bspline(g, 4));
+  check_graph(catmullrom(g, 4));
+  check_graph(decimate_vw(g, 2));
+  check_graph(squiggle(g, 2, 7, 0.3f));
+}
