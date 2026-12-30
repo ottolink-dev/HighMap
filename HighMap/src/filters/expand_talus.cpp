@@ -15,16 +15,6 @@
 namespace hmap
 {
 
-namespace
-{
-
-inline std::uint32_t float_key_clean(float f)
-{
-  return float_key((f == 0.f) ? 0.f : f);
-}
-
-} // namespace
-
 void expand_talus(Array        &z,
                   const Array  &mask,
                   float         talus,

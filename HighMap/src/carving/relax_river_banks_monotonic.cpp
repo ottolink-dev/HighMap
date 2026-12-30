@@ -17,27 +17,6 @@
 namespace hmap
 {
 
-namespace
-{
-
-inline std::uint32_t float_key_clean(float f)
-{
-  return float_key((f == 0.f) ? 0.f : f);
-}
-
-// normal-only float stepping so -Ofast / FTZ-DAZ cannot collapse neighbors
-inline float next_above_normal(float f)
-{
-  const float flt_min = std::numeric_limits<float>::min();
-
-  if (std::fabs(f) < flt_min) return flt_min;
-  if (f == -flt_min) return 0.f;
-
-  return key_float(float_key(f) + 1u);
-}
-
-} // namespace
-
 void relax_river_banks_monotonic(Array                    &z,
                                  const std::vector<int>   &seed_indices,
                                  float                     min_talus,
@@ -100,6 +79,8 @@ void relax_river_banks_monotonic(Array                    &z,
   for (size_t s = 0; s < seed_indices.size(); ++s)
   {
     const int idx = seed_indices[s];
+    if (idx < 0 || idx >= n) continue;
+
     bank_heap.push(float_key_clean(z_wide[idx]), idx);
 
     if (use_width)

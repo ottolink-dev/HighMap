@@ -31,32 +31,6 @@ namespace hmap
 namespace
 {
 
-inline std::uint32_t float_key_clean(float f)
-{
-  return float_key((f == 0.f) ? 0.f : f);
-}
-
-// normal-only float stepping so -Ofast / FTZ-DAZ cannot collapse neighbors
-inline float next_above_normal(float f)
-{
-  const float flt_min = std::numeric_limits<float>::min();
-
-  if (std::fabs(f) < flt_min) return flt_min;
-  if (f == -flt_min) return 0.f;
-
-  return key_float(float_key(f) + 1u);
-}
-
-inline float next_below_normal(float f)
-{
-  const float flt_min = std::numeric_limits<float>::min();
-
-  if (std::fabs(f) < flt_min) return -flt_min;
-  if (f == flt_min) return 0.f;
-
-  return key_float(float_key(f) - 1u);
-}
-
 inline float neighbor_distance(int i, int p, int nx)
 {
   const int diff = (p > i) ? (p - i) : (i - p);
