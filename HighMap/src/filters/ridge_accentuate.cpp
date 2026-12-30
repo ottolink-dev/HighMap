@@ -78,7 +78,8 @@ void compute_ridge_pinch_schedule(float  domain_scale_x,
   constexpr float max_step_px = 0.65f;
   constexpr int   max_pairs = 128;
 
-  const float total_disp_px = strength * std::max(domain_scale_x, domain_scale_y);
+  const float total_disp_px = strength *
+                              std::max(domain_scale_x, domain_scale_y);
   out_pairs = std::clamp(
       static_cast<int>(std::ceil(total_disp_px / (2.f * max_step_px))),
       1,

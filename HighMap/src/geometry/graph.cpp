@@ -1003,4 +1003,245 @@ void Graph::to_png(const std::string &fname, glm::ivec2 shape) const
   array.to_png(fname, Cmap::INFERNO, false);
 }
 
+// --- Graph functions
+
+Graph meanderize(const Graph           &graph,
+                 float                  ratio,
+                 float                  noise_ratio,
+                 std::uint32_t          seed,
+                 int                    iterations,
+                 int                    edge_divisions,
+                 Path::EdgeDivisionMode edm)
+{
+  const size_t n_nodes = graph.size();
+  const size_t n_edges = graph.num_edges();
+
+  if (n_nodes == 0 || n_edges == 0) return graph;
+
+  // --- Decompose graph into maximal unbranched chains and closed loops
+
+  std::vector<std::uint8_t>        edge_visited(n_edges, 0);
+  std::vector<int>                 pinned_to_out(n_nodes, -1);
+  std::vector<Point>               out_points;
+  std::vector<std::pair<int, int>> out_edges;
+
+  auto get_or_create_pinned = [&](int node_idx) -> int
+  {
+    if (pinned_to_out[node_idx] >= 0) return pinned_to_out[node_idx];
+
+    const int out_idx = static_cast<int>(out_points.size());
+    out_points.push_back(graph[node_idx]);
+    pinned_to_out[node_idx] = out_idx;
+    return out_idx;
+  };
+
+  // preserve isolated nodes (degree == 0)
+  for (size_t u = 0; u < n_nodes; ++u)
+  {
+    if (graph.degree(static_cast<int>(u)) == 0)
+      get_or_create_pinned(static_cast<int>(u));
+  }
+
+  std::uint32_t chain_index = 0;
+
+  auto find_next_unvisited = [&](int curr) -> std::pair<int, int>
+  {
+    for (const Neighbor &cn : graph.neighbors(curr))
+    {
+      if (cn.edge_index >= 0 &&
+          static_cast<size_t>(cn.edge_index) < n_edges &&
+          !edge_visited[cn.edge_index])
+      {
+        return {cn.target, cn.edge_index};
+      }
+    }
+
+    return {-1, -1};
+  };
+
+  // 1. Open chains starting and ending at topological nodes (degree != 2)
+  for (size_t u = 0; u < n_nodes; ++u)
+  {
+    const int start = static_cast<int>(u);
+    if (graph.degree(start) == 2) continue;
+
+    for (const Neighbor &nbr : graph.neighbors(start))
+    {
+      if (nbr.edge_index < 0 ||
+          static_cast<size_t>(nbr.edge_index) >= n_edges ||
+          edge_visited[nbr.edge_index])
+        continue;
+
+      std::vector<int> chain_nodes;
+      chain_nodes.push_back(start);
+
+      int curr = nbr.target;
+      edge_visited[nbr.edge_index] = 1;
+      chain_nodes.push_back(curr);
+
+      while (graph.degree(curr) == 2)
+      {
+        const auto [next_node, next_edge] = find_next_unvisited(curr);
+
+        if (next_node < 0 || next_edge < 0) break;
+
+        edge_visited[next_edge] = 1;
+        curr = next_node;
+        chain_nodes.push_back(curr);
+      }
+
+      // orient downhill if endpoint elevations differ
+      if (graph[chain_nodes.front()].v < graph[chain_nodes.back()].v)
+        std::reverse(chain_nodes.begin(), chain_nodes.end());
+
+      // check whether original chain was monotonically non-increasing
+      bool was_downhill = (graph[chain_nodes.front()].v >
+                           graph[chain_nodes.back()].v);
+
+      for (size_t k = 1; was_downhill && k < chain_nodes.size(); ++k)
+      {
+        if (graph[chain_nodes[k]].v > graph[chain_nodes[k - 1]].v)
+          was_downhill = false;
+      }
+
+      std::vector<Point> chain_pts;
+      chain_pts.reserve(chain_nodes.size());
+
+      for (int idx : chain_nodes)
+        chain_pts.push_back(graph[idx]);
+
+      Path chain_path(std::move(chain_pts));
+
+      const std::uint32_t chain_seed = seed + 2654435761u * (++chain_index);
+      Path                meandered = meanderize(chain_path,
+                                  ratio,
+                                  noise_ratio,
+                                  chain_seed,
+                                  iterations,
+                                  edge_divisions,
+                                  edm);
+
+      const int out_start = get_or_create_pinned(chain_nodes.front());
+      const int out_end = get_or_create_pinned(chain_nodes.back());
+
+      if (meandered.size() <= 2)
+      {
+        if (out_start != out_end) out_edges.push_back({out_start, out_end});
+        continue;
+      }
+
+      // preserve strict downhill monotonicity on interior vertices when the
+      // input chain was monotonically downhill
+      if (was_downhill)
+      {
+        const float v_start = graph[chain_nodes.front()].v;
+        const float v_end = graph[chain_nodes.back()].v;
+        const float dv = v_start - v_end;
+        const float eps = std::max(dv * 1e-6f /
+                                       static_cast<float>(meandered.size()),
+                                   1e-7f);
+
+        float v_prev = v_start;
+
+        for (size_t k = 1; k + 1 < meandered.size(); ++k)
+        {
+          const float remaining = static_cast<float>(meandered.size() - 1 - k);
+          const float v_min = v_end + remaining * eps;
+          const float v_max = v_prev - eps;
+
+          float v_cur = meandered[k].v;
+
+          if (v_max > v_min)
+            v_cur = std::clamp(v_cur, v_min, v_max);
+          else
+            v_cur = 0.5f * (v_min + v_max);
+
+          meandered[k].v = v_cur;
+          v_prev = v_cur;
+        }
+      }
+
+      int prev_out = out_start;
+
+      for (size_t k = 1; k + 1 < meandered.size(); ++k)
+      {
+        const int cur_out = static_cast<int>(out_points.size());
+        out_points.push_back(meandered[k]);
+        out_edges.push_back({prev_out, cur_out});
+        prev_out = cur_out;
+      }
+
+      out_edges.push_back({prev_out, out_end});
+    }
+  }
+
+  // 2. Remaining unvisited edges belong to pure degree-2 closed cycles
+  for (size_t e_idx = 0; e_idx < n_edges; ++e_idx)
+  {
+    if (edge_visited[e_idx]) continue;
+
+    const Edge &e0 = graph.get_edge(e_idx);
+    edge_visited[e_idx] = 1;
+
+    std::vector<int> cycle_nodes;
+    cycle_nodes.push_back(e0.u);
+
+    int curr = e0.v;
+
+    while (curr != e0.u)
+    {
+      cycle_nodes.push_back(curr);
+
+      const auto [next_node, next_edge] = find_next_unvisited(curr);
+
+      if (next_node < 0 || next_edge < 0) break;
+
+      edge_visited[next_edge] = 1;
+      curr = next_node;
+    }
+
+    if (cycle_nodes.size() < 2) continue;
+
+    std::vector<Point> cycle_pts;
+    cycle_pts.reserve(cycle_nodes.size());
+
+    for (int idx : cycle_nodes)
+      cycle_pts.push_back(graph[idx]);
+
+    Path cycle_path(std::move(cycle_pts));
+    cycle_path.set_closed(true);
+
+    const std::uint32_t chain_seed = seed + 2654435761u * (++chain_index);
+    Path                meandered = meanderize(cycle_path,
+                                ratio,
+                                noise_ratio,
+                                chain_seed,
+                                iterations,
+                                edge_divisions,
+                                edm);
+
+    if (meandered.size() < 2) continue;
+
+    const int first_out = static_cast<int>(out_points.size());
+
+    for (size_t k = 0; k < meandered.size(); ++k)
+      out_points.push_back(meandered[k]);
+
+    for (size_t k = 0; k < meandered.size(); ++k)
+    {
+      const int u_out = first_out + static_cast<int>(k);
+      const int v_out = first_out +
+                        static_cast<int>((k + 1) % meandered.size());
+      out_edges.push_back({u_out, v_out});
+    }
+  }
+
+  Graph out_graph(std::move(out_points));
+
+  for (const auto &e : out_edges)
+    out_graph.add_edge(e.first, e.second);
+
+  return out_graph;
+}
+
 } // namespace hmap

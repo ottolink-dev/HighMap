@@ -14,20 +14,6 @@ static Array make_fbm_terrain(int size)
   return z;
 }
 
-static void BM_flow_fixing_drainage_basin_1it(benchmark::State &state)
-{
-  const int   n = state.range(0);
-  const Array z = make_fbm_terrain(n);
-
-  for (auto _ : state)
-  {
-    Array out = flow_fixing_drainage_basin(z, false, 1e-4f, 1, false);
-    benchmark::DoNotOptimize(out);
-  }
-
-  state.SetItemsProcessed(int64_t(state.iterations()) * n * n);
-}
-
 static void BM_flow_fixing_priority_flood_fill(benchmark::State &state)
 {
   const int   n = state.range(0);
@@ -117,11 +103,6 @@ static void BM_flow_fixing_priority_flood_hybrid_banks(benchmark::State &state)
   state.SetItemsProcessed(int64_t(state.iterations()) * n * n);
 }
 
-BENCHMARK(BM_flow_fixing_drainage_basin_1it)
-    ->Arg(256)
-    ->Arg(512)
-    ->Arg(1024)
-    ->Unit(benchmark::kMillisecond);
 BENCHMARK(BM_flow_fixing_priority_flood_fill)
     ->Arg(256)
     ->Arg(512)

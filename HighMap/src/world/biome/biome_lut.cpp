@@ -511,8 +511,8 @@ std::vector<Array> BiomeLUT::eval_weights_delaunay(
 
   const BBox2D bbox = BBox2D::unit();
   Cloud        cloud = random_cloud_jittered(control_points_count,
-                                      {0.5f, 0.5f},
-                                      {0.0f, 0.0f},
+                                             {0.5f, 0.5f},
+                                             {0.0f, 0.0f},
                                       seed,
                                       bbox);
   cloud.snap_points_to_bounding_box(bbox);
@@ -762,18 +762,17 @@ std::vector<Array> BiomeLUT::eval_weights_delaunay(
   return w_maps;
 }
 
-std::vector<Array> BiomeLUT::eval_weights_delaunay(
-    const Array   &field_x,
-    const Array   &field_y,
-    int            control_points_count,
-    std::uint32_t  seed,
-    float          seed_ratio,
-    int            max_iterations,
-    float          seed_random_proba,
-    float          propagate_random_proba,
-    float          temperature,
-    const UvTile  &region,
-    ICommunicator *p_comm) const
+std::vector<Array> BiomeLUT::eval_weights_delaunay(const Array &field_x,
+                                                   const Array &field_y,
+                                                   int control_points_count,
+                                                   std::uint32_t seed,
+                                                   float         seed_ratio,
+                                                   int           max_iterations,
+                                                   float seed_random_proba,
+                                                   float propagate_random_proba,
+                                                   float temperature,
+                                                   const UvTile  &region,
+                                                   ICommunicator *p_comm) const
 {
   return this->eval_weights_delaunay({&field_x, &field_y},
                                      control_points_count,

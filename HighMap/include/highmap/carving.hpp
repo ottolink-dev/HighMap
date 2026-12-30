@@ -47,33 +47,28 @@ enum ElevationLongitudinalProfile : int
  * @param[in]     depth_exponent           Scaling exponent for depth scaling
  *                                         with flow accumulation (default:
  *                                         0.3).
- * @param[in]     seed                     Random seed for expand_talus
- *                                         (default: 0).
- * @param[in]     talus_noise_ratio        Roughness / perturbation ratio for
- *                                         valley expansion (default: 0).
- * @param[in]     radial_profile           Blending profile for SDF transition
- *                                         (default: RP_SMOOTHSTEP_UPPER).
- * @param[in]     radial_profile_parameter Shaping parameter for the radial
- *                                         profile (default: 2.0).
+ * @param[in]     shoulder_height          Vertical height scale over which
+ *                                         riverbank slope tapers smoothly
+ *                                         toward untouched terrain (0 for
+ *                                         constant linear talus walls).
+ * @param[in]     p_noise_r                Optional noise array modulating
+ *                                         riverbank slope.
  * @param[out]    p_river_mask             Optional output mask in [0, 1] of
  *                                         carved river channel.
- * @param[in]     bbox                     Domain bounding box.
+ * @param[in]     uv_rect                  Domain UV bounding rectangle.
  */
-void carve_river(
-    Array        &z,
-    const Graph  &graph,
-    float         talus,
-    float         outlet_width,
-    float         headwater_width = 0.f,
-    float         width_exponent = 0.5f,
-    float         depth = 0.05f,
-    float         depth_exponent = 0.3f,
-    std::uint32_t seed = 0,
-    float         talus_noise_ratio = 0.f,
-    RadialProfile radial_profile = RadialProfile::RP_SMOOTHSTEP_UPPER,
-    float         radial_profile_parameter = 2.f,
-    Array        *p_river_mask = nullptr,
-    const UvRect &uv_rect = UvRect::unit());
+void carve_river(Array        &z,
+                 const Graph  &graph,
+                 float         talus,
+                 float         outlet_width,
+                 float         headwater_width = 0.f,
+                 float         width_exponent = 0.5f,
+                 float         depth = 0.05f,
+                 float         depth_exponent = 0.3f,
+                 float         shoulder_height = 0.02f,
+                 const Array  *p_noise_r = nullptr,
+                 Array        *p_river_mask = nullptr,
+                 const UvRect &uv_rect = UvRect::unit());
 
 /**
  * @brief Dig a path on a heightmap.
@@ -284,6 +279,40 @@ void flatbed_carve(Array        &z,
                    Array        *p_falloff_mask = nullptr,
                    const Array  *p_noise_r = nullptr,
                    const UvRect &uv_rect = UvRect::unit());
+
+/**
+ * @brief Widens carved river channels from seed cells using a monotonic
+ * RadixHeap bank relaxation.
+ *
+ * Propagates strictly increasing elevations outward from `seed_indices` and
+ * only lowers terrain (`cand < z[i]`), preserving D8 drainage monotonicity
+ * (zero new sinks).
+ *
+ * @param[in,out] z                 Elevation array modified in-place.
+ * @param[in]     seed_indices      Linear indices (`j * nx + i`) of carved
+ *                                  riverbed seed cells.
+ * @param[in]     min_talus         Minimum slope enforced along relaxed cells.
+ * @param[in]     bank_talus        Target riverbank slope outside the channel
+ *                                  bottom.
+ * @param[in]     shoulder_height   Vertical height scale over which riverbank
+ *                                  slope tapers smoothly toward untouched
+ *                                  terrain (`0.f` for constant linear talus).
+ * @param[in]     p_noise_r         Optional noise array modulating riverbank
+ *                                  slope.
+ * @param[in]     p_seed_half_width Optional per-seed riverbed half-widths (in
+ *                                  pixels), parallel to `seed_indices`.
+ * @param[out]    p_river_mask      Optional output mask in [0, 1] of carved
+ *                                  river cells.
+ */
+void relax_river_banks_monotonic(
+    Array                    &z,
+    const std::vector<int>   &seed_indices,
+    float                     min_talus = 0.f,
+    float                     bank_talus = 0.05f,
+    float                     shoulder_height = 0.f,
+    const Array              *p_noise_r = nullptr,
+    const std::vector<float> *p_seed_half_width = nullptr,
+    Array                    *p_river_mask = nullptr);
 
 /**
  * @brief Carves a trench along a given path into a heightmap.
