@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "highmap/array.hpp"
+#include "highmap/gradient.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/interpolate.hpp"
 #include "highmap/math/core.hpp"
@@ -411,26 +412,7 @@ void fill_masked_holes(Array         &z,
   // --- 3. Compute finite-volume divergence rhs = div(g) with Neumann boundary
   // fluxes and solve Poisson equation
 
-  Array rhs(z.shape, 0.f);
-
-  for (int j = 0; j < ny; ++j)
-    for (int i = 0; i < nx; ++i)
-    {
-      const float flux_xp = (i + 1 < nx)
-                                ? 0.5f * (gx_interp(i, j) + gx_interp(i + 1, j))
-                                : 0.f;
-      const float flux_xm = (i > 0)
-                                ? 0.5f * (gx_interp(i - 1, j) + gx_interp(i, j))
-                                : 0.f;
-      const float flux_yp = (j + 1 < ny)
-                                ? 0.5f * (gy_interp(i, j) + gy_interp(i, j + 1))
-                                : 0.f;
-      const float flux_ym = (j > 0)
-                                ? 0.5f * (gy_interp(i, j - 1) + gy_interp(i, j))
-                                : 0.f;
-
-      rhs(i, j) = (flux_xp - flux_xm) + (flux_yp - flux_ym);
-    }
+  Array rhs = divergence_from_gradients_fv(gx_interp, gy_interp);
 
   Array z_reconstructed = gpu::harmonic_interpolation(z_init,
                                                       mask_fixed,

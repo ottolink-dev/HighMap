@@ -221,7 +221,7 @@ bool init_opencl()
 #include "kernels/filters/plateau.cl"
   );
   add(
-#include "kernels/filters/poisson_variable.cl"
+#include "kernels/filters/poisson_multigrid.cl"
   );
   add(
 #include "kernels/filters/smooth_cpulse.cl"

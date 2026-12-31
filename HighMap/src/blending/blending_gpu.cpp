@@ -96,10 +96,14 @@ Array blend_poisson_bf(const Array &array1,
   return array1_out;
 }
 
-Texture blend_poisson_bf(const Texture &texture1,
-                         const Texture &texture2,
-                         const int      iterations,
-                         const Array   *p_mask)
+namespace
+{
+
+template <typename BlendFn>
+Texture blend_texture_channels(const Texture &texture1,
+                               const Texture &texture2,
+                               const Array   *p_mask,
+                               BlendFn      &&blend_fn)
 {
   if (!validate_non_empty(texture1) || !validate_same_shape(texture1, texture2))
     return Texture();
@@ -110,14 +114,130 @@ Texture blend_poisson_bf(const Texture &texture1,
   blended_channels.reserve(texture1.num_channels());
 
   for (size_t c = 0; c < texture1.channels.size(); ++c)
-  {
-    blended_channels.push_back(blend_poisson_bf(texture1.channels[c],
-                                                texture2.channels[c],
-                                                iterations,
-                                                p_mask));
-  }
+    blended_channels.push_back(
+        blend_fn(texture1.channels[c], texture2.channels[c]));
 
   return Texture(blended_channels);
+}
+
+Array compute_laplacian_fv_gpu(const Array &src)
+{
+  Array lap(src.shape, 0.f);
+
+  auto run = clwrapper::Run("poisson_mg_laplacian_fv");
+  run.bind_buffer<float>("src", src.vector);
+  run.bind_buffer<float>("lap", lap.vector);
+  run.bind_arguments(src.shape.x, src.shape.y);
+  run.write_buffer("src");
+  run.execute({src.shape.x, src.shape.y});
+  run.read_buffer("lap");
+
+  return lap;
+}
+
+} // namespace
+
+Texture blend_poisson_bf(const Texture &texture1,
+                         const Texture &texture2,
+                         const int      iterations,
+                         const Array   *p_mask)
+{
+  return blend_texture_channels(
+      texture1,
+      texture2,
+      p_mask,
+      [iterations, p_mask](const Array &c1, const Array &c2)
+      { return blend_poisson_bf(c1, c2, iterations, p_mask); });
+}
+
+Array blend_poisson_multigrid(const Array &array1,
+                              const Array &array2,
+                              const Array *p_mask,
+                              float        elevation_stiffness,
+                              int          v_cycles,
+                              int          pre_sweeps,
+                              int          post_sweeps,
+                              float        omega)
+{
+  if (!validate_non_empty(array1) || !validate_same_shape(array1, array2))
+    return Array();
+  if (p_mask && !validate_same_shape(array1, *p_mask)) return Array();
+
+  Array out(array1.shape, 0.f);
+
+  if (p_mask)
+  {
+    const Array lap1 = compute_laplacian_fv_gpu(array1);
+    const Array lap2 = compute_laplacian_fv_gpu(array2);
+
+    Array rhs(array1.shape, 0.f);
+    Array elev_mask(array1.shape, 0.f);
+
+    const int n = array1.size();
+
+    for (int k = 0; k < n; ++k)
+    {
+      const float m = std::clamp(p_mask->vector[k], 0.f, 1.f);
+      rhs.vector[k] = (1.f - m) * lap1.vector[k] + m * lap2.vector[k];
+      elev_mask.vector[k] = 1.f - m;
+    }
+
+    solve_poisson_multigrid(rhs,
+                            out,
+                            &array1,
+                            &elev_mask,
+                            elevation_stiffness,
+                            false,
+                            v_cycles,
+                            pre_sweeps,
+                            post_sweeps,
+                            omega);
+  }
+  else
+  {
+    const Array rhs = compute_laplacian_fv_gpu(array2);
+
+    solve_poisson_multigrid(rhs,
+                            out,
+                            &array1,
+                            nullptr,
+                            elevation_stiffness,
+                            true,
+                            v_cycles,
+                            pre_sweeps,
+                            post_sweeps,
+                            omega);
+  }
+
+  return out;
+}
+
+Texture blend_poisson_multigrid(const Texture &texture1,
+                                const Texture &texture2,
+                                const Array   *p_mask,
+                                float          elevation_stiffness,
+                                int            v_cycles,
+                                int            pre_sweeps,
+                                int            post_sweeps,
+                                float          omega)
+{
+  return blend_texture_channels(
+      texture1,
+      texture2,
+      p_mask,
+      [p_mask, elevation_stiffness, v_cycles, pre_sweeps, post_sweeps, omega](
+          const Array &c1,
+          const Array &c2)
+      {
+        return blend_poisson_multigrid(c1,
+                                       c2,
+                                       p_mask,
+                                       elevation_stiffness,
+                                       v_cycles,
+                                       pre_sweeps,
+                                       post_sweeps,
+                                       omega);
+      });
 }
 
 Array transfer(const Array &source,

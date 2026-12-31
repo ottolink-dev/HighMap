@@ -276,6 +276,51 @@ Texture blend_poisson_bf(const Texture &texture1,
                          const int      iterations = 500,
                          const Array   *p_mask = nullptr);
 
+/**
+ * @brief Seamlessly blends two arrays in the gradient/Laplacian domain using
+ * the GPU Full-Multigrid Poisson solver.
+ *
+ * Faster and better-converged alternative to @ref blend_poisson_bf:
+ * - When @p p_mask is provided (`0` = keep @p array1, `1` = paste @p array2's
+ *   Laplacian, `(0, 1)` = soft screened transition), @p array1 is preserved
+ *   exactly where `mask == 0` and @p array2's features are seamlessly cloned
+ *   where `mask == 1`.
+ * - When @p p_mask is null, the 1-pixel outer domain border is pinned to
+ *   @p array1 and @p array2's interior Laplacian is reconstructed seamlessly
+ *   to match @p array1 along the boundary.
+ *
+ * @param  array1              Base (target) array.
+ * @param  array2              Source (pasted) array whose gradients/Laplacian
+ *                             are transferred.
+ * @param  p_mask              Optional blending mask in `[0, 1]` (`0` = keep
+ *                             @p array1, `1` = insert @p array2).
+ * @param  elevation_stiffness Strength multiplier for soft mask transitions
+ *                             `0 < mask < 1` (default: `1.f`).
+ * @param  v_cycles            Number of finest-level V-cycles after FMG init.
+ * @param  pre_sweeps          Red-Black SOR sweeps before restriction.
+ * @param  post_sweeps         Red-Black SOR sweeps after prolongation.
+ * @param  omega               SOR relaxation factor (default: `1.2f`).
+ * @return                     Seamlessly blended array.
+ */
+Array blend_poisson_multigrid(const Array &array1,
+                              const Array &array2,
+                              const Array *p_mask = nullptr,
+                              float        elevation_stiffness = 1.f,
+                              int          v_cycles = 6,
+                              int          pre_sweeps = 3,
+                              int          post_sweeps = 3,
+                              float        omega = 1.2f);
+
+/// @overload
+Texture blend_poisson_multigrid(const Texture &texture1,
+                                const Texture &texture2,
+                                const Array   *p_mask = nullptr,
+                                float          elevation_stiffness = 1.f,
+                                int            v_cycles = 6,
+                                int            pre_sweeps = 3,
+                                int            post_sweeps = 3,
+                                float          omega = 1.2f);
+
 /*! @brief See hmap::transfer */
 Array transfer(const Array &source,
                const Array &target,
