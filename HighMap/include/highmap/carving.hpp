@@ -118,6 +118,125 @@ void dig_path(Array        &z,
               float         depth = 0.f);
 
 /**
+ * @brief Carve a flat-profile road into a heightmap along a Path.
+ *
+ * Modifies the terrain along @p path so that the road cross-section is flat in
+ * the perpendicular direction across its full @p width, with a consistent
+ * elevation interpolated linearly from the path points' `v` values (plus
+ * @p elevation_shift). Outside the flat roadbed, terrain blends smoothly back
+ * to the original elevation over @p falloff_width using @p radial_profile.
+ *
+ * **Example**
+ * @include ex_dig_road.cpp
+ *
+ * **Result**
+ * @image html ex_dig_road.png
+ *
+ * @param[in,out] z                        Heightmap to modify in place.
+ * @param[in]     path                     Road centerline Path (node `v` holds
+ *                                         target elevation).
+ * @param[in]     width                    Full width of the flat roadbed (in
+ *                                         `uv_rect` units).
+ * @param[in]     falloff_width            Width of the cut/fill embankment
+ *                                         transition outside the roadbed (in
+ *                                         `uv_rect` units).
+ * @param[in]     elevation_shift          Vertical offset added to road
+ *                                         elevation (default: 0).
+ * @param[in]     radial_profile           Radial profile shaping the
+ *                                         embankment transition.
+ * @param[in]     radial_profile_parameter Shape parameter for the radial
+ *                                         profile.
+ * @param[in]     p_noise_r                Optional noise array perturbing the
+ *                                         outer embankment width (can be
+ *                                         nullptr).
+ * @param[out]    p_mask                   Optional output blending mask in
+ *                                         [0, 1] (`1` on the flat roadbed,
+ *                                         tapering to `0` across the
+ *                                         embankment).
+ * @param[in]     tile_size                Tile size in pixels for BVH spatial
+ *                                         partitioning (default: 32).
+ * @param[in]     uv_rect                  Domain UV bounding rectangle.
+ */
+void dig_road(Array        &z,
+              const Path   &path,
+              float         width,
+              float         falloff_width,
+              float         elevation_shift = 0.f,
+              RadialProfile radial_profile = RadialProfile::RP_SMOOTHSTEP,
+              float         radial_profile_parameter = 2.f,
+              const Array  *p_noise_r = nullptr,
+              Array        *p_mask = nullptr,
+              int           tile_size = 32,
+              const UvRect &uv_rect = UvRect::unit());
+
+/**
+ * @brief Carve a flat-profile road network into a heightmap along a Graph.
+ *
+ * Modifies the terrain along every edge of @p graph so that each road segment
+ * is flat in the perpendicular direction with elevation interpolated linearly
+ * from node `v` values (plus @p elevation_shift).
+ *
+ * When @p scale_width_with_edge_weight is `true`, each edge weight is
+ * normalized across the graph to `[min_width_ratio * width, width]`. To keep
+ * the road width continuous at every junction, each node is assigned the
+ * average width of its incident edges, and width is linearly interpolated
+ * between endpoints along each edge.
+ *
+ * **Example**
+ * @include ex_dig_road.cpp
+ *
+ * **Result**
+ * @image html ex_dig_road.png
+ *
+ * @param[in,out] z                            Heightmap to modify in place.
+ * @param[in]     graph                        Road network Graph (node `v`
+ *                                             holds target elevation).
+ * @param[in]     width                        Full width of the flat roadbed
+ *                                             (or maximum width when scaling
+ *                                             by edge weight), in `uv_rect`
+ *                                             units.
+ * @param[in]     falloff_width                Width of the cut/fill embankment
+ *                                             transition outside the roadbed
+ *                                             (in `uv_rect` units).
+ * @param[in]     scale_width_with_edge_weight If `true`, scale road width by
+ *                                             normalized edge weight and
+ *                                             average at nodes for continuity.
+ * @param[in]     min_width_ratio              Minimum width ratio in (0, 1]
+ *                                             for the lowest-weight edge when
+ *                                             weight scaling is enabled.
+ * @param[in]     elevation_shift              Vertical offset added to road
+ *                                             elevation (default: 0).
+ * @param[in]     radial_profile               Radial profile shaping the
+ *                                             embankment transition.
+ * @param[in]     radial_profile_parameter     Shape parameter for the radial
+ *                                             profile.
+ * @param[in]     p_noise_r                    Optional noise array perturbing
+ *                                             the outer embankment width (can
+ *                                             be nullptr).
+ * @param[out]    p_mask                       Optional output blending mask in
+ *                                             [0, 1] (`1` on the flat roadbed,
+ *                                             tapering to `0` across the
+ *                                             embankment).
+ * @param[in]     tile_size                    Tile size in pixels for BVH
+ *                                             spatial partitioning (default:
+ *                                             32).
+ * @param[in]     uv_rect                      Domain UV bounding rectangle.
+ */
+void dig_road(Array        &z,
+              const Graph  &graph,
+              float         width,
+              float         falloff_width,
+              bool          scale_width_with_edge_weight = false,
+              float         min_width_ratio = 0.25f,
+              float         elevation_shift = 0.f,
+              RadialProfile radial_profile = RadialProfile::RP_SMOOTHSTEP,
+              float         radial_profile_parameter = 2.f,
+              const Array  *p_noise_r = nullptr,
+              Array        *p_mask = nullptr,
+              int           tile_size = 32,
+              const UvRect &uv_rect = UvRect::unit());
+
+/**
  * @brief Flattens a heightmap locally around a set of reference points.
  *
  * Each point has its own influence radius. For a given cell, only the points
