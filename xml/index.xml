@@ -3042,7 +3042,15 @@
     <member refid="namespacehmap_1adc2dddf3dbeb30eeed881a4e8249ef12" kind="function"><name>rejection_filter_density</name></member>
     <member refid="namespacehmap_1a7e352e19687bc236a6360e56ec92251e" kind="function"><name>scale</name></member>
     <member refid="namespacehmap_1a9a638ac47c11caaa7cc00ad151cd8356" kind="function"><name>scale</name></member>
+    <member refid="namespacehmap_1ac4e39fe7c9bdd735274d3a9a9faec04e" kind="function"><name>bezier</name></member>
+    <member refid="namespacehmap_1a91fbcc4d788fe33a3370c2ea373224c8" kind="function"><name>bezier_round</name></member>
+    <member refid="namespacehmap_1aa9135f75e817be7d3e1dd0bc0fb2fb57" kind="function"><name>bspline</name></member>
+    <member refid="namespacehmap_1aa368759d58f6410374506095273f599c" kind="function"><name>catmullrom</name></member>
+    <member refid="namespacehmap_1ac7410592d68b092f589579501b839984" kind="function"><name>decimate_vw</name></member>
+    <member refid="namespacehmap_1a12205948b56bce38c3e4583994fcb0bb" kind="function"><name>fractalize</name></member>
     <member refid="namespacehmap_1a65ac914e447e37b43c132cbb46dc841d" kind="function"><name>meanderize</name></member>
+    <member refid="namespacehmap_1a352a51306755c3a598d83766a729b9f3" kind="function"><name>smooth</name></member>
+    <member refid="namespacehmap_1af511b5b147dbeb1099aeeacd409f9d7b" kind="function"><name>squiggle</name></member>
     <member refid="namespacehmap_1ab085d07bc0e897729ca16c0dd2035fe1" kind="function"><name>convert_length_to_pixel</name></member>
     <member refid="namespacehmap_1a24a82a4ea6276f4de7321697b327add4" kind="function"><name>rescale_grid_from_unit_square_to_bbox</name></member>
     <member refid="namespacehmap_1ac39b5e32d90e0351f4124ea61334461d" kind="function"><name>bezier</name></member>
@@ -3812,6 +3820,8 @@
   </compound>
   <compound refid="namespacehmap_1_1_0d352312104241271126217016274240165311153225345362" kind="namespace"><name>hmap::@352312104241271126217016274240165311153225345362</name>
   </compound>
+  <compound refid="namespacehmap_1_1_0d353316143323060320370325375025124345137327306007" kind="namespace"><name>hmap::@353316143323060320370325375025124345137327306007</name>
+  </compound>
   <compound refid="namespacehmap_1_1_0d361020170272115210224020164352305212065303065116" kind="namespace"><name>hmap::@361020170272115210224020164352305212065303065116</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d364223024327072320260366064274036012327377142351" kind="namespace"><name>hmap::@364223024327072320260366064274036012327377142351</name>
@@ -4389,13 +4399,13 @@
   </compound>
   <compound refid="gradient_8hpp" kind="file"><name>gradient.hpp</name>
   </compound>
-  <compound refid="hydrology_8hpp" kind="file"><name>hydrology.hpp</name>
-  </compound>
-  <compound refid="hydrology_2hydrology_8hpp" kind="file"><name>hydrology.hpp</name>
-  </compound>
   <compound refid="flow__fixing_8hpp" kind="file"><name>flow_fixing.hpp</name>
   </compound>
   <compound refid="flow__graph_8hpp" kind="file"><name>flow_graph.hpp</name>
+  </compound>
+  <compound refid="hydrology_8hpp" kind="file"><name>hydrology.hpp</name>
+  </compound>
+  <compound refid="hydrology_2hydrology_8hpp" kind="file"><name>hydrology.hpp</name>
   </compound>
   <compound refid="river__network_8hpp" kind="file"><name>river_network.hpp</name>
   </compound>
@@ -4511,29 +4521,29 @@
   </compound>
   <compound refid="texture_8hpp" kind="file"><name>texture.hpp</name>
   </compound>
+  <compound refid="transform_8hpp" kind="file"><name>transform.hpp</name>
+  </compound>
+  <compound refid="transform_2transform_8hpp" kind="file"><name>transform.hpp</name>
+  </compound>
   <compound refid="advection__particle_8hpp" kind="file"><name>advection_particle.hpp</name>
   </compound>
   <compound refid="terrain__alignment_8hpp" kind="file"><name>terrain_alignment.hpp</name>
   </compound>
   <compound refid="texture__transform_8hpp" kind="file"><name>texture_transform.hpp</name>
   </compound>
-  <compound refid="transform_8hpp" kind="file"><name>transform.hpp</name>
-  </compound>
-  <compound refid="transform_2transform_8hpp" kind="file"><name>transform.hpp</name>
-  </compound>
   <compound refid="warp_8hpp" kind="file"><name>warp.hpp</name>
   </compound>
   <compound refid="vectors_8hpp" kind="file"><name>vectors.hpp</name>
+  </compound>
+  <compound refid="virtual__array_8hpp" kind="file"><name>virtual_array.hpp</name>
+  </compound>
+  <compound refid="virtual__array_2virtual__array_8hpp" kind="file"><name>virtual_array.hpp</name>
   </compound>
   <compound refid="communicator_8hpp" kind="file"><name>communicator.hpp</name>
   </compound>
   <compound refid="tile__storage_8hpp" kind="file"><name>tile_storage.hpp</name>
   </compound>
   <compound refid="tile__worker_8hpp" kind="file"><name>tile_worker.hpp</name>
-  </compound>
-  <compound refid="virtual__array_8hpp" kind="file"><name>virtual_array.hpp</name>
-  </compound>
-  <compound refid="virtual__array_2virtual__array_8hpp" kind="file"><name>virtual_array.hpp</name>
   </compound>
   <compound refid="virtual__array_8inl" kind="file"><name>virtual_array.inl</name>
     <member refid="virtual__array_8inl_1ab533899554e393dbefccf9a5602faa39" kind="function"><name>for_each_tile</name></member>
@@ -5829,6 +5839,7 @@
     <member refid="test__graph_8cpp_1a567d61cf008799f2cd8db270997d2217" kind="function"><name>TEST</name></member>
     <member refid="test__graph_8cpp_1ac7ae41d0b95a1a0a2f737c4f9dd807b9" kind="function"><name>TEST</name></member>
     <member refid="test__graph_8cpp_1a7a0ae020d119cfe37d69cb438ae7e87f" kind="function"><name>TEST</name></member>
+    <member refid="test__graph_8cpp_1a62f16e143672d68f440edbe3c5c246f2" kind="function"><name>TEST</name></member>
   </compound>
   <compound refid="test__grids_8cpp" kind="file"><name>test_grids.cpp</name>
     <member refid="test__grids_8cpp_1a6a740a6a66a5f44d8f94a658161450dc" kind="function"><name>TEST</name></member>

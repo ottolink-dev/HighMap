@@ -12,7 +12,7 @@ var searchData=
   ['debris_20flow_9',['Hillslope Processes and Debris Flow',['..//home/runner/work/HighMap/HighMap/docs/content/dev/hydraulic_mise.md#autotoc_md26',1,'']]],
   ['decasteljau_10',['DECASTELJAU',['../namespacehmap.html#aa78bf111867e13c63d8bd2ec005ad6c8a29d7faf9b49a89c11c9bc3e3f2190e23',1,'hmap']]],
   ['decasteljau_11',['decasteljau',['../namespacehmap.html#af9b55527f8d0f1c01d110b3144ee7d91',1,'hmap']]],
-  ['decimate_5fvw_12',['decimate_vw',['../namespacehmap.html#a862fef5e0387bea9358648fc7aa5680b',1,'hmap']]],
+  ['decimate_5fvw_12',['decimate_vw',['../namespacehmap.html#ac7410592d68b092f589579501b839984',1,'hmap::decimate_vw(const Graph &amp;graph, int n_points_target=3)'],['../namespacehmap.html#a862fef5e0387bea9358648fc7aa5680b',1,'hmap::decimate_vw(const Path &amp;path, int n_points_target=3)']]],
   ['decision_13',['4. Overall Decision',['..//home/runner/work/HighMap/HighMap/docs/content/dev/investigations/fft_convolution_and_morphology.md#autotoc_md83',1,'']]],
   ['deep_20dives_14',['Deep Dives',['../md_docs_2content_2dev_2hydraulic__comparison.html#autotoc_md20',1,'3. Algorithm Deep Dives'],['../md_docs_2content_2dev_2architecture.html#autotoc_md14',1,'4. Subsystem Deep Dives']]],
   ['default_5fparallel_5fthreshold_15',['DEFAULT_PARALLEL_THRESHOLD',['../namespacehmap.html#a598674f9bd8c10f77aba4cfdd5b8b943',1,'hmap']]],

@@ -174,7 +174,7 @@ var searchData=
   ['formulation_20and_20kinematics_171',['2. Theoretical Formulation and Kinematics',['../md_docs_2content_2dev_2hydraulic__mise.html#autotoc_md23',1,'']]],
   ['foundational_20math_172',['Foundational Math',['../md_docs_2content_2dev_2architecture.html#autotoc_md4',1,'']]],
   ['foundations_173',['1. Physical Foundations',['../md_docs_2content_2dev_2thermal__erosion.html#autotoc_md95',1,'']]],
-  ['fractalize_174',['fractalize',['../namespacehmap.html#ac22d0f4aad43d4eabaf88779f53ce7e3',1,'hmap']]],
+  ['fractalize_174',['fractalize',['../namespacehmap.html#a12205948b56bce38c3e4583994fcb0bb',1,'hmap::fractalize(const Graph &amp;graph, int iterations, std::uint32_t seed, float sigma=0.2f, int orientation=0, float persistence=1.f, Array *p_control_field=nullptr, const BBox2D &amp;bbox=BBox2D{}, bool bounded=false)'],['../namespacehmap.html#ac22d0f4aad43d4eabaf88779f53ce7e3',1,'hmap::fractalize(const Path &amp;path, int iterations, std::uint32_t seed, float sigma=0.2f, int orientation=0, float persistence=1.f, Array *p_control_field=nullptr, const BBox2D &amp;bbox=BBox2D{}, bool bounded=false)']]],
   ['frame_175',['CoordFrame (&lt;span class=&quot;tt&quot;&gt;CoordFrame&lt;/span&gt; Oriented Local Frame)',['../md_docs_2content_2getting__started_2core__concepts.html#autotoc_md146',1,'']]],
   ['from_5farray_176',['from_array',['../structhmap_1_1VirtualArray.html#ab685dda55aa7c9797d2a77e5d75d66c4',1,'hmap::VirtualArray']]],
   ['from_5farray_5fbicubic_177',['from_array_bicubic',['../structhmap_1_1VirtualArray.html#a7753aef78b80e55ac2114ec8970ba765',1,'hmap::VirtualArray']]],

@@ -1,5 +1,13 @@
 var NAVTREEINDEX22 =
 {
+"structhmap_1_1PoiGenerationOptions.html#a8707c8878629d5b15773374a76ced6c1":[20,0,0,34,9],
+"structhmap_1_1PoiGenerationOptions.html#a8707c8878629d5b15773374a76ced6c1":[21,0,0,32,9],
+"structhmap_1_1PoiGenerationOptions.html#aa488292ec1d131cfc8f12eabde6bfab1":[20,0,0,34,7],
+"structhmap_1_1PoiGenerationOptions.html#aa488292ec1d131cfc8f12eabde6bfab1":[21,0,0,32,7],
+"structhmap_1_1PoiGenerationOptions.html#ab073c0dfaee027ff684bfbe1d93b48df":[20,0,0,34,1],
+"structhmap_1_1PoiGenerationOptions.html#ab073c0dfaee027ff684bfbe1d93b48df":[21,0,0,32,1],
+"structhmap_1_1PoiGenerationOptions.html#ab3d1c00b9a3863a7bc65f8dffcd13192":[20,0,0,34,2],
+"structhmap_1_1PoiGenerationOptions.html#ab3d1c00b9a3863a7bc65f8dffcd13192":[21,0,0,32,2],
 "structhmap_1_1PoiGenerationOptions.html#abc8b76f36b0cfffff661b0c60da41c85":[20,0,0,34,4],
 "structhmap_1_1PoiGenerationOptions.html#abc8b76f36b0cfffff661b0c60da41c85":[21,0,0,32,4],
 "structhmap_1_1PoiGenerationOptions.html#afbd6a278dd2b261653676ee7fd35e8a4":[20,0,0,34,6],
@@ -241,13 +249,5 @@ var NAVTREEINDEX22 =
 "structhmap_1_1Segment2D.html#a441cb575bfe1c2aa4909c1993c6767cb":[20,0,0,74,14],
 "structhmap_1_1Segment2D.html#a441cb575bfe1c2aa4909c1993c6767cb":[21,0,0,72,14],
 "structhmap_1_1Segment2D.html#a6b8491ff4e346c8f696ad62d61647be3":[20,0,0,74,2],
-"structhmap_1_1Segment2D.html#a6b8491ff4e346c8f696ad62d61647be3":[21,0,0,72,2],
-"structhmap_1_1Segment2D.html#a9b492c46a400a16b19bff04228a9a8a7":[20,0,0,74,4],
-"structhmap_1_1Segment2D.html#a9b492c46a400a16b19bff04228a9a8a7":[21,0,0,72,4],
-"structhmap_1_1Segment2D.html#a9f3a8b48e800252900a53ba868752acc":[20,0,0,74,0],
-"structhmap_1_1Segment2D.html#a9f3a8b48e800252900a53ba868752acc":[21,0,0,72,0],
-"structhmap_1_1Segment2D.html#aa52a24826685ac61b27955a58035c96b":[20,0,0,74,3],
-"structhmap_1_1Segment2D.html#aa52a24826685ac61b27955a58035c96b":[21,0,0,72,3],
-"structhmap_1_1Segment2D.html#aa99e4b2cead381642c43a7dc2089756b":[20,0,0,74,1],
-"structhmap_1_1Segment2D.html#aa99e4b2cead381642c43a7dc2089756b":[21,0,0,72,1]
+"structhmap_1_1Segment2D.html#a6b8491ff4e346c8f696ad62d61647be3":[21,0,0,72,2]
 };

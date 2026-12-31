@@ -5,7 +5,7 @@ var searchData=
   ['capacity_2',['capacity',['../classhmap_1_1Cloud.html#a1544c5da7b03e5f5f914250707ce2bf0',1,'hmap::Cloud::capacity()'],['../classhmap_1_1ScatterField.html#a4b0b89b201933ba38fca49778708a6fe',1,'hmap::ScatterField::capacity()']]],
   ['carve_5friver_3',['carve_river',['../namespacehmap.html#ad23bf5b2e2012112265dc0dc9efd8bab',1,'hmap']]],
   ['carve_5friverbed_4',['carve_riverbed',['../namespacehmap.html#a70e5aa1009c3de1d301e0a8994dd8b03',1,'hmap']]],
-  ['catmullrom_5',['catmullrom',['../namespacehmap.html#a9b14eb25556ef745f1e606bbe8d41dcb',1,'hmap']]],
+  ['catmullrom_5',['catmullrom',['../namespacehmap.html#aa368759d58f6410374506095273f599c',1,'hmap::catmullrom(const Graph &amp;graph, int edge_divisions=10, Path::EdgeDivisionMode edm=Path::EdgeDivisionMode::EDM_PER_EDGE)'],['../namespacehmap.html#a9b14eb25556ef745f1e606bbe8d41dcb',1,'hmap::catmullrom(const Path &amp;path, int edge_divisions=10, Path::EdgeDivisionMode edm=Path::EdgeDivisionMode::EDM_PER_EDGE)']]],
   ['cbegin_6',['cbegin',['../classhmap_1_1Cloud.html#ad8e5ec7f623ca5fabb20bc20929fb465',1,'hmap::Cloud::cbegin()'],['../classhmap_1_1ScatterField.html#aa5519518eacf3f4801f376eac6d2951f',1,'hmap::ScatterField::cbegin()']]],
   ['ceil_5fdiv_7',['ceil_div',['../namespacehmap.html#a6294951db2b05d8b1081e4d865c11244',1,'hmap']]],
   ['cell_5fcenter_8',['cell_center',['../structhmap_1_1UvTile.html#a1df08f52d9449485b9bbb2970002ac00',1,'hmap::UvTile']]],

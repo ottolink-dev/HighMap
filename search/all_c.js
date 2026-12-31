@@ -18,7 +18,7 @@ var searchData=
   ['carving_2ehpp_15',['carving.hpp',['../carving_8hpp.html',1,'']]],
   ['cascade_20hydraulic_5fparticle_5fmultiscale_16',['Multi-Scale Cascade (&lt;span class=&quot;tt&quot;&gt;hydraulic_particle_multiscale&lt;/span&gt;)',['../md_docs_2content_2dev_2hydraulic__particle.html#autotoc_md46',1,'']]],
   ['catmullrom_17',['CATMULLROM',['../namespacehmap.html#aa78bf111867e13c63d8bd2ec005ad6c8ade9a39922b4750c41f14969a3686fc29',1,'hmap']]],
-  ['catmullrom_18',['catmullrom',['../namespacehmap.html#a9b14eb25556ef745f1e606bbe8d41dcb',1,'hmap']]],
+  ['catmullrom_18',['catmullrom',['../namespacehmap.html#aa368759d58f6410374506095273f599c',1,'hmap::catmullrom(const Graph &amp;graph, int edge_divisions=10, Path::EdgeDivisionMode edm=Path::EdgeDivisionMode::EDM_PER_EDGE)'],['../namespacehmap.html#a9b14eb25556ef745f1e606bbe8d41dcb',1,'hmap::catmullrom(const Path &amp;path, int edge_divisions=10, Path::EdgeDivisionMode edm=Path::EdgeDivisionMode::EDM_PER_EDGE)']]],
   ['cause_20analysis_19',['Root Cause Analysis',['../md_docs_2content_2dev_2investigations_2bvh2d__path__sdf.html#autotoc_md71',1,'']]],
   ['cavity_20',['cavity',['../structhmap_1_1TerrainTextureParams.html#ae5df313448151b2bc37c1d9d691ac9da',1,'hmap::TerrainTextureParams']]],
   ['cbegin_21',['cbegin',['../classhmap_1_1Cloud.html#ad8e5ec7f623ca5fabb20bc20929fb465',1,'hmap::Cloud::cbegin()'],['../classhmap_1_1ScatterField.html#aa5519518eacf3f4801f376eac6d2951f',1,'hmap::ScatterField::cbegin()']]],

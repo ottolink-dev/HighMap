@@ -83,7 +83,7 @@ var searchData=
   ['format_5ffixed_5fwidth_80',['format_fixed_width',['../namespacehmap_1_1log_1_1detail.html#a858f9b2b03b26e0801a2b3bc6d137db5',1,'hmap::log::detail']]],
   ['format_5fstring_5fwith_5floc_81',['format_string_with_loc',['../structhmap_1_1log_1_1format__string__with__loc.html#a9f42302c10cfeed598d216bf879c4ea9',1,'hmap::log::format_string_with_loc']]],
   ['format_5fsummary_82',['format_summary',['../classhmap_1_1ScatterField.html#a5a0d17eed8bd01d646f0254cc7853b38',1,'hmap::ScatterField']]],
-  ['fractalize_83',['fractalize',['../namespacehmap.html#ac22d0f4aad43d4eabaf88779f53ce7e3',1,'hmap']]],
+  ['fractalize_83',['fractalize',['../namespacehmap.html#a12205948b56bce38c3e4583994fcb0bb',1,'hmap::fractalize(const Graph &amp;graph, int iterations, std::uint32_t seed, float sigma=0.2f, int orientation=0, float persistence=1.f, Array *p_control_field=nullptr, const BBox2D &amp;bbox=BBox2D{}, bool bounded=false)'],['../namespacehmap.html#ac22d0f4aad43d4eabaf88779f53ce7e3',1,'hmap::fractalize(const Path &amp;path, int iterations, std::uint32_t seed, float sigma=0.2f, int orientation=0, float persistence=1.f, Array *p_control_field=nullptr, const BBox2D &amp;bbox=BBox2D{}, bool bounded=false)']]],
   ['from_5farray_84',['from_array',['../structhmap_1_1VirtualArray.html#ab685dda55aa7c9797d2a77e5d75d66c4',1,'hmap::VirtualArray']]],
   ['from_5farray_5fbicubic_85',['from_array_bicubic',['../structhmap_1_1VirtualArray.html#a7753aef78b80e55ac2114ec8970ba765',1,'hmap::VirtualArray']]],
   ['from_5farray_5fbilinear_86',['from_array_bilinear',['../structhmap_1_1VirtualArray.html#a6b79aa001d876e725effb0e5659ffc44',1,'hmap::VirtualArray']]],
