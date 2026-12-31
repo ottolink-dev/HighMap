@@ -62,61 +62,85 @@ inline glm::ivec2 uv_to_cell(glm::vec2     xy,
   return {i, j};
 }
 
-float point_segment_distance_sq(glm::vec2 p, glm::vec2 a, glm::vec2 b)
-{
-  const glm::vec2 ab = b - a;
-  const float     len2 = ab.x * ab.x + ab.y * ab.y;
-
-  if (len2 <= 1e-18f)
-  {
-    const glm::vec2 ap = p - a;
-    return ap.x * ap.x + ap.y * ap.y;
-  }
-
-  const float t = std::clamp(((p.x - a.x) * ab.x + (p.y - a.y) * ab.y) / len2,
-                             0.f,
-                             1.f);
-  const glm::vec2 proj = a + t * ab;
-  const glm::vec2 diff = p - proj;
-
-  return diff.x * diff.x + diff.y * diff.y;
-}
-
 void douglas_peucker_mark(const std::vector<ReachVertex> &pts,
                           size_t                          first,
                           size_t                          last,
                           float                           tol2,
+                          const Array                    &z,
+                          const UvRect                   &uv_rect,
+                          float                           z_tol,
                           std::vector<std::uint8_t>      &keep)
 {
   if (last <= first + 1) return;
 
   const glm::vec2 a(pts[first].x, pts[first].y);
   const glm::vec2 b(pts[last].x, pts[last].y);
+  const glm::vec2 ab = b - a;
+  const float     len2 = ab.x * ab.x + ab.y * ab.y;
+  const float     za = pts[first].z;
+  const float     zb = pts[last].z;
 
   size_t best_idx = first;
   float  max_d2 = -1.f;
 
+  size_t best_z_idx = first;
+  float  max_z_excess = -1.f;
+
   for (size_t k = first + 1; k < last; ++k)
   {
-    const float d2 = point_segment_distance_sq({pts[k].x, pts[k].y}, a, b);
+    const glm::vec2 p(pts[k].x, pts[k].y);
+    const float     t = (len2 > 1e-18f)
+                            ? std::clamp(((p.x - a.x) * ab.x +
+                                          (p.y - a.y) * ab.y) /
+                                             len2,
+                                         0.f,
+                                         1.f)
+                            : 0.f;
+
+    const glm::vec2 proj = a + t * ab;
+    const glm::vec2 diff = p - proj;
+    const float     d2 = diff.x * diff.x + diff.y * diff.y;
 
     if (d2 > max_d2)
     {
       max_d2 = d2;
       best_idx = k;
     }
+
+    if (z_tol > 0.f)
+    {
+      const float z_seg = z.get_value_bilinear(proj.x, proj.y, uv_rect);
+      const float z_interp = za + t * (zb - za);
+      const float excess = std::max(z_seg - z_interp, z_seg - pts[k].z);
+
+      if (excess > max_z_excess)
+      {
+        max_z_excess = excess;
+        best_z_idx = k;
+      }
+    }
   }
 
+  size_t split_idx = first;
+
   if (max_d2 > tol2)
+    split_idx = best_idx;
+  else if (z_tol > 0.f && max_z_excess > z_tol)
+    split_idx = best_z_idx;
+
+  if (split_idx > first)
   {
-    keep[best_idx] = 1;
-    douglas_peucker_mark(pts, first, best_idx, tol2, keep);
-    douglas_peucker_mark(pts, best_idx, last, tol2, keep);
+    keep[split_idx] = 1;
+    douglas_peucker_mark(pts, first, split_idx, tol2, z, uv_rect, z_tol, keep);
+    douglas_peucker_mark(pts, split_idx, last, tol2, z, uv_rect, z_tol, keep);
   }
 }
 
 std::vector<ReachVertex> simplify_reach(const std::vector<ReachVertex> &pts,
-                                        float tolerance)
+                                        float                           tolerance,
+                                        const Array                    &z,
+                                        const UvRect                   &uv_rect,
+                                        float                           z_tol)
 {
   if (pts.size() <= 2 || tolerance <= 0.f) return pts;
 
@@ -124,7 +148,14 @@ std::vector<ReachVertex> simplify_reach(const std::vector<ReachVertex> &pts,
   keep.front() = 1;
   keep.back() = 1;
 
-  douglas_peucker_mark(pts, 0, pts.size() - 1, tolerance * tolerance, keep);
+  douglas_peucker_mark(pts,
+                       0,
+                       pts.size() - 1,
+                       tolerance * tolerance,
+                       z,
+                       uv_rect,
+                       z_tol,
+                       keep);
 
   std::vector<ReachVertex> out;
   out.reserve(pts.size());
@@ -140,23 +171,30 @@ float sample_local_slope(const Array  &z,
                          float         y,
                          const UvRect &uv_rect)
 {
+  constexpr int   dx8[8] = {1, 1, 0, -1, -1, -1, 0, 1};
+  constexpr int   dy8[8] = {0, 1, 1, 1, 0, -1, -1, -1};
+  constexpr float inv_d8[8] =
+      {1.f, 0.70710678f, 1.f, 0.70710678f, 1.f, 0.70710678f, 1.f, 0.70710678f};
+
   const int        nx = z.shape.x;
   const int        ny = z.shape.y;
   const glm::ivec2 ij = uv_to_cell({x, y}, nx, ny, uv_rect);
+  const float      zc = z(ij.x, ij.y);
 
-  const int i0 = std::max(0, ij.x - 1);
-  const int i1 = std::min(nx - 1, ij.x + 1);
-  const int j0 = std::max(0, ij.y - 1);
-  const int j1 = std::min(ny - 1, ij.y + 1);
+  float max_slope = 0.f;
 
-  const float dx = (i1 > i0) ? (z(i1, ij.y) - z(i0, ij.y)) /
-                                   static_cast<float>(i1 - i0)
-                             : 0.f;
-  const float dy = (j1 > j0) ? (z(ij.x, j1) - z(ij.x, j0)) /
-                                   static_cast<float>(j1 - j0)
-                             : 0.f;
+  for (int k = 0; k < 8; ++k)
+  {
+    const int xx = ij.x + dx8[k];
+    const int yy = ij.y + dy8[k];
 
-  return std::sqrt(dx * dx + dy * dy);
+    if (xx < 0 || yy < 0 || xx >= nx || yy >= ny) continue;
+
+    const float s = std::abs(z(xx, yy) - zc) * inv_d8[k];
+    if (s > max_slope) max_slope = s;
+  }
+
+  return max_slope;
 }
 
 float sample_valley_elevation(const Array  &z,
@@ -214,8 +252,38 @@ void smooth_reach(std::vector<ReachVertex> &pts,
       const float mx = 0.5f * (pts[k - 1].x + pts[k + 1].x);
       const float my = 0.5f * (pts[k - 1].y + pts[k + 1].y);
 
-      next[k].x = pts[k].x + w * (mx - pts[k].x);
-      next[k].y = pts[k].y + w * (my - pts[k].y);
+      const float z_cur = z.get_value_bilinear(pts[k].x,
+                                               pts[k].y,
+                                               config.uv_rect);
+      const float z_mid = 0.5f * (pts[k - 1].z + pts[k + 1].z);
+      const float z_allow = std::max(z_cur, z_mid) +
+                            0.25f * std::abs(pts[k - 1].z - pts[k + 1].z);
+
+      float step = w;
+      float cand_x = pts[k].x;
+      float cand_y = pts[k].y;
+      float cand_z = pts[k].z;
+
+      for (int attempt = 0; attempt < 4; ++attempt)
+      {
+        const float tx = pts[k].x + step * (mx - pts[k].x);
+        const float ty = pts[k].y + step * (my - pts[k].y);
+        const float z_cand = z.get_value_bilinear(tx, ty, config.uv_rect);
+
+        if (z_cand <= z_allow)
+        {
+          cand_x = tx;
+          cand_y = ty;
+          cand_z = z_cand;
+          break;
+        }
+
+        step *= 0.5f;
+      }
+
+      next[k].x = cand_x;
+      next[k].y = cand_y;
+      next[k].z = cand_z;
     }
 
     pts.swap(next);
@@ -806,14 +874,24 @@ RiverNetwork extract_river_network(const Array              &z,
 
   if (raw_reaches.empty()) return net;
 
-  // refine geometry of each reach while keeping topological endpoints pinned
+  // refine geometry of each reach while keeping topological endpoints pinned:
+  // smooth on the dense grid polyline first (elevation-constrained), then
+  // simplify with terrain-elevation awareness so segments cannot cut across
+  // canyon walls or narrow carved breaches
+  const float z_range = z.max() - z.min();
+  const float simplify_z_tol = std::max(0.005f * z_range, 1e-5f);
+
   for (auto &rr : raw_reaches)
   {
-    if (config.simplify_tolerance > 0.f)
-      rr.vertices = simplify_reach(rr.vertices, config.simplify_tolerance);
-
     if (config.smooth_iterations > 0 && config.smooth_strength > 0.f)
       smooth_reach(rr.vertices, z, config);
+
+    if (config.simplify_tolerance > 0.f)
+      rr.vertices = simplify_reach(rr.vertices,
+                                   config.simplify_tolerance,
+                                   z,
+                                   config.uv_rect,
+                                   simplify_z_tol);
 
     // resample interior elevations from z
     for (size_t k = 1; k + 1 < rr.vertices.size(); ++k)
