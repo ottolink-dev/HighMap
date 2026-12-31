@@ -1,6 +1,7 @@
 #include <cmath>
 
 #include "highmap/carving.hpp"
+#include "highmap/hydrology/flow_fixing.hpp"
 #include "highmap/hydrology/river_network.hpp"
 #include "highmap/primitives.hpp"
 #include "highmap/range.hpp"
@@ -288,4 +289,145 @@ TEST(RiverNetwork, MeanderizeBeforeCarve)
                     &mask);
 
   EXPECT_GT(mask.max(), 0.f);
+}
+
+TEST(RiverNetwork, FollowsPriorityFloodBreaches)
+{
+  const int   nx = 256;
+  const int   ny = 256;
+  hmap::Array z = hmap::noise_fbm(hmap::NoiseType::PERLIN,
+                                  {nx, ny},
+                                  {4.f, 4.f},
+                                  1);
+  z += hmap::circus({nx, ny});
+  hmap::remap(z);
+
+  for (bool carve_banks : {false, true})
+  {
+    const hmap::Array z_fixed = hmap::flow_fixing_priority_flood(z,
+                                                                 1e-4f,
+                                                                 1.f,
+                                                                 true,
+                                                                 carve_banks,
+                                                                 0.05f,
+                                                                 0.02f);
+
+    hmap::RiverNetworkConfig cfg;
+    cfg.area_threshold = 0.005f;
+
+    const hmap::RiverNetwork net = hmap::extract_river_network(z_fixed, cfg);
+    ASSERT_FALSE(net.empty());
+    verify_network_invariants(net);
+    EXPECT_TRUE(net.get_lake_inlets().empty());
+
+    // verify segments along carved breaches stay inside the breach channel
+    int stray_samples = 0;
+    int total_samples = 0;
+
+    for (const auto &reach : net.reaches)
+    {
+      for (size_t k = 1; k < reach.node_indices.size(); ++k)
+      {
+        const auto &a = net.graph[reach.node_indices[k - 1]];
+        const auto &b = net.graph[reach.node_indices[k]];
+
+        const int ax = std::clamp(static_cast<int>(std::round(a.x * (nx - 1))),
+                                  0,
+                                  nx - 1);
+        const int ay = std::clamp(static_cast<int>(std::round(a.y * (ny - 1))),
+                                  0,
+                                  ny - 1);
+        const int bx = std::clamp(static_cast<int>(std::round(b.x * (nx - 1))),
+                                  0,
+                                  nx - 1);
+        const int by = std::clamp(static_cast<int>(std::round(b.y * (ny - 1))),
+                                  0,
+                                  ny - 1);
+
+        const bool near_carved = (z_fixed(ax, ay) < z(ax, ay) - 1e-3f) ||
+                                 (z_fixed(bx, by) < z(bx, by) - 1e-3f);
+        if (!near_carved) continue;
+
+        const float dx = (b.x - a.x) * static_cast<float>(nx - 1);
+        const float dy = (b.y - a.y) * static_cast<float>(ny - 1);
+        const int   steps = std::max(
+            1,
+            static_cast<int>(std::ceil(std::sqrt(dx * dx + dy * dy) * 2.f)));
+
+        for (int s = 0; s <= steps; ++s)
+        {
+          const float t = static_cast<float>(s) / static_cast<float>(steps);
+          const float px = std::clamp((a.x + t * (b.x - a.x)) *
+                                          static_cast<float>(nx - 1),
+                                      0.f,
+                                      static_cast<float>(nx - 1));
+          const float py = std::clamp((a.y + t * (b.y - a.y)) *
+                                          static_cast<float>(ny - 1),
+                                      0.f,
+                                      static_cast<float>(ny - 1));
+          const float pv = a.v + t * (b.v - a.v);
+
+          const int i0 = static_cast<int>(std::floor(px));
+          const int j0 = static_cast<int>(std::floor(py));
+          const int i1 = std::min(i0 + 1, nx - 1);
+          const int j1 = std::min(j0 + 1, ny - 1);
+
+          const float z_quad_min = std::min({z_fixed(i0, j0),
+                                             z_fixed(i1, j0),
+                                             z_fixed(i0, j1),
+                                             z_fixed(i1, j1)});
+
+          ++total_samples;
+          if (z_quad_min - pv > 0.02f) ++stray_samples;
+        }
+      }
+    }
+
+    ASSERT_GT(total_samples, 0);
+    const float stray_ratio = static_cast<float>(stray_samples) /
+                              static_cast<float>(total_samples);
+    EXPECT_LT(stray_ratio, 0.02f);
+  }
+}
+
+TEST(RiverNetwork, ZeroTalusBreachAndZeroFlat)
+{
+  // 1. 0.f-elevation flat enclosed by a ring must drain cleanly (no FTZ/DAZ
+  //    subnormal collapse in FlowGraph::flood)
+  const int   n_flat = 32;
+  hmap::Array z_flat({n_flat, n_flat}, 0.f);
+
+  for (int j = 8; j <= 24; ++j)
+  {
+    for (int i = 8; i <= 24; ++i)
+    {
+      if (i == 8 || i == 24 || j == 8 || j == 24) z_flat(i, j) = 1.f;
+    }
+  }
+
+  hmap::FlowGraph fg_flat;
+  fg_flat.resize(n_flat, n_flat);
+  fg_flat.flood(z_flat, nullptr, false, true, true);
+  fg_flat.receivers_steepest();
+
+  for (int i = 0; i < n_flat * n_flat; ++i)
+  {
+    if (!(fg_flat.flag[i] & hmap::F_OUTLET))
+    {
+      EXPECT_NE(fg_flat.rcv[i], i);
+    }
+  }
+
+  // 2. 0-talus priority-flood breach must not produce spurious pits/lakes
+  hmap::Array z = make_terrain_with_lake(96, 96);
+  const hmap::Array z_fixed =
+      hmap::flow_fixing_priority_flood(z, 0.f, 1.f, true, false);
+
+  hmap::FlowGraph fg_breach;
+  fg_breach.resize(96, 96);
+  fg_breach.flood(z_fixed, nullptr, false, true, true);
+  fg_breach.receivers_steepest();
+
+  EXPECT_EQ(fg_breach.pit_cells, 0);
+  EXPECT_TRUE(fg_breach.lake_outlet.empty());
 }

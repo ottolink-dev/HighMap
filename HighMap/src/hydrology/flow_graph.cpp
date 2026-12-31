@@ -109,7 +109,7 @@ void FlowGraph::flood(const Array   &z_arr,
     }
     else
     {
-      heap.push(float_key(z[i]), i);
+      heap.push(float_key_clean(z[i]), i);
     }
   };
 
@@ -205,7 +205,7 @@ void FlowGraph::flood(const Array   &z_arr,
     rank[c] = count;
     order[count++] = c;
 
-    const float zc_eps = next_up(zf_v[c]);
+    const float zc_eps = next_above_normal(zf_v[c]);
     const int   cx = c % nx;
     const int   cy = c / nx;
 
@@ -218,7 +218,7 @@ void FlowGraph::flood(const Array   &z_arr,
       const int j = y * nx + x;
       if (flag[j] & F_CLOSED) continue;
 
-      if (z[j] <= zc_eps)
+      if (z[j] <= zf_v[c])
       {
         // cell is inside a depression: raise to spill level and enqueue in
         // pit queue or min-heap
