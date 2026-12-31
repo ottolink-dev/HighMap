@@ -381,6 +381,109 @@ private:
 };
 
 /**
+ * @brief Smooth a Graph using Bezier curves while keeping topological
+ * junctions and endpoints pinned.
+ *
+ * @param  graph           Input 2D graph.
+ * @param  curvature_ratio Amount of curvature, typically within [-1, 1]
+ *                         (default: 0.3).
+ * @param  edge_divisions  Number of edge subdivisions per edge (default: 10).
+ * @param  edm             Edge division mode (default: EDM_PER_EDGE).
+ * @return                 Smoothed Graph with preserved junctions.
+ */
+Graph bezier(
+    const Graph           &graph,
+    float                  curvature_ratio = 0.3f,
+    int                    edge_divisions = 10,
+    Path::EdgeDivisionMode edm = Path::EdgeDivisionMode::EDM_PER_EDGE);
+
+/**
+ * @brief Smooth a Graph using Bezier curves (alternative method) while keeping
+ * topological junctions and endpoints pinned.
+ *
+ * @param  graph           Input 2D graph.
+ * @param  curvature_ratio Amount of curvature, typically within [-1, 1]
+ *                         (default: 0.3).
+ * @param  edge_divisions  Number of edge subdivisions per edge (default: 10).
+ * @param  edm             Edge division mode (default: EDM_PER_EDGE).
+ * @return                 Smoothed Graph with preserved junctions.
+ */
+Graph bezier_round(
+    const Graph           &graph,
+    float                  curvature_ratio = 0.3f,
+    int                    edge_divisions = 10,
+    Path::EdgeDivisionMode edm = Path::EdgeDivisionMode::EDM_PER_EDGE);
+
+/**
+ * @brief Smooth a Graph using B-Spline curves while keeping topological
+ * junctions and endpoints pinned.
+ *
+ * @param  graph          Input 2D graph.
+ * @param  edge_divisions Number of subdivisions per edge (default: 10).
+ * @param  edm            Edge division mode (default: EDM_PER_EDGE).
+ * @return                Smoothed Graph with preserved junctions.
+ */
+Graph bspline(
+    const Graph           &graph,
+    int                    edge_divisions = 10,
+    Path::EdgeDivisionMode edm = Path::EdgeDivisionMode::EDM_PER_EDGE);
+
+/**
+ * @brief Smooth a Graph using Catmull-Rom curves while keeping topological
+ * junctions and endpoints pinned.
+ *
+ * @param  graph          Input 2D graph.
+ * @param  edge_divisions Number of subdivisions per edge (default: 10).
+ * @param  edm            Edge division mode (default: EDM_PER_EDGE).
+ * @return                Smoothed Graph with preserved junctions.
+ */
+Graph catmullrom(
+    const Graph           &graph,
+    int                    edge_divisions = 10,
+    Path::EdgeDivisionMode edm = Path::EdgeDivisionMode::EDM_PER_EDGE);
+
+/**
+ * @brief Simplify each unbranched chain of a Graph using the
+ * Visvalingam-Whyatt algorithm while keeping topological junctions and
+ * endpoints pinned.
+ *
+ * @param  graph           Input 2D graph.
+ * @param  n_points_target Target number of points per chain (default: 3).
+ * @return                 Decimated Graph with preserved junctions.
+ */
+Graph decimate_vw(const Graph &graph, int n_points_target = 3);
+
+/**
+ * @brief Apply fractalization to each unbranched chain of a Graph while keeping
+ * topological junctions and endpoints pinned.
+ *
+ * @param  graph           Input 2D graph.
+ * @param  iterations      Number of fractalization iterations.
+ * @param  seed            Base seed for deterministic per-chain
+ *                         fractalization.
+ * @param  sigma           Standard deviation of the Gaussian displacement
+ *                         (default: 0.2).
+ * @param  orientation     Displacement direction: 0 random, 1 inflation, -1
+ *                         deflation (default: 0).
+ * @param  persistence     Factor adjusting noise intensity across iterations
+ *                         (default: 1.0).
+ * @param  p_control_field Optional pointer to a control field Array.
+ * @param  bbox            Bounding box for the control field.
+ * @param  bounded         Clamp displaced midpoints to initial edge bbox
+ *                         (default: false).
+ * @return                 Fractalized Graph with preserved junctions.
+ */
+Graph fractalize(const Graph   &graph,
+                 int           iterations,
+                 std::uint32_t seed,
+                 float         sigma = 0.2f,
+                 int           orientation = 0,
+                 float         persistence = 1.f,
+                 Array        *p_control_field = nullptr,
+                 const BBox2D &bbox = BBox2D{},
+                 bool          bounded = false);
+
+/**
  * @brief Apply meandering to every unbranched chain of a 2D Graph while keeping
  * topological junctions and endpoints pinned.
  *
@@ -412,5 +515,49 @@ Graph meanderize(
     int                    iterations = 1,
     int                    edge_divisions = 10,
     Path::EdgeDivisionMode edm = Path::EdgeDivisionMode::EDM_PER_EDGE);
+
+/**
+ * @brief Smooth each unbranched chain of a Graph by averaging neighboring
+ * points while keeping topological junctions and endpoints pinned.
+ *
+ * @param  graph               Input 2D graph.
+ * @param  navg                Number of smoothing passes (default: 1).
+ * @param  averaging_intensity Intensity of averaging in [0, 1] (default: 1.0).
+ * @param  inertia             Inertia keeping original positions in [0, 1]
+ *                             (default: 0.0).
+ * @return                     Smoothed Graph with preserved junctions.
+ */
+Graph smooth(const Graph &graph,
+             int          navg = 1,
+             float        averaging_intensity = 1.f,
+             float        inertia = 0.f);
+
+/**
+ * @brief Apply the squiggle recursive triangle subdivision algorithm to each
+ * unbranched chain of a Graph while keeping topological junctions and
+ * endpoints pinned.
+ *
+ * @param  graph        Input 2D graph.
+ * @param  iterations   Number of recursive subdivision levels per edge (default:
+ *                      4).
+ * @param  seed         Base seed for deterministic per-chain subdivision
+ *                      (default: 0).
+ * @param  height_ratio Height of the bounding triangle relative to edge length
+ *                      (default: 0.5).
+ * @param  orientation  Displacement direction: 0 alternating, 1 positive
+ *                      normal, -1 negative normal (default: 0).
+ * @param  p_weights    Optional pointer to spatial weights Array.
+ * @param  p_mask       Optional pointer to binary mask Array.
+ * @param  bbox         Bounding box for spatial sampling.
+ * @return              Squiggled Graph with preserved junctions.
+ */
+Graph squiggle(const Graph   &graph,
+               int           iterations = 4,
+               std::uint32_t seed = 0,
+               float         height_ratio = 0.5f,
+               int           orientation = 0,
+               const Array  *p_weights = nullptr,
+               const Array  *p_mask = nullptr,
+               const BBox2D &bbox = BBox2D{});
 
 } // namespace hmap

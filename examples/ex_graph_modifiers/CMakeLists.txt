@@ -1,0 +1,2 @@
+add_executable(ex_graph_modifiers ex_graph_modifiers.cpp)
+target_link_libraries(ex_graph_modifiers highmap)

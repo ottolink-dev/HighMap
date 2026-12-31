@@ -6,12 +6,13 @@
 #include <cstddef>
 #include <cstdint>
 #include <limits>
-#include <unordered_map>
 #include <utility>
 #include <vector>
 
 #include "highmap/hydrology/river_network.hpp"
 #include "highmap/internal/validation.hpp"
+
+#include <unordered_map>
 
 namespace hmap
 {
