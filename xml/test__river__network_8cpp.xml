@@ -172,7 +172,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="tests/src/test_river_network.cpp" line="393" column="1" bodyfile="tests/src/test_river_network.cpp" bodystart="393" bodyend="433"/>
+        <location file="tests/src/test_river_network.cpp" line="393" column="1" bodyfile="tests/src/test_river_network.cpp" bodystart="393" bodyend="436"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -601,18 +601,21 @@
 <codeline lineno="419"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
 <codeline lineno="420"><highlight class="normal"></highlight></codeline>
 <codeline lineno="421"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>2.<sp/>0-talus<sp/>priority-flood<sp/>breach<sp/>must<sp/>not<sp/>produce<sp/>spurious<sp/>pits/lakes</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="422"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/>make_terrain_with_lake(96,<sp/>96);</highlight></codeline>
-<codeline lineno="423"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_fixed<sp/>=</highlight></codeline>
-<codeline lineno="424"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1ae52237fb82ac5f0d188aa89b57e68824" kindref="member">hmap::flow_fixing_priority_flood</ref>(z,<sp/>0.f,<sp/>1.f,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="425"><highlight class="normal"></highlight></codeline>
-<codeline lineno="426"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1FlowGraph" kindref="compound">hmap::FlowGraph</ref><sp/>fg_breach;</highlight></codeline>
-<codeline lineno="427"><highlight class="normal"><sp/><sp/>fg_breach.<ref refid="structhmap_1_1FlowGraph_1a86a57bde56a212980dfe6a8fdd5c9f58" kindref="member">resize</ref>(96,<sp/>96);</highlight></codeline>
-<codeline lineno="428"><highlight class="normal"><sp/><sp/>fg_breach.<ref refid="structhmap_1_1FlowGraph_1a800facb2f18ef75238804ee5cc846e8a" kindref="member">flood</ref>(z_fixed,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="429"><highlight class="normal"><sp/><sp/>fg_breach.<ref refid="structhmap_1_1FlowGraph_1ae9be9bc3ed2e40e88350c2a8b669019d" kindref="member">receivers_steepest</ref>();</highlight></codeline>
-<codeline lineno="430"><highlight class="normal"></highlight></codeline>
-<codeline lineno="431"><highlight class="normal"><sp/><sp/>EXPECT_EQ(fg_breach.<ref refid="structhmap_1_1FlowGraph_1aac80f02ab9262c10c94126408b645a85" kindref="member">pit_cells</ref>,<sp/>0);</highlight></codeline>
-<codeline lineno="432"><highlight class="normal"><sp/><sp/>EXPECT_TRUE(fg_breach.<ref refid="structhmap_1_1FlowGraph_1a3c4484952259965012f7e9d08a1d6210" kindref="member">lake_outlet</ref>.empty());</highlight></codeline>
-<codeline lineno="433"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="422"><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z<sp/>=<sp/>make_terrain_with_lake(96,<sp/>96);</highlight></codeline>
+<codeline lineno="423"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_fixed<sp/>=<sp/><ref refid="namespacehmap_1ae52237fb82ac5f0d188aa89b57e68824" kindref="member">hmap::flow_fixing_priority_flood</ref>(z,</highlight></codeline>
+<codeline lineno="424"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.f,</highlight></codeline>
+<codeline lineno="425"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>1.f,</highlight></codeline>
+<codeline lineno="426"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="427"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="428"><highlight class="normal"></highlight></codeline>
+<codeline lineno="429"><highlight class="normal"><sp/><sp/><ref refid="structhmap_1_1FlowGraph" kindref="compound">hmap::FlowGraph</ref><sp/>fg_breach;</highlight></codeline>
+<codeline lineno="430"><highlight class="normal"><sp/><sp/>fg_breach.<ref refid="structhmap_1_1FlowGraph_1a86a57bde56a212980dfe6a8fdd5c9f58" kindref="member">resize</ref>(96,<sp/>96);</highlight></codeline>
+<codeline lineno="431"><highlight class="normal"><sp/><sp/>fg_breach.<ref refid="structhmap_1_1FlowGraph_1a800facb2f18ef75238804ee5cc846e8a" kindref="member">flood</ref>(z_fixed,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="432"><highlight class="normal"><sp/><sp/>fg_breach.<ref refid="structhmap_1_1FlowGraph_1ae9be9bc3ed2e40e88350c2a8b669019d" kindref="member">receivers_steepest</ref>();</highlight></codeline>
+<codeline lineno="433"><highlight class="normal"></highlight></codeline>
+<codeline lineno="434"><highlight class="normal"><sp/><sp/>EXPECT_EQ(fg_breach.<ref refid="structhmap_1_1FlowGraph_1aac80f02ab9262c10c94126408b645a85" kindref="member">pit_cells</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="435"><highlight class="normal"><sp/><sp/>EXPECT_TRUE(fg_breach.<ref refid="structhmap_1_1FlowGraph_1a3c4484952259965012f7e9d08a1d6210" kindref="member">lake_outlet</ref>.empty());</highlight></codeline>
+<codeline lineno="436"><highlight class="normal">}</highlight></codeline>
     </programlisting>
     <location file="tests/src/test_river_network.cpp"/>
   </compounddef>
