@@ -90,11 +90,10 @@ void douglas_peucker_mark(const std::vector<ReachVertex> &pts,
   {
     const glm::vec2 p(pts[k].x, pts[k].y);
     const float     t = (len2 > 1e-18f)
-                            ? std::clamp(((p.x - a.x) * ab.x +
-                                          (p.y - a.y) * ab.y) /
-                                             len2,
-                                         0.f,
-                                         1.f)
+                            ? std::clamp(((p.x - a.x) * ab.x + (p.y - a.y) * ab.y) /
+                                         len2,
+                                     0.f,
+                                     1.f)
                             : 0.f;
 
     const glm::vec2 proj = a + t * ab;
@@ -137,10 +136,10 @@ void douglas_peucker_mark(const std::vector<ReachVertex> &pts,
 }
 
 std::vector<ReachVertex> simplify_reach(const std::vector<ReachVertex> &pts,
-                                        float                           tolerance,
-                                        const Array                    &z,
-                                        const UvRect                   &uv_rect,
-                                        float                           z_tol)
+                                        float         tolerance,
+                                        const Array  &z,
+                                        const UvRect &uv_rect,
+                                        float         z_tol)
 {
   if (pts.size() <= 2 || tolerance <= 0.f) return pts;
 

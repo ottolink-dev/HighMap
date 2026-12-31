@@ -419,9 +419,12 @@ TEST(RiverNetwork, ZeroTalusBreachAndZeroFlat)
   }
 
   // 2. 0-talus priority-flood breach must not produce spurious pits/lakes
-  hmap::Array z = make_terrain_with_lake(96, 96);
-  const hmap::Array z_fixed =
-      hmap::flow_fixing_priority_flood(z, 0.f, 1.f, true, false);
+  hmap::Array       z = make_terrain_with_lake(96, 96);
+  const hmap::Array z_fixed = hmap::flow_fixing_priority_flood(z,
+                                                               0.f,
+                                                               1.f,
+                                                               true,
+                                                               false);
 
   hmap::FlowGraph fg_breach;
   fg_breach.resize(96, 96);
