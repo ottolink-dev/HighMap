@@ -414,7 +414,7 @@ TEST(GraphTest, PathModifiersPreserveJunctionsAndMonotonicity)
     for (size_t e = 0; e < out.num_edges(); ++e)
     {
       const Edge &edge = out.get_edge(e);
-      EXPECT_NE(out[edge.u].v, out[edge.v].v);
+      EXPECT_GT(out[edge.u].v, out[edge.v].v);
     }
   };
 

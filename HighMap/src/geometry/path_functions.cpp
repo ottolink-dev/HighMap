@@ -119,6 +119,7 @@ Path bezier_round(const Path            &path,
     size_t knext = (k + 1) % npoints;
 
     Point delta_p1;
+
     if (!path.is_closed() && k == 0)
       delta_p1 = path[knext] - path[k];
     else
@@ -128,6 +129,7 @@ Path bezier_round(const Path            &path,
     }
 
     Point delta_p2;
+
     if (!path.is_closed() && k + 2 >= npoints)
       delta_p2 = path[k] - path[knext];
     else
