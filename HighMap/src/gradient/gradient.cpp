@@ -132,12 +132,6 @@ Array gradient_angle_circular_smoothing(const Array &array,
   // smoothing
   smooth_cpulse(u, ir);
   smooth_cpulse(v, ir);
-  smooth_cpulse(dn, ir);
-
-  // renormalize and compute the angle
-  dn_safe = maximum(dn, 1e-9f);
-  u /= dn_safe;
-  v /= dn_safe;
 
   return atan2(v, u);
 }

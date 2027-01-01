@@ -12,6 +12,7 @@
 
 #include "highmap/algebra.hpp"
 #include "highmap/array.hpp"
+#include "highmap/filters.hpp"
 #include "highmap/functions.hpp"
 #include "highmap/geometry/cloud.hpp"
 #include "highmap/internal/validation.hpp"
@@ -108,6 +109,8 @@ Array gabor_wave_fbm(glm::ivec2    shape,
                      float         weight,
                      float         persistence,
                      float         lacunarity,
+                     float         ridge_sharpening,
+                     bool          ridge_reverse,
                      const Array  *p_ctrl_param,
                      const Array  *p_noise_x,
                      const Array  *p_noise_y,
@@ -150,6 +153,9 @@ Array gabor_wave_fbm(glm::ivec2    shape,
   run.execute({array.shape.x, array.shape.y});
   run.read_buffer("array");
 
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(array, ridge_sharpening, 0, ridge_reverse);
+
   return array;
 }
 
@@ -162,6 +168,8 @@ Array gabor_wave_fbm(glm::ivec2    shape,
                      float         weight,
                      float         persistence,
                      float         lacunarity,
+                     float         ridge_sharpening,
+                     bool          ridge_reverse,
                      const Array  *p_ctrl_param,
                      const Array  *p_noise_x,
                      const Array  *p_noise_y,
@@ -185,10 +193,98 @@ Array gabor_wave_fbm(glm::ivec2    shape,
                          weight,
                          persistence,
                          lacunarity,
+                         ridge_sharpening,
+                         ridge_reverse,
                          p_ctrl_param,
                          p_noise_x,
                          p_noise_y,
                          uv_rect);
+
+  return array;
+}
+
+static Array helper_gavoronoise_grad_and_erode(clwrapper::Run &run_prev,
+                                               glm::ivec2      shape,
+                                               glm::vec2       kw,
+                                               std::uint32_t   seed,
+                                               float           amplitude,
+                                               glm::vec2       kw_multiplier,
+                                               float           slope_strength,
+                                               float           branch_strength,
+                                               float           z_cut_min,
+                                               float           z_cut_max,
+                                               int             octaves,
+                                               float           persistence,
+                                               float           lacunarity,
+                                               float           ridge_sharpening,
+                                               bool            ridge_reverse,
+                                               const Array    *p_ctrl_param,
+                                               const Array    *p_noise_x,
+                                               const Array    *p_noise_y,
+                                               const UvRect   &uv_rect,
+                                               const char     *base_buffer_name,
+                                               bool reuse_prev_noise_buffers)
+{
+  Array array(shape);
+
+  std::vector<float> gx_buf(array.vector.size());
+  std::vector<float> gy_buf(array.vector.size());
+
+  // --- compute smooth macro gradient
+
+  auto run_grad = clwrapper::Run("gavoronoise_grad", run_prev.get_queue());
+
+  run_grad.bind_buffer("base_in", run_prev.get_buffer(base_buffer_name));
+  run_grad.bind_buffer<float>("gx_out", gx_buf);
+  run_grad.bind_buffer<float>("gy_out", gy_buf);
+  run_grad.bind_arguments(shape.x, shape.y, kw.x, kw.y);
+  run_grad.execute_async({shape.x, shape.y});
+
+  // --- cell-centered Gabor erosion
+
+  auto run_erode = clwrapper::Run("gavoronoise_erode", run_prev.get_queue());
+
+  run_erode.bind_buffer("base_in", run_prev.get_buffer(base_buffer_name));
+  run_erode.bind_buffer("gx_in", run_grad.get_buffer("gx_out"));
+  run_erode.bind_buffer("gy_in", run_grad.get_buffer("gy_out"));
+  run_erode.bind_buffer<float>("output", array.vector);
+  helper_bind_optional_buffer(run_erode, "ctrl_param", p_ctrl_param);
+
+  if (reuse_prev_noise_buffers)
+  {
+    run_erode.bind_buffer("noise_x", run_prev.get_buffer("noise_x"));
+    run_erode.bind_buffer("noise_y", run_prev.get_buffer("noise_y"));
+  }
+  else
+  {
+    helper_bind_optional_buffer(run_erode, "noise_x", p_noise_x);
+    helper_bind_optional_buffer(run_erode, "noise_y", p_noise_y);
+  }
+
+  run_erode.bind_arguments(shape.x,
+                           shape.y,
+                           kw.x,
+                           kw.y,
+                           seed,
+                           amplitude,
+                           kw_multiplier,
+                           slope_strength,
+                           branch_strength,
+                           z_cut_min,
+                           z_cut_max,
+                           octaves,
+                           persistence,
+                           lacunarity,
+                           p_ctrl_param ? 1 : 0,
+                           p_noise_x ? 1 : 0,
+                           p_noise_y ? 1 : 0,
+                           uv_rect);
+
+  run_erode.execute({shape.x, shape.y});
+  run_erode.read_buffer("output");
+
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(array, ridge_sharpening, 0, ridge_reverse);
 
   return array;
 }
@@ -207,6 +303,8 @@ Array gavoronoise(glm::ivec2    shape,
                   int           octaves,
                   float         persistence,
                   float         lacunarity,
+                  float         ridge_sharpening,
+                  bool          ridge_reverse,
                   const Array  *p_ctrl_param,
                   const Array  *p_noise_x,
                   const Array  *p_noise_y,
@@ -219,43 +317,55 @@ Array gavoronoise(glm::ivec2    shape,
   if (p_noise_x && !validate_same_shape(shape, *p_noise_x)) return Array(shape);
   if (p_noise_y && !validate_same_shape(shape, *p_noise_y)) return Array(shape);
 
-  Array array(shape);
+  std::vector<float> base_buf(static_cast<size_t>(shape.x) *
+                              static_cast<size_t>(shape.y));
 
-  auto run = clwrapper::Run("gavoronoise");
+  // --- Pass 1: evaluate base Gabor fBm on GPU
 
-  run.bind_buffer<float>("array", array.vector);
-  run.bind_buffer<float>("angle",
-                         const_cast<std::vector<float> &>(angle.vector));
+  auto run_base = clwrapper::Run("gavoronoise_base");
 
-  helper_bind_optional_buffer(run, "ctrl_param", p_ctrl_param);
-  helper_bind_optional_buffer(run, "noise_x", p_noise_x);
-  helper_bind_optional_buffer(run, "noise_y", p_noise_y);
+  run_base.bind_buffer<float>("base_out", base_buf);
+  run_base.bind_buffer<float>("angle",
+                              const_cast<std::vector<float> &>(angle.vector));
+  helper_bind_optional_buffer(run_base, "noise_x", p_noise_x);
+  helper_bind_optional_buffer(run_base, "noise_y", p_noise_y);
 
-  run.bind_arguments(array.shape.x,
-                     array.shape.y,
-                     kw.x,
-                     kw.y,
-                     seed,
-                     amplitude,
-                     angle_spread_ratio,
-                     kw_multiplier,
-                     slope_strength,
-                     branch_strength,
-                     z_cut_min,
-                     z_cut_max,
-                     octaves,
-                     persistence,
-                     lacunarity,
-                     p_ctrl_param ? 1 : 0,
-                     p_noise_x ? 1 : 0,
-                     p_noise_y ? 1 : 0,
-                     uv_rect);
+  run_base.bind_arguments(shape.x,
+                          shape.y,
+                          kw.x,
+                          kw.y,
+                          seed,
+                          angle_spread_ratio,
+                          p_noise_x ? 1 : 0,
+                          p_noise_y ? 1 : 0,
+                          uv_rect);
 
-  run.write_buffer("angle");
-  run.execute({array.shape.x, array.shape.y});
-  run.read_buffer("array");
+  run_base.write_buffer("angle");
+  run_base.execute_async({shape.x, shape.y});
 
-  return array;
+  // --- Passes 2 & 3: smooth macro gradient and cell-centered Gabor erosion
+
+  return helper_gavoronoise_grad_and_erode(run_base,
+                                           shape,
+                                           kw,
+                                           seed,
+                                           amplitude,
+                                           kw_multiplier,
+                                           slope_strength,
+                                           branch_strength,
+                                           z_cut_min,
+                                           z_cut_max,
+                                           octaves,
+                                           persistence,
+                                           lacunarity,
+                                           ridge_sharpening,
+                                           ridge_reverse,
+                                           p_ctrl_param,
+                                           p_noise_x,
+                                           p_noise_y,
+                                           uv_rect,
+                                           "base_out",
+                                           /* reuse_prev_noise_buffers */ true);
 }
 
 Array gavoronoise(glm::ivec2    shape,
@@ -272,6 +382,8 @@ Array gavoronoise(glm::ivec2    shape,
                   int           octaves,
                   float         persistence,
                   float         lacunarity,
+                  float         ridge_sharpening,
+                  bool          ridge_reverse,
                   const Array  *p_ctrl_param,
                   const Array  *p_noise_x,
                   const Array  *p_noise_y,
@@ -300,6 +412,8 @@ Array gavoronoise(glm::ivec2    shape,
                       octaves,
                       persistence,
                       lacunarity,
+                      ridge_sharpening,
+                      ridge_reverse,
                       p_ctrl_param,
                       p_noise_x,
                       p_noise_y,
@@ -320,6 +434,8 @@ Array gavoronoise(const Array  &base,
                   int           octaves,
                   float         persistence,
                   float         lacunarity,
+                  float         ridge_sharpening,
+                  bool          ridge_reverse,
                   const Array  *p_ctrl_param,
                   const Array  *p_noise_x,
                   const Array  *p_noise_y,
@@ -333,41 +449,61 @@ Array gavoronoise(const Array  &base,
   if (p_noise_y && !validate_same_shape(base, *p_noise_y))
     return Array(base.shape);
 
-  Array array(base.shape);
+  const glm::ivec2 shape = base.shape;
+  Array            array(shape);
 
-  auto run = clwrapper::Run("gavoronoise_with_base");
+  std::vector<float> gx_buf(array.vector.size());
+  std::vector<float> gy_buf(array.vector.size());
 
-  run.bind_imagef("base",
-                  const_cast<std::vector<float> &>(base.vector),
-                  base.shape.x,
-                  base.shape.y);
-  run.bind_buffer<float>("array", array.vector);
+  // --- Pass 1: compute smooth macro gradient from input base
 
-  helper_bind_optional_buffer(run, "ctrl_param", p_ctrl_param);
-  helper_bind_optional_buffer(run, "noise_x", p_noise_x);
-  helper_bind_optional_buffer(run, "noise_y", p_noise_y);
+  auto run_grad = clwrapper::Run("gavoronoise_grad");
 
-  run.bind_arguments(array.shape.x,
-                     array.shape.y,
-                     kw.x,
-                     kw.y,
-                     seed,
-                     amplitude,
-                     kw_multiplier,
-                     slope_strength,
-                     branch_strength,
-                     z_cut_min,
-                     z_cut_max,
-                     octaves,
-                     persistence,
-                     lacunarity,
-                     p_ctrl_param ? 1 : 0,
-                     p_noise_x ? 1 : 0,
-                     p_noise_y ? 1 : 0,
-                     uv_rect);
+  run_grad.bind_buffer<float>("base_in",
+                              const_cast<std::vector<float> &>(base.vector));
+  run_grad.bind_buffer<float>("gx_out", gx_buf);
+  run_grad.bind_buffer<float>("gy_out", gy_buf);
+  run_grad.bind_arguments(shape.x, shape.y, kw.x, kw.y);
 
-  run.execute({array.shape.x, array.shape.y});
-  run.read_buffer("array");
+  run_grad.write_buffer("base_in");
+  run_grad.execute_async({shape.x, shape.y});
+
+  // --- Pass 2: cell-centered Gabor erosion
+
+  auto run_erode = clwrapper::Run("gavoronoise_erode", run_grad.get_queue());
+
+  run_erode.bind_buffer("base_in", run_grad.get_buffer("base_in"));
+  run_erode.bind_buffer("gx_in", run_grad.get_buffer("gx_out"));
+  run_erode.bind_buffer("gy_in", run_grad.get_buffer("gy_out"));
+  run_erode.bind_buffer<float>("output", array.vector);
+  helper_bind_optional_buffer(run_erode, "ctrl_param", p_ctrl_param);
+  helper_bind_optional_buffer(run_erode, "noise_x", p_noise_x);
+  helper_bind_optional_buffer(run_erode, "noise_y", p_noise_y);
+
+  run_erode.bind_arguments(shape.x,
+                           shape.y,
+                           kw.x,
+                           kw.y,
+                           seed,
+                           amplitude,
+                           kw_multiplier,
+                           slope_strength,
+                           branch_strength,
+                           z_cut_min,
+                           z_cut_max,
+                           octaves,
+                           persistence,
+                           lacunarity,
+                           p_ctrl_param ? 1 : 0,
+                           p_noise_x ? 1 : 0,
+                           p_noise_y ? 1 : 0,
+                           uv_rect);
+
+  run_erode.execute({shape.x, shape.y});
+  run_erode.read_buffer("output");
+
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(array, ridge_sharpening, 0, ridge_reverse);
 
   return array;
 }
@@ -519,6 +655,8 @@ Array mountain_range_radial(glm::ivec2    shape,
                             float         weight,
                             float         persistence,
                             float         lacunarity,
+                            float         ridge_sharpening,
+                            bool          ridge_reverse,
                             const Array  *p_ctrl_param,
                             const Array  *p_noise_x,
                             const Array  *p_noise_y,
@@ -566,6 +704,9 @@ Array mountain_range_radial(glm::ivec2    shape,
   run.read_buffer("array");
 
   if (p_angle) run.read_buffer("angle");
+
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(array, ridge_sharpening, 0, ridge_reverse);
 
   return array;
 }

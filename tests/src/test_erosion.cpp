@@ -555,6 +555,8 @@ TEST(HydraulicSchottGPU, BasicExecution)
                         1.3f,
                         1.5f,
                         2.5f,
+                        0.f,
+                        false,
                         &flow);
 
   EXPECT_EQ(z.shape, shape);

@@ -1,6 +1,7 @@
 /* Copyright (c) 2023 Otto Link. Distributed under the terms of the GNU General
  * Public License. The full license is in the file LICENSE, distributed with
  * this software. */
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <functional>
@@ -41,6 +42,8 @@ void hydraulic_procedural(Array         &z,
                           float          deposition_strength,
                           bool           enable_default_noise,
                           float          noise_amp,
+                          float          ridge_sharpening,
+                          bool           ridge_reverse,
                           const Array   *p_kp_multiplier,
                           const Array   *p_angle_shift,
                           const Array   *p_noise_x,
@@ -57,7 +60,7 @@ void hydraulic_procedural(Array         &z,
   // ---Resolve derived parameters
 
   const glm::ivec2 shape = z.shape;
-  const int        kp_ir = int(shape.x / kp_global);
+  const int        kp_ir = std::max(1, int(shape.x / kp_global));
   const int        angle_filter_ir = kp_ir;
   const bool       rotate90 = false;
   const float      normalization = 1.f;
@@ -214,6 +217,11 @@ void hydraulic_procedural(Array         &z,
     z = lerp(z, zd, deposition_strength);
   }
 
+  // --- ridge sharpening
+
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(z, ridge_sharpening, 0, ridge_reverse);
+
   // --- optional output
 
   if (p_ridge_mask) *p_ridge_mask = cos(phase);
@@ -238,6 +246,8 @@ void hydraulic_procedural_fbm(Array         &z,
                               float          deposition_strength,
                               bool           enable_default_noise,
                               float          noise_amp,
+                              float          ridge_sharpening,
+                              bool           ridge_reverse,
                               const Array   *p_kp_multiplier,
                               const Array   *p_angle_shift,
                               const Array   *p_noise_x,
@@ -263,10 +273,13 @@ void hydraulic_procedural_fbm(Array         &z,
 
     if (k > 0) apply_deposition = false;
 
+    const std::uint32_t oct_seed = seed +
+                                   static_cast<std::uint32_t>(k) * 747796405u;
+
     hmap::gpu::hydraulic_procedural(z,
                                     m * kp_global,
                                     a * c_erosion,
-                                    seed,
+                                    oct_seed,
                                     erosion_profile,
                                     erosion_profile_parameter,
                                     angle_shift,
@@ -279,6 +292,8 @@ void hydraulic_procedural_fbm(Array         &z,
                                     deposition_strength,
                                     enable_default_noise,
                                     noise_amp,
+                                    /* ridge_sharpening */ 0.f,
+                                    ridge_reverse,
                                     p_kp_multiplier,
                                     p_angle_shift,
                                     p_noise_x,
@@ -292,6 +307,9 @@ void hydraulic_procedural_fbm(Array         &z,
     a *= persistence;
     m *= lacunarity;
   }
+
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(z, ridge_sharpening, 0, ridge_reverse);
 
   if (p_ridge_mask) *p_ridge_mask = 0.5f * (ridge_mask / a_sum) + 0.5f;
 }
@@ -316,6 +334,8 @@ void hydraulic_procedural_fbm(Array         &z,
                               float          deposition_strength,
                               bool           enable_default_noise,
                               float          noise_amp,
+                              float          ridge_sharpening,
+                              bool           ridge_reverse,
                               const Array   *p_kp_multiplier,
                               const Array   *p_angle_shift,
                               const Array   *p_noise_x,
@@ -351,6 +371,8 @@ void hydraulic_procedural_fbm(Array         &z,
                              deposition_strength,
                              enable_default_noise,
                              noise_amp,
+                             ridge_sharpening,
+                             ridge_reverse,
                              p_kp_multiplier,
                              p_angle_shift,
                              p_noise_x,
@@ -380,6 +402,8 @@ void hydraulic_procedural_fbm(Array         &z,
                              deposition_strength,
                              enable_default_noise,
                              noise_amp,
+                             ridge_sharpening,
+                             ridge_reverse,
                              p_kp_multiplier,
                              p_angle_shift,
                              p_noise_x,

@@ -8,6 +8,7 @@
 #include "cl_wrapper/run.hpp"
 
 #include "highmap/array.hpp"
+#include "highmap/filters.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/math/array.hpp"
 
@@ -27,6 +28,8 @@ void hydraulic_schott(Array       &z,
                       float        flow_routing_exponent,
                       float        thermal_weight,
                       float        deposition_weight,
+                      float        ridge_sharpening,
+                      bool         ridge_reverse,
                       Array       *p_flow)
 {
   if (!validate_non_empty(z) || !validate_same_shape(z, talus)) return;
@@ -126,6 +129,9 @@ void hydraulic_schott(Array       &z,
     run.read_imagef(curr == 0 ? "flow_a" : "flow_b");
     *p_flow = flow;
   }
+
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(z, ridge_sharpening, 0, ridge_reverse);
 }
 
 void hydraulic_schott(Array       &z,
@@ -140,6 +146,8 @@ void hydraulic_schott(Array       &z,
                       float        flow_routing_exponent,
                       float        thermal_weight,
                       float        deposition_weight,
+                      float        ridge_sharpening,
+                      bool         ridge_reverse,
                       Array       *p_flow)
 {
   if (!validate_non_empty(z) || !validate_same_shape(z, talus)) return;
@@ -158,6 +166,8 @@ void hydraulic_schott(Array       &z,
                      flow_routing_exponent,
                      thermal_weight,
                      deposition_weight,
+                     ridge_sharpening,
+                     ridge_reverse,
                      p_flow);
   else
   {
@@ -173,6 +183,8 @@ void hydraulic_schott(Array       &z,
                      flow_routing_exponent,
                      thermal_weight,
                      deposition_weight,
+                     ridge_sharpening,
+                     ridge_reverse,
                      p_flow);
     z = lerp(z, z_f, *(p_mask));
   }

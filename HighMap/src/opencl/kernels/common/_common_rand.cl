@@ -76,14 +76,6 @@ float2 hash22f(float2 p, float fseed)
                   (float)(h1 >> 8) * (1.f / 16777216.f));
 }
 
-float2 hash22f_poly(float2 x, float fseed)
-{
-  const float2 k = {0.3183099f, 0.3678794f};
-  x = x * k + k.yx;
-  float2 qi;
-  return fract(16.f * k * fract(x.x * x.y * (x.x + x.y) + fseed, &qi), &qi);
-}
-
 float3 hash33f(float3 p, float fseed)
 {
   uint h0 = hash32(as_uint(p.x) * 0x8da6b343u ^ as_uint(p.y) * 0xd8163841u ^

@@ -12,46 +12,48 @@ float wavelet_noise_base(const float2 p,
                          const float  weight,
                          const float  persistence,
                          const float  lacunarity,
-                         const float  fseed)
+                         const uint   seed)
 {
   // Adapted from https://www.shadertoy.com/view/wsBfzK
   // Original author:  Martijn Steinrucken
   // License: MIT (see THIRD_PARTY_LICENSES.md)
 
-  float n = 0.f;
-  float nf = 1.f;
-  float na = 0.6f;
+  const float two_pi = 6.2831853f;
+  const float cos_rot = 0.5403023f; // cos(1.0)
+  const float sin_rot = 0.8414710f; // sin(1.0)
 
-  float  a = 0.0f;
+  float  n = 0.f;
+  float  nf = 1.f;
+  float  na = 0.6f;
   float2 pm = p;
 
   for (int it = 0; it < octaves; it++)
   {
     float2 q = pm * nf;
+    float2 q_floor = floor(q);
 
-    float qrd = hash12f(floor(q), fseed);
+    uint  oct_seed = seed + (uint)it * 747796405u;
+    float qrd = hash12u_f((int)q_floor.x, (int)q_floor.y, oct_seed);
 
-    a = qrd * 1e3;
-    a += phase * qrd * vorticity;
+    float a = qrd * two_pi + phase * qrd * vorticity;
 
-    // q = (fract(q) - 0.5) * rotate2d(a);
     float2 qi;
     float2 fq = fract(q, &qi) - (float2)(0.5f, 0.5f);
     q = rotate2d(fq, a);
 
     float dq = dot(q, q);
 
-    float v = (0.5f * sin(6.2832f * q.x * kw_multiplier + phase) + 0.5f) *
+    float v = (0.5f * sin(two_pi * q.x * kw_multiplier + phase) + 0.5f) *
               smoothstep3_gl(dq, 0.25f, 0.0f);
 
     // randomly choose to not fill a cell (based on the density)
     if (qrd > density) v = 0.f;
 
-    // pm = pm * mat2(0.54,-0.84, 0.84, 0.54) + i;
+    // exact orthogonal rotation + shift per octave
     float2 rot;
-    rot.x = pm.x * 0.54f + pm.y * 0.84f;
-    rot.y = -pm.x * 0.84f + pm.y * 0.54f;
-    pm = rot + (float)it;
+    rot.x = pm.x * cos_rot + pm.y * sin_rot;
+    rot.y = -pm.x * sin_rot + pm.y * cos_rot;
+    pm = rot + (float2)(13.7f, 23.3f);
 
     // std fbm
     n += v * na;
@@ -90,9 +92,6 @@ void kernel wavelet_noise(global float *output,
 
   int index = linear_index(g.x, g.y, nx);
 
-  uint  rng_state = wang_hash(seed);
-  float fseed = rand(&rng_state);
-
   float ct = has_ctrl_param > 0 ? ctrl_param[index] : 1.f;
   float dx = has_noise_x > 0 ? noise_x[index] : 0.f;
   float dy = has_noise_y > 0 ? noise_y[index] : 0.f;
@@ -108,6 +107,6 @@ void kernel wavelet_noise(global float *output,
                                      weight,
                                      persistence,
                                      lacunarity,
-                                     fseed);
+                                     seed);
 }
 )""

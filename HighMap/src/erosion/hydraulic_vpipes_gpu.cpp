@@ -11,6 +11,7 @@
 
 #include "highmap/array.hpp"
 #include "highmap/erosion/hydraulic_erosion.hpp"
+#include "highmap/filters.hpp"
 #include "highmap/internal/validation.hpp"
 
 #include <CL/opencl.hpp>
@@ -31,6 +32,8 @@ void hydraulic_vpipes(Array &z,
                       float  downcutting_max_depth_ratio,
                       bool   flux_diffusion,
                       float  flux_diffusion_strength,
+                      float  ridge_sharpening,
+                      bool   ridge_reverse,
                       Array *p_rain_map,
                       Array *p_water_depth,
                       Array *p_sediment,
@@ -272,6 +275,9 @@ void hydraulic_vpipes(Array &z,
     run_wa.read_imagef("v");
     *p_vel_v = v;
   }
+
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(z, ridge_sharpening, 0, ridge_reverse);
 }
 
 } // namespace hmap::gpu
