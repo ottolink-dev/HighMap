@@ -78,6 +78,7 @@ var NAVTREEINDEX9 =
 "detrend_8cpp.html":[22,0,1,1,39,1],
 "diffusion__limited__aggregation_8cpp.html":[22,0,1,1,30,0,2],
 "dig__path_8cpp.html":[22,0,1,1,5,1],
+"dig__road_8cpp.html":[22,0,1,1,5,2],
 "dijsktra_8cpp.html":[22,0,1,1,37,0],
 "dijsktra__path_8cpp.html":[22,0,1,1,37,1],
 "dir_003fe2081b92d51d15b664e0d9ac8917.html":[22,0,1,1,42],
@@ -238,9 +239,9 @@ var NAVTREEINDEX9 =
 "find__flow__sinks_8cpp.html":[22,0,1,1,19,4],
 "find__path__midpoint_8cpp.html":[22,0,1,1,37,3],
 "find__path__multiscale_8cpp.html":[22,0,1,1,37,4],
-"flatbed__carve_8cpp.html":[22,0,1,1,5,2],
-"flatten__around__points_8cpp.html":[22,0,1,1,5,3],
-"flatten__around__points__terrain__aware_8cpp.html":[22,0,1,1,5,4],
+"flatbed__carve_8cpp.html":[22,0,1,1,5,3],
+"flatten__around__points_8cpp.html":[22,0,1,1,5,4],
+"flatten__around__points__terrain__aware_8cpp.html":[22,0,1,1,5,5],
 "flooding_8cpp.html":[22,0,1,1,19,5],
 "flora_8hpp.html":[22,0,1,0,0,22,4],
 "flora_8hpp_source.html":[22,0,1,0,0,22,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX9 =
 "flora__internal_8hpp_source.html":[22,0,1,1,47,1,0],
 "flora__utils_8cpp.html":[22,0,1,1,47,1,1],
 "flow__accumulation__d8_8cpp.html":[22,0,1,1,19,6],
-"flow__accumulation__d8__gpu_8cpp.html":[22,0,1,1,19,7],
-"flow__accumulation__dinf_8cpp.html":[22,0,1,1,19,8]
+"flow__accumulation__d8__gpu_8cpp.html":[22,0,1,1,19,7]
 };

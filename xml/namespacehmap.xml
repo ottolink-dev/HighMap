@@ -9195,6 +9195,479 @@
         </inbodydescription>
         <location file="HighMap/src/carving/dig_path.cpp" line="19" column="6" bodyfile="HighMap/src/carving/dig_path.cpp" bodystart="19" bodyend="70" declfile="HighMap/include/highmap/carving.hpp" declline="111" declcolumn="6"/>
       </memberdef>
+      <memberdef kind="function" id="namespacehmap_1afb448e73598b0adabe1e0d585e825bd1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::dig_road</definition>
+        <argsstring>(Array &amp;z, const Path &amp;path, float width, float falloff_width, float elevation_shift=0.f, RadialProfile radial_profile=RadialProfile::RP_SMOOTHSTEP, float radial_profile_parameter=2.f, const Array *p_noise_r=nullptr, Array *p_mask=nullptr, int tile_size=32, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <name>dig_road</name>
+        <qualifiedname>hmap::dig_road</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Path" kindref="compound">Path</ref> &amp;</type>
+          <declname>path</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>falloff_width</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>elevation_shift</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type><ref refid="namespacehmap_1a2affc745bc33b7555352665745741f90" kindref="member">RadialProfile</ref></type>
+          <declname>radial_profile</declname>
+          <defval><ref refid="namespacehmap_1a2affc745bc33b7555352665745741f90ad18fad6ec8edf55050af29b51e14fffd" kindref="member">RadialProfile::RP_SMOOTHSTEP</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>radial_profile_parameter</declname>
+          <defval>2.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_noise_r</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_mask</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>tile_size</declname>
+          <defval>32</defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvRect" kindref="compound">UvRect</ref> &amp;</type>
+          <declname>uv_rect</declname>
+          <defval><ref refid="structhmap_1_1UvRect_1a031dbc2efbe88f08444b62fd0d841a28" kindref="member">UvRect::unit</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>Carve a flat-profile road into a heightmap along a <ref refid="classhmap_1_1Path" kindref="compound">Path</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Modifies the terrain along <computeroutput>path</computeroutput> so that the road cross-section is flat in the perpendicular direction across its full <computeroutput>width</computeroutput>, with a consistent elevation interpolated linearly from the path points&apos; <computeroutput>v</computeroutput> values (plus <computeroutput>elevation_shift</computeroutput>). Outside the flat roadbed, terrain blends smoothly back to the original elevation over <computeroutput>falloff_width</computeroutput> using <computeroutput>radial_profile</computeroutput>.</para>
+<para><bold>Example</bold> <programlisting filename="ex_dig_road.cpp"><codeline><highlight class="preprocessor">#include<sp/>&quot;<ref refid="highmap_8hpp" kindref="compound">highmap.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="main_8cpp_1a3c04138a5bfe5d72780bb7e82a18e627" kindref="member">main</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal">{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a8eb3b37f9c2d4832fa1e0645bc69ac22" kindref="member">hmap::init_openmp</ref>();</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::ivec2<sp/>shape<sp/>=<sp/>{512,<sp/>512};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::vec2<sp/><sp/>kw<sp/>=<sp/>{2.f,<sp/>2.f};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed<sp/>=<sp/>1;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1a041b03657bcd71d20dcf2b95cd1618dd" kindref="member">hmap::noise_fbm</ref>(<ref refid="namespacehmap_1ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581" kindref="member">hmap::NoiseType::PERLIN</ref>,<sp/>shape,<sp/>kw,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>1.<sp/>Path<sp/>road<sp/>(constant<sp/>width)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Path" kindref="compound">hmap::Path</ref><sp/>path;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.10f,<sp/>0.20f,<sp/>0.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.35f,<sp/>0.35f,<sp/>0.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.60f,<sp/>0.65f,<sp/>0.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.90f,<sp/>0.80f,<sp/>0.f);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path<sp/>=<sp/><ref refid="namespacehmap_1aa9135f75e817be7d3e1dd0bc0fb2fb57" kindref="member">hmap::bspline</ref>(path,<sp/>20);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path.<ref refid="classhmap_1_1Cloud_1abf9cb5d7aae7b1e05c7812042ee70f00" kindref="member">set_values_from_array</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_path<sp/>=<sp/>z;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1afb448e73598b0adabe1e0d585e825bd1" kindref="member">hmap::dig_road</ref>(z_path,<sp/>path,<sp/>0.03f,<sp/>0.04f);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>2.<sp/>Graph<sp/>road<sp/>network<sp/>(constant<sp/>vs<sp/>edge-weight<sp/>scaled<sp/>width)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Graph" kindref="compound">hmap::Graph</ref><sp/>graph;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.10f,<sp/>0.50f,<sp/>0.f);<sp/></highlight><highlight class="comment">//<sp/>0:<sp/>west<sp/>highway<sp/>start</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.50f,<sp/>0.50f,<sp/>0.f);<sp/></highlight><highlight class="comment">//<sp/>1:<sp/>central<sp/>junction</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.90f,<sp/>0.50f,<sp/>0.f);<sp/></highlight><highlight class="comment">//<sp/>2:<sp/>east<sp/>highway<sp/>end</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.50f,<sp/>0.85f,<sp/>0.f);<sp/></highlight><highlight class="comment">//<sp/>3:<sp/>north<sp/>minor<sp/>branch</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.50f,<sp/>0.15f,<sp/>0.f);<sp/></highlight><highlight class="comment">//<sp/>4:<sp/>south<sp/>medium<sp/>branch</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(0,<sp/>1,<sp/>4.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(1,<sp/>2,<sp/>4.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(1,<sp/>3,<sp/>1.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(1,<sp/>4,<sp/>2.f);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Cloud_1abf9cb5d7aae7b1e05c7812042ee70f00" kindref="member">set_values_from_array</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_graph_const<sp/>=<sp/>z;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1afb448e73598b0adabe1e0d585e825bd1" kindref="member">hmap::dig_road</ref>(z_graph_const,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>graph,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.04f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.04f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>scale_width_with_edge_weight<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_graph_weighted<sp/>=<sp/>z;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1afb448e73598b0adabe1e0d585e825bd1" kindref="member">hmap::dig_road</ref>(z_graph_weighted,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>graph,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.05f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.04f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>scale_width_with_edge_weight<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>min_width_ratio<sp/>*/</highlight><highlight class="normal"><sp/>0.1f);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ac2452e568959bc21c9b7b09202e5977a" kindref="member">hmap::export_banner_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_dig_road.png&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{z,<sp/>z_path,<sp/>z_graph_const,<sp/>z_graph_weighted},</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9" kindref="member">hmap::Cmap::TERRAIN</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting></para>
+<para><bold>Result</bold> <image type="html" name="ex_dig_road.png"></image>
+</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> to modify in place. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Road centerline <ref refid="classhmap_1_1Path" kindref="compound">Path</ref> (node <computeroutput>v</computeroutput> holds target elevation). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Full width of the flat roadbed (in <computeroutput>uv_rect</computeroutput> units). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">falloff_width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Width of the cut/fill embankment transition outside the roadbed (in <computeroutput>uv_rect</computeroutput> units). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">elevation_shift</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Vertical offset added to road elevation (default: 0). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">radial_profile</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Radial profile shaping the embankment transition. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">radial_profile_parameter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Shape parameter for the radial profile. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">p_noise_r</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional noise array perturbing the outer embankment width (can be nullptr). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="out">p_mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional output blending mask in [0, 1] (<computeroutput>1</computeroutput> on the flat roadbed, tapering to <computeroutput>0</computeroutput> across the embankment). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">tile_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Tile size in pixels for BVH spatial partitioning (default: 32). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">uv_rect</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Domain UV bounding rectangle. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/carving/dig_road.cpp" line="235" column="6" bodyfile="HighMap/src/carving/dig_road.cpp" bodystart="235" bodyend="309" declfile="HighMap/include/highmap/carving.hpp" declline="160" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1a072fba9c9f24c45fa0acf5817f1c9938" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void hmap::dig_road</definition>
+        <argsstring>(Array &amp;z, const Graph &amp;graph, float width, float falloff_width, bool scale_width_with_edge_weight=false, float min_width_ratio=0.25f, float elevation_shift=0.f, RadialProfile radial_profile=RadialProfile::RP_SMOOTHSTEP, float radial_profile_parameter=2.f, const Array *p_noise_r=nullptr, Array *p_mask=nullptr, int tile_size=32, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <name>dig_road</name>
+        <qualifiedname>hmap::dig_road</qualifiedname>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> &amp;</type>
+          <declname>z</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref> &amp;</type>
+          <declname>graph</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>falloff_width</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>scale_width_with_edge_weight</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>min_width_ratio</declname>
+          <defval>0.25<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>elevation_shift</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type><ref refid="namespacehmap_1a2affc745bc33b7555352665745741f90" kindref="member">RadialProfile</ref></type>
+          <declname>radial_profile</declname>
+          <defval><ref refid="namespacehmap_1a2affc745bc33b7555352665745741f90ad18fad6ec8edf55050af29b51e14fffd" kindref="member">RadialProfile::RP_SMOOTHSTEP</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>radial_profile_parameter</declname>
+          <defval>2.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_noise_r</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_mask</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>tile_size</declname>
+          <defval>32</defval>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvRect" kindref="compound">UvRect</ref> &amp;</type>
+          <declname>uv_rect</declname>
+          <defval><ref refid="structhmap_1_1UvRect_1a031dbc2efbe88f08444b62fd0d841a28" kindref="member">UvRect::unit</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>Carve a flat-profile road network into a heightmap along a <ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Modifies the terrain along every edge of <computeroutput>graph</computeroutput> so that each road segment is flat in the perpendicular direction with elevation interpolated linearly from node <computeroutput>v</computeroutput> values (plus <computeroutput>elevation_shift</computeroutput>).</para>
+<para>When <computeroutput>scale_width_with_edge_weight</computeroutput> is <computeroutput>true</computeroutput>, each edge weight is normalized across the graph to <computeroutput>[min_width_ratio * width, width]</computeroutput>. To keep the road width continuous at every junction, each node is assigned the average width of its incident edges, and width is linearly interpolated between endpoints along each edge.</para>
+<para><bold>Example</bold> <programlisting filename="ex_dig_road.cpp"><codeline><highlight class="preprocessor">#include<sp/>&quot;<ref refid="highmap_8hpp" kindref="compound">highmap.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="main_8cpp_1a3c04138a5bfe5d72780bb7e82a18e627" kindref="member">main</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal">{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a8eb3b37f9c2d4832fa1e0645bc69ac22" kindref="member">hmap::init_openmp</ref>();</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::ivec2<sp/>shape<sp/>=<sp/>{512,<sp/>512};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>glm::vec2<sp/><sp/>kw<sp/>=<sp/>{2.f,<sp/>2.f};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed<sp/>=<sp/>1;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1a041b03657bcd71d20dcf2b95cd1618dd" kindref="member">hmap::noise_fbm</ref>(<ref refid="namespacehmap_1ab8197c4c7a85dacb616fee7a7d0df195a87c6abee9c8e2441859223b28e9b4581" kindref="member">hmap::NoiseType::PERLIN</ref>,<sp/>shape,<sp/>kw,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>1.<sp/>Path<sp/>road<sp/>(constant<sp/>width)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Path" kindref="compound">hmap::Path</ref><sp/>path;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.10f,<sp/>0.20f,<sp/>0.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.35f,<sp/>0.35f,<sp/>0.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.60f,<sp/>0.65f,<sp/>0.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.90f,<sp/>0.80f,<sp/>0.f);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path<sp/>=<sp/><ref refid="namespacehmap_1aa9135f75e817be7d3e1dd0bc0fb2fb57" kindref="member">hmap::bspline</ref>(path,<sp/>20);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>path.<ref refid="classhmap_1_1Cloud_1abf9cb5d7aae7b1e05c7812042ee70f00" kindref="member">set_values_from_array</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_path<sp/>=<sp/>z;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1afb448e73598b0adabe1e0d585e825bd1" kindref="member">hmap::dig_road</ref>(z_path,<sp/>path,<sp/>0.03f,<sp/>0.04f);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>2.<sp/>Graph<sp/>road<sp/>network<sp/>(constant<sp/>vs<sp/>edge-weight<sp/>scaled<sp/>width)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Graph" kindref="compound">hmap::Graph</ref><sp/>graph;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.10f,<sp/>0.50f,<sp/>0.f);<sp/></highlight><highlight class="comment">//<sp/>0:<sp/>west<sp/>highway<sp/>start</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.50f,<sp/>0.50f,<sp/>0.f);<sp/></highlight><highlight class="comment">//<sp/>1:<sp/>central<sp/>junction</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.90f,<sp/>0.50f,<sp/>0.f);<sp/></highlight><highlight class="comment">//<sp/>2:<sp/>east<sp/>highway<sp/>end</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.50f,<sp/>0.85f,<sp/>0.f);<sp/></highlight><highlight class="comment">//<sp/>3:<sp/>north<sp/>minor<sp/>branch</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Cloud_1af8a784f76736b7ec459fbfa1bf7618d7" kindref="member">emplace_back</ref>(0.50f,<sp/>0.15f,<sp/>0.f);<sp/></highlight><highlight class="comment">//<sp/>4:<sp/>south<sp/>medium<sp/>branch</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(0,<sp/>1,<sp/>4.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(1,<sp/>2,<sp/>4.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(1,<sp/>3,<sp/>1.f);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Graph_1a85e17398e3cd9215ef189f8bbc03f73f" kindref="member">add_edge</ref>(1,<sp/>4,<sp/>2.f);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>graph.<ref refid="classhmap_1_1Cloud_1abf9cb5d7aae7b1e05c7812042ee70f00" kindref="member">set_values_from_array</ref>(z);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_graph_const<sp/>=<sp/>z;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1afb448e73598b0adabe1e0d585e825bd1" kindref="member">hmap::dig_road</ref>(z_graph_const,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>graph,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.04f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.04f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>scale_width_with_edge_weight<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_graph_weighted<sp/>=<sp/>z;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1afb448e73598b0adabe1e0d585e825bd1" kindref="member">hmap::dig_road</ref>(z_graph_weighted,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>graph,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.05f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.04f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>scale_width_with_edge_weight<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>min_width_ratio<sp/>*/</highlight><highlight class="normal"><sp/>0.1f);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ac2452e568959bc21c9b7b09202e5977a" kindref="member">hmap::export_banner_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_dig_road.png&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{z,<sp/>z_path,<sp/>z_graph_const,<sp/>z_graph_weighted},</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9" kindref="member">hmap::Cmap::TERRAIN</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting></para>
+<para><bold>Result</bold> <image type="html" name="ex_dig_road.png"></image>
+</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="classhmap_1_1streaming__detail_1_1Heightmap" kindref="compound">Heightmap</ref> to modify in place. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">graph</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Road network <ref refid="classhmap_1_1Graph" kindref="compound">Graph</ref> (node <computeroutput>v</computeroutput> holds target elevation). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Full width of the flat roadbed (or maximum width when scaling by edge weight), in <computeroutput>uv_rect</computeroutput> units. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">falloff_width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Width of the cut/fill embankment transition outside the roadbed (in <computeroutput>uv_rect</computeroutput> units). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">scale_width_with_edge_weight</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If <computeroutput>true</computeroutput>, scale road width by normalized edge weight and average at nodes for continuity. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">min_width_ratio</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Minimum width ratio in (0, 1] for the lowest-weight edge when weight scaling is enabled. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">elevation_shift</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Vertical offset added to road elevation (default: 0). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">radial_profile</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Radial profile shaping the embankment transition. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">radial_profile_parameter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Shape parameter for the radial profile. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">p_noise_r</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional noise array perturbing the outer embankment width (can be nullptr). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="out">p_mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional output blending mask in [0, 1] (<computeroutput>1</computeroutput> on the flat roadbed, tapering to <computeroutput>0</computeroutput> across the embankment). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">tile_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Tile size in pixels for BVH spatial partitioning (default: 32). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">uv_rect</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Domain UV bounding rectangle. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/carving/dig_road.cpp" line="311" column="6" bodyfile="HighMap/src/carving/dig_road.cpp" bodystart="311" bodyend="438" declfile="HighMap/include/highmap/carving.hpp" declline="225" declcolumn="6"/>
+      </memberdef>
       <memberdef kind="function" id="namespacehmap_1a37d59a6b7b24a1c5e9db4c473559f03b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::flatten_around_points</definition>
@@ -9336,7 +9809,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/flatten_around_points.cpp" line="15" column="6" bodyfile="HighMap/src/carving/flatten_around_points.cpp" bodystart="15" bodyend="111" declfile="HighMap/include/highmap/carving.hpp" declline="140" declcolumn="6"/>
+        <location file="HighMap/src/carving/flatten_around_points.cpp" line="15" column="6" bodyfile="HighMap/src/carving/flatten_around_points.cpp" bodystart="15" bodyend="111" declfile="HighMap/include/highmap/carving.hpp" declline="259" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a9ab630c25884b101a19db87fe81bc9b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9397,7 +9870,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/flatten_around_points.cpp" line="113" column="6" bodyfile="HighMap/src/carving/flatten_around_points.cpp" bodystart="113" bodyend="136" declfile="HighMap/include/highmap/carving.hpp" declline="156" declcolumn="6"/>
+        <location file="HighMap/src/carving/flatten_around_points.cpp" line="113" column="6" bodyfile="HighMap/src/carving/flatten_around_points.cpp" bodystart="113" bodyend="136" declfile="HighMap/include/highmap/carving.hpp" declline="275" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a82c0840d4478f199aea5d18209874a86" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9593,7 +10066,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" line="272" column="6" bodyfile="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" bodystart="272" bodyend="694" declfile="HighMap/include/highmap/carving.hpp" declline="209" declcolumn="6"/>
+        <location file="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" line="272" column="6" bodyfile="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" bodystart="272" bodyend="694" declfile="HighMap/include/highmap/carving.hpp" declline="328" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a618798819375446f6559358dfd115290" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9673,7 +10146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" line="696" column="6" bodyfile="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" bodystart="696" bodyend="727" declfile="HighMap/include/highmap/carving.hpp" declline="226" declcolumn="6"/>
+        <location file="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" line="696" column="6" bodyfile="HighMap/src/carving/flatten_around_points_terrain_aware.cpp" bodystart="696" bodyend="727" declfile="HighMap/include/highmap/carving.hpp" declline="345" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a503c81c6f38031b62d4d72130f102e8f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -9923,7 +10396,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/flatbed_carve.cpp" line="120" column="6" bodyfile="HighMap/src/carving/flatbed_carve.cpp" bodystart="120" bodyend="157" declfile="HighMap/include/highmap/carving.hpp" declline="269" declcolumn="6"/>
+        <location file="HighMap/src/carving/flatbed_carve.cpp" line="120" column="6" bodyfile="HighMap/src/carving/flatbed_carve.cpp" bodystart="120" bodyend="157" declfile="HighMap/include/highmap/carving.hpp" declline="388" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1afba12c8a99955800eed403dd447a800d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10043,7 +10516,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/relax_river_banks_monotonic.cpp" line="20" column="6" bodyfile="HighMap/src/carving/relax_river_banks_monotonic.cpp" bodystart="20" bodyend="198" declfile="HighMap/include/highmap/carving.hpp" declline="307" declcolumn="6"/>
+        <location file="HighMap/src/carving/relax_river_banks_monotonic.cpp" line="20" column="6" bodyfile="HighMap/src/carving/relax_river_banks_monotonic.cpp" bodystart="20" bodyend="198" declfile="HighMap/include/highmap/carving.hpp" declline="426" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1aa93edf684d68d948c71cadf70171760b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10346,7 +10819,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/trench.cpp" line="538" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="538" bodyend="584" declfile="HighMap/include/highmap/carving.hpp" declline="377" declcolumn="6"/>
+        <location file="HighMap/src/carving/trench.cpp" line="538" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="538" bodyend="584" declfile="HighMap/include/highmap/carving.hpp" declline="496" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a822dd36258ad5832b039081720cddb20" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10462,7 +10935,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/trench.cpp" line="321" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="321" bodyend="536" declfile="HighMap/include/highmap/carving.hpp" declline="400" declcolumn="6"/>
+        <location file="HighMap/src/carving/trench.cpp" line="321" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="321" bodyend="536" declfile="HighMap/include/highmap/carving.hpp" declline="519" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1ad1fcb1d3241665a0ebcdfff043fcee01" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10659,7 +11132,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/trench.cpp" line="586" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="586" bodyend="835" declfile="HighMap/include/highmap/carving.hpp" declline="453" declcolumn="6"/>
+        <location file="HighMap/src/carving/trench.cpp" line="586" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="586" bodyend="835" declfile="HighMap/include/highmap/carving.hpp" declline="572" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a421330fcfa5474c78d5e302d1bf42946" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -10855,7 +11328,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/carving/trench.cpp" line="837" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="837" bodyend="869" declfile="HighMap/include/highmap/carving.hpp" declline="493" declcolumn="6"/>
+        <location file="HighMap/src/carving/trench.cpp" line="837" column="6" bodyfile="HighMap/src/carving/trench.cpp" bodystart="837" bodyend="869" declfile="HighMap/include/highmap/carving.hpp" declline="612" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1a179d1982e7d8a31f24e1f995795268ee" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>

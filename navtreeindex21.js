@@ -1,5 +1,8 @@
 var NAVTREEINDEX21 =
 {
+"structhmap_1_1ForestSeedingOptions.html#ad57213b7687a249a870f63a80157f016":[21,0,0,139,2],
+"structhmap_1_1GaussianPush.html":[20,0,0,16],
+"structhmap_1_1GaussianPush.html":[21,0,0,14],
 "structhmap_1_1GaussianPush.html#a01d24798bc375d4b997689c1a48447f4":[20,0,0,16,0],
 "structhmap_1_1GaussianPush.html#a01d24798bc375d4b997689c1a48447f4":[21,0,0,14,0],
 "structhmap_1_1GaussianPush.html#a340fa2affea7c89d8575a66d832ab42b":[20,0,0,16,3],
@@ -246,8 +249,5 @@ var NAVTREEINDEX21 =
 "structhmap_1_1PoiGenerationOptions.html#a020d35a64ca1d7e39a196a75d9ed7a63":[21,0,0,32,5],
 "structhmap_1_1PoiGenerationOptions.html#a445411d91a15f36d8fb7edc81c91b13e":[20,0,0,34,8],
 "structhmap_1_1PoiGenerationOptions.html#a445411d91a15f36d8fb7edc81c91b13e":[21,0,0,32,8],
-"structhmap_1_1PoiGenerationOptions.html#a4a45da9f7a9133406b90de3e9ab2dfa5":[20,0,0,34,0],
-"structhmap_1_1PoiGenerationOptions.html#a4a45da9f7a9133406b90de3e9ab2dfa5":[21,0,0,32,0],
-"structhmap_1_1PoiGenerationOptions.html#a73c3febddef10e89b7b64ade41da0643":[20,0,0,34,3],
-"structhmap_1_1PoiGenerationOptions.html#a73c3febddef10e89b7b64ade41da0643":[21,0,0,32,3]
+"structhmap_1_1PoiGenerationOptions.html#a4a45da9f7a9133406b90de3e9ab2dfa5":[20,0,0,34,0]
 };

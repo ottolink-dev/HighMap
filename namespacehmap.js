@@ -628,6 +628,8 @@ var namespacehmap =
     [ "zeroed_edges", "namespacehmap.html#a0d2c5bcec4e544a5865c73e649e56be0", null ],
     [ "carve_river", "namespacehmap.html#ad23bf5b2e2012112265dc0dc9efd8bab", null ],
     [ "dig_path", "namespacehmap.html#af29c81ff670bbdea45895341f511dab6", null ],
+    [ "dig_road", "namespacehmap.html#afb448e73598b0adabe1e0d585e825bd1", null ],
+    [ "dig_road", "namespacehmap.html#a072fba9c9f24c45fa0acf5817f1c9938", null ],
     [ "flatten_around_points", "namespacehmap.html#a37d59a6b7b24a1c5e9db4c473559f03b", null ],
     [ "flatten_around_points", "namespacehmap.html#a9ab630c25884b101a19db87fe81bc9b5", null ],
     [ "flatten_around_points_terrain_aware", "namespacehmap.html#a82c0840d4478f199aea5d18209874a86", null ],
