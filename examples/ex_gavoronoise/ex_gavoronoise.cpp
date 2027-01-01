@@ -15,12 +15,22 @@ int main(void)
 
   float       angle = 45.f;
   float       angle_spread_ratio = 0.f;
+  float       ridge_sharpening = 0.5f;
   hmap::Array z2 = hmap::gpu::gavoronoise(shape,
                                           kw,
                                           seed,
                                           angle,
                                           amp,
-                                          angle_spread_ratio);
+                                          angle_spread_ratio,
+                                          /* kw_multiplier */ {4.f, 4.f},
+                                          /* slope_strength */ 1.f,
+                                          /* branch_strength */ 2.f,
+                                          /* z_cut_min */ 0.2f,
+                                          /* z_cut_max */ 1.f,
+                                          /* octaves */ 8,
+                                          /* persistence */ 0.4f,
+                                          /* lacunarity */ 2.f,
+                                          ridge_sharpening);
 
   // --- with input base noise
 

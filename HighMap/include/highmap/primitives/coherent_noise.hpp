@@ -817,12 +817,12 @@ Array gavoronoise(glm::ivec2    shape,
                   int           octaves = 8,
                   float         persistence = 0.4f,
                   float         lacunarity = 2.f,
+                  float         ridge_sharpening = 0.f,
+                  bool          ridge_reverse = false,
                   const Array  *p_ctrl_param = nullptr,
                   const Array  *p_noise_x = nullptr,
                   const Array  *p_noise_y = nullptr,
-                  const UvRect &uv_rect = UvRect::unit(),
-                  float         ridge_sharpening = 0.f,
-                  bool          ridge_reverse = false);
+                  const UvRect &uv_rect = UvRect::unit());
 
 Array gavoronoise(glm::ivec2    shape,
                   glm::vec2     kw,
@@ -838,12 +838,12 @@ Array gavoronoise(glm::ivec2    shape,
                   int           octaves = 8,
                   float         persistence = 0.4f,
                   float         lacunarity = 2.f,
+                  float         ridge_sharpening = 0.f,
+                  bool          ridge_reverse = false,
                   const Array  *p_ctrl_param = nullptr,
                   const Array  *p_noise_x = nullptr,
                   const Array  *p_noise_y = nullptr,
-                  const UvRect &uv_rect = UvRect::unit(),
-                  float         ridge_sharpening = 0.f,
-                  bool          ridge_reverse = false);
+                  const UvRect &uv_rect = UvRect::unit());
 
 Array gavoronoise(const Array  &base,
                   glm::vec2     kw,
@@ -857,12 +857,12 @@ Array gavoronoise(const Array  &base,
                   int           octaves = 8,
                   float         persistence = 0.4f,
                   float         lacunarity = 2.f,
+                  float         ridge_sharpening = 0.f,
+                  bool          ridge_reverse = false,
                   const Array  *p_ctrl_param = nullptr,
                   const Array  *p_noise_x = nullptr,
                   const Array  *p_noise_y = nullptr,
-                  const UvRect &uv_rect = UvRect::unit(),
-                  float         ridge_sharpening = 0.f,
-                  bool          ridge_reverse = false);
+                  const UvRect &uv_rect = UvRect::unit());
 
 /*! @brief See hmap::noise. @p period sets the tiling period in lattice cells.
    For the heightmap to be periodic with respect to the full domain, @p period

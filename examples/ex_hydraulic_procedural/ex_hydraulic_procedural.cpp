@@ -27,12 +27,35 @@ int main(void)
   auto z2 = z0;
   hmap::gpu::hydraulic_procedural(z2, kp_global, c_erosion, seed);
 
+  auto  z3 = z0;
+  float ridge_sharpening = 0.5f;
+  hmap::gpu::hydraulic_procedural_fbm(z3,
+                                      kp_global,
+                                      c_erosion,
+                                      seed,
+                                      erosion_profile,
+                                      /* octaves */ 3,
+                                      /* persistence */ 0.5f,
+                                      /* lacunarity */ 2.f,
+                                      /* erosion_profile_parameter */ 0.01f,
+                                      /* angle_shift */ 0.f,
+                                      /* phase_smoothing */ 0.1f,
+                                      /* talus_ref */ 0.001f,
+                                      /* gradient_scaling_ratio */ 1.f,
+                                      /* gradient_power */ 0.8f,
+                                      /* exclude_ridges */ true,
+                                      /* apply_deposition */ false,
+                                      /* deposition_strength */ 1.f,
+                                      /* enable_default_noise */ true,
+                                      /* noise_amp */ 0.01f,
+                                      ridge_sharpening);
+
   z0.dump("out0.png");
   z1.dump("out1.png");
   z2.dump("out2.png");
 
   hmap::export_banner_png("ex_hydraulic_procedural0.png",
-                          {z0, z1, z2},
+                          {z0, z1, z2, z3},
                           hmap::Cmap::TERRAIN,
                           true);
 

@@ -208,12 +208,12 @@ Array gavoronoise(glm::ivec2    shape,
                   int           octaves,
                   float         persistence,
                   float         lacunarity,
+                  float         ridge_sharpening,
+                  bool          ridge_reverse,
                   const Array  *p_ctrl_param,
                   const Array  *p_noise_x,
                   const Array  *p_noise_y,
-                  const UvRect &uv_rect,
-                  float         ridge_sharpening,
-                  bool          ridge_reverse)
+                  const UvRect &uv_rect)
 {
   if (!validate_shape(shape)) return Array();
   if (!validate_same_shape(shape, angle)) return Array(shape);
@@ -315,12 +315,12 @@ Array gavoronoise(glm::ivec2    shape,
                   int           octaves,
                   float         persistence,
                   float         lacunarity,
+                  float         ridge_sharpening,
+                  bool          ridge_reverse,
                   const Array  *p_ctrl_param,
                   const Array  *p_noise_x,
                   const Array  *p_noise_y,
-                  const UvRect &uv_rect,
-                  float         ridge_sharpening,
-                  bool          ridge_reverse)
+                  const UvRect &uv_rect)
 {
   if (!validate_shape(shape)) return Array();
   if (p_ctrl_param && !validate_same_shape(shape, *p_ctrl_param))
@@ -345,12 +345,12 @@ Array gavoronoise(glm::ivec2    shape,
                       octaves,
                       persistence,
                       lacunarity,
+                      ridge_sharpening,
+                      ridge_reverse,
                       p_ctrl_param,
                       p_noise_x,
                       p_noise_y,
-                      uv_rect,
-                      ridge_sharpening,
-                      ridge_reverse);
+                      uv_rect);
 
   return array;
 }
@@ -367,12 +367,12 @@ Array gavoronoise(const Array  &base,
                   int           octaves,
                   float         persistence,
                   float         lacunarity,
+                  float         ridge_sharpening,
+                  bool          ridge_reverse,
                   const Array  *p_ctrl_param,
                   const Array  *p_noise_x,
                   const Array  *p_noise_y,
-                  const UvRect &uv_rect,
-                  float         ridge_sharpening,
-                  bool          ridge_reverse)
+                  const UvRect &uv_rect)
 {
   if (!validate_non_empty(base)) return Array();
   if (p_ctrl_param && !validate_same_shape(base, *p_ctrl_param))

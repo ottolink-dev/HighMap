@@ -447,14 +447,14 @@ void hydraulic_procedural(
     float          deposition_strength = 1.f,
     bool           enable_default_noise = true,
     float          noise_amp = 0.01f,
+    float          ridge_sharpening = 0.f,
+    bool           ridge_reverse = false,
     const Array   *p_kp_multiplier = nullptr,
     const Array   *p_angle_shift = nullptr,
     const Array   *p_noise_x = nullptr,
     const Array   *p_noise_y = nullptr,
     Array         *p_ridge_mask = nullptr, // ouptput
-    const UvRect  &uv_rect = UvRect{},
-    float          ridge_sharpening = 0.f,
-    bool           ridge_reverse = false);
+    const UvRect  &uv_rect = UvRect{});
 
 /**
  * @brief Multi-octave (fBm) variant of hydraulic_procedural().
@@ -485,14 +485,14 @@ void hydraulic_procedural_fbm(
     float          deposition_strength = 1.f,
     bool           enable_default_noise = true,
     float          noise_amp = 0.01f,
+    float          ridge_sharpening = 0.f,
+    bool           ridge_reverse = false,
     const Array   *p_kp_multiplier = nullptr,
     const Array   *p_angle_shift = nullptr,
     const Array   *p_noise_x = nullptr,
     const Array   *p_noise_y = nullptr,
     Array         *p_ridge_mask = nullptr, // ouptput
-    const UvRect  &uv_rect = UvRect{},
-    float          ridge_sharpening = 0.f,
-    bool           ridge_reverse = false);
+    const UvRect  &uv_rect = UvRect{});
 
 void hydraulic_procedural_fbm(
     Array         &z,
@@ -515,14 +515,14 @@ void hydraulic_procedural_fbm(
     float          deposition_strength = 1.f,
     bool           enable_default_noise = true,
     float          noise_amp = 0.01f,
+    float          ridge_sharpening = 0.f,
+    bool           ridge_reverse = false,
     const Array   *p_kp_multiplier = nullptr,
     const Array   *p_angle_shift = nullptr,
     const Array   *p_noise_x = nullptr,
     const Array   *p_noise_y = nullptr,
     Array         *p_ridge_mask = nullptr, // ouptput
-    const UvRect  &uv_rect = UvRect{},
-    float          ridge_sharpening = 0.f,
-    bool           ridge_reverse = false);
+    const UvRect  &uv_rect = UvRect{});
 
 /**
  * @brief Simulates hydraulic erosion and deposition on a heightmap using Schott

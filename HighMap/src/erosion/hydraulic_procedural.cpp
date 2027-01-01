@@ -42,14 +42,14 @@ void hydraulic_procedural(Array         &z,
                           float          deposition_strength,
                           bool           enable_default_noise,
                           float          noise_amp,
+                          float          ridge_sharpening,
+                          bool           ridge_reverse,
                           const Array   *p_kp_multiplier,
                           const Array   *p_angle_shift,
                           const Array   *p_noise_x,
                           const Array   *p_noise_y,
                           Array         *p_ridge_mask,
-                          const UvRect  &uv_rect,
-                          float          ridge_sharpening,
-                          bool           ridge_reverse)
+                          const UvRect  &uv_rect)
 {
   if (!validate_non_empty(z)) return;
   if (p_kp_multiplier && !validate_same_shape(z, *p_kp_multiplier)) return;
@@ -246,14 +246,14 @@ void hydraulic_procedural_fbm(Array         &z,
                               float          deposition_strength,
                               bool           enable_default_noise,
                               float          noise_amp,
+                              float          ridge_sharpening,
+                              bool           ridge_reverse,
                               const Array   *p_kp_multiplier,
                               const Array   *p_angle_shift,
                               const Array   *p_noise_x,
                               const Array   *p_noise_y,
                               Array         *p_ridge_mask,
-                              const UvRect  &uv_rect,
-                              float          ridge_sharpening,
-                              bool           ridge_reverse)
+                              const UvRect  &uv_rect)
 {
   if (!validate_non_empty(z)) return;
   if (p_kp_multiplier && !validate_same_shape(z, *p_kp_multiplier)) return;
@@ -292,14 +292,14 @@ void hydraulic_procedural_fbm(Array         &z,
                                     deposition_strength,
                                     enable_default_noise,
                                     noise_amp,
+                                    /* ridge_sharpening */ 0.f,
+                                    ridge_reverse,
                                     p_kp_multiplier,
                                     p_angle_shift,
                                     p_noise_x,
                                     p_noise_y,
                                     &ridge_mask_current,
-                                    uv_rect,
-                                    /* ridge_sharpening */ 0.f,
-                                    ridge_reverse);
+                                    uv_rect);
 
     ridge_mask += a * ridge_mask_current;
     a_sum += a;
@@ -334,14 +334,14 @@ void hydraulic_procedural_fbm(Array         &z,
                               float          deposition_strength,
                               bool           enable_default_noise,
                               float          noise_amp,
+                              float          ridge_sharpening,
+                              bool           ridge_reverse,
                               const Array   *p_kp_multiplier,
                               const Array   *p_angle_shift,
                               const Array   *p_noise_x,
                               const Array   *p_noise_y,
                               Array         *p_ridge_mask,
-                              const UvRect  &uv_rect,
-                              float          ridge_sharpening,
-                              bool           ridge_reverse)
+                              const UvRect  &uv_rect)
 {
   if (!validate_non_empty(z)) return;
   if (p_mask && !validate_same_shape(z, *p_mask)) return;
@@ -371,14 +371,14 @@ void hydraulic_procedural_fbm(Array         &z,
                              deposition_strength,
                              enable_default_noise,
                              noise_amp,
+                             ridge_sharpening,
+                             ridge_reverse,
                              p_kp_multiplier,
                              p_angle_shift,
                              p_noise_x,
                              p_noise_y,
                              p_ridge_mask,
-                             uv_rect,
-                             ridge_sharpening,
-                             ridge_reverse);
+                             uv_rect);
   }
   else
   {
@@ -402,14 +402,14 @@ void hydraulic_procedural_fbm(Array         &z,
                              deposition_strength,
                              enable_default_noise,
                              noise_amp,
+                             ridge_sharpening,
+                             ridge_reverse,
                              p_kp_multiplier,
                              p_angle_shift,
                              p_noise_x,
                              p_noise_y,
                              p_ridge_mask,
-                             uv_rect,
-                             ridge_sharpening,
-                             ridge_reverse);
+                             uv_rect);
     z = lerp(z, z_f, *(p_mask));
   }
 }
