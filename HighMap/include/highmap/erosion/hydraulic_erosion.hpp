@@ -545,6 +545,8 @@ void hydraulic_schott(Array       &z,
                       float        flow_routing_exponent = 1.3f,
                       float        thermal_weight = 1.5f,
                       float        deposition_weight = 2.5f,
+                      float        ridge_sharpening = 0.f,
+                      bool         ridge_reverse = false,
                       Array       *p_flow = nullptr);
 
 /// @overload
@@ -560,6 +562,8 @@ void hydraulic_schott(Array       &z,
                       float        flow_routing_exponent = 1.3f,
                       float        thermal_weight = 1.5f,
                       float        deposition_weight = 2.5f,
+                      float        ridge_sharpening = 0.f,
+                      bool         ridge_reverse = false,
                       Array       *p_flow = nullptr);
 
 /*! @brief See hmap::gpu::hydraulic_schott */
@@ -663,6 +667,8 @@ void hydraulic_vpipes(Array &z,
                       float  downcutting_max_depth_ratio = 10.f,
                       bool   flux_diffusion = true,
                       float  flux_diffusion_strength = 0.01f,
+                      float  ridge_sharpening = 0.f,
+                      bool   ridge_reverse = false,
                       Array *p_rain_map = nullptr,
                       Array *p_water_depth = nullptr,
                       Array *p_sediment = nullptr,

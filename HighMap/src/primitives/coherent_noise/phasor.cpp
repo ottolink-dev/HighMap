@@ -7,6 +7,7 @@
 #include <functional>
 
 #include "highmap/array.hpp"
+#include "highmap/filters.hpp"
 #include "highmap/gradient.hpp"
 #include "highmap/internal/validation.hpp"
 #include "highmap/math/core.hpp"
@@ -95,6 +96,8 @@ Array phasor_fbm(PhasorProfile   phasor_profile,
                  const glm::vec2 jitter,
                  float           delta,
                  float           phase_smoothing,
+                 float           ridge_sharpening,
+                 bool            ridge_reverse,
                  const Array    *p_angle,
                  const Array    *p_noise_x,
                  const Array    *p_noise_y,
@@ -140,8 +143,11 @@ Array phasor_fbm(PhasorProfile   phasor_profile,
       }
 
     kp_global *= lacunarity;
-    seed++;
+    seed += 747796405u;
   }
+
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(sum, ridge_sharpening, 0, ridge_reverse);
 
   return sum;
 }

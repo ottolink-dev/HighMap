@@ -109,6 +109,8 @@ Array gabor_wave_fbm(glm::ivec2    shape,
                      float         weight,
                      float         persistence,
                      float         lacunarity,
+                     float         ridge_sharpening,
+                     bool          ridge_reverse,
                      const Array  *p_ctrl_param,
                      const Array  *p_noise_x,
                      const Array  *p_noise_y,
@@ -151,6 +153,9 @@ Array gabor_wave_fbm(glm::ivec2    shape,
   run.execute({array.shape.x, array.shape.y});
   run.read_buffer("array");
 
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(array, ridge_sharpening, 0, ridge_reverse);
+
   return array;
 }
 
@@ -163,6 +168,8 @@ Array gabor_wave_fbm(glm::ivec2    shape,
                      float         weight,
                      float         persistence,
                      float         lacunarity,
+                     float         ridge_sharpening,
+                     bool          ridge_reverse,
                      const Array  *p_ctrl_param,
                      const Array  *p_noise_x,
                      const Array  *p_noise_y,
@@ -186,6 +193,8 @@ Array gabor_wave_fbm(glm::ivec2    shape,
                          weight,
                          persistence,
                          lacunarity,
+                         ridge_sharpening,
+                         ridge_reverse,
                          p_ctrl_param,
                          p_noise_x,
                          p_noise_y,
@@ -588,6 +597,8 @@ Array mountain_range_radial(glm::ivec2    shape,
                             float         weight,
                             float         persistence,
                             float         lacunarity,
+                            float         ridge_sharpening,
+                            bool          ridge_reverse,
                             const Array  *p_ctrl_param,
                             const Array  *p_noise_x,
                             const Array  *p_noise_y,
@@ -635,6 +646,9 @@ Array mountain_range_radial(glm::ivec2    shape,
   run.read_buffer("array");
 
   if (p_angle) run.read_buffer("angle");
+
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(array, ridge_sharpening, 0, ridge_reverse);
 
   return array;
 }
