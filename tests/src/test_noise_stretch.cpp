@@ -290,4 +290,247 @@ TEST(NoiseStretch, AllNoiseTypesCpuAndGpu)
   }
 }
 
+TEST(NoiseStretch, CpuCellWiseAngle)
+{
+  const glm::ivec2 shape = {64, 64};
+  const glm::vec2  kw = {4.f, 4.f};
+  const uint       seed = 42;
+
+  // stretch == 1.f with p_angle must remain isotropic
+  Array angle_map(shape, 45.f);
+  Array z0 = noise(NoiseType::PERLIN, shape, kw, seed);
+  Array z_iso = noise(NoiseType::PERLIN,
+                      shape,
+                      kw,
+                      seed,
+                      nullptr,
+                      nullptr,
+                      UvRect::unit(),
+                      0.f,
+                      1.f,
+                      &angle_map);
+  EXPECT_EQ(z0.vector, z_iso.vector);
+
+  // uniform canonical bin angle via p_angle matches scalar angle
+  Array z_scalar = noise(NoiseType::PERLIN,
+                         shape,
+                         kw,
+                         seed,
+                         nullptr,
+                         nullptr,
+                         UvRect::unit(),
+                         45.f,
+                         2.f);
+  Array z_cell = noise(NoiseType::PERLIN,
+                       shape,
+                       kw,
+                       seed,
+                       nullptr,
+                       nullptr,
+                       UvRect::unit(),
+                       0.f,
+                       2.f,
+                       &angle_map);
+  for (size_t i = 0; i < z_scalar.vector.size(); ++i)
+    EXPECT_NEAR(z_scalar.vector[i], z_cell.vector[i], 1e-5f);
+
+  // additive angle + p_angle semantics
+  Array angle_30(shape, 30.f);
+  Array angle_45(shape, 45.f);
+  Array f_add1 = noise_fbm(NoiseType::PERLIN,
+                           shape,
+                           kw,
+                           seed,
+                           4,
+                           0.7f,
+                           0.5f,
+                           2.f,
+                           nullptr,
+                           nullptr,
+                           nullptr,
+                           UvRect::unit(),
+                           15.f,
+                           2.f,
+                           0.f,
+                           &angle_30);
+  Array f_add2 = noise_fbm(NoiseType::PERLIN,
+                           shape,
+                           kw,
+                           seed,
+                           4,
+                           0.7f,
+                           0.5f,
+                           2.f,
+                           nullptr,
+                           nullptr,
+                           nullptr,
+                           UvRect::unit(),
+                           0.f,
+                           2.f,
+                           0.f,
+                           &angle_45);
+  for (size_t i = 0; i < f_add1.vector.size(); ++i)
+    EXPECT_NEAR(f_add1.vector[i], f_add2.vector[i], 1e-5f);
+
+  // spatially varying angle field
+  Array angle_grad(shape);
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      angle_grad(i, j) = 180.f * static_cast<float>(i) /
+                         static_cast<float>(shape.x - 1);
+
+  Array f_var = noise_fbm(NoiseType::PERLIN,
+                          shape,
+                          kw,
+                          seed,
+                          4,
+                          0.7f,
+                          0.5f,
+                          2.f,
+                          nullptr,
+                          nullptr,
+                          nullptr,
+                          UvRect::unit(),
+                          0.f,
+                          2.5f,
+                          0.f,
+                          &angle_grad);
+  EXPECT_NE(f_var.vector, f_add2.vector);
+
+  // shape mismatch safety check
+  Array bad_angle({16, 16}, 45.f);
+  Array z_bad = noise(NoiseType::PERLIN,
+                      shape,
+                      kw,
+                      seed,
+                      nullptr,
+                      nullptr,
+                      UvRect::unit(),
+                      0.f,
+                      2.f,
+                      &bad_angle);
+  EXPECT_EQ(z_bad.shape, shape);
+}
+
+TEST(NoiseStretch, GpuCellWiseAngle)
+{
+  const glm::ivec2 shape = {64, 64};
+  const glm::vec2  kw = {4.f, 4.f};
+  const uint       seed = 42;
+
+  Array angle_map(shape, 45.f);
+  Array g_scalar = gpu::noise(NoiseType::PERLIN,
+                              shape,
+                              kw,
+                              seed,
+                              nullptr,
+                              nullptr,
+                              UvRect::unit(),
+                              {0, 0},
+                              45.f,
+                              2.f);
+  Array g_cell = gpu::noise(NoiseType::PERLIN,
+                            shape,
+                            kw,
+                            seed,
+                            nullptr,
+                            nullptr,
+                            UvRect::unit(),
+                            {0, 0},
+                            0.f,
+                            2.f,
+                            &angle_map);
+  for (size_t i = 0; i < g_scalar.vector.size(); ++i)
+    EXPECT_NEAR(g_scalar.vector[i], g_cell.vector[i], 1e-5f);
+
+  // additive angle + p_angle semantics on GPU
+  Array angle_30(shape, 30.f);
+  Array gf_add1 = gpu::noise_fbm(NoiseType::PERLIN,
+                                 shape,
+                                 kw,
+                                 seed,
+                                 4,
+                                 0.7f,
+                                 0.5f,
+                                 2.f,
+                                 nullptr,
+                                 nullptr,
+                                 nullptr,
+                                 UvRect::unit(),
+                                 {0, 0},
+                                 15.f,
+                                 2.f,
+                                 0.f,
+                                 &angle_30);
+  Array gf_add2 = gpu::noise_fbm(NoiseType::PERLIN,
+                                 shape,
+                                 kw,
+                                 seed,
+                                 4,
+                                 0.7f,
+                                 0.5f,
+                                 2.f,
+                                 nullptr,
+                                 nullptr,
+                                 nullptr,
+                                 UvRect::unit(),
+                                 {0, 0},
+                                 0.f,
+                                 2.f,
+                                 0.f,
+                                 &angle_map);
+  for (size_t i = 0; i < gf_add1.vector.size(); ++i)
+    EXPECT_NEAR(gf_add1.vector[i], gf_add2.vector[i], 1e-5f);
+
+  // spatially varying angle field on GPU noise_fbm and noise_slope
+  Array angle_grad(shape);
+  for (int j = 0; j < shape.y; ++j)
+    for (int i = 0; i < shape.x; ++i)
+      angle_grad(i, j) = 180.f * static_cast<float>(i) /
+                         static_cast<float>(shape.x - 1);
+
+  Array gf_var = gpu::noise_fbm(NoiseType::PERLIN,
+                                shape,
+                                kw,
+                                seed,
+                                4,
+                                0.7f,
+                                0.5f,
+                                2.f,
+                                nullptr,
+                                nullptr,
+                                nullptr,
+                                UvRect::unit(),
+                                {0, 0},
+                                0.f,
+                                2.5f,
+                                0.f,
+                                &angle_grad);
+  EXPECT_NE(gf_var.vector, gf_add2.vector);
+
+  Array gs_var = gpu::noise_slope(NoiseType::PERLIN,
+                                  shape,
+                                  kw,
+                                  seed,
+                                  4,
+                                  0.7f,
+                                  0.5f,
+                                  2.f,
+                                  0.5f,
+                                  2.f,
+                                  0.5f,
+                                  0.f,
+                                  0.f,
+                                  nullptr,
+                                  nullptr,
+                                  nullptr,
+                                  UvRect::unit(),
+                                  {0, 0},
+                                  0.f,
+                                  2.5f,
+                                  0.f,
+                                  &angle_grad);
+  EXPECT_EQ(gs_var.shape, shape);
+}
+
 } // namespace hmap

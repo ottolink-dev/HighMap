@@ -1442,6 +1442,19 @@ protected:
    */
   void apply_stretch(float &x, float &y, int octave) const
   {
+    this->apply_stretch(x, y, octave, this->cos_a, this->sin_a);
+  }
+
+  /**
+   * @brief Apply directional stretching to coordinates for a given octave and
+   * explicit direction cosine/sine.
+   */
+  void apply_stretch(float &x,
+                     float &y,
+                     int    octave,
+                     float  dir_cos_a,
+                     float  dir_sin_a) const
+  {
     if (this->stretch == 1.f) return;
 
     float decay = std::pow(1.f - std::clamp(this->stretch_decay, 0.f, 1.f),
@@ -1449,11 +1462,11 @@ protected:
     float stretch_k = 1.f + (this->stretch - 1.f) * decay;
     float inv_stretch = 1.f / std::max(stretch_k, 1e-6f);
 
-    float xl = x * this->cos_a + y * this->sin_a;
-    float yl = -x * this->sin_a + y * this->cos_a;
+    float xl = x * dir_cos_a + y * dir_sin_a;
+    float yl = -x * dir_sin_a + y * dir_cos_a;
     xl *= inv_stretch;
-    x = xl * this->cos_a - yl * this->sin_a;
-    y = xl * this->sin_a + yl * this->cos_a;
+    x = xl * dir_cos_a - yl * dir_sin_a;
+    y = xl * dir_sin_a + yl * dir_cos_a;
   }
 
 protected:
@@ -1479,6 +1492,11 @@ class FbmFunction : public GenericFractalFunction<BaseFn>
 {
 public:
   float operator()(float x, float y, float ctrl_param = 0.f) const;
+  float operator()(float x,
+                   float y,
+                   float ctrl_param,
+                   float dir_cos_a,
+                   float dir_sin_a) const;
 
   /**
    * @brief Construct a new Fbm Function object.
@@ -1505,6 +1523,11 @@ class FbmIqFunction : public GenericFractalFunction<BaseFn>
 {
 public:
   float operator()(float x, float y, float ctrl_param = 0.f) const;
+  float operator()(float x,
+                   float y,
+                   float ctrl_param,
+                   float dir_cos_a,
+                   float dir_sin_a) const;
 
   /**
    * @brief Construct a new Fbm Iq Function object.
@@ -1546,6 +1569,11 @@ class FbmJordanFunction : public GenericFractalFunction<BaseFn>
 {
 public:
   float operator()(float x, float y, float ctrl_param = 0.f) const;
+  float operator()(float x,
+                   float y,
+                   float ctrl_param,
+                   float dir_cos_a,
+                   float dir_sin_a) const;
 
   /**
    * @brief Construct a new Fbm Jordan Function object.
@@ -1626,6 +1654,11 @@ class FbmPingpongFunction : public GenericFractalFunction<BaseFn>
 {
 public:
   float operator()(float x, float y, float ctrl_param = 0.f) const;
+  float operator()(float x,
+                   float y,
+                   float ctrl_param,
+                   float dir_cos_a,
+                   float dir_sin_a) const;
 
   /**
    * @brief Construct a new Fbm Pingpong Function object.
@@ -1665,6 +1698,11 @@ class FbmRidgedFunction : public GenericFractalFunction<BaseFn>
 {
 public:
   float operator()(float x, float y, float ctrl_param = 0.f) const;
+  float operator()(float x,
+                   float y,
+                   float ctrl_param,
+                   float dir_cos_a,
+                   float dir_sin_a) const;
 
   /**
    * @brief Construct a new Fbm Ridged Function object.
@@ -1709,6 +1747,11 @@ class FbmSlopeFunction : public GenericFractalFunction<BaseFn>
 {
 public:
   float operator()(float x, float y, float ctrl_param = 0.f) const;
+  float operator()(float x,
+                   float y,
+                   float ctrl_param,
+                   float dir_cos_a,
+                   float dir_sin_a) const;
 
   /**
    * @brief Construct a new Fbm Slope Function object.
@@ -1799,6 +1842,11 @@ class FbmSwissFunction : public GenericFractalFunction<BaseFn>
 {
 public:
   float operator()(float x, float y, float ctrl_param = 0.f) const;
+  float operator()(float x,
+                   float y,
+                   float ctrl_param,
+                   float dir_cos_a,
+                   float dir_sin_a) const;
 
   /**
    * @brief Construct a new Fbm Swiss Function object.

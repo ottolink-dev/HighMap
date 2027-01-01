@@ -579,11 +579,13 @@ Array noise(NoiseType     noise_type,
             const UvRect &uv_rect,
             glm::ivec2    period,
             float         angle,
-            float         stretch)
+            float         stretch,
+            const Array  *p_angle)
 {
   if (!validate_shape(shape)) return Array();
   if (p_noise_x && !validate_same_shape(shape, *p_noise_x)) return Array(shape);
   if (p_noise_y && !validate_same_shape(shape, *p_noise_y)) return Array(shape);
+  if (p_angle && !validate_same_shape(shape, *p_angle)) return Array(shape);
 
   Array array(shape);
 
@@ -594,6 +596,7 @@ Array noise(NoiseType     noise_type,
   run.bind_buffer<float>("array", array.vector);
   helper_bind_optional_buffer(run, "noise_x", p_noise_x);
   helper_bind_optional_buffer(run, "noise_y", p_noise_y);
+  helper_bind_optional_buffer(run, "angle_map", p_angle);
 
   run.bind_arguments(array.shape.x,
                      array.shape.y,
@@ -607,7 +610,8 @@ Array noise(NoiseType     noise_type,
                      period.y,
                      uv_rect,
                      angle,
-                     stretch);
+                     stretch,
+                     p_angle ? 1 : 0);
 
   // the kernel writes every cell, no need to upload the array
   run.execute({array.shape.x, array.shape.y});
@@ -631,13 +635,15 @@ Array noise_fbm(NoiseType     noise_type,
                 glm::ivec2    period,
                 float         angle,
                 float         stretch,
-                float         stretch_decay)
+                float         stretch_decay,
+                const Array  *p_angle)
 {
   if (!validate_shape(shape)) return Array();
   if (p_ctrl_param && !validate_same_shape(shape, *p_ctrl_param))
     return Array(shape);
   if (p_noise_x && !validate_same_shape(shape, *p_noise_x)) return Array(shape);
   if (p_noise_y && !validate_same_shape(shape, *p_noise_y)) return Array(shape);
+  if (p_angle && !validate_same_shape(shape, *p_angle)) return Array(shape);
 
   Array array(shape);
 
@@ -649,6 +655,7 @@ Array noise_fbm(NoiseType     noise_type,
   helper_bind_optional_buffer(run, "ctrl_param", p_ctrl_param);
   helper_bind_optional_buffer(run, "noise_x", p_noise_x);
   helper_bind_optional_buffer(run, "noise_y", p_noise_y);
+  helper_bind_optional_buffer(run, "angle_map", p_angle);
 
   run.bind_arguments(array.shape.x,
                      array.shape.y,
@@ -668,7 +675,8 @@ Array noise_fbm(NoiseType     noise_type,
                      uv_rect,
                      angle,
                      stretch,
-                     stretch_decay);
+                     stretch_decay,
+                     p_angle ? 1 : 0);
 
   // the kernel writes every cell, no need to upload the array
   run.execute({array.shape.x, array.shape.y});
@@ -697,13 +705,15 @@ Array noise_slope(NoiseType     noise_type,
                   glm::ivec2    period,
                   float         angle,
                   float         stretch,
-                  float         stretch_decay)
+                  float         stretch_decay,
+                  const Array  *p_angle)
 {
   if (!validate_shape(shape)) return Array();
   if (p_ctrl_param && !validate_same_shape(shape, *p_ctrl_param))
     return Array(shape);
   if (p_noise_x && !validate_same_shape(shape, *p_noise_x)) return Array(shape);
   if (p_noise_y && !validate_same_shape(shape, *p_noise_y)) return Array(shape);
+  if (p_angle && !validate_same_shape(shape, *p_angle)) return Array(shape);
 
   Array array(shape);
 
@@ -715,6 +725,7 @@ Array noise_slope(NoiseType     noise_type,
   helper_bind_optional_buffer(run, "ctrl_param", p_ctrl_param);
   helper_bind_optional_buffer(run, "noise_x", p_noise_x);
   helper_bind_optional_buffer(run, "noise_y", p_noise_y);
+  helper_bind_optional_buffer(run, "angle_map", p_angle);
 
   run.bind_arguments(array.shape.x,
                      array.shape.y,
@@ -739,7 +750,8 @@ Array noise_slope(NoiseType     noise_type,
                      uv_rect,
                      angle,
                      stretch,
-                     stretch_decay);
+                     stretch_decay,
+                     p_angle ? 1 : 0);
 
   // the kernel writes every cell, no need to upload the array
   run.execute({array.shape.x, array.shape.y});
