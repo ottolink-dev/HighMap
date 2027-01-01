@@ -224,7 +224,8 @@ Array noise(NoiseType     noise_type,
             const Array  *p_noise_y = nullptr,
             const UvRect &uv_rect = UvRect::unit(),
             float         angle = 0.f,
-            float         stretch = 1.f);
+            float         stretch = 1.f,
+            const Array  *p_angle = nullptr);
 
 /**
  * @brief Return an array filled with coherence fbm noise.
@@ -271,7 +272,8 @@ Array noise_fbm(NoiseType     noise_type,
                 const UvRect &uv_rect = UvRect::unit(),
                 float         angle = 0.f,
                 float         stretch = 1.f,
-                float         stretch_decay = 0.f);
+                float         stretch_decay = 0.f,
+                const Array  *p_angle = nullptr);
 
 /**
  * @brief Return an array filled with coherence fbm noise.
@@ -320,7 +322,8 @@ Array noise_iq(NoiseType     noise_type,
                const UvRect &uv_rect = UvRect::unit(),
                float         angle = 0.f,
                float         stretch = 1.f,
-               float         stretch_decay = 0.f);
+               float         stretch_decay = 0.f,
+               const Array  *p_angle = nullptr);
 
 /**
  * @brief Return an array filled with coherence fbm noise.
@@ -375,7 +378,8 @@ Array noise_jordan(NoiseType     noise_type,
                    const UvRect &uv_rect = UvRect::unit(),
                    float         angle = 0.f,
                    float         stretch = 1.f,
-                   float         stretch_decay = 0.f);
+                   float         stretch_decay = 0.f,
+                   const Array  *p_angle = nullptr);
 
 /**
  * @brief Return an array filled with coherent fbm Parberry variant of Perlin
@@ -423,7 +427,8 @@ Array noise_parberry(glm::ivec2    shape,
                      const UvRect &uv_rect = UvRect::unit(),
                      float         angle = 0.f,
                      float         stretch = 1.f,
-                     float         stretch_decay = 0.f);
+                     float         stretch_decay = 0.f,
+                     const Array  *p_angle = nullptr);
 
 /**
  * @brief Return an array filled with coherence fbm pingpong noise.
@@ -470,7 +475,8 @@ Array noise_pingpong(NoiseType     noise_type,
                      const UvRect &uv_rect = UvRect::unit(),
                      float         angle = 0.f,
                      float         stretch = 1.f,
-                     float         stretch_decay = 0.f);
+                     float         stretch_decay = 0.f,
+                     const Array  *p_angle = nullptr);
 
 /**
  * @brief Return an array filled with coherence fbm ridged noise.
@@ -519,7 +525,8 @@ Array noise_ridged(NoiseType     noise_type,
                    const UvRect &uv_rect = UvRect::unit(),
                    float         angle = 0.f,
                    float         stretch = 1.f,
-                   float         stretch_decay = 0.f);
+                   float         stretch_decay = 0.f,
+                   const Array  *p_angle = nullptr);
 
 /**
  * @brief Return an array filled with slope-weighted coherence fbm noise.
@@ -570,7 +577,8 @@ Array noise_slope(NoiseType     noise_type,
                   const UvRect &uv_rect = UvRect::unit(),
                   float         angle = 0.f,
                   float         stretch = 1.f,
-                  float         stretch_decay = 0.f);
+                  float         stretch_decay = 0.f,
+                  const Array  *p_angle = nullptr);
 
 /**
  * @brief Return an array filled with coherence fbm swiss noise.
@@ -619,7 +627,8 @@ Array noise_swiss(NoiseType     noise_type,
                   const UvRect &uv_rect = UvRect::unit(),
                   float         angle = 0.f,
                   float         stretch = 1.f,
-                  float         stretch_decay = 0.f);
+                  float         stretch_decay = 0.f,
+                  const Array  *p_angle = nullptr);
 
 /**
  * @brief Return an array filled with the maximum of two Worley (cellular)
@@ -874,7 +883,8 @@ Array noise(NoiseType     noise_type,
             const UvRect &uv_rect = UvRect::unit(),
             glm::ivec2    period = {0, 0},
             float         angle = 0.f,
-            float         stretch = 1.f);
+            float         stretch = 1.f,
+            const Array  *p_angle = nullptr);
 
 /*! @brief See hmap::noise_fbm. @p period sets the tiling period in lattice
    cells for the base octave. For the heightmap to be periodic with respect to
@@ -898,7 +908,8 @@ Array noise_fbm(NoiseType     noise_type,
                 glm::ivec2    period = {0, 0},
                 float         angle = 0.f,
                 float         stretch = 1.f,
-                float         stretch_decay = 0.f);
+                float         stretch_decay = 0.f,
+                const Array  *p_angle = nullptr);
 
 /*! @brief See hmap::noise_slope. @p period sets the tiling period in lattice
    cells for the base octave. */
@@ -922,7 +933,8 @@ Array noise_slope(NoiseType     noise_type,
                   glm::ivec2    period = {0, 0},
                   float         angle = 0.f,
                   float         stretch = 1.f,
-                  float         stretch_decay = 0.f);
+                  float         stretch_decay = 0.f,
+                  const Array  *p_angle = nullptr);
 
 /**
  * @brief Generates a procedural phasor-based pattern.

@@ -57,9 +57,17 @@ FbmFunction<BaseFn>::FbmFunction(BaseFn base,
 }
 
 template <typename BaseFn>
+float FbmFunction<BaseFn>::operator()(float x, float y, float ctrl_param) const
+{
+  return (*this)(x, y, ctrl_param, this->cos_a, this->sin_a);
+}
+
+template <typename BaseFn>
 float FbmFunction<BaseFn>::operator()(float x,
                                       float y,
-                                      float /* ctrl_param */) const
+                                      float /* ctrl_param */,
+                                      float dir_cos_a,
+                                      float dir_sin_a) const
 {
   float sum = 0.f;
   float amp = this->amp0;
@@ -70,7 +78,7 @@ float FbmFunction<BaseFn>::operator()(float x,
   {
     float xw = ki * x;
     float yw = kj * y;
-    this->apply_stretch(xw, yw, k);
+    this->apply_stretch(xw, yw, k, dir_cos_a, dir_sin_a);
 
     float value = this->base(xw, yw, 0.f);
     sum += value * amp;
@@ -103,7 +111,17 @@ FbmIqFunction<BaseFn>::FbmIqFunction(BaseFn base,
 template <typename BaseFn>
 float FbmIqFunction<BaseFn>::operator()(float x,
                                         float y,
-                                        float /* ctrl_param */) const
+                                        float ctrl_param) const
+{
+  return (*this)(x, y, ctrl_param, this->cos_a, this->sin_a);
+}
+
+template <typename BaseFn>
+float FbmIqFunction<BaseFn>::operator()(float x,
+                                        float y,
+                                        float /* ctrl_param */,
+                                        float dir_cos_a,
+                                        float dir_sin_a) const
 {
   float sum = 0.f;
   float amp = this->amp0;
@@ -116,7 +134,7 @@ float FbmIqFunction<BaseFn>::operator()(float x,
   {
     float xw = ki * x;
     float yw = kj * y;
-    this->apply_stretch(xw, yw, k);
+    this->apply_stretch(xw, yw, k, dir_cos_a, dir_sin_a);
 
     float value = this->base(xw, yw, 0.f);
     float dx = (this->base(xw + HMAP_GRADIENT_OFFSET, yw, 0.f) -
@@ -166,11 +184,21 @@ FbmJordanFunction<BaseFn>::FbmJordanFunction(BaseFn base,
 template <typename BaseFn>
 float FbmJordanFunction<BaseFn>::operator()(float x,
                                             float y,
-                                            float /* ctrl_param */) const
+                                            float ctrl_param) const
+{
+  return (*this)(x, y, ctrl_param, this->cos_a, this->sin_a);
+}
+
+template <typename BaseFn>
+float FbmJordanFunction<BaseFn>::operator()(float x,
+                                            float y,
+                                            float /* ctrl_param */,
+                                            float dir_cos_a,
+                                            float dir_sin_a) const
 {
   float x0 = x;
   float y0 = y;
-  this->apply_stretch(x0, y0, 0);
+  this->apply_stretch(x0, y0, 0, dir_cos_a, dir_sin_a);
 
   float value = this->base(x0, y0, 0.f);
   float dx = (this->base(x0 + HMAP_GRADIENT_OFFSET, y0, 0.f) -
@@ -195,7 +223,7 @@ float FbmJordanFunction<BaseFn>::operator()(float x,
   {
     float xw = ki * x + dsum_warp_x;
     float yw = kj * y + dsum_warp_y;
-    this->apply_stretch(xw, yw, k);
+    this->apply_stretch(xw, yw, k, dir_cos_a, dir_sin_a);
 
     float v = this->base(xw, yw, 0.f);
     float dkx = (this->base(xw + HMAP_GRADIENT_OFFSET, yw, 0.f) -
@@ -239,7 +267,17 @@ FbmPingpongFunction<BaseFn>::FbmPingpongFunction(BaseFn base,
 template <typename BaseFn>
 float FbmPingpongFunction<BaseFn>::operator()(float x,
                                               float y,
-                                              float /* ctrl_param */) const
+                                              float ctrl_param) const
+{
+  return (*this)(x, y, ctrl_param, this->cos_a, this->sin_a);
+}
+
+template <typename BaseFn>
+float FbmPingpongFunction<BaseFn>::operator()(float x,
+                                              float y,
+                                              float /* ctrl_param */,
+                                              float dir_cos_a,
+                                              float dir_sin_a) const
 {
   float sum = 0.f;
   float amp = this->amp0;
@@ -250,7 +288,7 @@ float FbmPingpongFunction<BaseFn>::operator()(float x,
   {
     float xw = ki * x;
     float yw = kj * y;
-    this->apply_stretch(xw, yw, k);
+    this->apply_stretch(xw, yw, k, dir_cos_a, dir_sin_a);
 
     float value = (this->base(xw, yw, 0.f) + 1.f) * 0.5f;
     value = 1.f - std::abs(std::fmod(value * 2.f, 2.f) - 1.f);
@@ -285,7 +323,17 @@ FbmRidgedFunction<BaseFn>::FbmRidgedFunction(BaseFn base,
 template <typename BaseFn>
 float FbmRidgedFunction<BaseFn>::operator()(float x,
                                             float y,
-                                            float /* ctrl_param */) const
+                                            float ctrl_param) const
+{
+  return (*this)(x, y, ctrl_param, this->cos_a, this->sin_a);
+}
+
+template <typename BaseFn>
+float FbmRidgedFunction<BaseFn>::operator()(float x,
+                                            float y,
+                                            float /* ctrl_param */,
+                                            float dir_cos_a,
+                                            float dir_sin_a) const
 {
   float sum = 0.f;
   float amp = this->amp0;
@@ -296,7 +344,7 @@ float FbmRidgedFunction<BaseFn>::operator()(float x,
   {
     float xw = ki * x;
     float yw = kj * y;
-    this->apply_stretch(xw, yw, k);
+    this->apply_stretch(xw, yw, k, dir_cos_a, dir_sin_a);
 
     float value = 1.f - std::abs(this->base(xw, yw, 0.f));
     value = value * value;
@@ -336,7 +384,17 @@ FbmSlopeFunction<BaseFn>::FbmSlopeFunction(BaseFn base,
 template <typename BaseFn>
 float FbmSlopeFunction<BaseFn>::operator()(float x,
                                            float y,
-                                           float /* ctrl_param */) const
+                                           float ctrl_param) const
+{
+  return (*this)(x, y, ctrl_param, this->cos_a, this->sin_a);
+}
+
+template <typename BaseFn>
+float FbmSlopeFunction<BaseFn>::operator()(float x,
+                                           float y,
+                                           float /* ctrl_param */,
+                                           float dir_cos_a,
+                                           float dir_sin_a) const
 {
   float sum = 0.f;
   float amp = this->amp0;
@@ -349,7 +407,7 @@ float FbmSlopeFunction<BaseFn>::operator()(float x,
   {
     float xw = ki * x;
     float yw = kj * y;
-    this->apply_stretch(xw, yw, k);
+    this->apply_stretch(xw, yw, k, dir_cos_a, dir_sin_a);
 
     float value = this->base(xw, yw, 0.f);
     float dx = (this->base(xw + HMAP_GRADIENT_OFFSET, yw, 0.f) -
@@ -411,7 +469,17 @@ FbmSwissFunction<BaseFn>::FbmSwissFunction(BaseFn base,
 template <typename BaseFn>
 float FbmSwissFunction<BaseFn>::operator()(float x,
                                            float y,
-                                           float /* ctrl_param */) const
+                                           float ctrl_param) const
+{
+  return (*this)(x, y, ctrl_param, this->cos_a, this->sin_a);
+}
+
+template <typename BaseFn>
+float FbmSwissFunction<BaseFn>::operator()(float x,
+                                           float y,
+                                           float /* ctrl_param */,
+                                           float dir_cos_a,
+                                           float dir_sin_a) const
 {
   float sum = 0.f;
   float amp = this->amp0;
@@ -424,7 +492,7 @@ float FbmSwissFunction<BaseFn>::operator()(float x,
   {
     float xw = ki * x + this->warp_scale * dx_sum;
     float yw = kj * y + this->warp_scale * dy_sum;
-    this->apply_stretch(xw, yw, k);
+    this->apply_stretch(xw, yw, k, dir_cos_a, dir_sin_a);
 
     float value = this->base(xw, yw, 0.f);
     float dx = (this->base(xw + HMAP_GRADIENT_OFFSET, yw, 0.f) -
