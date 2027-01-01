@@ -19,6 +19,19 @@ namespace hmap
 namespace
 {
 
+inline void apply_stretch_dir(float &x,
+                              float &y,
+                              float  inv_stretch,
+                              float  dir_cos_a,
+                              float  dir_sin_a)
+{
+  float xl = x * dir_cos_a + y * dir_sin_a;
+  float yl = -x * dir_sin_a + y * dir_cos_a;
+  xl *= inv_stretch;
+  x = xl * dir_cos_a - yl * dir_sin_a;
+  y = xl * dir_sin_a + yl * dir_cos_a;
+}
+
 template <typename EvalFn>
 void fill_array_with_angle_bank(Array        &array,
                                 const UvRect &uv_rect,
@@ -29,6 +42,8 @@ void fill_array_with_angle_bank(Array        &array,
                                 const Array  &angle_map,
                                 EvalFn      &&eval_fn)
 {
+  // keep bin count and constants in sync with angle_bank_params
+  // in HighMap/src/opencl/kernels/noise/noise_b.cl
   constexpr int   k_bins = 8;
   constexpr float k_step = 180.f / static_cast<float>(k_bins);
   constexpr float k_deg_to_rad = 3.14159265358979323846f / 180.f;
@@ -84,6 +99,36 @@ void fill_array_with_angle_bank(Array        &array,
   }
 }
 
+template <typename EvalFn>
+void fill_noise_array(Array        &array,
+                      const UvRect &uv_rect,
+                      const Array  *p_ctrl_param,
+                      const Array  *p_noise_x,
+                      const Array  *p_noise_y,
+                      float         angle,
+                      float         stretch,
+                      const Array  *p_angle,
+                      EvalFn      &&eval_fn)
+{
+  if (p_angle && stretch != 1.f)
+    fill_array_with_angle_bank(array,
+                               uv_rect,
+                               p_ctrl_param,
+                               p_noise_x,
+                               p_noise_y,
+                               angle,
+                               *p_angle,
+                               eval_fn);
+  else
+    fill_array_using_xy_function(array,
+                                 uv_rect,
+                                 p_ctrl_param,
+                                 p_noise_x,
+                                 p_noise_y,
+                                 nullptr,
+                                 eval_fn);
+}
+
 } // namespace
 
 Array noise(NoiseType     noise_type,
@@ -129,12 +174,12 @@ Array noise(NoiseType     noise_type,
                                              float dir_cos_a,
                                              float dir_sin_a) -> float
                           {
-                            float xl = x * dir_cos_a + y * dir_sin_a;
-                            float yl = -x * dir_sin_a + y * dir_cos_a;
-                            xl *= inv_stretch;
-                            float xs = xl * dir_cos_a - yl * dir_sin_a;
-                            float ys = xl * dir_sin_a + yl * dir_cos_a;
-                            return base_fn(xs, ys, ctrl);
+                            apply_stretch_dir(x,
+                                              y,
+                                              inv_stretch,
+                                              dir_cos_a,
+                                              dir_sin_a);
+                            return base_fn(x, y, ctrl);
                           };
 
                           fill_array_with_angle_bank(array,
@@ -213,24 +258,15 @@ Array noise_fbm(NoiseType     noise_type,
                                                                 persistence,
                                                                 lacunarity);
                         f.set_stretch(angle, stretch, stretch_decay);
-
-                        if (p_angle && stretch != 1.f)
-                          fill_array_with_angle_bank(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     angle,
-                                                     *p_angle,
-                                                     f);
-                        else
-                          fill_array_using_xy_function(array,
-                                                       uv_rect,
-                                                       p_ctrl_param,
-                                                       p_noise_x,
-                                                       p_noise_y,
-                                                       nullptr,
-                                                       f);
+                        fill_noise_array(array,
+                                         uv_rect,
+                                         p_ctrl_param,
+                                         p_noise_x,
+                                         p_noise_y,
+                                         angle,
+                                         stretch,
+                                         p_angle,
+                                         f);
                       });
   return array;
 }
@@ -275,24 +311,15 @@ Array noise_iq(NoiseType     noise_type,
                             lacunarity,
                             gradient_scale);
                         f.set_stretch(angle, stretch, stretch_decay);
-
-                        if (p_angle && stretch != 1.f)
-                          fill_array_with_angle_bank(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     angle,
-                                                     *p_angle,
-                                                     f);
-                        else
-                          fill_array_using_xy_function(array,
-                                                       uv_rect,
-                                                       p_ctrl_param,
-                                                       p_noise_x,
-                                                       p_noise_y,
-                                                       nullptr,
-                                                       f);
+                        fill_noise_array(array,
+                                         uv_rect,
+                                         p_ctrl_param,
+                                         p_noise_x,
+                                         p_noise_y,
+                                         angle,
+                                         stretch,
+                                         p_angle,
+                                         f);
                       });
   return array;
 }
@@ -343,24 +370,15 @@ Array noise_jordan(NoiseType     noise_type,
                             warp_scale,
                             damp_scale);
                         f.set_stretch(angle, stretch, stretch_decay);
-
-                        if (p_angle && stretch != 1.f)
-                          fill_array_with_angle_bank(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     angle,
-                                                     *p_angle,
-                                                     f);
-                        else
-                          fill_array_using_xy_function(array,
-                                                       uv_rect,
-                                                       p_ctrl_param,
-                                                       p_noise_x,
-                                                       p_noise_y,
-                                                       nullptr,
-                                                       f);
+                        fill_noise_array(array,
+                                         uv_rect,
+                                         p_ctrl_param,
+                                         p_noise_x,
+                                         p_noise_y,
+                                         angle,
+                                         stretch,
+                                         p_angle,
+                                         f);
                       });
   return array;
 }
@@ -400,24 +418,15 @@ Array noise_parberry(glm::ivec2    shape,
                                           persistence,
                                           lacunarity);
   f.set_stretch(angle, stretch, stretch_decay);
-
-  if (p_angle && stretch != 1.f)
-    fill_array_with_angle_bank(array,
-                               uv_rect,
-                               p_ctrl_param,
-                               p_noise_x,
-                               p_noise_y,
-                               angle,
-                               *p_angle,
-                               f);
-  else
-    fill_array_using_xy_function(array,
-                                 uv_rect,
-                                 p_ctrl_param,
-                                 p_noise_x,
-                                 p_noise_y,
-                                 nullptr,
-                                 f);
+  fill_noise_array(array,
+                   uv_rect,
+                   p_ctrl_param,
+                   p_noise_x,
+                   p_noise_y,
+                   angle,
+                   stretch,
+                   p_angle,
+                   f);
   return array;
 }
 
@@ -459,24 +468,15 @@ Array noise_pingpong(NoiseType     noise_type,
                             persistence,
                             lacunarity);
                         f.set_stretch(angle, stretch, stretch_decay);
-
-                        if (p_angle && stretch != 1.f)
-                          fill_array_with_angle_bank(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     angle,
-                                                     *p_angle,
-                                                     f);
-                        else
-                          fill_array_using_xy_function(array,
-                                                       uv_rect,
-                                                       p_ctrl_param,
-                                                       p_noise_x,
-                                                       p_noise_y,
-                                                       nullptr,
-                                                       f);
+                        fill_noise_array(array,
+                                         uv_rect,
+                                         p_ctrl_param,
+                                         p_noise_x,
+                                         p_noise_y,
+                                         angle,
+                                         stretch,
+                                         p_angle,
+                                         f);
                       });
   return array;
 }
@@ -521,24 +521,15 @@ Array noise_ridged(NoiseType     noise_type,
                             lacunarity,
                             k_smoothing);
                         f.set_stretch(angle, stretch, stretch_decay);
-
-                        if (p_angle && stretch != 1.f)
-                          fill_array_with_angle_bank(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     angle,
-                                                     *p_angle,
-                                                     f);
-                        else
-                          fill_array_using_xy_function(array,
-                                                       uv_rect,
-                                                       p_ctrl_param,
-                                                       p_noise_x,
-                                                       p_noise_y,
-                                                       nullptr,
-                                                       f);
+                        fill_noise_array(array,
+                                         uv_rect,
+                                         p_ctrl_param,
+                                         p_noise_x,
+                                         p_noise_y,
+                                         angle,
+                                         stretch,
+                                         p_angle,
+                                         f);
                       });
   return array;
 }
@@ -591,24 +582,15 @@ Array noise_slope(NoiseType     noise_type,
                             bias_angle,
                             bias_strength);
                         f.set_stretch(angle, stretch, stretch_decay);
-
-                        if (p_angle && stretch != 1.f)
-                          fill_array_with_angle_bank(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     angle,
-                                                     *p_angle,
-                                                     f);
-                        else
-                          fill_array_using_xy_function(array,
-                                                       uv_rect,
-                                                       p_ctrl_param,
-                                                       p_noise_x,
-                                                       p_noise_y,
-                                                       nullptr,
-                                                       f);
+                        fill_noise_array(array,
+                                         uv_rect,
+                                         p_ctrl_param,
+                                         p_noise_x,
+                                         p_noise_y,
+                                         angle,
+                                         stretch,
+                                         p_angle,
+                                         f);
                       });
   return array;
 }
@@ -653,24 +635,15 @@ Array noise_swiss(NoiseType     noise_type,
                             lacunarity,
                             warp_scale);
                         f.set_stretch(angle, stretch, stretch_decay);
-
-                        if (p_angle && stretch != 1.f)
-                          fill_array_with_angle_bank(array,
-                                                     uv_rect,
-                                                     p_ctrl_param,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     angle,
-                                                     *p_angle,
-                                                     f);
-                        else
-                          fill_array_using_xy_function(array,
-                                                       uv_rect,
-                                                       p_ctrl_param,
-                                                       p_noise_x,
-                                                       p_noise_y,
-                                                       nullptr,
-                                                       f);
+                        fill_noise_array(array,
+                                         uv_rect,
+                                         p_ctrl_param,
+                                         p_noise_x,
+                                         p_noise_y,
+                                         angle,
+                                         stretch,
+                                         p_angle,
+                                         f);
                       });
   return array;
 }

@@ -22,6 +22,8 @@ void angle_bank_params(float  eff_angle,
                        float *w0,
                        float *w1)
 {
+  // keep bin count and constants in sync with fill_array_with_angle_bank
+  // in HighMap/src/primitives/coherent_noise/noise.cpp
   const float step = 22.5f; // 180 / 8 bins
   const float deg_to_rad = 0.017453292519943295f;
   const float half_pi = 1.5707963267948966f;
@@ -161,10 +163,12 @@ float eval_noise_slope_stretched(const int    noise_id,
   float dy_sum = 0.f;
   int2  per = period;
 
+  const int do_stretch = (stretch != 1.f);
+
   for (int k = 0; k < octaves; k++)
   {
     float2 p_s = pos * nf;
-    if (stretch != 1.f)
+    if (do_stretch)
     {
       float stretch_k = 1.f + (stretch - 1.f) * pow(decay_base, (float)k);
       p_s = apply_stretch(p_s, cos_a, sin_a, stretch_k);

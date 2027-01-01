@@ -410,6 +410,76 @@ TEST(NoiseStretch, CpuCellWiseAngle)
                       2.f,
                       &bad_angle);
   EXPECT_EQ(z_bad.shape, shape);
+
+  // non-canonical midpoint angle (33.75 deg) exercises cos/sin blending
+  Array angle_mid(shape, 33.75f);
+  Array angle_225(shape, 22.5f);
+  Array z_mid = noise(NoiseType::PERLIN,
+                      shape,
+                      kw,
+                      seed,
+                      nullptr,
+                      nullptr,
+                      UvRect::unit(),
+                      0.f,
+                      2.f,
+                      &angle_mid);
+  Array z_b1 = noise(NoiseType::PERLIN,
+                     shape,
+                     kw,
+                     seed,
+                     nullptr,
+                     nullptr,
+                     UvRect::unit(),
+                     0.f,
+                     2.f,
+                     &angle_225);
+  EXPECT_NE(z_mid.vector, z_b1.vector);
+  EXPECT_NE(z_mid.vector, z_cell.vector);
+
+  // negative and >= 180 deg angles wrap mod 180
+  Array angle_neg(shape, -135.f);
+  Array angle_wrap(shape, 225.f);
+  Array z_neg = noise(NoiseType::PERLIN,
+                      shape,
+                      kw,
+                      seed,
+                      nullptr,
+                      nullptr,
+                      UvRect::unit(),
+                      0.f,
+                      2.f,
+                      &angle_neg);
+  Array z_wrap = noise(NoiseType::PERLIN,
+                       shape,
+                       kw,
+                       seed,
+                       nullptr,
+                       nullptr,
+                       UvRect::unit(),
+                       0.f,
+                       2.f,
+                       &angle_wrap);
+  for (size_t i = 0; i < z_cell.vector.size(); ++i)
+  {
+    EXPECT_NEAR(z_cell.vector[i], z_neg.vector[i], 1e-5f);
+    EXPECT_NEAR(z_cell.vector[i], z_wrap.vector[i], 1e-5f);
+  }
+
+  // non-square shape
+  const glm::ivec2 rect_shape = {64, 48};
+  Array            rect_angle(rect_shape, 33.75f);
+  Array            z_rect = noise(NoiseType::PERLIN,
+                       rect_shape,
+                       kw,
+                       seed,
+                       nullptr,
+                       nullptr,
+                       UvRect::unit(),
+                       0.f,
+                       2.f,
+                       &rect_angle);
+  EXPECT_EQ(z_rect.shape, rect_shape);
 }
 
 TEST(NoiseStretch, GpuCellWiseAngle)
@@ -530,7 +600,30 @@ TEST(NoiseStretch, GpuCellWiseAngle)
                                   2.5f,
                                   0.f,
                                   &angle_grad);
+  Array gs_iso = gpu::noise_slope(NoiseType::PERLIN,
+                                  shape,
+                                  kw,
+                                  seed,
+                                  4,
+                                  0.7f,
+                                  0.5f,
+                                  2.f,
+                                  0.5f,
+                                  2.f,
+                                  0.5f,
+                                  0.f,
+                                  0.f,
+                                  nullptr,
+                                  nullptr,
+                                  nullptr,
+                                  UvRect::unit(),
+                                  {0, 0},
+                                  0.f,
+                                  1.f,
+                                  0.f,
+                                  &angle_grad);
   EXPECT_EQ(gs_var.shape, shape);
+  EXPECT_NE(gs_var.vector, gs_iso.vector);
 }
 
 } // namespace hmap
