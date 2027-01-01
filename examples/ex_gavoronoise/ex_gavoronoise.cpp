@@ -10,9 +10,9 @@ int main(void)
 
   // --- base usage
 
-  hmap::Array z1 = hmap::gpu::gavoronoise(shape, kw, seed);
+  float       amp = 0.2f;
+  hmap::Array z1 = hmap::gpu::gavoronoise(shape, kw, seed, 0.f, amp);
 
-  float       amp = 0.05f;
   float       angle = 45.f;
   float       angle_spread_ratio = 0.f;
   hmap::Array z2 = hmap::gpu::gavoronoise(shape,
@@ -42,7 +42,7 @@ int main(void)
 
   angle_spread_ratio = 0.f;
   hmap::Array z4 = hmap::gpu::gavoronoise(shape,
-                                          {8.f, 8.f},
+                                          {4.f, 4.f},
                                           seed,
                                           array_angle,
                                           amp,
@@ -50,6 +50,7 @@ int main(void)
 
   hmap::export_banner_png("ex_gavoronoise.png",
                           {z1, z2, z3, z4},
-                          hmap::Cmap::JET,
+                          hmap::Cmap::TERRAIN,
+                          true,
                           true);
 }

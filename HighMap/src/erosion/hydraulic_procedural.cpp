@@ -1,6 +1,7 @@
 /* Copyright (c) 2023 Otto Link. Distributed under the terms of the GNU General
  * Public License. The full license is in the file LICENSE, distributed with
  * this software. */
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <functional>
@@ -46,7 +47,9 @@ void hydraulic_procedural(Array         &z,
                           const Array   *p_noise_x,
                           const Array   *p_noise_y,
                           Array         *p_ridge_mask,
-                          const UvRect  &uv_rect)
+                          const UvRect  &uv_rect,
+                          float          ridge_sharpening,
+                          bool           ridge_reverse)
 {
   if (!validate_non_empty(z)) return;
   if (p_kp_multiplier && !validate_same_shape(z, *p_kp_multiplier)) return;
@@ -57,7 +60,7 @@ void hydraulic_procedural(Array         &z,
   // ---Resolve derived parameters
 
   const glm::ivec2 shape = z.shape;
-  const int        kp_ir = int(shape.x / kp_global);
+  const int        kp_ir = std::max(1, int(shape.x / kp_global));
   const int        angle_filter_ir = kp_ir;
   const bool       rotate90 = false;
   const float      normalization = 1.f;
@@ -214,6 +217,11 @@ void hydraulic_procedural(Array         &z,
     z = lerp(z, zd, deposition_strength);
   }
 
+  // --- ridge sharpening
+
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(z, ridge_sharpening, 0, ridge_reverse);
+
   // --- optional output
 
   if (p_ridge_mask) *p_ridge_mask = cos(phase);
@@ -243,7 +251,9 @@ void hydraulic_procedural_fbm(Array         &z,
                               const Array   *p_noise_x,
                               const Array   *p_noise_y,
                               Array         *p_ridge_mask,
-                              const UvRect  &uv_rect)
+                              const UvRect  &uv_rect,
+                              float          ridge_sharpening,
+                              bool           ridge_reverse)
 {
   if (!validate_non_empty(z)) return;
   if (p_kp_multiplier && !validate_same_shape(z, *p_kp_multiplier)) return;
@@ -263,10 +273,13 @@ void hydraulic_procedural_fbm(Array         &z,
 
     if (k > 0) apply_deposition = false;
 
+    const std::uint32_t oct_seed = seed +
+                                   static_cast<std::uint32_t>(k) * 747796405u;
+
     hmap::gpu::hydraulic_procedural(z,
                                     m * kp_global,
                                     a * c_erosion,
-                                    seed,
+                                    oct_seed,
                                     erosion_profile,
                                     erosion_profile_parameter,
                                     angle_shift,
@@ -284,7 +297,9 @@ void hydraulic_procedural_fbm(Array         &z,
                                     p_noise_x,
                                     p_noise_y,
                                     &ridge_mask_current,
-                                    uv_rect);
+                                    uv_rect,
+                                    /* ridge_sharpening */ 0.f,
+                                    ridge_reverse);
 
     ridge_mask += a * ridge_mask_current;
     a_sum += a;
@@ -292,6 +307,9 @@ void hydraulic_procedural_fbm(Array         &z,
     a *= persistence;
     m *= lacunarity;
   }
+
+  if (ridge_sharpening > 0.f)
+    gpu::ridge_accentuate(z, ridge_sharpening, 0, ridge_reverse);
 
   if (p_ridge_mask) *p_ridge_mask = 0.5f * (ridge_mask / a_sum) + 0.5f;
 }
@@ -321,7 +339,9 @@ void hydraulic_procedural_fbm(Array         &z,
                               const Array   *p_noise_x,
                               const Array   *p_noise_y,
                               Array         *p_ridge_mask,
-                              const UvRect  &uv_rect)
+                              const UvRect  &uv_rect,
+                              float          ridge_sharpening,
+                              bool           ridge_reverse)
 {
   if (!validate_non_empty(z)) return;
   if (p_mask && !validate_same_shape(z, *p_mask)) return;
@@ -356,7 +376,9 @@ void hydraulic_procedural_fbm(Array         &z,
                              p_noise_x,
                              p_noise_y,
                              p_ridge_mask,
-                             uv_rect);
+                             uv_rect,
+                             ridge_sharpening,
+                             ridge_reverse);
   }
   else
   {
@@ -385,7 +407,9 @@ void hydraulic_procedural_fbm(Array         &z,
                              p_noise_x,
                              p_noise_y,
                              p_ridge_mask,
-                             uv_rect);
+                             uv_rect,
+                             ridge_sharpening,
+                             ridge_reverse);
     z = lerp(z, z_f, *(p_mask));
   }
 }

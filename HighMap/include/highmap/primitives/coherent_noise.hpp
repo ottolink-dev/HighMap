@@ -820,7 +820,9 @@ Array gavoronoise(glm::ivec2    shape,
                   const Array  *p_ctrl_param = nullptr,
                   const Array  *p_noise_x = nullptr,
                   const Array  *p_noise_y = nullptr,
-                  const UvRect &uv_rect = UvRect::unit());
+                  const UvRect &uv_rect = UvRect::unit(),
+                  float         ridge_sharpening = 0.f,
+                  bool          ridge_reverse = false);
 
 Array gavoronoise(glm::ivec2    shape,
                   glm::vec2     kw,
@@ -839,7 +841,9 @@ Array gavoronoise(glm::ivec2    shape,
                   const Array  *p_ctrl_param = nullptr,
                   const Array  *p_noise_x = nullptr,
                   const Array  *p_noise_y = nullptr,
-                  const UvRect &uv_rect = UvRect::unit());
+                  const UvRect &uv_rect = UvRect::unit(),
+                  float         ridge_sharpening = 0.f,
+                  bool          ridge_reverse = false);
 
 Array gavoronoise(const Array  &base,
                   glm::vec2     kw,
@@ -856,7 +860,9 @@ Array gavoronoise(const Array  &base,
                   const Array  *p_ctrl_param = nullptr,
                   const Array  *p_noise_x = nullptr,
                   const Array  *p_noise_y = nullptr,
-                  const UvRect &uv_rect = UvRect::unit());
+                  const UvRect &uv_rect = UvRect::unit(),
+                  float         ridge_sharpening = 0.f,
+                  bool          ridge_reverse = false);
 
 /*! @brief See hmap::noise. @p period sets the tiling period in lattice cells.
    For the heightmap to be periodic with respect to the full domain, @p period

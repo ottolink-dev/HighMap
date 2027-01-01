@@ -452,7 +452,9 @@ void hydraulic_procedural(
     const Array   *p_noise_x = nullptr,
     const Array   *p_noise_y = nullptr,
     Array         *p_ridge_mask = nullptr, // ouptput
-    const UvRect  &uv_rect = UvRect{});
+    const UvRect  &uv_rect = UvRect{},
+    float          ridge_sharpening = 0.f,
+    bool           ridge_reverse = false);
 
 /**
  * @brief Multi-octave (fBm) variant of hydraulic_procedural().
@@ -488,7 +490,9 @@ void hydraulic_procedural_fbm(
     const Array   *p_noise_x = nullptr,
     const Array   *p_noise_y = nullptr,
     Array         *p_ridge_mask = nullptr, // ouptput
-    const UvRect  &uv_rect = UvRect{});
+    const UvRect  &uv_rect = UvRect{},
+    float          ridge_sharpening = 0.f,
+    bool           ridge_reverse = false);
 
 void hydraulic_procedural_fbm(
     Array         &z,
@@ -516,7 +520,9 @@ void hydraulic_procedural_fbm(
     const Array   *p_noise_x = nullptr,
     const Array   *p_noise_y = nullptr,
     Array         *p_ridge_mask = nullptr, // ouptput
-    const UvRect  &uv_rect = UvRect{});
+    const UvRect  &uv_rect = UvRect{},
+    float          ridge_sharpening = 0.f,
+    bool           ridge_reverse = false);
 
 /**
  * @brief Simulates hydraulic erosion and deposition on a heightmap using Schott
