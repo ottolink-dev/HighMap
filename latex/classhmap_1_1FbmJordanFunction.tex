@@ -34,6 +34,8 @@ Collaboration diagram for hmap\+::Fbm\+Jordan\+Function\texorpdfstring{$<$}{<} B
 \item 
 float \mbox{\hyperlink{classhmap_1_1FbmJordanFunction_a77d543223bf653fe8e9c56cb1f3e3b7e}{operator()}} (float x, float y, float ctrl\+\_\+param=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}) const
 \item 
+float \mbox{\hyperlink{classhmap_1_1FbmJordanFunction_a90b5ab38a4fad72c8d38c514fd2ed699}{operator()}} (float x, float y, float ctrl\+\_\+param, float dir\+\_\+cos\+\_\+a, float dir\+\_\+sin\+\_\+a) const
+\item 
 \mbox{\hyperlink{classhmap_1_1FbmJordanFunction_adc6be05247592622642e1fb269c8a321}{Fbm\+Jordan\+Function}} (Base\+Fn \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a35d80bb49712ecbc404a03d6595b695b}{base}}, int \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_ac47ecc78a6804d4f65c48ec2e296bdde}{octaves}}, float \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a8de993ee56b49ddaf6b65921e0a549d6}{weight}}, float \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a3fc0cf807c3afdaecaa8e884ba7ff267}{persistence}}, float \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a43e43f87666318f3fe55946df38c43db}{lacunarity}}, float \mbox{\hyperlink{classhmap_1_1FbmJordanFunction_a2e7dee47a62c43fb7b4c688d97040bce}{warp0}}, float \mbox{\hyperlink{classhmap_1_1FbmJordanFunction_aded0dd56fdc2bd4dd022230e98d3020c}{damp0}}, float \mbox{\hyperlink{classhmap_1_1FbmJordanFunction_a6703d29ef406534e4b2fc53dd01a24be}{warp\+\_\+scale}}, float \mbox{\hyperlink{classhmap_1_1FbmJordanFunction_aa0b30c248345251ea3d52ec3027c6ab8}{damp\+\_\+scale}})
 \begin{DoxyCompactList}\small\item\em Construct a new Fbm Jordan Function object. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classhmap_1_1FbmJordanFunction_aa0508e4c209ca410d5ab703d97efa701}{set\+\_\+warp0}} (float new\+\_\+warp0)
@@ -138,7 +140,9 @@ std\+::uint32\+\_\+t \mbox{\hyperlink{classhmap_1_1NoiseFunction_afcc0d96413b1b2
 void \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a6ed6851394d17ce48348e3f7dcfea89e}{update\+\_\+amp0}} ()
 \begin{DoxyCompactList}\small\item\em Update the initial amplitude (amp0) based on the current octaves and persistence. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a80dccbc803bd1a4e72e36eb81394388e}{apply\+\_\+stretch}} (float \&x, float \&y, int octave) const
-\begin{DoxyCompactList}\small\item\em Apply directional stretching to coordinates for a given octave. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Apply directional stretching to coordinates for a given octave. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a47157985eecb6852b0951919afc41a38}{apply\+\_\+stretch}} (float \&x, float \&y, int octave, float dir\+\_\+cos\+\_\+a, float dir\+\_\+sin\+\_\+a) const
+\begin{DoxyCompactList}\small\item\em Apply directional stretching to coordinates for a given octave and explicit direction cosine/sine. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -188,10 +192,17 @@ Construct a new Fbm Jordan Function object.
 \doxysubsection{Member Function Documentation}
 \Hypertarget{classhmap_1_1FbmJordanFunction_a77d543223bf653fe8e9c56cb1f3e3b7e}\index{hmap::FbmJordanFunction$<$ BaseFn $>$@{hmap::FbmJordanFunction$<$ BaseFn $>$}!operator()@{operator()}}
 \index{operator()@{operator()}!hmap::FbmJordanFunction$<$ BaseFn $>$@{hmap::FbmJordanFunction$<$ BaseFn $>$}}
-\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily \label{classhmap_1_1FbmJordanFunction_a77d543223bf653fe8e9c56cb1f3e3b7e} 
 template$<$typename Base\+Fn$>$ \\
 float \mbox{\hyperlink{classhmap_1_1FbmJordanFunction}{hmap\+::\+Fbm\+Jordan\+Function}}$<$ Base\+Fn $>$\+::operator() (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{, }\item[{float}]{ctrl\+\_\+param}{ = {\ttfamily 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classhmap_1_1FbmJordanFunction_a90b5ab38a4fad72c8d38c514fd2ed699}\index{hmap::FbmJordanFunction$<$ BaseFn $>$@{hmap::FbmJordanFunction$<$ BaseFn $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!hmap::FbmJordanFunction$<$ BaseFn $>$@{hmap::FbmJordanFunction$<$ BaseFn $>$}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1FbmJordanFunction_a90b5ab38a4fad72c8d38c514fd2ed699} 
+template$<$typename Base\+Fn$>$ \\
+float \mbox{\hyperlink{classhmap_1_1FbmJordanFunction}{hmap\+::\+Fbm\+Jordan\+Function}}$<$ Base\+Fn $>$\+::operator() (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{, }\item[{float}]{ctrl\+\_\+param}{, }\item[{float}]{dir\+\_\+cos\+\_\+a}{, }\item[{float}]{dir\+\_\+sin\+\_\+a}{}\end{DoxyParamCaption}) const}
 
 \Hypertarget{classhmap_1_1FbmJordanFunction_aa0508e4c209ca410d5ab703d97efa701}\index{hmap::FbmJordanFunction$<$ BaseFn $>$@{hmap::FbmJordanFunction$<$ BaseFn $>$}!set\_warp0@{set\_warp0}}
 \index{set\_warp0@{set\_warp0}!hmap::FbmJordanFunction$<$ BaseFn $>$@{hmap::FbmJordanFunction$<$ BaseFn $>$}}

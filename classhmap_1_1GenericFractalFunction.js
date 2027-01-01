@@ -14,6 +14,7 @@ var classhmap_1_1GenericFractalFunction =
     [ "get_weight", "classhmap_1_1GenericFractalFunction.html#abc14d9c3208b5a41076b2b598d69faf2", null ],
     [ "update_amp0", "classhmap_1_1GenericFractalFunction.html#a6ed6851394d17ce48348e3f7dcfea89e", null ],
     [ "apply_stretch", "classhmap_1_1GenericFractalFunction.html#a80dccbc803bd1a4e72e36eb81394388e", null ],
+    [ "apply_stretch", "classhmap_1_1GenericFractalFunction.html#a47157985eecb6852b0951919afc41a38", null ],
     [ "base", "classhmap_1_1GenericFractalFunction.html#a35d80bb49712ecbc404a03d6595b695b", null ],
     [ "octaves", "classhmap_1_1GenericFractalFunction.html#ac47ecc78a6804d4f65c48ec2e296bdde", null ],
     [ "weight", "classhmap_1_1GenericFractalFunction.html#a8de993ee56b49ddaf6b65921e0a549d6", null ],

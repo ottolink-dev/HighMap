@@ -34,6 +34,8 @@ Collaboration diagram for hmap\+::Fbm\+Iq\+Function\texorpdfstring{$<$}{<} Base\
 \item 
 float \mbox{\hyperlink{classhmap_1_1FbmIqFunction_ab9971e771d975cdd32dcce76add07fc5}{operator()}} (float x, float y, float ctrl\+\_\+param=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}) const
 \item 
+float \mbox{\hyperlink{classhmap_1_1FbmIqFunction_a6c0f9af4069004c7c2aa5e38e6d92a4b}{operator()}} (float x, float y, float ctrl\+\_\+param, float dir\+\_\+cos\+\_\+a, float dir\+\_\+sin\+\_\+a) const
+\item 
 \mbox{\hyperlink{classhmap_1_1FbmIqFunction_ae0c8e67409b0cfea5ec82501cec17309}{Fbm\+Iq\+Function}} (Base\+Fn \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a35d80bb49712ecbc404a03d6595b695b}{base}}, int \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_ac47ecc78a6804d4f65c48ec2e296bdde}{octaves}}, float \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a8de993ee56b49ddaf6b65921e0a549d6}{weight}}, float \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a3fc0cf807c3afdaecaa8e884ba7ff267}{persistence}}, float \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a43e43f87666318f3fe55946df38c43db}{lacunarity}}, float \mbox{\hyperlink{classhmap_1_1FbmIqFunction_aef5a7ca0f98520a57de8c058849630c7}{gradient\+\_\+scale}})
 \begin{DoxyCompactList}\small\item\em Construct a new Fbm Iq Function object. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classhmap_1_1FbmIqFunction_a8271ec5d7a3dd99b04b50fd9b64095a9}{set\+\_\+gradient\+\_\+scale}} (float new\+\_\+gradient\+\_\+scale)
@@ -126,7 +128,9 @@ std\+::uint32\+\_\+t \mbox{\hyperlink{classhmap_1_1NoiseFunction_afcc0d96413b1b2
 void \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a6ed6851394d17ce48348e3f7dcfea89e}{update\+\_\+amp0}} ()
 \begin{DoxyCompactList}\small\item\em Update the initial amplitude (amp0) based on the current octaves and persistence. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a80dccbc803bd1a4e72e36eb81394388e}{apply\+\_\+stretch}} (float \&x, float \&y, int octave) const
-\begin{DoxyCompactList}\small\item\em Apply directional stretching to coordinates for a given octave. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Apply directional stretching to coordinates for a given octave. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classhmap_1_1GenericFractalFunction_a47157985eecb6852b0951919afc41a38}{apply\+\_\+stretch}} (float \&x, float \&y, int octave, float dir\+\_\+cos\+\_\+a, float dir\+\_\+sin\+\_\+a) const
+\begin{DoxyCompactList}\small\item\em Apply directional stretching to coordinates for a given octave and explicit direction cosine/sine. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -170,10 +174,17 @@ Construct a new Fbm Iq Function object.
 \doxysubsection{Member Function Documentation}
 \Hypertarget{classhmap_1_1FbmIqFunction_ab9971e771d975cdd32dcce76add07fc5}\index{hmap::FbmIqFunction$<$ BaseFn $>$@{hmap::FbmIqFunction$<$ BaseFn $>$}!operator()@{operator()}}
 \index{operator()@{operator()}!hmap::FbmIqFunction$<$ BaseFn $>$@{hmap::FbmIqFunction$<$ BaseFn $>$}}
-\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily \label{classhmap_1_1FbmIqFunction_ab9971e771d975cdd32dcce76add07fc5} 
 template$<$typename Base\+Fn$>$ \\
 float \mbox{\hyperlink{classhmap_1_1FbmIqFunction}{hmap\+::\+Fbm\+Iq\+Function}}$<$ Base\+Fn $>$\+::operator() (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{, }\item[{float}]{ctrl\+\_\+param}{ = {\ttfamily 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classhmap_1_1FbmIqFunction_a6c0f9af4069004c7c2aa5e38e6d92a4b}\index{hmap::FbmIqFunction$<$ BaseFn $>$@{hmap::FbmIqFunction$<$ BaseFn $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!hmap::FbmIqFunction$<$ BaseFn $>$@{hmap::FbmIqFunction$<$ BaseFn $>$}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classhmap_1_1FbmIqFunction_a6c0f9af4069004c7c2aa5e38e6d92a4b} 
+template$<$typename Base\+Fn$>$ \\
+float \mbox{\hyperlink{classhmap_1_1FbmIqFunction}{hmap\+::\+Fbm\+Iq\+Function}}$<$ Base\+Fn $>$\+::operator() (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{, }\item[{float}]{ctrl\+\_\+param}{, }\item[{float}]{dir\+\_\+cos\+\_\+a}{, }\item[{float}]{dir\+\_\+sin\+\_\+a}{}\end{DoxyParamCaption}) const}
 
 \Hypertarget{classhmap_1_1FbmIqFunction_a8271ec5d7a3dd99b04b50fd9b64095a9}\index{hmap::FbmIqFunction$<$ BaseFn $>$@{hmap::FbmIqFunction$<$ BaseFn $>$}!set\_gradient\_scale@{set\_gradient\_scale}}
 \index{set\_gradient\_scale@{set\_gradient\_scale}!hmap::FbmIqFunction$<$ BaseFn $>$@{hmap::FbmIqFunction$<$ BaseFn $>$}}

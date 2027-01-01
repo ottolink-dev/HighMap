@@ -2,6 +2,7 @@ var classhmap_1_1FbmSlopeFunction =
 [
     [ "FbmSlopeFunction", "classhmap_1_1FbmSlopeFunction.html#a29d96a433c8cde355d45a6acf256d85b", null ],
     [ "operator()", "classhmap_1_1FbmSlopeFunction.html#ad58d3fb18c45363a7658623230e4aad1", null ],
+    [ "operator()", "classhmap_1_1FbmSlopeFunction.html#a66649560053b1e3f9b7dc6eec1d6b231", null ],
     [ "set_bias", "classhmap_1_1FbmSlopeFunction.html#a37829841e15d041b7ba94c7dd81c827d", null ],
     [ "set_gradient_scale", "classhmap_1_1FbmSlopeFunction.html#a36bc37be318119dde2ae3e5a2de1255d", null ],
     [ "set_slope_power", "classhmap_1_1FbmSlopeFunction.html#ada216afb23a257a87927cd1253adc685", null ],
