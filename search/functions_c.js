@@ -50,7 +50,7 @@ var searchData=
   ['morphological_5ftop_5fhat_47',['morphological_top_hat',['../namespacehmap.html#a211108a73f7ebadb6ac87621c4e47301',1,'hmap::morphological_top_hat()'],['../namespacehmap_1_1gpu.html#aa26b7c1a14f0cbdac2649b1d2111091b',1,'hmap::gpu::morphological_top_hat(const Array &amp;array, int ir, MinMaxKernel kernel_type=MinMaxKernel::DISK)']]],
   ['mountain_5fcone_48',['mountain_cone',['../namespacehmap_1_1gpu.html#a23f80f19074554e11d2eab3d48bff0b9',1,'hmap::gpu']]],
   ['mountain_5finselberg_49',['mountain_inselberg',['../namespacehmap_1_1gpu.html#a62cd987bb330db93a6706e6d86889e0b',1,'hmap::gpu']]],
-  ['mountain_5frange_5fradial_50',['mountain_range_radial',['../namespacehmap_1_1gpu.html#a0372ae8588b98b844df1bf79967bc448',1,'hmap::gpu']]],
+  ['mountain_5frange_5fradial_50',['mountain_range_radial',['../namespacehmap_1_1gpu.html#a22f9eaec0226709dda34bdc332140fc7',1,'hmap::gpu']]],
   ['mountain_5fstump_51',['mountain_stump',['../namespacehmap_1_1gpu.html#acb14846e86838c55d6c9a5ca61ee5e48',1,'hmap::gpu']]],
   ['mountain_5ftibesti_52',['mountain_tibesti',['../namespacehmap_1_1gpu.html#a74c9a65023238d80f948e579e680f707',1,'hmap::gpu']]],
   ['moving_5faverage_53',['moving_average',['../namespacehmap.html#a31a4797a24a40eff0c53d17040327abe',1,'hmap']]],

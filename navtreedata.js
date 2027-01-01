@@ -253,7 +253,7 @@ var NAVTREEINDEX =
 "namespacehmap.html#aa387b6418bf9dac2b4f05b41a2a106d5",
 "namespacehmap.html#acc4c533d7c94c671801d3ea4358c7cc9",
 "namespacehmap.html#afb9a43596fc6c1ac725b503904a82623",
-"namespacehmap_1_1gpu.html#ab2fe1c8cf35be5a9928dc84c7acec71a",
+"namespacehmap_1_1gpu.html#ab753c4abd819aa6945c1cfc5e25ccec4",
 "overlap__sync_8hpp_source.html",
 "structhmap_1_1AssertResults.html#a826a44abf2d5591d84715126be8f354b",
 "structhmap_1_1ForestScaleSampler.html#a97788d3f9626dafe95907209d15f56b4",

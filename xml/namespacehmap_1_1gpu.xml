@@ -2718,10 +2718,10 @@
         </inbodydescription>
         <location file="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" line="288" column="6" bodyfile="HighMap/src/erosion/hydraulic_mcdonald_gpu.cpp" bodystart="288" bodyend="373" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="399" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a4a29a21e5ac10606f3c627634e05239e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1ae082b9684db8589f4d5ce845b15e7f43" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::gpu::hydraulic_procedural</definition>
-        <argsstring>(Array &amp;z, float kp_global, float c_erosion, std::uint32_t seed, ErosionProfile erosion_profile=ErosionProfile::EP_TRIANGLE_GRENIER, float erosion_profile_parameter=0.01f, float angle_shift=0.f, float phase_smoothing=0.1f, float talus_ref=0.001f, float gradient_scaling_ratio=1.f, float gradient_power=0.8f, bool exclude_ridges=true, bool apply_deposition=false, float deposition_strength=1.f, bool enable_default_noise=true, float noise_amp=0.01f, const Array *p_kp_multiplier=nullptr, const Array *p_angle_shift=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, Array *p_ridge_mask=nullptr, const UvRect &amp;uv_rect=UvRect{})</argsstring>
+        <argsstring>(Array &amp;z, float kp_global, float c_erosion, std::uint32_t seed, ErosionProfile erosion_profile=ErosionProfile::EP_TRIANGLE_GRENIER, float erosion_profile_parameter=0.01f, float angle_shift=0.f, float phase_smoothing=0.1f, float talus_ref=0.001f, float gradient_scaling_ratio=1.f, float gradient_power=0.8f, bool exclude_ridges=true, bool apply_deposition=false, float deposition_strength=1.f, bool enable_default_noise=true, float noise_amp=0.01f, float ridge_sharpening=0.f, bool ridge_reverse=false, const Array *p_kp_multiplier=nullptr, const Array *p_angle_shift=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, Array *p_ridge_mask=nullptr, const UvRect &amp;uv_rect=UvRect{})</argsstring>
         <name>hydraulic_procedural</name>
         <qualifiedname>hmap::gpu::hydraulic_procedural</qualifiedname>
         <param>
@@ -2801,6 +2801,16 @@
           <defval>0.01<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
+        </param>
+        <param>
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
           <declname>p_kp_multiplier</declname>
           <defval>nullptr</defval>
@@ -2854,21 +2864,44 @@
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>c_erosion<sp/>=<sp/>0.2f;</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><sp/>erosion_profile<sp/>=<sp/><ref refid="namespacehmap_1a25a4e4775f3c0918ed75f0503f5ed0a6a61a4a71c0e8d1a97da9657b03d51680f" kindref="member">hmap::ErosionProfile::EP_TRIANGLE_GRENIER</ref>;</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a94d19b56021e80f12c84d4a2f181ce2b" kindref="member">hmap::gpu::hydraulic_procedural_fbm</ref>(z1,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a25d6981644af382c542ad43c54547489" kindref="member">hmap::gpu::hydraulic_procedural_fbm</ref>(z1,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>kp_global,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>c_erosion,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>erosion_profile);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z2<sp/>=<sp/>z0;</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a4a29a21e5ac10606f3c627634e05239e" kindref="member">hmap::gpu::hydraulic_procedural</ref>(z2,<sp/>kp_global,<sp/>c_erosion,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1ae082b9684db8589f4d5ce845b15e7f43" kindref="member">hmap::gpu::hydraulic_procedural</ref>(z2,<sp/>kp_global,<sp/>c_erosion,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><sp/>z3<sp/>=<sp/>z0;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>ridge_sharpening<sp/>=<sp/>0.5f;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a25d6981644af382c542ad43c54547489" kindref="member">hmap::gpu::hydraulic_procedural_fbm</ref>(z3,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>kp_global,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>c_erosion,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>erosion_profile,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>octaves<sp/>*/</highlight><highlight class="normal"><sp/>3,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>persistence<sp/>*/</highlight><highlight class="normal"><sp/>0.5f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>lacunarity<sp/>*/</highlight><highlight class="normal"><sp/>2.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>erosion_profile_parameter<sp/>*/</highlight><highlight class="normal"><sp/>0.01f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>angle_shift<sp/>*/</highlight><highlight class="normal"><sp/>0.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>phase_smoothing<sp/>*/</highlight><highlight class="normal"><sp/>0.1f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>talus_ref<sp/>*/</highlight><highlight class="normal"><sp/>0.001f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>gradient_scaling_ratio<sp/>*/</highlight><highlight class="normal"><sp/>1.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>gradient_power<sp/>*/</highlight><highlight class="normal"><sp/>0.8f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>exclude_ridges<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>apply_deposition<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>deposition_strength<sp/>*/</highlight><highlight class="normal"><sp/>1.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>enable_default_noise<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>noise_amp<sp/>*/</highlight><highlight class="normal"><sp/>0.01f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ridge_sharpening);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>z0.<ref refid="classhmap_1_1Array_1a00b8f7462c1e22b1da8a67ec62d4c8c8" kindref="member">dump</ref>(</highlight><highlight class="stringliteral">&quot;out0.png&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>z1.dump(</highlight><highlight class="stringliteral">&quot;out1.png&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>z2.dump(</highlight><highlight class="stringliteral">&quot;out2.png&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ac2452e568959bc21c9b7b09202e5977a" kindref="member">hmap::export_banner_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_hydraulic_procedural0.png&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{z0,<sp/>z1,<sp/>z2},</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{z0,<sp/>z1,<sp/>z2,<sp/>z3},</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9" kindref="member">hmap::Cmap::TERRAIN</ref>,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
@@ -2893,7 +2926,7 @@
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>ep<sp/>:<sp/>profiles)</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>{</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>ze<sp/>=<sp/>z0;</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a4a29a21e5ac10606f3c627634e05239e" kindref="member">hmap::gpu::hydraulic_procedural</ref>(ze,<sp/>kp_global,<sp/>c_erosion,<sp/>seed,<sp/>ep);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1gpu_1ae082b9684db8589f4d5ce845b15e7f43" kindref="member">hmap::gpu::hydraulic_procedural</ref>(ze,<sp/>kp_global,<sp/>c_erosion,<sp/>seed,<sp/>ep);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>stack.push_back(ze);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
@@ -2908,12 +2941,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_procedural.cpp" line="28" column="6" bodyfile="HighMap/src/erosion/hydraulic_procedural.cpp" bodystart="28" bodyend="220" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="433" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_procedural.cpp" line="29" column="6" bodyfile="HighMap/src/erosion/hydraulic_procedural.cpp" bodystart="29" bodyend="228" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="433" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a94d19b56021e80f12c84d4a2f181ce2b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a25d6981644af382c542ad43c54547489" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::gpu::hydraulic_procedural_fbm</definition>
-        <argsstring>(Array &amp;z, float kp_global, float c_erosion, std::uint32_t seed, ErosionProfile erosion_profile=ErosionProfile::EP_TRIANGLE_GRENIER, int octaves=3, float persistence=0.5f, float lacunarity=2.f, float erosion_profile_parameter=0.01f, float angle_shift=0.f, float phase_smoothing=0.1f, float talus_ref=0.001f, float gradient_scaling_ratio=1.f, float gradient_power=0.8f, bool exclude_ridges=true, bool apply_deposition=false, float deposition_strength=1.f, bool enable_default_noise=true, float noise_amp=0.01f, const Array *p_kp_multiplier=nullptr, const Array *p_angle_shift=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, Array *p_ridge_mask=nullptr, const UvRect &amp;uv_rect=UvRect{})</argsstring>
+        <argsstring>(Array &amp;z, float kp_global, float c_erosion, std::uint32_t seed, ErosionProfile erosion_profile=ErosionProfile::EP_TRIANGLE_GRENIER, int octaves=3, float persistence=0.5f, float lacunarity=2.f, float erosion_profile_parameter=0.01f, float angle_shift=0.f, float phase_smoothing=0.1f, float talus_ref=0.001f, float gradient_scaling_ratio=1.f, float gradient_power=0.8f, bool exclude_ridges=true, bool apply_deposition=false, float deposition_strength=1.f, bool enable_default_noise=true, float noise_amp=0.01f, float ridge_sharpening=0.f, bool ridge_reverse=false, const Array *p_kp_multiplier=nullptr, const Array *p_angle_shift=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, Array *p_ridge_mask=nullptr, const UvRect &amp;uv_rect=UvRect{})</argsstring>
         <name>hydraulic_procedural_fbm</name>
         <qualifiedname>hmap::gpu::hydraulic_procedural_fbm</qualifiedname>
         <param>
@@ -3008,6 +3041,16 @@
           <defval>0.01<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
+        </param>
+        <param>
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
           <declname>p_kp_multiplier</declname>
           <defval>nullptr</defval>
@@ -3038,7 +3081,7 @@
           <defval><ref refid="structhmap_1_1UvRect" kindref="compound">UvRect</ref>{}</defval>
         </param>
         <briefdescription>
-<para>Multi-octave (fBm) variant of <ref refid="namespacehmap_1_1gpu_1a4a29a21e5ac10606f3c627634e05239e" kindref="member">hydraulic_procedural()</ref>. </para>
+<para>Multi-octave (fBm) variant of <ref refid="namespacehmap_1_1gpu_1ae082b9684db8589f4d5ce845b15e7f43" kindref="member">hydraulic_procedural()</ref>. </para>
         </briefdescription>
         <detaileddescription>
 <para><bold>Example</bold> <programlisting filename="ex_hydraulic_procedural.cpp"><codeline><highlight class="preprocessor">#include<sp/>&quot;<ref refid="highmap_8hpp" kindref="compound">highmap.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
@@ -3061,21 +3104,44 @@
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>c_erosion<sp/>=<sp/>0.2f;</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><sp/>erosion_profile<sp/>=<sp/><ref refid="namespacehmap_1a25a4e4775f3c0918ed75f0503f5ed0a6a61a4a71c0e8d1a97da9657b03d51680f" kindref="member">hmap::ErosionProfile::EP_TRIANGLE_GRENIER</ref>;</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a94d19b56021e80f12c84d4a2f181ce2b" kindref="member">hmap::gpu::hydraulic_procedural_fbm</ref>(z1,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a25d6981644af382c542ad43c54547489" kindref="member">hmap::gpu::hydraulic_procedural_fbm</ref>(z1,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>kp_global,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>c_erosion,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>erosion_profile);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z2<sp/>=<sp/>z0;</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a4a29a21e5ac10606f3c627634e05239e" kindref="member">hmap::gpu::hydraulic_procedural</ref>(z2,<sp/>kp_global,<sp/>c_erosion,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1ae082b9684db8589f4d5ce845b15e7f43" kindref="member">hmap::gpu::hydraulic_procedural</ref>(z2,<sp/>kp_global,<sp/>c_erosion,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><sp/>z3<sp/>=<sp/>z0;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>ridge_sharpening<sp/>=<sp/>0.5f;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a25d6981644af382c542ad43c54547489" kindref="member">hmap::gpu::hydraulic_procedural_fbm</ref>(z3,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>kp_global,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>c_erosion,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>erosion_profile,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>octaves<sp/>*/</highlight><highlight class="normal"><sp/>3,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>persistence<sp/>*/</highlight><highlight class="normal"><sp/>0.5f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>lacunarity<sp/>*/</highlight><highlight class="normal"><sp/>2.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>erosion_profile_parameter<sp/>*/</highlight><highlight class="normal"><sp/>0.01f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>angle_shift<sp/>*/</highlight><highlight class="normal"><sp/>0.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>phase_smoothing<sp/>*/</highlight><highlight class="normal"><sp/>0.1f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>talus_ref<sp/>*/</highlight><highlight class="normal"><sp/>0.001f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>gradient_scaling_ratio<sp/>*/</highlight><highlight class="normal"><sp/>1.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>gradient_power<sp/>*/</highlight><highlight class="normal"><sp/>0.8f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>exclude_ridges<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>apply_deposition<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>deposition_strength<sp/>*/</highlight><highlight class="normal"><sp/>1.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>enable_default_noise<sp/>*/</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>noise_amp<sp/>*/</highlight><highlight class="normal"><sp/>0.01f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ridge_sharpening);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>z0.<ref refid="classhmap_1_1Array_1a00b8f7462c1e22b1da8a67ec62d4c8c8" kindref="member">dump</ref>(</highlight><highlight class="stringliteral">&quot;out0.png&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>z1.dump(</highlight><highlight class="stringliteral">&quot;out1.png&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>z2.dump(</highlight><highlight class="stringliteral">&quot;out2.png&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ac2452e568959bc21c9b7b09202e5977a" kindref="member">hmap::export_banner_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_hydraulic_procedural0.png&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{z0,<sp/>z1,<sp/>z2},</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{z0,<sp/>z1,<sp/>z2,<sp/>z3},</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9" kindref="member">hmap::Cmap::TERRAIN</ref>,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
@@ -3100,7 +3166,7 @@
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>ep<sp/>:<sp/>profiles)</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>{</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>ze<sp/>=<sp/>z0;</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a4a29a21e5ac10606f3c627634e05239e" kindref="member">hmap::gpu::hydraulic_procedural</ref>(ze,<sp/>kp_global,<sp/>c_erosion,<sp/>seed,<sp/>ep);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1_1gpu_1ae082b9684db8589f4d5ce845b15e7f43" kindref="member">hmap::gpu::hydraulic_procedural</ref>(ze,<sp/>kp_global,<sp/>c_erosion,<sp/>seed,<sp/>ep);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>stack.push_back(ze);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
@@ -3115,12 +3181,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_procedural.cpp" line="222" column="6" bodyfile="HighMap/src/erosion/hydraulic_procedural.cpp" bodystart="222" bodyend="297" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="466" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_procedural.cpp" line="230" column="6" bodyfile="HighMap/src/erosion/hydraulic_procedural.cpp" bodystart="230" bodyend="315" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="468" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a52a140338d8fb6156048e4ddd2fe3e50" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1ac8cdd95e75cdac7024808cdfd57adff9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::gpu::hydraulic_procedural_fbm</definition>
-        <argsstring>(Array &amp;z, float kp_global, float c_erosion, std::uint32_t seed, const Array *p_mask, ErosionProfile erosion_profile=ErosionProfile::EP_TRIANGLE_GRENIER, int octaves=3, float persistence=0.5f, float lacunarity=2.f, float erosion_profile_parameter=0.01f, float angle_shift=0.f, float phase_smoothing=0.1f, float talus_ref=0.001f, float gradient_scaling_ratio=1.f, float gradient_power=0.8f, bool exclude_ridges=true, bool apply_deposition=false, float deposition_strength=1.f, bool enable_default_noise=true, float noise_amp=0.01f, const Array *p_kp_multiplier=nullptr, const Array *p_angle_shift=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, Array *p_ridge_mask=nullptr, const UvRect &amp;uv_rect=UvRect{})</argsstring>
+        <argsstring>(Array &amp;z, float kp_global, float c_erosion, std::uint32_t seed, const Array *p_mask, ErosionProfile erosion_profile=ErosionProfile::EP_TRIANGLE_GRENIER, int octaves=3, float persistence=0.5f, float lacunarity=2.f, float erosion_profile_parameter=0.01f, float angle_shift=0.f, float phase_smoothing=0.1f, float talus_ref=0.001f, float gradient_scaling_ratio=1.f, float gradient_power=0.8f, bool exclude_ridges=true, bool apply_deposition=false, float deposition_strength=1.f, bool enable_default_noise=true, float noise_amp=0.01f, float ridge_sharpening=0.f, bool ridge_reverse=false, const Array *p_kp_multiplier=nullptr, const Array *p_angle_shift=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, Array *p_ridge_mask=nullptr, const UvRect &amp;uv_rect=UvRect{})</argsstring>
         <name>hydraulic_procedural_fbm</name>
         <qualifiedname>hmap::gpu::hydraulic_procedural_fbm</qualifiedname>
         <param>
@@ -3219,6 +3285,16 @@
           <defval>0.01<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
+        </param>
+        <param>
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
           <declname>p_kp_multiplier</declname>
           <defval>nullptr</defval>
@@ -3254,12 +3330,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_procedural.cpp" line="299" column="6" bodyfile="HighMap/src/erosion/hydraulic_procedural.cpp" bodystart="299" bodyend="391" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="493" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_procedural.cpp" line="317" column="6" bodyfile="HighMap/src/erosion/hydraulic_procedural.cpp" bodystart="317" bodyend="415" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="497" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a9749d24b9dd9bed8ee333910951db395" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a4517505c67f68abd8ec458c44f05bfd9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::gpu::hydraulic_schott</definition>
-        <argsstring>(Array &amp;z, int iterations, const Array &amp;talus, float c_erosion=1.f, float c_thermal=0.1f, float c_deposition=0.2f, float flow_acc_exponent=0.8f, float flow_acc_exponent_depo=0.8f, float flow_routing_exponent=1.3f, float thermal_weight=1.5f, float deposition_weight=2.5f, Array *p_flow=nullptr)</argsstring>
+        <argsstring>(Array &amp;z, int iterations, const Array &amp;talus, float c_erosion=1.f, float c_thermal=0.1f, float c_deposition=0.2f, float flow_acc_exponent=0.8f, float flow_acc_exponent_depo=0.8f, float flow_routing_exponent=1.3f, float thermal_weight=1.5f, float deposition_weight=2.5f, float ridge_sharpening=0.f, bool ridge_reverse=false, Array *p_flow=nullptr)</argsstring>
         <name>hydraulic_schott</name>
         <qualifiedname>hmap::gpu::hydraulic_schott</qualifiedname>
         <param>
@@ -3313,6 +3389,16 @@
           <type>float</type>
           <declname>deposition_weight</declname>
           <defval>2.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
         </param>
         <param>
           <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
@@ -3340,7 +3426,7 @@
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>iterations<sp/>=<sp/>500;</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>talus(shape,<sp/>4.f<sp/>/<sp/>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal">)shape.x);<sp/></highlight><highlight class="comment">//<sp/>for<sp/>thermal</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a9749d24b9dd9bed8ee333910951db395" kindref="member">hmap::gpu::hydraulic_schott</ref>(z1,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1_1gpu_1a4517505c67f68abd8ec458c44f05bfd9" kindref="member">hmap::gpu::hydraulic_schott</ref>(z1,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>iterations,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>talus,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.5f,</highlight></codeline>
@@ -3367,12 +3453,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_schott_gpu.cpp" line="19" column="6" bodyfile="HighMap/src/erosion/hydraulic_schott_gpu.cpp" bodystart="19" bodyend="129" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="531" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_schott_gpu.cpp" line="20" column="6" bodyfile="HighMap/src/erosion/hydraulic_schott_gpu.cpp" bodystart="20" bodyend="135" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="537" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a5c1876b2e51810f38bc75c192187c8cc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a87225eae663b8c75999bc2811b7a213e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::gpu::hydraulic_schott</definition>
-        <argsstring>(Array &amp;z, const Array *p_mask, int iterations, const Array &amp;talus, float c_erosion=1.f, float c_thermal=0.1f, float c_deposition=0.2f, float flow_acc_exponent=0.8f, float flow_acc_exponent_depo=0.8f, float flow_routing_exponent=1.3f, float thermal_weight=1.5f, float deposition_weight=2.5f, Array *p_flow=nullptr)</argsstring>
+        <argsstring>(Array &amp;z, const Array *p_mask, int iterations, const Array &amp;talus, float c_erosion=1.f, float c_thermal=0.1f, float c_deposition=0.2f, float flow_acc_exponent=0.8f, float flow_acc_exponent_depo=0.8f, float flow_routing_exponent=1.3f, float thermal_weight=1.5f, float deposition_weight=2.5f, float ridge_sharpening=0.f, bool ridge_reverse=false, Array *p_flow=nullptr)</argsstring>
         <name>hydraulic_schott</name>
         <qualifiedname>hmap::gpu::hydraulic_schott</qualifiedname>
         <param>
@@ -3432,6 +3518,16 @@
           <defval>2.5<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
+        </param>
+        <param>
           <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
           <declname>p_flow</declname>
           <defval>nullptr</defval>
@@ -3443,7 +3539,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_schott_gpu.cpp" line="131" column="6" bodyfile="HighMap/src/erosion/hydraulic_schott_gpu.cpp" bodystart="131" bodyend="179" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="545" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_schott_gpu.cpp" line="137" column="6" bodyfile="HighMap/src/erosion/hydraulic_schott_gpu.cpp" bodystart="137" bodyend="191" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="553" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1aa3c0fc5295f81856967feed8cf87f711" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3485,13 +3581,13 @@
           <defval>nullptr</defval>
         </param>
         <briefdescription>
-<para>See <ref refid="namespacehmap_1_1gpu_1a9749d24b9dd9bed8ee333910951db395" kindref="member">hmap::gpu::hydraulic_schott</ref>. </para>
+<para>See <ref refid="namespacehmap_1_1gpu_1a4517505c67f68abd8ec458c44f05bfd9" kindref="member">hmap::gpu::hydraulic_schott</ref>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_schott_gpu.cpp" line="181" column="6" bodyfile="HighMap/src/erosion/hydraulic_schott_gpu.cpp" bodystart="181" bodyend="261" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="560" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_schott_gpu.cpp" line="193" column="6" bodyfile="HighMap/src/erosion/hydraulic_schott_gpu.cpp" bodystart="193" bodyend="273" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="570" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ac453b718c9bf142a8b4966c505ddde13" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3578,7 +3674,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="26" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="26" bodyend="128" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="569" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="26" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="26" bodyend="128" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="579" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a812cf69847ece965fcbbac7eb57eac00" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3669,7 +3765,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="130" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="130" bodyend="189" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="586" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="130" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="130" bodyend="189" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="596" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a4d3af5c9b4e93ddbf5bcc37ea41c6df4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3776,7 +3872,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="191" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="191" bodyend="312" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="604" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="191" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="191" bodyend="312" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="614" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a1d7d7824eaac491f9f5f4c79d7b41d0a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3887,12 +3983,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="314" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="314" bodyend="385" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="625" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_stream_gpu.cpp" line="314" column="6" bodyfile="HighMap/src/erosion/hydraulic_stream_gpu.cpp" bodystart="314" bodyend="385" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="635" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a548895d6665a5466b8541122338b59a9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a75e88fdfd8cfb15a8212e636faa09b81" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void hmap::gpu::hydraulic_vpipes</definition>
-        <argsstring>(Array &amp;z, float water_height=1e-2f, bool maintain_water_volume=true, float evap_rate=0.1f, int iterations=50, float dt=0.5f, float k_capacity=0.5f, float k_erode=0.001f, float k_depose=0.01f, float k_discharge_exp=1.f, float downcutting_max_depth_ratio=10.f, bool flux_diffusion=true, float flux_diffusion_strength=0.01f, Array *p_rain_map=nullptr, Array *p_water_depth=nullptr, Array *p_sediment=nullptr, Array *p_vel_u=nullptr, Array *p_vel_v=nullptr)</argsstring>
+        <argsstring>(Array &amp;z, float water_height=1e-2f, bool maintain_water_volume=true, float evap_rate=0.1f, int iterations=50, float dt=0.5f, float k_capacity=0.5f, float k_erode=0.001f, float k_depose=0.01f, float k_discharge_exp=1.f, float downcutting_max_depth_ratio=10.f, bool flux_diffusion=true, float flux_diffusion_strength=0.01f, float ridge_sharpening=0.f, bool ridge_reverse=false, Array *p_rain_map=nullptr, Array *p_water_depth=nullptr, Array *p_sediment=nullptr, Array *p_vel_u=nullptr, Array *p_vel_v=nullptr)</argsstring>
         <name>hydraulic_vpipes</name>
         <qualifiedname>hmap::gpu::hydraulic_vpipes</qualifiedname>
         <param>
@@ -3960,6 +4056,16 @@
           <defval>0.01<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
+        </param>
+        <param>
           <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
           <declname>p_rain_map</declname>
           <defval>nullptr</defval>
@@ -3985,13 +4091,13 @@
           <defval>nullptr</defval>
         </param>
         <briefdescription>
-<para>See <ref refid="namespacehmap_1_1gpu_1a548895d6665a5466b8541122338b59a9" kindref="member">hmap::gpu::hydraulic_vpipes</ref>. </para>
+<para>See <ref refid="namespacehmap_1_1gpu_1a75e88fdfd8cfb15a8212e636faa09b81" kindref="member">hmap::gpu::hydraulic_vpipes</ref>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/erosion/hydraulic_vpipes_gpu.cpp" line="21" column="6" bodyfile="HighMap/src/erosion/hydraulic_vpipes_gpu.cpp" bodystart="21" bodyend="275" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="647" declcolumn="6"/>
+        <location file="HighMap/src/erosion/hydraulic_vpipes_gpu.cpp" line="22" column="6" bodyfile="HighMap/src/erosion/hydraulic_vpipes_gpu.cpp" bodystart="22" bodyend="281" declfile="HighMap/include/highmap/erosion/hydraulic_erosion.hpp" declline="657" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a3faa3e769849fbcc7784d130c05f99a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -11545,7 +11651,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient_gpu.cpp" line="19" column="7" bodyfile="HighMap/src/gradient/gradient_gpu.cpp" bodystart="19" bodyend="52" declfile="HighMap/include/highmap/gradient.hpp" declline="449" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient_gpu.cpp" line="19" column="7" bodyfile="HighMap/src/gradient/gradient_gpu.cpp" bodystart="19" bodyend="46" declfile="HighMap/include/highmap/gradient.hpp" declline="449" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a64d64a2cdc264ab75ace5be6f4bc8972" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -11630,7 +11736,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/gradient/gradient_gpu.cpp" line="54" column="7" bodyfile="HighMap/src/gradient/gradient_gpu.cpp" bodystart="54" bodyend="75" declfile="HighMap/include/highmap/gradient.hpp" declline="471" declcolumn="7"/>
+        <location file="HighMap/src/gradient/gradient_gpu.cpp" line="48" column="7" bodyfile="HighMap/src/gradient/gradient_gpu.cpp" bodystart="48" bodyend="69" declfile="HighMap/include/highmap/gradient.hpp" declline="471" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a8a89eb3b3dcbdd39e57abc1770420bf1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -16722,7 +16828,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>base</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1adab1429e151a3f74d1b09c8fddee52f0" kindref="member">hmap::gpu::gabor_wave</ref>(shape,<sp/>kw,<sp/>seed);</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_fbm<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a864bea442c0937a943337279781289bf" kindref="member">hmap::gpu::gabor_wave_fbm</ref>(shape,<sp/>kw,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_fbm<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a72f018dcf2c81cb832473ad97b4e60d0" kindref="member">hmap::gpu::gabor_wave_fbm</ref>(shape,<sp/>kw,<sp/>seed);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>angle<sp/>control</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
@@ -16735,7 +16841,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>angle_spread_ratio);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>za1<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1adab1429e151a3f74d1b09c8fddee52f0" kindref="member">hmap::gpu::gabor_wave</ref>(shape,<sp/>{16.f,<sp/>16.f},<sp/>seed,<sp/>0.f,<sp/>0.5f);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>za2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a864bea442c0937a943337279781289bf" kindref="member">hmap::gpu::gabor_wave_fbm</ref>(shape,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>za2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a72f018dcf2c81cb832473ad97b4e60d0" kindref="member">hmap::gpu::gabor_wave_fbm</ref>(shape,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{16.f,<sp/>16.f},</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.f,</highlight></codeline>
@@ -16753,7 +16859,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>array_angle,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>angle_spread_ratio);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>zr2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a864bea442c0937a943337279781289bf" kindref="member">hmap::gpu::gabor_wave_fbm</ref>(shape,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>zr2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a72f018dcf2c81cb832473ad97b4e60d0" kindref="member">hmap::gpu::gabor_wave_fbm</ref>(shape,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{16.f,<sp/>16.f},</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>array_angle,</highlight></codeline>
@@ -16770,7 +16876,7 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="54" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="54" bodyend="83" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="694" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="55" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="55" bodyend="84" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="694" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ac7ba02fad602f43ecca61c99761056c6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -16811,12 +16917,12 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="85" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="85" bodyend="100" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="701" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="86" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="86" bodyend="101" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="701" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a864bea442c0937a943337279781289bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a72f018dcf2c81cb832473ad97b4e60d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::gabor_wave_fbm</definition>
-        <argsstring>(glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, const Array &amp;angle, float angle_spread_ratio=1.f, int octaves=8, float weight=0.7f, float persistence=0.5f, float lacunarity=2.f, const Array *p_ctrl_param=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <argsstring>(glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, const Array &amp;angle, float angle_spread_ratio=1.f, int octaves=8, float weight=0.7f, float persistence=0.5f, float lacunarity=2.f, float ridge_sharpening=0.f, bool ridge_reverse=false, const Array *p_ctrl_param=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>gabor_wave_fbm</name>
         <qualifiedname>hmap::gpu::gabor_wave_fbm</qualifiedname>
         <param>
@@ -16859,6 +16965,16 @@ This is an overloaded member function, provided for convenience. It differs from
           <type>float</type>
           <declname>lacunarity</declname>
           <defval>2.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
         </param>
         <param>
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
@@ -17001,7 +17117,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>base</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1adab1429e151a3f74d1b09c8fddee52f0" kindref="member">hmap::gpu::gabor_wave</ref>(shape,<sp/>kw,<sp/>seed);</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_fbm<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a864bea442c0937a943337279781289bf" kindref="member">hmap::gpu::gabor_wave_fbm</ref>(shape,<sp/>kw,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z_fbm<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a72f018dcf2c81cb832473ad97b4e60d0" kindref="member">hmap::gpu::gabor_wave_fbm</ref>(shape,<sp/>kw,<sp/>seed);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>angle<sp/>control</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
@@ -17014,7 +17130,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>angle_spread_ratio);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>za1<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1adab1429e151a3f74d1b09c8fddee52f0" kindref="member">hmap::gpu::gabor_wave</ref>(shape,<sp/>{16.f,<sp/>16.f},<sp/>seed,<sp/>0.f,<sp/>0.5f);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>za2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a864bea442c0937a943337279781289bf" kindref="member">hmap::gpu::gabor_wave_fbm</ref>(shape,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>za2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a72f018dcf2c81cb832473ad97b4e60d0" kindref="member">hmap::gpu::gabor_wave_fbm</ref>(shape,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{16.f,<sp/>16.f},</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0.f,</highlight></codeline>
@@ -17032,7 +17148,7 @@ This is an overloaded member function, provided for convenience. It differs from
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>array_angle,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>angle_spread_ratio);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>zr2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a864bea442c0937a943337279781289bf" kindref="member">hmap::gpu::gabor_wave_fbm</ref>(shape,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>zr2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a72f018dcf2c81cb832473ad97b4e60d0" kindref="member">hmap::gpu::gabor_wave_fbm</ref>(shape,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{16.f,<sp/>16.f},</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>array_angle,</highlight></codeline>
@@ -17049,12 +17165,12 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="102" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="102" bodyend="154" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="740" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="103" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="103" bodyend="160" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="740" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a973097c54cb1708c4e158b4e3e2e49d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1ae3c4360dbe89897b7ca2dcf7aaeefbf4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::gabor_wave_fbm</definition>
-        <argsstring>(glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, float angle=0.f, float angle_spread_ratio=1.f, int octaves=8, float weight=0.7f, float persistence=0.5f, float lacunarity=2.f, const Array *p_ctrl_param=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <argsstring>(glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, float angle=0.f, float angle_spread_ratio=1.f, int octaves=8, float weight=0.7f, float persistence=0.5f, float lacunarity=2.f, float ridge_sharpening=0.f, bool ridge_reverse=false, const Array *p_ctrl_param=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>gabor_wave_fbm</name>
         <qualifiedname>hmap::gpu::gabor_wave_fbm</qualifiedname>
         <param>
@@ -17100,6 +17216,16 @@ This is an overloaded member function, provided for convenience. It differs from
           <defval>2.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
+        </param>
+        <param>
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
           <declname>p_ctrl_param</declname>
           <defval>nullptr</defval>
@@ -17125,12 +17251,12 @@ This is an overloaded member function, provided for convenience. It differs from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="156" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="156" bodyend="194" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="754" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="162" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="162" bodyend="204" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="756" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a14d00f6ec10c74cdb34f7d126b0372bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a603f92a1a5875c773f3adfdcdd6cd6b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::gavoronoise</definition>
-        <argsstring>(glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, const Array &amp;angle, float amplitude=0.05f, float angle_spread_ratio=1.f, glm::vec2 kw_multiplier={4.f, 4.f}, float slope_strength=1.f, float branch_strength=2.f, float z_cut_min=0.2f, float z_cut_max=1.f, int octaves=8, float persistence=0.4f, float lacunarity=2.f, const Array *p_ctrl_param=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <argsstring>(glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, const Array &amp;angle, float amplitude=0.05f, float angle_spread_ratio=1.f, glm::vec2 kw_multiplier={4.f, 4.f}, float slope_strength=1.f, float branch_strength=2.f, float z_cut_min=0.2f, float z_cut_max=1.f, int octaves=8, float persistence=0.4f, float lacunarity=2.f, float ridge_sharpening=0.f, bool ridge_reverse=false, const Array *p_ctrl_param=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>gavoronoise</name>
         <qualifiedname>hmap::gpu::gavoronoise</qualifiedname>
         <param>
@@ -17198,6 +17324,16 @@ This is an overloaded member function, provided for convenience. It differs from
           <type>float</type>
           <declname>lacunarity</declname>
           <defval>2.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
         </param>
         <param>
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
@@ -17372,17 +17508,27 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>base<sp/>usage</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z1<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a14d00f6ec10c74cdb34f7d126b0372bf" kindref="member">hmap::gpu::gavoronoise</ref>(shape,<sp/>kw,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>amp<sp/>=<sp/>0.2f;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z1<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a603f92a1a5875c773f3adfdcdd6cd6b8" kindref="member">hmap::gpu::gavoronoise</ref>(shape,<sp/>kw,<sp/>seed,<sp/>0.f,<sp/>amp);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>amp<sp/>=<sp/>0.05f;</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1aac71bb6c14edc17967957f7918acdbdd" kindref="member">angle</ref><sp/>=<sp/>45.f;</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>angle_spread_ratio<sp/>=<sp/>0.f;</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a14d00f6ec10c74cdb34f7d126b0372bf" kindref="member">hmap::gpu::gavoronoise</ref>(shape,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ridge_sharpening<sp/>=<sp/>0.5f;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z2<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a603f92a1a5875c773f3adfdcdd6cd6b8" kindref="member">hmap::gpu::gavoronoise</ref>(shape,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>kw,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>angle,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>amp,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>angle_spread_ratio);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>angle_spread_ratio,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>kw_multiplier<sp/>*/</highlight><highlight class="normal"><sp/>{4.f,<sp/>4.f},</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>slope_strength<sp/>*/</highlight><highlight class="normal"><sp/>1.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>branch_strength<sp/>*/</highlight><highlight class="normal"><sp/>2.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>z_cut_min<sp/>*/</highlight><highlight class="normal"><sp/>0.2f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>z_cut_max<sp/>*/</highlight><highlight class="normal"><sp/>1.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>octaves<sp/>*/</highlight><highlight class="normal"><sp/>8,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>persistence<sp/>*/</highlight><highlight class="normal"><sp/>0.4f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>lacunarity<sp/>*/</highlight><highlight class="normal"><sp/>2.f,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ridge_sharpening);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>with<sp/>input<sp/>base<sp/>noise</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
@@ -17395,7 +17541,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>base<sp/>amplitude<sp/>amplitude<sp/>expected<sp/>to<sp/>be<sp/>in<sp/>[-1,<sp/>1]<sp/>(approx.)</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1a262e6495cb2d02598f36a2b46114b2b4" kindref="member">hmap::remap</ref>(base,<sp/>-1.f,<sp/>1.f);</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z3<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a14d00f6ec10c74cdb34f7d126b0372bf" kindref="member">hmap::gpu::gavoronoise</ref>(base,<sp/>kw,<sp/>seed,<sp/>amp);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z3<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a603f92a1a5875c773f3adfdcdd6cd6b8" kindref="member">hmap::gpu::gavoronoise</ref>(base,<sp/>kw,<sp/>seed,<sp/>amp);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>---<sp/>local<sp/>angle</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
@@ -17403,8 +17549,8 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
 <codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>array_angle<sp/>=<sp/><ref refid="namespacehmap_1ae23a30f7964baacd6d0457c288fd3598" kindref="member">hmap::gradient_angle</ref>(field)<sp/>*<sp/>180.f<sp/>/<sp/>3.14159f;</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/>angle_spread_ratio<sp/>=<sp/>0.f;</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z4<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a14d00f6ec10c74cdb34f7d126b0372bf" kindref="member">hmap::gpu::gavoronoise</ref>(shape,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{8.f,<sp/>8.f},</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z4<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a603f92a1a5875c773f3adfdcdd6cd6b8" kindref="member">hmap::gpu::gavoronoise</ref>(shape,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{4.f,<sp/>4.f},</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>array_angle,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>amp,</highlight></codeline>
@@ -17412,7 +17558,8 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ac2452e568959bc21c9b7b09202e5977a" kindref="member">hmap::export_banner_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_gavoronoise.png&quot;</highlight><highlight class="normal">,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{z1,<sp/>z2,<sp/>z3,<sp/>z4},</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1ac70fe3cbb32e0340d5dd3e15cdcf9369a65146260717d07e4773aec50520b9ced" kindref="member">hmap::Cmap::JET</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacehmap_1ac70fe3cbb32e0340d5dd3e15cdcf9369a6d093dbf3088c52a8acee413942545d9" kindref="member">hmap::Cmap::TERRAIN</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
 <codeline><highlight class="normal">}</highlight></codeline>
 </programlisting></para>
@@ -17421,12 +17568,12 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="196" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="196" bodyend="259" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="815" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="292" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="292" bodyend="369" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="819" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a4f3b7213ac62e6774a7fd1d9ceebb53a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a9d5446fb4edc3c1db81c7eeedd743e8a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::gavoronoise</definition>
-        <argsstring>(glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, float angle=0.f, float amplitude=0.05f, float angle_spread_ratio=1.f, glm::vec2 kw_multiplier={4.f, 4.f}, float slope_strength=1.f, float branch_strength=2.f, float z_cut_min=0.2f, float z_cut_max=1.f, int octaves=8, float persistence=0.4f, float lacunarity=2.f, const Array *p_ctrl_param=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <argsstring>(glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, float angle=0.f, float amplitude=0.05f, float angle_spread_ratio=1.f, glm::vec2 kw_multiplier={4.f, 4.f}, float slope_strength=1.f, float branch_strength=2.f, float z_cut_min=0.2f, float z_cut_max=1.f, int octaves=8, float persistence=0.4f, float lacunarity=2.f, float ridge_sharpening=0.f, bool ridge_reverse=false, const Array *p_ctrl_param=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>gavoronoise</name>
         <qualifiedname>hmap::gpu::gavoronoise</qualifiedname>
         <param>
@@ -17497,6 +17644,16 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
           <defval>2.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
+        </param>
+        <param>
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
           <declname>p_ctrl_param</declname>
           <defval>nullptr</defval>
@@ -17522,12 +17679,12 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="261" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="261" bodyend="309" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="834" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="371" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="371" bodyend="423" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="840" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a1b1d7be331fb9b392439c51bed89f1b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1ae3c9d2bee7db5a3db6b0e401819d5934" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::gavoronoise</definition>
-        <argsstring>(const Array &amp;base, glm::vec2 kw, std::uint32_t seed, float amplitude=0.05f, glm::vec2 kw_multiplier={4.f, 4.f}, float slope_strength=1.f, float branch_strength=2.f, float z_cut_min=0.2f, float z_cut_max=1.f, int octaves=8, float persistence=0.4f, float lacunarity=2.f, const Array *p_ctrl_param=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <argsstring>(const Array &amp;base, glm::vec2 kw, std::uint32_t seed, float amplitude=0.05f, glm::vec2 kw_multiplier={4.f, 4.f}, float slope_strength=1.f, float branch_strength=2.f, float z_cut_min=0.2f, float z_cut_max=1.f, int octaves=8, float persistence=0.4f, float lacunarity=2.f, float ridge_sharpening=0.f, bool ridge_reverse=false, const Array *p_ctrl_param=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>gavoronoise</name>
         <qualifiedname>hmap::gpu::gavoronoise</qualifiedname>
         <param>
@@ -17588,6 +17745,16 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
           <defval>2.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
         </param>
         <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
+        </param>
+        <param>
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
           <declname>p_ctrl_param</declname>
           <defval>nullptr</defval>
@@ -17613,7 +17780,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="311" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="311" bodyend="373" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="853" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="425" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="425" bodyend="509" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="861" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ada5cc23c3d72e2c5b25e07c3781c0ab8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -17679,7 +17846,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="573" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="573" bodyend="621" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="877" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="714" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="714" bodyend="762" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="887" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a3b5034686e99fb65251c00db027d53ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -17775,7 +17942,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="623" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="623" bodyend="686" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="896" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="764" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="764" bodyend="827" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="906" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a04a358a95d33d074c1badda991d028f7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -17896,7 +18063,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="688" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="688" bodyend="761" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="916" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="829" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="829" bodyend="902" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="926" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a49422b1299f66951c4e80e6076d929b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -18109,7 +18276,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
 <codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>fbm<sp/>phasor</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1ad732198900640f824b285d4ae24db177" kindref="member">hmap::gpu::phasor_fbm</ref>(<ref refid="namespacehmap_1a67d6620c147710ebb09b64f0f738241aafeda57dc66f5efb1d5f0fcc48ddb5319" kindref="member">hmap::PhasorProfile::PP_COSINE_STD</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a6df3c0265f51a78e0ba8e4a9f801cefe" kindref="member">hmap::gpu::phasor_fbm</ref>(<ref refid="namespacehmap_1a67d6620c147710ebb09b64f0f738241aafeda57dc66f5efb1d5f0fcc48ddb5319" kindref="member">hmap::PhasorProfile::PP_COSINE_STD</ref>,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>shape,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>kp,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
@@ -18128,12 +18295,12 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/phasor.cpp" line="20" column="7" bodyfile="HighMap/src/primitives/coherent_noise/phasor.cpp" bodystart="20" bodyend="83" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="966" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/phasor.cpp" line="21" column="7" bodyfile="HighMap/src/primitives/coherent_noise/phasor.cpp" bodystart="21" bodyend="84" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="976" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1ad732198900640f824b285d4ae24db177" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a6df3c0265f51a78e0ba8e4a9f801cefe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::phasor_fbm</definition>
-        <argsstring>(PhasorProfile phasor_profile, glm::ivec2 shape, float kp_global, std::uint32_t seed, float angle_shift=0.f, int octaves=8, float weight=0.7f, float persistence=0.5f, float lacunarity=2.f, float normalization=1.f, const glm::vec2 jitter={1.f, 1.f}, float delta=0.01f, float phase_smoothing=10.f, const Array *p_angle=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <argsstring>(PhasorProfile phasor_profile, glm::ivec2 shape, float kp_global, std::uint32_t seed, float angle_shift=0.f, int octaves=8, float weight=0.7f, float persistence=0.5f, float lacunarity=2.f, float normalization=1.f, const glm::vec2 jitter={1.f, 1.f}, float delta=0.01f, float phase_smoothing=10.f, float ridge_sharpening=0.f, bool ridge_reverse=false, const Array *p_angle=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>phasor_fbm</name>
         <qualifiedname>hmap::gpu::phasor_fbm</qualifiedname>
         <param>
@@ -18196,6 +18363,16 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
           <type>float</type>
           <declname>phase_smoothing</declname>
           <defval>10.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
         </param>
         <param>
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
@@ -18393,7 +18570,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
 <codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>fbm<sp/>phasor</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1ad732198900640f824b285d4ae24db177" kindref="member">hmap::gpu::phasor_fbm</ref>(<ref refid="namespacehmap_1a67d6620c147710ebb09b64f0f738241aafeda57dc66f5efb1d5f0fcc48ddb5319" kindref="member">hmap::PhasorProfile::PP_COSINE_STD</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a6df3c0265f51a78e0ba8e4a9f801cefe" kindref="member">hmap::gpu::phasor_fbm</ref>(<ref refid="namespacehmap_1a67d6620c147710ebb09b64f0f738241aafeda57dc66f5efb1d5f0fcc48ddb5319" kindref="member">hmap::PhasorProfile::PP_COSINE_STD</ref>,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>shape,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>kp,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed,</highlight></codeline>
@@ -18412,7 +18589,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/phasor.cpp" line="85" column="7" bodyfile="HighMap/src/primitives/coherent_noise/phasor.cpp" bodystart="85" bodyend="147" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1011" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/phasor.cpp" line="86" column="7" bodyfile="HighMap/src/primitives/coherent_noise/phasor.cpp" bodystart="86" bodyend="153" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1021" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a78f9f91a1c813ab6d7621d68202d199b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -18656,7 +18833,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="911" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="911" bodyend="995" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1074" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1052" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1052" bodyend="1136" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1086" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1affd41827401fe8f649d1756ee800bfe7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -18952,7 +19129,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="997" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="997" bodyend="1044" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1142" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1138" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1138" bodyend="1185" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1154" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a8048b224d9c209fb3c20d476f3ca9aa9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -19169,7 +19346,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1046" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1046" bodyend="1094" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1201" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1187" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1187" bodyend="1235" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1213" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1af83947429f8fee526d2edd82131b324c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -19438,7 +19615,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1096" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1096" bodyend="1152" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1262" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1237" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1237" bodyend="1293" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1274" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a1ea88f47edc00701f9cb57aa1e462fd8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -19568,7 +19745,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1245" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1245" bodyend="1287" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1307" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1386" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1386" bodyend="1428" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1319" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a83dbb35bba162de00a94db592fec0752" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -19686,7 +19863,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1154" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1154" bodyend="1191" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1353" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1295" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1295" bodyend="1332" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1365" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ac51bfe3f71359f2676e9b49d0af4a7a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -19852,7 +20029,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1193" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1193" bodyend="1243" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1389" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1334" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1334" bodyend="1384" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1401" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a80cc141bd969ce0da39d490f2bb88d0b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -20062,7 +20239,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1289" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1289" bodyend="1340" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1451" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1430" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1430" bodyend="1481" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1463" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1aa0906722b1fd56f712002642c1bf3b61" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -20118,7 +20295,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1342" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1342" bodyend="1388" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1463" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1483" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1483" bodyend="1529" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1475" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ad56c16fd1788fd4e3e2cbfed3e0c658a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -20333,7 +20510,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1390" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1390" bodyend="1441" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1529" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="1531" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="1531" bodyend="1582" declfile="HighMap/include/highmap/primitives/coherent_noise.hpp" declline="1541" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a1f1e040f55a11b5d16aa39ec085a8de8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -20528,7 +20705,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="375" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="375" bodyend="438" declfile="HighMap/include/highmap/primitives/functions.hpp" declline="920" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="511" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="511" bodyend="574" declfile="HighMap/include/highmap/primitives/functions.hpp" declline="920" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1aaa8aa15632d9357ab0aa950a79f9dc43" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -20630,7 +20807,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="440" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="440" bodyend="509" declfile="HighMap/include/highmap/primitives/functions.hpp" declline="937" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="576" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="576" bodyend="645" declfile="HighMap/include/highmap/primitives/functions.hpp" declline="937" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a4ce73a2eef313a245bbe81f115695a6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -21106,7 +21283,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="763" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="763" bodyend="832" declfile="HighMap/include/highmap/primitives/functions.hpp" declline="1050" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="904" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="904" bodyend="973" declfile="HighMap/include/highmap/primitives/functions.hpp" declline="1050" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1ac2e387d456fe40964470f0ffad41a105" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -21376,7 +21553,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="834" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="834" bodyend="909" declfile="HighMap/include/highmap/primitives/functions.hpp" declline="1113" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="975" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="975" bodyend="1050" declfile="HighMap/include/highmap/primitives/functions.hpp" declline="1113" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1af7198bc1659fd8f381019bdfd6a20c70" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -23147,10 +23324,10 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </inbodydescription>
         <location file="HighMap/src/primitives/geo/mountain_inselberg.cpp" line="19" column="7" bodyfile="HighMap/src/primitives/geo/mountain_inselberg.cpp" bodystart="19" bodyend="120" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="945" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="namespacehmap_1_1gpu_1a0372ae8588b98b844df1bf79967bc448" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1a22f9eaec0226709dda34bdc332140fc7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
         <definition>Array hmap::gpu::mountain_range_radial</definition>
-        <argsstring>(glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, float half_width=0.2f, float angle_spread_ratio=0.5f, float core_size_ratio=1.f, glm::vec2 center={0.5f, 0.5f}, int octaves=8, float weight=0.7f, float persistence=0.5f, float lacunarity=2.f, const Array *p_ctrl_param=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const Array *p_angle=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
+        <argsstring>(glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, float half_width=0.2f, float angle_spread_ratio=0.5f, float core_size_ratio=1.f, glm::vec2 center={0.5f, 0.5f}, int octaves=8, float weight=0.7f, float persistence=0.5f, float lacunarity=2.f, float ridge_sharpening=0.f, bool ridge_reverse=false, const Array *p_ctrl_param=nullptr, const Array *p_noise_x=nullptr, const Array *p_noise_y=nullptr, const Array *p_angle=nullptr, const UvRect &amp;uv_rect=UvRect::unit())</argsstring>
         <name>mountain_range_radial</name>
         <qualifiedname>hmap::gpu::mountain_range_radial</qualifiedname>
         <param>
@@ -23204,6 +23381,16 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
           <type>float</type>
           <declname>lacunarity</declname>
           <defval>2.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+          <defval>0.<ref refid="distance__transform_8cpp_1abcb9259cf91bfd25e92a72cdf18c285e" kindref="member">f</ref></defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+          <defval>false</defval>
         </param>
         <param>
           <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
@@ -23371,7 +23558,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
 <codeline><highlight class="normal"><sp/><sp/>glm::vec2<sp/>kw<sp/>=<sp/>{8.f,<sp/>8.f};</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed<sp/>=<sp/>1;</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z1<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a0372ae8588b98b844df1bf79967bc448" kindref="member">hmap::gpu::mountain_range_radial</ref>(shape,<sp/>kw,<sp/>seed);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="classhmap_1_1Array" kindref="compound">hmap::Array</ref><sp/>z1<sp/>=<sp/><ref refid="namespacehmap_1_1gpu_1a22f9eaec0226709dda34bdc332140fc7" kindref="member">hmap::gpu::mountain_range_radial</ref>(shape,<sp/>kw,<sp/>seed);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><ref refid="namespacehmap_1ac2452e568959bc21c9b7b09202e5977a" kindref="member">hmap::export_banner_png</ref>(</highlight><highlight class="stringliteral">&quot;ex_mountain_range_radial.png&quot;</highlight><highlight class="normal">,</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{z1},</highlight></codeline>
@@ -23384,7 +23571,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="511" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="511" bodyend="571" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="1012" declcolumn="7"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="647" column="7" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="647" bodyend="712" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="1012" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1acb14846e86838c55d6c9a5ca61ee5e48" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -23631,7 +23818,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/geo/mountain_stump.cpp" line="19" column="7" bodyfile="HighMap/src/primitives/geo/mountain_stump.cpp" bodystart="19" bodyend="133" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="1074" declcolumn="7"/>
+        <location file="HighMap/src/primitives/geo/mountain_stump.cpp" line="19" column="7" bodyfile="HighMap/src/primitives/geo/mountain_stump.cpp" bodystart="19" bodyend="133" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="1076" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a74c9a65023238d80f948e579e680f707" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -23878,7 +24065,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/geo/mountain_tibesti.cpp" line="19" column="7" bodyfile="HighMap/src/primitives/geo/mountain_tibesti.cpp" bodystart="19" bodyend="121" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="1136" declcolumn="7"/>
+        <location file="HighMap/src/primitives/geo/mountain_tibesti.cpp" line="19" column="7" bodyfile="HighMap/src/primitives/geo/mountain_tibesti.cpp" bodystart="19" bodyend="123" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="1138" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a3105733d4bd72c9d6236f8c0284a312b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -24061,7 +24248,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/geo/plates.cpp" line="17" column="7" bodyfile="HighMap/src/primitives/geo/plates.cpp" bodystart="17" bodyend="76" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="1180" declcolumn="7"/>
+        <location file="HighMap/src/primitives/geo/plates.cpp" line="17" column="7" bodyfile="HighMap/src/primitives/geo/plates.cpp" bodystart="17" bodyend="76" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="1182" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a4a44eb96c77a200c0d7a80d55d17b0b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -24310,7 +24497,7 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/geo/shattered_peak.cpp" line="18" column="7" bodyfile="HighMap/src/primitives/geo/shattered_peak.cpp" bodystart="18" bodyend="111" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="1238" declcolumn="7"/>
+        <location file="HighMap/src/primitives/geo/shattered_peak.cpp" line="18" column="7" bodyfile="HighMap/src/primitives/geo/shattered_peak.cpp" bodystart="18" bodyend="111" declfile="HighMap/include/highmap/primitives/geo.hpp" declline="1240" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a519ad41cc6ec75ad9f9c3b3b60d8bb7c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
@@ -26845,7 +27032,105 @@ This function leverages an OpenCL kernel to compute the GavoroNoise values on th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="29" column="6" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="29" bodyend="50"/>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="30" column="6" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="30" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacehmap_1_1gpu_1aad911f7385c946cf11dc2c3c54eb709a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classhmap_1_1Array" kindref="compound">Array</ref></type>
+        <definition>static Array hmap::gpu::helper_gavoronoise_grad_and_erode</definition>
+        <argsstring>(clwrapper::Run &amp;run_prev, glm::ivec2 shape, glm::vec2 kw, std::uint32_t seed, float amplitude, glm::vec2 kw_multiplier, float slope_strength, float branch_strength, float z_cut_min, float z_cut_max, int octaves, float persistence, float lacunarity, float ridge_sharpening, bool ridge_reverse, const Array *p_ctrl_param, const Array *p_noise_x, const Array *p_noise_y, const UvRect &amp;uv_rect, const char *base_buffer_name, bool reuse_prev_noise_buffers)</argsstring>
+        <name>helper_gavoronoise_grad_and_erode</name>
+        <qualifiedname>hmap::gpu::helper_gavoronoise_grad_and_erode</qualifiedname>
+        <param>
+          <type>clwrapper::Run &amp;</type>
+          <declname>run_prev</declname>
+        </param>
+        <param>
+          <type>glm::ivec2</type>
+          <declname>shape</declname>
+        </param>
+        <param>
+          <type>glm::vec2</type>
+          <declname>kw</declname>
+        </param>
+        <param>
+          <type>std::uint32_t</type>
+          <declname>seed</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>amplitude</declname>
+        </param>
+        <param>
+          <type>glm::vec2</type>
+          <declname>kw_multiplier</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>slope_strength</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>branch_strength</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>z_cut_min</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>z_cut_max</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>octaves</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>persistence</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>lacunarity</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>ridge_sharpening</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ridge_reverse</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_ctrl_param</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_noise_x</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classhmap_1_1Array" kindref="compound">Array</ref> *</type>
+          <declname>p_noise_y</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structhmap_1_1UvRect" kindref="compound">UvRect</ref> &amp;</type>
+          <declname>uv_rect</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>base_buffer_name</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>reuse_prev_noise_buffers</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" line="206" column="14" bodyfile="HighMap/src/primitives/coherent_noise/primitives_gpu.cpp" bodystart="206" bodyend="290"/>
       </memberdef>
       <memberdef kind="function" id="namespacehmap_1_1gpu_1a8583f0ee018a30b63c9cacb4580cd3e9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>

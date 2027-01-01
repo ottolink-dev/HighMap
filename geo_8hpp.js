@@ -17,7 +17,7 @@ var geo_8hpp =
     [ "hmap::gpu::island", "namespacehmap_1_1gpu.html#af9603ba2d41af899dbef9b0bd16b39bd", null ],
     [ "hmap::gpu::mountain_cone", "namespacehmap_1_1gpu.html#a23f80f19074554e11d2eab3d48bff0b9", null ],
     [ "hmap::gpu::mountain_inselberg", "namespacehmap_1_1gpu.html#a62cd987bb330db93a6706e6d86889e0b", null ],
-    [ "hmap::gpu::mountain_range_radial", "namespacehmap_1_1gpu.html#a0372ae8588b98b844df1bf79967bc448", null ],
+    [ "hmap::gpu::mountain_range_radial", "namespacehmap_1_1gpu.html#a22f9eaec0226709dda34bdc332140fc7", null ],
     [ "hmap::gpu::mountain_stump", "namespacehmap_1_1gpu.html#acb14846e86838c55d6c9a5ca61ee5e48", null ],
     [ "hmap::gpu::mountain_tibesti", "namespacehmap_1_1gpu.html#a74c9a65023238d80f948e579e680f707", null ],
     [ "hmap::gpu::plates", "namespacehmap_1_1gpu.html#a3105733d4bd72c9d6236f8c0284a312b", null ],
