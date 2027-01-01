@@ -22,18 +22,18 @@ inline float2 gavoronoise_sample_grad_bilinear(global const float *gx,
   float fx = clamp(uv.x * (float)nx - 0.5f, 0.f, (float)(nx - 1));
   float fy = clamp(uv.y * (float)ny - 0.5f, 0.f, (float)(ny - 1));
 
-  int i0 = min((int)fx, nx - 2);
-  int j0 = min((int)fy, ny - 2);
-  if (i0 < 0) i0 = 0;
-  if (j0 < 0) j0 = 0;
+  int i0 = (int)fx;
+  int j0 = (int)fy;
+  int i1 = min(i0 + 1, nx - 1);
+  int j1 = min(j0 + 1, ny - 1);
 
   float u = fx - (float)i0;
   float v = fy - (float)j0;
 
   int idx00 = linear_index(i0, j0, nx);
-  int idx10 = idx00 + 1;
-  int idx01 = idx00 + nx;
-  int idx11 = idx01 + 1;
+  int idx10 = linear_index(i1, j0, nx);
+  int idx01 = linear_index(i0, j1, nx);
+  int idx11 = linear_index(i1, j1, nx);
 
   float w00 = (1.f - u) * (1.f - v);
   float w10 = u * (1.f - v);

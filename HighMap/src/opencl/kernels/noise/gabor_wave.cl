@@ -17,21 +17,20 @@ inline float gabor_sample_angle_rad(global const float *angle,
   float fx = clamp(uv.x * (float)nx - 0.5f, 0.f, (float)(nx - 1));
   float fy = clamp(uv.y * (float)ny - 0.5f, 0.f, (float)(ny - 1));
 
-  int x0 = min((int)fx, nx - 2);
-  int y0 = min((int)fy, ny - 2);
-  if (x0 < 0) x0 = 0;
-  if (y0 < 0) y0 = 0;
+  int x0 = (int)fx;
+  int y0 = (int)fy;
+  int x1 = min(x0 + 1, nx - 1);
+  int y1 = min(y0 + 1, ny - 1);
 
   float u = fx - (float)x0;
   float v = fy - (float)y0;
 
   const float deg2rad = 0.0174532925f;
 
-  int   idx00 = linear_index(x0, y0, nx);
-  float a00 = angle[idx00] * deg2rad;
-  float a10 = angle[idx00 + 1] * deg2rad;
-  float a01 = angle[idx00 + nx] * deg2rad;
-  float a11 = angle[idx00 + nx + 1] * deg2rad;
+  float a00 = angle[linear_index(x0, y0, nx)] * deg2rad;
+  float a10 = angle[linear_index(x1, y0, nx)] * deg2rad;
+  float a01 = angle[linear_index(x0, y1, nx)] * deg2rad;
+  float a11 = angle[linear_index(x1, y1, nx)] * deg2rad;
 
   float w00 = (1.f - u) * (1.f - v);
   float w10 = u * (1.f - v);
