@@ -382,3 +382,31 @@ TEST(DigRoad, GraphCrossingHasNoElevationSeam)
 
   EXPECT_LT(max_jump, 0.01f);
 }
+
+TEST(DigRoad, NonSquareArrayAndSinglePointPath)
+{
+  const glm::ivec2 shape = {128, 64};
+  hmap::Array      z(shape, 1.f);
+
+  hmap::Path single;
+  single.emplace_back(0.5f, 0.5f, 0.2f);
+
+  hmap::Array mask;
+  hmap::dig_road(z,
+                 single,
+                 0.2f,
+                 0.1f,
+                 0.f,
+                 hmap::RP_SMOOTHSTEP,
+                 2.f,
+                 nullptr,
+                 &mask);
+
+  // center pixel (64, 32) lies on the single-point flat roadbed
+  EXPECT_NEAR(z(64, 32), 0.2f, 1e-5f);
+  EXPECT_FLOAT_EQ(mask(64, 32), 1.f);
+
+  // corner pixel (0, 0) remains untouched
+  EXPECT_FLOAT_EQ(z(0, 0), 1.f);
+  EXPECT_FLOAT_EQ(mask(0, 0), 0.f);
+}

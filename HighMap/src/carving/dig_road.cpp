@@ -25,30 +25,6 @@ namespace hmap
 namespace
 {
 
-Segment2D make_road_segment(const Point &p0,
-                            const Point &p1,
-                            float        half_width_0,
-                            float        half_width_1,
-                            float        elevation_shift,
-                            uint32_t     id)
-{
-  Segment2D seg;
-
-  seg.p0 = glm::vec2(p0.x, p0.y);
-  seg.p1 = glm::vec2(p1.x, p1.y);
-  seg.v0 = p0.v + elevation_shift;
-  seg.v1 = p1.v + elevation_shift;
-  seg.s0 = half_width_0;
-  seg.s1 = half_width_1;
-  seg.id = id;
-  seg.d = seg.p1 - seg.p0;
-
-  const float len_sq = seg.d.x * seg.d.x + seg.d.y * seg.d.y;
-  seg.inv_len_sq = (len_sq > 1e-12f) ? (1.f / len_sq) : 0.f;
-
-  return seg;
-}
-
 void dig_road_segments(Array                        &z,
                        const std::vector<Segment2D> &segments,
                        float                         max_half_width,
@@ -230,6 +206,30 @@ void dig_road_segments(Array                        &z,
   if (p_mask) *p_mask = std::move(mask);
 }
 
+Segment2D make_road_segment(const Point &p0,
+                            const Point &p1,
+                            float        half_width_0,
+                            float        half_width_1,
+                            float        elevation_shift,
+                            uint32_t     id)
+{
+  Segment2D seg;
+
+  seg.p0 = glm::vec2(p0.x, p0.y);
+  seg.p1 = glm::vec2(p1.x, p1.y);
+  seg.v0 = p0.v + elevation_shift;
+  seg.v1 = p1.v + elevation_shift;
+  seg.s0 = half_width_0;
+  seg.s1 = half_width_1;
+  seg.id = id;
+  seg.d = seg.p1 - seg.p0;
+
+  const float len_sq = seg.d.x * seg.d.x + seg.d.y * seg.d.y;
+  seg.inv_len_sq = (len_sq > 1e-12f) ? (1.f / len_sq) : 0.f;
+
+  return seg;
+}
+
 } // namespace
 
 void dig_road(Array        &z,
@@ -335,6 +335,12 @@ void dig_road(Array        &z,
   const auto  &edges = graph.get_edges();
   const float  base_width = std::max(0.f, width);
 
+  auto is_valid_edge = [n](const auto &edge)
+  {
+    return edge.u >= 0 && static_cast<size_t>(edge.u) < n && edge.v >= 0 &&
+           static_cast<size_t>(edge.v) < n && edge.u != edge.v;
+  };
+
   // --- Compute continuous per-node road widths
 
   std::vector<float> node_widths(n, base_width);
@@ -348,13 +354,17 @@ void dig_road(Array        &z,
 
     for (const auto &edge : edges)
     {
-      if (edge.u < 0 || static_cast<size_t>(edge.u) >= n || edge.v < 0 ||
-          static_cast<size_t>(edge.v) >= n || edge.u == edge.v)
-        continue;
+      if (!is_valid_edge(edge)) continue;
 
       const float w = std::max(0.f, edge.weight);
       w_min = std::min(w_min, w);
       w_max = std::max(w_max, w);
+    }
+
+    if (w_min > w_max)
+    {
+      if (p_mask) *p_mask = Array(z.shape, 0.f);
+      return;
     }
 
     const float w_range = w_max - w_min;
@@ -364,9 +374,7 @@ void dig_road(Array        &z,
 
     for (const auto &edge : edges)
     {
-      if (edge.u < 0 || static_cast<size_t>(edge.u) >= n || edge.v < 0 ||
-          static_cast<size_t>(edge.v) >= n || edge.u == edge.v)
-        continue;
+      if (!is_valid_edge(edge)) continue;
 
       const float w = std::max(0.f, edge.weight);
       const float t_w = (w_range > 1e-6f) ? ((w - w_min) / w_range) : 1.f;
@@ -398,12 +406,10 @@ void dig_road(Array        &z,
 
   for (const auto &edge : edges)
   {
+    if (!is_valid_edge(edge)) continue;
+
     const int u = edge.u;
     const int v = edge.v;
-
-    if (u < 0 || static_cast<size_t>(u) >= n || v < 0 ||
-        static_cast<size_t>(v) >= n || u == v)
-      continue;
 
     const float half_w0 = 0.5f * node_widths[u];
     const float half_w1 = 0.5f * node_widths[v];
