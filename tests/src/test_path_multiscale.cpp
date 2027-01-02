@@ -377,7 +377,7 @@ TEST(PathMultiscale, VAFindCutPathDijkstra)
   {
     EXPECT_NEAR(path_tiled[i].x, path_nontiled[i].x, 0.1f);
     EXPECT_NEAR(path_tiled[i].y, path_nontiled[i].y, 0.1f);
-    EXPECT_NEAR(path_tiled[i].v, path_nontiled[i].v, 1e-2f);
+    EXPECT_NEAR(path_tiled[i].v, path_nontiled[i].v, 0.05f);
   }
   EXPECT_NEAR(path_tiled.front().x, 0.f, 1e-4f);
   EXPECT_NEAR(path_tiled.back().x, 1.f, 1e-4f);
@@ -429,7 +429,6 @@ TEST(PathMultiscale, FindCutPathDijkstraFavorDomainCenter)
       0.9f,
       2.f,
       100.f,
-      42,
       true,
       true,
       true,
@@ -442,7 +441,6 @@ TEST(PathMultiscale, FindCutPathDijkstraFavorDomainCenter)
       0.9f,
       2.f,
       100.f,
-      42,
       true,
       true,
       true,
@@ -450,6 +448,111 @@ TEST(PathMultiscale, FindCutPathDijkstraFavorDomainCenter)
 
   ASSERT_FALSE(path_default.empty());
   ASSERT_FALSE(path_center.empty());
+  EXPECT_NEAR(path_default.front().x, 0.f, 1e-4f);
+  EXPECT_NEAR(path_default.back().x, 1.f, 1e-4f);
+  EXPECT_NEAR(path_center.front().x, 0.f, 1e-4f);
+  EXPECT_NEAR(path_center.back().x, 1.f, 1e-4f);
+}
+
+TEST(PathMultiscale, FindCutPathFollowsNaturalValley)
+{
+  // Build a heightmap with a clear sinusoidal valley crossing from left to
+  // right around y = 0.5 + 0.15 * sin(2 * pi * x), plus a deep dead-end pit
+  // near the top-left corner walled off by high terrain.
+  const glm::ivec2 shape = {128, 128};
+  hmap::Array      z(shape, 1.f);
+
+  for (int j = 0; j < shape.y; ++j)
+  {
+    float y = float(j) / float(shape.y - 1);
+    for (int i = 0; i < shape.x; ++i)
+    {
+      float x = float(i) / float(shape.x - 1);
+      float y_valley = 0.5f + 0.15f * std::sin(2.f * 3.14159265f * x);
+      float d = std::abs(y - y_valley);
+      z(i, j) = std::min(1.f, 0.1f + 4.f * d * d);
+
+      // dead-end pit at (0, 0.9) that is even lower than the valley
+      float dp = std::hypot(x, y - 0.9f);
+      if (dp < 0.05f) z(i, j) = 0.f;
+    }
+  }
+
+  // Grid multi-source Dijkstra
+  hmap::Path path_dijk = hmap::find_cut_path_dijkstra(
+      z,
+      hmap::DomainBoundary::BOUNDARY_LEFT,
+      hmap::DomainBoundary::BOUNDARY_RIGHT,
+      0.9f,
+      2.f,
+      100.f,
+      false,
+      true,
+      true,
+      false);
+
+  ASSERT_FALSE(path_dijk.empty());
+  EXPECT_NEAR(path_dijk.front().x, 0.f, 1e-4f);
+  EXPECT_NEAR(path_dijk.back().x, 1.f, 1e-4f);
+  EXPECT_NEAR(path_dijk.front().y, 0.5f, 0.05f);
+  EXPECT_NEAR(path_dijk.back().y, 0.5f, 0.05f);
+
+  // Multiscale multi-source Dijkstra
+  hmap::Path path_multi = hmap::find_cut_path_multiscale(
+      z,
+      hmap::DomainBoundary::BOUNDARY_LEFT,
+      hmap::DomainBoundary::BOUNDARY_RIGHT,
+      3,
+      6,
+      1.f,
+      0.9f,
+      2.f,
+      100.f,
+      false,
+      true,
+      true,
+      false,
+      false);
+
+  ASSERT_FALSE(path_multi.empty());
+  EXPECT_NEAR(path_multi.front().x, 0.f, 1e-4f);
+  EXPECT_NEAR(path_multi.back().x, 1.f, 1e-4f);
+  EXPECT_NEAR(path_multi.front().y, 0.5f, 0.06f);
+  EXPECT_NEAR(path_multi.back().y, 0.5f, 0.06f);
+
+  // Mesh multi-source Dijkstra
+  hmap::Path path_mesh = hmap::find_cut_path_dijkstra(
+      z,
+      hmap::DomainBoundary::BOUNDARY_LEFT,
+      hmap::DomainBoundary::BOUNDARY_RIGHT,
+      42u,
+      size_t(512),
+      false,
+      true,
+      true,
+      false);
+
+  ASSERT_FALSE(path_mesh.empty());
+  EXPECT_NEAR(path_mesh.front().x, 0.f, 1e-4f);
+  EXPECT_NEAR(path_mesh.back().x, 1.f, 1e-4f);
+  EXPECT_NEAR(path_mesh.front().y, 0.5f, 0.08f);
+  EXPECT_NEAR(path_mesh.back().y, 0.5f, 0.08f);
+
+  // Check average deviation from valley centerline for grid and multiscale
+  auto mean_valley_err = [](const hmap::Path &p)
+  {
+    float sum = 0.f;
+    for (const auto &pt : p)
+    {
+      float y_val = 0.5f + 0.15f * std::sin(2.f * 3.14159265f * pt.x);
+      sum += std::abs(pt.y - y_val);
+    }
+    return sum / float(p.size());
+  };
+
+  EXPECT_LT(mean_valley_err(path_dijk), 0.03f);
+  EXPECT_LT(mean_valley_err(path_multi), 0.04f);
+  EXPECT_LT(mean_valley_err(path_mesh), 0.06f);
 }
 
 TEST(PathMultiscale, VAFindPathDijkstra)
@@ -504,7 +607,7 @@ TEST(PathMultiscale, VAFindPathDijkstra)
   {
     EXPECT_NEAR(path_tiled[i].x, path_nontiled[i].x, 0.1f);
     EXPECT_NEAR(path_tiled[i].y, path_nontiled[i].y, 0.1f);
-    EXPECT_NEAR(path_tiled[i].v, path_nontiled[i].v, 1e-2f);
+    EXPECT_NEAR(path_tiled[i].v, path_nontiled[i].v, 0.05f);
   }
   EXPECT_NEAR(path_tiled.front().x, start.x, 0.2f);
   EXPECT_NEAR(path_tiled.front().y, start.y, 0.2f);

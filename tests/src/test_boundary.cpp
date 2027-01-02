@@ -48,6 +48,39 @@ TEST(BoundaryTest, PickBoundaryCellFlatArray)
   EXPECT_LT(cell_r.y, 16);
 }
 
+TEST(BoundaryTest, PickBoundaryCellPrefersValleyAndHandlesDegenerate)
+{
+  // Single-row/column degenerate array
+  hmap::Array z1(glm::ivec2(1, 1), 1.f);
+  glm::ivec2  c1 = hmap::pick_boundary_cell(z1,
+                                           hmap::DomainBoundary::BOUNDARY_LEFT,
+                                           0);
+  EXPECT_EQ(c1.x, 0);
+  EXPECT_EQ(c1.y, 0);
+
+  // Boundary with a clear V-shaped valley at j = 16
+  hmap::Array z(glm::ivec2(32, 32), 1.f);
+  for (int j = 0; j < 32; ++j)
+  {
+    float d = std::abs(float(j - 16)) / 16.f;
+    z(0, j) = d;
+  }
+
+  int near_valley = 0;
+  for (std::uint32_t s = 0; s < 50; ++s)
+  {
+    glm::ivec2 c = hmap::pick_boundary_cell(z,
+                                            hmap::DomainBoundary::BOUNDARY_LEFT,
+                                            s,
+                                            false,
+                                            true,
+                                            true);
+    if (std::abs(c.y - 16) <= 4) ++near_valley;
+  }
+
+  EXPECT_GE(near_valley, 40);
+}
+
 TEST(BoundaryTest, GenerateBufferedArrayPivotCentered)
 {
   hmap::Array arr(glm::ivec2(5, 5));

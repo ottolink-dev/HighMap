@@ -56,7 +56,11 @@ std::vector<glm::ivec2> helper_solve_graph_search(
     const Array        *p_mask_nogo,
     bool                use_astar)
 {
-  glm::ivec2 shape = z.shape;
+  const glm::ivec2 shape = z.shape;
+  const glm::vec2  z_range = z.range();
+  const float      z_min = z_range.x;
+  const float      z_span = z_range.y - z_range.x;
+  const float      inv_span = (z_span > 1e-7f) ? (1.f / z_span) : 0.f;
 
   // 8-neighbor directions and weights
   const auto  &neighbors = neighborhood::MOORE_8;
@@ -75,10 +79,8 @@ std::vector<glm::ivec2> helper_solve_graph_search(
   {
     if (!use_astar) return 0.f;
 
-    // admissible elevation heuristic: minimum cost to reach destination
-    // elevation
-    float dz = z(ij_end.x, ij_end.y) - z(i, j);
-    return elevation_ratio * std::max(0.f, dz);
+    // admissible geometric lower bound (every step costs at least 1e-3 * ds)
+    return 1e-3f * std::hypot(float(ij_end.x - i), float(ij_end.y - j));
   };
 
   g_score(ij_start.x, ij_start.y) = 0.f;
@@ -102,6 +104,8 @@ std::vector<glm::ivec2> helper_solve_graph_search(
       break;
     }
 
+    const float z_curr = z(i, j);
+
     for (size_t k = 0; k < nb; k++)
     {
       int p = i + neighbors[k].offset.x;
@@ -112,17 +116,27 @@ std::vector<glm::ivec2> helper_solve_graph_search(
         // check corridor filter if active
         if (p_corridor && !(*p_corridor)(p, q)) continue;
 
-        // elevation difference contribution
-        float dz = (z(i, j) - z(p, q)) * neighbors[k].distance;
-        if (dz < 0.f) dz *= upward_penalization;
-        dz = std::abs(dz);
+        const float ds = neighbors[k].distance;
+        const float z_next = z(p, q);
 
-        float step_cost = (1.f - elevation_ratio) *
-                          std::pow(dz, distance_exponent);
+        // normalized elevation difference (penalizing uphill moves)
+        float dz_raw = (z_next - z_curr) * inv_span;
+        float dz = std::abs(dz_raw);
+        if (dz_raw > 0.f) dz *= upward_penalization;
 
-        // absolute elevation contribution
-        step_cost += elevation_ratio *
-                     std::max(0.f, neighbors[k].distance * (z(p, q) - z(i, j)));
+        float dz_cost = 0.f;
+        if (distance_exponent == 1.f)
+          dz_cost = dz;
+        else if (distance_exponent == 2.f)
+          dz_cost = dz * dz;
+        else
+          dz_cost = std::pow(dz, distance_exponent);
+
+        // normalized absolute elevation
+        float z_norm = (z_next - z_min) * inv_span;
+
+        float step_cost = ds * (1e-3f + (1.f - elevation_ratio) * dz_cost +
+                                elevation_ratio * z_norm);
 
         if (p_mask_nogo) step_cost += 1e5f * (*p_mask_nogo)(p, q);
 
@@ -309,20 +323,18 @@ std::vector<glm::ivec2> find_path_multiscale(const Array &z,
   int        coarsest = actual_levels - 1;
   glm::ivec2 shape_c = z_pyramid.shape(coarsest);
 
-  glm::ivec2 start_c = {
-      int(std::round(float(ij_start.x) / float(shape_orig.x - 1) *
-                     (shape_c.x - 1))),
-      int(std::round(float(ij_start.y) / float(shape_orig.y - 1) *
-                     (shape_c.y - 1)))};
-  glm::ivec2 end_c = {int(std::round(float(ij_end.x) / float(shape_orig.x - 1) *
-                                     (shape_c.x - 1))),
-                      int(std::round(float(ij_end.y) / float(shape_orig.y - 1) *
-                                     (shape_c.y - 1)))};
+  auto scale_coord = [](int coord, int from_dim, int to_dim) -> int
+  {
+    if (from_dim <= 1 || to_dim <= 1) return 0;
+    int scaled = int(
+        std::round(float(coord) / float(from_dim - 1) * float(to_dim - 1)));
+    return std::clamp(scaled, 0, to_dim - 1);
+  };
 
-  start_c.x = std::clamp(start_c.x, 0, shape_c.x - 1);
-  start_c.y = std::clamp(start_c.y, 0, shape_c.y - 1);
-  end_c.x = std::clamp(end_c.x, 0, shape_c.x - 1);
-  end_c.y = std::clamp(end_c.y, 0, shape_c.y - 1);
+  glm::ivec2 start_c = {scale_coord(ij_start.x, shape_orig.x, shape_c.x),
+                        scale_coord(ij_start.y, shape_orig.y, shape_c.y)};
+  glm::ivec2 end_c = {scale_coord(ij_end.x, shape_orig.x, shape_c.x),
+                      scale_coord(ij_end.y, shape_orig.y, shape_c.y)};
 
   const Array *p_mask_c = p_mask_nogo ? &mask_pyramid[coarsest] : nullptr;
 
@@ -350,29 +362,16 @@ std::vector<glm::ivec2> find_path_multiscale(const Array &z,
     glm::ivec2 prev_shape = z_pyramid.shape(l + 1);
     glm::ivec2 cur_shape = z_pyramid.shape(l);
 
-    glm::ivec2 cur_start = (l == 0)
-                               ? ij_start
-                               : glm::ivec2(
-                                     int(std::round(float(ij_start.x) /
-                                                    float(shape_orig.x - 1) *
-                                                    (cur_shape.x - 1))),
-                                     int(std::round(float(ij_start.y) /
-                                                    float(shape_orig.y - 1) *
-                                                    (cur_shape.y - 1))));
+    glm::ivec2 cur_start =
+        (l == 0)
+            ? ij_start
+            : glm::ivec2(scale_coord(ij_start.x, shape_orig.x, cur_shape.x),
+                         scale_coord(ij_start.y, shape_orig.y, cur_shape.y));
 
-    glm::ivec2 cur_end = (l == 0) ? ij_end
-                                  : glm::ivec2(
-                                        int(std::round(float(ij_end.x) /
-                                                       float(shape_orig.x - 1) *
-                                                       (cur_shape.x - 1))),
-                                        int(std::round(float(ij_end.y) /
-                                                       float(shape_orig.y - 1) *
-                                                       (cur_shape.y - 1))));
-
-    cur_start.x = std::clamp(cur_start.x, 0, cur_shape.x - 1);
-    cur_start.y = std::clamp(cur_start.y, 0, cur_shape.y - 1);
-    cur_end.x = std::clamp(cur_end.x, 0, cur_shape.x - 1);
-    cur_end.y = std::clamp(cur_end.y, 0, cur_shape.y - 1);
+    glm::ivec2 cur_end =
+        (l == 0) ? ij_end
+                 : glm::ivec2(scale_coord(ij_end.x, shape_orig.x, cur_shape.x),
+                              scale_coord(ij_end.y, shape_orig.y, cur_shape.y));
 
     // compute corridor radius for this level
     int cur_radius = std::max(
@@ -402,20 +401,25 @@ std::vector<glm::ivec2> find_path_multiscale(const Array &z,
       }
     };
 
+    const float prev_denom_x = (prev_shape.x > 1) ? float(prev_shape.x - 1)
+                                                  : 1.f;
+    const float prev_denom_y = (prev_shape.y > 1) ? float(prev_shape.y - 1)
+                                                  : 1.f;
+
     // sample upscaled path densely into corridor
     for (size_t k = 0; k < current_path.size(); ++k)
     {
-      float u0 = float(current_path[k].x) / float(prev_shape.x - 1) *
-                 (cur_shape.x - 1);
-      float v0 = float(current_path[k].y) / float(prev_shape.y - 1) *
-                 (cur_shape.y - 1);
+      float u0 = float(current_path[k].x) / prev_denom_x *
+                 float(cur_shape.x - 1);
+      float v0 = float(current_path[k].y) / prev_denom_y *
+                 float(cur_shape.y - 1);
 
       if (k + 1 < current_path.size())
       {
-        float u1 = float(current_path[k + 1].x) / float(prev_shape.x - 1) *
-                   (cur_shape.x - 1);
-        float v1 = float(current_path[k + 1].y) / float(prev_shape.y - 1) *
-                   (cur_shape.y - 1);
+        float u1 = float(current_path[k + 1].x) / prev_denom_x *
+                   float(cur_shape.x - 1);
+        float v1 = float(current_path[k + 1].y) / prev_denom_y *
+                   float(cur_shape.y - 1);
 
         float seg_len = std::hypot(u1 - u0, v1 - v0);
         int   steps = std::max(1, int(std::ceil(seg_len * 2.f)));

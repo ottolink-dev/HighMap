@@ -68,17 +68,21 @@ Path dijkstra(const Path   &path,
 /**
  * @brief Find a Dijkstra-based cut path between two domain boundaries.
  *
- * Selects the lowest point on the @p start and @p end boundaries of heightmap
- * @p z, then computes a path between them using a weighted Dijkstra search. The
- * path cost combines elevation, distance, and uphill penalization. The result
- * is returned as normalized (x, y) coordinates and elevation samples.
+ * Uses multi-source boundary-to-boundary Dijkstra search across heightmap @p z
+ * to jointly find the optimal pair of endpoints on @p start and @p end and the
+ * lowest-cost cut path connecting them. The path cost combines normalized
+ * elevation, elevation differences, uphill penalization, and optional domain
+ * center bias.
  *
  * @param  z                        Heightmap array.
  * @param  start                    Boundary where the path begins.
  * @param  end                      Boundary where the path ends.
  * @param  dijk_elevation_ratio     Weight of elevation in the cost.
- * @param  dijk_distance_exponent   Exponent applied to distance cost.
+ * @param  dijk_distance_exponent   Exponent applied to elevation difference.
  * @param  dijk_upward_penalization Extra penalty for uphill moves.
+ * @param  favor_boundary_center    Bias endpoints toward the boundary center.
+ * @param  favor_lower_elevation    Bias endpoints toward lower elevations.
+ * @param  favor_sinks              Bias endpoints toward local boundary minima.
  * @param  favor_domain_center      Favor passing through the center of the
  *                                  domain.
  *
@@ -97,7 +101,6 @@ Path find_cut_path_dijkstra(const Array   &z,
                             float          dijk_elevation_ratio = 0.9f,
                             float          dijk_distance_exponent = 2.f,
                             float          dijk_upward_penalization = 100.f,
-                            std::uint32_t  seed = 0,
                             bool           favor_boundary_center = true,
                             bool           favor_lower_elevation = true,
                             bool           favor_sinks = true,
@@ -105,7 +108,7 @@ Path find_cut_path_dijkstra(const Array   &z,
 
 /**
  * @brief Generate a cut path across a heightmap using a random triangular mesh
- * and Dijkstra shortest path search (tileable).
+ * and multi-source boundary-to-boundary Dijkstra search (tileable).
  *
  * @param  z                     Heightmap array (or tile).
  * @param  start                 Start boundary.
@@ -114,7 +117,7 @@ Path find_cut_path_dijkstra(const Array   &z,
  * @param  control_points_count  Number of control points sampled for the mesh.
  * @param  favor_boundary_center Favor points near the center of the boundary.
  * @param  favor_lower_elevation Favor lower elevation points on the boundary.
- * @param  favor_sinks           Favor local depressions.
+ * @param  favor_sinks           Favor local depressions along the boundary.
  * @param  favor_domain_center   Favor passing through the center of the domain.
  * @param  region                Tile region metadata.
  * @param  comm                  Tiled communicator instance.
@@ -145,9 +148,8 @@ Path find_cut_path_dijkstra(const Array   &z,
  * @param  start                 Start boundary.
  * @param  end                   End boundary.
  * @param  seed                  Random seed.
- * @param  midp_iterations       Number of subdivision steps.
- * @param  midp_sigma            Displacement amplitude.
- *
+ * @param  offset_ratio          Relative transverse displacement ratio.
+ * @param  steps                 Number of samples for transverse search.
  * @param  favor_boundary_center Favor points near the center of the boundary.
  * @param  favor_lower_elevation Favor lower elevation points on the boundary.
  * @param  favor_sinks           Favor local depressions.
@@ -179,9 +181,10 @@ Path find_cut_path_midpoint(const Array   &z,
  * @brief Find a fast coarse-to-fine multiscale cut path between two domain
  * boundaries.
  *
- * Selects candidate boundary cells on the @p start and @p end boundaries, then
- * computes a path using hierarchical multiscale search with corridor
- * restriction.
+ * Uses multi-source boundary-to-boundary Dijkstra search at the coarsest
+ * pyramid level to jointly locate the optimal natural cut and endpoints, then
+ * refines both the path and its boundary endpoints coarse-to-fine inside a
+ * narrow corridor.
  *
  * @param  z                        Heightmap array.
  * @param  start                    Boundary where the path begins.
@@ -190,13 +193,13 @@ Path find_cut_path_midpoint(const Array   &z,
  * @param  corridor_radius          Corridor radius in grid cells.
  * @param  corridor_decay           Corridor radius decay factor per level.
  * @param  dijk_elevation_ratio     Weight of elevation in the cost.
- * @param  dijk_distance_exponent   Exponent applied to distance cost.
+ * @param  dijk_distance_exponent   Exponent applied to elevation difference.
  * @param  dijk_upward_penalization Extra penalty for uphill moves.
- * @param  seed                     Seed for boundary cell selection.
- * @param  favor_boundary_center    Bias boundary cell toward center.
- * @param  favor_lower_elevation    Bias boundary cell toward lower elevation.
- * @param  favor_sinks              Bias boundary cell toward local sinks.
- * @param  use_astar                Use A* heuristic.
+ * @param  favor_boundary_center    Bias endpoints toward boundary center.
+ * @param  favor_lower_elevation    Bias endpoints toward lower elevation.
+ * @param  favor_sinks              Bias endpoints toward local boundary minima.
+ * @param  favor_domain_center      Favor passing through the center of the
+ *                                  domain.
  * @param  smooth_path              Smooth the resulting path.
  *
  * @return                          Path containing normalized coordinates and
@@ -211,11 +214,10 @@ Path find_cut_path_multiscale(const Array   &z,
                               float          dijk_elevation_ratio = 0.9f,
                               float          dijk_distance_exponent = 2.f,
                               float          dijk_upward_penalization = 100.f,
-                              std::uint32_t  seed = 0,
                               bool           favor_boundary_center = true,
                               bool           favor_lower_elevation = true,
                               bool           favor_sinks = true,
-                              bool           use_astar = false,
+                              bool           favor_domain_center = false,
                               bool           smooth_path = false);
 
 /**
