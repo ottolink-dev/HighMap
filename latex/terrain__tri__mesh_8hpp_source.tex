@@ -216,67 +216,74 @@
 \DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ elevation\_weight\ =\ 1.f,}
 \DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ domain\_center\_weight\ =\ 0.f)\ \textcolor{keyword}{const};}
 \DoxyCodeLine{00309\ }
-\DoxyCodeLine{00312\ \ \ std::vector<size\_t>\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a517bba7785f15c38e91a5a4742122968}{reconstruct\_path}}(\textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ start,}
-\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end,}
-\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1TerrainTriMesh_1_1ShortestPathResult}{ShortestPathResult}}\ \&result)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00315\ }
-\DoxyCodeLine{00317\ \ \ std::vector<size\_t>\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_ad7c875682dd45ac1626bdfe6046fc5ca}{path\_to\_hull}}(\textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ start,}
-\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1TerrainTriMesh_1_1ShortestPathResult}{ShortestPathResult}}\ \&result)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00319\ }
-\DoxyCodeLine{00321\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_adcf186f3884969d2b85db0b2186b8d34}{pick\_mesh\_boundary\_vertex}}(\mbox{\hyperlink{namespacehmap_a1ba9d4ce7afe3309f8ae8e617f7154ee}{DomainBoundary}}\ boundary,}
-\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::uint32\_t\ \ seed\ =\ 0,}
-\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ favor\_boundary\_center\ =\ \textcolor{keyword}{true},}
-\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ favor\_lower\_elevation\ =\ \textcolor{keyword}{true},}
-\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ favor\_sinks\ =\ \textcolor{keyword}{true})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00313\ \ \ std::vector<size\_t>\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_af0bc9d9d006e47ca2c0246cd98482e83}{shortest\_path}}(}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<std::pair<size\_t,\ float>>\ \&sources,}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<std::pair<size\_t,\ float>>\ \&targets,}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig}{MeshPathCostConfig}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&config)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00319\ \ \ std::vector<size\_t>\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_ae5b6cfaf626d2bf2540595d7388091bc}{get\_boundary\_vertices}}(\mbox{\hyperlink{namespacehmap_a1ba9d4ce7afe3309f8ae8e617f7154ee}{DomainBoundary}}\ boundary)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00323\ \ \ std::vector<size\_t>\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a517bba7785f15c38e91a5a4742122968}{reconstruct\_path}}(\textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ start,}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end,}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1TerrainTriMesh_1_1ShortestPathResult}{ShortestPathResult}}\ \&result)\ \textcolor{keyword}{const};}
 \DoxyCodeLine{00326\ }
-\DoxyCodeLine{00328\ \ \ \textcolor{keyword}{const}\ std::vector<glm::vec3>\ \&\mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a9702d210cd3c967a066eb5ae6919476b}{get\_points}}()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00329\ }
-\DoxyCodeLine{00331\ \ \ std::vector<glm::vec3>\ \&\mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a9702d210cd3c967a066eb5ae6919476b}{get\_points}}();}
-\DoxyCodeLine{00332\ }
-\DoxyCodeLine{00334\ \ \ \textcolor{keyword}{const}\ std::vector<Triangle>\ \&\mbox{\hyperlink{classhmap_1_1TerrainTriMesh_af3fc2aebc71077496e7d794005032887}{get\_triangles}}()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00335\ }
-\DoxyCodeLine{00337\ \ \ \textcolor{keyword}{const}\ std::vector<size\_t>\ \&\mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a023c617be776b6643ceccf8dd2ca22ec}{get\_convex\_hull}}()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00338\ }
-\DoxyCodeLine{00340\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1TerrainTriMesh_1_1NeighborData}{NeighborData}}\ \&\mbox{\hyperlink{classhmap_1_1TerrainTriMesh_adab683cb7235023ccd24630f401f6755}{get\_neighbors}}()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00341\ }
-\DoxyCodeLine{00343\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_aff20c6cfb3730b3c55d6d1c803057bd3}{export\_obj}}(\textcolor{keyword}{const}\ std::string\ \&filepath)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00344\ }
-\DoxyCodeLine{00346\ \ \ std::string\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a20fa4640aa9133749e4089022836215a}{info\_string}}()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00347\ }
-\DoxyCodeLine{00349\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a5af9d302226d00078fba8f9e40183935}{print\_info}}()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00350\ }
-\DoxyCodeLine{00352\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a6e2beec4b20d1c1e957a184e1147b983}{to\_array}}(\textcolor{keyword}{const}\ glm::ivec2\ \ \ \ \ \ \ \ \ \&shape,}
-\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<float>\ \&values\ =\ \{\},}
-\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\ \ \ \ \ \ \ \ \ \ \ \ \ \&bbox\ =\ \mbox{\hyperlink{structhmap_1_1BBox2D_a774922e6b45626ab401057f33b8fbeda}{BBox2D::unit}}())\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00328\ \ \ std::vector<size\_t>\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_ad7c875682dd45ac1626bdfe6046fc5ca}{path\_to\_hull}}(\textcolor{keywordtype}{size\_t}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ start,}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1TerrainTriMesh_1_1ShortestPathResult}{ShortestPathResult}}\ \&result)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00332\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_adcf186f3884969d2b85db0b2186b8d34}{pick\_mesh\_boundary\_vertex}}(\mbox{\hyperlink{namespacehmap_a1ba9d4ce7afe3309f8ae8e617f7154ee}{DomainBoundary}}\ boundary,}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::uint32\_t\ \ seed\ =\ 0,}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ favor\_boundary\_center\ =\ \textcolor{keyword}{true},}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ favor\_lower\_elevation\ =\ \textcolor{keyword}{true},}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ favor\_sinks\ =\ \textcolor{keyword}{true})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00337\ }
+\DoxyCodeLine{00339\ \ \ \textcolor{keyword}{const}\ std::vector<glm::vec3>\ \&\mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a9702d210cd3c967a066eb5ae6919476b}{get\_points}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00342\ \ \ std::vector<glm::vec3>\ \&\mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a9702d210cd3c967a066eb5ae6919476b}{get\_points}}();}
+\DoxyCodeLine{00343\ }
+\DoxyCodeLine{00345\ \ \ \textcolor{keyword}{const}\ std::vector<Triangle>\ \&\mbox{\hyperlink{classhmap_1_1TerrainTriMesh_af3fc2aebc71077496e7d794005032887}{get\_triangles}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00346\ }
+\DoxyCodeLine{00348\ \ \ \textcolor{keyword}{const}\ std::vector<size\_t>\ \&\mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a023c617be776b6643ceccf8dd2ca22ec}{get\_convex\_hull}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00349\ }
+\DoxyCodeLine{00351\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1TerrainTriMesh_1_1NeighborData}{NeighborData}}\ \&\mbox{\hyperlink{classhmap_1_1TerrainTriMesh_adab683cb7235023ccd24630f401f6755}{get\_neighbors}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00354\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_aff20c6cfb3730b3c55d6d1c803057bd3}{export\_obj}}(\textcolor{keyword}{const}\ std::string\ \&filepath)\ \textcolor{keyword}{const};}
 \DoxyCodeLine{00355\ }
-\DoxyCodeLine{00357\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a634da24b2586bfade4d89f53de17706e}{to\_csv}}(\textcolor{keyword}{const}\ std::string\ \&fname)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00357\ \ \ std::string\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a20fa4640aa9133749e4089022836215a}{info\_string}}()\ \textcolor{keyword}{const};}
 \DoxyCodeLine{00358\ }
-\DoxyCodeLine{00359\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00360\ \ \ std::vector<glm::vec3>\ points;}
-\DoxyCodeLine{00361\ \ \ std::vector<Triangle>\ \ triangles;}
-\DoxyCodeLine{00362\ \ \ std::vector<size\_t>\ \ \ \ halfedges;}
-\DoxyCodeLine{00363\ \ \ std::vector<size\_t>\ \ \ \ convex\_hull;}
-\DoxyCodeLine{00364\ \ \ NeighborData\ \ \ \ \ \ \ \ \ \ \ neighbors;}
-\DoxyCodeLine{00365\ \ \ std::vector<glm::vec2>\ gradients;}
+\DoxyCodeLine{00360\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a5af9d302226d00078fba8f9e40183935}{print\_info}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00361\ }
+\DoxyCodeLine{00363\ \ \ \mbox{\hyperlink{classhmap_1_1Array}{Array}}\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a6e2beec4b20d1c1e957a184e1147b983}{to\_array}}(\textcolor{keyword}{const}\ glm::ivec2\ \ \ \ \ \ \ \ \ \&shape,}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<float>\ \&values\ =\ \{\},}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structhmap_1_1BBox2D}{BBox2D}}\ \ \ \ \ \ \ \ \ \ \ \ \ \&bbox\ =\ \mbox{\hyperlink{structhmap_1_1BBox2D_a774922e6b45626ab401057f33b8fbeda}{BBox2D::unit}}())\ \textcolor{keyword}{const};}
 \DoxyCodeLine{00366\ }
-\DoxyCodeLine{00367\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00368\ \ \ glm::vec2\ to\_xy(\textcolor{keyword}{const}\ glm::vec3\ \&p)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00369\ \};}
-\DoxyCodeLine{00370\ }
-\DoxyCodeLine{00372\ std::vector<float>\ \mbox{\hyperlink{namespacehmap_a38c0a582a98d48f73f49f12ebf1b78f9}{cubic\_pulse}}(\textcolor{keyword}{const}\ TerrainTriMesh\ \&mesh);}
-\DoxyCodeLine{00373\ }
-\DoxyCodeLine{00375\ TerrainTriMesh\ \mbox{\hyperlink{namespacehmap_af9fdabd692817be603ff5c44e68ea619}{generate\_terrain\_tri\_mesh\_from\_heightmap}}(\textcolor{keyword}{const}\ Array\ \&z,}
-\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ max\_error,}
-\DoxyCodeLine{00377\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ max\_triangles\ =\ 0,}
-\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ max\_points\ =\ 0);}
-\DoxyCodeLine{00379\ }
-\DoxyCodeLine{00381\ TerrainTriMesh\ \mbox{\hyperlink{namespacehmap_a22cbe2a3bdd31fe191d1ee559c2e071a}{generate\_terrain\_tri\_mesh\_from\_heightmap\_random}}(}
-\DoxyCodeLine{00382\ \ \ \ \ \textcolor{keyword}{const}\ Array\ \ \ \&z,}
-\DoxyCodeLine{00383\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ control\_points\_count,}
-\DoxyCodeLine{00384\ \ \ \ \ std::uint32\_t\ \ seed,}
-\DoxyCodeLine{00385\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_a939a44b504dcf8ce96e7624ff45dfa5c}{UvTile}}\ \ \&region\ =\ \mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{UvTile::unit}}(),}
-\DoxyCodeLine{00386\ \ \ \ \ ICommunicator\ *p\_comm\ =\ \textcolor{keyword}{nullptr});}
-\DoxyCodeLine{00387\ }
-\DoxyCodeLine{00388\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
+\DoxyCodeLine{00368\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a634da24b2586bfade4d89f53de17706e}{to\_csv}}(\textcolor{keyword}{const}\ std::string\ \&fname)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00370\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00371\ \ \ std::vector<glm::vec3>\ points;}
+\DoxyCodeLine{00372\ \ \ std::vector<Triangle>\ \ triangles;}
+\DoxyCodeLine{00373\ \ \ std::vector<size\_t>\ \ \ \ halfedges;}
+\DoxyCodeLine{00374\ \ \ std::vector<size\_t>\ \ \ \ convex\_hull;}
+\DoxyCodeLine{00375\ \ \ NeighborData\ \ \ \ \ \ \ \ \ \ \ neighbors;}
+\DoxyCodeLine{00376\ \ \ std::vector<glm::vec2>\ gradients;}
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00378\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00379\ \ \ glm::vec2\ to\_xy(\textcolor{keyword}{const}\ glm::vec3\ \&p)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00380\ \};}
+\DoxyCodeLine{00381\ }
+\DoxyCodeLine{00383\ std::vector<float>\ \mbox{\hyperlink{namespacehmap_a38c0a582a98d48f73f49f12ebf1b78f9}{cubic\_pulse}}(\textcolor{keyword}{const}\ TerrainTriMesh\ \&mesh);}
+\DoxyCodeLine{00384\ }
+\DoxyCodeLine{00386\ TerrainTriMesh\ \mbox{\hyperlink{namespacehmap_af9fdabd692817be603ff5c44e68ea619}{generate\_terrain\_tri\_mesh\_from\_heightmap}}(\textcolor{keyword}{const}\ Array\ \&z,}
+\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ max\_error,}
+\DoxyCodeLine{00388\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ max\_triangles\ =\ 0,}
+\DoxyCodeLine{00389\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ max\_points\ =\ 0);}
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00392\ TerrainTriMesh\ \mbox{\hyperlink{namespacehmap_a22cbe2a3bdd31fe191d1ee559c2e071a}{generate\_terrain\_tri\_mesh\_from\_heightmap\_random}}(}
+\DoxyCodeLine{00393\ \ \ \ \ \textcolor{keyword}{const}\ Array\ \ \ \&z,}
+\DoxyCodeLine{00394\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ control\_points\_count,}
+\DoxyCodeLine{00395\ \ \ \ \ std::uint32\_t\ \ seed,}
+\DoxyCodeLine{00396\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacehmap_a939a44b504dcf8ce96e7624ff45dfa5c}{UvTile}}\ \ \&region\ =\ \mbox{\hyperlink{structhmap_1_1UvTile_acac98391a9428457ac4d8f3cca886c4e}{UvTile::unit}}(),}
+\DoxyCodeLine{00397\ \ \ \ \ ICommunicator\ *p\_comm\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00399\ \}\ \textcolor{comment}{//\ namespace\ hmap}}
 
 \end{DoxyCode}

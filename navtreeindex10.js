@@ -1,5 +1,9 @@
 var NAVTREEINDEX10 =
 {
+"filters_8cpp.html":[22,0,1,1,15,8],
+"filters_8hpp.html":[22,0,1,0,0,37],
+"filters_8hpp_source.html":[22,0,1,0,0,37],
+"filters__gpu_8cpp.html":[22,0,1,1,15,9],
 "filters__va_8cpp.html":[22,0,1,1,15,10],
 "find__cut__path_8cpp.html":[22,0,1,1,37,2],
 "find__flow__sinks_8cpp.html":[22,0,1,1,19,4],
@@ -245,9 +249,5 @@ var NAVTREEINDEX10 =
 "io_8cpp.html":[22,0,1,1,1,2],
 "island_8cpp.html":[22,0,1,1,30,2,6],
 "island__chain_8cpp.html":[22,0,1,1,30,2,7],
-"jagged_8cpp.html":[22,0,1,1,15,11],
-"kd__tree_8cpp.html":[22,0,1,1,17,8],
-"kd__tree_8hpp.html":[22,0,1,0,0,9,6],
-"kd__tree_8hpp_source.html":[22,0,1,0,0,9,6],
-"kernels_8cpp.html":[22,0,1,1,22,0]
+"jagged_8cpp.html":[22,0,1,1,15,11]
 };

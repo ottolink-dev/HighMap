@@ -1822,6 +1822,8 @@
     <member refid="classhmap_1_1TerrainTriMesh_1aad3b7896049e2e13a76dfe09dd6f708d" kind="function"><name>compute_shortest_paths</name></member>
     <member refid="classhmap_1_1TerrainTriMesh_1af0bc9d9d006e47ca2c0246cd98482e83" kind="function"><name>shortest_path</name></member>
     <member refid="classhmap_1_1TerrainTriMesh_1aa1053a02d395e2ad59acbfd028a73edf" kind="function"><name>shortest_path</name></member>
+    <member refid="classhmap_1_1TerrainTriMesh_1a0cee28ff03251d3f669a6b9694892113" kind="function"><name>shortest_path</name></member>
+    <member refid="classhmap_1_1TerrainTriMesh_1ae5b6cfaf626d2bf2540595d7388091bc" kind="function"><name>get_boundary_vertices</name></member>
     <member refid="classhmap_1_1TerrainTriMesh_1a517bba7785f15c38e91a5a4742122968" kind="function"><name>reconstruct_path</name></member>
     <member refid="classhmap_1_1TerrainTriMesh_1ad7c875682dd45ac1626bdfe6046fc5ca" kind="function"><name>path_to_hull</name></member>
     <member refid="classhmap_1_1TerrainTriMesh_1adcf186f3884969d2b85db0b2186b8d34" kind="function"><name>pick_mesh_boundary_vertex</name></member>
@@ -3563,10 +3565,11 @@
     <member refid="namespacehmap_1ac28f43b4f0b1b481dc8eb528f1be0f3d" kind="function"><name>shadow_heightmap</name></member>
     <member refid="namespacehmap_1a03570be180e333d82101d31482e78829" kind="function"><name>topographic_shading</name></member>
     <member refid="namespacehmap_1a73ba305b4bddf744368a107525bb3c81" kind="function"><name>dijkstra</name></member>
-    <member refid="namespacehmap_1ad1515214ffa088f61ffc374b68d670f8" kind="function"><name>find_cut_path_dijkstra</name></member>
+    <member refid="namespacehmap_1a500f5304300254b42f754ef46b568b77" kind="function"><name>find_cut_path_dijkstra</name></member>
     <member refid="namespacehmap_1ab7606c2660f5eeb7db5a3eecfd7ca5e0" kind="function"><name>find_cut_path_dijkstra</name></member>
-    <member refid="namespacehmap_1a94afef64b95f67e4b58439f137c886cb" kind="function"><name>find_cut_path_midpoint</name></member>
-    <member refid="namespacehmap_1a3e877482c194619d1bf1dc398766fe66" kind="function"><name>find_cut_path_multiscale</name></member>
+    <member refid="namespacehmap_1a57b29960b348b6ad5e340077ba36c412" kind="function"><name>find_cut_path_midpoint</name></member>
+    <member refid="namespacehmap_1a249bb4462bb50b19b2317b1bb2c5ef49" kind="function"><name>find_cut_path_multiscale</name></member>
+    <member refid="namespacehmap_1a9f66c3d8edc88ebe44e8b5dab4d2f245" kind="function"><name>find_cut_path_seam</name></member>
     <member refid="namespacehmap_1ada562827a55a9d58e5fda3aee355eb2c" kind="function"><name>find_path_dijkstra</name></member>
     <member refid="namespacehmap_1a2a890c5d4fc9c8f55ed89b881c380617" kind="function"><name>find_path_dijkstra</name></member>
     <member refid="namespacehmap_1a2fbc7cf6f3823f26d664b84f263cc223" kind="function"><name>find_path_dijkstra</name></member>
@@ -3718,7 +3721,6 @@
     <member refid="namespacehmap_1a2c98f2116e221df5f6684a7546bb233f" kind="function"><name>helper_thinning</name></member>
     <member refid="namespacehmap_1a38823c416595a4cbc4f1d13914f1185f" kind="function"><name>helper_crater_radial_function</name></member>
     <member refid="namespacehmap_1a5b2d0ee0d1e8c28cf6ff39fc2b54433b" kind="function"><name>helper_crater_profile</name></member>
-    <member refid="namespacehmap_1aed9491c87a175e07ff614dfa3ad8b4f4" kind="function"><name>helper_pick_lowest</name></member>
     <member refid="namespacehmap_1a0a359831aea68622813f65f4a989a75a" kind="function"><name>count_neighbors_to_fill</name></member>
     <member refid="namespacehmap_1aa7538088dbfe576e77ccbe14e9a6c9d7" kind="function"><name>cmp_queue</name></member>
     <member refid="namespacehmap_1ac1fdc0ac0b6e1024faeaddcd30ebe2fe" kind="function"><name>reindex_vector</name></member>
@@ -3796,11 +3798,17 @@
   </compound>
   <compound refid="namespacehmap_1_1_0d217045012315251003113132325072234217066032033014" kind="namespace"><name>hmap::@217045012315251003113132325072234217066032033014</name>
   </compound>
+  <compound refid="namespacehmap_1_1_0d217371354245165014107235070200345032050330221341" kind="namespace"><name>hmap::@217371354245165014107235070200345032050330221341</name>
+  </compound>
+  <compound refid="namespacehmap_1_1_0d234017313213021274267351057310243171330251340033" kind="namespace"><name>hmap::@234017313213021274267351057310243171330251340033</name>
+  </compound>
   <compound refid="namespacehmap_1_1_0d242217015250311237016110102033230377221142112023" kind="namespace"><name>hmap::@242217015250311237016110102033230377221142112023</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d250012231040105224317207240346266040307347040075" kind="namespace"><name>hmap::@250012231040105224317207240346266040307347040075</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d250304375172175060112163174145015126242367227137" kind="namespace"><name>hmap::@250304375172175060112163174145015126242367227137</name>
+  </compound>
+  <compound refid="namespacehmap_1_1_0d252041264302215315142372074021166121025112305126" kind="namespace"><name>hmap::@252041264302215315142372074021166121025112305126</name>
   </compound>
   <compound refid="namespacehmap_1_1_0d262252202325052162142026244371052135321125254062" kind="namespace"><name>hmap::@262252202325052162142026244371052135321125254062</name>
   </compound>
@@ -5416,6 +5424,7 @@
   <compound refid="test__boundary_8cpp" kind="file"><name>test_boundary.cpp</name>
     <member refid="test__boundary_8cpp_1a638a9b40f5aa5d5761cb802b87596316" kind="function"><name>TEST</name></member>
     <member refid="test__boundary_8cpp_1aa9c18a5859285ea72a4408344417a653" kind="function"><name>TEST</name></member>
+    <member refid="test__boundary_8cpp_1abede1d8369623febe8fb629cc804e702" kind="function"><name>TEST</name></member>
     <member refid="test__boundary_8cpp_1aad7a6aaf568e58f9280c8c3e724db907" kind="function"><name>TEST</name></member>
     <member refid="test__boundary_8cpp_1ad9119d9f0f802eea240d8462b766f878" kind="function"><name>TEST</name></member>
     <member refid="test__boundary_8cpp_1a76c037d5119a2b61f11710543fcdf857" kind="function"><name>TEST</name></member>
@@ -6075,6 +6084,8 @@
     <member refid="test__path__multiscale_8cpp_1a3e80a88ac89bb68361ab5b60fcff43f7" kind="function"><name>TEST</name></member>
     <member refid="test__path__multiscale_8cpp_1a836cee34b9fcf249efa27f28f48916b1" kind="function"><name>TEST</name></member>
     <member refid="test__path__multiscale_8cpp_1a7f4b379f21bc93d53cd212675e0be300" kind="function"><name>TEST</name></member>
+    <member refid="test__path__multiscale_8cpp_1a7e7e0866c13f18f3d3019953adb4cef8" kind="function"><name>TEST</name></member>
+    <member refid="test__path__multiscale_8cpp_1a8199faeaeabf66d3a15c8ba5ea8e9eb8" kind="function"><name>TEST</name></member>
     <member refid="test__path__multiscale_8cpp_1a2b035ee5e0d0709addefa7b5e19fee9b" kind="function"><name>TEST</name></member>
     <member refid="test__path__multiscale_8cpp_1ab6430a23bfc27c4b6ad7ccbd66211f15" kind="function"><name>TEST</name></member>
   </compound>

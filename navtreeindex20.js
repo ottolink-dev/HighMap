@@ -1,5 +1,9 @@
 var NAVTREEINDEX20 =
 {
+"structhmap_1_1AssertResults.html#a5b26e3964b23c604022ff6705327ac37":[21,0,0,91,0],
+"structhmap_1_1AssertResults.html#a6cf92a095426d2effa78d2e3113d5cca":[20,0,0,93,1],
+"structhmap_1_1AssertResults.html#a6cf92a095426d2effa78d2e3113d5cca":[21,0,0,91,1],
+"structhmap_1_1AssertResults.html#a826a44abf2d5591d84715126be8f354b":[20,0,0,93,2],
 "structhmap_1_1AssertResults.html#a826a44abf2d5591d84715126be8f354b":[21,0,0,91,2],
 "structhmap_1_1AssertResults.html#a8999b609fb640f3c04ee1c54d2195ef5":[20,0,0,93,5],
 "structhmap_1_1AssertResults.html#a8999b609fb640f3c04ee1c54d2195ef5":[21,0,0,91,5],
@@ -245,9 +249,5 @@ var NAVTREEINDEX20 =
 "structhmap_1_1ForestScaleSampler.html":[21,0,0,137],
 "structhmap_1_1ForestScaleSampler.html#a1df5b468312e12c0231a886268158907":[20,0,0,139,4],
 "structhmap_1_1ForestScaleSampler.html#a1df5b468312e12c0231a886268158907":[21,0,0,137,4],
-"structhmap_1_1ForestScaleSampler.html#a501c618d6fa2ece4bafdb1d6a88d689e":[20,0,0,139,3],
-"structhmap_1_1ForestScaleSampler.html#a501c618d6fa2ece4bafdb1d6a88d689e":[21,0,0,137,3],
-"structhmap_1_1ForestScaleSampler.html#a5b52199da1105ede4c35127216826394":[20,0,0,139,5],
-"structhmap_1_1ForestScaleSampler.html#a5b52199da1105ede4c35127216826394":[21,0,0,137,5],
-"structhmap_1_1ForestScaleSampler.html#a97788d3f9626dafe95907209d15f56b4":[20,0,0,139,6]
+"structhmap_1_1ForestScaleSampler.html#a501c618d6fa2ece4bafdb1d6a88d689e":[20,0,0,139,3]
 };

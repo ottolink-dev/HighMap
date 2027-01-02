@@ -100,6 +100,10 @@ std\+::vector$<$ size\+\_\+t $>$ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_af
 \begin{DoxyCompactList}\small\item\em Compute the shortest path between two vertices with a cost config. \end{DoxyCompactList}\item 
 std\+::vector$<$ size\+\_\+t $>$ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_aa1053a02d395e2ad59acbfd028a73edf}{shortest\+\_\+path}} (size\+\_\+t start, size\+\_\+t end, bool use\+\_\+delta\+\_\+z=false, float elevation\+\_\+weight=1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}, float domain\+\_\+center\+\_\+weight=0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}) const
 \begin{DoxyCompactList}\small\item\em Compute the shortest path between two vertices. \end{DoxyCompactList}\item 
+std\+::vector$<$ size\+\_\+t $>$ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a0cee28ff03251d3f669a6b9694892113}{shortest\+\_\+path}} (const std\+::vector$<$ std\+::pair$<$ size\+\_\+t, float $>$ $>$ \&sources, const std\+::vector$<$ std\+::pair$<$ size\+\_\+t, float $>$ $>$ \&targets, const \mbox{\hyperlink{structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig}{Mesh\+Path\+Cost\+Config}} \&config) const
+\begin{DoxyCompactList}\small\item\em Compute the optimal shortest path between weighted source and target vertex sets (multi-\/source boundary-\/to-\/boundary search). \end{DoxyCompactList}\item 
+std\+::vector$<$ size\+\_\+t $>$ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_ae5b6cfaf626d2bf2540595d7388091bc}{get\+\_\+boundary\+\_\+vertices}} (\mbox{\hyperlink{namespacehmap_a1ba9d4ce7afe3309f8ae8e617f7154ee}{Domain\+Boundary}} boundary) const
+\begin{DoxyCompactList}\small\item\em Collect and sort mesh vertices lying on a domain boundary. \end{DoxyCompactList}\item 
 std\+::vector$<$ size\+\_\+t $>$ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_a517bba7785f15c38e91a5a4742122968}{reconstruct\+\_\+path}} (size\+\_\+t start, size\+\_\+t end, const \mbox{\hyperlink{structhmap_1_1TerrainTriMesh_1_1ShortestPathResult}{Shortest\+Path\+Result}} \&result) const
 \begin{DoxyCompactList}\small\item\em Reconstruct a path from start to end from a shortest path result. \end{DoxyCompactList}\item 
 std\+::vector$<$ size\+\_\+t $>$ \mbox{\hyperlink{classhmap_1_1TerrainTriMesh_ad7c875682dd45ac1626bdfe6046fc5ca}{path\+\_\+to\+\_\+hull}} (size\+\_\+t start, const \mbox{\hyperlink{structhmap_1_1TerrainTriMesh_1_1ShortestPathResult}{Shortest\+Path\+Result}} \&result) const
@@ -468,7 +472,7 @@ Compute shortest paths from a source vertex.
 
 \Hypertarget{classhmap_1_1TerrainTriMesh_af0bc9d9d006e47ca2c0246cd98482e83}\index{hmap::TerrainTriMesh@{hmap::TerrainTriMesh}!shortest\_path@{shortest\_path}}
 \index{shortest\_path@{shortest\_path}!hmap::TerrainTriMesh@{hmap::TerrainTriMesh}}
-\doxysubsubsection{\texorpdfstring{shortest\_path()}{shortest\_path()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+\doxysubsubsection{\texorpdfstring{shortest\_path()}{shortest\_path()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
 {\footnotesize\ttfamily \label{classhmap_1_1TerrainTriMesh_af0bc9d9d006e47ca2c0246cd98482e83} 
 std\+::vector$<$ size\+\_\+t $>$ hmap\+::\+Terrain\+Tri\+Mesh\+::shortest\+\_\+path (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{start}{, }\item[{size\+\_\+t}]{end}{, }\item[{const \mbox{\hyperlink{structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig}{Mesh\+Path\+Cost\+Config}} \&}]{config}{}\end{DoxyParamCaption}) const}
 
@@ -478,13 +482,33 @@ Compute the shortest path between two vertices with a cost config.
 
 \Hypertarget{classhmap_1_1TerrainTriMesh_aa1053a02d395e2ad59acbfd028a73edf}\index{hmap::TerrainTriMesh@{hmap::TerrainTriMesh}!shortest\_path@{shortest\_path}}
 \index{shortest\_path@{shortest\_path}!hmap::TerrainTriMesh@{hmap::TerrainTriMesh}}
-\doxysubsubsection{\texorpdfstring{shortest\_path()}{shortest\_path()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+\doxysubsubsection{\texorpdfstring{shortest\_path()}{shortest\_path()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
 {\footnotesize\ttfamily \label{classhmap_1_1TerrainTriMesh_aa1053a02d395e2ad59acbfd028a73edf} 
 std\+::vector$<$ size\+\_\+t $>$ hmap\+::\+Terrain\+Tri\+Mesh\+::shortest\+\_\+path (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{start}{, }\item[{size\+\_\+t}]{end}{, }\item[{bool}]{use\+\_\+delta\+\_\+z}{ = {\ttfamily false}, }\item[{float}]{elevation\+\_\+weight}{ = {\ttfamily 1.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}, }\item[{float}]{domain\+\_\+center\+\_\+weight}{ = {\ttfamily 0.\mbox{\hyperlink{distance__transform_8cpp_abcb9259cf91bfd25e92a72cdf18c285e}{f}}}}\end{DoxyParamCaption}) const}
 
 
 
 Compute the shortest path between two vertices. 
+
+\Hypertarget{classhmap_1_1TerrainTriMesh_a0cee28ff03251d3f669a6b9694892113}\index{hmap::TerrainTriMesh@{hmap::TerrainTriMesh}!shortest\_path@{shortest\_path}}
+\index{shortest\_path@{shortest\_path}!hmap::TerrainTriMesh@{hmap::TerrainTriMesh}}
+\doxysubsubsection{\texorpdfstring{shortest\_path()}{shortest\_path()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classhmap_1_1TerrainTriMesh_a0cee28ff03251d3f669a6b9694892113} 
+std\+::vector$<$ size\+\_\+t $>$ hmap\+::\+Terrain\+Tri\+Mesh\+::shortest\+\_\+path (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ std\+::pair$<$ size\+\_\+t, float $>$ $>$ \&}]{sources}{, }\item[{const std\+::vector$<$ std\+::pair$<$ size\+\_\+t, float $>$ $>$ \&}]{targets}{, }\item[{const \mbox{\hyperlink{structhmap_1_1TerrainTriMesh_1_1MeshPathCostConfig}{Mesh\+Path\+Cost\+Config}} \&}]{config}{}\end{DoxyParamCaption}) const}
+
+
+
+Compute the optimal shortest path between weighted source and target vertex sets (multi-\/source boundary-\/to-\/boundary search). 
+
+\Hypertarget{classhmap_1_1TerrainTriMesh_ae5b6cfaf626d2bf2540595d7388091bc}\index{hmap::TerrainTriMesh@{hmap::TerrainTriMesh}!get\_boundary\_vertices@{get\_boundary\_vertices}}
+\index{get\_boundary\_vertices@{get\_boundary\_vertices}!hmap::TerrainTriMesh@{hmap::TerrainTriMesh}}
+\doxysubsubsection{\texorpdfstring{get\_boundary\_vertices()}{get\_boundary\_vertices()}}
+{\footnotesize\ttfamily \label{classhmap_1_1TerrainTriMesh_ae5b6cfaf626d2bf2540595d7388091bc} 
+std\+::vector$<$ size\+\_\+t $>$ hmap\+::\+Terrain\+Tri\+Mesh\+::get\+\_\+boundary\+\_\+vertices (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacehmap_a1ba9d4ce7afe3309f8ae8e617f7154ee}{Domain\+Boundary}}}]{boundary}{}\end{DoxyParamCaption}) const}
+
+
+
+Collect and sort mesh vertices lying on a domain boundary. 
 
 \Hypertarget{classhmap_1_1TerrainTriMesh_a517bba7785f15c38e91a5a4742122968}\index{hmap::TerrainTriMesh@{hmap::TerrainTriMesh}!reconstruct\_path@{reconstruct\_path}}
 \index{reconstruct\_path@{reconstruct\_path}!hmap::TerrainTriMesh@{hmap::TerrainTriMesh}}

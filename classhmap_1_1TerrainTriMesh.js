@@ -41,6 +41,8 @@ var classhmap_1_1TerrainTriMesh =
     [ "compute_shortest_paths", "classhmap_1_1TerrainTriMesh.html#aad3b7896049e2e13a76dfe09dd6f708d", null ],
     [ "shortest_path", "classhmap_1_1TerrainTriMesh.html#af0bc9d9d006e47ca2c0246cd98482e83", null ],
     [ "shortest_path", "classhmap_1_1TerrainTriMesh.html#aa1053a02d395e2ad59acbfd028a73edf", null ],
+    [ "shortest_path", "classhmap_1_1TerrainTriMesh.html#a0cee28ff03251d3f669a6b9694892113", null ],
+    [ "get_boundary_vertices", "classhmap_1_1TerrainTriMesh.html#ae5b6cfaf626d2bf2540595d7388091bc", null ],
     [ "reconstruct_path", "classhmap_1_1TerrainTriMesh.html#a517bba7785f15c38e91a5a4742122968", null ],
     [ "path_to_hull", "classhmap_1_1TerrainTriMesh.html#ad7c875682dd45ac1626bdfe6046fc5ca", null ],
     [ "pick_mesh_boundary_vertex", "classhmap_1_1TerrainTriMesh.html#adcf186f3884969d2b85db0b2186b8d34", null ],
