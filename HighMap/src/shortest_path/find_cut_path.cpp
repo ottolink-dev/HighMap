@@ -367,6 +367,105 @@ Path helper_grid_path_to_path(const Array                   &z,
   return Path(points);
 }
 
+// Build a min-biased multiresolution pyramid (0.7 * min + 0.3 * mean per block)
+// so narrow valleys and canyons remain visible at coarse levels.
+std::vector<Array> helper_build_min_pyramid(const Array &z,
+                                            int          n_levels,
+                                            int          min_side = 32)
+{
+  const std::vector<glm::ivec2> shapes = halving_shapes_n(z.shape,
+                                                          std::max(1, n_levels),
+                                                          min_side);
+
+  std::vector<Array> levels;
+  levels.reserve(shapes.size());
+  levels.push_back(z);
+
+  for (size_t l = 1; l < shapes.size(); ++l)
+  {
+    const Array     &prev = levels.back();
+    const glm::ivec2 src_shape = prev.shape;
+    const glm::ivec2 dst_shape = shapes[l];
+
+    Array       cur(dst_shape);
+    const float sx = float(src_shape.x) / float(dst_shape.x);
+    const float sy = float(src_shape.y) / float(dst_shape.y);
+
+    for (int j = 0; j < dst_shape.y; ++j)
+    {
+      int j0 = int(std::floor(float(j) * sy));
+      int j1 = std::min(src_shape.y - 1,
+                        std::max(j0, int(std::ceil(float(j + 1) * sy)) - 1));
+
+      for (int i = 0; i < dst_shape.x; ++i)
+      {
+        int i0 = int(std::floor(float(i) * sx));
+        int i1 = std::min(src_shape.x - 1,
+                          std::max(i0, int(std::ceil(float(i + 1) * sx)) - 1));
+
+        float vmin = std::numeric_limits<float>::infinity();
+        float vsum = 0.f;
+        int   cnt = 0;
+
+        for (int q = j0; q <= j1; ++q)
+          for (int p = i0; p <= i1; ++p)
+          {
+            float v = prev(p, q);
+            vmin = std::min(vmin, v);
+            vsum += v;
+            ++cnt;
+          }
+
+        float vmean = (cnt > 0) ? (vsum / float(cnt)) : vmin;
+        cur(i, j) = 0.7f * vmin + 0.3f * vmean;
+      }
+    }
+
+    levels.push_back(std::move(cur));
+  }
+
+  return levels;
+}
+
+// Build a blended raw-elevation / detrended TPI cost field so paths follow
+// relative valleys even on globally tilted terrains.
+const Array &helper_prepare_cost_field(const Array &z,
+                                       float        detrend_weight,
+                                       Array       &storage)
+{
+  detrend_weight = std::clamp(detrend_weight, 0.f, 1.f);
+  if (detrend_weight <= 1e-6f) return z;
+
+  // coarse background surface via mean pyramid (~16x16) upsampled smoothly
+  const ArrayPyramid pyr = ArrayPyramid::build(z, 16, PyramidMode::MEAN, 4);
+  const Array        z_bg = (pyr.size() > 1)
+                                ? pyr.upsample_to(pyr.coarsest(), pyr.size() - 1, 0)
+                                : z;
+
+  Array tpi = z - z_bg;
+
+  const glm::vec2 z_range = z.range();
+  const float     z_span = z_range.y - z_range.x;
+  const float     inv_z = (z_span > 1e-7f) ? (1.f / z_span) : 0.f;
+
+  const glm::vec2 tpi_range = tpi.range();
+  const float     tpi_span = tpi_range.y - tpi_range.x;
+  const float     inv_tpi = (tpi_span > 1e-7f) ? (1.f / tpi_span) : 0.f;
+
+  storage = Array(z.shape);
+  for (int j = 0; j < z.shape.y; ++j)
+  {
+    for (int i = 0; i < z.shape.x; ++i)
+    {
+      float z_n = (z(i, j) - z_range.x) * inv_z;
+      float tpi_n = (tpi(i, j) - tpi_range.x) * inv_tpi;
+      storage(i, j) = (1.f - detrend_weight) * z_n + detrend_weight * tpi_n;
+    }
+  }
+
+  return storage;
+}
+
 } // namespace
 
 Path find_cut_path_dijkstra(const Array   &z,
@@ -378,20 +477,26 @@ Path find_cut_path_dijkstra(const Array   &z,
                             bool           favor_boundary_center,
                             bool           favor_lower_elevation,
                             bool           favor_sinks,
-                            bool           favor_domain_center)
+                            bool           favor_domain_center,
+                            float          detrend_weight)
 {
   if (!validate_non_empty(z)) return Path();
+
+  Array        cost_storage;
+  const Array &z_cost = helper_prepare_cost_field(z,
+                                                  detrend_weight,
+                                                  cost_storage);
 
   const float endpoint_scale = 0.25f;
   const float domain_center_weight = favor_domain_center ? 0.5f : 0.f;
 
-  auto sources = helper_build_boundary_cells(z,
+  auto sources = helper_build_boundary_cells(z_cost,
                                              start,
                                              favor_boundary_center,
                                              favor_lower_elevation,
                                              favor_sinks,
                                              endpoint_scale);
-  auto targets = helper_build_boundary_cells(z,
+  auto targets = helper_build_boundary_cells(z_cost,
                                              end,
                                              favor_boundary_center,
                                              favor_lower_elevation,
@@ -399,7 +504,7 @@ Path find_cut_path_dijkstra(const Array   &z,
                                              endpoint_scale);
 
   std::vector<glm::ivec2> indices = helper_solve_boundary_dijkstra(
-      z,
+      z_cost,
       sources,
       targets,
       nullptr,
@@ -484,16 +589,22 @@ Path find_cut_path_midpoint(const Array   &z,
                             bool           favor_lower_elevation,
                             bool           favor_sinks,
                             const UvTile  &region,
-                            ICommunicator &comm)
+                            ICommunicator &comm,
+                            float          detrend_weight)
 {
   if (!validate_non_empty(z)) return Path();
   if (comm.rank() != 0) return Path();
+
+  Array        cost_storage;
+  const Array &z_cost = helper_prepare_cost_field(z,
+                                                  detrend_weight,
+                                                  cost_storage);
 
   // --- pick best start and end cells deterministically
 
   auto pick_best_cell = [&](DomainBoundary boundary) -> glm::ivec2
   {
-    auto candidates = helper_build_boundary_cells(z,
+    auto candidates = helper_build_boundary_cells(z_cost,
                                                   boundary,
                                                   favor_boundary_center,
                                                   favor_lower_elevation,
@@ -515,13 +626,14 @@ Path find_cut_path_midpoint(const Array   &z,
 
   const int max_it = 0; // => autoset by algo
 
-  return find_path_midpoint(z,
-                            start_pt,
-                            end_pt,
-                            region.uv_rect,
-                            offset_ratio,
-                            max_it,
-                            steps);
+  std::vector<glm::ivec2> indices = find_path_midpoint(z_cost,
+                                                       start_pt,
+                                                       end_pt,
+                                                       offset_ratio,
+                                                       max_it,
+                                                       steps);
+
+  return helper_grid_path_to_path(z, indices, region.uv_rect);
 }
 
 Path find_cut_path_multiscale(const Array   &z,
@@ -537,21 +649,25 @@ Path find_cut_path_multiscale(const Array   &z,
                               bool           favor_lower_elevation,
                               bool           favor_sinks,
                               bool           favor_domain_center,
-                              bool           smooth_path)
+                              bool           smooth_path,
+                              float          detrend_weight)
 {
   if (!validate_non_empty(z)) return Path();
 
+  Array        cost_storage;
+  const Array &z_cost = helper_prepare_cost_field(z,
+                                                  detrend_weight,
+                                                  cost_storage);
+
   const float domain_center_weight = favor_domain_center ? 0.5f : 0.f;
 
-  // --- Build downsampled pyramid
+  // --- Build min-biased downsampled pyramid (preserves narrow valleys)
 
-  const ArrayPyramid z_pyramid = ArrayPyramid::build_n_levels(
-      z,
-      std::max(1, n_levels),
-      PyramidMode::BILINEAR,
-      4);
+  const std::vector<Array> z_pyramid = helper_build_min_pyramid(z_cost,
+                                                                n_levels,
+                                                                32);
 
-  const int actual_levels = z_pyramid.size();
+  const int actual_levels = int(z_pyramid.size());
   const int coarsest = actual_levels - 1;
 
   // --- Coarsest level multi-source boundary-to-boundary solve
@@ -589,7 +705,7 @@ Path find_cut_path_multiscale(const Array   &z,
   for (int l = coarsest - 1; l >= 0; --l)
   {
     const Array     &z_cur = z_pyramid[l];
-    const glm::ivec2 prev_shape = z_pyramid.shape(l + 1);
+    const glm::ivec2 prev_shape = z_pyramid[l + 1].shape;
     const glm::ivec2 cur_shape = z_cur.shape;
 
     int cur_radius = std::max(
@@ -711,6 +827,226 @@ Path find_cut_path_multiscale(const Array   &z,
   }
 
   Path path = helper_grid_path_to_path(z, current_path, UvRect::unit());
+
+  if (smooth_path && path.size() > 2)
+  {
+    Point p_front = path.front();
+    Point p_back = path.back();
+    path = smooth(path);
+    path.front() = p_front;
+    path.back() = p_back;
+  }
+
+  return path;
+}
+
+Path find_cut_path_seam(const Array   &z,
+                        DomainBoundary start,
+                        DomainBoundary end,
+                        int            max_step,
+                        float          elevation_ratio,
+                        float          distance_exponent,
+                        float          upward_penalization,
+                        bool           favor_boundary_center,
+                        bool           favor_lower_elevation,
+                        bool           favor_sinks,
+                        bool           favor_domain_center,
+                        bool           smooth_path,
+                        float          detrend_weight)
+{
+  if (!validate_non_empty(z)) return Path();
+
+  const bool horiz = (start == BOUNDARY_LEFT && end == BOUNDARY_RIGHT) ||
+                     (start == BOUNDARY_RIGHT && end == BOUNDARY_LEFT);
+  const bool vert = (start == BOUNDARY_BOTTOM && end == BOUNDARY_TOP) ||
+                    (start == BOUNDARY_TOP && end == BOUNDARY_BOTTOM);
+
+  if (!horiz && !vert)
+  {
+    // non-opposite boundaries: delegate to multiscale boundary-to-boundary
+    return find_cut_path_multiscale(z,
+                                    start,
+                                    end,
+                                    3,
+                                    4,
+                                    1.5f,
+                                    elevation_ratio,
+                                    distance_exponent,
+                                    upward_penalization,
+                                    favor_boundary_center,
+                                    favor_lower_elevation,
+                                    favor_sinks,
+                                    favor_domain_center,
+                                    smooth_path,
+                                    detrend_weight);
+  }
+
+  Array        cost_storage;
+  const Array &z_cost = helper_prepare_cost_field(z,
+                                                  detrend_weight,
+                                                  cost_storage);
+
+  const glm::ivec2 shape = z_cost.shape;
+  const glm::vec2  z_range = z_cost.range();
+  const float      z_min = z_range.x;
+  const float      z_span = z_range.y - z_range.x;
+  const float      inv_span = (z_span > 1e-7f) ? (1.f / z_span) : 0.f;
+
+  const bool reverse_sweep = (start == BOUNDARY_RIGHT || start == BOUNDARY_TOP);
+  const int  ns = horiz ? shape.x : shape.y;
+  const int  nt = horiz ? shape.y : shape.x;
+
+  if (ns <= 0 || nt <= 0) return Path();
+
+  max_step = std::max(1, max_step);
+
+  auto to_grid = [&](int s, int t) -> glm::ivec2
+  {
+    int s_idx = reverse_sweep ? (ns - 1 - s) : s;
+    return horiz ? glm::ivec2(s_idx, t) : glm::ivec2(t, s_idx);
+  };
+
+  const float endpoint_scale = 0.25f;
+  const float domain_center_weight = favor_domain_center ? 0.5f : 0.f;
+  const float denom_x = (shape.x > 1) ? float(shape.x - 1) : 1.f;
+  const float denom_y = (shape.y > 1) ? float(shape.y - 1) : 1.f;
+  const float inv_L = 1.f / float(std::max(1, std::max(shape.x, shape.y) - 1));
+
+  // --- boundary start and end costs
+
+  auto start_cells = helper_build_boundary_cells(z_cost,
+                                                 start,
+                                                 favor_boundary_center,
+                                                 favor_lower_elevation,
+                                                 favor_sinks,
+                                                 endpoint_scale);
+  auto end_cells = helper_build_boundary_cells(z_cost,
+                                               end,
+                                               favor_boundary_center,
+                                               favor_lower_elevation,
+                                               favor_sinks,
+                                               endpoint_scale);
+
+  const float inf = std::numeric_limits<float>::infinity();
+
+  std::vector<float> dp_prev(nt, inf);
+  std::vector<float> dp_curr(nt, inf);
+  std::vector<int>   pred(size_t(ns) * size_t(nt), -1);
+
+  for (const auto &[cell, cost] : start_cells)
+  {
+    int t = horiz ? cell.y : cell.x;
+    dp_prev[t] = std::min(dp_prev[t], cost);
+  }
+
+  // precompute step lengths ds_norm for |dt| in [0, max_step]
+  std::vector<float> ds_lut(max_step + 1);
+  for (int dt = 0; dt <= max_step; ++dt)
+    ds_lut[dt] = std::hypot(1.f, float(dt)) * inv_L;
+
+  // --- forward DP sweep
+
+  for (int s = 1; s < ns; ++s)
+  {
+    for (int t = 0; t < nt; ++t)
+    {
+      const glm::ivec2 cur_ij = to_grid(s, t);
+      const float      z_next = z_cost(cur_ij.x, cur_ij.y);
+      const float      z_norm = (z_next - z_min) * inv_span;
+
+      float center_pen = 0.f;
+      if (domain_center_weight > 0.f)
+      {
+        float di = (shape.x > 1)
+                       ? float(std::min(cur_ij.x, shape.x - 1 - cur_ij.x)) /
+                             denom_x
+                       : 0.f;
+        float dj = (shape.y > 1)
+                       ? float(std::min(cur_ij.y, shape.y - 1 - cur_ij.y)) /
+                             denom_y
+                       : 0.f;
+        float d_border = std::clamp(std::min(di, dj), 0.f, 0.5f);
+        center_pen = domain_center_weight * (1.f - 2.f * d_border);
+      }
+
+      const int t_min = std::max(0, t - max_step);
+      const int t_max = std::min(nt - 1, t + max_step);
+
+      float best_val = inf;
+      int   best_tp = t;
+
+      for (int tp = t_min; tp <= t_max; ++tp)
+      {
+        const glm::ivec2 prev_ij = to_grid(s - 1, tp);
+        const float      z_curr = z_cost(prev_ij.x, prev_ij.y);
+        const float      ds_norm = ds_lut[std::abs(t - tp)];
+
+        float dz_raw = (z_next - z_curr) * inv_span;
+        float slope = std::abs(dz_raw) / ds_norm;
+
+        float dz_cost = 0.f;
+        if (distance_exponent == 1.f)
+          dz_cost = slope;
+        else if (distance_exponent == 2.f)
+          dz_cost = slope * slope;
+        else
+          dz_cost = std::pow(slope, distance_exponent);
+
+        if (dz_raw > 0.f) dz_cost *= (1.f + 0.02f * upward_penalization);
+
+        float step_cost = ds_norm * (1e-3f + (1.f - elevation_ratio) * dz_cost +
+                                     elevation_ratio * z_norm + center_pen);
+
+        float cand = dp_prev[tp] + step_cost;
+        if (cand < best_val)
+        {
+          best_val = cand;
+          best_tp = tp;
+        }
+      }
+
+      dp_curr[t] = best_val;
+      pred[size_t(s) * size_t(nt) + size_t(t)] = best_tp;
+    }
+
+    std::swap(dp_prev, dp_curr);
+  }
+
+  // --- pick best terminal cell and backtrack
+
+  std::vector<float> end_cost(nt, 0.f);
+  for (const auto &[cell, cost] : end_cells)
+  {
+    int t = horiz ? cell.y : cell.x;
+    end_cost[t] = cost;
+  }
+
+  float best_total = inf;
+  int   best_t = 0;
+
+  for (int t = 0; t < nt; ++t)
+  {
+    float total = dp_prev[t] + end_cost[t];
+    if (total < best_total)
+    {
+      best_total = total;
+      best_t = t;
+    }
+  }
+
+  std::vector<glm::ivec2> indices;
+  indices.reserve(ns);
+
+  int t = best_t;
+  for (int s = ns - 1; s >= 0; --s)
+  {
+    indices.push_back(to_grid(s, t));
+    if (s > 0) t = pred[size_t(s) * size_t(nt) + size_t(t)];
+  }
+
+  std::reverse(indices.begin(), indices.end());
+
+  Path path = helper_grid_path_to_path(z, indices, UvRect::unit());
 
   if (smooth_path && path.size() > 2)
   {

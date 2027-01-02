@@ -553,6 +553,70 @@ TEST(PathMultiscale, FindCutPathFollowsNaturalValley)
   EXPECT_LT(mean_valley_err(path_dijk), 0.03f);
   EXPECT_LT(mean_valley_err(path_multi), 0.04f);
   EXPECT_LT(mean_valley_err(path_mesh), 0.06f);
+
+  // DP seam carving
+  hmap::Path path_seam = hmap::find_cut_path_seam(
+      z,
+      hmap::DomainBoundary::BOUNDARY_LEFT,
+      hmap::DomainBoundary::BOUNDARY_RIGHT,
+      1,
+      0.9f,
+      2.f,
+      100.f,
+      false,
+      true,
+      true,
+      false,
+      false,
+      0.f);
+
+  ASSERT_FALSE(path_seam.empty());
+  EXPECT_NEAR(path_seam.front().x, 0.f, 1e-4f);
+  EXPECT_NEAR(path_seam.back().x, 1.f, 1e-4f);
+  EXPECT_LT(mean_valley_err(path_seam), 0.03f);
+}
+
+TEST(PathMultiscale, FindCutPathDetrendedValleyOnTiltedTerrain)
+{
+  // Globally tilted plane z = y with a subtle valley along y = 0.5.
+  // Without detrending, raw z hugs y = 0; with detrend_weight = 1.f (TPI),
+  // the cut follows the relative valley at y = 0.5.
+  const glm::ivec2 shape = {128, 128};
+  hmap::Array      z(shape, 0.f);
+
+  for (int j = 0; j < shape.y; ++j)
+  {
+    float y = float(j) / float(shape.y - 1);
+    for (int i = 0; i < shape.x; ++i)
+    {
+      float d = y - 0.5f;
+      float valley = -0.15f * std::exp(-d * d / (2.f * 0.04f * 0.04f));
+      z(i, j) = y + valley;
+    }
+  }
+
+  hmap::Path path_tpi = hmap::find_cut_path_seam(
+      z,
+      hmap::DomainBoundary::BOUNDARY_LEFT,
+      hmap::DomainBoundary::BOUNDARY_RIGHT,
+      1,
+      0.9f,
+      2.f,
+      100.f,
+      false,
+      true,
+      true,
+      false,
+      false,
+      1.f);
+
+  ASSERT_FALSE(path_tpi.empty());
+  float mean_y = 0.f;
+  for (const auto &pt : path_tpi)
+    mean_y += pt.y;
+  mean_y /= float(path_tpi.size());
+
+  EXPECT_NEAR(mean_y, 0.5f, 0.08f);
 }
 
 TEST(PathMultiscale, VAFindPathDijkstra)

@@ -104,7 +104,8 @@ Path find_cut_path_dijkstra(const Array   &z,
                             bool           favor_boundary_center = true,
                             bool           favor_lower_elevation = true,
                             bool           favor_sinks = true,
-                            bool           favor_domain_center = false);
+                            bool           favor_domain_center = false,
+                            float          detrend_weight = 0.f);
 
 /**
  * @brief Generate a cut path across a heightmap using a random triangular mesh
@@ -138,16 +139,17 @@ Path find_cut_path_dijkstra(const Array   &z,
                             ICommunicator &comm = SingleArrayComm::instance());
 
 /**
- * @brief Generate a stochastic cut path using midpoint displacement.
+ * @brief Generate a cut path using scale-matched midpoint subdivision and
+ * elastic relaxation.
  *
  * Creates a path between the @p start and @p end boundaries of heightmap @p z
- * by recursively subdividing and perturbing a segment. The result is a natural,
- * irregular path defined by normalized (x, y) coordinates and elevations.
+ * by recursively subdividing and relaxing segments using pyramid-smoothed
+ * segment-integrated scoring.
  *
  * @param  z                     Heightmap array.
  * @param  start                 Start boundary.
  * @param  end                   End boundary.
- * @param  seed                  Random seed.
+ * @param  seed                  Unused (kept for API compatibility).
  * @param  offset_ratio          Relative transverse displacement ratio.
  * @param  steps                 Number of samples for transverse search.
  * @param  favor_boundary_center Favor points near the center of the boundary.
@@ -155,6 +157,8 @@ Path find_cut_path_dijkstra(const Array   &z,
  * @param  favor_sinks           Favor local depressions.
  * @param  region                Tile region metadata.
  * @param  comm                  Tiled communicator instance.
+ * @param  detrend_weight        Blend weight in [0, 1] toward detrended TPI
+ *                               valleyness (0 = raw elevation, 1 = pure TPI).
  *
  * @return                       Path with normalized coordinates and
  *                               elevations.
@@ -175,23 +179,25 @@ Path find_cut_path_midpoint(const Array   &z,
                             bool           favor_lower_elevation = true,
                             bool           favor_sinks = true,
                             const UvTile  &region = UvTile::unit(),
-                            ICommunicator &comm = SingleArrayComm::instance());
+                            ICommunicator &comm = SingleArrayComm::instance(),
+                            float          detrend_weight = 0.f);
 
 /**
  * @brief Find a fast coarse-to-fine multiscale cut path between two domain
  * boundaries.
  *
- * Uses multi-source boundary-to-boundary Dijkstra search at the coarsest
- * pyramid level to jointly locate the optimal natural cut and endpoints, then
- * refines both the path and its boundary endpoints coarse-to-fine inside a
- * narrow corridor.
+ * Uses a min-biased elevation pyramid and multi-source boundary-to-boundary
+ * Dijkstra search at the coarsest level to jointly locate the optimal natural
+ * cut and endpoints, then refines both the path and its boundary endpoints
+ * coarse-to-fine inside a narrow corridor.
  *
  * @param  z                        Heightmap array.
  * @param  start                    Boundary where the path begins.
  * @param  end                      Boundary where the path ends.
  * @param  n_levels                 Number of multiscale pyramid levels.
- * @param  corridor_radius          Corridor radius in grid cells.
- * @param  corridor_decay           Corridor radius decay factor per level.
+ * @param  corridor_radius          Corridor radius in grid cells at level 0.
+ * @param  corridor_decay           Corridor radius scaling factor per coarser
+ *                                  level.
  * @param  dijk_elevation_ratio     Weight of elevation in the cost.
  * @param  dijk_distance_exponent   Exponent applied to elevation difference.
  * @param  dijk_upward_penalization Extra penalty for uphill moves.
@@ -201,6 +207,9 @@ Path find_cut_path_midpoint(const Array   &z,
  * @param  favor_domain_center      Favor passing through the center of the
  *                                  domain.
  * @param  smooth_path              Smooth the resulting path.
+ * @param  detrend_weight           Blend weight in [0, 1] toward detrended TPI
+ *                                  valleyness (0 = raw elevation, 1 = pure
+ *                                  TPI).
  *
  * @return                          Path containing normalized coordinates and
  *                                  sampled elevations.
@@ -210,7 +219,7 @@ Path find_cut_path_multiscale(const Array   &z,
                               DomainBoundary end,
                               int            n_levels = 3,
                               int            corridor_radius = 4,
-                              float          corridor_decay = 1.f,
+                              float          corridor_decay = 1.5f,
                               float          dijk_elevation_ratio = 0.9f,
                               float          dijk_distance_exponent = 2.f,
                               float          dijk_upward_penalization = 100.f,
@@ -218,7 +227,52 @@ Path find_cut_path_multiscale(const Array   &z,
                               bool           favor_lower_elevation = true,
                               bool           favor_sinks = true,
                               bool           favor_domain_center = false,
-                              bool           smooth_path = false);
+                              bool           smooth_path = false,
+                              float          detrend_weight = 0.f);
+
+/**
+ * @brief Find a globally optimal monotonic cut path between opposite domain
+ * boundaries using O(N) dynamic programming seam carving.
+ *
+ * Ideal for fast, sweeping cuts such as rifts and faults. Jointly optimizes
+ * start/end boundary points and the interior seam in a single linear pass.
+ * Falls back to @ref find_cut_path_multiscale if @p start and @p end are not
+ * opposite boundaries.
+ *
+ * @param  z                        Heightmap array.
+ * @param  start                    Boundary where the path begins.
+ * @param  end                      Boundary where the path ends.
+ * @param  max_step                 Maximum transverse step in cells per sweep
+ *                                  column/row (>= 1).
+ * @param  elevation_ratio          Weight of elevation vs slope in cost.
+ * @param  distance_exponent        Exponent applied to slope.
+ * @param  upward_penalization      Extra penalty for uphill moves.
+ * @param  favor_boundary_center    Bias endpoints toward boundary center.
+ * @param  favor_lower_elevation    Bias endpoints toward lower elevation.
+ * @param  favor_sinks              Bias endpoints toward local boundary minima.
+ * @param  favor_domain_center      Favor passing through the center of the
+ *                                  domain.
+ * @param  smooth_path              Smooth the resulting path.
+ * @param  detrend_weight           Blend weight in [0, 1] toward detrended TPI
+ *                                  valleyness (0 = raw elevation, 1 = pure
+ *                                  TPI).
+ *
+ * @return                          Path containing normalized coordinates and
+ *                                  sampled elevations.
+ */
+Path find_cut_path_seam(const Array   &z,
+                        DomainBoundary start,
+                        DomainBoundary end,
+                        int            max_step = 1,
+                        float          elevation_ratio = 0.9f,
+                        float          distance_exponent = 2.f,
+                        float          upward_penalization = 100.f,
+                        bool           favor_boundary_center = true,
+                        bool           favor_lower_elevation = true,
+                        bool           favor_sinks = true,
+                        bool           favor_domain_center = false,
+                        bool           smooth_path = false,
+                        float          detrend_weight = 0.f);
 
 /**
  * @brief Finds the path with the lowest elevation and elevation difference
