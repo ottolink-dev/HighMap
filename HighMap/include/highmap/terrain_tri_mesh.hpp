@@ -307,6 +307,17 @@ public:
                                     float  elevation_weight = 1.f,
                                     float  domain_center_weight = 0.f) const;
 
+  /** @brief Compute the optimal shortest path between weighted source and
+   * target vertex sets (multi-source boundary-to-boundary search).
+   */
+  std::vector<size_t> shortest_path(
+      const std::vector<std::pair<size_t, float>> &sources,
+      const std::vector<std::pair<size_t, float>> &targets,
+      const MeshPathCostConfig                    &config) const;
+
+  /** @brief Collect and sort mesh vertices lying on a domain boundary. */
+  std::vector<size_t> get_boundary_vertices(DomainBoundary boundary) const;
+
   /** @brief Reconstruct a path from start to end from a shortest path result.
    */
   std::vector<size_t> reconstruct_path(size_t                    start,

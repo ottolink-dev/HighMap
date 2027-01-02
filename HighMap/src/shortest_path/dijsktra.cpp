@@ -41,20 +41,20 @@ void find_path_dijkstra(const Array                   &z,
 
   // https://math.stackexchange.com/questions/3088292
 
-  glm::ivec2 shape = z.shape;
+  glm::ivec2      shape = z.shape;
+  const glm::vec2 z_range = z.range();
+  const float     z_min = z_range.x;
+  const float     z_span = z_range.y - z_range.x;
+  const float     inv_span = (z_span > 1e-7f) ? (1.f / z_span) : 0.f;
 
   // neighbors pattern
   const auto  &neighbors = neighborhood::MOORE_8;
   const size_t nb = neighbors.size();
 
   // working arrays
-  Mat<float> distance(shape);
-  for (int j = 0; j < shape.y; ++j)
-    for (int i = 0; i < shape.x; ++i)
-      distance(i, j) = std::numeric_limits<float>::infinity();
-
-  Mat<int> next_idx_i(shape);
-  Mat<int> next_idx_j(shape);
+  Mat<float> distance(shape, std::numeric_limits<float>::infinity());
+  Mat<int>   next_idx_i(shape, -1);
+  Mat<int>   next_idx_j(shape, -1);
 
   // min-priority queue: stores (distance, packed_cell_index)
   using QueueElement = std::pair<float, int>;
@@ -62,6 +62,11 @@ void find_path_dijkstra(const Array                   &z,
                       std::vector<QueueElement>,
                       std::greater<QueueElement>>
       queue;
+
+  // single-target early exit check
+  const bool single_target = (ij_end_list.size() == 1);
+  const int  target_i = single_target ? ij_end_list[0].x : -1;
+  const int  target_j = single_target ? ij_end_list[0].y : -1;
 
   // --- Dijkstra's algorithm
 
@@ -79,6 +84,10 @@ void find_path_dijkstra(const Array                   &z,
 
     if (curr_dist > distance(i, j)) continue;
 
+    if (single_target && i == target_i && j == target_j) break;
+
+    const float z_curr = z(i, j);
+
     // loop over neighbors
     for (size_t k = 0; k < nb; k++)
     {
@@ -87,19 +96,28 @@ void find_path_dijkstra(const Array                   &z,
 
       if ((p >= 0) and (p < shape.x) and (q >= 0) and (q < shape.y))
       {
-        // elevation difference contribution (weighted for diagonal
-        // directions to avoid artifacts)
-        float dz = (z(i, j) - z(p, q)) * neighbors[k].distance;
-        if (dz < 0.f) dz *= upward_penalization;
-        dz = std::abs(dz);
+        const float ds = neighbors[k].distance;
+        const float z_next = z(p, q);
 
-        float edge_cost = (1.f - elevation_ratio) *
-                          std::pow(dz, distance_exponent);
+        // normalized elevation difference (penalizing uphill moves)
+        float dz_raw = (z_next - z_curr) * inv_span;
+        float dz = std::abs(dz_raw);
+        if (dz_raw > 0.f) dz *= upward_penalization;
 
-        // absolute elevation contribution (puts the emphasis on
-        // going downslope rather than upslope)
-        edge_cost += elevation_ratio *
-                     std::max(0.f, neighbors[k].distance * (z(p, q) - z(i, j)));
+        float dz_cost = 0.f;
+        if (distance_exponent == 1.f)
+          dz_cost = dz;
+        else if (distance_exponent == 2.f)
+          dz_cost = dz * dz;
+        else
+          dz_cost = std::pow(dz, distance_exponent);
+
+        // normalized absolute elevation
+        float z_norm = (z_next - z_min) * inv_span;
+
+        // strictly positive geometric base cost + terrain cost
+        float edge_cost = ds * (1e-3f + (1.f - elevation_ratio) * dz_cost +
+                                elevation_ratio * z_norm);
 
         if (p_mask_nogo) edge_cost += 1e5f * (*p_mask_nogo)(p, q);
 
