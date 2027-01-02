@@ -85,6 +85,9 @@ Path dijkstra(const Path   &path,
  * @param  favor_sinks              Bias endpoints toward local boundary minima.
  * @param  favor_domain_center      Favor passing through the center of the
  *                                  domain.
+ * @param  detrend_weight           Blend weight in [0, 1] toward detrended TPI
+ *                                  valleyness (0 = raw elevation, 1 = pure
+ *                                  TPI).
  *
  * @return                          Path containing normalized (x, y) points and
  *                                  elevations.

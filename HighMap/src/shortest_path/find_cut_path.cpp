@@ -27,6 +27,76 @@ namespace hmap
 namespace
 {
 
+float helper_score_boundary_point(const std::vector<float> &elevations,
+                                  size_t                    k,
+                                  float                     min_z,
+                                  float                     delta,
+                                  bool  favor_boundary_center,
+                                  bool  favor_lower_elevation,
+                                  bool  favor_sinks,
+                                  float endpoint_scale)
+{
+  const size_t n = elevations.size();
+  float        score = 0.f;
+
+  if (favor_lower_elevation && delta > 1e-7f)
+  {
+    score += (elevations[k] - min_z) / delta;
+  }
+
+  if (favor_boundary_center && n > 1)
+  {
+    float u = 2.f * (float(k) / float(n - 1)) - 1.f;
+    score += 0.5f * u * u;
+  }
+
+  if (favor_sinks)
+  {
+    float center = elevations[k];
+    float left = (k > 0) ? elevations[k - 1] : center;
+    float right = (k + 1 < n) ? elevations[k + 1] : center;
+
+    if (center > left || center > right) score += 0.1f;
+  }
+
+  return endpoint_scale * score;
+}
+
+float helper_compute_step_cost(float dz_raw,
+                               float ds_norm,
+                               float z_norm,
+                               float center_penalty,
+                               float elevation_ratio,
+                               float distance_exponent,
+                               float upward_penalization)
+{
+  float slope = std::abs(dz_raw) / ds_norm;
+
+  float dz_cost = 0.f;
+  if (distance_exponent == 1.f)
+    dz_cost = slope;
+  else if (distance_exponent == 2.f)
+    dz_cost = slope * slope;
+  else
+    dz_cost = std::pow(slope, distance_exponent);
+
+  if (dz_raw > 0.f) dz_cost *= (1.f + 0.02f * upward_penalization);
+
+  return ds_norm * (1e-3f + (1.f - elevation_ratio) * dz_cost +
+                    elevation_ratio * z_norm + center_penalty);
+}
+
+void helper_smooth_preserve_endpoints(Path &path)
+{
+  if (path.size() <= 2) return;
+
+  Point p_front = path.front();
+  Point p_back = path.back();
+  path = smooth(path);
+  path.front() = p_front;
+  path.back() = p_back;
+}
+
 std::vector<std::pair<glm::ivec2, float>> helper_build_boundary_cells(
     const Array        &z,
     DomainBoundary      boundary,
@@ -72,12 +142,16 @@ std::vector<std::pair<glm::ivec2, float>> helper_build_boundary_cells(
   if (ncells == 0) return {};
 
   // boundary-local elevation range (computed over full boundary for stability)
+  std::vector<float> elevations;
+  elevations.reserve(ncells);
+
   float min_z = z(cells[0]);
   float max_z = min_z;
 
-  for (size_t k = 1; k < ncells; ++k)
+  for (size_t k = 0; k < ncells; ++k)
   {
     float v = z(cells[k]);
+    elevations.push_back(v);
     min_z = std::min(min_z, v);
     max_z = std::max(max_z, v);
   }
@@ -92,29 +166,16 @@ std::vector<std::pair<glm::ivec2, float>> helper_build_boundary_cells(
     const glm::ivec2 &cell = cells[k];
     if (p_corridor && !(*p_corridor)(cell.x, cell.y)) continue;
 
-    float score = 0.f;
+    float cost = helper_score_boundary_point(elevations,
+                                             k,
+                                             min_z,
+                                             delta,
+                                             favor_boundary_center,
+                                             favor_lower_elevation,
+                                             favor_sinks,
+                                             endpoint_scale);
 
-    if (favor_lower_elevation && delta > 1e-7f)
-    {
-      score += (z(cell) - min_z) / delta;
-    }
-
-    if (favor_boundary_center && ncells > 1)
-    {
-      float u = 2.f * (float(k) / float(ncells - 1)) - 1.f;
-      score += 0.5f * u * u;
-    }
-
-    if (favor_sinks)
-    {
-      float center = z(cell);
-      float left = (k > 0) ? z(cells[k - 1]) : center;
-      float right = (k + 1 < ncells) ? z(cells[k + 1]) : center;
-
-      if (center > left || center > right) score += 0.1f;
-    }
-
-    result.emplace_back(cell, endpoint_scale * score);
+    result.emplace_back(cell, cost);
   }
 
   return result;
@@ -134,12 +195,16 @@ std::vector<std::pair<size_t, float>> helper_build_mesh_boundary_vertices(
 
   if (nc == 0) return {};
 
+  std::vector<float> elevations;
+  elevations.reserve(nc);
+
   float min_z = pts[candidates[0]].z;
   float max_z = min_z;
 
-  for (size_t k = 1; k < nc; ++k)
+  for (size_t k = 0; k < nc; ++k)
   {
     float v = pts[candidates[k]].z;
+    elevations.push_back(v);
     min_z = std::min(min_z, v);
     max_z = std::max(max_z, v);
   }
@@ -151,30 +216,16 @@ std::vector<std::pair<size_t, float>> helper_build_mesh_boundary_vertices(
 
   for (size_t k = 0; k < nc; ++k)
   {
-    const size_t idx = candidates[k];
-    float        score = 0.f;
+    float cost = helper_score_boundary_point(elevations,
+                                             k,
+                                             min_z,
+                                             delta,
+                                             favor_boundary_center,
+                                             favor_lower_elevation,
+                                             favor_sinks,
+                                             endpoint_scale);
 
-    if (favor_lower_elevation && delta > 1e-7f)
-    {
-      score += (pts[idx].z - min_z) / delta;
-    }
-
-    if (favor_boundary_center && nc > 1)
-    {
-      float u = 2.f * (float(k) / float(nc - 1)) - 1.f;
-      score += 0.5f * u * u;
-    }
-
-    if (favor_sinks)
-    {
-      float center = pts[idx].z;
-      float left = (k > 0) ? pts[candidates[k - 1]].z : center;
-      float right = (k + 1 < nc) ? pts[candidates[k + 1]].z : center;
-
-      if (center > left || center > right) score += 0.1f;
-    }
-
-    result.emplace_back(idx, endpoint_scale * score);
+    result.emplace_back(candidates[k], cost);
   }
 
   return result;
@@ -275,22 +326,8 @@ std::vector<glm::ivec2> helper_solve_boundary_dijkstra(
 
       // resolution-invariant slope: |dz| / ds in normalized [0, 1] domain
       float dz_raw = (z_next - z_curr) * inv_span;
-      float slope = std::abs(dz_raw) / ds_norm;
-
-      float dz_cost = 0.f;
-      if (distance_exponent == 1.f)
-        dz_cost = slope;
-      else if (distance_exponent == 2.f)
-        dz_cost = slope * slope;
-      else
-        dz_cost = std::pow(slope, distance_exponent);
-
-      if (dz_raw > 0.f) dz_cost *= (1.f + 0.02f * upward_penalization);
-
       float z_norm = (z_next - z_min) * inv_span;
-
-      float step_cost = ds_norm * (1e-3f + (1.f - elevation_ratio) * dz_cost +
-                                   elevation_ratio * z_norm);
+      float center_penalty = 0.f;
 
       if (domain_center_weight > 0.f)
       {
@@ -299,9 +336,16 @@ std::vector<glm::ivec2> helper_solve_boundary_dijkstra(
         float dj = (shape.y > 1) ? float(std::min(q, shape.y - 1 - q)) / denom_y
                                  : 0.f;
         float d_border = std::clamp(std::min(di, dj), 0.f, 0.5f);
-        float penalty = 1.f - 2.f * d_border;
-        step_cost += ds_norm * domain_center_weight * penalty;
+        center_penalty = domain_center_weight * (1.f - 2.f * d_border);
       }
+
+      float step_cost = helper_compute_step_cost(dz_raw,
+                                                 ds_norm,
+                                                 z_norm,
+                                                 center_penalty,
+                                                 elevation_ratio,
+                                                 distance_exponent,
+                                                 upward_penalization);
 
       float new_dist = curr_dist + step_cost;
 
@@ -828,14 +872,7 @@ Path find_cut_path_multiscale(const Array   &z,
 
   Path path = helper_grid_path_to_path(z, current_path, UvRect::unit());
 
-  if (smooth_path && path.size() > 2)
-  {
-    Point p_front = path.front();
-    Point p_back = path.back();
-    path = smooth(path);
-    path.front() = p_front;
-    path.back() = p_back;
-  }
+  if (smooth_path) helper_smooth_preserve_endpoints(path);
 
   return path;
 }
@@ -895,8 +932,6 @@ Path find_cut_path_seam(const Array   &z,
   const bool reverse_sweep = (start == BOUNDARY_RIGHT || start == BOUNDARY_TOP);
   const int  ns = horiz ? shape.x : shape.y;
   const int  nt = horiz ? shape.y : shape.x;
-
-  if (ns <= 0 || nt <= 0) return Path();
 
   max_step = std::max(1, max_step);
 
@@ -982,20 +1017,13 @@ Path find_cut_path_seam(const Array   &z,
         const float      ds_norm = ds_lut[std::abs(t - tp)];
 
         float dz_raw = (z_next - z_curr) * inv_span;
-        float slope = std::abs(dz_raw) / ds_norm;
-
-        float dz_cost = 0.f;
-        if (distance_exponent == 1.f)
-          dz_cost = slope;
-        else if (distance_exponent == 2.f)
-          dz_cost = slope * slope;
-        else
-          dz_cost = std::pow(slope, distance_exponent);
-
-        if (dz_raw > 0.f) dz_cost *= (1.f + 0.02f * upward_penalization);
-
-        float step_cost = ds_norm * (1e-3f + (1.f - elevation_ratio) * dz_cost +
-                                     elevation_ratio * z_norm + center_pen);
+        float step_cost = helper_compute_step_cost(dz_raw,
+                                                   ds_norm,
+                                                   z_norm,
+                                                   center_pen,
+                                                   elevation_ratio,
+                                                   distance_exponent,
+                                                   upward_penalization);
 
         float cand = dp_prev[tp] + step_cost;
         if (cand < best_val)
@@ -1048,14 +1076,7 @@ Path find_cut_path_seam(const Array   &z,
 
   Path path = helper_grid_path_to_path(z, indices, UvRect::unit());
 
-  if (smooth_path && path.size() > 2)
-  {
-    Point p_front = path.front();
-    Point p_back = path.back();
-    path = smooth(path);
-    path.front() = p_front;
-    path.back() = p_back;
-  }
+  if (smooth_path) helper_smooth_preserve_endpoints(path);
 
   return path;
 }

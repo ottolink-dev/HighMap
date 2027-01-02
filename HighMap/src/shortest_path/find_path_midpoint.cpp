@@ -155,8 +155,6 @@ void helper_relax_midpoint_path(std::vector<glm::ivec2> &idx,
   }
 }
 
-} // namespace
-
 Point helper_pick_lowest(const Point     &pa,
                          const Point     &pb,
                          const Array     &z_lvl,
@@ -204,6 +202,8 @@ Point helper_pick_lowest(const Point     &pa,
 
   return best_pt;
 }
+
+} // namespace
 
 std::vector<glm::ivec2> find_path_midpoint(const Array &z,
                                            glm::ivec2   ij_start,
