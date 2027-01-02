@@ -8,6 +8,7 @@
 #include <functional>
 #include <limits>
 #include <queue>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -602,22 +603,37 @@ Path find_cut_path_dijkstra(const Array   &z,
   {
     const auto &pts = mesh.get_points();
 
+    std::unordered_set<size_t> target_ids;
+    target_ids.reserve(targets.size());
+
+    for (const auto &entry : targets)
+      target_ids.insert(entry.first);
+
     std::vector<glm::vec2> shared_corners;
-    for (const auto &[sv, _sc] : sources)
+
+    for (const auto &entry : sources)
     {
-      for (const auto &[tv, _tc] : targets)
-      {
-        if (sv == tv)
-        {
-          shared_corners.emplace_back(pts[sv].x, pts[sv].y);
-          break;
-        }
-      }
+      if (target_ids.count(entry.first) > 0)
+        shared_corners.emplace_back(pts[entry.first].x, pts[entry.first].y);
     }
 
     if (!shared_corners.empty())
     {
-      constexpr float corner_margin = 0.2f;
+      float min_x = pts[0].x;
+      float max_x = pts[0].x;
+      float min_y = pts[0].y;
+      float max_y = pts[0].y;
+
+      for (const auto &pt : pts)
+      {
+        min_x = std::min(min_x, pt.x);
+        max_x = std::max(max_x, pt.x);
+        min_y = std::min(min_y, pt.y);
+        max_y = std::max(max_y, pt.y);
+      }
+
+      const float domain_extent = std::min(max_x - min_x, max_y - min_y);
+      const float corner_margin = 0.2f * domain_extent;
 
       auto filter_corner = [&](std::vector<std::pair<size_t, float>> &verts)
       {
