@@ -327,7 +327,10 @@ std::vector<size_t> TerrainTriMesh::shortest_path(
     // exact early exit: all target_cost >= 0 so no future node can improve
     if (dist >= best_total_cost) break;
 
-    if (target_cost[v] < std::numeric_limits<float>::infinity())
+    // skip zero-edge self-matches (e.g. shared corner between adjacent
+    // boundaries)
+    if (parent[v] != v &&
+        target_cost[v] < std::numeric_limits<float>::infinity())
     {
       float total = dist + target_cost[v];
       if (total < best_total_cost)

@@ -596,6 +596,59 @@ Path find_cut_path_dijkstra(const Array   &z,
                                                      favor_sinks,
                                                      endpoint_scale);
 
+  // when start and end are adjacent boundaries, avoid degenerate corner
+  // shortcuts by trimming vertices near the shared corner
+  if (start != end && !sources.empty() && !targets.empty())
+  {
+    const auto &pts = mesh.get_points();
+
+    std::vector<glm::vec2> shared_corners;
+    for (const auto &[sv, _sc] : sources)
+    {
+      for (const auto &[tv, _tc] : targets)
+      {
+        if (sv == tv)
+        {
+          shared_corners.emplace_back(pts[sv].x, pts[sv].y);
+          break;
+        }
+      }
+    }
+
+    if (!shared_corners.empty())
+    {
+      constexpr float corner_margin = 0.2f;
+
+      auto filter_corner = [&](std::vector<std::pair<size_t, float>> &verts)
+      {
+        std::vector<std::pair<size_t, float>> filtered;
+        filtered.reserve(verts.size());
+
+        for (const auto &entry : verts)
+        {
+          const glm::vec2 p(pts[entry.first].x, pts[entry.first].y);
+          bool            near_corner = false;
+
+          for (const glm::vec2 &c : shared_corners)
+          {
+            if (glm::length(p - c) < corner_margin)
+            {
+              near_corner = true;
+              break;
+            }
+          }
+
+          if (!near_corner) filtered.push_back(entry);
+        }
+
+        if (!filtered.empty()) verts = std::move(filtered);
+      };
+
+      filter_corner(sources);
+      filter_corner(targets);
+    }
+  }
+
   TerrainTriMesh::MeshPathCostConfig config;
   config.metric = TerrainTriMesh::MeshPathCostConfig::Metric::SYMMETRIC_Z;
   config.elevation_weight = 1.f;
