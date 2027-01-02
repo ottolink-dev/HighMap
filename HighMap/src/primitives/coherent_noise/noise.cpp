@@ -149,75 +149,71 @@ Array noise(NoiseType     noise_type,
 
   Array array = Array(shape);
 
-  with_noise_function(noise_type,
-                      kw,
-                      seed,
-                      [&](const auto &base_fn)
-                      {
-                        if (stretch == 1.f)
-                        {
-                          fill_array_using_xy_function(array,
-                                                       uv_rect,
-                                                       nullptr,
-                                                       p_noise_x,
-                                                       p_noise_y,
-                                                       nullptr,
-                                                       base_fn);
-                        }
-                        else if (p_angle)
-                        {
-                          float inv_stretch = 1.f / std::max(stretch, 1e-6f);
+  with_noise_function(
+      noise_type,
+      kw,
+      seed,
+      [&](const auto &base_fn)
+      {
+        if (stretch == 1.f)
+        {
+          fill_array_using_xy_function(array,
+                                       uv_rect,
+                                       nullptr,
+                                       p_noise_x,
+                                       p_noise_y,
+                                       nullptr,
+                                       base_fn);
+        }
+        else if (p_angle)
+        {
+          float inv_stretch = 1.f / std::max(stretch, 1e-6f);
 
-                          auto eval_fn = [&](float x,
-                                             float y,
-                                             float ctrl,
-                                             float dir_cos_a,
-                                             float dir_sin_a) -> float
-                          {
-                            apply_stretch_dir(x,
-                                              y,
-                                              inv_stretch,
-                                              dir_cos_a,
-                                              dir_sin_a);
-                            return base_fn(x, y, ctrl);
-                          };
+          auto eval_fn = [&](float x,
+                             float y,
+                             float ctrl,
+                             float dir_cos_a,
+                             float dir_sin_a) -> float
+          {
+            apply_stretch_dir(x, y, inv_stretch, dir_cos_a, dir_sin_a);
+            return base_fn(x, y, ctrl);
+          };
 
-                          fill_array_with_angle_bank(array,
-                                                     uv_rect,
-                                                     nullptr,
-                                                     p_noise_x,
-                                                     p_noise_y,
-                                                     angle,
-                                                     *p_angle,
-                                                     eval_fn);
-                        }
-                        else
-                        {
-                          float theta = angle * 3.14159265358979323846f / 180.f;
-                          float cos_a = std::cos(theta);
-                          float sin_a = std::sin(theta);
-                          float inv_stretch = 1.f / std::max(stretch, 1e-6f);
+          fill_array_with_angle_bank(array,
+                                     uv_rect,
+                                     nullptr,
+                                     p_noise_x,
+                                     p_noise_y,
+                                     angle,
+                                     *p_angle,
+                                     eval_fn);
+        }
+        else
+        {
+          float theta = angle * 3.14159265358979323846f / 180.f;
+          float cos_a = std::cos(theta);
+          float sin_a = std::sin(theta);
+          float inv_stretch = 1.f / std::max(stretch, 1e-6f);
 
-                          auto stretched_fn =
-                              [&](float x, float y, float ctrl) -> float
-                          {
-                            float xl = x * cos_a + y * sin_a;
-                            float yl = -x * sin_a + y * cos_a;
-                            xl *= inv_stretch;
-                            float xs = xl * cos_a - yl * sin_a;
-                            float ys = xl * sin_a + yl * cos_a;
-                            return base_fn(xs, ys, ctrl);
-                          };
+          auto stretched_fn = [&](float x, float y, float ctrl) -> float
+          {
+            float xl = x * cos_a + y * sin_a;
+            float yl = -x * sin_a + y * cos_a;
+            xl *= inv_stretch;
+            float xs = xl * cos_a - yl * sin_a;
+            float ys = xl * sin_a + yl * cos_a;
+            return base_fn(xs, ys, ctrl);
+          };
 
-                          fill_array_using_xy_function(array,
-                                                       uv_rect,
-                                                       nullptr,
-                                                       p_noise_x,
-                                                       p_noise_y,
-                                                       nullptr,
-                                                       stretched_fn);
-                        }
-                      });
+          fill_array_using_xy_function(array,
+                                       uv_rect,
+                                       nullptr,
+                                       p_noise_x,
+                                       p_noise_y,
+                                       nullptr,
+                                       stretched_fn);
+        }
+      });
   return array;
 }
 
